@@ -280,8 +280,23 @@ def _blocs():
         return {}
 
 
+def _plus():
+    """29-11 (audit final M-22) : texte propre au thème et courte FAQ, après la liste des articles : {langue: {groupe: {html, faq}}}
+    (_tools/hubs_plus.json, écrit pour chaque langue)."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hubs_plus.json')
+    try:
+        return json.load(open(f, encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+FAQ_T = {'fr': 'Questions fréquentes', 'en': 'Frequently asked questions', 'es': 'Preguntas frecuentes'}
+
+
 def render(bb, lang, g, act, by):
     H = dict(HUBS[lang][g], bloc=_blocs().get(lang, {}).get(g)); L = LBL[lang]; BASE = bb.BASE
+    plus = _plus().get(lang, {}).get(g) or {}
+    faq = [tuple(x) for x in plus.get('faq') or []]
     langs = [x for x in ('fr', 'en', 'es') if g in act[x]]
     path_of = lambda x: hub_path(x, g)
     arts = by[g]
@@ -294,7 +309,8 @@ def render(bb, lang, g, act, by):
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'MeditaDream', 'item': f'{BASE}/{lang}/'},
             {'@type': 'ListItem', 'position': 2, 'name': L['blog'], 'item': f'{BASE}/{lang}/blog/'},
-            {'@type': 'ListItem', 'position': 3, 'name': H['h1']}]}]}
+            {'@type': 'ListItem', 'position': 3, 'name': H['h1']}]}]
+        + ([{'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in faq]}] if faq else [])}
     ld_tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
     first = next((x for _, _, x in arts if x['img']), None)
     img = f'/assets/blog/{first["img"]}' if first else '/assets/brand/og-image.jpg'
@@ -314,7 +330,12 @@ def render(bb, lang, g, act, by):
         h += (f'<li><a href="{x["slug"]}.html">{th}<span class="tw"><h2>{E(x["title"])}</h2>'
               f'<p>{E(x["desc"])}</p></span></a></li>')
     import app_pages
-    h += '</ul>' + app_pages.practice_links(lang, g) + themes_nav(lang, act, current=g) + '</main>' + bb.footer_html(lang) + '</body></html>'
+    h += '</ul>'
+    if plus.get('html'):   # 29-11 (M-22) : le thème expliqué, après les articles
+        h += f'<section class="hub-plus">{plus["html"]}</section>'
+    if faq:
+        h += f'<section class="afaq"><h2>{E(FAQ_T[lang])}</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in faq) + '</section>'
+    h += app_pages.practice_links(lang, g) + themes_nav(lang, act, current=g) + '</main>' + bb.footer_html(lang) + '</body></html>'
     return h
 
 
@@ -348,6 +369,7 @@ def sitemap_urls(bb, act):
         for g in act[lang]:
             langs = [x for x in ('fr', 'en', 'es') if g in act[x]]
             alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{bb.BASE}{hub_path(x, g)}"/>' for x in langs)
-            if 'en' in langs: alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{bb.BASE}{hub_path("en", g)}"/>'
+            xd = bb.x_default(langs)   # 29-11 (M-04) : sans version anglaise, la française
+            if xd: alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{bb.BASE}{hub_path(xd, g)}"/>'
             urls.append(f'<url><loc>{bb.BASE}{hub_path(lang, g)}</loc><lastmod>{by[g][0][0]}</lastmod>{alts}</url>')
     return urls

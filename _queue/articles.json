@@ -36,7 +36,7 @@
    "p02",
    "p41"
   ],
-  "modified": "2026-11-28",
+  "modified": "2026-11-29",
   "seo_title": {
    "en": "How to Meditate for Beginners: A 5-Step Meditation Guide",
    "es": "Qué es meditar y cómo se hace: cómo empezar (principiantes)",
@@ -110,7 +110,7 @@
    "es": "meditacion-para-dormir"
   },
   "title": {
-   "fr": "Méditation pour s’endormir rapidement, sans forcer",
+   "fr": "Méditation pour s’endormir : la méthode douce pour retrouver le sommeil",
    "en": "How to fall asleep fast with meditation, even at 3 a.m.",
    "es": "Cómo dormir rápido con meditación y respiración 4-7-8"
   },
@@ -242,10 +242,11 @@
    "p01",
    "p24"
   ],
-  "modified": "2026-11-28",
+  "modified": "2026-11-29",
   "seo_title": {
    "en": "How to Fall Asleep Fast or Fall Back Asleep With Meditation",
-   "es": "Cómo dormir rápido: respiración 4-7-8 y meditación guiada"
+   "es": "Cómo dormir rápido: respiración 4-7-8 y meditación guiada",
+   "fr": "Méditation pour s’endormir rapidement, sans forcer"
   }
  },
  {
@@ -261,12 +262,13 @@
   },
   "title": {
    "fr": "Position de méditation : 4 choix et 7 points de posture",
-   "en": "Best meditation posture: 4 positions that actually work",
+   "en": "Best meditation posture: four positions and how to choose yours",
    "es": "Posturas para meditar: 4 posiciones válidas"
   },
   "seo_title": {
    "es": "Posturas para meditar: 4 posiciones cómodas, paso a paso",
-   "fr": "Position de méditation : 4 postures pour méditer sans forcer"
+   "fr": "Position de méditation : 4 postures pour méditer sans forcer",
+   "en": "Best meditation posture: 4 positions that actually work"
   },
   "desc": {
    "fr": "Quelle position pour méditer ? Chaise, tailleur, seiza ou allongé : 4 positions de méditation sans lotus forcé, et les 7 points d’une posture de méditation.",
@@ -275,7 +277,7 @@
   },
   "published": "2026-08-31",
   "intro": {
-   "fr": "La posture de méditation n'exige ni souplesse ni lotus. Quelle que soit ta position de méditation — sur une chaise, en tailleur, à genoux ou allongé —, l'essentiel tient en sept points simples. Voici comment t'installer pour méditer confortablement, sans douleur, dès ta première séance guidée.",
+   "fr": "La posture de méditation n'exige ni souplesse ni lotus. Quelle que soit votre position de méditation — sur une chaise, en tailleur, à genoux ou allongé —, l'essentiel tient en sept points simples. Voici comment vous installer pour méditer confortablement, sans douleur, dès votre première séance guidée.",
    "en": "A meditation posture requires neither flexibility nor the lotus: whichever of the four meditation positions you choose — chair, cross-legged, kneeling or lying down — it all comes down to seven simple points. Here's how to sit for meditation comfortably and without pain, from your very first guided session.",
    "es": "La postura de meditación no exige flexibilidad ni la flor de loto: en una silla, con las piernas cruzadas, de rodillas o tumbado, todo cabe en siete puntos sencillos. Así puedes sentarte cómodo y meditar sin dolor desde tu primera sesión guiada."
   },
@@ -287,11 +289,11 @@
     ],
     [
      "Comment méditer allongé ?",
-     "Sur le dos, bras le long du corps : c'est la position du scan corporel, de la relaxation profonde et de la méditation pour dormir. Le risque est de s'endormir : si ce n'est pas le but, garde un avant-bras levé ou choisis une position assise."
+     "Sur le dos, bras le long du corps : c'est la position du scan corporel, de la relaxation profonde et de la méditation pour dormir. Le risque est de s'endormir : si ce n'est pas le but, gardez un avant-bras levé ou choisissez une position assise."
     ],
     [
      "Que faire si j'ai mal au dos pendant la méditation ?",
-     "Commence sur une chaise, pieds bien à plat, assis vers l'avant de l'assise pour laisser la colonne se tenir seule. Si une douleur vive apparaît, change de position sans hésiter : une bonne posture de méditation reste confortable."
+     "Commencez sur une chaise, pieds bien à plat, assis vers l'avant de l'assise pour laisser la colonne se tenir seule. Si une douleur vive apparaît, changez de position sans hésiter : une bonne posture de méditation reste confortable."
     ]
    ],
    "en": [
@@ -344,7 +346,7 @@
     "Les 7 points valent pour toutes les positions : chaise, tailleur, seiza ou allongé.",
     "La chaise est la meilleure position de méditation pour un débutant.",
     "Digne et détendu : le dos se redresse, tout le reste se relâche.",
-    "La douleur n'est jamais un progrès — change de position."
+    "La douleur n'est jamais un progrès — changez de position."
    ],
    "en": [
     "The 7 points apply to every position: chair, cross-legged, seiza or lying down.",
@@ -368,7 +370,7 @@
    "p12",
    "p36"
   ],
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "id": "respiration",
@@ -383,7 +385,7 @@
   },
   "title": {
    "fr": "Respiration abdominale et 4 autres techniques pour s’apaiser",
-   "en": "Breathing Exercises for Meditation: 4 Techniques for Calm",
+   "en": "Breathing Exercises for Meditation: Four Simple Techniques to Find Calm",
    "es": "Técnicas de respiración: 5 para meditar y calmarte"
   },
   "desc": {
@@ -393,7 +395,7 @@
   },
   "published": "2026-09-07",
   "intro": {
-   "fr": "La respiration est l'outil le plus direct pour calmer le corps et l'esprit, et le premier appui de toute méditation : toujours disponible, gratuite, efficace en quelques minutes. Respiration abdominale, cohérence cardiaque, respiration carrée, 4-7-8, respiration alternée : cinq techniques de respiration à connaître pour s'apaiser, se concentrer ou s'endormir.",
+   "fr": "La respiration est l'outil le plus direct pour calmer le corps et l'esprit, et le premier appui de toute méditation : toujours disponible, gratuite, utile en quelques minutes. Respiration abdominale, cohérence cardiaque, respiration carrée, 4-7-8, respiration alternée : cinq techniques de respiration à connaître pour s'apaiser, se concentrer ou s'endormir.",
    "en": "Your breath is the most direct tool for calming body and mind: always available, free, and working within minutes. Belly breathing, coherent breathing, box breathing and 4-7-8 — four breathing techniques worth knowing, whether you want to relax, focus or fall asleep.",
    "es": "La respiración consciente es la herramienta más directa para calmar el cuerpo y la mente: siempre disponible, gratis y eficaz en pocos minutos. La respiración abdominal como base y cuatro técnicas de respiración que conviene conocer — coherente, cuadrada, 4-7-8 y alterna — para relajarte, concentrarte o dormir."
   },
@@ -401,7 +403,7 @@
    "fr": [
     [
      "Quelle respiration pour s'endormir ?",
-     "Le 4-7-8 : son expiration longue ralentit naturellement le rythme. Pratique-la allongé, dans le noir, puis enchaîne avec une méditation guidée pour dormir — le duo le plus efficace pour un sommeil profond."
+     "Le 4-7-8 : son expiration longue ralentit naturellement le rythme. Pratiquez-la allongé, dans le noir, puis enchaînez avec une méditation guidée pour dormir — un duo simple pour préparer le sommeil."
     ],
     [
      "Combien de temps pratiquer la cohérence cardiaque ?",
@@ -409,7 +411,7 @@
     ],
     [
      "La respiration carrée, c'est pour qui ?",
-     "Pour retrouver la concentration avant un moment exigeant : ses quatre phases égales occupent l'esprit entièrement. Évite en revanche les rétentions en cas de grossesse ou de difficultés cardiaques ou respiratoires."
+     "Pour retrouver la concentration avant un moment exigeant : ses quatre phases égales occupent l'esprit entièrement. Évitez en revanche les rétentions en cas de grossesse ou de difficultés cardiaques ou respiratoires."
     ],
     [
      "La cohérence cardiaque, c'est quoi ?",
@@ -417,7 +419,7 @@
     ],
     [
      "Respiration et méditation : faut-il contrôler son souffle ?",
-     "Non. Les techniques de respiration servent surtout avant la séance, ou seules, pour calmer le corps en quelques minutes. Pendant la méditation elle-même, tu laisses le souffle aller seul et tu te contentes de l'observer : c'est lui qui sert de point d'appui à l'attention. Si tu remarques que tu le contrôles, relâche — et regarde-le reprendre son rythme."
+     "Non. Les techniques de respiration servent surtout avant la séance, ou seules, pour calmer le corps en quelques minutes. Pendant la méditation elle-même, vous laissez le souffle aller seul et vous vous contentez de l'observer : c'est lui qui sert de point d'appui à l'attention. Si vous remarquez que vous le contrôlez, relâchez — et regardez-le reprendre son rythme."
     ]
    ],
    "en": [
@@ -510,10 +512,11 @@
    "p22",
    "p40"
   ],
-  "modified": "2026-11-28",
+  "modified": "2026-11-29",
   "seo_title": {
    "es": "5 técnicas de respiración para meditar, calmarte y dormir",
-   "fr": "Respiration abdominale et 4 autres techniques de respiration"
+   "fr": "Respiration abdominale et 4 autres techniques de respiration",
+   "en": "Breathing Exercises for Meditation: 4 Techniques for Calm"
   }
  },
  {
@@ -641,7 +644,7 @@
    "p09",
    "p49"
   ],
-  "modified": "2026-11-28",
+  "modified": "2026-11-29",
   "seo_title": {
    "en": "Body Scan Meditation: 5 Steps to Relax, From Feet to Head",
    "es": "Escaneo corporal: la meditación body scan, paso a paso",
@@ -661,7 +664,7 @@
   },
   "title": {
    "fr": "Comment faire le vide dans sa tête ? Gérer ses pensées, pas les arrêter",
-   "en": "Mindfulness for overthinking: no need to clear your mind",
+   "en": "Mindfulness for overthinking: how to stop fighting your thoughts",
    "es": "Cómo poner la mente en blanco: ¿de verdad hace falta?"
   },
   "desc": {
@@ -671,7 +674,7 @@
   },
   "published": "2026-09-21",
   "intro": {
-   "fr": "« Pour méditer, il faut arrêter de penser » est l'idée reçue n° 1 chez les débutants. Bonne nouvelle : remarquer que ton esprit s'échappe n'est pas un échec, c'est l'exercice lui-même. Voici le cycle de l'attention, trois outils concrets face aux pensées parasites, et les cinq obstacles classiques de la méditation.",
+   "fr": "« Pour méditer, il faut arrêter de penser » est l'idée reçue n° 1 chez les débutants. Bonne nouvelle : remarquer que votre esprit s'échappe n'est pas un échec, c'est l'exercice lui-même. Voici le cycle de l'attention, trois outils concrets face aux pensées parasites, et les cinq obstacles classiques de la méditation.",
    "en": "“I think too much to meditate” is the number-one beginner myth. Good news: noticing your mind has wandered isn't failure — it IS the exercise. Here's the attention cycle, three concrete tools for busy thoughts, and the five classic obstacles of meditation.",
    "es": "«Pienso demasiado para meditar» es la idea falsa n.º 1 entre principiantes. Buena noticia: darte cuenta de que tu mente se escapó no es un fracaso — es el ejercicio en sí. Aquí tienes el ciclo de la atención, tres herramientas concretas frente a los pensamientos y los cinco obstáculos clásicos."
   },
@@ -687,19 +690,19 @@
     ],
     [
      "Que faire quand je m'endors en méditant ?",
-     "Médite les yeux mi-clos, assis plutôt qu'allongé, à un autre moment que le soir. La somnolence est l'un des cinq obstacles classiques — elle diminue avec la régularité."
+     "Méditez les yeux mi-clos, assis plutôt qu'allongé, à un autre moment que le soir. La somnolence est l'un des cinq obstacles classiques — elle diminue avec la régularité."
     ],
     [
      "Comment faire le vide dans sa tête ?",
-     "Tu n'as pas à le faire : méditer ne demande pas une tête vide. Remarque la pensée, nomme-la d'un mot, puis reviens au souffle. À force de retours, le flot des pensées ralentit de lui-même."
+     "Vous n'avez pas à le faire : méditer ne demande pas une tête vide. Remarquez la pensée, nommez-la d'un mot, puis revenez au souffle. À force de retours, le flot des pensées ralentit de lui-même."
     ],
     [
      "À quoi penser pendant la méditation ?",
-     "À rien de particulier : tu n'as pas à choisir tes pensées. Pose ton attention sur un point d'ancrage — le souffle, les sons, le corps — et laisse les pensées passer. Quand tu remarques que tu en suis une, reviens à l'ancrage. Méditer, c'est ce retour."
+     "À rien de particulier : vous n'avez pas à choisir vos pensées. Posez votre attention sur un point d'ancrage — le souffle, les sons, le corps — et laissez les pensées passer. Quand vous remarquez que vous en suivez une, revenez à l'ancrage. Méditer, c'est ce retour."
     ],
     [
      "Je n'arrive pas à méditer, je pense trop : que faire ?",
-     "Remarquer que tu penses trop, c'est déjà méditer : c'est l'étape 3 du cycle. Raccourcis la séance à cinq minutes. Tu cherches à arrêter les pensées ? La respiration 4-7-8 ne les coupe pas, mais elle calme le corps, et le mental suit."
+     "Remarquer que vous pensez trop, c'est déjà méditer : c'est l'étape 3 du cycle. Raccourcissez la séance à cinq minutes. Vous cherchez à arrêter les pensées ? La respiration 4-7-8 ne les coupe pas, mais elle calme le corps, et le mental suit."
     ]
    ],
    "en": [
@@ -784,10 +787,11 @@
    "p31",
    "p44"
   ],
-  "modified": "2026-11-28",
+  "modified": "2026-11-29",
   "seo_title": {
    "es": "Cómo poner la mente en blanco: ¿hace falta dejar de pensar?",
-   "fr": "Comment faire le vide dans sa tête sans arrêter ses pensées"
+   "fr": "Comment faire le vide dans sa tête sans arrêter ses pensées",
+   "en": "Mindfulness for overthinking: no need to clear your mind"
   }
  },
  {
@@ -805,7 +809,7 @@
   "title": {
    "fr": "Mindfulness ou pleine conscience : définition et geste clé",
    "en": "What is mindfulness in simple terms, and how do you practice it?",
-   "es": "Mindfulness: qué es y cómo se practica la atención plena"
+   "es": "Mindfulness: qué es y cómo se practica la atención plena, paso a paso"
   },
   "desc": {
    "fr": "Qu’est-ce que la pleine conscience (mindfulness) ? Définition en une phrase, quatre idées reçues et le geste à pratiquer, en méditation comme au quotidien.",
@@ -931,10 +935,11 @@
    "p26",
    "p06"
   ],
-  "modified": "2026-11-28",
+  "modified": "2026-11-29",
   "seo_title": {
    "en": "What is mindfulness? Definition, 4 myths, how to practice it",
-   "fr": "Pleine conscience (mindfulness) : définition en une phrase"
+   "fr": "Pleine conscience (mindfulness) : définition en une phrase",
+   "es": "Mindfulness: qué es y cómo se practica la atención plena"
   }
  },
  {
@@ -1067,7 +1072,7 @@
    "p04",
    "p45"
   ],
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "id": "matin",
@@ -1211,7 +1216,7 @@
    "p35",
    "p14"
   ],
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "id": "programme",
@@ -1226,13 +1231,14 @@
    "es": "programa-de-meditacion-para-principiantes-4-semanas"
   },
   "title": {
-   "fr": "Cours de méditation en ligne gratuit : débuter en 4 semaines",
+   "fr": "Cours de méditation en ligne gratuit : un programme de 4 semaines pour débuter",
    "en": "Meditation course for beginners: a 4-week program",
    "es": "Cómo meditar paso a paso: programa para principiantes"
   },
   "seo_title": {
    "en": "Meditation course for beginners: a free 4-week program",
-   "es": "Cómo meditar paso a paso para principiantes: curso gratis"
+   "es": "Cómo meditar paso a paso para principiantes: curso gratis",
+   "fr": "Cours de méditation en ligne gratuit : débuter en 4 semaines"
   },
   "desc": {
    "fr": "Un cours de méditation en ligne, gratuit et progressif, pour débuter en méditation : 4 semaines, 5 à 15 minutes par jour, et les erreurs à éviter.",
@@ -1255,7 +1261,7 @@
    "p16",
    "p52"
   ],
-  "modified": "2026-11-28",
+  "modified": "2026-11-29",
   "faq": {
    "es": [
     [
@@ -1326,7 +1332,7 @@
    "p08",
    "p27"
   ],
-  "modified": "2026-11-28",
+  "modified": "2026-11-29",
   "faq": {
    "en": [
     [
@@ -1379,15 +1385,15 @@
     ],
     [
      "Quelle technique de méditation pour débutant ?",
-     "Commence par la respiration consciente : cinq à dix minutes par jour, le temps que le geste devienne familier. Ajoute ensuite le scan corporel, puis la marche méditative si rester assis te pèse. Huit des quatorze techniques de méditation de ce guide portent le badge Débutant ; garde Vipassana et zazen pour plus tard, quand quinze minutes d'attention au souffle te seront devenues faciles."
+     "Commencez par la respiration consciente : cinq à dix minutes par jour, le temps que le geste devienne familier. Ajoutez ensuite le scan corporel, puis la marche méditative si rester assis vous pèse. Huit des quatorze techniques de méditation de ce guide portent le badge Débutant ; gardez Vipassana et zazen pour plus tard, quand quinze minutes d'attention au souffle vous seront devenues faciles."
     ],
     [
      "Quel type de méditation choisir ?",
-     "Pars de ton besoin du moment, pas de la technique la plus réputée. Tensions dans le corps : scan corporel. Sommeil : relaxation du soir et respiration 4-7-8. Impossible de rester assis : marche méditative. Autocritique : bienveillance. Émotion forte : RAIN. Le tableau en fin d'article associe treize besoins à une technique et à un niveau."
+     "Partez de votre besoin du moment, pas de la technique la plus réputée. Tensions dans le corps : scan corporel. Sommeil : relaxation du soir et respiration 4-7-8. Impossible de rester assis : marche méditative. Autocritique : bienveillance. Émotion forte : RAIN. Le tableau en fin d'article associe treize besoins à une technique et à un niveau."
     ],
     [
      "Qu'est-ce que la technique d'ancrage 5-4-3-2-1 ?",
-     "Un exercice de pleine conscience qui ramène l'attention au présent par les cinq sens : tu nommes cinq choses que tu vois, quatre que tu entends, trois que tu touches, deux que tu sens et une que tu goûtes. Il se pratique n'importe où, en deux minutes, quand l'esprit s'emballe."
+     "Un exercice de pleine conscience qui ramène l'attention au présent par les cinq sens : vous nommez cinq choses que vous voyez, quatre que vous entendez, trois que vous touchez, deux que vous sentez et une que vous goûtez. Il se pratique n'importe où, en deux minutes, quand l'esprit s'emballe."
     ]
    ]
   },
@@ -1425,12 +1431,14 @@
    "es": "meditacion-caminando"
   },
   "title": {
-   "fr": "Méditation en marchant : la marche méditative, pas à pas",
-   "en": "How to do walking meditation when you can't sit still",
+   "fr": "Méditation en marchant : pratiquer la marche méditative pas à pas",
+   "en": "Walking meditation: how to practice when you can’t sit still",
    "es": "Meditación caminando: meditar sin sentarse"
   },
   "seo_title": {
-   "es": "Meditación caminando paso a paso: 3 formas y el kinhin zen"
+   "es": "Meditación caminando paso a paso: 3 formas y el kinhin zen",
+   "en": "How to do walking meditation when you can't sit still",
+   "fr": "Méditation en marchant : la marche méditative, pas à pas"
   },
   "desc": {
    "fr": "Méditation en marchant, ou marche méditative, idéale quand l’immobilité ne passe pas : les trois phases du pas, le parcours et trois façons de la pratiquer.",
@@ -1532,7 +1540,7 @@
    "p32",
    "p48"
   ],
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "id": "bienveillance",
@@ -1660,7 +1668,7 @@
    "p29",
    "p11"
   ],
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "id": "quotidien",
@@ -1676,11 +1684,12 @@
   "title": {
    "fr": "Méditer tous les jours pour vivre en pleine conscience",
    "en": "Daily meditation: how to make the habit stick",
-   "es": "Mindfulness en la vida cotidiana: tu rutina de meditación"
+   "es": "Mindfulness en la vida cotidiana: cómo crear tu rutina de meditación"
   },
   "seo_title": {
    "en": "Daily Meditation Practice: How to Start and Make It Stick",
-   "fr": "Vivre en pleine conscience : méditer tous les jours en 5 min"
+   "fr": "Vivre en pleine conscience : méditer tous les jours en 5 min",
+   "es": "Mindfulness en la vida cotidiana: tu rutina de meditación"
   },
   "desc": {
    "fr": "Comment méditer tous les jours et vivre en pleine conscience ? 5 minutes par jour et des exercices de pleine conscience au travail, à table, dans le métro.",
@@ -1697,7 +1706,7 @@
    "fr": [
     [
      "Quel est le meilleur moment pour méditer ?",
-     "Celui que tu peux tenir. Le matin fixe l'habitude avant que la journée déborde ; le soir, une méditation guidée pour dormir prépare un sommeil profond. L'important est la régularité, pas l'horaire."
+     "Celui que vous pouvez tenir. Le matin fixe l'habitude avant que la journée déborde ; le soir, une méditation guidée pour dormir prépare un sommeil profond. L'important est la régularité, pas l'horaire."
     ],
     [
      "Combien de temps méditer quand on débute ?",
@@ -1705,15 +1714,15 @@
     ],
     [
      "Comment ne pas abandonner la méditation ?",
-     "Accroche-la à une habitude déjà en place (après le café, avant la douche), garde une trace de tes séances, et autorise les jours à deux minutes. C'est la chaîne qui compte, pas la performance."
+     "Accrochez-la à une habitude déjà en place (après le café, avant la douche), gardez une trace de vos séances, et autorisez les jours à deux minutes. C'est la chaîne qui compte, pas la performance."
     ],
     [
      "Comment pratiquer la méditation au quotidien quand on manque de temps ?",
-     "Glisse-la dans ce que tu fais déjà. Trois respirations avant une réunion, une minute d'écoute dans le métro, un scan après le sport : tout compte. Ces micro-pratiques entraînent la même attention, par petites touches : vivre en pleine conscience, c'est exactement cela."
+     "Glissez-la dans ce que vous faites déjà. Trois respirations avant une réunion, une minute d'écoute dans le métro, un scan après le sport : tout compte. Ces micro-pratiques entraînent la même attention, par petites touches : vivre en pleine conscience, c'est exactement cela."
     ],
     [
      "Pourquoi méditer tous les jours ?",
-     "Parce que l'attention s'entraîne comme un muscle : dix séances de cinq minutes la sollicitent plus souvent qu'une seule séance d'une heure. La répétition rend aussi le geste automatique — tu ne te demandes plus si tu médites, seulement quand. Et c'est en revenant chaque jour que tu remarques les changements : un peu plus de recul, un retour au calme plus rapide."
+     "Parce que l'attention s'entraîne comme un muscle : dix séances de cinq minutes la sollicitent plus souvent qu'une seule séance d'une heure. La répétition rend aussi le geste automatique — vous ne vous demandez plus si vous méditez, seulement quand. Et c'est en revenant chaque jour que vous remarquez les changements : un peu plus de recul, un retour au calme plus rapide."
     ]
    ],
    "en": [
@@ -1755,10 +1764,10 @@
   },
   "takeaways": {
    "fr": [
-    "Même heure, même lieu : l'habitude fait le travail à ta place.",
+    "Même heure, même lieu : l'habitude fait le travail à votre place.",
     "5 minutes terminées valent mieux que 20 abandonnées.",
-    "Accroche la méditation à une habitude existante.",
-    "Les jours difficiles, réduis la durée — ne saute pas la séance.",
+    "Accrochez la méditation à une habitude existante.",
+    "Les jours difficiles, réduisez la durée — ne sautez pas la séance.",
     "La pleine conscience au quotidien se glisse dans les transitions : avant une réunion, à table, dans le métro."
    ],
    "en": [
@@ -1783,7 +1792,7 @@
    "p18",
    "p21"
   ],
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "id": "science",
@@ -1797,8 +1806,8 @@
    "es": "beneficios-de-la-meditacion-segun-la-ciencia"
   },
   "title": {
-   "fr": "Bienfaits de la méditation : ce que dit vraiment la science",
-   "en": "Benefits of meditation: what the science really shows",
+   "fr": "Bienfaits de la méditation : ce que montrent vraiment les études",
+   "en": "Benefits of meditation: what the science actually shows, study by study",
    "es": "Beneficios de la meditación según la ciencia, y sus límites"
   },
   "desc": {
@@ -1828,7 +1837,7 @@
     ],
     [
      "Quels sont les bienfaits de la méditation sur la santé ?",
-     "Les mieux établis touchent au bien-être : un stress perçu en baisse, une attention plus stable, un sommeil de meilleure qualité. D'autres bénéfices souvent cités, comme l'immunité ou le vieillissement cellulaire, reposent sur des études plus fragiles. La méditation reste une pratique de bien-être : elle complète le suivi d'un médecin, elle ne le remplace jamais."
+     "Les mieux établis touchent au bien-être : un stress perçu en baisse, une attention plus stable, un sommeil de meilleure qualité. D'autres bénéfices souvent cités, comme l'immunité ou le vieillissement cellulaire, reposent sur des études plus fragiles. La méditation reste une pratique de bien-être."
     ],
     [
      "Quels sont les bienfaits de la méditation guidée ?",
@@ -1901,9 +1910,11 @@
    "p25",
    "p47"
   ],
-  "modified": "2026-11-28",
+  "modified": "2026-11-29",
   "seo_title": {
-   "es": "5 beneficios de la meditación según la ciencia y sus límites"
+   "es": "5 beneficios de la meditación según la ciencia y sus límites",
+   "en": "Benefits of meditation: what the science really shows",
+   "fr": "Bienfaits de la méditation : ce que dit vraiment la science"
   }
  },
  {

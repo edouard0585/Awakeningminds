@@ -1172,7 +1172,7 @@
     ]
    },
    {
-    "h2": "Qu’est-ce que la peur du jugement ?",
+    "h2": "Qu’est-ce que la peur du jugement et du regard des autres ?",
     "p": [
      "C’est la crainte d’être mal vu : de paraître ridicule, maladroit ou pas à la hauteur. Elle est très répandue. Presque tout le monde l’a sentie un jour, en entrant dans une salle ou en prenant la parole.",
      "Elle se nourrit souvent d’une supposition qui se fait passer pour une certitude. « Il me trouve bizarre » ressemble à une information, alors que c’est une idée. La séance ne cherche pas à te convaincre que personne ne te juge. Elle t’apprend à voir la différence entre ce que tu sais et ce que tu imagines.",
@@ -1221,7 +1221,7 @@
    ]
   ],
   "principal": "peur du jugement",
-  "second": "exercice anti stress",
+  "second": "regard des autres",
   "mots": [
    {
     "mot": "peur du jugement",
@@ -1239,8 +1239,18 @@
     ]
    },
    {
-    "mot": "exercice anti stress",
+    "mot": "regard des autres",
     "role": "second",
+    "volume": "100-1 000",
+    "emplacements": [
+     "title",
+     "texte"
+    ],
+    "note": "29-11 (audit M-09) : second propre à la page (« exercice anti stress » est celui de « comment se calmer rapidement »)"
+   },
+   {
+    "mot": "exercice anti stress",
+    "role": "fort",
     "volume": "100-1 000",
     "emplacements": [
      "desc",

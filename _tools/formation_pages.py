@@ -19,6 +19,10 @@ DEROULE = ["Tout commence par un échange sur vos attentes : taille de l’équi
            "Vous nous décrivez votre équipe et vos contraintes ; nous proposons un format, un rythme et un nombre de séances. Rien n’est imposé : on commence souvent par une séance de découverte, puis l’on décide ensemble d’un éventuel cours de méditation en entreprise."]
 
 
+# 29-11 (audit final M-02) : question commune aux pages des villes — visible partout, balisée (FAQPage) une seule fois, sur la page d'ensemble
+Q_DONNEES = ['Quelles données sont collectées sur les participants ?', 'Aucune. L’application ne demande pas de compte et ne collecte aucune donnée personnelle : les données de pratique restent sur le téléphone de chacun.']
+
+
 def lieux(v):
     if v.get('lieux'): return v['lieux']
     if v.get('local'):
@@ -87,7 +91,7 @@ def build(bb, ap):
         bc = [(t['home'], '/fr/'), ('Formations à la méditation', base), (v['nom'], None)]
         q = [v['faq'],
              [f'Combien coûte une formation à la méditation {v["a"]} ?', f'Chaque proposition est construite sur mesure, selon le format, la durée et le nombre de participants. Pour pratiquer seul, la méditation {v["a"]}, c’est gratuit avec l’application, sans abonnement.'],
-             ['Quelles données sont collectées sur les participants ?', 'Aucune. L’application ne demande pas de compte et ne collecte aucune donnée personnelle : les données de pratique restent sur le téléphone de chacun.']] + [list(x) for x in v.get('faq_plus', [])]
+             Q_DONNEES] + [list(x) for x in v.get('faq_plus', [])]
         autres = [x for x in villes if x['pays'] == v['pays'] and x is not v] + [x for x in villes if x['pays'] != v['pays']]   # 17-10 : toutes les villes (Luxembourg, Genève, Lausanne n'avaient que 1-2 liens entrants)
         liens = ''.join(f'<li><a href="{x["slug"]}.html">{E(x["nom"])}</a></li>' for x in autres)
         liens += f'<li><a href="./">Toutes les villes</a></li><li><a href="../{teams["slug"]}.html">{E(t["teams"])}</a></li>'
@@ -104,7 +108,7 @@ def build(bb, ap):
             {'@type': 'Service', 'name': f'Formation à la méditation {v["a"]}', 'serviceType': 'Formation et ateliers de méditation', 'areaServed': zone,
              'provider': org, 'availableLanguage': 'fr', 'url': bb.BASE + path},
             ap.bc_ld(bb, bc),
-            {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for a, r in q]}]})
+            {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for a, r in q if [a, r] != Q_DONNEES]}]})   # 29-11 (M-02) : balisée sur la page d'ensemble seulement
         ap._write(path, ap.page(bb, 'fr', titre, d, path, {'fr': path}, img, ld, body, h1))
         written.append((path, {'fr': path}))
 
@@ -119,10 +123,11 @@ def build(bb, ap):
     body = (ap.crumbs('fr', bc) + f'<article><h1>{E(hub["h1"])}</h1><p class="lead">{E(hub["intro"])}</p>'
             f'<h2>{E(hub["formats_h2"])}</h2><ul class="ap-list">{formats}</ul>{blocs}'
             f'<h2>Formation à la méditation pour les entreprises</h2><p>Le détail des ateliers, le déroulement et le formulaire de contact se trouvent sur la page '
-            f'<a href="../{teams["slug"]}.html">{E(teams["h1"].split(" :")[0])}</a>.</p>' + ap.cta('fr') + '</article>')
+            f'<a href="../{teams["slug"]}.html">{E(teams["h1"].split(" :")[0])}</a>.</p>' + ap.cta('fr') + ap.faq_html('fr', [Q_DONNEES]) + '</article>')
     ld = ap.ld_tag({'@context': 'https://schema.org', '@graph': [
         {'@type': 'CollectionPage', 'name': hub['h1'], 'description': hub['desc'], 'url': bb.BASE + base, 'inLanguage': 'fr'},
         ap.bc_ld(bb, bc),
+        {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': Q_DONNEES[0], 'acceptedAnswer': {'@type': 'Answer', 'text': Q_DONNEES[1]}}]},
         {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'name': f'Formation méditation {x["a"]}', 'url': f'{bb.BASE}{base}{x["slug"]}.html'} for n, x in enumerate(villes)]}]})
     ap._write(base + 'index.html', ap.page(bb, 'fr', hub['seo'], hub['desc'], base, {'fr': base}, img, ld, body, hub['h1']))
     written.append((base, {'fr': base}))

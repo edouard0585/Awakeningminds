@@ -71,7 +71,7 @@ def lier(page, lang, url_page, cib):
     j = page.find('<section class="afaq">', i)
     j = page.find('</article>', i) if j < 0 else j
     corps = AUTO.sub(r'\1', page[i:j])
-    hrefs = re.findall(r'href="([^"]+)"', corps)
+    hrefs = [h for h in re.findall(r'href="([^"]+)"', corps) if not h.endswith('#extrait')]   # 29-11 : le renvoi d'un extrait (« texte de l'extrait : … ») n'empêche pas le lien du mot-clé
     parts = TAG.split(corps)
     pile, n, faits = [], 0, set()
     for k, p in enumerate(parts):

@@ -408,8 +408,7 @@ def render(ap, bb, lang, num, D, cat, P):
     graph = [{'@type': 'WebPage', '@id': url + '#page', 'name': o['h1'], 'headline': o['h1'], 'description': o['desc'], 'url': url, 'inLanguage': lang,
               'primaryImageOfPage': {'@type': 'ImageObject', 'url': bb.BASE + src, 'caption': img_alt},
               'isPartOf': {'@type': 'WebSite', 'name': 'MeditaDream', 'url': bb.BASE + '/'},
-              'about': {'@type': 'MobileApplication', 'name': 'MeditaDream', 'applicationCategory': 'LifestyleApplication',
-                        'operatingSystem': 'iOS, Android', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}}},
+              'about': {'@id': ap.APP_ID}},   # 29-11 (audit I-01) : l'application est décrite une fois, sur les accueils
              ap.bc_ld(bb, bc),
              {'@type': 'ItemList', 'name': ol['h_seances'].format(t=o['titre_court']), 'numberOfItems': len(sel), 'itemListElement': [
                  {'@type': 'ListItem', 'position': i + 1, 'name': m['title'][lang],
@@ -474,10 +473,11 @@ ANCIENNES = {'fr': {'14': ['evasion-mondes-immersifs']}, 'en': {'05': ['emotiona
 
 
 def renvoi(lang, ancien, nouveau, titre):
-    """page de renvoi à l'ancienne adresse : rafraîchissement immédiat, canonique vers la nouvelle, hors index."""
+    """page de renvoi à l'ancienne adresse : rafraîchissement immédiat et canonique vers la nouvelle (29-11, audit M-05 : sans
+    « noindex », que Google déconseille de mêler à une canonique vers une autre page — modèle des autres pages-relais du site)."""
     url = f'{BASE_SITE}/{lang}/{DIR[lang]}/{nouveau}.html'
-    return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{E(titre)}</title>'
-            f'<link rel="canonical" href="{url}"><meta name="robots" content="noindex">'
+    return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(titre)}</title>'
+            f'<link rel="canonical" href="{url}">'
             f'<meta http-equiv="refresh" content="0; url={nouveau}.html"></head>'
             f'<body><p><a href="{nouveau}.html">{E(titre)}</a></p></body></html>')
 

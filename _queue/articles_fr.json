@@ -111,7 +111,7 @@
     "Sevoz-Couche C., Laborde S. (2022), <em>Heart rate variability and slow-paced breathing: when coherence meets resonance</em>, Neuroscience &amp; Biobehavioral Reviews.",
     "Lehrer P. et al. / HRV biofeedback literature; 2023 methodological review, <em>Methods for Heart Rate Variability Biofeedback: A Systematic Review and Guidelines</em>."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p33",
@@ -175,9 +175,9 @@
     "Sevoz-Couche C., Laborde S. (2022), <em>Heart rate variability and slow-paced breathing: when coherence meets resonance</em>, Neuroscience &amp; Biobehavioral Reviews.",
     "Lehrer P. et al. / literatura sobre biofeedback de VFC; revisión metodológica de 2023, <em>Methods for Heart Rate Variability Biofeedback: A Systematic Review and Guidelines</em>."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 67,
@@ -196,7 +196,7 @@
   },
   "schemas": [
    {
-    "src": "fr/yoga-nidra-bienfaits-sommeil-schema-1-v2.webp",
+    "src": "fr/yoga-nidra-bienfaits-sommeil-schema-1-v3.webp",
     "w": 1376,
     "h": 768,
     "alt": "Schéma des bienfaits du yoga nidra : relaxation profonde, récupération, clarté mentale et sommeil amélioré",
@@ -215,10 +215,6 @@
    [
     "Le yoga nidra équivaut-il à plusieurs heures de sommeil ?",
     "Aucune preuve solide ne permet d’établir une équivalence fixe du type « 30 minutes = 4 heures de sommeil ». Le yoga nidra peut favoriser un repos profond, mais il ne remplace pas les fonctions biologiques du sommeil."
-   ],
-   [
-    "Le yoga nidra peut-il améliorer l’insomnie ?",
-    "Les recherches sont prometteuses mais encore limitées. Des revues récentes rapportent des améliorations dans certaines études, tandis qu’une méta-analyse de 2026 juge la certitude globale des preuves très faible."
    ],
    [
     "Est-ce grave de s’endormir pendant une séance ?",
@@ -266,7 +262,7 @@
      "cap": "What yoga nidra is, its key benefits and how it compares with a nap"
     },
     {
-     "src": "en/yoga-nidra-the-waking-sleep-that-can-feel-diagram-2-v2.webp",
+     "src": "en/yoga-nidra-the-waking-sleep-that-can-feel-diagram-2-v3.webp",
      "w": 1376,
      "h": 768,
      "alt": "Woman lying on a mat in yoga nidra, brain waves, sankalpa lotus, rest and repair and key benefits panels around her",
@@ -278,10 +274,6 @@
     [
      "Is yoga nidra equivalent to several hours of sleep?",
      "No solid evidence supports a fixed equivalence such as “30 minutes = 4 hours of sleep.” Yoga nidra can promote deep rest, but it doesn’t replace the biological functions of sleep."
-    ],
-    [
-     "Can yoga nidra improve insomnia?",
-     "The research is promising but still limited. Recent reviews report improvements in some studies, while a 2026 meta-analysis rates the overall certainty of the evidence as very low."
     ],
     [
      "Is it a problem to fall asleep during a session?",
@@ -305,7 +297,7 @@
     "Dutta A. et al. — <em>Efficacy of Yoga Nidra in Managing Sleep Disorders: A Systematic Review of Randomized Controlled Trials</em>, 2026.",
     "Singh S. et al. — <em>Effect of yoga Nidra (yogic sleep) in sleep disturbances and insomnia: systematic review and metanalysis</em>, <em>Sleep and Breathing</em>, 2026."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p30",
@@ -327,7 +319,7 @@
    },
    "schemas": [
     {
-     "src": "es/yoga-nidra-beneficios-sueno-esquema-1-v2.webp",
+     "src": "es/yoga-nidra-beneficios-sueno-esquema-1-v3.webp",
      "w": 1376,
      "h": 768,
      "alt": "Infografía de yoga nidra con una figura acostada entre nubes y la luna, su definición, beneficios y pasos de la práctica",
@@ -339,10 +331,6 @@
     [
      "¿El yoga nidra equivale a varias horas de sueño?",
      "No hay pruebas sólidas que permitan establecer una equivalencia fija del tipo «30 minutos = 4 horas de sueño». El yoga nidra puede favorecer un descanso profundo, pero no sustituye las funciones biológicas del sueño."
-    ],
-    [
-     "¿Puede el yoga nidra mejorar el insomnio?",
-     "Las investigaciones son prometedoras, pero todavía limitadas. Algunas revisiones recientes recogen mejoras en ciertos estudios, mientras que un metaanálisis de 2026 considera muy baja la certeza global de la evidencia."
     ],
     [
      "¿Pasa algo si me duermo durante una sesión?",
@@ -370,17 +358,17 @@
     "Dutta A. et al. — <em>Efficacy of Yoga Nidra in Managing Sleep Disorders: A Systematic Review of Randomized Controlled Trials</em>, 2026.",
     "Singh S. et al. — <em>Effect of yoga Nidra (yogic sleep) in sleep disturbances and insomnia: systematic review and metanalysis</em>, <em>Sleep and Breathing</em>, 2026."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 32,
   "slug": "chakra-racine-bloque-ancrage",
-  "title": "Symptômes du chakra racine bloqué : 7 signes et 5 exercices d’ancrage",
-  "seo_title": "Symptômes du chakra racine bloqué : 7 signes et 5 exercices",
-  "desc": "Symptômes du chakra racine « bloqué » (Muladhara) : sept signes souvent cités, le lien avec le système nerveux, cinq exercices d’ancrage et une méditation.",
-  "kw": "chakra racine, exercices d’ancrage, chakra racine bloqué symptômes, méditation chakra racine, méditation d’ancrage, chakra racine signification, technique d’ancrage 5-4-3-2-1, débloquer le chakra racine, chakra Muladhara, premier chakra",
+  "title": "Chakra racine bloqué : sept signes souvent cités et cinq exercices d’ancrage",
+  "seo_title": "Chakra racine bloqué : 7 signes et 5 exercices d’ancrage",
+  "desc": "Chakra racine « bloqué » (Muladhara) : sept signes souvent cités, le lien avec le système nerveux, cinq exercices d’ancrage et une méditation.",
+  "kw": "chakra racine, exercices d’ancrage, chakra racine bloqué, méditation chakra racine, méditation d’ancrage, chakra racine signification, technique d’ancrage 5-4-3-2-1, débloquer le chakra racine, chakra Muladhara, premier chakra",
   "group": "energie",
   "photo": {
    "src": "fr/chakra-racine-bloque-ancrage.webp",
@@ -402,7 +390,7 @@
   "faq": [
    [
     "Comment savoir si mon chakra racine est bloqué ?",
-    "Dans les traditions énergétiques, on associe généralement un chakra racine déséquilibré à l’insécurité, l’agitation, la peur, la difficulté à se sentir présent et la déconnexion du corps. Ces signes ne remplacent cependant pas l’avis d’un médecin."
+    "Dans les traditions énergétiques, on associe généralement un chakra racine déséquilibré à l’insécurité, l’agitation, la peur, la difficulté à se sentir présent et la déconnexion du corps. Ces signes restent cependant des repères symboliques, pas un constat sur la santé."
    ],
    [
     "Chakra racine : signification et couleur ?",
@@ -434,7 +422,7 @@
   "published": "2026-10-10",
   "en": {
    "slug": "blocked-root-chakra-signs-grounding",
-   "title": "Blocked Root Chakra: 7 Signs and 5 Grounding Exercises",
+   "title": "Blocked Root Chakra: Seven Common Signs and Five Grounding Exercises",
    "seo_title": "Blocked Root Chakra: 7 Signs and 5 Grounding Exercises",
    "desc": "Learn 7 signs of a blocked root chakra, like feeling unsettled or stuck in your head, plus 5 grounding exercises and a 5-minute root chakra meditation.",
    "kw": "root chakra, grounding exercises, blocked root chakra, root chakra meditation, first chakra, base chakra, what is grounding, 5-4-3-2-1 grounding technique, root chakra meaning, how to unblock root chakra, root chakra exercises, muladhara chakra, grounding chakra",
@@ -465,7 +453,7 @@
    "faq": [
     [
      "How do I know if my root chakra is blocked?",
-     "In energy traditions, an unbalanced root chakra is generally associated with insecurity, restlessness, fear, difficulty feeling present and disconnection from the body. These signs, however, don’t replace a doctor’s advice."
+     "In energy traditions, an unbalanced root chakra is generally associated with insecurity, restlessness, fear, difficulty feeling present and disconnection from the body. These signs, however, don’t replace a health professional’s advice."
     ],
     [
      "What color is associated with the root chakra?",
@@ -493,7 +481,7 @@
     "Judith A. — <em>Eastern Body, Western Mind</em>, a contemporary book that symbolically links chakras, psychology and human development.",
     "Kabat-Zinn J. — <em>Full Catastrophe Living</em>, for practices of body awareness and returning to present sensations."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p42",
@@ -525,7 +513,7 @@
    "faq": [
     [
      "¿Cómo saber si tengo el chakra raíz bloqueado?",
-     "En las tradiciones energéticas, un chakra raíz desequilibrado suele asociarse a la inseguridad, la inquietud, el miedo, la dificultad para sentirse presente y la desconexión del cuerpo. Aun así, estas señales no constituyen un diagnóstico médico."
+     "En las tradiciones energéticas, un chakra raíz desequilibrado suele asociarse a la inseguridad, la inquietud, el miedo, la dificultad para sentirse presente y la desconexión del cuerpo. Aun así, estas señales no dicen nada seguro sobre tu salud."
     ],
     [
      "¿Qué color se asocia al chakra raíz?",
@@ -553,9 +541,9 @@
     "Judith A. — <em>Eastern Body, Western Mind</em>, obra contemporánea que relaciona simbólicamente los chakras, la psicología y el desarrollo humano.",
     "Kabat-Zinn J. — <em>Full Catastrophe Living</em>, para las prácticas de conciencia corporal y de regreso a las sensaciones del presente."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 71,
@@ -603,8 +591,8 @@
     "Observer ses réactions disproportionnées, ses jugements répétitifs, les qualités que l’on envie et les comportements que l’on s’interdit constitue un bon point de départ."
    ],
    [
-    "Le travail de l’ombre est-il une thérapie scientifiquement validée ?",
-    "Le « shadow work » n’est pas une méthode standardisée comparable à une psychothérapie validée. Certaines idées peuvent néanmoins être rapprochées de techniques modernes travaillant sur les schémas, les émotions, l’imagerie et l’auto-observation."
+    "Le travail de l’ombre est-il une pratique scientifiquement reconnue ?",
+    "Le « shadow work » n’est pas une méthode standardisée comparable aux approches validées par la recherche. Certaines idées peuvent néanmoins être rapprochées de techniques modernes travaillant sur les schémas, les émotions, l’imagerie et l’auto-observation."
    ],
    [
     "Faut-il travailler seul sur des traumatismes avec le shadow work ?",
@@ -658,8 +646,8 @@
      "Observing your disproportionate reactions, your recurring judgments, the qualities you envy and the behaviors you forbid yourself is a good starting point. That is how to start shadow work gently, one observation at a time."
     ],
     [
-     "Is Shadow Work a Scientifically Validated Therapy?",
-     "Shadow work is not a standardized method comparable to a validated psychotherapy. Some of its ideas can nonetheless be linked to modern techniques that work with schemas, emotions, imagery and self-observation."
+     "Is Shadow Work a Scientifically Recognized Practice?",
+     "Shadow work is not a standardized method validated by research. Some of its ideas can nonetheless be linked to modern techniques that work with schemas, emotions, imagery and self-observation."
     ],
     [
      "Should You Work on Trauma Alone Through Shadow Work?",
@@ -677,9 +665,9 @@
    "sources": [
     "C. G. Jung — <em>Aion: Researches into the Phenomenology of the Self</em>, a major work for understanding the Jungian concepts of the shadow and individuation.",
     "C. G. Jung — <em>Two Essays on Analytical Psychology</em>, foundational texts on analytical psychology, the ego, the unconscious and individuation.",
-    "Jacob G.A., Arntz A. — contemporary work on schema therapy, an approach that studies emotional and behavioral modes formed from early experiences; experimental research is nonetheless still clarifying the mechanisms specific to these modes."
+    "Jacob G.A., Arntz A. — contemporary work on the schema mode approach, which studies emotional and behavioral modes formed from early experiences; experimental research is nonetheless still clarifying the mechanisms specific to these modes."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p46",
@@ -710,8 +698,8 @@
      "Un buen punto de partida es observar tus reacciones desproporcionadas, tus juicios repetitivos, las cualidades que envidias y los comportamientos que te prohíbes."
     ],
     [
-     "¿El trabajo de sombra es una terapia validada científicamente?",
-     "El «shadow work» no es un método estandarizado comparable a una psicoterapia validada. Aun así, algunas de sus ideas pueden relacionarse con técnicas modernas que trabajan con esquemas, emociones, imaginería y autoobservación."
+     "¿El trabajo de sombra es una práctica reconocida por la ciencia?",
+     "El «shadow work» no es un método estandarizado y validado como algunos enfoques de la psicología. Aun así, algunas de sus ideas pueden relacionarse con técnicas modernas que trabajan con esquemas, emociones, imaginería y autoobservación."
     ],
     [
      "¿Conviene trabajar los traumas en solitario con el shadow work?",
@@ -733,11 +721,11 @@
    "sources": [
     "C. G. Jung — <em>Aion: Researches into the Phenomenology of the Self</em>, obra fundamental para entender los conceptos junguianos de sombra e individuación.",
     "C. G. Jung — <em>Two Essays on Analytical Psychology</em>, textos fundamentales sobre la psicología analítica, el yo, el inconsciente y la individuación.",
-    "Jacob G.A., Arntz A. — trabajos contemporáneos sobre la schema therapy (terapia de esquemas), enfoque que estudia en particular modos emocionales y conductuales formados a partir de experiencias tempranas; no obstante, la investigación experimental sigue precisando los mecanismos propios de estos modos."
+    "Jacob G.A., Arntz A. — trabajos contemporáneos sobre el modelo de los esquemas, enfoque que estudia en particular modos emocionales y conductuales formados a partir de experiencias tempranas; no obstante, la investigación experimental sigue precisando los mecanismos propios de estos modos."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 63,
@@ -756,11 +744,11 @@
   },
   "schemas": [
    {
-    "src": "fr/qu-est-ce-que-la-transe-schema-1.webp",
+    "src": "fr/qu-est-ce-que-la-transe-schema-1-v2.webp",
     "w": 1376,
     "h": 768,
-    "alt": "Quatre cartes colorées devant des montagnes expliquant l'état de transe : état naturel, attention, inconscient, thérapie",
-    "cap": "Qu'est-ce que la transe : un état naturel, focalisé, ouvert et thérapeutique"
+    "alt": "Quatre cartes colorées devant des montagnes expliquant l’état de transe : état naturel, attention, inconscient, hypnose",
+    "cap": "Qu’est-ce que la transe : un état naturel, focalisé et ouvert, utilisé en hypnose"
    },
    {
     "src": "fr/qu-est-ce-que-la-transe-schema-2.webp",
@@ -875,7 +863,7 @@
     "Vanhaudenhuyse A. et al. (2024) — multidisciplinary scoping review of shamanic trance practices and altered states of consciousness.",
     "Bourguignon E. (1973) — <em>Religion, Altered States of Consciousness, and Social Change</em>, Ohio State University Press."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p14",
@@ -941,9 +929,9 @@
     "Revisión de 2026 — <em>The rhythms of trance: Cultural phenomenology and neural mechanisms of music-induced non-ordinary states of consciousness</em>.",
     "Bourguignon E. (1973) — <em>Religion, Altered States of Consciousness, and Social Change</em>, Ohio State University Press."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 98,
@@ -1573,7 +1561,7 @@
     "Huberty J. et al. (2021), <em>Testing a mindfulness meditation mobile app for the treatment of sleep-related symptoms in adults with sleep disturbance</em>, PLOS ONE.",
     "Kabat-Zinn J., <em>Full Catastrophe Living</em>, the program and principles of Mindfulness-Based Stress Reduction."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p48",
@@ -1641,9 +1629,9 @@
     "Huberty J. et al. (2021), <em>Testing a mindfulness meditation mobile app for the treatment of sleep-related symptoms in adults with sleep disturbance</em>, PLOS ONE.",
     "Kabat-Zinn J., <em>Full Catastrophe Living</em>, programa y principios de la Mindfulness-Based Stress Reduction."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 81,
@@ -1696,15 +1684,14 @@
    ],
    [
     "La méditation aide-t-elle à dormir ?",
-    "Elle peut aider certaines personnes à réduire la réactivité aux pensées et au stress, mais elle ne remplace pas les traitements établis de l’insomnie chronique."
+    "Elle peut aider certaines personnes à réduire la réactivité aux pensées et au stress, mais elle ne garantit pas, à elle seule, une bonne nuit."
    ],
    [
     "Que faire si je n’arrive pas à dormir malgré une bonne hygiène du sommeil ?",
-    "Une insomnie persistante mérite une évaluation, notamment pour rechercher des facteurs médicaux ou psychologiques et envisager un accompagnement structuré du sommeil par un professionnel de santé plutôt que de multiplier indéfiniment les astuces de sommeil."
+    "Si le sommeil reste difficile longtemps, parlez-en à un professionnel de santé plutôt que de multiplier indéfiniment les astuces."
    ]
   ],
   "sources": [
-   "Edinger J.D. et al. — recommandations cliniques de l’American Academy of Sleep Medicine sur les traitements comportementaux et psychologiques de l’insomnie chronique.",
    "Scullin M.K. et al. (2018) — étude expérimentale sur l’écriture d’une liste de tâches avant le coucher et la latence d’endormissement.",
    "Walker W.H. et al. — travaux et revues sur les relations entre lumière, rythmes circadiens, mélatonine et sommeil."
   ],
@@ -1751,11 +1738,7 @@
     ],
     [
      "Does meditation help you sleep?",
-     "It can help some people become less reactive to thoughts and stress, but it doesn’t replace established treatments for chronic insomnia."
-    ],
-    [
-     "What should I do if I can’t sleep despite good sleep hygiene?",
-     "Persistent insomnia deserves an assessment, in particular to look for medical or psychological factors and consider structured sleep support from a health professional, rather than endlessly piling up sleep tips."
+     "It can help some people become less reactive to thoughts and stress. It can’t force sleep, but it can make room for it."
     ],
     [
      "How do you wind down before bed without your phone?",
@@ -1767,11 +1750,10 @@
     ]
    ],
    "sources": [
-    "Edinger J.D. et al. — clinical practice guidelines from the American Academy of Sleep Medicine on behavioral and psychological treatments for chronic insomnia.",
     "Scullin M.K. et al. (2018) — experimental study on writing a to-do list before bed and sleep onset latency.",
     "Walker W.H. et al. — research and reviews on the relationships between light, circadian rhythms, melatonin and sleep."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p40",
@@ -1811,11 +1793,11 @@
     ],
     [
      "¿La meditación ayuda a dormir?",
-     "Puede ayudar a algunas personas a reaccionar menos ante los pensamientos y el estrés, pero no sustituye a los tratamientos establecidos para el insomnio crónico."
+     "Puede ayudar a algunas personas a reaccionar menos ante los pensamientos y el estrés, pero no garantiza que duermas bien."
     ],
     [
      "¿Qué hago si no consigo dormir a pesar de tener buena higiene del sueño?",
-     "Un insomnio persistente merece una evaluación, sobre todo para descartar factores médicos o psicológicos y plantearse un acompañamiento estructurado del sueño con un profesional de la salud, en lugar de acumular trucos para dormir de forma indefinida."
+     "Si el sueño sigue siendo difícil durante semanas, habla con un profesional de la salud, en lugar de acumular trucos para dormir de forma indefinida."
     ],
     [
      "¿Sirve un té para dormir mejor?",
@@ -1827,13 +1809,12 @@
     ]
    ],
    "sources": [
-    "Edinger J.D. et al. — recomendaciones clínicas de la American Academy of Sleep Medicine sobre los tratamientos conductuales y psicológicos del insomnio crónico.",
     "Scullin M.K. et al. (2018) — estudio experimental sobre escribir una lista de tareas antes de acostarse y la latencia del sueño.",
     "Walker W.H. et al. — trabajos y revisiones sobre las relaciones entre la luz, los ritmos circadianos, la melatonina y el sueño."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 33,
@@ -1999,7 +1980,7 @@
     ],
     [
      "¿Qué significa tener bloqueado el chakra del corazón?",
-     "En el lenguaje de los chakras, significa que te cuesta dar o recibir afecto de forma equilibrada: te cierras para no sufrir o te entregas sin límites. No es un diagnóstico ni una avería que haya que reparar. Es una imagen para nombrar una dificultad en tus relaciones, y se trabaja con prácticas sencillas de atención, compasión y límites."
+     "En el lenguaje de los chakras, significa que te cuesta dar o recibir afecto de forma equilibrada: te cierras para no sufrir o te entregas sin límites. No es un problema de salud ni una avería que haya que reparar. Es una imagen para nombrar una dificultad en tus relaciones, y se trabaja con prácticas sencillas de atención, compasión y límites."
     ]
    ],
    "sources": [
@@ -2007,9 +1988,9 @@
     "Neff K. — <em>Self-Compassion: The Proven Power of Being Kind to Yourself</em>, sobre la autocompasión.",
     "Salzberg S. — <em>Lovingkindness: The Revolutionary Art of Happiness</em>, obra de referencia contemporánea sobre la meditación de bondad amorosa."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 75,
@@ -2069,7 +2050,7 @@
   "sources": [
    "Farias M. et al. — revue systématique sur les événements indésirables associés aux pratiques méditatives, <em>Acta Psychiatrica Scandinavica</em>, 2020. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/32820538/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
    "Britton W.B. et al. — travaux sur la définition et la mesure des effets secondaires et effets indésirables liés aux programmes de mindfulness. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/35174010/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
-   "Matko K., Van Dam N.T. — revue clinique 2026 sur les effets indésirables potentiels de la méditation et la nécessité d’adapter les interventions. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/41176868/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
+   "Matko K., Van Dam N.T. — revue de 2026 sur les effets indésirables potentiels de la méditation et la nécessité d’adapter les interventions. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/41176868/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
   ],
   "publish_at": "2026-11-11T16:00",
   "published": "2026-11-11",
@@ -2092,7 +2073,7 @@
      "w": 1376,
      "h": 768,
      "alt": "Buddha with tears meditating on a lotus, storm on one side and sun on the other: crying during meditation, bug or feature",
-     "cap": "Crying during meditation: emotional overload or cathartic release and healing"
+     "cap": "Crying during meditation: emotional overload, or a cathartic release that brings relief"
     },
     {
      "src": "en/crying-during-meditation-bug-or-feature-diagram-2.webp",
@@ -2132,9 +2113,9 @@
    "sources": [
     "Farias M. et al. — systematic review of adverse events associated with meditation practices, <em>Acta Psychiatrica Scandinavica</em>, 2020. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/32820538/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
     "Britton W.B. et al. — work on defining and measuring side effects and adverse effects related to mindfulness programs. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/35174010/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
-    "Matko K., Van Dam N.T. — 2026 clinical review of the potential adverse effects of meditation and the need to adapt interventions. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/41176868/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
+    "Matko K., Van Dam N.T. — 2026 review of the potential adverse effects of meditation and the need to adapt interventions. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/41176868/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p29",
@@ -2170,7 +2151,7 @@
     ],
     [
      "¿Cuándo hay que pedir ayuda?",
-     "Si la meditación te provoca con frecuencia pánico, sensación de estar desconectado de ti, revivir un recuerdo doloroso, insomnio o un malestar que altera tu día a día, un profesional cualificado puede ayudarte a adaptar la práctica."
+     "Si la meditación te provoca con frecuencia pánico, sensación de estar desconectado de ti, revivir un recuerdo doloroso, noches en vela o un malestar que altera tu día a día, un profesional cualificado puede ayudarte a adaptar la práctica."
     ],
     [
      "¿Qué es una liberación emocional al meditar?",
@@ -2188,11 +2169,11 @@
    "sources": [
     "Farias M. et al. — revisión sistemática sobre los efectos adversos asociados a las prácticas meditativas, <em>Acta Psychiatrica Scandinavica</em>, 2020. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/32820538/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
     "Britton W.B. et al. — trabajos sobre la definición y la medición de los efectos secundarios y adversos de los programas de mindfulness. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/35174010/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
-    "Matko K., Van Dam N.T. — revisión clínica de 2026 sobre los posibles efectos adversos de la meditación y la necesidad de adaptar las intervenciones. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/41176868/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
+    "Matko K., Van Dam N.T. — revisión de 2026 sobre los posibles efectos adversos de la meditación y la necesidad de adaptar las intervenciones. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/41176868/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 64,
@@ -2320,7 +2301,7 @@
     "Sim S. et al. (2024) — <em>Neural Correlates of Mindfulness Meditation and Hypnosis on Magnetic Resonance Imaging: Similarities and Differences. A Scoping Review</em>.",
     "McGeown W.J. (2016) — research and reviews on the neural mechanisms of hypnosis and meditation; see also <em>Neural Mechanisms of Hypnosis and Meditation</em>."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p25",
@@ -2372,9 +2353,9 @@
     "Sim S. et al. (2024) — <em>Neural correlates of mindfulness meditation and hypnosis on magnetic resonance imaging: similarities and differences. A scoping review</em>.",
     "McGeown W.J. (2016) — trabajos y revisiones sobre los mecanismos neuronales de la hipnosis y la meditación; véase también la revisión <em>Neural mechanisms of hypnosis and meditation</em>."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 100,
@@ -2429,7 +2410,7 @@
   ],
   "sources": [
    "Lyubomirsky S., Sheldon K.M., Schkade D. (2005) — <em>Pursuing Happiness: The Architecture of Sustainable Change</em>, <em>Review of General Psychology</em>. (<a href=\"https://journals.sagepub.com/doi/10.1037/1089-2680.9.2.111\" target=\"_blank\" rel=\"noopener nofollow\">Sage Journals</a>)",
-   "Bolier L. et al. (2013) — <em>Positive Psychology Interventions: A Meta-analysis of Randomized Controlled Studies</em>, méta-analyse des effets sur le bien-être et les symptômes dépressifs. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/23390882/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
+   "Bolier L. et al. (2013) — <em>Positive Psychology Interventions: A Meta-analysis of Randomized Controlled Studies</em>, méta-analyse des effets sur le bien-être et l’humeur. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/23390882/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
    "<em>Mapping the Evidence Base of Positive Psychology Interventions: Effectiveness, Limitations, and Future Directions</em> (2026) — revue systématique couvrant 63 études primaires et 11 méta-analyses. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42293973/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
   ],
   "publish_at": "2026-11-18T16:00",
@@ -2489,10 +2470,10 @@
    ],
    "sources": [
     "Lyubomirsky S., Sheldon K.M., Schkade D. (2005) — <em>Pursuing Happiness: The Architecture of Sustainable Change</em>, <em>Review of General Psychology</em>. (<a href=\"https://journals.sagepub.com/doi/10.1037/1089-2680.9.2.111\" target=\"_blank\" rel=\"noopener nofollow\">Sage Journals</a>)",
-    "Bolier L. et al. (2013) — <em>Positive Psychology Interventions: A Meta-analysis of Randomized Controlled Studies</em>, meta-analysis of effects on well-being and depressive symptoms. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/23390882/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
+    "Bolier L. et al. (2013) — <em>Positive Psychology Interventions: A Meta-analysis of Randomized Controlled Studies</em>, meta-analysis of effects on well-being and mood. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/23390882/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
     "<em>Mapping the Evidence Base of Positive Psychology Interventions: Effectiveness, Limitations, and Future Directions</em> (2026) — systematic review covering 63 primary studies and 11 meta-analyses. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42293973/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p11",
@@ -2562,12 +2543,12 @@
    ],
    "sources": [
     "Lyubomirsky S., Sheldon K.M., Schkade D. (2005) — <em>Pursuing Happiness: The Architecture of Sustainable Change</em>, <em>Review of General Psychology</em>. (<a href=\"https://journals.sagepub.com/doi/10.1037/1089-2680.9.2.111\" target=\"_blank\" rel=\"noopener nofollow\">Sage Journals</a>)",
-    "Bolier L. et al. (2013) — <em>Positive Psychology Interventions: A Meta-analysis of Randomized Controlled Studies</em>, metaanálisis de los efectos sobre el bienestar y los síntomas depresivos. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/23390882/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
+    "Bolier L. et al. (2013) — <em>Positive Psychology Interventions: A Meta-analysis of Randomized Controlled Studies</em>, metaanálisis de los efectos sobre el bienestar y el estado de ánimo. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/23390882/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
     "<em>Mapping the Evidence Base of Positive Psychology Interventions: Effectiveness, Limitations, and Future Directions</em> (2026) — revisión sistemática que abarca 63 estudios primarios y 11 metaanálisis. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42293973/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 69,
@@ -2904,7 +2885,7 @@
  {
   "num": 9,
   "slug": "s-endormir-en-meditant-rester-eveille",
-  "title": "Pourquoi je m’endors pendant la méditation… et comment rester éveillé",
+  "title": "S’endormir pendant la méditation : pourquoi ça arrive, et comment rester éveillé",
   "seo_title": "S’endormir pendant la méditation : comment rester éveillé",
   "desc": "S’endormir pendant la méditation est courant et ne fait pas de vous un mauvais méditant. Pourquoi cela arrive et sept moyens simples de rester éveillé.",
   "kw": "s’endormir en méditant, je dors pendant méditation, sommeil méditation, rester éveillé méditation, somnolence méditation, méditation fatigue, méditation du soir, dette de sommeil, s’endormir pendant la méditation, méditation et sommeil, position de méditation, je m'endors pendant la méditation, rester éveillé pendant la méditation",
@@ -2935,7 +2916,7 @@
   "insert": null,
   "faq": [
    [
-    "Est-ce grave de s’endormir pendant une méditation ?",
+    "Est-ce grave de s’endormir pendant la méditation ?",
     "Non. C’est extrêmement fréquent, surtout lorsque l’on médite fatigué ou allongé."
    ],
    [
@@ -2952,7 +2933,7 @@
    ]
   ],
   "sources": [
-   "Huberty J. et al. (2021), essai randomisé sur application de mindfulness et symptômes liés au sommeil, PLOS ONE.",
+   "Huberty J. et al. (2021), essai randomisé sur une application de mindfulness et ses effets sur le sommeil, PLOS ONE.",
    "Kabat-Zinn J., <em>Full Catastrophe Living</em>.",
    "Britton W.B. et al., travaux sur les mécanismes et états attentionnels associés aux pratiques contemplatives."
   ],
@@ -3015,11 +2996,11 @@
     ]
    ],
    "sources": [
-    "Huberty J. et al. (2021), randomized trial on a mindfulness app and sleep-related symptoms, PLOS ONE.",
+    "Huberty J. et al. (2021), randomized trial on a mindfulness app and sleep, PLOS ONE.",
     "Kabat-Zinn J., <em>Full Catastrophe Living</em>.",
     "Britton W.B. et al., research on the mechanisms and attentional states associated with contemplative practices."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p32",
@@ -3075,12 +3056,13 @@
     ]
    ],
    "sources": [
-    "Huberty J. et al. (2021), ensayo aleatorizado sobre una aplicación de mindfulness y síntomas relacionados con el sueño, PLOS ONE.",
+    "Huberty J. et al. (2021), ensayo aleatorizado sobre una aplicación de mindfulness en adultos que dormían mal, PLOS ONE.",
     "Kabat-Zinn J., <em>Full Catastrophe Living</em>.",
     "Britton W.B. et al., trabajos sobre los mecanismos y los estados atencionales asociados a las prácticas contemplativas."
    ],
-   "modified": "2026-11-28"
-  }
+   "modified": "2026-11-29"
+  },
+  "modified": "2026-11-29"
  },
  {
   "num": 82,
@@ -3130,7 +3112,7 @@
    ],
    [
     "Le rêve lucide est-il mauvais pour le sommeil ?",
-    "Le phénomène lui-même n’est pas nécessairement problématique, mais les techniques utilisant des réveils volontaires peuvent fragmenter le sommeil ; il est donc raisonnable de réduire ou arrêter les inductions si elles entraînent fatigue ou insomnie."
+    "Le phénomène lui-même n’est pas nécessairement problématique, mais les techniques utilisant des réveils volontaires peuvent fragmenter le sommeil ; il est donc raisonnable de réduire ou arrêter les inductions si elles entraînent fatigue ou nuits difficiles."
    ]
   ],
   "sources": [
@@ -3178,7 +3160,7 @@
     ],
     [
      "Is lucid dreaming bad for your sleep?",
-     "The phenomenon itself isn’t necessarily a problem, but techniques that use deliberate awakenings can fragment sleep; it is therefore reasonable to cut back on or stop inductions if they lead to fatigue or insomnia."
+     "The phenomenon itself isn’t necessarily a problem, but techniques that use deliberate awakenings can fragment sleep; it is therefore reasonable to cut back on or stop inductions if they leave you tired or sleeping poorly."
     ],
     [
      "Can anyone learn how to induce a lucid dream?",
@@ -3234,7 +3216,7 @@
     ],
     [
      "¿El sueño lúcido es malo para el descanso?",
-     "El fenómeno en sí no es necesariamente problemático, pero las técnicas que usan despertares voluntarios pueden fragmentar el sueño; por eso es razonable reducir o dejar las inducciones si te causan cansancio o insomnio."
+     "El fenómeno en sí no es necesariamente problemático, pero las técnicas que usan despertares voluntarios pueden fragmentar el sueño; por eso es razonable reducir o dejar las inducciones si te causan cansancio o te quitan el sueño."
     ],
     [
      "¿Cómo tener un sueño lúcido esta misma noche?",
@@ -3369,7 +3351,7 @@
     "Arendt J. — reference work on melatonin, the pineal gland and circadian rhythms; see in particular <em>Melatonin and the Mammalian Pineal Gland</em>.",
     "Kahneman D. — <em>Thinking, Fast and Slow</em>, for the distinction between fast intuitive processing, judgment and cognitive biases."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
   "photos": [
    "p18",
@@ -3437,9 +3419,9 @@
     "Arendt J. — trabajos de referencia sobre la melatonina, la glándula pineal y los ritmos circadianos; véase en particular <em>Melatonin and the Mammalian Pineal Gland</em>.",
     "Kahneman D. — <em>Thinking, Fast and Slow</em>, para la distinción entre el procesamiento intuitivo rápido, el juicio y los sesgos cognitivos."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-29"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 151,
@@ -3643,7 +3625,7 @@
   "sources": [
    "Craske M.G. et al. (2014) — <em>Maximizing Exposure Therapy: An Inhibitory Learning Approach</em>, <em>Behaviour Research and Therapy</em>, article majeur sur les modèles contemporains de l’exposition. (⁠<a href=\"https://pubmed.ncbi.nlm.nih.gov/24864005/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
    "Craske M.G. et al. (2008) — <em>Optimizing Inhibitory Learning During Exposure Therapy</em>, analyse des mécanismes d’apprentissage et des limites d’une lecture exclusivement fondée sur l’habituation. (⁠<a href=\"https://pubmed.ncbi.nlm.nih.gov/18005936/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
-   "Jacoby R.J., Abramowitz J.S. et littérature sur les comportements de sécurité et l’apprentissage inhibiteur dans les thérapies d’exposition, synthétisée notamment dans la revue critique consacrée à ce sujet. (⁠<a href=\"https://pubmed.ncbi.nlm.nih.gov/27475477/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
+   "Jacoby R.J., Abramowitz J.S. et littérature sur les comportements de sécurité et l’apprentissage inhibiteur dans l’exposition progressive, synthétisée notamment dans la revue critique consacrée à ce sujet. (⁠<a href=\"https://pubmed.ncbi.nlm.nih.gov/27475477/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
   ],
   "publish_at": "2026-12-09T16:00",
   "published": null,
@@ -3691,7 +3673,7 @@
    "sources": [
     "Craske M.G. et al. (2014) — <em>Maximizing Exposure Therapy: An Inhibitory Learning Approach</em>, <em>Behaviour Research and Therapy</em>, a major paper on contemporary models of exposure. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/24864005/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
     "Craske M.G. et al. (2008) — <em>Optimizing Inhibitory Learning During Exposure Therapy</em>, an analysis of learning mechanisms and of the limits of an account based solely on habituation. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/18005936/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
-    "Jacoby R.J., Abramowitz J.S. and the literature on safety behaviors and inhibitory learning in exposure therapy, summarized in particular in the critical review devoted to this topic. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/27475477/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
+    "Jacoby R.J., Abramowitz J.S. and the literature on safety behaviors and inhibitory learning during exposure, summarized in particular in the critical review devoted to this topic. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/27475477/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
    ],
    "modified": "2026-11-28"
   },
@@ -3747,7 +3729,7 @@
    "sources": [
     "Craske M.G. et al. (2014) — <em>Maximizing Exposure Therapy: An Inhibitory Learning Approach</em>, <em>Behaviour Research and Therapy</em>, artículo clave sobre los modelos actuales de la exposición. (⁠<a href=\"https://pubmed.ncbi.nlm.nih.gov/24864005/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
     "Craske M.G. et al. (2008) — <em>Optimizing Inhibitory Learning During Exposure Therapy</em>, análisis de los mecanismos de aprendizaje y de los límites de una lectura basada exclusivamente en la habituación. (⁠<a href=\"https://pubmed.ncbi.nlm.nih.gov/18005936/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
-    "Jacoby R.J., Abramowitz J.S. y literatura sobre las conductas de seguridad y el aprendizaje inhibitorio en las terapias de exposición, sintetizada sobre todo en la revisión crítica dedicada a este tema. (⁠<a href=\"https://pubmed.ncbi.nlm.nih.gov/27475477/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
+    "Jacoby R.J., Abramowitz J.S. y literatura sobre las conductas de seguridad y el aprendizaje inhibitorio en los métodos de exposición, sintetizada sobre todo en la revisión crítica dedicada a este tema. (⁠<a href=\"https://pubmed.ncbi.nlm.nih.gov/27475477/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
    ],
    "modified": "2026-11-28"
   },
@@ -4316,18 +4298,13 @@
     "Non. Pour une méditation de sommeil, s’endormir avant la fin constitue plutôt un excellent résultat."
    ],
    [
-    "La méditation du soir suffit-elle en cas d’insomnie ?",
-    "Pas toujours. Elle peut aider certaines personnes, mais une insomnie qui dure depuis des mois mérite souvent une aide plus structurée, auprès d’un professionnel de santé."
-   ],
-   [
     "Faut-il utiliser des écouteurs pour dormir ?",
     "Ce n’est pas indispensable ; certaines personnes préfèrent un haut-parleur à faible volume pour éviter l’inconfort ou les contraintes d’écouteurs pendant la nuit."
    ]
   ],
   "sources": [
    "Rusch H.L. et al. — revue systématique et méta-analyse sur les interventions de mindfulness et la qualité du sommeil.",
-   "Ong J.C., Moore C. — travaux sur les approches mindfulness de l’insomnie et leurs mécanismes potentiels.",
-   "Edinger J.D. et al. — recommandations de pratique clinique sur les interventions comportementales et psychologiques de l’insomnie chronique."
+   "Ong J.C., Moore C. — travaux sur les approches de pleine conscience chez les personnes qui dorment mal et leurs mécanismes potentiels."
   ],
   "publish_at": "2027-03-31T16:00",
   "published": null,
@@ -4335,7 +4312,7 @@
    "slug": "evening-meditation-for-sleep",
    "title": "Falling Asleep to a Voice: Why Evening Meditation for Sleep Works So Well",
    "seo_title": "Evening Meditation for Sleep: Why a Guided Voice Works",
-   "desc": "Why a soothing guided meditation voice can quiet racing thoughts, what makes a good evening meditation for sleep, and when insomnia needs more than audio.",
+   "desc": "Why a soothing guided meditation voice can quiet racing thoughts, what makes a good evening meditation for sleep, and when poor sleep needs more than audio.",
    "kw": "evening meditation for sleep, guided meditation voice, guided meditation for sleep, guided meditation for sleep and relaxation, mindful meditation for sleep, guided imagery for sleep, falling asleep to someone's voice, body scan for sleep, guided meditation to fall asleep, sleep meditation, yoga nidra for sleep",
    "photo": {
     "src": "en/evening-meditation-why-falling-asleep-to-a-voice.webp",
@@ -4371,8 +4348,8 @@
      "No. For a sleep meditation, falling asleep before the end is actually an excellent result."
     ],
     [
-     "Is evening meditation enough for insomnia?",
-     "Not always. It can help some people, but insomnia that has lasted for months often calls for more structured help from a health professional."
+     "Is evening meditation enough if you sleep poorly?",
+     "Not always. It can help some people, but sleep that has stayed difficult for months often calls for more structured help from a health professional."
     ],
     [
      "Should you use earphones to sleep?",
@@ -4385,8 +4362,7 @@
    ],
    "sources": [
     "Rusch H.L. et al. — systematic review and meta-analysis on mindfulness interventions and sleep quality.",
-    "Ong J.C., Moore C. — research on mindfulness approaches to insomnia and their potential mechanisms.",
-    "Edinger J.D. et al. — clinical practice guidelines on behavioral and psychological treatments for chronic insomnia."
+    "Ong J.C., Moore C. — research on mindfulness approaches to poor sleep and their potential mechanisms."
    ],
    "modified": "2026-11-28"
   },
@@ -4431,8 +4407,8 @@
      "No hay una que sirva a todo el mundo. Suele funcionar mejor la que combina una voz estable y cálida, frases cada vez más espaciadas, un recorrido sencillo por el cuerpo y un final que te deja dormirte sin pedirte que abras los ojos. Prueba cada una varias noches seguidas antes de juzgarla: la familiaridad también ayuda."
     ],
     [
-     "¿Basta con la meditación nocturna si tienes insomnio?",
-     "Puede ayudar a algunas personas, pero un insomnio que dura desde hace meses suele requerir una ayuda más estructurada, con un profesional de la salud."
+     "¿Basta con la meditación nocturna si duermes mal?",
+     "Puede ayudar a algunas personas, pero no lo resuelve todo, sobre todo si duermes mal desde hace meses."
     ],
     [
      "¿Hace falta usar auriculares para dormir?",
@@ -4441,8 +4417,7 @@
    ],
    "sources": [
     "Rusch H.L. et al. — revisión sistemática y metaanálisis sobre las intervenciones de mindfulness y la calidad del sueño.",
-    "Ong J.C., Moore C. — trabajos sobre los enfoques de mindfulness para el insomnio y sus posibles mecanismos.",
-    "Edinger J.D. et al. — guías de práctica clínica sobre las intervenciones conductuales y psicológicas para el insomnio crónico."
+    "Ong J.C., Moore C. — trabajos sobre el mindfulness aplicado al sueño y sus posibles mecanismos."
    ],
    "modified": "2026-11-28"
   },
@@ -4680,10 +4655,6 @@
     "La pratique elle-même consiste à méditer et à noter ce qui vient. Le risque tient à l’usage : prendre une impression pour une certitude, ou laisser une consultation trancher une question de santé, d’argent ou de couple. Gardez la règle de cet article : séparer ce que vous percevez de ce que vous en concluez. Et arrêtez si l’exercice vous angoisse."
    ],
    [
-    "Peut-on prendre une décision médicale grâce aux annales ?",
-    "Non. Une pratique spirituelle ne doit pas remplacer une évaluation médicale, psychologique, juridique ou financière appropriée."
-   ],
-   [
     "La mémoire akashique, c’est quoi ?",
     "C’est un autre nom des annales akashiques. L’idée vient de la théosophie : une mémoire de l’univers où tout resterait inscrit. Elle relève de la croyance spirituelle, pas d’un fait établi."
    ]
@@ -4743,8 +4714,8 @@
      "No special place is needed. To access your Akashic Records in a simple, personal way, choose a quiet room and fifteen undisturbed minutes. Sit down, breathe slowly, say your opening phrase, then ask one open question about yourself. Write down what comes, even if it is nothing, and close with a short phrase before returning to your day."
     ],
     [
-     "Can You Make a Medical Decision Based on the Akashic Records?",
-     "No. A spiritual practice should not replace appropriate medical, psychological, legal, or financial assessment."
+     "Can You Make a Health Decision Based on the Akashic Records?",
+     "No. A spiritual practice should not replace the advice of a health, legal, or financial professional."
     ],
     [
      "Are the Akashic Records for beginners too?",
@@ -4799,8 +4770,8 @@
      "Autores contemporáneos como Linda Howe proponen métodos personales que utilizan oración, meditación y preguntas estructuradas."
     ],
     [
-     "¿Se puede tomar una decisión médica basándose en los registros?",
-     "No. Una práctica espiritual no debe sustituir una evaluación médica, psicológica, jurídica o financiera adecuada."
+     "¿Se puede tomar una decisión de salud basándose en los registros?",
+     "No. Una práctica espiritual no debe sustituir el consejo de un profesional, ya sea de la salud, del derecho o de las finanzas."
     ],
     [
      "Registros akáshicos: ¿cómo se hace una consulta?",
@@ -5209,7 +5180,7 @@
   "sources": [
    "Klass D., Silverman P.R., Nickman S.L. — <em>Continuing Bonds: New Understandings of Grief</em>, ouvrage majeur ayant contribué à renouveler la compréhension du maintien des liens avec les personnes décédées.",
    "Black J. et al. — études qualitatives sur les dreams of the deceased et leur rôle subjectif dans le deuil.",
-   "Kübler-Ross E., Kessler D. — ouvrages de référence historique et clinique sur l’expérience du deuil, à compléter par les modèles contemporains qui insistent davantage sur la diversité des trajectoires de deuil."
+   "Kübler-Ross E., Kessler D. — ouvrages de référence historique sur l’expérience du deuil, à compléter par les modèles contemporains qui insistent davantage sur la diversité des trajectoires de deuil."
   ],
   "publish_at": "2027-01-09T11:00",
   "published": null,
@@ -5264,7 +5235,7 @@
    "sources": [
     "Klass D., Silverman P.R., Nickman S.L. — <em>Continuing Bonds: New Understandings of Grief</em>, a major work that helped renew our understanding of maintaining bonds with people who have died.",
     "Black J. et al. — qualitative studies on dreams of the deceased and their subjective role in grief.",
-    "Kübler-Ross E., Kessler D. — historical and clinical reference works on the experience of grief, to be complemented by contemporary models that place more emphasis on the diversity of grief trajectories."
+    "Kübler-Ross E., Kessler D. — historical reference works on the experience of grief, to be complemented by contemporary models that place more emphasis on the diversity of grief trajectories."
    ],
    "modified": "2026-11-28"
   },
@@ -5328,7 +5299,7 @@
    "sources": [
     "Klass D., Silverman P.R., Nickman S.L. — <em>Continuing Bonds: New Understandings of Grief</em>, obra fundamental que contribuyó a renovar la comprensión del mantenimiento de los vínculos con las personas fallecidas.",
     "Black J. et al. — estudios cualitativos sobre los dreams of the deceased y su papel subjetivo en el duelo.",
-    "Kübler-Ross E., Kessler D. — obras de referencia histórica y clínica sobre la experiencia del duelo, que conviene completar con los modelos contemporáneos, más atentos a la diversidad de trayectorias de duelo."
+    "Kübler-Ross E., Kessler D. — obras de referencia histórica sobre la experiencia del duelo, que conviene completar con los modelos contemporáneos, más atentos a la diversidad de trayectorias de duelo."
    ],
    "modified": "2026-11-28"
   },
@@ -5529,7 +5500,7 @@
     "Les classifications varient, mais voyage chamanique, possession et extase constituent trois grandes familles descriptives souvent discutées en anthropologie."
    ],
    [
-    "La possession spirituelle est-elle forcément une maladie mentale ?",
+    "La possession spirituelle est-elle forcément un problème de santé mentale ?",
     "Non. Le contexte culturel, le caractère volontaire, la souffrance et les conséquences fonctionnelles sont essentiels pour distinguer une pratique ritualisée d’un problème de santé."
    ],
    [
@@ -5621,7 +5592,7 @@
      "Las clasificaciones varían, pero el viaje chamánico, la posesión y el éxtasis son tres grandes familias descriptivas que se discuten a menudo en antropología."
     ],
     [
-     "¿La posesión espiritual es necesariamente una enfermedad mental?",
+     "¿La posesión espiritual es necesariamente un problema de salud?",
      "No. El contexto cultural, el carácter voluntario, el sufrimiento y las consecuencias en el funcionamiento son esenciales para distinguir una práctica ritualizada de un problema de salud."
     ],
     [
@@ -6571,7 +6542,7 @@
   "sources": [
    "Jung C.G. — <em>Dreams</em> et autres écrits sur l’interprétation, l’amplification et la fonction psychologique des rêves.",
    "Freud S. — <em>L’Interprétation du rêve</em>, ouvrage historique majeur dans l’histoire de la psychologie du rêve.",
-   "Krakow B. et al. — travaux sur l’Imagery Rehearsal Therapy pour les cauchemars récurrents et les troubles du sommeil associés."
+   "Krakow B. et al. — travaux sur l’Imagery Rehearsal Therapy pour les cauchemars récurrents et le sommeil perturbé qui les accompagne."
   ],
   "publish_at": "2027-02-06T11:00",
   "published": null,
@@ -6620,7 +6591,7 @@
     ],
     [
      "What should you do about a recurring nightmare?",
-     "Writing it down, identifying its script and considering a structured technique such as Imagery Rehearsal Therapy can be helpful; frequent and very distressing nightmares may also warrant professional support."
+     "Writing it down, identifying its script and rehearsing a new ending while awake can be helpful; frequent and very distressing nightmares may also warrant professional support."
     ],
     [
      "Why do I keep having the same dream?",
@@ -6630,7 +6601,7 @@
    "sources": [
     "Jung C.G. — <em>Dreams</em> and other writings on the interpretation, amplification and psychological function of dreams.",
     "Freud S. — <em>The Interpretation of Dreams</em>, a major historical work in the history of dream psychology.",
-    "Krakow B. et al. — research on Imagery Rehearsal Therapy for recurring nightmares and associated sleep disorders."
+    "Krakow B. et al. — research on rewriting and rehearsing recurring nightmares (imagery rehearsal) and on the sleep problems that often come with them."
    ],
    "modified": "2026-11-28"
   },
@@ -6678,7 +6649,7 @@
    "sources": [
     "Jung C.G. — <em>Dreams</em> y otros escritos sobre la interpretación, la amplificación y la función psicológica de los sueños.",
     "Freud S. — <em>L’Interprétation du rêve</em>, obra histórica fundamental en la historia de la psicología del sueño.",
-    "Krakow B. et al. — trabajos sobre la Imagery Rehearsal Therapy para las pesadillas recurrentes y los trastornos del sueño asociados."
+    "Krakow B. et al. — trabajos sobre el ensayo en imaginación (imagery rehearsal) para las pesadillas recurrentes y el sueño perturbado que las acompaña."
    ],
    "modified": "2026-11-28"
   },
@@ -6724,7 +6695,7 @@
    ],
    [
     "Le qi gong a-t-il des bienfaits étudiés scientifiquement ?",
-    "Différents essais et revues ont étudié le qigong pour la douleur, l’équilibre, le bien-être et d’autres critères. Les résultats varient selon les indications et la qualité des études ; une méta-analyse récente sur le mal de dos persistant a par exemple trouvé une amélioration de la douleur par rapport à certains groupes contrôles, avec une grande diversité des protocoles. (PubMed)"
+    "Différents essais et revues ont étudié le qigong pour la douleur, l’équilibre, le bien-être et d’autres critères. Les résultats varient selon le critère étudié et la qualité des études ; une méta-analyse récente sur le mal de dos persistant a par exemple trouvé une amélioration de la douleur par rapport à certains groupes contrôles, avec une grande diversité des protocoles. (PubMed)"
    ],
    [
     "Qi gong du matin ou du soir : que choisir quand on est débutant ?",
@@ -6732,7 +6703,7 @@
    ],
    [
     "Ce qi gong débutant convient-il à un senior, et peut-on le faire assis ?",
-    "Oui : c’est un qi gong débutant adapté aux seniors. Les mouvements sont lents, sans saut ni passage au sol, et l’amplitude se règle à volonté. Pour un qi gong assis, installez-vous au bord d’une chaise stable, les pieds à plat : les mouvements 1, 2, 3 et 5 se font tels quels, et pour le quatrième il suffit de tourner doucement le buste. En cas de douleur ou de vertige, demandez l’avis de votre médecin."
+    "Oui : c’est un qi gong débutant adapté aux seniors. Les mouvements sont lents, sans saut ni passage au sol, et l’amplitude se règle à volonté. Pour un qi gong assis, installez-vous au bord d’une chaise stable, les pieds à plat : les mouvements 1, 2, 3 et 5 se font tels quels, et pour le quatrième il suffit de tourner doucement le buste. En cas de douleur ou de vertige, demandez l’avis d’un professionnel de santé."
    ],
    [
     "Faut-il prendre un cours de qi gong quand on est débutant ?",
@@ -6742,7 +6713,7 @@
   "sources": [
    "Cohen K.S. — <em>The Way of Qigong: The Art and Science of Chinese Energy Healing</em>, ouvrage de référence sur l’histoire et les pratiques de qigong.",
    "Treves I.N. et al. (2025) — méta-analyse sur mindfulness et interoception, <em>Scientific Reports</em>. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/40502790/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
-   "Méta-analyse 2025 de 16 essais randomisés sur le qigong et la lombalgie chronique non spécifique. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/39994723/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
+   "Méta-analyse 2025 de 16 essais randomisés sur le qigong et le mal de dos persistant sans cause identifiée. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/39994723/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)"
   ],
   "publish_at": "2026-11-07T11:00",
   "published": "2026-11-07",
@@ -6858,7 +6829,7 @@
    ],
    "modified": "2026-11-28"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-29"
  },
  {
   "num": 105,
@@ -7382,7 +7353,7 @@
   "faq": [
    [
     "Peut-on rester hypnotisé pour toujours ?",
-    "Les études sur l’hypnose ne soutiennent pas l’idée d’une personne définitivement enfermée dans un état hypnotique. L’hypnose est utilisée dans de nombreux contextes médicaux étudiés."
+    "Les études sur l’hypnose ne soutiennent pas l’idée d’une personne définitivement enfermée dans un état hypnotique. L’hypnose a d’ailleurs été étudiée chez des milliers de personnes."
    ],
    [
     "Pourquoi puis-je me sentir étrange après une séance ?",
@@ -7430,7 +7401,7 @@
    "faq": [
     [
      "Can you stay hypnotized forever?",
-     "Studies on hypnosis don’t support the idea of someone being permanently locked in a hypnotic state. Hypnosis is used in many medical settings that have been studied."
+     "Studies on hypnosis don’t support the idea of someone being permanently locked in a hypnotic state. Hypnosis has been studied with thousands of people in supervised settings."
     ],
     [
      "Why might I feel strange after a session?",
@@ -7477,7 +7448,7 @@
    "title": "Peligros de la hipnosis y del trance: ¿puedes quedarte atrapado? Mitos, realidades y señales de alarma",
    "seo_title": "Peligros de la hipnosis: mitos, realidades y qué hacer",
    "desc": "Peligros de la hipnosis, mitos y realidades: ¿puedes quedarte atrapado en un trance? Señales de alarma y cómo salir de un trance si sigues «en otra parte».",
-   "kw": "peligros de la hipnosis, hipnosis mitos y realidades, es real la hipnosis, en qué consiste la hipnosis, riesgos de la hipnosis, es peligroso entrar en trance, cómo salir de un trance, trance hipnótico, quedarse hipnotizado, quedarse atrapado en un trance, hipnosis clínica, autohipnosis, diferencia entre hipnosis y meditación, estados alterados de conciencia",
+   "kw": "peligros de la hipnosis, hipnosis mitos y realidades, es real la hipnosis, en qué consiste la hipnosis, riesgos de la hipnosis, es peligroso entrar en trance, cómo salir de un trance, trance hipnótico, quedarse hipnotizado, quedarse atrapado en un trance, autohipnosis, diferencia entre hipnosis y meditación, estados alterados de conciencia",
    "photo": {
     "src": "es/quedarse-atrapado-en-trance-hipnosis.webp",
     "src_s": "es/quedarse-atrapado-en-trance-hipnosis-640.webp",
@@ -7506,7 +7477,7 @@
     ],
     [
      "¿Se puede quedar uno hipnotizado para siempre?",
-     "Los estudios sobre la hipnosis no respaldan la idea de que una persona pueda quedarse encerrada para siempre en un estado hipnótico. La hipnosis se utiliza en muchos contextos médicos que han sido estudiados."
+     "Los estudios sobre la hipnosis no respaldan la idea de que una persona pueda quedarse encerrada para siempre en un estado hipnótico. La hipnosis se utiliza en muchos contextos reales que han sido estudiados."
     ],
     [
      "¿Por qué puedo sentirme raro después de una sesión?",
@@ -7583,8 +7554,7 @@
   ],
   "sources": [
    "Sharpless B.A., Barber J.P. — travaux et revues épidémiologiques sur la sleep paralysis, sa fréquence et ses facteurs associés.",
-   "Jalal B., Hinton D.E. — recherches sur les mécanismes neuropsychologiques et les interprétations culturelles de la paralysie du sommeil.",
-   "American Academy of Sleep Medicine — références cliniques concernant les parasomnies, la narcolepsie et les phénomènes de transition veille-sommeil."
+   "Jalal B., Hinton D.E. — recherches sur les mécanismes neuropsychologiques et les interprétations culturelles de la paralysie du sommeil."
   ],
   "publish_at": "2027-02-27T11:00",
   "published": null,
@@ -7593,7 +7563,7 @@
    "title": "What Is Sleep Paralysis? Why Nothing Is Really Holding You Down",
    "seo_title": "What Is Sleep Paralysis? Causes and How to Get Out of It",
    "desc": "Sleep paralysis explained: why you wake up unable to move, why the demon feels so real, what causes it and how to get out of sleep paralysis calmly.",
-   "kw": "what is sleep paralysis, how to get out of sleep paralysis, sleep paralysis, sleep paralysis demon, what causes sleep paralysis, how to prevent sleep paralysis, is sleep paralysis dangerous, sleep paralysis meaning, what to do during sleep paralysis, sleep paralysis shadow figure, sleep paralysis and REM sleep, anxiety and sleep paralysis, alien sleep paralysis, sleep paralysis and OBE, sleep paralysis and narcolepsy",
+   "kw": "what is sleep paralysis, how to get out of sleep paralysis, sleep paralysis, sleep paralysis demon, what causes sleep paralysis, how to prevent sleep paralysis, is sleep paralysis dangerous, sleep paralysis meaning, what to do during sleep paralysis, sleep paralysis shadow figure, sleep paralysis and REM sleep, anxiety and sleep paralysis, alien sleep paralysis, sleep paralysis and OBE",
    "photo": {
     "src": "en/sleep-paralysis-causes-what-to-do.webp",
     "src_s": "en/sleep-paralysis-causes-what-to-do-640.webp",
@@ -7632,7 +7602,7 @@
      "There is no guaranteed method, but recognizing the episode, reducing the struggle and trying to make a small movement rather than moving the whole body can help some people stay calmer until it resolves."
     ],
     [
-     "Should I See a Doctor?",
+     "Should I Talk to a Health Professional?",
      "Yes, if the episodes are frequent, very disabling or associated with significant daytime sleepiness or other signs of a sleep problem."
     ],
     [
@@ -7642,8 +7612,7 @@
    ],
    "sources": [
     "Sharpless B.A., Barber J.P. — epidemiological studies and reviews on sleep paralysis, its frequency and associated factors.",
-    "Jalal B., Hinton D.E. — research on the neuropsychological mechanisms and cultural interpretations of sleep paralysis.",
-    "American Academy of Sleep Medicine — clinical references on parasomnias, narcolepsy and sleep-wake transition phenomena."
+    "Jalal B., Hinton D.E. — research on the neuropsychological mechanisms and cultural interpretations of sleep paralysis."
    ],
    "modified": "2026-11-28"
   },
@@ -7688,7 +7657,7 @@
      "No hay ningún método garantizado, pero reconocer el episodio, dejar de luchar e intentar hacer un movimiento pequeño en lugar de mover todo el cuerpo puede ayudar a algunas personas a mantener la calma hasta que pase."
     ],
     [
-     "¿Debo consultar a un médico?",
+     "¿Debo hablarlo con un profesional de la salud?",
      "Sí, si los episodios son frecuentes, muy limitantes o van acompañados de una somnolencia diurna importante o de otras señales que hagan pensar en un problema de sueño."
     ],
     [
@@ -7706,8 +7675,7 @@
    ],
    "sources": [
     "Sharpless B.A., Barber J.P. — trabajos y revisiones epidemiológicas sobre la sleep paralysis, su frecuencia y sus factores asociados.",
-    "Jalal B., Hinton D.E. — investigaciones sobre los mecanismos neuropsicológicos y las interpretaciones culturales de la parálisis del sueño.",
-    "American Academy of Sleep Medicine — referencias clínicas sobre las parasomnias, la narcolepsia y los fenómenos de transición entre la vigilia y el sueño."
+    "Jalal B., Hinton D.E. — investigaciones sobre los mecanismos neuropsicológicos y las interpretaciones culturales de la parálisis del sueño."
    ],
    "modified": "2026-11-28"
   },
@@ -8268,7 +8236,7 @@
     ],
     [
      "What is cognitive defusion?",
-     "It is a technique used notably in ACT that helps you treat a thought as a mental event rather than as a fact or an automatic instruction."
+     "It is a technique from contemporary psychology that helps you treat a thought as a mental event rather than as a fact or an automatic instruction."
     ],
     [
      "What is the inner critic?",
@@ -8278,7 +8246,7 @@
    "sources": [
     "Neff K. — <em>Self-Compassion: The Proven Power of Being Kind to Yourself</em>, a key book on self-compassion.",
     "Wakelin K.E., Perman G., Simonds L.M. (2022) — systematic review and meta-analysis of 20 randomized trials on self-compassion interventions and self-criticism.",
-    "Vidal J., Soldevilla J.M., and studies pooled in the meta-analysis on Compassion Focused Therapy, showing reductions in self-criticism and increases in self-reassurance."
+    "Vidal J., Soldevilla J.M., and studies pooled in the meta-analysis on compassion-focused approaches, showing reductions in self-criticism and increases in self-reassurance."
    ],
    "modified": "2026-11-28"
   },
@@ -8873,7 +8841,7 @@
    ],
    [
     "Une sortie de corps est-elle dangereuse ?",
-    "L’expérience elle-même n’est pas nécessairement dangereuse. En revanche, si elle s’accompagne de confusion persistante, malaises inexpliqués ou forte détresse, une consultation médicale est appropriée."
+    "L’expérience elle-même n’est pas nécessairement dangereuse. En revanche, si elle s’accompagne de confusion persistante, malaises inexpliqués ou forte détresse, elle mérite d’être prise au sérieux."
    ],
    [
     "Voyage astral involontaire : pourquoi cela arrive-t-il ?",
@@ -9044,13 +9012,12 @@
    ],
    [
     "Le sursaut hypnique est-il dangereux ?",
-    "En général, non. Ce sursaut, aussi appelé secousse hypnique, est une contraction brève et involontaire des muscles, souvent accompagnée d’une sensation de tomber en s’endormant. Il est très fréquent. La fatigue, la caféine ou une soirée agitée semblent le favoriser. S’il revient chaque nuit et vous empêche de dormir, parlez-en à un médecin."
+    "En général, non. Ce sursaut, aussi appelé secousse hypnique, est une contraction brève et involontaire des muscles, souvent accompagnée d’une sensation de tomber en s’endormant. Il est très fréquent. La fatigue, la caféine ou une soirée agitée semblent le favoriser. S’il revient chaque nuit et vous empêche de dormir, il mérite plus d’attention."
    ]
   ],
   "sources": [
    "Siclari F. et al. — recherches neuroscientifiques sur l’endormissement, le rêve et les corrélats cérébraux de l’expérience consciente pendant le sommeil.",
-   "Lacaux C. et al. — travaux expérimentaux sur le stade N1 du sommeil et l’émergence d’insights créatifs à la frontière entre veille et sommeil.",
-   "American Academy of Sleep Medicine — références cliniques sur les hallucinations hypnagogiques/hypnopompiques, la paralysie du sommeil et les troubles du sommeil associés."
+   "Lacaux C. et al. — travaux expérimentaux sur le stade N1 du sommeil et l’émergence d’insights créatifs à la frontière entre veille et sommeil."
   ],
   "publish_at": "2027-04-07T16:00",
   "published": null,
@@ -9108,8 +9075,7 @@
    ],
    "sources": [
     "Siclari F. et al. — neuroscientific research on falling asleep, dreaming and the brain correlates of conscious experience during sleep.",
-    "Lacaux C. et al. — experimental work on the N1 stage of sleep and the emergence of creative insights at the border between wakefulness and sleep.",
-    "American Academy of Sleep Medicine — clinical references on hypnagogic/hypnopompic hallucinations, sleep paralysis and associated sleep disorders."
+    "Lacaux C. et al. — experimental work on the N1 stage of sleep and the emergence of creative insights at the border between wakefulness and sleep."
    ],
    "modified": "2026-11-28"
   },
@@ -9853,7 +9819,6 @@
   ],
   "sources": [
    "Hammond & Brown, « Building an Operational Definition of Grounding », 2025.",
-   "American Psychiatric Association, DSM-5-TR, sections consacrées aux troubles dissociatifs",
    "van der Hart, Nijenhuis & Steele, The Haunted Self, W.W. Norton, 2006."
   ],
   "publish_at": "2027-05-05T16:00",
@@ -9897,7 +9862,6 @@
    ],
    "sources": [
     "Hammond & Brown, “Building an Operational Definition of Grounding,” 2025.",
-    "American Psychiatric Association, DSM-5-TR, sections on dissociative disorders",
     "van der Hart, Nijenhuis & Steele, The Haunted Self, W.W. Norton, 2006."
    ],
    "modified": "2026-11-28"
@@ -10420,10 +10384,6 @@
    [
     "Le shinrin-yoku fait-il baisser le cortisol ?",
     "Une méta-analyse a observé des niveaux de cortisol salivaire plus faibles dans les environnements forestiers, mais les auteurs signalent une forte hétérogénéité et un nombre limité d’études."
-   ],
-   [
-    "Le bain de forêt peut-il remplacer l’aide d’un professionnel de santé ?",
-    "Non. La nature peut constituer un excellent soutien au bien-être, mais elle ne doit pas remplacer une prise en charge médicale ou psychologique lorsqu’elle est nécessaire."
    ]
   ],
   "sources": [
@@ -10470,8 +10430,8 @@
      "A meta-analysis observed lower salivary cortisol levels in forest environments, but the authors report strong heterogeneity and a limited number of studies. (PubMed)"
     ],
     [
-     "Can forest bathing replace medical care?",
-     "No. Nature can be an excellent support for well-being, but it should not replace medical or psychological care when it is needed."
+     "Can forest bathing replace professional help?",
+     "No. Nature can be an excellent support for well-being, but it should not replace the help of a health professional when you need it."
     ],
     [
      "What is the difference between forest bathing and hiking?",
@@ -11249,10 +11209,6 @@
     "Dans certaines typologies anthropologiques, le chamane est plutôt associé au voyage ou à une relation active avec les esprits, tandis que le médium est associé à la possession ou au fait de laisser un esprit s’exprimer à travers lui."
    ],
    [
-    "Un guérisseur peut-il remplacer un médecin ?",
-    "Non pour les problèmes médicaux nécessitant l’avis d’un médecin ou un traitement validé. Les pratiques traditionnelles peuvent être complémentaires mais ne doivent pas retarder des soins nécessaires."
-   ],
-   [
     "Les médiums communiquent-ils scientifiquement avec les morts ?",
     "Cette affirmation n’est pas établie par un consensus scientifique. L’expérience et les traditions de médiumnité sont en revanche largement documentées culturellement."
    ]
@@ -11289,8 +11245,8 @@
      "In some anthropological typologies, the shaman is associated more with journeying or an active relationship with spirits, while the medium is associated with possession or letting a spirit express itself through them."
     ],
     [
-     "Can a healer replace a doctor?",
-     "Not for medical problems that require a doctor’s assessment or care that has been shown to work. Traditional practices can be complementary but should never delay necessary care."
+     "Can a healer replace a health professional?",
+     "No, not when a health problem calls for a professional’s assessment. Traditional practices can be complementary, but they should never delay the help you need."
     ],
     [
      "Do mediums scientifically communicate with the dead?",
@@ -11449,7 +11405,7 @@
    ],
    [
     "Une souffrance psychologique peut-elle être une initiation chamanique ?",
-    "Elle peut recevoir cette interprétation dans certaines cultures, mais un problème psychologique ou neurologique doit toujours pouvoir faire l’objet d’une évaluation médicale adaptée."
+    "Elle peut recevoir cette interprétation dans certaines cultures, mais cette lecture ne doit jamais faire négliger un vrai problème de santé."
    ],
    [
     "Combien de temps faut-il pour devenir chamane ?",
@@ -11492,8 +11448,8 @@
      "In some traditions, the spiritual calling is central. In modern neo-shamanic practices, training can be a voluntary choice."
     ],
     [
-     "Can a psychological illness be a shamanic initiation?",
-     "Some cultures may interpret it that way, but a psychological or neurological illness should always be open to appropriate medical assessment."
+     "Can a period of deep distress be a shamanic initiation?",
+     "Some cultures may interpret it that way, but lasting distress or any unusual change in how you think or feel should always be checked by a health professional."
     ],
     [
      "How long does it take to become a shaman?",
@@ -11737,7 +11693,7 @@
    ],
    [
     "Le soul retrieval aide-t-il à surmonter un traumatisme ?",
-    "Ce n’est pas établi. La Foundation for Shamanic Studies précise d’ailleurs que ses formations sont éducatives et non destinées au traitement de maladies physiques ou mentales."
+    "Ce n’est pas établi. La Foundation for Shamanic Studies précise d’ailleurs que ses formations sont éducatives et ne prétendent soigner aucun problème de santé, physique ou mentale."
    ],
    [
     "Le recouvrement d’âme présente-t-il un danger ?",
@@ -11781,11 +11737,11 @@
     ],
     [
      "Does soul retrieval work for trauma?",
-     "That has not been established. The Foundation for Shamanic Studies itself states that its training is educational and not intended to treat physical or mental illness."
+     "That has not been established. The Foundation for Shamanic Studies itself presents its training as educational only."
     ],
     [
      "Is soul loss the same as feeling cut off from yourself?",
-     "No. The two may share some subjective descriptions, but one belongs to a spiritual cosmology and the other to a healthcare framework."
+     "No. The two may share some subjective descriptions, but one belongs to a spiritual cosmology and the other to psychology."
     ],
     [
      "Can I practice it on my own?",
@@ -11832,8 +11788,8 @@
     "Dans certaines cosmologies chamaniques, il s’agit d’une influence ou présence considérée comme étrangère à la personne. Son existence objective n’est pas démontrée scientifiquement."
    ],
    [
-    "L’extraction peut-elle guérir une douleur physique ?",
-    "Elle ne doit pas être utilisée comme remplacement d’un avis ou traitement médical. La FSS indique elle-même que ses formations ne sont pas destinées à traiter des affections physiques ou mentales."
+    "L’extraction peut-elle soulager une douleur physique ?",
+    "Rien ne l’établit. La FSS indique elle-même que ses formations ne prétendent soigner aucun problème, physique ou mental."
    ],
    [
     "Peut-on pratiquer une extraction sur soi ?",
@@ -11873,7 +11829,7 @@
     ],
     [
      "Can extraction relieve physical pain?",
-     "It should not be used as a substitute for medical advice or care. The FSS itself states that its trainings are not intended to treat physical or mental conditions."
+     "It should never replace the advice of a health professional. The FSS itself presents its trainings as educational only."
     ],
     [
      "Can I perform an extraction on myself?",
@@ -12498,7 +12454,7 @@
    ],
    "sources": [
     "Young J.E., Klosko J.S., Weishaar M.E. — <em>Schema Therapy: A Practitioner’s Guide</em>, foundational book on early schemas, modes and limited reparenting.",
-    "Uysal M. et al. (2026) — recent systematic review of schema therapy interventions in children and adolescents, with promising results but still heterogeneous methodologies.",
+    "Uysal M. et al. (2026) — recent systematic review of schema-based interventions in children and adolescents, with promising results but still heterogeneous methodologies.",
     "Pelzer M. et al. (2025) — meta-analysis and systematic review of imagery rescripting for various distressing emotions."
    ],
    "modified": "2026-11-28"
@@ -12936,7 +12892,7 @@
   ],
   "sources": [
    "Nolen-Hoeksema S., Wisco B.E., Lyubomirsky S. — <em>Rethinking Rumination</em>, <em>Perspectives on Psychological Science</em>, article de référence sur la rumination et ses conséquences psychologiques.",
-   "Segal Z.V., Williams J.M.G., Teasdale J.D. — <em>Mindfulness-Based Cognitive Therapy for Depression</em>, ouvrage majeur sur la MBCT et la relation aux pensées automatiques.",
+   "Segal Z.V., Williams J.M.G., Teasdale J.D. — <em>Mindfulness-Based Cognitive Therapy for Depression</em>, ouvrage majeur sur ce programme de pleine conscience et la relation aux pensées automatiques.",
    "Watkins E.R. — travaux sur la rumination-focused cognitive behavioural therapy et la distinction entre styles de pensée répétitifs constructifs et non constructifs."
   ],
   "publish_at": "2027-09-04T11:00",
@@ -12980,8 +12936,8 @@
    ],
    "sources": [
     "Nolen-Hoeksema S., Wisco B.E., Lyubomirsky S. — <em>Rethinking Rumination</em>, <em>Perspectives on Psychological Science</em>, a key article on rumination and its psychological consequences.",
-    "Segal Z.V., Williams J.M.G., Teasdale J.D. — <em>Mindfulness-Based Cognitive Therapy for Depression</em>, a major work on MBCT and our relationship to automatic thoughts.",
-    "Watkins E.R. — work on rumination-focused cognitive behavioural therapy and the distinction between constructive and unconstructive styles of repetitive thinking."
+    "Segal Z.V., Williams J.M.G., Teasdale J.D. — <em>Mindfulness-Based Cognitive Therapy for Depression</em>, a major work on mindfulness and our relationship to automatic thoughts.",
+    "Watkins E.R. — work on rumination and the distinction between constructive and unconstructive styles of repetitive thinking."
    ],
    "modified": "2026-11-28"
   },
@@ -13240,7 +13196,7 @@
   ],
   "sources": [
    "Pennebaker J.W., Smyth J.M. — <em>Opening Up by Writing It Down</em>, référence majeure sur l’écriture expressive et la mise en récit des expériences émotionnelles.",
-   "Porras-Segovia A. et al. (2024) — revue systématique et méta-analyse sur les thérapies utilisant l’écriture créative pour la dépression et les idées suicidaires. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/38717657/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
+   "Porras-Segovia A. et al. (2024) — revue systématique et méta-analyse sur des programmes d’écriture créative destinés à des personnes en grande détresse psychologique. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/38717657/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
    "Baikie K.A., Wilhelm K. — <em>Emotional and physical health benefits of expressive writing</em>, revue classique sur l’écriture expressive, ses usages et ses limites."
   ],
   "publish_at": "2027-09-18T11:00",
@@ -13295,7 +13251,7 @@
    ],
    "sources": [
     "Pennebaker J.W., Smyth J.M. — <em>Opening Up by Writing It Down</em>, a major reference on expressive writing and putting emotional experiences into words.",
-    "Porras-Segovia A. et al. (2024) — systematic review and meta-analysis on therapies using creative writing for depression and suicidal ideation. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/38717657/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
+    "Porras-Segovia A. et al. (2024) — systematic review and meta-analysis on creative writing programs for low mood and suicidal thoughts. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/38717657/\" target=\"_blank\" rel=\"noopener nofollow\">PubMed</a>)",
     "Baikie K.A., Wilhelm K. — <em>Emotional and physical health benefits of expressive writing</em>, a classic review of expressive writing, its uses and its limits."
    ],
    "modified": "2026-11-28"

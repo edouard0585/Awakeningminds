@@ -60,7 +60,7 @@ CORE = {'astral': ['astralJourneys', 'astralMicroDetach'], 'chakras': ['chakra01
 GROUP_PILIERS = {'astral': ['astral', 'reve'], 'energie': ['chakras', 'qigong'], 'sommeil': ['reve'], 'chamanisme': ['transe', 'guides'],
                  'transe': ['transe', 'astral'], 'psy': ['emotions'], 'lieux': ['mondes', 'visualisation'], 'vie': ['emotions'], 'bases': ['mondes']}
 WIKI = {   # adresses vérifiées le 24-10 (HEAD 200)
- 'mondes': {'fr': 'https://fr.wikipedia.org/wiki/M%C3%A9ditation', 'en': 'https://en.wikipedia.org/wiki/Guided_meditation', 'es': 'https://es.wikipedia.org/wiki/Meditaci%C3%B3n'},
+ # 29-11 (audit M-03) : plus de sameAs pour « mondes » ni « emotions » : aucune notice ne décrit exactement ces sujets
  'astral': {'fr': 'https://fr.wikipedia.org/wiki/Voyage_astral', 'en': 'https://en.wikipedia.org/wiki/Astral_projection', 'es': 'https://es.wikipedia.org/wiki/Viaje_astral'},
  'chakras': {'fr': 'https://fr.wikipedia.org/wiki/Chakra', 'en': 'https://en.wikipedia.org/wiki/Chakra', 'es': 'https://es.wikipedia.org/wiki/Chakra'},
  'qigong': {'fr': 'https://fr.wikipedia.org/wiki/Qi_gong', 'en': 'https://en.wikipedia.org/wiki/Qigong', 'es': 'https://es.wikipedia.org/wiki/Qigong'},
@@ -68,7 +68,6 @@ WIKI = {   # adresses vérifiées le 24-10 (HEAD 200)
  'transe': {'fr': 'https://fr.wikipedia.org/wiki/Chamanisme', 'en': 'https://en.wikipedia.org/wiki/Shamanism', 'es': 'https://es.wikipedia.org/wiki/Chamanismo'},
  'visualisation': {'fr': 'https://fr.wikipedia.org/wiki/Imagerie_mentale', 'en': 'https://en.wikipedia.org/wiki/Guided_imagery', 'es': 'https://es.wikipedia.org/wiki/Visualizaci%C3%B3n_creativa'},
  'guides': {'en': 'https://en.wikipedia.org/wiki/Spirit_guide', 'es': 'https://es.wikipedia.org/wiki/Gu%C3%ADa_espiritual'},
- 'emotions': {'fr': 'https://fr.wikipedia.org/wiki/R%C3%A9gulation_%C3%A9motionnelle', 'en': 'https://en.wikipedia.org/wiki/Emotional_self-regulation', 'es': 'https://es.wikipedia.org/wiki/Inteligencia_emocional'},
 }
 # Couleurs : chakras de la racine à la couronne ; roue de Plutchik (joie, confiance, peur, surprise, tristesse, dégoût, colère, anticipation)
 CHAKRA_C = ['#E0524F', '#F08A3C', '#F2C94C', '#5DBB7A', '#4FA3E0', '#5B5FD6', '#A66BE0']
@@ -494,7 +493,7 @@ def render(ap, bb, lang, key, D, cat, P):
     # 27-11 : extrait à écouter d'une séance du thème, juste après la définition
     _meds = {m['id']: m for x in cat['categories'].values() for m in x['meds']}
     xid = ap.extrait_de(lang, [EXTRAIT_PILIER[key]] if key in EXTRAIT_PILIER else list(c.get('seances', [])))
-    ext_html, ext_ld = ap.extrait_audio(bb, lang, xid, ap.dmin(_meds[xid], lang) if xid in _meds else None, _meds[xid]['title'][lang] if xid in _meds else None) if xid else ('', None)
+    ext_html, ext_ld = ap.extrait_audio(bb, lang, xid, ap.dmin(_meds[xid], lang) if xid in _meds else None, _meds[xid]['title'][lang] if xid in _meds else None, ici=me) if xid else ('', None)
     body = (f'<div class="pl" style="--acc-rgb:{c["acc"]}">' + ap.crumbs(lang, bc)
             + f'<div class="pl-hero"><div class="pl-ht"><p class="pl-eye"><span aria-hidden="true">✦</span>{E(s.get("eyebrow", ""))}</p>'
             f'<h1>{E(s["h1"])}</h1><p class="pl-lead">{rich(s.get("lead", ""))}</p><ul class="pl-facts">{facts(ap, lang, key, cat)}</ul>'
@@ -514,8 +513,7 @@ def render(ap, bb, lang, key, D, cat, P):
     graph = [{'@type': 'WebPage', '@id': url + '#page', 'name': s['h1'], 'headline': s['h1'], 'description': s['desc'], 'url': url, 'inLanguage': lang,
               'primaryImageOfPage': {'@type': 'ImageObject', 'url': bb.BASE + src, 'caption': img_alt or s['h1']}, 'about': about, 'keywords': s.get('kw', ''),
               'isPartOf': {'@type': 'WebSite', 'name': 'MeditaDream', 'url': bb.BASE + '/'},
-              'mentions': {'@type': 'MobileApplication', 'name': 'MeditaDream', 'applicationCategory': 'LifestyleApplication',
-                           'operatingSystem': 'iOS, Android', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}}},
+              'mentions': {'@id': ap.APP_ID}},   # 29-11 (audit I-01) : l'application est décrite une fois, sur les accueils
              ap.bc_ld(bb, bc)]
     if ext_ld: graph.append(ext_ld)
     sel = [meds[i] for i in c['seances'] if i in meds]
@@ -530,7 +528,7 @@ def render(ap, bb, lang, key, D, cat, P):
         graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(r)}} for q, r in faq]})
     ld = ap.ld_tag({'@context': 'https://schema.org', '@graph': graph})
     h = bb.head(lang, s['seo'], s['desc'], lambda x: alts[x], me, src, ld, kw=s.get('kw', ''),
-                img_alt=ap.og_alt(src, lang, s['h1']), og_type='article', langs=[x for x in LANGS if x in alts] if len(alts) < 3 else None)
+                img_alt=ap.og_alt(src, lang, s['h1']), og_type='website', langs=[x for x in LANGS if x in alts] if len(alts) < 3 else None)
     h = h.replace('</style>', ap.CSS + CSS + '</style>', 1)
     h += ap.header(lang, me, lambda x: alts.get(x, f'/{x}/'))
     foot = bb.footer_html(lang).replace('href="../"', f'href="/{lang}/"').replace('href="./"', f'href="/{lang}/blog/"')

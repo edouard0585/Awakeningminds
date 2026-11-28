@@ -30,7 +30,7 @@ L = {
             to='à', level={'beginner': 'débutant', 'intermediate': 'intermédiaire', 'advanced': 'avancé'},
             list='Les séances', faq='Questions fréquentes', other='Autres catégories', otherw='Autres mondes',
             read='Pour aller plus loin', cta_t='Pratiquer gratuitement',
-            cta_p="Toutes ces séances sont dans l’application MeditaDream : gratuite, sans abonnement, sans publicité ni compte, et utilisable hors ligne.",
+            cta_p="Toutes ces séances sont dans l’application MeditaDream : gratuite, sans abonnement, sans publicité ni compte, et utilisable hors ligne une fois les séances téléchargées.",
             cta_b="Découvrir l’application", scene='La scène', goal='L’intention', inter='Ce que tu y fais', sound='L’ambiance sonore',
             visual='Les couleurs du monde', end='Au moment de partir', duration='Durée', moods='Ambiance', practice='Pratiquer avec l’application',
             teams='Méditation en entreprise', form_t='Parlons de votre projet', name='Votre nom', company='Entreprise', email='Votre email',
@@ -40,7 +40,7 @@ L = {
             to='to', level={'beginner': 'beginner', 'intermediate': 'intermediate', 'advanced': 'advanced'},
             list='The sessions', faq='Frequently asked questions', other='Other categories', otherw='Other worlds',
             read='Read more', cta_t='Practice for free',
-            cta_p='Every session is in the MeditaDream app: free, no subscription, no ads, no account, and it works offline.',
+            cta_p='Every session is in the MeditaDream app: free, no subscription, no ads, no account, and it works offline once downloaded.',
             cta_b='Discover the app', scene='The scene', goal='The intention', inter='What you do there', sound='The soundscape',
             visual='The colors of this world', end='As you leave', duration='Length', moods='Mood', practice='Practice with the app',
             teams='For teams', form_t='', name='', company='', email='', msg='', send='', sent='', err=''),
@@ -48,7 +48,7 @@ L = {
             to='a', level={'beginner': 'principiante', 'intermediate': 'intermedio', 'advanced': 'avanzado'},
             list='Las sesiones', faq='Preguntas frecuentes', other='Otras categorías', otherw='Otros mundos',
             read='Para profundizar', cta_t='Practica gratis',
-            cta_p='Todas estas sesiones están en la app MeditaDream: gratis, sin suscripción, sin anuncios ni cuenta, y funciona sin conexión.',
+            cta_p='Todas estas sesiones están en la app MeditaDream: gratis, sin suscripción, sin anuncios ni cuenta, y funciona sin conexión una vez descargadas.',
             cta_b='Descubre la app', scene='La escena', goal='La intención', inter='Lo que haces allí', sound='El paisaje sonoro',
             visual='Los colores de este mundo', end='Al despedirte', duration='Duración', moods='Ambiente', practice='Practica con la app',
             teams='Para equipos', form_t='', name='', company='', email='', msg='', send='', sent='', err=''),
@@ -216,6 +216,7 @@ SONS = [('nature', ['sousbois', 'grandsBois', 'apresAverse', 'torrent', 'ressac'
 # 27-11 (accord d'Edouard : « oui fais tout, 4 et 7 aussi ») — extraits à écouter sur le site : le début de 13 séances par langue,
 # rendu comme l'app le joue (3 à 5 min, sans synthèse), hébergé sur R2 sous am-social/ (préfixe public). Données : _tools/extraits.json
 # {langue: {id de séance: {titre, duree (s), texte: [phrases]}}}. Lecteur + texte de l'extrait (replié) + données AudioObject.
+APP_ID = 'https://meditadream.com/#app'   # 29-11 (audit I-01) : identifiant de l'application, déclarée sur les accueils (build_site.py)
 EXTRAITS_BASE = 'https://audio.meditadream.com/am-social/extraits-site/v2'   # 28-11 soir : extraits refaits comme l'app (vitesse de la voix, ralenti de l'iPhone, volume de l'app)
 EXT_T = {
  'fr': {'h': 'Écoute un extrait : {t}', 'd': 'Extrait de {m} min. La séance complète ({n} min) est dans l’application, gratuite et sans compte.',
@@ -238,6 +239,7 @@ EXT_CSS = """
 .ap-ext details{margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
 .ap-ext summary{cursor:pointer;color:var(--muted);font-size:14.5px}
 .ap-ext .tx p{font-size:15.5px;line-height:1.7;color:var(--muted);margin:10px 0 0}
+.ap-ext .tx-lien{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:14.5px}.ap-ext .tx-lien a{color:var(--muted)}
 """
 # 27-11 : lien vers la page d'assistance, sous la dernière section de la page « À propos » (« Comment nous contacter ? »)
 CONTACT_T = {'fr': ('', 'Ouvrir la page d’assistance →', ''), 'en': ('', 'Open the support page →', ''), 'es': ('', 'Abrir la página de ayuda →', '')}
@@ -260,11 +262,49 @@ def extrait_de(lang, ids):
     return next((i for i in ids if i in X), None)
 
 
-def extrait_audio(bb, lang, mid, minutes=None, titre=None):
-    """(html, données AudioObject) du bloc « Écoute un extrait » d'une séance, ou ('', None) s'il n'y a pas d'extrait."""
+EXT_VOUS = {'h': 'Écoutez un extrait : {t}', 'h2': 'Écoutez la séance : {t}'}   # 29-11 (audit M-12) : articles du blog au « vous »
+
+
+_PROPRIO = {}
+
+
+def proprietaire_extrait(lang, mid):
+    """29-11 (audit final M-21) : la page qui porte le texte et les données (AudioObject) d'un extrait : la page de la séance si elle
+    existe, sinon le guide (page pilier) qui le propose, sinon la catégorie de la séance. Les autres pages qui proposent le même extrait
+    gardent le lecteur, sans le texte ni les données, avec un lien vers cette page (pas de texte en double sur le site)."""
+    return proprietaire_et_titre(lang, mid)[0]
+
+
+def proprietaire_et_titre(lang, mid):
+    """(adresse, H1) de la page qui porte l'extrait (voir proprietaire_extrait) ; (None, None) si aucune."""
+    k = (lang, mid)
+    if k not in _PROPRIO:
+        import seances
+        prop, h1 = seances.lien(lang, mid), None
+        if prop: h1 = seances.charge(lang)[mid]['h1']
+        if not prop:
+            D = piliers.charge(lang) or {}
+            for key, x in piliers.EXTRAIT_PILIER.items():
+                if x == mid and key in D:
+                    prop, h1 = piliers.path(sys.modules[__name__], lang, key, D), D[key]['h1']; break
+        if not prop:
+            cat, P = load()
+            for cid, c in cat['categories'].items():
+                if any(m['id'] == mid for m in c['meds']) and cid in P.get(lang, {}).get('categories', {}):
+                    pc = P[lang]['categories'][cid]
+                    prop, h1 = u(lang, 'med', pc['slug']), pc['h1']; break
+        _PROPRIO[k] = (prop, h1)
+    return _PROPRIO[k]
+
+
+def extrait_audio(bb, lang, mid, minutes=None, titre=None, vous=False, ici=None):
+    """(html, données AudioObject) du bloc « Écoute un extrait » d'une séance, ou ('', None) s'il n'y a pas d'extrait.
+    ici = adresse de la page : si une autre page porte l'extrait (proprietaire_extrait), le bloc garde le lecteur et renvoie au texte."""
     x = _extraits().get(lang, {}).get(mid)
     if not x: return '', None
-    t = EXT_T[lang]; nom = titre or x['titre']
+    prop = proprietaire_extrait(lang, mid) if ici else None
+    secondaire = bool(prop and prop != ici)
+    t = dict(EXT_T[lang], **(EXT_VOUS if vous and lang == 'fr' else {})); nom = titre or x['titre']
     src = f'{EXTRAITS_BASE}/{lang}/{mid}.mp3'
     m = max(1, round(x['duree'] / 60)); n = minutes or x.get('minutes') or m
     entiere = m >= n   # 28-11 : l'extrait est la séance entière (séances courtes) : pas de « extrait de 5 min, séance de 4 min »
@@ -274,12 +314,15 @@ def extrait_audio(bb, lang, mid, minutes=None, titre=None):
     html_ = (f'<section class="ap-ext" id="extrait"><h2>{E(t["h2" if entiere else "h"].format(t=nom))}</h2><p class="d">{E(t["d2" if entiere else "d"].format(m=m, n=n))}</p>'
              f'<audio controls preload="none" src="{src}" data-extrait="{mid}" title="{E(nom)}"></audio>'
              f'<a class="go" href="/app/">✦ {E(t["go"])}</a>'
-             + (f'<details><summary>{E(t["tx2" if entiere else "tx"])}</summary><div class="tx">{paras}</div></details>' if paras else '') + '</section>')
+             + ((f'<p class="tx-lien">{E(t["tx2" if entiere else "tx"])}{" : " if lang == "fr" else ": "}<a href="{prop}#extrait">{E(proprietaire_et_titre(lang, mid)[1] or nom)}</a></p>' if secondaire else
+                 f'<details><summary>{E(t["tx2" if entiere else "tx"])}</summary><div class="tx">{paras}</div></details>') if paras else '') + '</section>')
+    secondaire_ld = secondaire   # 29-11 (M-21) : sur une page secondaire, l'AudioObject reste, sans la transcription (texte unique)
     s = int(round(x['duree']))
     ld = {'@type': 'AudioObject', 'name': nom, 'description': t['desc'].format(t=nom), 'contentUrl': src, 'encodingFormat': 'audio/mpeg',
           'duration': f'PT{s // 60}M{s % 60}S', 'inLanguage': lang, 'isAccessibleForFree': True,
           'creator': {'@type': 'Organization', 'name': 'MeditaDream', 'url': bb.BASE + '/'}}
-    if ph: ld['transcript'] = ' '.join(ph)
+    if ph and not secondaire_ld: ld['transcript'] = ' '.join(ph)
+    if secondaire_ld: ld['url'] = bb.BASE + prop + '#extrait'   # la page qui porte le texte de l'extrait
     return html_, ld
 
 
@@ -637,6 +680,21 @@ def faq_categorie(lang, cid, c, existante):
     return [(q1, duree), (q2, pos), (q3, F['connexion'].format(**v))] + [(q, r) for q, r in (existante or []) if not deja.search(q)]
 
 
+# 29-11 (audit final M-02) : la réponse « Peut-on méditer allongé ? » est la même pour toutes les catégories d'un même type de
+# position ; Google demande de ne baliser une même question-réponse qu'une fois sur le site : elle reste visible partout, mais
+# n'entre dans les données structurées (FAQPage) que sur la catégorie la plus parlante pour ce type.
+POSITION_REF = {'lit': 'calm', 'conseille': 'astralJourneys', 'libre': 'emotionalGrowth', 'assis': 'buddhist', 'mixte': 'learningBasics',
+                'partout': 'fourMin', 'debout': 'qigong'}
+
+
+def faq_ld_categorie(lang, cid, faq):
+    """questions de la FAQ d'une catégorie à baliser en FAQPage (la question de position seulement sur sa catégorie de référence)."""
+    F = FAQ_PRATIQUE.get(lang)
+    if not F or len(faq) < 2 or faq[1][0] != F['q'][1]: return faq
+    typ = POSITION_CAT.get(cid, 'libre')
+    return faq if POSITION_REF.get(typ) == cid else [faq[0]] + faq[2:]
+
+
 OB_T = {'fr': 'Ce qu’elle t’apporte', 'en': 'What it brings you', 'es': 'Lo que te aporta'}
 
 
@@ -715,7 +773,7 @@ def build(bb):
             ids = [m['id'] for m in c['meds'] if m['title'][lang]]
             xid = extrait_de(lang, ([EXTRAIT_CAT[cid]] if cid in EXTRAIT_CAT else []) + ids)
             xmed = next((m for m in c['meds'] if m['id'] == xid), None)
-            ext_html, ext_ld = extrait_audio(bb, lang, xid, dmin(xmed, lang) if xmed else None, xmed['title'][lang] if xmed else None) if xid else ('', None)
+            ext_html, ext_ld = extrait_audio(bb, lang, xid, dmin(xmed, lang) if xmed else None, xmed['title'][lang] if xmed else None, ici=path) if xid else ('', None)
             body = (crumbs(lang, bc) + f'<article><div class="ap-hero">{HERO_CAT(cid, lang)}'
                     f'<div><h1>{E(s["h1"])}</h1>{meta}</div></div>'
                     + ''.join(f'<p class="lead">{E(x)}</p>' if i == 0 else f'<p class="intro">{E(x)}</p>' for i, x in enumerate(s['intro']))
@@ -729,7 +787,7 @@ def build(bb):
                 {'@type': 'CollectionPage', 'name': s['h1'], 'description': s['desc'], 'url': bb.BASE + path, 'inLanguage': lang,
                  'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(c['meds']), 'itemListElement': [
                      {'@type': 'ListItem', 'position': i + 1, 'name': m['title'][lang], 'url': bb.BASE + (__import__('seances').lien(lang, m['id']) or path + '#' + m['id'])} for i, m in enumerate(c['meds'])]}},
-                bc_ld(bb, bc)] + ([ext_ld] if ext_ld else []) + ([{'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in faq]}] if faq else [])})
+                bc_ld(bb, bc)] + ([ext_ld] if ext_ld else []) + ([{'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in faq_ld_categorie(lang, cid, faq)]}] if faq else [])})
             _write(path, page(bb, lang, s['seo'], s['desc'], path, alts, img_cat(cid), ld, body, cats[cid]['name'][lang]))
             written.append((path, alts))
         # --- index des catégories ---
@@ -924,8 +982,7 @@ def themes(bb, cat, P):
                     + cta(lang) + faq_html(lang, faq) + f'<h2>{E(xl["themes"])}</h2><ul class="ap-links">{liens}</ul></article>')
             graph = [{'@type': 'WebPage', 'name': s['h1'], 'description': s['desc'], 'url': bb.BASE + path, 'inLanguage': lang,
                       'primaryImageOfPage': bb.BASE + src, 'isPartOf': {'@type': 'WebSite', 'name': 'MeditaDream', 'url': bb.BASE + '/'},
-                      'about': {'@type': 'MobileApplication', 'name': 'MeditaDream', 'applicationCategory': 'LifestyleApplication',
-                                'operatingSystem': 'iOS, Android', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}}},
+                      'about': {'@id': APP_ID}},   # 29-11 (audit I-01) : l'application est décrite une fois, sur les accueils
                      bc_ld(bb, bc)]
             if key == 'apropos':   # 27-11 : page « À propos » = AboutPage, l'organisation et son fondateur
                 graph[0]['@type'] = 'AboutPage'
@@ -1022,7 +1079,7 @@ OBJ_ARTICLE = [
 CAT_OBJ = {'calm': '01', 'fourMin': '02', 'learningBasics': '08', 'emotionalGrowth': '05', 'shadow': '05', 'buddhist': '09', 'qigong': '09',
            'trance': '07', 'tranceTechniques': '07', 'shamanic': '07', 'astralJourneys': '07', 'astralMicroDetach': '07', 'thirdEye': '06',
            'higherKnowledge': '06', 'cosmic': '06', 'guides': '06', 'visualisation': '10', 'miniAdventures': '14', 'sacred': '14'}
-OBJ_CARTE = {'fr': 'Ton programme', 'en': 'Your program', 'es': 'Tu programa'}
+OBJ_CARTE = {'fr': 'Le programme', 'en': 'Your program', 'es': 'Tu programa'}   # 29-11 (audit M-12) : neutre, l'encadré est aussi sur les articles au « vous »
 
 
 def objectif_article(slug_fr, cid):
@@ -1087,7 +1144,8 @@ def sitemap_urls(bb, written):
     out = []
     for path, alts in written:
         a = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{bb.BASE}{p}"/>' for x, p in alts.items())
-        if 'en' in alts: a += f'<xhtml:link rel="alternate" hreflang="x-default" href="{bb.BASE}{alts["en"]}"/>'
+        xd = bb.x_default(list(alts))   # 29-11 (M-04) : sans version anglaise, la française
+        if xd: a += f'<xhtml:link rel="alternate" hreflang="x-default" href="{bb.BASE}{alts[xd]}"/>'
         lm = _LM.get(path, [None, None])[1]
         out.append(f'<url><loc>{bb.BASE}{path}</loc>' + (f'<lastmod>{lm}</lastmod>' if lm else '') + f'{a}</url>')
     return out

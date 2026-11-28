@@ -17,7 +17,7 @@ Rythmes et durées : TECHNIQUES ci-dessous, seule source (affichés dans la page
 Script : assets/outils/respiration.js (aucune dépendance, aucun fichier audio). Style : CSS ci-dessous, mis dans
 l'en-tête de la page (aucune requête de plus, aucun décalage à l'affichage).
 Même enveloppe que les pages thématiques : app_pages.page(), fil d'Ariane, encadré « cta », FAQ, données structurées
-(WebPage + WebApplication + BreadcrumbList + FAQPage, et la liste des séances de l'app citées ; pas de HowTo).
+(WebPage + Thing décrit + BreadcrumbList + FAQPage, et la liste des séances de l'app citées ; pas de HowTo).
 
 Appelé par app_pages.build() :  written += outils.build(sys.modules[__name__], bb, P)
 → [(chemin, {langue: chemin})], pour le plan du site. Pour relier l'outil depuis une autre page : outils.chemin(langue).
@@ -297,7 +297,7 @@ def outil_html(o):
         '<div class="resp-total" aria-hidden="true"><i></i></div></div>'
         f'<button type="button" class="resp-son" role="switch" aria-checked="false"><i aria-hidden="true"></i>{E(o["son"])}</button>'
         f'<div class="resp-fin" tabindex="-1" hidden><strong>{E(o["fin_t"])}</strong><span>{E(o["fin_p"])}</span>'
-        f'<a class="resp-app" href="/app/"><span aria-hidden="true">✦</span>{E(o["fin_b"])}</a></div>'
+        f'<a class="resp-app" href="/app/" title="{E(o["fin_b"])}"><span aria-hidden="true">✦</span>{E(o["fin_b"])}</a></div>'   # 29-11 : lien lisible même quand le bloc de fin est masqué
         '<span class="resp-sr resp-dire" role="status" aria-live="polite" aria-atomic="true"></span></div>'
         + sansjs
         + '<script type="application/json" id="resp-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
@@ -389,12 +389,10 @@ def respiration(ap, bb, lang, cat, P, alts):
             + outil_html(o) + secs + seances + ap.cta(lang) + ap.faq_html(lang, faq) + liens_html(ap, lang, cat, P, 'respiration') + '</article>'))
     faq_ld = [tuple(q) for q in brut.get('faq', [])]
     graph = [
+        # 29-11 (audit I-01) : plus de WebApplication (élément « application » que Google veut noté) : la page décrit l'exercice
         {'@type': 'WebPage', 'name': brut['h1'], 'description': brut['desc'], 'url': url, 'inLanguage': lang, 'primaryImageOfPage': bb.BASE + src,
-         'isPartOf': {'@type': 'WebSite', 'name': 'MeditaDream', 'url': bb.BASE + '/'}, 'mainEntity': {'@id': url + '#outil'}},
-        {'@type': 'WebApplication', '@id': url + '#outil', 'name': brut['outil']['nom'], 'url': url, 'description': brut['desc'],
-         'applicationCategory': 'HealthApplication', 'operatingSystem': 'Any', 'browserRequirements': 'Requires JavaScript', 'inLanguage': lang,
-         'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
-         'featureList': [brut['outil']['techniques'][k] for k in ordre(brut['outil'])],
+         'isPartOf': {'@type': 'WebSite', 'name': 'MeditaDream', 'url': bb.BASE + '/'}, 'isAccessibleForFree': True,
+         'about': {'@type': 'Thing', 'name': brut['outil']['nom'], 'description': '; '.join(brut['outil']['techniques'][k] for k in ordre(brut['outil']))},
          'publisher': {'@type': 'Organization', 'name': 'MeditaDream', 'url': bb.BASE + '/'}},
         ap.bc_ld(bb, bc)]
     if titres:

@@ -96,6 +96,8 @@ article :target{scroll-margin-top:80px}
 .bcat{margin:38px 0 8px;scroll-margin-top:90px}.bcat>h2{font-size:30px;color:var(--gold);font-weight:500;margin:0 0 4px}
 .bcat-i{color:var(--muted);margin:0 0 16px;font-size:16px}.bcat-l{margin:0 0 6px}.bcat-l a{color:var(--gold);text-decoration:none}
 .themes .nb{opacity:.6;font-size:.85em}
+.hub-plus{margin:38px 0 8px}.hub-plus h2{font-size:28px;color:var(--gold);font-weight:500;margin:0 0 12px;line-height:1.2}
+.hub-plus p,.hub-plus li{color:var(--muted);font-size:16.5px;margin:0 0 12px}.hub-plus ul{padding-left:22px;margin:6px 0 14px}.hub-plus a{color:var(--gold)}
 footer{border-top:1px solid var(--line);margin-top:40px}
 footer .wrap{padding:22px 20px;color:var(--dim);font-size:14px;font-family:'Avenir Next',sans-serif;display:flex;gap:10px;flex-wrap:wrap}
 footer a{color:var(--muted)}
@@ -109,6 +111,7 @@ article.post .ap-ext .go:hover{text-decoration:underline}
 article.post .ap-ext details{margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
 article.post .ap-ext summary{cursor:pointer;color:var(--muted);font-size:14.5px}
 article.post .ap-ext .tx p{font-size:15.5px;line-height:1.7;color:var(--muted);margin:10px 0 0}
+article.post .ap-ext .tx-lien{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:14.5px}article.post .ap-ext .tx-lien a{color:var(--muted)}
 
 details.mnu{border:0;border-radius:0;background:none;margin:0;padding:0}
 details.mnu>summary{padding:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;color:var(--ink)}

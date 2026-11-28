@@ -65,7 +65,7 @@ def build(ap, bb, cat, P):
             niveau = t['level'].get(m['level'], m['level'])
             meta = (f'<div class="ap-meta"><span>{ap.dmin(m, lang)} {E(t["min"])}</span><span>{E(niveau)}</span>'
                     f'<span><a href="{cat_url}">{E(c["name"][lang])}</a></span></div>')
-            ext_html, ext_ld = ap.extrait_audio(bb, lang, mid, ap.dmin(m, lang), m['title'][lang]) if ap.extrait_de(lang, [mid]) else ('', None)
+            ext_html, ext_ld = ap.extrait_audio(bb, lang, mid, ap.dmin(m, lang), m['title'][lang], ici=path) if ap.extrait_de(lang, [mid]) else ('', None)
             secs = ''.join(f'<h2>{E(x["h2"])}</h2>' + ''.join(f'<p>{E(q)}</p>' for q in x['p']) for x in s.get('sections', []))
             obs = obs_de.get(mid, [])
             ob = ('<div class="ap-ob"><b>' + E(ap.OB_T[lang]) + '</b><ul>' + ''.join(

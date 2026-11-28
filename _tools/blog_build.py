@@ -13,7 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blog_fr
 import blog_hubs
 import app_pages
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
+import email.utils
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://meditadream.com'
@@ -82,21 +83,21 @@ T = {
    idx_desc="Le blog de méditation de MeditaDream : des guides gratuits et des schémas pour apprendre à méditer seul. Posture, respiration, pensées, techniques, pas à pas.",
    read='min de lecture', published_on='Publié le', soon="De nouveaux articles arrivent chaque semaine. Apprendre à méditer, c’est gratuit : chaque guide de méditation reste en accès libre.",
    cta_t="Envie de pratiquer plutôt que de lire ?",
-   cta_p="Tout ce que décrit cet article se pratique dans MeditaDream, application de méditation gratuite : {meds} méditations guidées et {worlds} mondes immersifs en français, sans abonnement, sans publicité, sans compte, et tout fonctionne hors ligne.",
+   cta_p="Tout ce que décrit cet article se pratique dans MeditaDream, application de méditation gratuite : {meds} méditations guidées et {worlds} mondes immersifs en français, sans abonnement, sans publicité, sans compte, et hors ligne une fois les séances téléchargées.",
    cta_b="Découvrir l'application gratuite", other="À lire ensuite"),
  'en': dict(blog='The blog', back='← MeditaDream', idx_title="Learn how to meditate: the MeditaDream meditation blog",
    idx_seo="Meditation Blog: How to Meditate, Free Guides · MeditaDream",
    idx_desc="A meditation and mindfulness blog for beginners, to learn how to meditate for free: guides, meditation tips and articles with diagrams, from MeditaDream.",
    read='min read', published_on='Published', soon="More articles are coming — one every week.",
    cta_t="Rather practice than read?",
-   cta_p="Everything in this article can be practiced in MeditaDream, a free meditation app: {meds} guided meditations and {worlds} immersive worlds, with no subscription, no ads, no account, and fully offline.",
+   cta_p="Everything in this article can be practiced in MeditaDream, a free meditation app: {meds} guided meditations and {worlds} immersive worlds, with no subscription, no ads, no account, and offline once downloaded.",
    cta_b="Discover the free app", other="Read next"),
  'es': dict(blog='El blog', back='← MeditaDream', idx_title="Blog de meditación: cómo aprender a meditar a tu ritmo",
    idx_seo="Blog de meditación: cómo meditar, guías gratis · MeditaDream",
    idx_desc="Blog de meditación y mindfulness de MeditaDream: cómo meditar y aprender meditación desde cero, con guías de meditación gratis sobre postura y respiración.",
    read='min de lectura', published_on='Publicado el', soon="Cada semana llegan nuevos artículos sobre meditación.",
    cta_t="¿Prefieres practicar antes que leer?",
-   cta_p="Todo lo que describe este artículo se practica en MeditaDream, una app de meditación gratis: {meds} meditaciones guiadas y {worlds} mundos inmersivos en español, sin suscripción, sin anuncios, sin cuenta y sin conexión.",
+   cta_p="Todo lo que describe este artículo se practica en MeditaDream, una app de meditación gratis: {meds} meditaciones guiadas y {worlds} mundos inmersivos en español, sin suscripción, sin anuncios, sin cuenta y sin conexión una vez descargadas.",
    cta_b="Descubre la app gratis", other="Sigue leyendo"),
 }
 WORLDS = SITE_CFG.get('worlds', 17)
@@ -241,6 +242,8 @@ article :target{scroll-margin-top:80px}
 .bcat{margin:38px 0 8px;scroll-margin-top:90px}.bcat>h2{font-size:30px;color:var(--gold);font-weight:500;margin:0 0 4px}
 .bcat-i{color:var(--muted);margin:0 0 16px;font-size:16px}.bcat-l{margin:0 0 6px}.bcat-l a{color:var(--gold);text-decoration:none}
 .themes .nb{opacity:.6;font-size:.85em}
+.hub-plus{margin:38px 0 8px}.hub-plus h2{font-size:28px;color:var(--gold);font-weight:500;margin:0 0 12px;line-height:1.2}
+.hub-plus p,.hub-plus li{color:var(--muted);font-size:16.5px;margin:0 0 12px}.hub-plus ul{padding-left:22px;margin:6px 0 14px}.hub-plus a{color:var(--gold)}
 footer{border-top:1px solid var(--line);margin-top:40px}
 footer .wrap{padding:22px 20px;color:var(--dim);font-size:14px;font-family:'Avenir Next',sans-serif;display:flex;gap:10px;flex-wrap:wrap}
 footer a{color:var(--muted)}
@@ -464,15 +467,78 @@ def enrich_body(body, lang):
 def words(txt):
     return len(re.sub('<[^>]+>', ' ', txt).split())
 
-def head(lang, title, desc, path_of, canonical, image, extra_ld='', kw='', img_alt='', og_type='article', langs=None, img_wh=None):
-    """path_of(x) → chemin de la version dans la langue x (pour hreflang)."""
+def x_default(langs):
+    """29-11 (audit final M-04) : la version par défaut d'un groupe de langues — l'anglais s'il existe, sinon le français
+    (comme l'accueil) ; None pour une page française ou espagnole seule."""
+    langs = list(langs or LANGS)
+    if 'en' in langs: return 'en'
+    if 'fr' in langs and len(langs) >= 2: return 'fr'
+    return None
+
+
+# 29-11 (audit final I-02, M-07, M-23) : image de partage 1200 × 630 en JPEG pour chaque image principale du site, faite à partir de
+# l'image elle-même (fond = la même image floutée, sans texte ajouté) par ~/Documents/seo-meditadream-1127/audit-final-2811/correction/
+# outils/partage.py ; table _tools/partage.json {chemin de l'image : chemin de l'image de partage}. Une image sans version de partage
+# (nouvelle image publiée par un robot) garde l'ancienne balise : rien ne casse.
+try:
+    PARTAGE = json.load(open(os.path.join(ROOT, '_tools', 'partage.json'), encoding='utf-8'))
+except Exception:
+    PARTAGE = {}
+
+
+def partage(image):
+    """chemin de l'image de partage 1200 × 630 d'une image du site, ou None."""
+    sp = PARTAGE.get(image)
+    return sp if sp and os.path.exists(ROOT + sp) else None
+
+
+# 29-11 (audit final M-08, M-13, M-17) : dates de parution avec l'heure de Paris et son fuseau. Articles du lundi : le robot publie
+# à 7 h UTC ; série française : l'heure prévue (publish_at, heure de Paris). Heure d'été du dernier dimanche de mars au dernier
+# dimanche d'octobre (1 h UTC), sans tzdata (GitHub Actions).
+def _dernier_dimanche(y, m):
+    d = datetime(y, m + 1, 1, tzinfo=timezone.utc) - timedelta(days=1)
+    return d - timedelta(days=(d.weekday() + 1) % 7)
+
+
+def decalage_paris(u):
+    """décalage de Paris (heures) à l'instant UTC u."""
+    debut = _dernier_dimanche(u.year, 3).replace(hour=1); fin = _dernier_dimanche(u.year, 10).replace(hour=1)
+    return 2 if debut <= u < fin else 1
+
+
+def instant_paris(jour, heure=None):
+    """datetime avec fuseau de Paris : jour 'AAAA-MM-JJ' ; heure 'HH:MM' de Paris, ou None pour 7 h UTC (robot du lundi)."""
+    y, m, d = (int(x) for x in jour[:10].split('-'))
+    if heure:
+        hh, mm = (int(x) for x in heure.split(':')[:2])
+        u = datetime(y, m, d, hh, mm, tzinfo=timezone.utc) - timedelta(hours=1)   # approximation suffisante pour choisir le fuseau
+        dec = decalage_paris(u)
+        return datetime(y, m, d, hh, mm, tzinfo=timezone(timedelta(hours=dec)))
+    u = datetime(y, m, d, 7, 0, tzinfo=timezone.utc)
+    return u.astimezone(timezone(timedelta(hours=decalage_paris(u))))
+
+
+def iso_paris(jour, heure=None):
+    return instant_paris(jour, heure).isoformat()
+
+
+def head(lang, title, desc, path_of, canonical, image, extra_ld='', kw='', img_alt='', og_type='article', langs=None, img_wh=None,
+         pub=None, mod=None):
+    """path_of(x) → chemin de la version dans la langue x (pour hreflang). pub / mod : dates ISO de parution et de mise à jour
+    (article:published_time / article:modified_time des articles). kw n'est plus écrit (29-11, audit M-16 : balise meta keywords
+    ignorée par Google ; le champ reste dans les données structurées)."""
     alts = ''.join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{path_of(x)}">' for x in (langs or LANGS))
-    if not langs or 'en' in langs:  # article en français seul : pas de x-default vers l'anglais
-        alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}{path_of("en")}">'
-    kw_tag = f'<meta name="keywords" content="{E(kw)}">' if kw else ''
+    xd = x_default(langs)
+    if xd:  # 29-11 (M-04) : sans version anglaise, la version française sert de x-default
+        alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}{path_of(xd)}">'
+    kw_tag = ''
     if image == '/assets/brand/og-image.jpg' and (not img_alt or img_alt == 'MeditaDream'): img_alt = OG_IMAGE_ALT[lang]
+    sp = partage(image)
+    if sp: image, img_wh = sp, (1200, 630)
     if img_wh is None and image.startswith('/assets/'):
         img_wh = webp_size(ROOT + image)
+    if og_type == 'article' and pub:
+        kw_tag += f'<meta property="article:published_time" content="{pub}">' + (f'<meta property="article:modified_time" content="{mod}">' if mod else '')
     mime = {'webp': 'image/webp', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'png': 'image/png'}.get(image.rsplit('.', 1)[-1].lower())
     img_dim = ((f'<meta property="og:image:width" content="{img_wh[0]}"><meta property="og:image:height" content="{img_wh[1]}">' if img_wh else '')
                + (f'<meta property="og:image:type" content="{mime}">' if mime else ''))
@@ -481,8 +547,8 @@ def head(lang, title, desc, path_of, canonical, image, extra_ld='', kw='', img_a
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{BASE}{canonical}">{alts}
-<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0A0A14">{kw_tag}
-<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="MeditaDream">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0A0A14">
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="MeditaDream">{kw_tag}
 <meta property="og:url" content="{BASE}{canonical}"><meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{BASE}{image}">{img_dim}{alt_tag}
 <meta property="og:locale" content="{OG_LOCALE[lang]}">
@@ -525,16 +591,38 @@ EXTRAIT_ARTICLE = {'intro': 'appren08', 'scan': 'appren01', 'dormir': 'corpsc03'
                    'reve': 'reves01', 'astral': 'microd01', 'emc': 'trance01', 'ombre': 'ombre01'}
 
 
+def registre_vous(lang, texte):
+    """29-11 (audit M-12) : vrai si un texte français vouvoie plus qu'il ne tutoie (les encadrés de l'app suivent alors le « vous »)."""
+    if lang != 'fr': return False
+    t = re.sub(r'<[^>]+>', ' ', texte)
+    vous = len(re.findall(r'\b(?:vous|votre|vos)\b', t, re.I))
+    tu = len(re.findall(r'\b(?:tu|ton|ta|tes|toi)\b|\bt’|\bt\'', t, re.I))
+    return vous > tu
+
+
 def render_article(a, lang, arts):
     t = T[lang]
     body = ''.join(section_html(lang, sid) for sid in a['sections'])
     mins = max(2, round(words(body) / 200))
     img = f'/assets/blog/{_img_slug(a, lang)}' if a.get('image') is not None else '/assets/brand/og-image.jpg'
+    vous = registre_vous(lang, body)
+    pub = iso_paris(a['published'])   # 29-11 (M-08) : heure de parution du robot (7 h UTC) avec le fuseau de Paris
+    jm = max(a.get('modified') or a['published'], a['published'])
+    mod = pub if jm == a['published'] else iso_paris(jm)
+    imgs = [BASE + (partage(img) or img)]   # 29-11 (M-07) : l'image de partage 1200 × 630 (Google veut au moins 1200 px de large)
+    # 27-11 : extrait à écouter de la séance du sujet (articles du lundi qui parlent d'une pratique précise) ; 29-11 (M-06) : décrit
+    # aussi en données structurées (AudioObject), comme sur les autres pages à extrait
+    ext_html, ext_ld = '', None
+    try:
+        xid = EXTRAIT_ARTICLE.get(a['id'])
+        if xid: ext_html, ext_ld = app_pages.extrait_audio(sys.modules[__name__], lang, xid, vous=vous, ici=f'/{lang}/blog/{a["slug"][lang]}.html')
+    except Exception:
+        ext_html, ext_ld = '', None
     ld = {
         '@context': 'https://schema.org',
         '@graph': [
             {'@type': 'Article', 'headline': a['title'][lang], 'description': a['desc'][lang],
-             'image': BASE + img, 'datePublished': a['published'], 'dateModified': max(a.get('modified') or a['published'], a['published']), 'inLanguage': lang,   # 28-11 : jamais avant la parution
+             'image': imgs[0], 'datePublished': pub, 'dateModified': mod, 'inLanguage': lang,   # 28-11 : jamais avant la parution
              'keywords': a.get('kw', {}).get(lang, ''), 'articleSection': SECTION_LABEL[lang],
              'mainEntityOfPage': f'{BASE}/{lang}/blog/{a["slug"][lang]}.html',
              'author': {'@type': 'Organization', 'name': 'MeditaDream', 'url': BASE + (apropos_path(lang) or '/')},   # 27-11 : l'auteur renvoie à la page « À propos »
@@ -548,7 +636,8 @@ def render_article(a, lang, arts):
         ] + ([{'@type': 'FAQPage', 'mainEntity': [
                 {'@type': 'Question', 'name': q,
                  'acceptedAnswer': {'@type': 'Answer', 'text': r}}
-                for q, r in a['faq'][lang]]}] if (a.get('faq') or {}).get(lang) else []),   # 28-11 : une FAQ peut n'exister que dans une langue
+                for q, r in a['faq'][lang]]}] if (a.get('faq') or {}).get(lang) else [])   # 28-11 : une FAQ peut n'exister que dans une langue
+          + ([ext_ld] if ext_ld else []),
     }
     ld_tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
     path_of = lambda x: f'/{x}/blog/{a["slug"][x]}.html'
@@ -556,7 +645,8 @@ def render_article(a, lang, arts):
     img_alt = HERO_ALTS.get((a.get('image'), lang), a['title'][lang]) if a.get('image') is not None else a['title'][lang]
     # 20-11 (audit SEOptimer « Augmenter la longueur de la balise Title ») : « seo_title » facultatif, par langue, pour la
     # balise <title> seule ; le H1 et le reste gardent « title »
-    h = head(lang, (a.get('seo_title') or {}).get(lang) or a['title'][lang], a['desc'][lang], path_of, path_of(lang), img, ld_tag, kw=art_kw, img_alt=img_alt)
+    h = head(lang, (a.get('seo_title') or {}).get(lang) or a['title'][lang], a['desc'][lang], path_of, path_of(lang), img, ld_tag, kw=art_kw, img_alt=img_alt,
+             pub=pub, mod=mod)
     h += header_html(lang, lambda x: f'../../{x}/blog/{a["slug"][x]}.html')
     g = blog_hubs.SERIES_GROUP.get(a['id'], 'bases'); hl = blog_hubs.group_link(lang, g, HUB_ACT)
     h += PROGRESS_JS
@@ -590,12 +680,7 @@ def render_article(a, lang, arts):
         h += app_pages.practice_card(lang, a['slug']['fr'], g)
     except Exception:
         pass
-    # 27-11 : extrait à écouter de la séance du sujet (articles du lundi qui parlent d'une pratique précise)
-    try:
-        xid = EXTRAIT_ARTICLE.get(a['id'])
-        if xid: h += app_pages.extrait_audio(sys.modules[__name__], lang, xid)[0]
-    except Exception:
-        pass
+    h += ext_html
     h += toc + f'<div class="body">{body}</div>'
     if (a.get('takeaways') or {}).get(lang):   # 28-11 : par langue (ne casse plus les autres langues)
         pts = ''.join(f'<li>{E(x)}</li>' for x in a['takeaways'][lang])
@@ -638,7 +723,7 @@ def render_index(lang, arts):
         {'@type': 'Blog', 'name': t['idx_title'], 'description': t['idx_desc'], 'url': f'{BASE}/{lang}/blog/',
          'inLanguage': lang, 'publisher': {'@type': 'Organization', 'name': 'MeditaDream', 'url': BASE + '/'},
          'blogPost': [{'@type': 'BlogPosting', 'headline': a['title'][lang], 'url': f'{BASE}/{lang}/blog/{a["slug"][lang]}.html',
-                       'datePublished': a['published'], 'description': a['desc'][lang]} for a in reversed(pub)]},
+                       'datePublished': iso_paris(a['published']), 'description': a['desc'][lang]} for a in reversed(pub)]},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'MeditaDream', 'item': f'{BASE}/{lang}/'},
             {'@type': 'ListItem', 'position': 2, 'name': t['blog']}]}]}
@@ -732,7 +817,7 @@ def _scan_hero_alts():
                                  open(f'{d}/{fn}', encoding='utf-8').read()):
                 key = inv.get(m.group(1))
                 if key and key not in HERO_ALTS:
-                    HERO_ALTS[key] = m.group(2)
+                    HERO_ALTS[key] = html.unescape(m.group(2))   # 29-11 (audit I-08) : texte brut ; il était codé deux fois (« &amp;#x27; »)
 
 def render_feed(lang, arts):
     t = T[lang]
@@ -742,16 +827,19 @@ def render_feed(lang, arts):
     if lang in ('fr', 'en', 'es'):
         entries += [(x['published'], x['order'], x['slug'], x['title'], x['desc']) for x in blog_fr.index_items(blog_fr.load(), lang)]
     entries.sort()
-    for d, _, slug, title, desc in reversed(entries):
+    # 29-11 (audit M-13) : dates au format RFC 822 exigé par RSS 2.0, avec l'heure de parution (heure de Paris)
+    rfc = lambda d, o: email.utils.format_datetime(instant_paris(d, o[11:16] if o and o[:10] == d and len(o) >= 16 else None))
+    for d, o, slug, title, desc in reversed(entries):
         link = f'{BASE}/{lang}/blog/{slug}.html'
         items += (f'<item><title>{E(title)}</title><link>{link}</link>'
                   f'<guid isPermaLink="true">{link}</guid>'
-                  f'<pubDate>{d}T07:00:00Z</pubDate>'
+                  f'<pubDate>{rfc(d, o)}</pubDate>'
                   f'<description>{E(desc)}</description></item>')
+    dernier = f'<lastBuildDate>{rfc(entries[-1][0], entries[-1][1])}</lastBuildDate>' if entries else ''
     return ('<?xml version="1.0" encoding="UTF-8"?>'
             '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
             f'<title>{E(t["idx_seo"])}</title><link>{BASE}/{lang}/blog/</link>'
-            f'<description>{E(t["idx_desc"])}</description><language>{lang}</language>'
+            f'<description>{E(t["idx_desc"])}</description><language>{lang}</language>{dernier}'
             f'<atom:link href="{BASE}/{lang}/blog/feed.xml" rel="self" type="application/rss+xml"/>'
             + items + '</channel></rss>')
 
@@ -803,6 +891,7 @@ def build():
     import liens_auto; liens_auto.main()  # 07-11 : liens internes automatiques vers les pages en ligne (mots-clés de la carte)
     import seo_medias; seo_medias.main()  # texte alternatif + titre de chaque image, sitemaps images et vidéos
     import mots_medias; mots_medias.main()  # 28-11 : mot principal de la page dans ses médias (image principale, partage, audio, sitemap images)
+    import typo_fr; typo_fr.main()  # 29-11 (audit final) : apostrophe typographique ’ dans tout le texte lu des pages françaises
     import mesure; mesure.main(False)  # balise Google Analytics + consentement sur toutes les pages
 
 if __name__ == '__main__':

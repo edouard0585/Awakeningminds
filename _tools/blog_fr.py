@@ -215,6 +215,9 @@ def related(a, arts, lang='fr'):
     return [V(o, lang) for o in out]
 
 
+CREDIT = {'creditText': 'MeditaDream', 'copyrightNotice': '© MeditaDream'}
+
+
 def ld_images(a, lang, BASE):
     """Images de l'article pour les données structurées : principale, schémas, photos (ImageObject)."""
     out = []
@@ -223,6 +226,7 @@ def ld_images(a, lang, BASE):
              'description': alt or m.get('alt', ''), 'inLanguage': lang}
         if m.get('w'): d.update(width=m['w'], height=m['h'])
         if cap or m.get('cap'): d['caption'] = cap or m['cap']
+        d.update(CREDIT, creator={'@type': 'Organization', 'name': 'MeditaDream', 'url': BASE + '/'})
         return d
     out.append(io(a['photo']))
     out += [io(m) for m in a.get('schemas') or []]
@@ -245,9 +249,19 @@ def render_article(bb, a0, arts, lang='fr'):
     toc, body = toc_and_ids(body, lang)
     mins = max(3, round(bb.words(body) / 220))
     img = f'/assets/blog/{a["photo"]["src"]}'
+    # 29-11 (audit M-08) : parution avec l'heure prévue (heure de Paris) et le fuseau ; mise à jour à la même heure
+    heure = (a0.get('publish_at') or '')[11:16] or None
+    pub = bb.iso_paris(a['published'], heure)
+    jm = max(a.get('modified') or a['published'], a['published'])
+    mod = pub if jm == a['published'] else bb.iso_paris(jm, heure)
+    # 29-11 (audit M-07) : l'image de l'article = sa version de partage 1200 × 630 ; les autres images (photo, schémas) restent
+    # décrites, à part, dans le graphe (Google les veut d'au moins 1200 px de large dans « image »)
+    autres = ld_images(a, lang, BASE)
+    sp = bb.partage(img)
+    image = ([dict(autres[0], url=BASE + sp, contentUrl=BASE + sp, width=1200, height=630)] if sp else autres)
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'BlogPosting', 'headline': a['title'][:110], 'description': a['desc'], 'image': ld_images(a, lang, BASE),
-         'datePublished': a['published'], 'dateModified': max(a.get('modified') or a['published'], a['published']), 'inLanguage': lang,   # 28-11 : jamais avant la parution (articles retouchés avant de paraître)
+        {'@type': 'BlogPosting', 'headline': a['title'] if len(a['title']) <= 110 else a['seo_title'], 'description': a['desc'], 'image': image,   # 29-11 (M-01) : titre entier (le H1 ; au-delà de 110 signes, le titre de la page), jamais coupé
+         'datePublished': pub, 'dateModified': mod, 'inLanguage': lang,   # 28-11 : jamais avant la parution (articles retouchés avant de paraître)
          'keywords': a.get('kw', ''), 'articleSection': GL.get(a['group'], 'Meditation'),
          'mainEntityOfPage': BASE + url, 'wordCount': bb.words(body),
          'author': ({'@type': 'Person', 'name': a0['invite']['auteur'], 'url': a0['invite']['site']} if a0.get('invite')
@@ -260,10 +274,11 @@ def render_article(bb, a0, arts, lang='fr'):
             {'@type': 'ListItem', 'position': 3, 'name': a['seo_title']}]},
     ] + ([{'@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in a['faq']]}]
-         if a.get('faq') else [])}
+         if a.get('faq') else []) + (autres if sp else [])}
     ld_tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
     h = bb.head(lang, a['seo_title'], a['desc'], lambda x: paths[x], url, img, ld_tag,
-                kw=a.get('kw', ''), img_alt=a['photo']['alt'], langs=langs, img_wh=(a['photo'].get('w'), a['photo'].get('h')) if a['photo'].get('w') else None)
+                kw=a.get('kw', ''), img_alt=a['photo']['alt'], langs=langs, img_wh=(a['photo'].get('w'), a['photo'].get('h')) if a['photo'].get('w') else None,
+                pub=pub, mod=mod)
     h = h.replace('</style>', CSS_FR + '</style>', 1)
     h += bb.header_html(lang, lambda x: f'../..{paths[x]}' if x in paths else f'../../{x}/blog/')
     import blog_hubs as hubs
@@ -346,7 +361,8 @@ def sitemap_urls(bb, arts):
         for x in ('en', 'es'):
             if a.get(x): locs[x] = f'{bb.BASE}/{x}/blog/{a[x]["slug"]}.html'
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{u}"/>' for x, u in locs.items())
-        if 'en' in locs: alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{locs["en"]}"/>'
+        xd = bb.x_default(list(locs))   # 29-11 (M-04) : sans version anglaise, la française
+        if xd: alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{locs[xd]}"/>'
         for lang, u in locs.items():
             v = V(a, lang)
             imgs = [v['photo']['src']] + [x['src'] for x in v.get('schemas') or []] + [photos_lib()[i]['src'] for i in v.get('photos') or [] if i in photos_lib()]
