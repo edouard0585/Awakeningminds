@@ -972,6 +972,7 @@ CAT_ARTICLE = [
     (r'chaman|tambour|animal-de-pouvoir|animal-totem|trois-mondes|axis-mundi|quete-de-vision', 'shamanic'),
     (r'akashi|vies?-anterieures?|ancetres?|deuil|retrouvailles|defunt|bibliotheque', 'higherKnowledge'),
     (r'guides?-spirit|(^|-)anges?(-|$)|ange-gardien|synchronic|signes', 'guides'),
+    (r'kundalini', 'calm'),   # 28-11 : « eveil-de-la-kundalini » (nouvelle adresse de serie:36) garde l'encadré de l'ancienne (Corps, calme & sommeil)
     (r'non-dual|eveil-spirituel|(^|-)eveil(-|$)|(^|-)vide(-|$)|conscience-pure|cosmique', 'cosmic'),
     (r'techniques?-de-transe|hypnose', 'tranceTechniques'),
     (r'transe|etats?-modifies?|etats?-de-conscience', 'trance'),

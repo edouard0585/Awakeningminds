@@ -34,7 +34,7 @@ CFG = {
                  groups=[], series=['chakras'], rx=r'chakra|kundalini|troisieme-oeil|aura-'),
  'qigong': dict(hero='himalayanMonastery', acc='127,200,169', cats=['qigong', 'calm'],
                 seances=['chi01', 'chi02', 'chi03', 'chi04', 'corps01'], worlds=['himalayanMonastery', 'zenGarden', 'treeOfConsciousness'],
-                groups=[], series=[], rx=r'qi-gong|qigong|chi-qi|s-ancrer'),
+                groups=[], series=[], rx=r'qi-gong|qigong|chi-qi|(^|-)qi(-|$)|s-ancrer'),   # 28-11 : (^|-)qi(-|$) → serie:35 « qu-est-ce-que-le-qi » (ex-chi-qi-energie-vitale) reste sur ce pilier
  'reve': dict(hero='mushroomForest', acc='180,156,255', cats=['calm', 'trance'],
               seances=['reves01', 'reves02', 'corpsc03', 'consci02', 'consci05'], worlds=['mushroomForest', 'skyIsland', 'galaxy'],
               groups=[], series=['reve'], rx=r'reve|paralysie|hypnagog|sommeil|nsdr|yoga-nidra'),

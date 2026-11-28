@@ -16,6 +16,10 @@
   "p": "meditation blog",
   "s": "learn how to meditate"
  },
+ "/en/blog/30-day-meditation-challenge-journal.html": {
+  "p": "30 day meditation challenge",
+  "s": "what happens when you meditate every day"
+ },
  "/en/blog/4-week-beginner-meditation-program.html": {
   "p": "meditation course for beginners",
   "s": "free meditation course"
@@ -24,9 +28,17 @@
   "p": "5 minute mindfulness meditation",
   "s": null
  },
+ "/en/blog/altered-states-of-consciousness-without-drugs.html": {
+  "p": "states of consciousness",
+  "s": "altered states of consciousness without drugs"
+ },
  "/en/blog/altered-states-of-consciousness.html": {
   "p": "what is an altered state of consciousness",
   "s": "examples of altered states of consciousness"
+ },
+ "/en/blog/amazonian-shamanism-icaros-plant-teachers.html": {
+  "p": "amazonian shamanism",
+  "s": "peruvian shamanism"
  },
  "/en/blog/aprendeblog-community-of-knowledge.html": {
   "p": "Aprendeblog",
@@ -50,15 +62,23 @@
  },
  "/en/blog/breathing-exercises-to-calm-down.html": {
   "p": "box breathing",
-  "s": "4-7-8 breathing"
+  "s": "breathing exercises to calm down"
  },
  "/en/blog/breathing-techniques-meditation.html": {
   "p": "breathing exercises",
   "s": "breathing techniques"
  },
+ "/en/blog/cant-sleep-stop-trying-so-hard.html": {
+  "p": "can’t sleep",
+  "s": "sleep anxiety"
+ },
  "/en/blog/celtic-shamanism-druids-awen-otherworld.html": {
   "p": "celtic shamanism",
   "s": "who were the druids"
+ },
+ "/en/blog/chakra-balancing-meditation-root-to-crown.html": {
+  "p": "chakra balancing meditation",
+  "s": "20 minute chakra meditation"
  },
  "/en/blog/chakra-locations-explained.html": {
   "p": "chakra locations",
@@ -67,6 +87,10 @@
  "/en/blog/chakras-and-energy.html": {
   "p": "life force energy",
   "s": "chi energy"
+ },
+ "/en/blog/coherent-breathing-365-method.html": {
+  "p": "coherent breathing",
+  "s": "cardiac coherence breathing"
  },
  "/en/blog/crying-during-meditation-is-it-normal.html": {
   "p": "crying during meditation",
@@ -80,13 +104,41 @@
   "p": "daily meditation",
   "s": "how to start a daily meditation practice"
  },
+ "/en/blog/ecstatic-dance-benefits-flow-trance.html": {
+  "p": "ecstatic dance",
+  "s": "conscious dance"
+ },
  "/en/blog/emotions-and-inner-life.html": {
   "p": "how to process emotions",
   "s": "calm the mind"
  },
+ "/en/blog/evening-meditation-for-sleep.html": {
+  "p": "evening meditation for sleep",
+  "s": "guided meditation voice"
+ },
+ "/en/blog/falling-asleep-while-meditating.html": {
+  "p": "falling asleep while meditating",
+  "s": "how to stay awake during meditation"
+ },
  "/en/blog/find-your-power-animal-shamanic-journey.html": {
   "p": "spirit animal",
   "s": "power animal"
+ },
+ "/en/blog/forest-bathing-benefits-shinrin-yoku.html": {
+  "p": "forest bathing benefits",
+  "s": "what is forest bathing"
+ },
+ "/en/blog/full-moon-manifestation-new-moon-rituals.html": {
+  "p": "full moon manifestation",
+  "s": "new moon ritual"
+ },
+ "/en/blog/grounding-after-meditation-trance.html": {
+  "p": "grounding after meditation",
+  "s": "grounding yourself"
+ },
+ "/en/blog/grounding-techniques-for-anxiety.html": {
+  "p": "grounding techniques for anxiety",
+  "s": "5 4 3 2 1 grounding technique"
  },
  "/en/blog/guided-sleep-meditation.html": {
   "p": "how to fall asleep fast",
@@ -96,9 +148,21 @@
   "p": "positive psychology",
   "s": "is happiness a choice"
  },
+ "/en/blog/helping-spirits-shamanism-power-animal.html": {
+  "p": "helping spirits",
+  "s": "spirit allies"
+ },
  "/en/blog/ho-oponopono-meaning-hawaiian-roots.html": {
   "p": "ho oponopono",
   "s": "ho oponopono prayer"
+ },
+ "/en/blog/holotropic-breathwork-trance-risks.html": {
+  "p": "holotropic breathwork",
+  "s": "holotropic breathwork risks"
+ },
+ "/en/blog/home-altar-personal-sacred-space.html": {
+  "p": "home altar",
+  "s": "sacred space at home"
  },
  "/en/blog/how-to-access-the-akashic-records.html": {
   "p": "how to access the akashic records",
@@ -108,6 +172,10 @@
   "p": "how to astral project",
   "s": "how to astral travel"
  },
+ "/en/blog/how-to-become-a-shaman-calling-initiation.html": {
+  "p": "how to become a shaman",
+  "s": "shamanic initiation"
+ },
  "/en/blog/how-to-deal-with-thoughts-in-meditation.html": {
   "p": "mindfulness for overthinking",
   "s": "how to meditate and clear your mind"
@@ -115,6 +183,10 @@
  "/en/blog/how-to-do-shadow-work.html": {
   "p": "how to do shadow work",
   "s": "shadow work prompts"
+ },
+ "/en/blog/how-to-interpret-your-dreams.html": {
+  "p": "how to interpret your dreams",
+  "s": "dream analysis"
  },
  "/en/blog/how-to-lucid-dream.html": {
   "p": "how to lucid dream",
@@ -124,6 +196,10 @@
   "p": "how to open your heart chakra",
   "s": "heart chakra meditation"
  },
+ "/en/blog/how-to-quiet-your-inner-critic.html": {
+  "p": "inner critic",
+  "s": "how to stop negative self-talk"
+ },
  "/en/blog/how-to-remember-your-dreams.html": {
   "p": "how to remember your dreams",
   "s": "why do i forget my dreams"
@@ -132,9 +208,29 @@
   "p": "how to meditate",
   "s": "meditation guide"
  },
+ "/en/blog/hypnagogia-images-voices-before-sleep.html": {
+  "p": "hypnagogia",
+  "s": "hypnagogic hallucinations"
+ },
  "/en/blog/hypnosis-vs-meditation-differences.html": {
   "p": "hypnosis vs meditation",
   "s": "how does hypnosis work"
+ },
+ "/en/blog/is-hypnosis-dangerous-myths-warning-signs.html": {
+  "p": "is hypnosis dangerous",
+  "s": "hypnosis myths"
+ },
+ "/en/blog/korean-shamanism-mudang-gut-ritual.html": {
+  "p": "korean shamanism",
+  "s": "mudang"
+ },
+ "/en/blog/kundalini-awakening-signs-precautions.html": {
+  "p": "kundalini awakening signs",
+  "s": "what is kundalini"
+ },
+ "/en/blog/lost-city-of-atlantis-plato-myth.html": {
+  "p": "lost city of atlantis",
+  "s": "atlantis myth"
  },
  "/en/blog/loving-kindness-meditation.html": {
   "p": "metta loving kindness meditation",
@@ -144,9 +240,17 @@
   "p": "lucid dreaming techniques",
   "s": "how to induce a lucid dream"
  },
+ "/en/blog/medicine-wheel-four-directions-meaning.html": {
+  "p": "medicine wheel",
+  "s": "four directions"
+ },
  "/en/blog/meditation-benefits-science.html": {
   "p": "benefits of meditation",
   "s": "benefits of meditation science"
+ },
+ "/en/blog/meditation-for-stress-how-it-works.html": {
+  "p": "meditation for stress",
+  "s": "mindfulness for stress"
  },
  "/en/blog/meditation-posture-4-positions.html": {
   "p": "best meditation posture",
@@ -164,9 +268,37 @@
   "p": "mindfulness techniques",
   "s": "types of meditation"
  },
+ "/en/blog/memento-mori-meaning-death-meditation.html": {
+  "p": "memento mori meaning",
+  "s": "how to practice memento mori"
+ },
+ "/en/blog/michael-harner-core-shamanism.html": {
+  "p": "core shamanism",
+  "s": "michael harner"
+ },
+ "/en/blog/mongolian-throat-singing-khoomei-trance.html": {
+  "p": "mongolian throat singing",
+  "s": "overtone singing"
+ },
  "/en/blog/morning-meditation.html": {
   "p": "10 minute morning meditation",
   "s": "morning meditation routine"
+ },
+ "/en/blog/most-sacred-places-in-the-world.html": {
+  "p": "most sacred places in the world",
+  "s": "sacred sites"
+ },
+ "/en/blog/naming-emotions-affect-labeling.html": {
+  "p": "naming emotions",
+  "s": "emotional granularity"
+ },
+ "/en/blog/nature-spirits-animism-shamanic-traditions.html": {
+  "p": "animism",
+  "s": "nature spirits"
+ },
+ "/en/blog/nsdr-non-sleep-deep-rest.html": {
+  "p": "non sleep deep rest",
+  "s": "nsdr protocol"
  },
  "/en/blog/overcome-fear-gradual-exposure.html": {
   "p": "how to overcome fear",
@@ -176,17 +308,61 @@
   "p": "camino de santiago pilgrimage",
   "s": "shikoku pilgrimage"
  },
+ "/en/blog/plastic-shaman-cultural-appropriation.html": {
+  "p": "plastic shaman",
+  "s": "native american shaman"
+ },
+ "/en/blog/power-of-silence-less-noise.html": {
+  "p": "the power of silence",
+  "s": "benefits of silence"
+ },
+ "/en/blog/qi-meaning-what-is-chi-energy.html": {
+  "p": "qi meaning",
+  "s": "what is chi energy"
+ },
  "/en/blog/qigong-for-beginners-5-movements.html": {
   "p": "qigong exercises",
   "s": "10 minute qigong"
+ },
+ "/en/blog/reparenting-inner-child-work.html": {
+  "p": "reparenting",
+  "s": "inner child work"
+ },
+ "/en/blog/ryoanji-temple-zen-garden.html": {
+  "p": "ryoanji temple",
+  "s": "japanese zen garden"
+ },
+ "/en/blog/sacred-mountains-kailash-fuji-sinai.html": {
+  "p": "sacred mountains",
+  "s": "spiritual meaning of mountains"
  },
  "/en/blog/sacred-places-and-wisdom.html": {
   "p": "spiritual pilgrimage",
   "s": "sacred geography"
  },
+ "/en/blog/self-induced-cognitive-trance-science.html": {
+  "p": "self induced cognitive trance",
+  "s": "trance and hypnosis"
+ },
+ "/en/blog/self-reflection-journal-three-lines.html": {
+  "p": "self reflection journal",
+  "s": "how to start journaling"
+ },
  "/en/blog/shadow-work-jung-hidden-strengths.html": {
   "p": "shadow work",
   "s": "jungian shadow"
+ },
+ "/en/blog/shamanic-drum-choose-play-journey.html": {
+  "p": "shamanic drum",
+  "s": "shamanic drum journey"
+ },
+ "/en/blog/shamanic-extraction-letting-go.html": {
+  "p": "shamanic extraction",
+  "s": "letting go ritual"
+ },
+ "/en/blog/shamanic-rattle-meaning-and-use.html": {
+  "p": "shamanic rattle",
+  "s": "shamanic instruments"
  },
  "/en/blog/shamanism.html": {
   "p": "history of shamanism",
@@ -200,6 +376,22 @@
   "p": "how to sleep better",
   "s": "what to do when you can't sleep"
  },
+ "/en/blog/smudging-vs-smoke-cleansing.html": {
+  "p": "smudging",
+  "s": "smoke cleansing"
+ },
+ "/en/blog/soul-retrieval-and-soul-loss.html": {
+  "p": "soul retrieval",
+  "s": "soul loss"
+ },
+ "/en/blog/spiritual-journal-after-meditation-trance.html": {
+  "p": "spiritual journal",
+  "s": "journaling after meditation"
+ },
+ "/en/blog/talking-stick-meaning-talking-circles.html": {
+  "p": "talking stick meaning",
+  "s": "talking circle"
+ },
  "/en/blog/third-eye-pineal-gland-intuition.html": {
   "p": "third eye meaning",
   "s": "pineal gland third eye"
@@ -212,6 +404,14 @@
   "p": "altered states of consciousness",
   "s": "meditation and trance"
  },
+ "/en/blog/trance-and-flow-state.html": {
+  "p": "flow state",
+  "s": "how to get into a flow state"
+ },
+ "/en/blog/types-of-trance-journeying-possession-ecstasy.html": {
+  "p": "types of trance",
+  "s": "shamanic journeying"
+ },
  "/en/blog/visitation-dreams-deceased-loved-ones.html": {
   "p": "dreams about deceased loved ones",
   "s": "visitation dreams"
@@ -220,13 +420,37 @@
   "p": "walking meditation",
   "s": "walking mindfulness"
  },
+ "/en/blog/what-is-a-shaman-vs-medium.html": {
+  "p": "what is a shaman",
+  "s": "shaman vs medium"
+ },
+ "/en/blog/what-is-an-aura-science-colors.html": {
+  "p": "what is an aura",
+  "s": "how to see an aura"
+ },
  "/en/blog/what-is-mindfulness.html": {
   "p": "what is mindfulness",
   "s": "how to practice mindfulness"
  },
+ "/en/blog/what-is-past-life-regression.html": {
+  "p": "what is past life regression",
+  "s": "is past life regression real"
+ },
+ "/en/blog/what-is-rumination-how-to-stop-ruminating.html": {
+  "p": "what is rumination",
+  "s": "how to stop ruminating"
+ },
+ "/en/blog/what-is-sleep-paralysis.html": {
+  "p": "what is sleep paralysis",
+  "s": "how to get out of sleep paralysis"
+ },
  "/en/blog/what-is-trance-altered-state.html": {
   "p": "trance meaning",
   "s": "trance state"
+ },
+ "/en/blog/who-destroyed-the-library-of-alexandria.html": {
+  "p": "who destroyed the library of alexandria",
+  "s": "what happened to the library of alexandria"
  },
  "/en/blog/yoga-nidra-benefits-sleep-nsdr.html": {
   "p": "yoga nidra for sleep",
@@ -250,7 +474,7 @@
  },
  "/en/gratitude-journal.html": {
   "p": "gratitude journal app",
-  "s": "gratitude meditation"
+  "s": "gratitude journal"
  },
  "/en/guided-breathing-exercises.html": {
   "p": "guided breathing exercises",
@@ -560,6 +784,10 @@
   "p": "blog de meditación",
   "s": "cómo meditar"
  },
+ "/es/blog/alinear-los-chakras-meditacion-guiada.html": {
+  "p": "alinear chakras",
+  "s": "meditación de los chakras"
+ },
  "/es/blog/aprendeblog-comunidad-del-conocimiento.html": {
   "p": "Aprendeblog",
   "s": "comunidad del conocimiento"
@@ -568,9 +796,21 @@
   "p": "aprender a ser feliz",
   "s": "psicología positiva"
  },
+ "/es/blog/autocritica-y-dialogo-interno-negativo.html": {
+  "p": "autocrítica",
+  "s": "diálogo interno negativo"
+ },
  "/es/blog/beneficios-de-la-meditacion-segun-la-ciencia.html": {
   "p": "beneficios de la meditación según la ciencia",
   "s": null
+ },
+ "/es/blog/beneficios-de-meditar-todos-los-dias.html": {
+  "p": "beneficios de meditar todos los días",
+  "s": "reto de meditación de 30 días"
+ },
+ "/es/blog/canto-difonico-mongol-khoomii-trance.html": {
+  "p": "canto difónico",
+  "s": "canto de garganta"
  },
  "/es/blog/chakra-raiz-bloqueado-senales-ejercicios.html": {
   "p": "chakra raíz",
@@ -590,7 +830,7 @@
  },
  "/es/blog/chamanismo.html": {
   "p": "tipos de chamanismo",
-  "s": "qué es el chamanismo"
+  "s": "prácticas chamánicas"
  },
  "/es/blog/como-abrir-el-chakra-del-corazon.html": {
   "p": "chakra del corazón",
@@ -616,9 +856,17 @@
   "p": "cómo hacer una meditación guiada",
   "s": "consejos para meditar"
  },
+ "/es/blog/como-manejar-el-estres-con-meditacion.html": {
+  "p": "cómo manejar el estrés",
+  "s": "meditación para el estrés"
+ },
  "/es/blog/como-recordar-tus-suenos.html": {
   "p": "cómo recordar los sueños",
   "s": "por qué no recuerdo mis sueños"
+ },
+ "/es/blog/danza-extatica-ecstatic-dance-trance.html": {
+  "p": "ecstatic dance",
+  "s": "danza extática"
  },
  "/es/blog/diario-de-suenos-sueno-lucido.html": {
   "p": "el diario de los sueños",
@@ -664,6 +912,14 @@
   "p": "historia del mindfulness",
   "s": "historia de la meditación"
  },
+ "/es/blog/icaros-shipibo-chamanismo-amazonico.html": {
+  "p": "icaros shipibo",
+  "s": "chamanismo amazónico"
+ },
+ "/es/blog/interpretacion-de-los-suenos-sin-diccionario.html": {
+  "p": "interpretación de los sueños",
+  "s": "cómo interpretar los sueños"
+ },
  "/es/blog/llorar-durante-la-meditacion.html": {
   "p": "llorar al meditar",
   "s": "liberación emocional"
@@ -688,13 +944,29 @@
   "p": "meditación metta",
   "s": "meditación de bondad amorosa"
  },
+ "/es/blog/meditacion-nocturna-guiada-voz.html": {
+  "p": "meditación nocturna",
+  "s": "meditación antes de dormir"
+ },
  "/es/blog/meditacion-para-dormir.html": {
   "p": "cómo dormir rápido",
-  "s": "respiración 4 7 8"
+  "s": "respiración para dormir"
  },
  "/es/blog/mejor-hora-para-meditar.html": {
   "p": "cuál es la mejor hora para meditar",
   "s": "meditar por la mañana o por la noche"
+ },
+ "/es/blog/neuroplasticidad-meditacion-cerebro.html": {
+  "p": "neuroplasticidad",
+  "s": "meditación y cerebro"
+ },
+ "/es/blog/nsdr-descanso-profundo-sin-dormir.html": {
+  "p": "NSDR",
+  "s": "descanso profundo sin dormir"
+ },
+ "/es/blog/peligros-de-la-hipnosis-y-del-trance.html": {
+  "p": "peligros de la hipnosis",
+  "s": "hipnosis mitos y realidades"
  },
  "/es/blog/peregrinacion-sin-religion-camino-santiago-shikoku.html": {
   "p": "camino de santiago experiencia espiritual",
@@ -716,6 +988,18 @@
   "p": "ejercicios de qi gong",
   "s": "chi kung para principiantes"
  },
+ "/es/blog/que-es-el-aura-colores-significado.html": {
+  "p": "qué es el aura",
+  "s": "significado de los colores del aura"
+ },
+ "/es/blog/que-es-el-chi-energia-vital.html": {
+  "p": "qué es el chi",
+  "s": "energía chi"
+ },
+ "/es/blog/que-es-el-grounding-tecnicas-de-anclaje.html": {
+  "p": "qué es el grounding",
+  "s": "técnicas de anclaje"
+ },
  "/es/blog/que-es-el-ho-oponopono-origen-frases.html": {
   "p": "ho’oponopono",
   "s": "perdón te amo gracias"
@@ -728,13 +1012,33 @@
   "p": "mindfulness qué es y cómo se practica",
   "s": "atención plena"
  },
+ "/es/blog/que-es-la-kundalini-despertar-precauciones.html": {
+  "p": "qué es la kundalini",
+  "s": "despertar kundalini"
+ },
+ "/es/blog/que-es-la-paralisis-del-sueno.html": {
+  "p": "qué es la parálisis del sueño",
+  "s": "por qué da parálisis del sueño"
+ },
  "/es/blog/que-es-un-chaman-chamanismo-siberiano.html": {
   "p": "qué es un chamán",
   "s": "qué significa chamán"
  },
+ "/es/blog/que-hacer-cuando-no-puedes-dormir.html": {
+  "p": "qué hacer cuando no puedes dormir",
+  "s": "por qué no puedo dormir"
+ },
+ "/es/blog/quedarse-dormido-meditando.html": {
+  "p": "quedarse dormido meditando",
+  "s": "me duermo al meditar"
+ },
  "/es/blog/registros-akashicos-como-consultarlos.html": {
   "p": "qué son los registros akáshicos",
   "s": "cómo abrir los registros akáshicos"
+ },
+ "/es/blog/regresion-a-vidas-pasadas-hipnosis.html": {
+  "p": "regresión a vidas pasadas",
+  "s": "hipnosis regresiva"
  },
  "/es/blog/rutina-de-meditacion.html": {
   "p": "mindfulness en la vida cotidiana",
@@ -764,6 +1068,10 @@
   "p": "técnicas para tener sueños lúcidos",
   "s": "pruebas de realidad"
  },
+ "/es/blog/tambor-chamanico-elegir-tocar-viajar.html": {
+  "p": "tambor chamánico",
+  "s": "viaje chamánico con tambor"
+ },
  "/es/blog/tecnicas-de-respiracion-para-meditar.html": {
   "p": "técnicas de respiración",
   "s": "respiración para meditar"
@@ -775,6 +1083,10 @@
  "/es/blog/tipos-de-meditacion.html": {
   "p": "tipos de meditación",
   "s": "técnicas de meditación"
+ },
+ "/es/blog/tipos-de-trance-viaje-posesion-extasis.html": {
+  "p": "tipos de trance",
+  "s": "posesión espiritual"
  },
  "/es/blog/trabajo-de-sombra-jung-defectos.html": {
   "p": "trabajo de sombra",
@@ -792,6 +1104,10 @@
   "p": "cómo vencer los miedos",
   "s": "exposición gradual"
  },
+ "/es/blog/viajes-espirituales-lugares-del-mundo.html": {
+  "p": "viajes espirituales",
+  "s": "turismo espiritual"
+ },
  "/es/blog/yoga-nidra-beneficios-sueno.html": {
   "p": "yoga nidra para dormir",
   "s": "yoga nidra 10 minutos"
@@ -802,7 +1118,7 @@
  },
  "/es/diario-de-gratitud.html": {
   "p": "diario de gratitud",
-  "s": "meditación de gratitud"
+  "s": "diario de agradecimiento"
  },
  "/es/diario-de-suenos-y-diarios.html": {
   "p": "diario de sueños",
@@ -1100,6 +1416,10 @@
   "p": "accueillir ses émotions",
   "s": "émotions refoulées"
  },
+ "/fr/blog/alignement-des-chakras-meditation-guidee.html": {
+  "p": "alignement des chakras",
+  "s": "méditation des 7 chakras"
+ },
  "/fr/blog/annales-akashiques-consultation.html": {
   "p": "annales akashiques c’est quoi",
   "s": "consulter les annales akashiques"
@@ -1112,13 +1432,49 @@
   "p": "Aprendeblog",
   "s": "communauté du savoir"
  },
+ "/fr/blog/arbre-de-vie-signification-symboles-universels.html": {
+  "p": "arbre de vie signification",
+  "s": "symboles universels"
+ },
+ "/fr/blog/atlantide-mythe-platon-origine.html": {
+  "p": "mythe de l’Atlantide",
+  "s": "Atlantide Platon"
+ },
+ "/fr/blog/aura-couleurs-signification.html": {
+  "p": "aura couleurs",
+  "s": "comment voir son aura"
+ },
+ "/fr/blog/autocritique-critique-interieur.html": {
+  "p": "critique intérieur",
+  "s": "autocritique"
+ },
+ "/fr/blog/bain-de-foret-shinrin-yoku.html": {
+  "p": "shinrin yoku",
+  "s": "bain de forêt bienfaits"
+ },
+ "/fr/blog/bibliotheque-alexandrie-histoire-destruction.html": {
+  "p": "bibliothèque d’Alexandrie",
+  "s": "incendie de la bibliothèque d’Alexandrie"
+ },
  "/fr/blog/bienfaits-de-la-meditation-science.html": {
   "p": "bienfaits de la méditation",
   "s": "effets de la méditation"
  },
+ "/fr/blog/bienfaits-silence-cerveau-bruit.html": {
+  "p": "bienfaits du silence",
+  "s": "besoin de silence"
+ },
  "/fr/blog/bonheur-competence-apprendre.html": {
   "p": "qu’est-ce que le bonheur",
   "s": "psychologie positive"
+ },
+ "/fr/blog/brahma-muhurta-meditation-aube.html": {
+  "p": "brahma muhurta",
+  "s": "méditation au lever du soleil"
+ },
+ "/fr/blog/cercle-de-parole-baton-de-parole.html": {
+  "p": "cercle de parole",
+  "s": "bâton de parole"
  },
  "/fr/blog/chakra-racine-bloque-ancrage.html": {
   "p": "chakra racine",
@@ -1132,13 +1488,37 @@
   "p": "les chakras et leurs rôles",
   "s": "les 7 chakras et leurs couleurs"
  },
+ "/fr/blog/chamanisme-appropriation-culturelle-respect.html": {
+  "p": "appropriation culturelle",
+  "s": "faux chamane"
+ },
  "/fr/blog/chamanisme-celtique-druides-awen-autre-monde.html": {
   "p": "chamanisme celtique",
   "s": "qui étaient les druides"
  },
+ "/fr/blog/chamanisme-coreen-mudang-gut.html": {
+  "p": "mudang",
+  "s": "chamanisme coréen"
+ },
  "/fr/blog/chamanisme.html": {
   "p": "chamanisme définition",
   "s": "qu’est-ce que le chamanisme"
+ },
+ "/fr/blog/chant-diphonique-mongol-khoomii-transe.html": {
+  "p": "chant diphonique",
+  "s": "chant de gorge"
+ },
+ "/fr/blog/coherence-cardiaque-365-mode-emploi.html": {
+  "p": "cohérence cardiaque 365",
+  "s": "cohérence cardiaque c’est quoi"
+ },
+ "/fr/blog/combien-de-temps-mediter-par-jour.html": {
+  "p": "combien de temps méditer par jour",
+  "s": "10 minutes de méditation par jour"
+ },
+ "/fr/blog/comment-avoir-confiance-en-soi.html": {
+  "p": "comment avoir confiance en soi",
+  "s": "confiance en soi et estime de soi"
  },
  "/fr/blog/comment-bien-mediter-seance-guidee.html": {
   "p": "comment bien méditer",
@@ -1156,37 +1536,129 @@
   "p": "comment ne plus avoir peur",
   "s": "vaincre ses peurs"
  },
+ "/fr/blog/core-shamanism-michael-harner.html": {
+  "p": "Michael Harner",
+  "s": "core shamanism"
+ },
+ "/fr/blog/creer-autel-spirituel-personnel.html": {
+  "p": "autel spirituel",
+  "s": "créer un autel chez soi"
+ },
+ "/fr/blog/danse-extatique-ecstatic-dance-transe.html": {
+  "p": "danse extatique",
+  "s": "ecstatic dance"
+ },
+ "/fr/blog/defi-meditation-30-jours.html": {
+  "p": "défi méditation",
+  "s": "30 jours de méditation"
+ },
+ "/fr/blog/devenir-chamane-appel-initiation.html": {
+  "p": "devenir chamane",
+  "s": "formation chamanisme"
+ },
+ "/fr/blog/difference-chamane-guerisseur-medium.html": {
+  "p": "c’est quoi un chamane",
+  "s": null
+ },
  "/fr/blog/difference-hypnose-meditation.html": {
   "p": "hypnose et méditation",
   "s": "hypnose du sommeil"
+ },
+ "/fr/blog/differents-etats-de-conscience.html": {
+  "p": "états de conscience",
+  "s": null
  },
  "/fr/blog/emotions-et-vie-interieure.html": {
   "p": "vie intérieure",
   "s": "méditation émotions"
  },
+ "/fr/blog/enfant-interieur-reparentage.html": {
+  "p": "reparentage",
+  "s": "blessures de l’enfance"
+ },
+ "/fr/blog/esprit-protecteur-esprits-allies.html": {
+  "p": "esprit protecteur",
+  "s": "esprits alliés"
+ },
+ "/fr/blog/esprits-de-la-nature-chamanisme-animisme.html": {
+  "p": "animisme",
+  "s": "esprits de la nature"
+ },
+ "/fr/blog/etat-de-flow-et-transe.html": {
+  "p": "état de flow",
+  "s": "flow psychologie"
+ },
  "/fr/blog/etats-modifies-de-conscience.html": {
   "p": "état modifié de conscience définition",
   "s": "transe méditative"
+ },
+ "/fr/blog/eveil-de-la-kundalini.html": {
+  "p": "éveil de la kundalini",
+  "s": "syndrome kundalini"
  },
  "/fr/blog/exercices-respiration-pour-se-calmer.html": {
   "p": "exercice de respiration",
   "s": "respiration 4-7-8"
  },
+ "/fr/blog/fumigation-sauge-palo-santo-alternatives.html": {
+  "p": "fumigation sauge",
+  "s": "purifier sa maison"
+ },
  "/fr/blog/gerer-ses-pensees-meditation.html": {
   "p": "comment faire le vide dans sa tête",
   "s": "pensées parasites"
+ },
+ "/fr/blog/gestion-du-stress-meditation.html": {
+  "p": "gestion du stress",
+  "s": "méditation stress et anxiété"
+ },
+ "/fr/blog/grounding-techniques-d-ancrage.html": {
+  "p": "technique d’ancrage",
+  "s": "comment s’ancrer"
  },
  "/fr/blog/ho-oponopono-origine-quatre-phrases.html": {
   "p": "ho’oponopono",
   "s": "méditation ho’oponopono"
  },
+ "/fr/blog/hochet-chamanique-instrument-voyage.html": {
+  "p": "hochet chamanique",
+  "s": "rituel chamanique"
+ },
+ "/fr/blog/hypnagogie-images-avant-dormir.html": {
+  "p": "hypnagogie",
+  "s": "hallucinations hypnagogiques"
+ },
+ "/fr/blog/hypnose-dangers-rester-bloque-en-transe.html": {
+  "p": "hypnose dangers",
+  "s": "rester bloqué sous hypnose"
+ },
+ "/fr/blog/insomnie-que-faire.html": {
+  "p": "insomnie que faire",
+  "s": "insomnie comment dormir"
+ },
+ "/fr/blog/interpretation-et-signification-des-reves.html": {
+  "p": "interprétation et signification des rêves",
+  "s": "analyse de rêve"
+ },
+ "/fr/blog/journal-spirituel-de-transe.html": {
+  "p": "journal spirituel",
+  "s": "carnet de voyage intérieur"
+ },
+ "/fr/blog/journaling-c-est-quoi-tenir-un-journal.html": {
+  "p": "journaling c’est quoi",
+  "s": "comment tenir un journal"
+ },
  "/fr/blog/lieux-sacres-et-sagesses.html": {
   "p": "lieux de pèlerinage",
   "s": "chemins de pèlerinage"
  },
+ "/fr/blog/liste-des-emotions.html": {
+  "p": "liste des émotions",
+  "s": "vocabulaire des émotions"
+ },
  "/fr/blog/meditation-5-minutes.html": {
   "p": "méditation de 5 minutes",
-  "s": "cohérence cardiaque 5 minutes"
+  "s": "méditation 5 minutes matin"
  },
  "/fr/blog/meditation-au-quotidien.html": {
   "p": "méditation au quotidien",
@@ -1196,9 +1668,17 @@
   "p": "metta",
   "s": "méditation de bienveillance"
  },
+ "/fr/blog/meditation-dans-la-nature.html": {
+  "p": "méditation dans la nature",
+  "s": "méditation en plein air"
+ },
  "/fr/blog/meditation-du-matin.html": {
   "p": "méditation du matin",
   "s": "routine matinale"
+ },
+ "/fr/blog/meditation-du-soir-pour-dormir.html": {
+  "p": "méditation du soir pour dormir",
+  "s": "méditation avant de dormir"
  },
  "/fr/blog/meditation-en-marchant.html": {
   "p": "méditation en marchant",
@@ -1212,6 +1692,14 @@
   "p": "communication dans le couple",
   "s": "mieux communiquer en couple"
  },
+ "/fr/blog/meditation-express-5-minutes-par-jour.html": {
+  "p": "méditation express",
+  "s": "5 minutes de méditation par jour"
+ },
+ "/fr/blog/meditation-pleine-lune-et-sommeil.html": {
+  "p": "pleine lune et sommeil",
+  "s": "méditation de pleine lune"
+ },
  "/fr/blog/meditation-pour-dormir.html": {
   "p": "méditation pour s'endormir",
   "s": "comment s'endormir rapidement"
@@ -1224,6 +1712,22 @@
   "p": "vivre en pleine conscience",
   "s": "méditer tous les jours"
  },
+ "/fr/blog/memento-mori-penser-mort-mieux-vivre.html": {
+  "p": "memento mori",
+  "s": "peur de la mort"
+ },
+ "/fr/blog/montagnes-sacrees-monde.html": {
+  "p": "montagne sacrée",
+  "s": "mont Kailash"
+ },
+ "/fr/blog/neuroplasticite-meditation-cerveau.html": {
+  "p": "neuroplasticité",
+  "s": "effets de la méditation sur le cerveau"
+ },
+ "/fr/blog/nsdr-repos-profond-sans-sommeil.html": {
+  "p": "nsdr",
+  "s": "repos profond sans sommeil"
+ },
  "/fr/blog/origine-du-chamanisme-mot-chamane.html": {
   "p": "origine du chamanisme",
   "s": "chamanisme sibérien"
@@ -1232,9 +1736,17 @@
   "p": "chakra du cœur",
   "s": "chakra Anahata"
  },
+ "/fr/blog/paralysie-du-sommeil-causes.html": {
+  "p": "paralysie du sommeil causes",
+  "s": "paralysie du sommeil c’est quoi"
+ },
  "/fr/blog/pelerinage-sans-religion-compostelle-shikoku.html": {
   "p": "chemin de Compostelle",
   "s": "pèlerinage de Shikoku"
+ },
+ "/fr/blog/pensee-divergente-meditation-creativite.html": {
+  "p": "pensée divergente",
+  "s": "stimuler sa créativité"
  },
  "/fr/blog/pleine-conscience-definition.html": {
   "p": "pleine conscience",
@@ -1256,6 +1768,14 @@
   "p": "pratiquer la gratitude",
   "s": "exercice de gratitude"
  },
+ "/fr/blog/prendre-une-decision-difficile-en-meditant.html": {
+  "p": "prendre une décision difficile",
+  "s": "biais des coûts irrécupérables"
+ },
+ "/fr/blog/preparation-mentale-meditation-sport.html": {
+  "p": "préparation mentale",
+  "s": "méditation et sport"
+ },
  "/fr/blog/programme-meditation-debutant-4-semaines.html": {
   "p": "cours de méditation en ligne",
   "s": "débuter en méditation"
@@ -1267,6 +1787,22 @@
  "/fr/blog/qu-est-ce-que-la-transe.html": {
   "p": "transe définition",
   "s": "état de transe"
+ },
+ "/fr/blog/qu-est-ce-que-le-qi.html": {
+  "p": "qu’est-ce que le qi",
+  "s": "qi chinois"
+ },
+ "/fr/blog/recouvrement-ame-soul-retrieval.html": {
+  "p": "recouvrement d’âme",
+  "s": "soul retrieval"
+ },
+ "/fr/blog/regression-vies-anterieures.html": {
+  "p": "régression vies antérieures",
+  "s": "hypnose régression"
+ },
+ "/fr/blog/respiration-holotropique-transe-souffle.html": {
+  "p": "respiration holotropique",
+  "s": "respiration holotropique risques"
  },
  "/fr/blog/reve-lucide-ou-voyage-astral.html": {
   "p": "rêve lucide ou voyage astral",
@@ -1284,6 +1820,22 @@
   "p": "rituel du soir",
   "s": "relaxation avant de dormir"
  },
+ "/fr/blog/rituel-pleine-lune-et-nouvelle-lune.html": {
+  "p": "rituel de pleine lune",
+  "s": "rituel nouvelle lune"
+ },
+ "/fr/blog/roue-de-medecine-quatre-directions.html": {
+  "p": "roue de médecine",
+  "s": "quatre directions"
+ },
+ "/fr/blog/rumination-mentale-comment-en-sortir.html": {
+  "p": "rumination mentale",
+  "s": "comment arrêter de ruminer"
+ },
+ "/fr/blog/ryoanji-temple-jardin-zen-kyoto.html": {
+  "p": "ryoanji temple",
+  "s": "jardin zen kyoto"
+ },
  "/fr/blog/scan-corporel-meditation.html": {
   "p": "scan corporel",
   "s": "body scan méditation"
@@ -1291,6 +1843,10 @@
  "/fr/blog/se-souvenir-de-ses-reves.html": {
   "p": "comment se souvenir de ses rêves",
   "s": "pourquoi je ne me souviens pas de mes rêves"
+ },
+ "/fr/blog/signes-de-l-univers-plumes-papillons-pieces.html": {
+  "p": "signes de l’univers",
+  "s": "papillon signification spirituelle"
  },
  "/fr/blog/sommeil-et-reves.html": {
   "p": "sommeil et rêves",
@@ -1300,9 +1856,29 @@
   "p": "sortie de corps",
   "s": "expérience hors du corps"
  },
+ "/fr/blog/stress-des-examens-meditation-etudiant.html": {
+  "p": "stress des examens",
+  "s": "méditation étudiant"
+ },
+ "/fr/blog/stress-parental-parentalite-consciente.html": {
+  "p": "stress parental",
+  "s": "parentalité consciente"
+ },
+ "/fr/blog/sylvotherapie-effets-scientifiques.html": {
+  "p": "sylvothérapie",
+  "s": "câlin aux arbres"
+ },
  "/fr/blog/symboles-archetypes-mondes-interieurs.html": {
   "p": "archétypes",
   "s": "archétypes de Jung"
+ },
+ "/fr/blog/synchronicites-en-serie-jung.html": {
+  "p": "synchronicité",
+  "s": "coïncidence significative"
+ },
+ "/fr/blog/tambour-chamanique-choisir-jouer-voyager.html": {
+  "p": "tambour chamanique",
+  "s": "voyage au tambour chamanique"
  },
  "/fr/blog/techniques-de-meditation-guide-complet.html": {
   "p": "techniques de méditation",
@@ -1315,6 +1891,10 @@
  "/fr/blog/techniques-respiration-meditation.html": {
   "p": "respiration abdominale",
   "s": "techniques de respiration"
+ },
+ "/fr/blog/transe-cognitive-auto-induite-science.html": {
+  "p": "transe cognitive auto-induite",
+  "s": "apprendre la transe cognitive"
  },
  "/fr/blog/transe-et-etats-de-conscience.html": {
   "p": "états modifiés de conscience",
@@ -1335,6 +1915,10 @@
  "/fr/blog/trouver-son-animal-de-pouvoir.html": {
   "p": "trouver son animal totem",
   "s": "animal de pouvoir"
+ },
+ "/fr/blog/voyage-spirituel-lieux-sacres-monde.html": {
+  "p": "voyage spirituel",
+  "s": "lieux spirituels dans le monde"
  },
  "/fr/blog/yoga-nidra-bienfaits-sommeil.html": {
   "p": "yoga nidra",
@@ -1602,7 +2186,7 @@
  },
  "/fr/mondes/meditation-temple-cosmique.html": {
   "p": "méditation baleine",
-  "s": "expansion de conscience"
+  "s": "méditation chant des baleines"
  },
  "/fr/mondes/meditation-voyage-galaxie.html": {
   "p": "méditation univers",
@@ -1722,6 +2306,6 @@
  },
  "/fr/voyage-astral.html": {
   "p": "voyage astral",
-  "s": "sortie hors du corps"
+  "s": "corps astral"
  }
 }
