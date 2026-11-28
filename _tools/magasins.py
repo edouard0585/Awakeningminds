@@ -25,7 +25,7 @@ ALT = {
 }
 TITRE = {'fr': 'Télécharge MeditaDream, gratuitement', 'en': 'Download MeditaDream for free', 'es': 'Descarga MeditaDream gratis'}
 MARQUES = {
-    'fr': "App Store est une marque de service d'Apple Inc. Google Play et le logo Google Play sont des marques de Google LLC.",
+    'fr': "App Store est une marque de service d’Apple Inc. Google Play et le logo Google Play sont des marques de Google LLC.",
     'en': 'App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.',
     'es': 'App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas de Google LLC.',
 }

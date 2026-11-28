@@ -196,18 +196,18 @@
   },
   "schemas": [
    {
-    "src": "fr/yoga-nidra-bienfaits-sommeil-schema-1.webp",
+    "src": "fr/yoga-nidra-bienfaits-sommeil-schema-1-v2.webp",
     "w": 1376,
     "h": 768,
     "alt": "Schéma des bienfaits du yoga nidra : relaxation profonde, récupération, clarté mentale et sommeil amélioré",
-    "cap": "Les 4 bienfaits du yoga nidra, dont 20 minutes valant 2 à 3 heures de sommeil"
+    "cap": "Les 4 bienfaits du yoga nidra, de la relaxation profonde au sommeil"
    },
    {
-    "src": "fr/yoga-nidra-bienfaits-sommeil-schema-2.webp",
+    "src": "fr/yoga-nidra-bienfaits-sommeil-schema-2-v2.webp",
     "w": 1376,
     "h": 768,
     "alt": "Femme allongée sur un tapis pour le yoga nidra, entourée de six bienfaits : stress, émotions, sommeil, attention, énergie",
-    "cap": "Les six bienfaits du yoga nidra, du sommeil à l'énergie, et son fonctionnement"
+    "cap": "Les six bienfaits du yoga nidra, du sommeil à l’énergie, et son fonctionnement"
    }
   ],
   "insert": null,
@@ -259,14 +259,14 @@
    },
    "schemas": [
     {
-     "src": "en/yoga-nidra-the-waking-sleep-that-can-feel-diagram-1.webp",
+     "src": "en/yoga-nidra-the-waking-sleep-that-can-feel-diagram-1-v2.webp",
      "w": 1376,
      "h": 768,
      "alt": "Woman lying on a mat in yoga nidra beneath a lotus and moon, framed by scrolls listing its definition and key benefits",
      "cap": "What yoga nidra is, its key benefits and how it compares with a nap"
     },
     {
-     "src": "en/yoga-nidra-the-waking-sleep-that-can-feel-diagram-2.webp",
+     "src": "en/yoga-nidra-the-waking-sleep-that-can-feel-diagram-2-v2.webp",
      "w": 1376,
      "h": 768,
      "alt": "Woman lying on a mat in yoga nidra, brain waves, sankalpa lotus, rest and repair and key benefits panels around her",
@@ -327,7 +327,7 @@
    },
    "schemas": [
     {
-     "src": "es/yoga-nidra-beneficios-sueno-esquema-1.webp",
+     "src": "es/yoga-nidra-beneficios-sueno-esquema-1-v2.webp",
      "w": 1376,
      "h": 768,
      "alt": "Infografía de yoga nidra con una figura acostada entre nubes y la luna, su definición, beneficios y pasos de la práctica",
@@ -3450,11 +3450,11 @@
   "kw": "ho’oponopono, méditation ho’oponopono, ho’oponopono signification, pardon merci je t’aime, quatre phrases du ho’oponopono, ho’oponopono danger, ho’oponopono mantra, ho’oponopono prière du soir, ho’oponopono enfant intérieur, méditation du pardon, méditation pour se pardonner, méditation lâcher-prise, Morrnah Simeona, Ihaleakalā Hew Len, réconciliation hawaïenne",
   "group": "psy",
   "photo": {
-   "src": "en/breathing-exercises-to-calm-down.webp",
-   "src_s": "en/breathing-exercises-to-calm-down-640.webp",
-   "w": 1200,
-   "h": 670,
-   "alt": "Soleil doré en papier roulé au-dessus de vagues bleues, vertes et violettes, une image apaisante pour le ho’oponopono"
+   "src": "fr/ho-oponopono-origine-quatre-phrases.webp",
+   "src_s": "fr/ho-oponopono-origine-quatre-phrases-640.webp",
+   "w": 760,
+   "h": 424,
+   "alt": "Personne vue de dos méditant sur un rocher, halo de spirales dorées et lever de soleil, une image apaisante pour le ho’oponopono"
   },
   "schemas": [],
   "insert": null,
@@ -3492,11 +3492,11 @@
    "desc": "Ho’oponopono meaning and prayer: from Hawaiian family councils to four simple phrases. Who shaped it, and a free ho’oponopono meditation, no account needed.",
    "kw": "ho’oponopono, ho’oponopono prayer, ho’oponopono meaning, ho’oponopono meditation, ho’oponopono mantra, ho’oponopono book, ho’oponopono technique, ho’oponopono practice, I’m sorry please forgive me thank you I love you, Morrnah Simeona, Ihaleakalā Hew Len, forgiveness meditation",
    "photo": {
-    "src": "es/yoga-nidra-beneficios-sueno.webp",
-    "src_s": "es/yoga-nidra-beneficios-sueno-640.webp",
-    "w": 1200,
-    "h": 670,
-    "alt": "Golden paper-quilled sun above swirling blue, green and violet waves, a calm image for the practice of ho’oponopono"
+    "src": "en/ho-oponopono-meaning-hawaiian-roots.webp",
+    "src_s": "en/ho-oponopono-meaning-hawaiian-roots-640.webp",
+    "w": 760,
+    "h": 424,
+    "alt": "Person seen from behind meditating on a rock, a halo of golden swirls and a sunrise, a calm image for the practice of ho’oponopono"
    },
    "schemas": [],
    "insert": null,
@@ -3541,11 +3541,11 @@
    "desc": "Qué es el ho’oponopono, de dónde viene y qué significan sus frases: lo siento, perdón, te amo, gracias. Con una meditación ho’oponopono guiada y gratis.",
    "kw": "ho’oponopono, perdón te amo gracias, qué es el ho’oponopono, para qué sirve el ho’oponopono, meditación ho’oponopono, las cuatro frases del ho’oponopono, ho’oponopono para soltar, meditación del perdón, Morrnah Simeona, Ihaleakalā Hew Len, Cero límites, práctica hawaiana del perdón",
    "photo": {
-    "src": "en/breathing-exercises-to-calm-down.webp",
-    "src_s": "en/breathing-exercises-to-calm-down-640.webp",
-    "w": 1200,
-    "h": 670,
-    "alt": "Sol dorado de papel sobre olas azules, verdes y violetas en espiral, una imagen serena para la práctica del ho’oponopono"
+    "src": "es/que-es-el-ho-oponopono-origen-frases.webp",
+    "src_s": "es/que-es-el-ho-oponopono-origen-frases-640.webp",
+    "w": 760,
+    "h": 424,
+    "alt": "Persona de espaldas meditando sobre una roca, halo de espirales doradas y amanecer, una imagen serena para la práctica del ho’oponopono"
    },
    "schemas": [],
    "insert": null,
@@ -6039,7 +6039,6 @@
    ]
   ],
   "sources": [
-   "Edinger J.D. et al. — recommandations cliniques de l’American Academy of Sleep Medicine sur les interventions comportementales et psychologiques de l’insomnie chronique.",
    "Morin C.M., Espie C.A. — <em>Insomnia: A Clinical Guide to Assessment and Treatment</em>, ouvrage de référence sur les mécanismes et traitements de l’insomnie.",
    "Espie C.A. — travaux sur le modèle cognitif et comportemental de l’insomnie, l’hypervigilance et la TCC-I."
   ],
@@ -6102,7 +6101,6 @@
     ]
    ],
    "sources": [
-    "Edinger J.D. et al. — clinical practice guidelines from the American Academy of Sleep Medicine on behavioral and psychological interventions for chronic insomnia.",
     "Morin C.M., Espie C.A. — <em>Insomnia: A Clinical Guide to Assessment and Treatment</em>, a reference work on the mechanisms and treatments of insomnia.",
     "Espie C.A. — work on the cognitive behavioral model of insomnia, hypervigilance and CBT-I."
    ],
@@ -6158,7 +6156,6 @@
     ]
    ],
    "sources": [
-    "Edinger J.D. et al. — recomendaciones clínicas de la American Academy of Sleep Medicine sobre las intervenciones conductuales y psicológicas para el insomnio crónico.",
     "Morin C.M., Espie C.A. — <em>Insomnia: A Clinical Guide to Assessment and Treatment</em>, obra de referencia sobre los mecanismos y tratamientos del insomnio.",
     "Espie C.A. — trabajos sobre el modelo cognitivo-conductual del insomnio, la hipervigilancia y la TCC-I."
    ],
@@ -9272,8 +9269,7 @@
   ],
   "sources": [
    "Stanislav Grof & Christina Grof, Holotropic Breathwork: A New Approach to Self-Exploration and Therapy, SUNY Press, 2010",
-   "Kluger et al., « From Lung to Brain: Respiration Modulates Neural and Mental Activity », 2023.",
-   "NAFKAM, dossier « Holotropic therapy », informations sur preuves et sécurité."
+   "Kluger et al., « From Lung to Brain: Respiration Modulates Neural and Mental Activity », 2023."
   ],
   "publish_at": "2027-04-14T16:00",
   "published": null,
@@ -9316,8 +9312,7 @@
    ],
    "sources": [
     "Stanislav Grof & Christina Grof, Holotropic Breathwork: A New Approach to Self-Exploration and Therapy, SUNY Press, 2010",
-    "Kluger et al., “From Lung to Brain: Respiration Modulates Neural and Mental Activity,” 2023.",
-    "NAFKAM, “Holotropic therapy” file, information on evidence and safety."
+    "Kluger et al., “From Lung to Brain: Respiration Modulates Neural and Mental Activity,” 2023."
    ],
    "modified": "2026-11-28"
   },
@@ -10209,7 +10204,7 @@
   "en": {
    "slug": "astral-projection-vs-lucid-dreaming",
    "title": "Astral dreaming: astral projection or lucid dream? How to tell them apart without forcing a conclusion",
-   "seo_title": "Astral Dreaming: Astral Projection or Lucid Dream? 5 Tests",
+   "seo_title": "Astral Dream: Astral Projection or Lucid Dream? 5 Questions",
    "desc": "Astral dreaming: astral projection or lucid dream? Both can start in the same place. What sets them apart, plus five questions to sort out your experience.",
    "kw": "astral dreaming, astral projection vs lucid dreaming, lucid dreaming and astral projection, astral dream, astral projection or lucid dream, difference between lucid dreaming and astral projection, out of body experience and lucid dreaming, sleep paralysis out of body experience, lucid dream, lucid dreaming science",
    "photo": {
