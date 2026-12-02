@@ -624,7 +624,14 @@ def footer_html(lang):
 
 # 27-11 : article du lundi → séance dont l'extrait s'écoute dans l'article
 EXTRAIT_ARTICLE = {'intro': 'appren08', 'scan': 'appren01', 'dormir': 'corpsc03', 'cinqminutes': '4minut01', 'chakras': 'chakra01',
-                   'reve': 'reves01', 'astral': 'microd01', 'emc': 'trance01', 'ombre': 'ombre01'}
+                   'reve': 'reves01', 'astral': 'microd01', 'emc': 'trance01', 'ombre': 'ombre01',
+                   # 02-12 : les autres articles du lundi
+                   'posture': 'appren08', 'respiration': 'appren02', 'pensees': 'appren02', 'pleineconscience': 'appren08', 'matin': 'appren02',
+                   'programme': 'appren08', 'techniques': 'tradi01', 'bienveillance': 'cons06', 'quotidien': '4minut01',
+                   'guide-trouver': 'guides01', 'guide-signes': 'guides01', 'astral-signes': 'microd01', 'astral-dangers': 'microd01', 'lucide-risques': 'reves01',
+                   'science': 'appren02', 'histoire': 'buddhi01', 'symboles': 'lieux01'}
+
+EXTRAIT_HAUT = {'intro', 'scan', 'dormir', 'cinqminutes', 'chakras', 'reve', 'astral', 'emc', 'ombre'}   # extrait en haut de l'article
 
 
 def registre_vous(lang, texte):
@@ -716,11 +723,13 @@ def render_article(a, lang, arts):
         h += app_pages.practice_card(lang, a['slug']['fr'], g)
     except Exception:
         pass
-    h += ext_html
+    ext_haut = a['id'] in EXTRAIT_HAUT   # 02-12 : ailleurs, l'extrait vient après le texte
+    if ext_haut: h += ext_html
     h += toc + f'<div class="body">{body}</div>'
     if (a.get('takeaways') or {}).get(lang):   # 28-11 : par langue (ne casse plus les autres langues)
         pts = ''.join(f'<li>{E(x)}</li>' for x in a['takeaways'][lang])
         h += f'<aside class="take"><b>{E(TAKE_LABEL[lang])}</b><ul>{pts}</ul></aside>'
+    if not ext_haut: h += ext_html
     if (a.get('faq') or {}).get(lang):
         qa = ''.join(f'<details><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in a['faq'][lang])
         h += f'<section class="afaq"><h2>{E(FAQ_LABEL[lang])}</h2>{qa}</section>'

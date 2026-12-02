@@ -242,6 +242,31 @@ def _moyenne(p):
     return f'../../assets/blog/{m} 860w, ' if m != p['src'] and os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'blog', m)) else ''
 
 
+# 02-12 : séance dont l'extrait s'écoute dans l'article (numéro de la série → séances, la première qui a un extrait dans la langue) ;
+# à défaut, celle du thème. Le bloc se place à la fin du texte, avant les questions.
+EXTRAIT_NUM = {67: ['consci02', 'corpsc03'], 32: ['chakra01'], 71: ['ombre08'], 63: ['trance01'], 98: ['lieux01'], 62: ['shaman01'], 131: ['appren02'],
+               8: ['appren02'], 81: ['corpsc03'], 33: ['croiss04', 'cons06'], 75: ['croiss01'], 64: ['consci02'], 100: ['croiss03'],
+               69: ['shaman01'], 132: ['cons06'], 9: ['appren02'], 34: ['3emeoe01'], 38: ['chi01'], 7: ['4minut01'], 82: ['reves01'],
+               151: ['ombre01'], 79: ['ombre08'], 141: ['astr01'], 142: ['reves01'], 140: ['microd01'], 83: ['reves01'], 66: ['savoir01'],
+               36: ['chakra01'], 35: ['chi01'], 39: ['chakra01'], 40: ['chi03', 'chi01'], 13: ['4minut04', '4minut01'], 65: ['trance04', 'trance01'],
+               19: ['croiss03'], 133: ['ombre08'], 3: ['4minut01'], 37: ['chi01'], 91: ['lieux01'], 92: ['lieux01'], 93: ['lieux01'], 99: ['croiss01'],
+               102: ['trance06', 'trance01'], 136: ['4minut01'], 137: ['4minut04', '4minut01'], 80: ['appren02'], 6: ['appren08']}
+EXTRAIT_GROUPE = {'bases': ['appren02'], 'sommeil': ['corpsc03'], 'energie': ['chakra01'], 'psy': ['ombre08'], 'transe': ['trance01'],
+                  'vie': ['4minut01'], 'lieux': ['lieux01'], 'chamanisme': ['shaman01'], 'astral': ['microd01']}
+
+
+def extrait(bb, a0, lang, url, body):
+    """(html, AudioObject) de l'extrait à écouter de l'article ; rien pour les articles invités."""
+    if a0.get('invite'): return '', None
+    try:
+        import app_pages as ap
+        mid = ap.extrait_de(lang, EXTRAIT_NUM.get(a0['num']) or EXTRAIT_GROUPE.get(a0.get('group'), []))
+        if not mid: return '', None
+        return ap.extrait_audio(bb, lang, mid, vous=bb.registre_vous(lang, body), ici=url)
+    except Exception:
+        return '', None
+
+
 def render_article(bb, a0, arts, lang='fr'):
     """bb = module blog_build (head, footer, CSS, T…). a0 = entrée de la file ; lang = 'fr' ou 'en'."""
     a = V(a0, lang); t = bb.T[lang]; BASE = bb.BASE
@@ -255,6 +280,7 @@ def render_article(bb, a0, arts, lang='fr'):
     toc, body = toc_and_ids(body, lang)
     mins = max(3, round(bb.words(body) / 220))
     img = f'/assets/blog/{a["photo"]["src"]}'
+    ext_html, ext_ld = extrait(bb, a0, lang, url, body)
     # 29-11 (audit M-08) : parution avec l'heure prévue (heure de Paris) et le fuseau ; mise à jour à la même heure
     heure = (a0.get('publish_at') or '')[11:16] or None
     pub = bb.iso_paris(a['published'], heure)
@@ -280,7 +306,7 @@ def render_article(bb, a0, arts, lang='fr'):
             {'@type': 'ListItem', 'position': 3, 'name': a['seo_title']}]},
     ] + ([{'@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in a['faq']]}]
-         if a.get('faq') else []) + (autres if sp else [])}
+         if a.get('faq') else []) + ([ext_ld] if ext_ld else []) + (autres if sp else [])}
     ld_tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
     h = bb.head(lang, a['seo_title'], a['desc'], lambda x: paths[x], url, img, ld_tag,
                 kw=a.get('kw', ''), img_alt=a['photo']['alt'], langs=langs, img_wh=(a['photo'].get('w'), a['photo'].get('h')) if a['photo'].get('w') else None,
@@ -319,7 +345,7 @@ def render_article(bb, a0, arts, lang='fr'):
         if not sans_app: h += _ap0.practice_card(lang, a0['slug'], a0.get('group'))
     except Exception:
         pass
-    h += toc + f'<div class="body">{body}</div>'
+    h += toc + f'<div class="body">{body}</div>' + ext_html
     if inv:
         h += (f'<aside class="inv-auteur"><span class="inv-av" aria-hidden="true">{E(inv["initiales"])}</span><div><b>{E(inv["auteur"])}</b>'
               f'<span>{E(ui["role"])}</span></div><a class="inv-btn" href="{inv["site"]}" target="_blank" rel="noopener">{E(ui["btn"])} →</a>'

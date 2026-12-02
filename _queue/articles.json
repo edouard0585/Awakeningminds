@@ -11,7 +11,7 @@
    "es": "como-empezar-a-meditar-guia-principiantes"
   },
   "title": {
-   "fr": "Comment méditer : le guide du débutant pour commencer",
+   "fr": "Comment méditer : apprendre à méditer et par où commencer",
    "en": "How to Meditate: A Beginner’s Guide to Your First Session",
    "es": "Qué es meditar y cómo se hace, y cómo empezar: guía para principiantes"
   },
@@ -23,7 +23,7 @@
   "published": "2026-08-28",
   "hero": 9,
   "intro": {
-   "fr": "Tu te demandes comment faire pour méditer, et par où commencer ? Ce guide de méditation pour débutants reprend tout depuis le début : ce qu'est vraiment la méditation, ce qu'elle apporte au quotidien, et les idées reçues qui font abandonner. Pour commencer à méditer, aucun matériel, aucune dépense — juste ton attention et quelques minutes par jour.",
+   "fr": "Tu te demandes comment faire pour méditer, et par où commencer ? Ce guide reprend tout depuis le début : ce qu'est vraiment la méditation, ce qu'elle apporte au quotidien, et les idées reçues qui font abandonner. Pour commencer à méditer, aucun matériel, aucune dépense — juste ton attention et quelques minutes par jour.",
    "en": "Want to learn how to meditate but don't know where to begin? This beginner's meditation guide shows how to start meditating from zero: what meditation actually is, what a daily practice brings, and the myths that make people quit. No equipment, no cost — just your attention and a few minutes a day.",
    "es": "¿Quieres aprender a meditar pero no sabes por dónde empezar? Esta guía de iniciación a la meditación empieza desde cero: qué es meditar y cómo se hace, qué aporta una práctica diaria y las ideas falsas que hacen abandonar. Sin material y sin gastar nada — solo tu atención y unos minutos al día."
   },
@@ -36,11 +36,11 @@
    "p02",
    "p41"
   ],
-  "modified": "2026-11-29",
+  "modified": "2026-12-02",
   "seo_title": {
    "en": "How to Meditate for Beginners: A 5-Step Meditation Guide",
    "es": "Qué es meditar y cómo se hace: cómo empezar (principiantes)",
-   "fr": "Comment méditer : guide gratuit du débutant pour commencer"
+   "fr": "Comment méditer : le guide pour apprendre et commencer"
   },
   "faq": {
    "es": [
@@ -263,23 +263,23 @@
   "title": {
    "fr": "Position de méditation : 4 choix et 7 points de posture",
    "en": "Best meditation posture: four positions and how to choose yours",
-   "es": "Posturas para meditar: 4 posiciones válidas"
+   "es": "Posturas para meditar: 7 posiciones cómodas, paso a paso"
   },
   "seo_title": {
-   "es": "Posturas para meditar: 4 posiciones cómodas, paso a paso",
+   "es": "Posturas para meditar: 7 posiciones cómodas, paso a paso",
    "fr": "Position de méditation : 4 postures pour méditer sans forcer",
    "en": "Best meditation posture: 4 positions that actually work"
   },
   "desc": {
    "fr": "Quelle position pour méditer ? Chaise, tailleur, seiza ou allongé : 4 positions de méditation sans lotus forcé, et les 7 points d’une posture de méditation.",
    "en": "The best meditation posture, with diagrams: 4 meditation positions and poses (chair, cross-legged, seiza, lying down) and the 7 points of a dignified posture.",
-   "es": "Posturas para meditar con comodidad: en silla, con las piernas cruzadas, en seiza o acostado. Los 7 puntos de una buena posición de meditación, sin dolor."
+   "es": "Posturas para meditar: elige tu posición de meditación, en silla, con las piernas cruzadas, de rodillas, de pie, caminando o acostado, con 7 puntos clave."
   },
   "published": "2026-08-31",
   "intro": {
    "fr": "La posture de méditation n'exige ni souplesse ni lotus. Quelle que soit votre position de méditation — sur une chaise, en tailleur, à genoux ou allongé —, l'essentiel tient en sept points simples. Voici comment vous installer pour méditer confortablement, sans douleur, dès votre première séance guidée.",
    "en": "A meditation posture requires neither flexibility nor the lotus: whichever of the four meditation positions you choose — chair, cross-legged, kneeling or lying down — it all comes down to seven simple points. Here's how to sit for meditation comfortably and without pain, from your very first guided session.",
-   "es": "La postura de meditación no exige flexibilidad ni la flor de loto: en una silla, con las piernas cruzadas, de rodillas o tumbado, todo cabe en siete puntos sencillos. Así puedes sentarte cómodo y meditar sin dolor desde tu primera sesión guiada."
+   "es": "Ninguna postura de meditación exige flexibilidad ni la flor de loto. Sentado en una silla, con las piernas cruzadas, de rodillas, de pie, caminando o acostado, siempre hay una posición de meditación para ti. Así puedes ponerte cómodo y meditar sin dolor desde tu primera sesión guiada."
   },
   "faq": {
    "fr": [
@@ -311,6 +311,10 @@
     ]
    ],
    "es": [
+    [
+     "¿Cuáles son las mejores posiciones para meditar?",
+     "Hay siete que sirven a casi todo el mundo: en una silla, con las piernas cruzadas, de rodillas, de pie, caminando, acostado boca arriba y acostado de lado. La mejor es la que mantienes de 10 a 20 minutos sin dolor; para empezar, suele ser la silla."
+    ],
     [
      "¿Hay que meditar en la postura de loto?",
      "No. El loto no es obligatorio: una silla da exactamente la misma calidad de meditación. El único criterio, en todas las posturas para meditar, es mantener la posición sin dolor durante toda la sesión, con la espalda erguida y el cuerpo suelto."
@@ -355,7 +359,7 @@
     "Pain is never progress — change position."
    ],
    "es": [
-    "Los 7 puntos valen para todas las posiciones: silla, piernas cruzadas, seiza o tumbado.",
+    "Siete posturas para meditar: tres sentado, dos de pie y dos acostado.",
     "La silla es la mejor posición de meditación para empezar.",
     "Digno y relajado: la espalda se yergue, todo lo demás se suelta.",
     "El dolor nunca es progreso — cambia de posición."
@@ -370,7 +374,7 @@
    "p12",
    "p36"
   ],
-  "modified": "2026-11-29"
+  "modified": "2026-12-02"
  },
  {
   "id": "respiration",

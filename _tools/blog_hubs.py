@@ -65,7 +65,7 @@ CATS_T = {'fr': ('Les catégories du blog', 'Tous les articles « {n} »'), 'en'
 HUBS = {
  'fr': {
   'bases': dict(slug='pratique-de-la-meditation',
-    seo="Comment pratiquer la méditation : 7 étapes pour débutants",
+    seo="Comment pratiquer la méditation : 7 étapes simples",
     desc="Comment pratiquer la méditation chez toi : 7 étapes simples pour commencer et méditer facilement, de la posture au souffle, puis des guides gratuits.",
     h1="Comment pratiquer la méditation, pas à pas",
     h2="Commencer la méditation : les guides à lire",
