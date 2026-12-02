@@ -177,7 +177,7 @@ def articles_cat(bb, lang, cid, n=6):
         if not a.get('published') or a['published'] > today: continue
         if a['id'] not in c['series'] and not rx.search(a['slug']['fr']): continue
         if a['id'] in piliers.GENERAL and a['id'] not in c['series']: continue
-        img = f"{bb.SCHEMA_FILES[a['image']][lang]}-{lang}.webp" if a.get('image') is not None and a['image'] in bb.SCHEMA_FILES else None
+        img = bb.vignette(a['image'], lang) if a.get('image') is not None and a['image'] in bb.SCHEMA_FILES else None
         alt = bb.HERO_ALTS.get((a.get('image'), lang), a['title'][lang]) if img else ''
         out.append(dict(slug=a['slug'][lang], title=a['title'][lang], desc=a['desc'][lang], img=img, alt=alt, date=a['published'], order=''))
     for a0 in blog_fr.load():
@@ -723,6 +723,8 @@ def faq_html(lang, faq):
     return f'<section class="afaq"><h2>{E(L[lang]["faq"])}</h2>{qa}</section>'
 
 
+# 02-12 : pages où le mot recherché est dans le 2e paragraphe : l'extrait reste après toute l'introduction
+EXTRAIT_APRES = {('fr', 'guides'), ('es', 'fourMin')}
 LASTMOD_F = os.path.join(T, 'app_pages_lastmod.json')
 _LM = {}
 
@@ -776,8 +778,10 @@ def build(bb):
             ext_html, ext_ld = extrait_audio(bb, lang, xid, dmin(xmed, lang) if xmed else None, xmed['title'][lang] if xmed else None, ici=path) if xid else ('', None)
             body = (crumbs(lang, bc) + f'<article><div class="ap-hero">{HERO_CAT(cid, lang)}'
                     f'<div><h1>{E(s["h1"])}</h1>{meta}</div></div>'
-                    + ''.join(f'<p class="lead">{E(x)}</p>' if i == 0 else f'<p class="intro">{E(x)}</p>' for i, x in enumerate(s['intro']))
-                    + ext_html
+                    + ''.join(f'<p class="lead">{E(x)}</p>' for x in s['intro'][:1])
+                    + ''.join(f'<p class="intro">{E(x)}</p>' for x in s['intro'][1:] if (lang, cid) in EXTRAIT_APRES)
+                    + ext_html   # 02-12 : l'extrait à écouter juste après l'introduction (sur mobile il arrivait au 2e écran), la suite du texte dessous
+                    + ''.join(f'<p class="intro">{E(x)}</p>' for x in s['intro'][1:] if (lang, cid) not in EXTRAIT_APRES)
                     + f'<h2>{E(t["list"])}</h2><ol class="ap-list">{items}</ol>'
                     # 15-10 : guide propre à chaque langue (pages qui visent une requête « comment faire »)
                     + ''.join(f'<h2>{E(g["h2"])}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in g['p']) for g in s.get('guide', []))
@@ -1135,8 +1139,11 @@ def practice_card(lang, slug_fr, groupe=None):
     lab, plage, une, voir, dl = CARTE_T[lang]
     durs = [dmin(m, lang) for m in c['meds']]
     n = (plage if min(durs) != max(durs) else une).format(n=len(c['meds']), a=min(durs), b=max(durs))
+    # 02-12 : le lien dit ce que contient la page (son H1, avec le mot recherché), au lieu de « Voir les séances »
+    anc = ancre(pc, c['name'][lang]).replace('{n}', str(len(c['meds'])))
+    if anc == c['name'][lang]: anc = voir
     return (f'<aside class="ap-prat"><a class="ap-prat-c" href="{u(lang, "med", pc["slug"])}">{VIG_CAT(cid, lang)}'
-            f'<span><em>{E(lab)}</em><b>{E(c["name"][lang])}</b><span>{E(n)}</span><i>{E(voir)} →</i></span></a>'
+            f'<span><em>{E(lab)}</em><b>{E(c["name"][lang])}</b><span>{E(n)}</span><i>{E(anc)} →</i></span></a>'
             f'<a class="ap-prat-dl" href="/app/">✦ {E(dl)}</a>{lien_programme(lang, slug_fr, cid)}</aside>')
 
 

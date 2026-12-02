@@ -252,6 +252,42 @@ footer a{color:var(--muted)}
 CSS += app_pages.EXT_CSS.replace('.ap-ext', 'article.post .ap-ext')
 CSS += app_pages.piliers.MENU_CSS   # 24-10 : menu « Guides » (pages piliers), partagé par le blog et les pages de l’application
 
+# 02-12 — passe mobile (mesurée à 375 px) : le titre était collé à l'en-tête (.wrap écrasait la marge de main), l'introduction
+# (20 px, interligne 1,7) remplissait tout le premier écran, zones tactiles de 26 à 30 px. Posée en dernier, donc prioritaire.
+MOBILE_CSS = """
+main.wrap{padding-top:28px}
+.crumbs{flex-wrap:wrap;align-items:center;gap:4px 8px;line-height:1.5}
+@media(max-width:600px){
+ main.wrap{padding-top:20px}
+ .lead{font-size:17.5px;line-height:1.55;margin-bottom:20px}
+ h1{font-size:30px}
+ .ap-hero{grid-template-columns:76px minmax(0,1fr)!important;gap:14px;align-items:start!important;margin:4px 0 14px}
+ .ap-hero img{width:76px!important;height:76px!important;border-radius:18px}
+ .ap-hero h1{font-size:27px;margin-bottom:10px}
+ .ap-meta{margin:0;gap:6px}.ap-meta span{font-size:13px}
+ header .lg a{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;padding:0 8px}
+ header .b{display:inline-flex;align-items:center;min-height:44px}
+ details.mnu>summary{min-height:44px;display:inline-flex;align-items:center}
+ .crumbs a{padding:6px 0}
+ .toc a,.pl-toc a{display:block;padding:6px 0;font-size:15.5px}
+ .pl-toc a{padding:9px 13px}
+ .pill-list a{display:inline-block;padding:4px 0}
+ .badge{font-size:12px}
+ /* 02-12 : 11 articles avaient un tableau plus large que le téléphone ; chaque ligne devient un bloc (_tools/tableaux.py) */
+ article table.tm{display:block;width:100%;min-width:0!important;max-width:100%;font-size:15px;border:0}
+ article table.tm tbody,article table.tm thead{display:block}
+ article table.tm tr{display:block;padding:12px 0;border-bottom:1px solid var(--line);background:none!important}
+ article table.tm tr:first-child{display:none}
+ article table.tm thead+tbody tr:first-child{display:block}
+ article table.tm td,article table.tm th{display:block;width:auto!important;border:0;padding:3px 12px;background:none;text-align:left;overflow-wrap:break-word}
+ article table.tm tr>:first-child{color:#fff7e8;font-weight:600;font-size:16px;padding-bottom:4px}
+ article table.tm [data-l]::before{content:attr(data-l) " : ";color:var(--gold);font-weight:600;font-size:13.5px}
+ .ap-ext audio{min-height:48px}
+ .ap-ext .go{display:inline-flex;align-items:center;min-height:44px}
+ footer .wrap{font-size:15px;gap:4px 16px}footer .wrap>a{padding:9px 0}
+}
+"""
+
 # Mise en page éditoriale des articles (classe .post sur <article>) et de l'index (.bidx).
 # Portée limitée à ces classes : les pages de l'application et des formations ne changent pas.
 POST_CSS = """
@@ -557,7 +593,7 @@ def head(lang, title, desc, path_of, canonical, image, extra_ld='', kw='', img_a
 {HEAD_ICONES}{BANNIERE}
 <link rel="alternate" type="application/rss+xml" title="MeditaDream" href="{BASE}/{lang}/blog/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"></noscript>
-<style>{CSS}{POST_CSS}</style></head><body>"""
+<style>{CSS}{POST_CSS}{MOBILE_CSS}</style></head><body>"""
 
 def header_html(lang, blog_path_of):
     t = T[lang]
@@ -749,9 +785,8 @@ def render_index(lang, arts):
             return (f'<li><a href="{a["slug"]}.html">{th}<span class="tw"><h3>{E(a["title"])}</h3>'
                     f'<p>{E(a["desc"])}</p><span class="d">{E(fmt_date(a["published"], lang))}</span></span></a></li>')
         if a.get('image') is not None:
-            sl = SCHEMA_FILES[a['image']][lang]
             alt = SCHEMA_PREFIX.sub('', HERO_ALTS.get((a['image'], lang), a['title'][lang]))
-            th = f'<span class="th"><img src="../../assets/blog/{sl}-{lang}.webp" alt="{E(alt)}" loading="lazy" width="88" height="88"></span>'
+            th = f'<span class="th"><img src="../../assets/blog/{vignette(a["image"], lang)}" alt="{E(alt)}" loading="lazy" width="640" height="480"></span>'
         else:
             th = '<span class="th n">✦</span>'
         return (f'<li><a href="{a["slug"][lang]}.html">{th}<span class="tw"><h3>{E(a["title"][lang])}</h3>'
@@ -805,6 +840,12 @@ def _load_schema_files():
     # reconstruit {n: {lang: slug}} n'est pas nécessaire : articles.json référence
     # l'index du schéma ; la table est fournie ici, figée à la génération.
     return json.load(open(f'{ROOT}/_queue/schema_files.json', encoding='utf-8'))
+
+def vignette(n, lang):
+    """02-12 : le schéma en 640 px pour les cartes (960 px et jusqu'à 128 ko étaient chargés), sinon le fichier d'origine."""
+    b = f'{SCHEMA_FILES[n][lang]}-{lang}'
+    return b + ('-640.webp' if os.path.exists(f'{ROOT}/assets/blog/{b}-640.webp') else '.webp')
+
 
 HERO_ALTS = {}
 def _scan_hero_alts():

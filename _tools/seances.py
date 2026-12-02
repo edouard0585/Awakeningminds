@@ -16,11 +16,11 @@ import json, os
 DIR = {'fr': 'seances', 'en': 'sessions', 'es': 'sesiones'}
 T_ = {
     'fr': dict(bref='La séance en bref', duree='Durée', niveau='Niveau', categorie='Catégorie', meme='Dans la même catégorie',
-               toutes='Toutes les séances de la catégorie « {cat} »', seance='Séance guidée'),
+               toutes='Toutes les séances de la catégorie « {cat} »', aussi='À écouter aussi', seance='Séance guidée'),
     'en': dict(bref='The session at a glance', duree='Length', niveau='Level', categorie='Category', meme='In the same category',
-               toutes='All sessions in “{cat}”', seance='Guided session'),
+               toutes='All sessions in “{cat}”', aussi='Listen next', seance='Guided session'),
     'es': dict(bref='La sesión en breve', duree='Duración', niveau='Nivel', categorie='Categoría', meme='En la misma categoría',
-               toutes='Todas las sesiones de «{cat}»', seance='Sesión guiada'),
+               toutes='Todas las sesiones de «{cat}»', aussi='Para escuchar después', seance='Sesión guiada'),
 }
 _C = {}
 
@@ -79,6 +79,17 @@ def build(ap, bb, cat, P):
             meme = (f'<h2>{E(tx["meme"])}</h2><ul class="ap-links">'
                     + ''.join(f'<li><a href="{chemin(lang, S[x["id"]]["slug"])}">{E(S[x["id"]]["h1"])}</a></li>' for x in voisines)
                     + f'<li><a href="{cat_url}">{E(tx["toutes"].format(cat=c["name"][lang]))}</a></li></ul>')
+            # 02-12 : trois autres séances, d'abord du même groupe de catégories, puis les suivantes de la liste (en boucle) :
+            # chaque page de séance reçoit ainsi au moins trois liens de plus (certaines n'en avaient que deux)
+            ids = [x for x in S if x in ou and ou[x][1]['title'].get(lang)]
+            suite = ids[ids.index(mid) + 1:] + ids[:ids.index(mid)]
+            suite = [x for x in suite if ou[x][0] != cid]
+            g = ap.CAT_GROUP.get(cid)
+            proches = [x for x in suite if ap.CAT_GROUP.get(ou[x][0]) == g][:1]
+            autres = (proches + [x for x in suite if x not in proches])[:3]
+            if autres:
+                meme += f'<h2>{E(tx["aussi"])}</h2><ul class="ap-links">' + ''.join(
+                    f'<li><a href="{chemin(lang, S[x]["slug"])}">{E(S[x]["h1"])}</a></li>' for x in autres) + '</ul>'
             faq = [tuple(q) for q in s.get('faq', [])]
             bc = [(t['home'], f'/{lang}/'), (t['med'], ap.u(lang, 'med')), (c['name'][lang], cat_url), (m['title'][lang], None)]
             body = (ap.crumbs(lang, bc) + f'<article><div class="ap-hero">{ap.HERO_CAT(cid, lang)}<div><h1>{E(s["h1"])}</h1>{meta}</div></div>'

@@ -66,7 +66,7 @@ def pied(l):
     return (f'<!--mag--><div class="wrap" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:6px;padding-bottom:14px;'
             f'margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08);text-align:center">'
             f'<span style="font-size:14px;color:inherit">{TITRE[l]}</span>{rangee(l, 40, "0", "pied-de-page")}'
-            f'<small style="font-size:11px;opacity:.6;max-width:640px;line-height:1.4">{MARQUES[l]}</small></div><!--/mag-->')
+            f'<small style="font-size:12px;opacity:.85;max-width:640px;line-height:1.4">{MARQUES[l]}</small></div><!--/mag-->')
 
 
 def ajoute(s, l, r):

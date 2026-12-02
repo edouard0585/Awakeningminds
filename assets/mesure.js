@@ -79,12 +79,13 @@
     var fond = A('fond', '#1d1d1f'), texte = A('texte', '#ffffff'), acc = A('accent', '#ffe047'), acct = A('accent-texte', '#111111');
     box = document.createElement('div');
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', T.t);
-    box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;padding:18px 20px;border-radius:14px;' +
-      'background:' + fond + ';color:' + texte + ';box-shadow:0 10px 40px rgba(0,0,0,.35);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:left';
-    var b = 'flex:1 1 0;min-width:120px;padding:11px 16px;border-radius:10px;font:600 15px system-ui,sans-serif;cursor:pointer;border:2px solid ' + acc + ';background:' + acc + ';color:' + acct;
+    var PT = window.innerWidth < 600;   // 02-12 : sur téléphone, bandeau plus compact (il couvrait 38 % de l'écran), même texte, mêmes boutons
+    box.style.cssText = 'position:fixed;left:' + (PT ? 8 : 16) + 'px;right:' + (PT ? 8 : 16) + 'px;bottom:' + (PT ? 8 : 16) + 'px;z-index:2147483000;max-width:560px;margin:0 auto;padding:' + (PT ? '12px 14px' : '18px 20px') + ';border-radius:14px;' +
+      'background:' + fond + ';color:' + texte + ';box-shadow:0 10px 40px rgba(0,0,0,.35);font:' + (PT ? '13px/1.38' : '14px/1.5') + ' system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:left';
+    var b = 'flex:1 1 0;min-width:120px;padding:' + (PT ? 9 : 11) + 'px 16px;border-radius:10px;font:600 15px system-ui,sans-serif;cursor:pointer;border:2px solid ' + acc + ';background:' + acc + ';color:' + acct;
     var pol = A('politique', '');
-    box.innerHTML = '<p style="margin:0 0 6px;font-weight:700;font-size:15px">' + T.t + '</p><p style="margin:0 0 6px">' + T.p + '</p>' +
-      '<p style="margin:0 0 14px;opacity:.8;font-size:13px">' + T.d + (pol ? ' <a href="' + pol + '" style="color:inherit;text-decoration:underline">' + T.plus + '</a>' : '') + '</p>' +
+    box.innerHTML = '<p style="margin:0 0 ' + (PT ? 3 : 6) + 'px;font-weight:700;font-size:' + (PT ? 14 : 15) + 'px">' + T.t + '</p><p style="margin:0 0 6px">' + T.p + '</p>' +
+      '<p style="margin:0 0 ' + (PT ? 9 : 14) + 'px;opacity:.8;font-size:' + (PT ? 12 : 13) + 'px">' + T.d + (pol ? ' <a href="' + pol + '" style="color:inherit;text-decoration:underline">' + T.plus + '</a>' : '') + '</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" data-v="non" style="' + b + '">' + T.non + '</button><button type="button" data-v="oui" style="' + b + '">' + T.oui + '</button></div>';
     box.addEventListener('click', function (e) { var v = e.target.getAttribute && e.target.getAttribute('data-v'); if (v) choisir(v); });
     document.body.appendChild(box);

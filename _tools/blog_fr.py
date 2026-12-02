@@ -236,6 +236,12 @@ def ld_images(a, lang, BASE):
     return out
 
 
+def _moyenne(p):
+    """02-12 : largeur intermédiaire (860 px) de la photo principale, pour les téléphones, quand le fichier existe."""
+    m = re.sub(r'\.webp$', '-860.webp', p['src'])
+    return f'../../assets/blog/{m} 860w, ' if m != p['src'] and os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'blog', m)) else ''
+
+
 def render_article(bb, a0, arts, lang='fr'):
     """bb = module blog_build (head, footer, CSS, T…). a0 = entrée de la file ; lang = 'fr' ou 'en'."""
     a = V(a0, lang); t = bb.T[lang]; BASE = bb.BASE
@@ -304,7 +310,7 @@ def render_article(bb, a0, arts, lang='fr'):
         h += (f'<figure class="inv-banner"><img src="../../assets/blog/{ban["src"]}" srcset="../../assets/blog/{ban["src_s"]} 800w, ../../assets/blog/{ban["src"]} 1600w" '
               f'sizes="(max-width:800px) 100vw, 780px" alt="{E(p["alt"])}" width="{ban["w"]}" height="{ban["h"]}" decoding="async"></figure>')
     if not inv: h += (f'<figure class="hero-photo"><img src="../../assets/blog/{p["src"]}" '
-          f'srcset="../../assets/blog/{p["src_s"]} 640w, ../../assets/blog/{p["src"]} 1200w" sizes="(max-width:800px) 100vw, 780px" '
+          f'srcset="../../assets/blog/{p["src_s"]} 640w, {_moyenne(p)}../../assets/blog/{p["src"]} 1200w" sizes="(max-width:800px) 100vw, 780px" '
           f'alt="{E(p["alt"])}" width="{p["w"]}" height="{p["h"]}" fetchpriority="high" decoding="async"></figure>')
     h += f'<p class="lead">{E(a.get("lead") or a["desc"])}</p>'
     # 06-11 : en haut de l'article, la catégorie de séances du sujet (lien visible) et le bouton de téléchargement

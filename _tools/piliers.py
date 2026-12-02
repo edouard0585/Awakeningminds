@@ -194,7 +194,7 @@ def articles(bb, lang, key):
         if ex and ex.search(a['slug']['fr']): continue
         if a['id'] in GENERAL and a['id'] not in c['series']:
             continue   # bases générales : jamais rangées par motif
-        img = f"{bb.SCHEMA_FILES[a['image']][lang]}-{lang}.webp" if a.get('image') is not None and a['image'] in bb.SCHEMA_FILES else None
+        img = bb.vignette(a['image'], lang) if a.get('image') is not None and a['image'] in bb.SCHEMA_FILES else None
         alt = bb.HERO_ALTS.get((a.get('image'), lang), a['title'][lang]) if img else ''
         d = dict(slug=a['slug'][lang], title=a['title'][lang], desc=a['desc'][lang], img=img, alt=alt, date=a.get('published'), order='')
         if a.get('published'): pub.append(d)

@@ -245,7 +245,7 @@ def items(bb, lang):
         g = SERIES_GROUP.get(a['id'], 'bases')
         img = None
         if a.get('image') is not None:
-            img = f"{bb.SCHEMA_FILES[a['image']][lang]}-{lang}.webp"
+            img = bb.vignette(a['image'], lang)
         alt = bb.HERO_ALTS.get((a.get('image'), lang), a['title'][lang]) if img else ''
         by[g].append((a['published'], '', dict(slug=a['slug'][lang], title=a['title'][lang], desc=a['desc'][lang], img=img, alt=alt)))
     if lang in ('fr', 'en', 'es'):

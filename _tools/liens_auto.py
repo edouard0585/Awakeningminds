@@ -4,7 +4,7 @@ pages de catégories, mondes, guides, pages de fonctionnalités et pages objecti
 
 Chaque page du site a un mot-clé principal (_tools/liens_cles.json, exporté par la carte des mots-clés). Quand un
 article publié contient, dans un paragraphe ou une liste, le mot principal d'une AUTRE page déjà en ligne, ce mot
-devient un lien vers elle. Au plus 3 liens par article, un seul par page visée, jamais dans un titre, une légende,
+devient un lien vers elle. Au plus 3 liens par article (5 à partir de 1 200 mots), un seul par page visée, jamais dans un titre, une légende,
 la FAQ, l'encadré « À pratiquer » ou un lien existant, jamais vers l'article lui-même.
 
 Les pages pas encore en ligne (articles programmés, catégorie cachée par a_venir.json) n'ont pas de fichier : elles
@@ -14,7 +14,8 @@ Idempotent : les liens ajoutés portent la classe « lien-cle » et sont refaits
 import json, os, re, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MAX = 3
+MAX = 3          # page courte
+MAX_LONG = 5     # 02-12 : page d'au moins 1 200 mots (les liens restent espacés, un seul par page visée)
 ACC = {'a': 'aàâäáã', 'e': 'eéèêë', 'i': 'iîïí', 'o': 'oôöóõ', 'u': 'uùûüú', 'c': 'cç', 'n': 'nñ', 'y': 'yÿ'}
 VIDES = {'br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col', 'area', 'base', 'embed', 'track'}
 INTERDITS = {'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'figcaption', 'summary', 'button', 'script', 'style', 'details',
@@ -73,6 +74,7 @@ def lier(page, lang, url_page, cib):
     corps = AUTO.sub(r'\1', page[i:j])
     hrefs = [h for h in re.findall(r'href="([^"]+)"', corps) if not h.endswith('#extrait')]   # 29-11 : le renvoi d'un extrait (« texte de l'extrait : … ») n'empêche pas le lien du mot-clé
     parts = TAG.split(corps)
+    maxi = MAX_LONG if len(re.sub(r'<[^>]+>', ' ', corps).split()) >= 1200 else MAX
     pile, n, faits = [], 0, set()
     for k, p in enumerate(parts):
         if p.startswith('<'):
@@ -85,7 +87,7 @@ def lier(page, lang, url_page, cib):
             else:
                 pile.append((tag, m.group(3)))
             continue
-        if n >= MAX: break
+        if n >= maxi: break
         if not p.strip(): continue
         tags = {t for t, _ in pile}
         if not tags & {'p', 'li'} or tags & INTERDITS: continue
