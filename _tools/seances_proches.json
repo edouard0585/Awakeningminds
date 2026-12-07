@@ -1,0 +1,279 @@
+{
+ "fr": {
+  "cons06": [
+   "croiss03",
+   "4minut11",
+   "ombre08"
+  ],
+  "croiss03": [
+   "cons06",
+   "appren06"
+  ],
+  "buddhi02": [
+   "buddhi08",
+   "buddhi07",
+   "lieux01",
+   "cons06"
+  ],
+  "buddhi07": [
+   "buddhi02",
+   "buddhi08",
+   "lieux01"
+  ],
+  "buddhi08": [
+   "buddhi02",
+   "buddhi07",
+   "lieux01",
+   "ombre10"
+  ],
+  "4minut04": [
+   "4minut05",
+   "4minut06",
+   "appren02"
+  ],
+  "4minut05": [
+   "4minut04",
+   "appren02",
+   "corps01"
+  ],
+  "4minut06": [
+   "4minut04",
+   "cons06",
+   "appren02"
+  ],
+  "4minut11": [
+   "ombre08",
+   "cons06",
+   "4minut04"
+  ],
+  "appren02": [
+   "corps01",
+   "appren06",
+   "4minut04"
+  ],
+  "appren06": [
+   "appren02",
+   "croiss03"
+  ],
+  "corps01": [
+   "corpsc03",
+   "reves02",
+   "appren02"
+  ],
+  "corpsc03": [
+   "corps01",
+   "reves02",
+   "ombre10"
+  ],
+  "reves02": [
+   "corpsc03",
+   "corps01"
+  ],
+  "guides03": [
+   "cosmiq02",
+   "buddhi08"
+  ],
+  "lieux01": [
+   "buddhi07",
+   "buddhi02",
+   "buddhi08"
+  ],
+  "cosmiq02": [
+   "guides03",
+   "lieux01"
+  ],
+  "chi03": [
+   "appren02"
+  ],
+  "ombre08": [
+   "4minut11",
+   "ombre10",
+   "cons06"
+  ],
+  "ombre10": [
+   "corpsc03",
+   "4minut04",
+   "buddhi08"
+  ],
+  "trance06": [
+   "cosmiq02"
+  ]
+ },
+ "en": {
+  "4minut04": [
+   "4minut06",
+   "appren02",
+   "corps01"
+  ],
+  "4minut06": [
+   "4minut04",
+   "croiss05",
+   "cons06"
+  ],
+  "buddhi02": [
+   "buddhi08",
+   "buddhi07",
+   "cons06",
+   "lieux01"
+  ],
+  "buddhi07": [
+   "buddhi02",
+   "buddhi08",
+   "lieux01"
+  ],
+  "buddhi08": [
+   "buddhi02",
+   "buddhi07",
+   "lieux01",
+   "ombre08"
+  ],
+  "cons02": [
+   "reves02",
+   "corps01",
+   "chi02"
+  ],
+  "corps01": [
+   "reves02",
+   "cons02",
+   "appren02"
+  ],
+  "reves02": [
+   "corps01",
+   "cons02"
+  ],
+  "appren02": [
+   "corps01",
+   "tradi01",
+   "4minut04"
+  ],
+  "chi02": [
+   "chi03",
+   "cons02",
+   "appren02"
+  ],
+  "chi03": [
+   "chi02",
+   "lieux01",
+   "appren02"
+  ],
+  "lieux01": [
+   "buddhi07",
+   "tradi01",
+   "chi03",
+   "buddhi02"
+  ],
+  "cons06": [
+   "croiss05",
+   "ombre04",
+   "buddhi02",
+   "croiss03"
+  ],
+  "croiss03": [
+   "cons06",
+   "croiss05"
+  ],
+  "croiss05": [
+   "ombre04",
+   "cons06",
+   "4minut06"
+  ],
+  "ombre04": [
+   "croiss05",
+   "cons06",
+   "ombre08"
+  ],
+  "ombre07": [
+   "ombre04",
+   "cons06",
+   "buddhi08"
+  ],
+  "ombre08": [
+   "ombre04",
+   "cons06",
+   "buddhi08"
+  ],
+  "tradi01": [
+   "appren02",
+   "lieux01"
+  ],
+  "trance06": []
+ },
+ "es": {
+  "buddhi02": [
+   "buddhi03",
+   "buddhi08",
+   "buddhi07",
+   "cons06"
+  ],
+  "buddhi03": [
+   "buddhi02",
+   "buddhi07",
+   "buddhi08"
+  ],
+  "buddhi07": [
+   "buddhi02",
+   "buddhi03",
+   "buddhi08"
+  ],
+  "buddhi08": [
+   "buddhi02",
+   "buddhi03",
+   "buddhi07",
+   "ombre07"
+  ],
+  "4minut07": [
+   "ombre08",
+   "appren02",
+   "croiss02"
+  ],
+  "consci02": [
+   "corpsc03",
+   "trance06"
+  ],
+  "cons06": [
+   "croiss04",
+   "buddhi02",
+   "croiss02"
+  ],
+  "croiss02": [
+   "croiss04",
+   "cons06",
+   "ombre07"
+  ],
+  "croiss03": [
+   "croiss02",
+   "croiss04",
+   "cons06"
+  ],
+  "croiss04": [
+   "cons06",
+   "croiss02",
+   "ombre08"
+  ],
+  "corpsc03": [
+   "consci02",
+   "appren02"
+  ],
+  "appren02": [
+   "4minut07",
+   "corpsc03"
+  ],
+  "savoir03": [
+   "croiss04",
+   "cons06"
+  ],
+  "ombre07": [
+   "ombre08",
+   "croiss02",
+   "croiss04"
+  ],
+  "ombre08": [
+   "4minut07",
+   "croiss04",
+   "croiss02"
+  ],
+  "trance06": [
+   "consci02"
+  ]
+ }
+}

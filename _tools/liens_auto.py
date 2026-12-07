@@ -4,7 +4,7 @@ pages de catégories, mondes, guides, pages de fonctionnalités et pages objecti
 
 Chaque page du site a un mot-clé principal (_tools/liens_cles.json, exporté par la carte des mots-clés). Quand un
 article publié contient, dans un paragraphe ou une liste, le mot principal d'une AUTRE page déjà en ligne, ce mot
-devient un lien vers elle. Au plus 3 liens par article (5 à partir de 1 200 mots), un seul par page visée, jamais dans un titre, une légende,
+devient un lien vers elle. Au plus 3 liens par article (5 à partir de 1 200 mots ; 07-12 : pour un article du blog, 12 liens internes en tout dans le texte), un seul par page visée, jamais dans un titre, une légende,
 la FAQ, l'encadré « À pratiquer » ou un lien existant, jamais vers l'article lui-même.
 
 Les pages pas encore en ligne (articles programmés, catégorie cachée par a_venir.json) n'ont pas de fichier : elles
@@ -16,6 +16,7 @@ import json, os, re, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX = 3          # page courte
 MAX_LONG = 5     # 02-12 : page d'au moins 1 200 mots (les liens restent espacés, un seul par page visée)
+TOTAL_BLOG = 12  # 07-12 : article du blog — liens internes du texte, liens choisis à la main compris (~10 posés dans les sources)
 ACC = {'a': 'aàâäáã', 'e': 'eéèêë', 'i': 'iîïí', 'o': 'oôöóõ', 'u': 'uùûüú', 'c': 'cç', 'n': 'nñ', 'y': 'yÿ'}
 VIDES = {'br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col', 'area', 'base', 'embed', 'track'}
 INTERDITS = {'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'figcaption', 'summary', 'button', 'script', 'style', 'details',
@@ -64,6 +65,28 @@ EXCLUS = ('ap-prat', 'afaq', 'crumbs', 'ap-list', 'ob-med', 'ob-feat', 'ap-ob', 
           'ob-tl', 'ob-road', 'objs', 'mnu', 'mdb', 'ap-shot', 'ob-hub', 'ob-others', 'ap-sons', 'cta')
 
 
+def _internes(parts):
+    """liens internes déjà dans le texte (paragraphes et listes hors encadrés), vers une autre page du site."""
+    pile, n = [], 0
+    for p in parts:
+        if not p.startswith('<'): continue
+        m = re.match(r'<\s*(/)?\s*([a-zA-Z0-9]+)([^>]*)>', p)
+        if not m: continue
+        tag = m.group(2).lower()
+        if tag in VIDES or p.endswith('/>'): continue
+        if m.group(1):
+            while pile and pile.pop()[0] != tag: pass
+            continue
+        if tag == 'a':
+            tags = {t for t, _ in pile}
+            h = re.search(r'href="([^"]+)"', m.group(3))
+            if (h and tags & {'p', 'li'} and not any(x in a for _, a in pile for x in EXCLUS)
+                    and re.match(r'/(fr|en|es)/', h.group(1)) and not h.group(1).endswith('#extrait')):
+                n += 1
+        pile.append((tag, m.group(3)))
+    return n
+
+
 def lier(page, lang, url_page, cib):
     """ajoute au plus MAX liens dans le corps de la page (de la balise <article> à la FAQ)."""
     m0 = re.search(r'<article[\s>]', page)
@@ -75,6 +98,8 @@ def lier(page, lang, url_page, cib):
     hrefs = [h for h in re.findall(r'href="([^"]+)"', corps) if not h.endswith('#extrait')]   # 29-11 : le renvoi d'un extrait (« texte de l'extrait : … ») n'empêche pas le lien du mot-clé
     parts = TAG.split(corps)
     maxi = MAX_LONG if len(re.sub(r'<[^>]+>', ' ', corps).split()) >= 1200 else MAX
+    if '/blog/' in url_page:   # 07-12 : jamais plus de TOTAL_BLOG liens internes dans le texte d'un article
+        maxi = min(maxi, max(0, TOTAL_BLOG - _internes(parts)))
     pile, n, faits = [], 0, set()
     for k, p in enumerate(parts):
         if p.startswith('<'):

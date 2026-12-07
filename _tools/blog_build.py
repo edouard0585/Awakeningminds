@@ -938,6 +938,7 @@ def build():
     pub = sum(1 for a in arts if a.get('published'))
     print(f'✓ blog reconstruit : {pub} article(s) publié(s) × 3 langues + index + sitemap-blog.xml')
     liens_morts()   # 27-11 : un lien vers un article pas encore paru devient du texte simple
+    import lectures; lectures.main(sys.modules[__name__])  # 07-12 : articles du blog choisis pour le sujet de chaque page hors blog
     import liens_auto; liens_auto.main()  # 07-11 : liens internes automatiques vers les pages en ligne (mots-clés de la carte)
     import seo_medias; seo_medias.main()  # texte alternatif + titre de chaque image, sitemaps images et vidéos
     import mots_medias; mots_medias.main()  # 28-11 : mot principal de la page dans ses médias (image principale, partage, audio, sitemap images)

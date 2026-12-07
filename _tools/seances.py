@@ -44,6 +44,13 @@ def lien(lang, mid):
     return chemin(lang, s['slug']) if s else None
 
 
+def proches_de(lang):
+    """{id de séance: [ids de séances liées par le sujet]} pour la langue (_tools/seances_proches.json)."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seances_proches.json')
+    try: return json.load(open(f, encoding='utf-8')).get(lang, {})
+    except Exception: return {}
+
+
 def build(ap, bb, cat, P):
     E = ap.E
     ou = {m['id']: (cid, m) for cid, c in cat['categories'].items() for m in c['meds']}
@@ -87,6 +94,12 @@ def build(ap, bb, cat, P):
             g = ap.CAT_GROUP.get(cid)
             proches = [x for x in suite if ap.CAT_GROUP.get(ou[x][0]) == g][:1]
             autres = (proches + [x for x in suite if x not in proches])[:3]
+            # 07-12 (maillage) : séances choisies pour leur sujet (_tools/seances_proches.json) ; la liste en boucle ne sert
+            # plus que si la séance n'y figure pas. Jamais une séance déjà citée dans « Dans la même catégorie ».
+            choix = proches_de(lang).get(mid)
+            if choix is not None:
+                vus = {x['id'] for x in voisines}
+                autres = [x for x in choix if x in S and x in ou and ou[x][1]['title'].get(lang) and x != mid and x not in vus][:3]
             if autres:
                 meme += f'<h2>{E(tx["aussi"])}</h2><ul class="ap-links">' + ''.join(
                     f'<li><a href="{chemin(lang, S[x]["slug"])}">{E(S[x]["h1"])}</a></li>' for x in autres) + '</ul>'
