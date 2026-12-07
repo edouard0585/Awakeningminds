@@ -1,5 +1,151 @@
 [
  {
+  "slug": "mediter-avec-le-tarot",
+  "title": "Méditer avec le tarot : un rituel simple autour de la carte du jour",
+  "seo_title": "Méditer avec le tarot : le rituel de la carte du jour",
+  "desc": "Méditer avec le tarot en 10 minutes : une carte, une respiration, une question. Un rituel simple pour mieux vous écouter, sans prédiction ni pression.",
+  "kw": "méditer avec le tarot, méditation avec le tarot, carte du jour, tirage de la carte du jour, signification des cartes de tarot, rituel du matin, méditer avec une image, tarot sans prédiction",
+  "photo": {
+   "src": "invites/tarot-meditation-bougies.webp",
+   "src_s": "invites/tarot-meditation-bougies-640.webp",
+   "w": 1200,
+   "h": 800,
+   "credit": "Monstera Production / Pexels",
+   "createur": "Monstera Production",
+   "alt": "Bougies allumées, cristaux et jeu de tarot posés sur une table en bois pour un moment de méditation",
+   "legende": "Photo : Monstera Production / Pexels"
+  },
+  "schemas": [],
+  "insert": null,
+  "faq": [
+   [
+    "Faut-il croire à la voyance pour méditer avec le tarot ?",
+    "Non. Dans cette pratique, la carte sert de support visuel et de miroir, comme une œuvre d’art que l’on contemple. Aucune prédiction n’est recherchée, ce qui la rend compatible avec toutes les sensibilités."
+   ],
+   [
+    "Quel jeu de tarot choisir pour débuter ?",
+    "Un jeu aux illustrations détaillées, comme le Rider-Waite-Smith, est le plus pratique : chaque carte montre une scène complète, donc beaucoup de détails à observer. Le tarot de Marseille convient aussi si ses images vous parlent davantage."
+   ],
+   [
+    "Combien de temps doit durer une méditation avec une carte ?",
+    "Dix minutes suffisent largement pour commencer. Si vous manquez de temps, gardez seulement l’étape d’observation : trois minutes face à la carte, c’est déjà une vraie pause."
+   ]
+  ],
+  "sources": [],
+  "modified": "2026-12-07",
+  "num": 1002,
+  "group": "bases",
+  "photos": [],
+  "publish_at": "2026-12-07T21:55",
+  "published": "2026-12-07",
+  "invite": {
+   "sans_app": true,
+   "site": "https://tarot-free.com/",
+   "auteur": "Tarot-Free",
+   "type": "Organization",
+   "initiales": "TF",
+   "photo_en_tete": true,
+   "profil": {
+    "src": "invites/tarot-meditation-bougies-profil.webp",
+    "w": 192,
+    "h": 192
+   },
+   "ui": {
+    "fr": {
+     "kicker": "Article invité",
+     "par": "Par l’équipe Tarot-Free (tarot-free.com)",
+     "auteur": "L’équipe Tarot-Free",
+     "role": "Auteur invité · tarot-free.com",
+     "profil_alt": "Bougie allumée devant un triangle de bois, la photo de profil de l’équipe Tarot-Free"
+    },
+    "en": {
+     "kicker": "Guest article",
+     "par": "By the Tarot-Free team (tarot-free.com)",
+     "auteur": "The Tarot-Free team",
+     "role": "Guest author · tarot-free.com",
+     "profil_alt": "Lit candle in front of a wooden triangle, the profile picture of the Tarot-Free team"
+    },
+    "es": {
+     "kicker": "Artículo invitado",
+     "par": "Por el equipo de Tarot-Free (tarot-free.com)",
+     "auteur": "El equipo de Tarot-Free",
+     "role": "Autor invitado · tarot-free.com",
+     "profil_alt": "Vela encendida ante un triángulo de madera, la foto de perfil del equipo de Tarot-Free"
+    }
+   }
+  },
+  "en": {
+   "slug": "tarot-meditation-card-of-the-day",
+   "title": "Meditating with Tarot: A Simple Ritual Around the Card of the Day",
+   "seo_title": "Tarot Meditation: A 10-Minute Card of the Day Ritual",
+   "desc": "Tarot meditation in 10 minutes: one card, one breath, one question. A simple ritual to listen to yourself better, with no predictions and no pressure.",
+   "kw": "tarot meditation, meditating with tarot, card of the day, daily tarot card, tarot card meanings, morning ritual, meditating on an image, tarot without predictions",
+   "photo": {
+    "src": "invites/tarot-meditation-bougies.webp",
+    "src_s": "invites/tarot-meditation-bougies-640.webp",
+    "w": 1200,
+    "h": 800,
+    "credit": "Monstera Production / Pexels",
+    "createur": "Monstera Production",
+    "alt": "Lit candles, crystals and a tarot deck set on a wooden table for a moment of meditation",
+    "legende": "Photo: Monstera Production / Pexels"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [
+    [
+     "Do you have to believe in fortune-telling to meditate with tarot?",
+     "No. In this practice, the card serves as a visual support and a mirror, like a work of art you contemplate. No prediction is sought, which makes it compatible with every sensibility."
+    ],
+    [
+     "Which tarot deck should you choose to get started?",
+     "A deck with detailed illustrations, such as the Rider-Waite-Smith, is the most practical: each card shows a complete scene, so there are many details to observe. The Tarot de Marseille also works if its images speak to you more."
+    ],
+    [
+     "How long should a meditation with one card last?",
+     "Ten minutes are more than enough to begin. If you are short on time, keep only the observation step: three minutes in front of the card is already a real break."
+    ]
+   ],
+   "sources": [],
+   "modified": "2026-12-07"
+  },
+  "es": {
+   "slug": "meditar-con-el-tarot",
+   "title": "Meditar con el tarot: un ritual sencillo en torno a la carta del día",
+   "seo_title": "Meditar con el tarot: el ritual de la carta del día",
+   "desc": "Meditar con el tarot en 10 minutos: una carta, una respiración, una pregunta. Un ritual sencillo para escucharte mejor, sin predicciones ni presión.",
+   "kw": "meditar con el tarot, meditación con tarot, carta del día, tirada de la carta del día, significado de las cartas del tarot, ritual de la mañana, meditar con una imagen, tarot sin predicciones",
+   "photo": {
+    "src": "invites/tarot-meditation-bougies.webp",
+    "src_s": "invites/tarot-meditation-bougies-640.webp",
+    "w": 1200,
+    "h": 800,
+    "credit": "Monstera Production / Pexels",
+    "createur": "Monstera Production",
+    "alt": "Velas encendidas, cristales y una baraja de tarot sobre una mesa de madera para un momento de meditación",
+    "legende": "Foto: Monstera Production / Pexels"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [
+    [
+     "¿Hay que creer en la videncia para meditar con el tarot?",
+     "No. En esta práctica, la carta sirve de soporte visual y de espejo, como una obra de arte que se contempla. No se busca ninguna predicción, lo que la hace compatible con todas las sensibilidades."
+    ],
+    [
+     "¿Qué baraja de tarot elegir para empezar?",
+     "Una baraja con ilustraciones detalladas, como la Rider-Waite-Smith, es la más práctica: cada carta muestra una escena completa y, por tanto, muchos detalles que observar. El tarot de Marsella también sirve si sus imágenes te dicen más."
+    ],
+    [
+     "¿Cuánto debe durar una meditación con una carta?",
+     "Diez minutos bastan de sobra para empezar. Si te falta tiempo, quédate solo con el paso de observación: tres minutos frente a la carta ya son una verdadera pausa."
+    ]
+   ],
+   "sources": [],
+   "modified": "2026-12-07"
+  }
+ },
+ {
   "num": 7,
   "slug": "exercices-respiration-pour-se-calmer",
   "title": "Exercices de respiration contre le stress : 4 techniques pour se calmer",

@@ -89,6 +89,17 @@ article td{color:var(--muted);padding:9px 12px;border-top:1px solid var(--line);
 .cat{display:inline-block;font-family:'Avenir Next',sans-serif;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,175,106,.4);border-radius:99px;padding:3px 11px;margin-bottom:12px}
 """
 
+# 07-12 : article invité sans logo, avec signature sous le titre, photo en tête (entière, avec son crédit) ou photo de profil dans la
+# carte de l'auteur. Ces règles ne sont écrites que dans les pages de ces articles : aucune autre page du blog ne change.
+CSS_INV = """
+article.invite .inv-mast.seul{margin-bottom:10px}
+article.invite .inv-mast.seul .inv-kicker{margin-bottom:0}
+article.invite .inv-par{font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-style:italic;font-size:20px;line-height:1.4;color:var(--muted);margin:-4px 0 14px}
+article.invite .hero-photo img{aspect-ratio:auto;height:auto}
+.inv-av.ph{overflow:hidden;background:#0e0c1c;width:64px;height:64px}
+.inv-av.ph img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border:0;border-radius:50%}
+.inv-auteur.sans-btn{grid-template-columns:auto minmax(0,1fr)}
+"""
 
 
 def paris_now():
@@ -226,7 +237,11 @@ def ld_images(a, lang, BASE):
              'description': alt or m.get('alt', ''), 'inLanguage': lang}
         if m.get('w'): d.update(width=m['w'], height=m['h'])
         if cap or m.get('cap'): d['caption'] = cap or m['cap']
-        d.update(CREDIT, creator={'@type': 'Organization', 'name': 'MeditaDream', 'url': BASE + '/'})
+        if m.get('credit'):   # 07-12 : photo d'une banque d'images ou d'un invité : son propre crédit, jamais « © MeditaDream »
+            d.update(creditText=m['credit'], creator={'@type': m.get('createur_type') or 'Organization', 'name': m.get('createur') or m['credit']})
+            if m.get('licence'): d['license'] = m['licence']
+        else:
+            d.update(CREDIT, creator={'@type': 'Organization', 'name': 'MeditaDream', 'url': BASE + '/'})
         return d
     out.append(io(a['photo']))
     out += [io(m) for m in a.get('schemas') or []]
@@ -296,7 +311,7 @@ def render_article(bb, a0, arts, lang='fr'):
          'datePublished': pub, 'dateModified': mod, 'inLanguage': lang,   # 28-11 : jamais avant la parution (articles retouchés avant de paraître)
          'keywords': a.get('kw', ''), 'articleSection': GL.get(a['group'], 'Meditation'),
          'mainEntityOfPage': BASE + url, 'wordCount': bb.words(body),
-         'author': ({'@type': 'Person', 'name': a0['invite']['auteur'], 'url': a0['invite']['site']} if a0.get('invite')
+         'author': ({'@type': a0['invite'].get('type') or 'Person', 'name': a0['invite']['auteur'], 'url': a0['invite']['site']} if a0.get('invite')
                     else {'@type': 'Organization', 'name': 'MeditaDream', 'url': BASE + (bb.apropos_path(lang) or '/')}),   # 27-11 : vers « À propos »
          'publisher': {'@type': 'Organization', 'name': 'MeditaDream',
                        'logo': {'@type': 'ImageObject', 'url': f'{BASE}/assets/brand/logo.png'}}},
@@ -311,13 +326,16 @@ def render_article(bb, a0, arts, lang='fr'):
     h = bb.head(lang, a['seo_title'], a['desc'], lambda x: paths[x], url, img, ld_tag,
                 kw=a.get('kw', ''), img_alt=a['photo']['alt'], langs=langs, img_wh=(a['photo'].get('w'), a['photo'].get('h')) if a['photo'].get('w') else None,
                 pub=pub, mod=mod)
-    h = h.replace('</style>', CSS_FR + '</style>', 1)
+    inv = a0.get('invite')   # 24-11 : article invité (logo de l'invité en tête, bannière éventuelle sous le titre, carte de l'auteur)
+    ui = inv['ui'][lang] if inv else {}
+    # 07-12 : un invité sans logo (invite.logo absent) garde la mention seule ; signature sous le titre (ui.par) ; sa photo en tête de
+    # l'article avec son crédit (invite.photo_en_tete, photo.legende) ; photo de profil dans la carte de l'auteur (invite.profil)
+    inv2 = bool(inv and (not inv.get('logo') or inv.get('photo_en_tete') or inv.get('profil') or ui.get('par')))
+    h = h.replace('</style>', CSS_FR + (CSS_INV if inv2 else '') + '</style>', 1)
     h += bb.header_html(lang, lambda x: f'../..{paths[x]}' if x in paths else f'../../{x}/blog/')
     import blog_hubs as hubs
     hl = hubs.group_link(lang, a['group'], getattr(bb, 'HUB_ACT', {}))
     h += bb.PROGRESS_JS
-    inv = a0.get('invite')   # 24-11 : article invité (logo de l'invité en tête, bannière éventuelle sous le titre, carte de l'auteur)
-    ui = inv['ui'][lang] if inv else {}
     sans_app = bool(inv and inv.get('sans_app'))   # 25-11 : article invité sans bandeau ni bouton de téléchargement de l'app
     h += (f'<main class="wrap post-main"><article class="post{" invite" if inv else ""}"{" data-sans-app" if sans_app else ""}><div class="post-head"><nav class="crumbs"><a href="../">MeditaDream</a>'
           f'<span>›</span><a href="./">{E(t["blog"])}</a>'
@@ -325,9 +343,11 @@ def render_article(bb, a0, arts, lang='fr'):
           + '</nav>'
           + (f'<div class="inv-mast"><span class="inv-kicker">{E(ui["kicker"])}</span><span class="inv-logo"><img src="../../assets/blog/{inv["logo"]["src"]}" '
              f'srcset="../../assets/blog/{inv["logo"]["src_s"]} 480w, ../../assets/blog/{inv["logo"]["src"]} 900w" sizes="(max-width:600px) 76vw, 400px" '
-             f'alt="{E(ui["logo_alt"])}" width="{inv["logo"]["w"]}" height="{inv["logo"]["h"]}" fetchpriority="high" decoding="async"></span></div>' if inv else '')
+             f'alt="{E(ui["logo_alt"])}" width="{inv["logo"]["w"]}" height="{inv["logo"]["h"]}" fetchpriority="high" decoding="async"></span></div>' if inv and inv.get('logo')
+             else f'<div class="inv-mast seul"><span class="inv-kicker">{E(ui["kicker"])}</span></div>' if inv else '')
           + (f'<a class="cat" href="{hl}">' if hl else '<span class="cat">') + E(GL.get(a["group"], "Meditation"))
-          + ('</a>' if hl else '</span>') + f'<h1>{E(a["title"])}</h1>')
+          + ('</a>' if hl else '</span>') + f'<h1>{E(a["title"])}</h1>'
+          + (f'<p class="inv-par">{E(ui["par"])}</p>' if ui.get('par') else ''))
     h += (f'<div class="meta"><span>{E(t["published_on"])} {E(bb.fmt_date(a["published"], lang))}</span>'
           f'<span>{mins} {E(t["read"])}</span></div></div>')
     p = a['photo']
@@ -335,9 +355,12 @@ def render_article(bb, a0, arts, lang='fr'):
     if ban:
         h += (f'<figure class="inv-banner"><img src="../../assets/blog/{ban["src"]}" srcset="../../assets/blog/{ban["src_s"]} 800w, ../../assets/blog/{ban["src"]} 1600w" '
               f'sizes="(max-width:800px) 100vw, 780px" alt="{E(p["alt"])}" width="{ban["w"]}" height="{ban["h"]}" decoding="async"></figure>')
-    if not inv: h += (f'<figure class="hero-photo"><img src="../../assets/blog/{p["src"]}" '
-          f'srcset="../../assets/blog/{p["src_s"]} 640w, {_moyenne(p)}../../assets/blog/{p["src"]} 1200w" sizes="(max-width:800px) 100vw, 780px" '
-          f'alt="{E(p["alt"])}" width="{p["w"]}" height="{p["h"]}" fetchpriority="high" decoding="async"></figure>')
+    if not inv or (inv.get('photo_en_tete') and not ban):
+        h += (f'<figure class="hero-photo"><img src="../../assets/blog/{p["src"]}" '
+              f'srcset="../../assets/blog/{p["src_s"]} 640w, {_moyenne(p)}../../assets/blog/{p["src"]} 1200w" sizes="(max-width:800px) 100vw, 780px" '
+              f'alt="{E(p["alt"])}" width="{p["w"]}" height="{p["h"]}" fetchpriority="high" decoding="async"'
+              + (f' title="{E(a["seo_title"])}"' if inv else '') + '>'   # article invité : sans encadré « À pratiquer », la passe des médias prendrait le titre du sommaire
+              + (f'<figcaption>{E(p["legende"])}</figcaption>' if p.get('legende') else '') + '</figure>')
     h += f'<p class="lead">{E(a.get("lead") or a["desc"])}</p>'
     # 06-11 : en haut de l'article, la catégorie de séances du sujet (lien visible) et le bouton de téléchargement
     try:
@@ -346,13 +369,17 @@ def render_article(bb, a0, arts, lang='fr'):
     except Exception:
         pass
     h += toc + f'<div class="body">{body}</div>' + ext_html
-    if inv:
-        h += (f'<aside class="inv-auteur"><span class="inv-av" aria-hidden="true">{E(inv["initiales"])}</span><div><b>{E(inv["auteur"])}</b>'
-              f'<span>{E(ui["role"])}</span></div><a class="inv-btn" href="{inv["site"]}" target="_blank" rel="noopener">{E(ui["btn"])} →</a>'
-              f'<small>{E(ui["note"])}</small></aside>')
     if a.get('faq'):
         qa = ''.join(f'<details><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in a['faq'])
         h += f'<section class="afaq"><h2>{E(bb.FAQ_LABEL[lang])}</h2>{qa}</section>'
+    if inv:
+        pr = inv.get('profil')
+        av = (f'<span class="inv-av ph"><img src="../../assets/blog/{pr["src"]}" alt="{E(ui.get("profil_alt") or "")}" width="{pr["w"]}" height="{pr["h"]}" '
+              f'loading="lazy" decoding="async"></span>' if pr else f'<span class="inv-av" aria-hidden="true">{E(inv["initiales"])}</span>')
+        h += (f'<aside class="inv-auteur{"" if ui.get("btn") else " sans-btn"}">{av}<div><b>{E(ui.get("auteur") or inv["auteur"])}</b>'
+              f'<span>{E(ui["role"])}</span></div>'
+              + (f'<a class="inv-btn" href="{inv["site"]}" target="_blank" rel="noopener">{E(ui["btn"])} →</a>' if ui.get('btn') else '')
+              + (f'<small>{E(ui["note"])}</small>' if ui.get('note') else '') + '</aside>')
     if a.get('sources'):
         h += f'<aside class="sources"><b>{LBL[lang]["src"]}</b><ul>' + ''.join(f'<li>{s}</li>' for s in a['sources']) + '</ul></aside>'
     # 15-10 : renvoi vers les catégories de séances du thème de l'article (maillage blog → pages de l'app)

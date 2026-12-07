@@ -253,7 +253,7 @@ def items(bb, lang):
             a = blog_fr.V(a0, lang)
             by[a0['group']].append((a['published'], a0.get('publish_at', ''),
                                     dict(slug=a['slug'], title=a['seo_title'], desc=a['desc'], img=a['photo']['src_s'],
-                                         alt=a['photo'].get('alt', ''))))
+                                         alt=a['photo'].get('alt', ''), inv=bool(a0.get('invite')))))
     for g in by: by[g].sort(key=lambda x: (x[0], x[1]), reverse=True)
     return by
 
@@ -312,7 +312,9 @@ def render(bb, lang, g, act, by):
             {'@type': 'ListItem', 'position': 3, 'name': H['h1']}]}]
         + ([{'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in faq]}] if faq else [])}
     ld_tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
-    first = next((x for _, _, x in arts if x['img']), None)
+    # 07-12 : l'image de partage de la page de thème vient de son dernier article, jamais d'un article invité (sa photo n'est pas à
+    # MeditaDream) ; à défaut d'autre article illustré, celle de l'invité.
+    first = next((x for _, _, x in arts if x['img'] and not x.get('inv')), None) or next((x for _, _, x in arts if x['img']), None)
     img = f'/assets/blog/{first["img"]}' if first else '/assets/brand/og-image.jpg'
     og_alt = (H['h1'] + (' : ' if lang == 'fr' else ': ') + first['alt']) if first and first.get('alt') else H['h1']
     h = bb.head(lang, H['seo'], H['desc'], path_of, path_of(lang), img, ld_tag, img_alt=og_alt, og_type='website',
