@@ -63,7 +63,9 @@
       "visual07": "Une pièce familière où tombe la lumière du soir.",
       "corps05": "Une cascade imaginaire qui emporte les tensions.",
       "visual04": "Un bol chantant lointain, à suivre de l’oreille."
-    }
+    },
+    "rappel": "Me le rappeler chaque soir", "rappel_titre": "Au lit à {h}", "rappel_fichier": "heure-de-dormir",
+    "rappel_ok": "Rappel chaque soir à {r}, 15 minutes avant le coucher. Ouvre le fichier pour l’ajouter à ton agenda."
   },
   "sections": [
     {"id": "cycle-du-sommeil", "h2": "Le cycle du sommeil en bref", "toc": "Le cycle du sommeil",

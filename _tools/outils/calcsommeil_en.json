@@ -65,7 +65,9 @@
       "visual07": "A familiar room where the evening light falls.",
       "corps05": "An imaginary waterfall that carries tension away.",
       "visual04": "A distant singing bowl to follow by ear."
-    }
+    },
+    "rappel": "Remind me every night", "rappel_titre": "Bedtime at {h}", "rappel_fichier": "bedtime",
+    "rappel_ok": "A reminder every night at {r}, 15 minutes before bedtime. Open the file to add it to your calendar."
   },
   "sections": [
     {"id": "sleep-cycles", "h2": "Sleep cycles in a nutshell", "toc": "Sleep cycles",

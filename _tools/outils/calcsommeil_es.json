@@ -63,7 +63,9 @@
       "visual07": "Una habitación conocida donde cae la luz de la tarde.",
       "corps05": "Una cascada imaginaria que se lleva las tensiones.",
       "visual04": "Un cuenco cantor lejano que sigues con el oído."
-    }
+    },
+    "rappel": "Recordármelo cada noche", "rappel_titre": "A la cama a las {h}", "rappel_fichier": "hora-de-dormir",
+    "rappel_ok": "Un aviso cada noche a las {r}, 15 minutos antes de acostarte. Abre el archivo para añadirlo a tu calendario."
   },
   "sections": [
     {"id": "ciclos-de-sueno", "h2": "Los ciclos de sueño en pocas palabras", "toc": "Ciclos de sueño",

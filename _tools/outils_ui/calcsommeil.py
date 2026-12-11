@@ -12,7 +12,10 @@ assets/outils/calcsommeil/ciel-nocturne.js (ciel de la nuit à l'aube, voie lact
 filante, montagnes au loin, lune et soleil peints de l'app, vague des cycles lumineuse parcourue d'une lueur, cycles sur des
 perles) ; sélecteur en verre de nuit étoilé, flèches dorées, montre à gousset, perles des cycles sur les cartes, chat de la
 sieste et sablier de l'app (assets/outils/calcsommeil/, fabrication :
-~/Documents/outils-meditadream-0812/travail/visuels/calcsommeil/fabriquer_images.py)."""
+~/Documents/outils-meditadream-0812/travail/visuels/calcsommeil/fabriquer_images.py).
+
+12-12-2026 : « Me le rappeler chaque soir » fabrique dans le navigateur un fichier d'agenda (.ics, rien n'est envoyé) :
+un rappel quotidien 15 minutes avant l'heure de coucher choisie, avec le résumé de la nuit. « 6 cycles » reste sur une ligne."""
 
 JS = ['commun', 'calcsommeil', 'calcsommeil/ciel-nocturne']
 CYCLE = 90                     # minutes, durée moyenne d'un cycle
@@ -101,6 +104,12 @@ CSS = """
 .cs-b.ok{color:#f5e6bd;border-color:rgba(245,230,189,.4);background:rgba(245,230,189,.08)}
 .cs-b.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff,#f5e6bd 45%,#c9a15a);box-shadow:0 0 8px rgba(245,230,189,.9)}
 .cs-plage{margin:12px 0 0;text-align:center;font-size:14px;line-height:1.5;color:var(--dim)}
+.cs-cy{white-space:nowrap}
+.cs-rap{display:grid;justify-items:center;gap:8px;margin:14px 0 0}
+.cs-rapb{gap:8px;min-height:44px;padding:0 18px;font-size:14px}
+.cs-rapb svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.cs-rap-p{margin:0;max-width:34em;text-align:center;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.cs-rap-p:empty{display:none}
 .cs-nuit{position:relative;margin:18px 0 0;border-radius:22px;overflow:hidden;border:1px solid rgba(var(--acc-rgb),.25);background:#0b0e2a;min-height:150px;
  box-shadow:0 18px 40px -20px rgba(4,5,20,.9),inset 0 0 0 1px rgba(255,255,255,.03)}
 .cs-nuit svg{position:relative;display:block;width:100%;height:auto}
@@ -161,6 +170,13 @@ HORLOGE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circl
            '<path d="M12 8.5v.9M12 18.6v.9M6.5 14h.9M16.6 14h.9" stroke="#9c7a45" stroke-width=".8" stroke-linecap="round"/>'
            '<path d="M12 14V9.9M12 14l2.9 1.7" stroke="#2d2216" stroke-width="1.15" stroke-linecap="round"/><circle cx="12" cy="14" r=".9" fill="#2d2216"/>'
            '<ellipse cx="9.6" cy="10.6" rx="2.2" ry="1.1" fill="#fff" opacity=".45" transform="rotate(-32 9.6 10.6)"/></svg>')
+
+# « Me le rappeler chaque soir » : une clochette dorée (corps en or, battant, reflet)
+CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="2.9" r="1.2" fill="#e3b96a"/>'
+          '<path d="M12 3.6c-3.3 0-5.6 2.5-5.6 5.9v3.4c0 1.2-.5 2.3-1.4 3.1l-.6.5c-.4.4-.1 1.1.4 1.1h14.4c.5 0 .8-.7.4-1.1l-.6-.5'
+          'c-.9-.8-1.4-1.9-1.4-3.1V9.5c0-3.4-2.3-5.9-5.6-5.9z" fill="url(#cs-boitier)"/>'
+          '<path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#a7783a"/>'
+          '<ellipse cx="9.5" cy="8.6" rx="1.3" ry="2.7" fill="#fff" opacity=".38" transform="rotate(18 9.5 8.6)"/></svg>')
 
 # Images de l'app (assets/outils/calcsommeil/, fabriquer_images.py) : chat de la sieste, sablier de la note
 IMG_ALT = {
@@ -247,7 +263,9 @@ def widget(c):
             f'<p class="cs-q" data-q>{E(o["q_lever"])}</p><div class="cs-picker" role="group" aria-label="{E(o["q_lever"])}">{picker}</div>'
             f'<button type="button" class="cs-now" data-now hidden>{HORLOGE}{E(o["maintenant"])}</button>{regl}'
             f'<div class="cs-res"><p class="cs-res-t" data-res-t>{E(o["res_lever"])}</p><ol class="cs-cartes">{cartes(c)}</ol>'
-            f'<p class="cs-plage" data-plage>{E(o["plages"]["adulte"])}</p></div>'
+            f'<p class="cs-plage" data-plage>{E(o["plages"]["adulte"])}</p>'
+            f'<div class="cs-rap"><button type="button" class="ot-btn2 cs-rapb">{CLOCHE}{E(o["rappel"])}</button>'
+            '<p class="cs-rap-p" aria-live="polite"></p></div></div>'
             f'<div class="cs-nuit" data-nuit></div><p class="cs-vh" data-resume aria-live="polite"></p>'
             f'<p class="cs-note">{image(c, "sablier", "sablier-cycles-sommeil", 28, 56, 28)}<span>{E(o["note"])}</span></p>{sieste}</div>{soir}</div>')
 
@@ -255,7 +273,7 @@ def widget(c):
 def donnees(c):
     o = c.o
     k = ('q_lever', 'q_coucher', 'res_lever', 'res_coucher', 'cycles', 'sommeil', 'd_h', 'd_hm', 'badges', 'plages', 'resume_lever', 'resume_coucher',
-         'tl_coucher', 'tl_reveil', 'tl_endormir', 'nuit_aria', 'heures', 'minutes')
+         'tl_coucher', 'tl_reveil', 'tl_endormir', 'nuit_aria', 'heures', 'minutes', 'rappel_ok', 'rappel_titre', 'rappel_fichier')
     return {'calcsommeil': {'cycle': CYCLE, 'cycles': list(CYCLES), 'ages': {a: list(v) for a, v in AGES.items()}, 'lever': LEVER,
                             'h12': c.lang == 'en', 'lang': c.lang, 'textes': {x: o[x] for x in k}}}
 

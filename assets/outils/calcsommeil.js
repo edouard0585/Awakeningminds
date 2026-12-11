@@ -4,7 +4,9 @@
    Sélecteur d'heure : flèches du clavier (pages : 3 pas), boutons maintenus, glisser vers le haut ou le bas ; 12 h AM/PM en
    anglais. La frise de la nuit (ciel, lune, cycles, soleil) est un SVG redessiné à chaque changement et à chaque largeur.
    Réglages gardés dans ce navigateur (mdo_calcsommeil_regl) ; liens a[data-ot="lever-0700" | "coucher-2300" |
-   "coucher-maintenant"] de la page : règlent l'outil. Rien n'est envoyé ailleurs. */
+   "coucher-maintenant"] de la page : règlent l'outil. Rien n'est envoyé ailleurs.
+   12-12-2026 : « Me le rappeler chaque soir » écrit ici un fichier d'agenda (.ics) : rappel quotidien 15 min avant le
+   coucher choisi (heure locale « flottante », sans fuseau), résumé de la nuit en description. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -71,7 +73,7 @@
   var tabs = $$('[data-mode]'), panel = $('#cs-p'), q = $('[data-q]'), grp = $('.cs-picker'), now = $('[data-now]');
   var vh = $('[data-v="h"]'), vm = $('[data-v="m"]'), resT = $('[data-res-t]'), plage = $('[data-plage]');
   var cartes = $$('.cs-c'), nuitEl = $('[data-nuit]'), resumeEl = $('[data-resume]');
-  var cur = null, tAnnonce = null;
+  var cur = null, tAnnonce = null, rapB = $('.cs-rapb'), rapP = $('.cs-rap-p');
 
   function coche(sel, attr, val) {
     $$(sel).forEach(function (b) { var on = b.getAttribute(attr) === String(val); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
@@ -109,6 +111,7 @@
     clearTimeout(tAnnonce);
     if (annonce && resumeEl) tAnnonce = setTimeout(function () { resumeEl.textContent = txt; }, 450);
     if (annonce) garder();
+    if (annonce && rapP) rapP.textContent = '';   // le message parlait des réglages d'avant
   }
 
   // ───── frise de la nuit (SVG à la largeur réelle) ─────
@@ -258,6 +261,40 @@
   groupe('[data-lat]', 'data-lat', function (v) { if (LAT.indexOf(+v) >= 0) S.lat = +v; });
   groupe('[data-ap]', 'data-ap', function (v) { var t = tps(), pm = t >= 720; if ((v === 'pm') !== pm) fixe(t + (pm ? -720 : 720)); });
   cartes.forEach(function (b) { b.addEventListener('click', function () { S.n = +b.getAttribute('data-n'); rendre(true); }); });
+  // rappel chaque soir : un fichier d'agenda fait ici, ouvert par l'agenda du téléphone ou de l'ordinateur
+  function texteIcs(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function plie(l) {   // lignes de 75 octets au plus (RFC 5545), sans couper un caractère
+    var out = '', n = 0, enc = window.TextEncoder ? new TextEncoder() : null;
+    Array.from(l).forEach(function (ch) {
+      var b = enc ? enc.encode(ch).length : (ch.charCodeAt(0) < 128 ? 1 : 3);
+      if (n + b > 74) { out += '\r\n '; n = 1; }
+      out += ch; n += b;
+    });
+    return out;
+  }
+  function rappel() {
+    if (!cur) return;
+    var lit = S.mode === 'lever' ? cur.cou : S.coucher, r = mod(lit - 15), d = new Date();
+    var c = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(r / 60), r % 60, 0);
+    if (c <= d) c.setDate(c.getDate() + 1);   // déjà passé aujourd'hui : à partir de demain
+    var f8 = function (x) { return x.getFullYear() + pad(x.getMonth() + 1) + pad(x.getDate()) + 'T' + pad(x.getHours()) + pad(x.getMinutes()) + '00'; };
+    var z = d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    var titre = tpl(X.rappel_titre, { h: heure(lit) }), url = location.origin + location.pathname;
+    var resume = tpl(S.mode === 'lever' ? X.resume_lever : X.resume_coucher,
+      { t: heure(tps()), c: heure(S.mode === 'lever' ? cur.cou : cur.rev), n: cur.n, d: duree(cur.d) });
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MeditaDream//Calculateur de sommeil//' + LG.toUpperCase(), 'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT', 'UID:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) + '@meditadream.com', 'DTSTAMP:' + z,
+      'DTSTART:' + f8(c), 'DURATION:PT15M', 'RRULE:FREQ=DAILY', 'SUMMARY:' + texteIcs(titre),
+      'DESCRIPTION:' + texteIcs(resume + '\n' + url), 'URL:' + url, 'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + texteIcs(titre), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+    var ics = L.map(plie).join('\r\n') + '\r\n';
+    var u = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = u; a.download = (X.rappel_fichier || 'rappel') + '.ics'; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 15000);
+    if (rapP) { rapP.textContent = ''; setTimeout(function () { rapP.textContent = tpl(X.rappel_ok, { r: heure(r) }); }, 60); }
+  }
+  if (rapB) rapB.addEventListener('click', rappel);
   if (now) now.addEventListener('click', function () { S.coucher = maintenant(); rendre(true); });
   // liens de la page qui règlent l'outil
   document.addEventListener('click', function (e) {
