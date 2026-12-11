@@ -48,6 +48,16 @@ TECHNIQUES = {
     '478': {'phases': [('inspire', 4), ('retiens', 7), ('expire', 8)], 'choix': [('cycles', 4), ('cycles', 8)], 'defaut': 0},
     'carree': {'phases': [('inspire', 4), ('retiens', 4), ('expire', 4), ('pause', 4)], 'choix': [('min', 2), ('min', 4), ('min', 5)], 'defaut': 1},
 }
+# 12-12 (Edouard : « Pour exercice respiration que cela ne soit pas trop rapide !! ») : trois vitesses, du plus lent au
+# rythme classique de chaque technique. Chaque temps est multiplié par le facteur puis arrondi à la demi-seconde.
+# « lent » par défaut : cohérence cardiaque 6 s / 6 s, 4-7-8 en 5 / 8,5 / 9,5 s, carrée en 5 s ; plus aucune inspiration
+# sous 5 s. Le choix est gardé dans le navigateur (mdo_resp_vitesse) et peut changer pendant l'exercice.
+# Les mêmes vitesses règlent « inspirer expirer » (_tools/outils_ui/sphere.py).
+VITESSES = (('tres_lent', 1.4), ('lent', 1.2), ('classique', 1.0))
+VITESSE = 'lent'
+ICONE_VITESSE = ('<svg class="resp-son-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+                 '<path d="M4.2 16.6a7.8 7.8 0 0 1 15.6 0" fill="none"/><path d="M12 16.6 8.6 12.1" fill="none"/>'
+                 '<circle cx="12" cy="16.6" r="1.5" stroke="none"/></svg>')
 # Dans la page : image de partage (la femme qui respire, 1200 × 630, sans texte ; à défaut un monde de l'app), image d'un
 # monde de l'app dans la section sur l'app (clé « monde » de la section : pas de capture d'écran, leurs chiffres vieillissent),
 # séances de l'app autour du souffle, catégories et objectifs liés en bas de page.
@@ -117,6 +127,7 @@ main.wrap:has(.ol-page){padding-top:24px}
 .resp-sons{display:flex;flex:1 1 auto;min-width:0;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.16);border-radius:99px}
 .resp-sons label{display:flex;flex:1 1 auto;align-items:center;justify-content:center;min-height:38px;padding:0 8px;border:1px solid transparent;border-radius:99px;
  color:var(--muted);font-size:14px;line-height:1.15;text-align:center;white-space:nowrap}
+.resp-vit{display:flex;align-items:center;gap:8px;max-width:340px;margin:12px auto 0}
 .resp-fin{max-width:440px;margin:0 auto;padding:6px 10px 12px;border-radius:16px;text-align:center}
 .resp-fin strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:27px;font-weight:600;line-height:1.15;color:#fff7e8}
 .resp-fin>span{display:block;margin:8px 0 16px;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:balance}
@@ -149,6 +160,7 @@ html:not(.js) .resp-sansjs{display:block}
  .resp-fin{grid-area:fin;margin:16px 0 0 -10px;text-align:left}
  .resp-cmd{grid-area:cmd;justify-content:flex-start;max-width:none;margin:18px 0 0}
  .resp-son{grid-area:son;width:100%;max-width:360px;margin:16px 0 0}
+ .resp-vit{max-width:360px;margin:12px 0 0}
  .resp-scene{grid-area:scene;max-width:340px;margin:0}
  .resp-go{flex:0 1 176px;min-width:120px;padding:0 20px}
  .resp-re{flex:0 1 auto;padding:0 22px}
@@ -236,10 +248,25 @@ def sans_liens(ap, txt):
     return ap.piliers.plain(txt)
 
 
-def cycles(tech, genre, n):
-    """Nombre de cycles d'un choix de durée (minutes arrondies au cycle entier supérieur)."""
-    c = sum(s for _, s in TECHNIQUES[tech]['phases'])
-    return n if genre == 'cycles' else -(-n * 60 // c)
+def temps_vitesse(s, v):
+    """Secondes d'un temps à la vitesse v, arrondies à la demi-seconde (0 reste 0)."""
+    return int(s * dict(VITESSES)[v] * 2 + 0.5) / 2
+
+
+def phases_vitesse(tech, v):
+    """[(nom, secondes)] : les temps d'une technique à la vitesse v."""
+    return [(n, temps_vitesse(s, v)) for n, s in TECHNIQUES[tech]['phases']]
+
+
+def nombre(o, x):
+    """« 8,5 » : des secondes écrites dans la langue de la page (5.0 → « 5 »)."""
+    return f'{x:g}'.replace('.', o.get('decimale', ','))
+
+
+def cycles(tech, genre, n, v='classique'):
+    """Nombre de cycles d'un choix de durée à la vitesse v (minutes arrondies au cycle entier supérieur)."""
+    c = sum(s for _, s in phases_vitesse(tech, v))
+    return n if genre == 'cycles' else int(-(-n * 60 // c))
 
 
 def horloge(s):
@@ -267,9 +294,13 @@ def donnees(o):
     for k in ordre(o):
         t = TECHNIQUES[k]
         tech[k] = {'nom': o['techniques'][k], 'phases': [[n, s] for n, s in t['phases']], 'defaut': t['defaut'],
-                   'choix': [{'t': o[g].replace('{n}', str(n)), 'c': cycles(k, g, n)} for g, n in t['choix']]}
+                   'v': {v: [s for _, s in phases_vitesse(k, v)] for v, _ in VITESSES},      # 12-12 : les temps à chaque vitesse
+                   'choix': [{'t': o[g].replace('{n}', str(n)), 'c': cycles(k, g, n, VITESSE), 'cv': {v: cycles(k, g, n, v) for v, _ in VITESSES},
+                              'min': n if g == 'min' else 0}      # une durée en minutes garde son temps restant quand la vitesse change
+                             for g, n in t['choix']]}
     libelles = {k: o[k] for k in ('phases', 'pret', 'demarrer', 'pause', 'reprendre', 'en_pause', 'cycle', 'dire_pause', 'dire_fin')}
-    return {'ordre': ordre(o), 'techniques': tech, 't': libelles,
+    return {'ordre': ordre(o), 'techniques': tech, 't': libelles, 'vitesses': [v for v, _ in VITESSES], 'vitesse': VITESSE,
+            'decimale': o.get('decimale', ','),
             'femme': {'atlas': f'/{FEMME_ATLAS}?v={version(FEMME_ATLAS)}', 'geo': FEMME_GEO}}
 
 
@@ -289,7 +320,7 @@ def outil_html(o):
     (liens_auto.py) ne passent pas dans l'outil."""
     D = donnees(o); k0 = D['ordre'][0]; t0 = D['techniques'][k0]
     c0 = t0['choix'][t0['defaut']]
-    total = c0['c'] * sum(s for _, s in t0['phases'])
+    total = c0['c'] * sum(s for _, s in phases_vitesse(k0, VITESSE))
     onglets = ''.join(
         f'<input type="radio" name="resp-tech" id="resp-t-{k}" value="{k}"' + (' checked' if k == k0 else '')
         + f' aria-label="{E(D["techniques"][k]["nom"] + ", " + lu(o, k))}"><label for="resp-t-{k}"><b>{E(D["techniques"][k]["nom"])}</b>'
@@ -303,7 +334,11 @@ def outil_html(o):
         f'<section class="resp" id="outil" aria-label="{E(o["aria"])}" data-etat="repos"><div class="resp-ui">'
         f'<div class="resp-a"><div class="resp-tech" role="radiogroup" aria-label="{E(o["technique"])}">{onglets}</div>'
         f'<div class="resp-duree" role="radiogroup" aria-label="{E(o["duree"])}">{durees}</div>'
-        '<div class="resp-rythme" aria-hidden="true">' + ''.join(f'<span>{E(o["phases"][n])}\u00a0{s}\u00a0s</span>' for n, s in TECHNIQUES[k0]['phases']) + '</div></div>'
+        f'<div class="resp-vit" role="radiogroup" aria-label="{E(o["vitesse"])}">{ICONE_VITESSE}<span class="resp-sons">'
+        + ''.join(f'<input type="radio" name="resp-vit" id="resp-v-{v}" value="{v}"' + (' checked' if v == VITESSE else '')
+                  + f'><label for="resp-v-{v}">{E(o["vitesses"][v])}</label>' for v, _ in VITESSES)
+        + '</span></div>'
+        '<div class="resp-rythme">' + ''.join(f'<span>{E(o["phases"][n])}\u00a0{nombre(o, s)}\u00a0s</span>' for n, s in phases_vitesse(k0, VITESSE)) + '</div></div>'
         f'<div class="resp-cmd"><button type="button" class="resp-go">{E(o["demarrer"])}</button>'
         f'<button type="button" class="resp-re" hidden>{E(o["recommencer"])}</button></div>'
         '<div class="resp-scene" aria-hidden="true"><div class="resp-fig"><span class="resp-lueur"></span>'
@@ -311,7 +346,7 @@ def outil_html(o):
         '<canvas class="resp-cv"></canvas></div>'
         f'<div class="resp-centre"><span class="resp-mot">{E(o["pret"])}</span><span class="resp-compte"></span></div></div>'
         '<div class="resp-b"><div class="resp-phase" aria-hidden="true"><i></i></div>'
-        f'<div class="resp-etat"><span>{E(o["restant"])} <b class="resp-restant">{horloge(total)}</b></span>'
+        f'<div class="resp-etat"><span>{E(o["restant"])} <b class="resp-restant">{horloge(int(-(-total // 1)))}</b></span>'
         f'<span class="resp-cycle">{E(o["cycle"].replace("{i}", "1").replace("{n}", str(c0["c"])))}</span></div>'
         '<div class="resp-total" aria-hidden="true"><i></i></div></div>'
         f'<div class="resp-son" role="radiogroup" aria-label="{E(o["son"])}">'

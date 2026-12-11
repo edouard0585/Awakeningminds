@@ -121,20 +121,29 @@ PAL_NOMS = {
            'feu': 'Fuego', 'boreale': 'Aurora boreal', 'cosmos': 'Cosmos', 'neon': 'Neón'},
 }
 # les formes : celles de la méditation, celles de la transe (jusqu'à l'étape 2b, la transe garde celles de la méditation)
-FAM_MED = ['lotus', 'etoile', 'entrelacs', 'soleil']
+# 12-12 (Edouard : « tes styles ne ressemblent pas à de vrais mandalas, enlève Soleil ») : quatre vrais mandalas en tête,
+# Joyau par défaut ; Lotus, Étoile et Entrelacs restent. Un ancien lien « soleil » ouvre le Rangoli (FAM_ANCIENNES).
+FAM_VRAIS = ['joyau', 'tibetain', 'rangoli', 'henne']
+FAM_MED = FAM_VRAIS + ['lotus', 'etoile', 'entrelacs']
+FAM_ANCIENNES = {'soleil': 'rangoli'}
+# 12-12 (retour sur la 2a) : en Dessin, « Commencer » dit ce qu'il fait
+GO_DESSIN = {'fr': 'Lancer le son et le minuteur', 'en': 'Start sound and timer', 'es': 'Iniciar sonido y temporizador'}
 FAM_TR8 = ['spirale', 'tourbillon', 'ondes', 'cristal']
 FAMILLES = {'meditatif': FAM_MED, 'transe': FAM_TR8 if T2B else FAM_MED}
-GABARITS = FAM_MED + FAM_TR8                          # les huit mandalas à colorier (2c)
+GABARITS = ['lotus', 'etoile', 'entrelacs', 'soleil'] + FAM_TR8   # les huit mandalas à colorier (2c)
 STY_NOMS = {
     'fr': {'titre': 'Style', 'aide': 'Chaque nouveau mandala est une variante neuve du style choisi.',
+           'joyau': 'Joyau', 'tibetain': 'Tibétain', 'rangoli': 'Rangoli', 'henne': 'Henné',
            'lotus': 'Lotus', 'etoile': 'Étoile', 'entrelacs': 'Entrelacs', 'soleil': 'Soleil',
            'spirale': 'Spirale', 'tourbillon': 'Tourbillon', 'ondes': 'Ondes', 'cristal': 'Cristal', 'hasard': 'Au hasard',
            'dire': 'Nouveau mandala, style {f}.'},
     'en': {'titre': 'Style', 'aide': 'Every new mandala is a fresh design in the style you pick.',
+           'joyau': 'Jewel', 'tibetain': 'Tibetan', 'rangoli': 'Rangoli', 'henne': 'Henna',
            'lotus': 'Lotus', 'etoile': 'Star', 'entrelacs': 'Knotwork', 'soleil': 'Sun',
            'spirale': 'Spiral', 'tourbillon': 'Swirl', 'ondes': 'Ripples', 'cristal': 'Crystal', 'hasard': 'Surprise me',
            'dire': 'New mandala in {f} style.'},
     'es': {'titre': 'Estilo', 'aide': 'Cada mandala nuevo es una variante distinta del estilo elegido.',
+           'joyau': 'Joya', 'tibetain': 'Tibetano', 'rangoli': 'Rangoli', 'henne': 'Henna',
            'lotus': 'Loto', 'etoile': 'Estrella', 'entrelacs': 'Entrelazado', 'soleil': 'Sol',
            'spirale': 'Espiral', 'tourbillon': 'Remolino', 'ondes': 'Ondas', 'cristal': 'Cristal', 'hasard': 'Al azar',
            'dire': 'Mandala nuevo, estilo {f}.'},
@@ -218,7 +227,7 @@ SYMS = [6, 8, 12, 16]
 TRAITS = ['fin', 'moyen', 'large']
 VITESSES = [0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 10, 15, 20]
 DEFAUT = {'mode': 'meditatif', 'duree': 5, 'son': 'bols', 'sym': 8, 'trait': 'moyen', 'mat': 'petales', 'papier': 'creme',
-          'pals': {'meditatif': 'aurore', 'transe': 'cosmos' if T2B else 'aurore', 'dessin': 'aurore'},
+          'pals': {'meditatif': 'aurore', 'transe': 'cosmos' if T2B else 'aurore', 'dessin': 'aurore'}, 'style': 'joyau',
           'motif': 'lotus', 'couronne': 'perles', 'gab': 'lotus'}
 # la sélection de la première visite (premier tour) : l'Arc-en-ciel sans safran ni violet, les deux teintes les plus
 # proches de leurs voisines à l'œil ; 8 couleurs sur 10. Le bouton « Arc-en-ciel » remplit toujours ses 10 couleurs.
@@ -388,6 +397,7 @@ CSS = """
 .md.md-fs .md-scene{width:min(96vw,calc(100vh - var(--md-reste,176px)));width:min(96vw,calc(100dvh - var(--md-reste,176px)))}
 .md.md-fs[data-mode=dessin] .md-scene{width:min(96vw,max(200px,calc(100vh - var(--md-reste,300px))));width:min(96vw,max(200px,calc(100dvh - var(--md-reste,300px))))}
 .md.md-fs[data-mode=dessin][data-etat=repos] .md-info{display:none}
+.md[data-mode=dessin]:not([data-etat=cours]):not([data-etat=pause]):not([data-mat=colorier]) .md-info{display:none}
 .md.md-fs .md-pc{margin:0}
 @media(max-width:600px){.md.md-fs[data-mode=dessin] .md-enr{width:44px;min-height:44px;padding:0;gap:0;justify-content:center;font-size:0}}
 .md.md-fs .md-pe{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;bottom:auto}
@@ -659,6 +669,34 @@ def _cristalT():
                   f'<circle cx="10.6" cy="10.4" r=".9" fill="#fff" opacity=".9"/>')
 
 
+# ── les quatre vrais mandalas (12-12) ──
+def _rot(n, corps, dec=0):
+    return ''.join(f'<g transform="rotate({dec + i * 360 / n:.2f} 12 12)">{corps}</g>' for i in range(n))
+
+
+_PT = 'M12 11.2C10.5 9.6 10.3 6.6 12 2.9c1.7 3.7 1.5 6.7 0 8.3z'        # pétale pointu, base au centre, pointe en haut
+_PC = 'M12 10.8C11.1 9.7 11 8 12 6.1c1 1.9.9 3.6 0 4.7z'                 # petit pétale
+_LB = 'M12 11.6C9.6 10.6 8.6 7.4 9.6 5.4c.7-1.3 1.6-1.9 2.4-1.9s1.7.6 2.4 1.9c1 2-.1 5.2-2.4 6.2z'   # lobe arrondi
+STY_ICONES['joyau'] = _svg('md-st',
+    _rot(8, f'<path d="{_PT}" fill="#7a3fc0" stroke="{_EN}" stroke-width=".55"/>', 22.5)
+    + _rot(8, f'<path d="{_PT}" fill="#d0307e" stroke="{_EN}" stroke-width=".55"/><path d="M12 9.6C11.4 8.6 11.3 6.9 12 5.3c.7 1.6.6 3.3 0 4.3z" fill="#f6c6dc"/>')
+    + _rot(8, f'<path d="{_PC}" fill="#22a8a4" stroke="{_EN}" stroke-width=".45"/>', 22.5)
+    + f'<circle cx="12" cy="12" r="2.1" fill="#26b3ad" stroke="{_EN}" stroke-width=".6"/><circle cx="11.3" cy="11.3" r=".7" fill="#fffaf0" opacity=".9"/>')
+STY_ICONES['tibetain'] = ('<svg class="md-st" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<circle cx="12" cy="12" r="11.2" fill="#151a3e" stroke="#e8c47c" stroke-width=".8"/>'
+    '<circle cx="12" cy="12" r="9.7" fill="none" stroke="#d6a848" stroke-width="1.5"/>'
+    '<path d="M12 12 6.6 6.6h10.8z" fill="#d9372e"/><path d="M12 12l5.4-5.4v10.8z" fill="#2a9a58"/>'
+    '<path d="M12 12l5.4 5.4H6.6z" fill="#f1e8d4"/><path d="M12 12 6.6 17.4V6.6z" fill="#f2c233"/>'
+    '<path d="M6.6 6.6h3.9v-.9h3v.9h3.9v3.9h.9v3h-.9v3.9h-3.9v.9h-3v-.9H6.6v-3.9h-.9v-3h.9z" fill="none" stroke="#e8c47c" stroke-width=".75" stroke-linejoin="round"/>'
+    '<circle cx="12" cy="12" r="2.5" fill="#2c5ccc" stroke="#e8c47c" stroke-width=".6"/><circle cx="12" cy="12" r=".9" fill="#e8c47c"/></svg>')
+STY_ICONES['rangoli'] = _svg('md-st',
+    _rot(8, f'<path d="{_LB}" fill="#1f9c98" stroke="{_EN}" stroke-width=".6"/>')
+    + _rot(8, f'<path d="M12 11.4 10.9 8.2 12 4.1l1.1 4.1z" fill="#e0402e" stroke="{_EN}" stroke-width=".5" stroke-linejoin="round"/>', 22.5)
+    + f'<circle cx="12" cy="12" r="2.6" fill="#f2922a" stroke="{_EN}" stroke-width=".6"/><circle cx="12" cy="12" r="1" fill="#e0402e"/>')
+STY_ICONES['henne'] = _svg('md-st',
+    _rot(8, f'<path d="{_LB}" fill="none" stroke="{_EN}" stroke-width=".6"/><path d="M12 9.8c-1.1-.6-1.5-2.2-1-3.2.3-.6.6-.8 1-.8s.7.2 1 .8c.5 1-.1 2.6-1 3.2z" fill="none" stroke="{_EN}" stroke-width=".4"/>')
+    + _rot(8, f'<path d="M12 3.3c-.6.9-.9 1.5-.9 2 0 .5.4.9.9.9s.9-.4.9-.9c0-.5-.3-1.1-.9-2z" fill="#2a7ad0" stroke="{_EN}" stroke-width=".35"/>', 22.5)
+    + f'<circle cx="12" cy="12" r="2.3" fill="none" stroke="{_EN}" stroke-width=".6"/><circle cx="12" cy="12" r=".9" fill="{_EN}"/>')
 STY_ICONES['spirale'] = _svgN('md-st', _spiraleT())
 STY_ICONES['tourbillon'] = _svgN('md-st', _tourbillonT())
 STY_ICONES['ondes'] = _svgN('md-st', _ondesT())
@@ -732,8 +770,8 @@ def widget(c):
         + f'><label for="md-pal-{v}"' + ('' if v in pm0 else ' hidden') + f'>{pastille(v)}{E(PAL_NOMS[c.lang][v])}</label>'
         for v in PAL_AFF)
     sn, pn, on, oa, pc, dt = STY_NOMS[c.lang], PAP_NOMS[c.lang], OUT_NOMS[c.lang], OUT_AIDE[c.lang], PC_TXT[c.lang], DES_TXT[c.lang]
-    styles_m = radios('style', FAMILLES['meditatif'] + ['hasard'], 'hasard', lambda v: STY_ICONES[v] + E(sn[v]))
-    styles_t = radios('styleT', FAMILLES['transe'] + ['hasard'], 'hasard', lambda v: STY_ICONES['hasardT' if v == 'hasard' and T2B else v] + E(sn[v]))
+    styles_m = radios('style', FAMILLES['meditatif'] + ['hasard'], d0['style'], lambda v: STY_ICONES[v] + E(sn[v]))
+    styles_t = radios('styleT', FAMILLES['transe'] + ['hasard'], d0['style'] if d0['style'] in FAMILLES['transe'] else 'hasard', lambda v: STY_ICONES['hasardT' if v == 'hasard' and T2B else v] + E(sn[v]))
     papiers = radios('papier', PAPIERS, d0['papier'], lambda v: PAP_ICONES[v] + E(pn[v]))
     ct = COUL_TXT[c.lang]
     choix0 = COUL_DEFAUT[md0] or PALETTES[pal0]['coul']
@@ -830,7 +868,8 @@ def donnees(c):
     pals = {k: {q: v[q] for q in ('coul', 'halo', 'encre', 'lueur', 'papier', 'anneaux') if q in v} for k, v in PALETTES.items() if k in PAL_AFF}
     ct, vt = COUL_TXT[c.lang], VIT[c.lang]
     sn, pc, dt = STY_NOMS[c.lang], PC_TXT[c.lang], DES_TXT[c.lang]
-    return {'mandala': {'modes': MODES, 'palettes': pals, 'pal_modes': PAL_MODES, 'anciennes': ANCIENNES, 'coul_defaut': COUL_DEFAUT, 'durees': DUREES,
+    return {'mandala': {'modes': MODES, 'palettes': pals, 'pal_modes': PAL_MODES, 'anciennes': ANCIENNES, 'coul_defaut': COUL_DEFAUT,
+                        'fam_anciennes': FAM_ANCIENNES, 'durees': DUREES,
                         'sons': SONS, 'syms': SYMS, 'traits': TRAITS, 'defaut': DEFAUT, 'vitesses': VITESSES, 'familles': FAMILLES,
                         'outils': OUTILS, 'papiers': PAPIERS, 'motifs': MOTIFS, 'couronnes': COURONNES, 'max_couleurs': MAX_COUL,
                         'nuancier': [{'k': k, 'c': rgb, 'n': nm[c.lang]} for k, rgb, nm in (NUANCIER if T2B else NUANCIER[:20])],
@@ -838,8 +877,8 @@ def donnees(c):
             't': dict({k: o[k] for k in ('commencer', 'reprendre', 'pauser', 'en_pause', 'reste', 'plein', 'quitter', 'fin_tn',
                                           'stats_min', 'stats_mode', 'stats_ici', 'image_ok', 'efface_ok', 'rien', 'aria_m', 'aria_d',
                                           'partage_m', 'dire_debut', 'dire_fin', 'dire_pause')},
-                      modes=o['modes'], palettes=PAL_NOMS[c.lang], consignes=o['consignes'],
+                      modes=o['modes'], palettes=PAL_NOMS[c.lang], consignes=o['consignes'], commencer_d=GO_DESSIN[c.lang],
                       coul_1=ct['un'], coul_n=ct['n'], coul_max=ct['max'], coul_min=ct['min'],
-                      styles={f: sn[f] for f in FAM_MED + FAM_TR8 + ['hasard']}, dire_style=sn['dire'],
+                      styles={f: sn[f] for f in FAM_MED + FAM_TR8 + ['soleil', 'hasard']}, dire_style=sn['dire'],
                       pc_dire=pc['dire'], pk_aria=pc['pk'], gab_dire=dt['gab_dire'],
                       aides={'trait': o['aide_dessin'], 'motifs': dt['aide_motifs'], 'couronne': dt['aide_couronne'], 'colorier': dt['aide_colorier']})}

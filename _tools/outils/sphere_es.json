@@ -65,6 +65,12 @@
   "rythme": "Ritmo",
   "duree": "Duración",
   "guide": "Guía sonora",
+  "vitesse": "Velocidad",
+  "vitesses": {
+   "tres_lent": "Muy lento",
+   "lent": "Lento",
+   "classique": "Clásico"
+  },
   "theme": "Colores",
   "rythmes": {
    "detente": "Relajación",
@@ -79,7 +85,7 @@
    "inspire": "Inspira",
    "retiens": "Mantén",
    "expire": "Exhala",
-   "pause": "Pausa"
+   "pause": "Mantén"
   },
   "phases_libre": {
    "inspire": "Inspira",
@@ -153,7 +159,7 @@
    "steps": [
     [
      "Elige un ritmo",
-     "Calma (4-6) es un buen punto de partida. El ritmo libre ajusta cada tiempo al segundo."
+     "Calma (4-6) es un buen punto de partida. El ritmo libre ajusta cada tiempo al segundo. La velocidad alarga o acorta cada tiempo."
     ],
     [
      "Elige la duración y la guía",
@@ -178,7 +184,7 @@
    "h2": "¿Qué ritmo de respiración elegir?",
    "toc": "Qué ritmo elegir",
    "p": [
-    "Cada ritmo se lee en segundos. «4-6» quiere decir: inhala durante 4 segundos y luego exhala durante 6 segundos."
+    "Cada ritmo se lee en segundos. «4-6» quiere decir: inhala durante 4 segundos y luego exhala durante 6 segundos. Son los segundos de la velocidad «Clásico». Por defecto, la pompa respira en «Lento»: cada tiempo dura un 20 % más."
    ],
    "table": {
     "head": [

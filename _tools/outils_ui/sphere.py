@@ -27,7 +27,13 @@ femme.js) est 1/0,91 fois plus grande, autour d'un point de sa poitrine : la fem
 descend un peu vers le centre de l'anneau. La bulle grossit jusqu'à 1,25 fois sa taille dessinée (avant : 1), soit
 +14 % à l'écran à son plus gros ; à son plus petit elle garde sa taille d'avant. Elle reste aux lèvres et ne touche
 jamais l'anneau, même quand elle enfle avant d'éclater. Les consignes passent par assets/outils/respiration/voix.js,
-commun avec l'exercice de respiration : chaque mot part pile au début de sa phase et s'arrête avant la suivante."""
+commun avec l'exercice de respiration : chaque mot part pile au début de sa phase et s'arrête avant la suivante.
+
+12-12-2026 (Edouard : « Pour exercice respiration que cela ne soit pas trop rapide !! ») : réglage de vitesse sous les
+rythmes, les mêmes trois crans que l'exercice guidé (Très lent ×1,4, Lent ×1,2, Classique ×1 ; chaque temps arrondi à la
+demi-seconde). « Lent » par défaut : plus aucune inspiration sous 5 s (Apaisement 5-7, Équilibre 6-6, Sommeil 5-8,5-9,5).
+Le rythme libre garde ses secondes (le réglage est caché). La vitesse peut changer pendant la séance : la bulle, l'anneau,
+la voix et la fin suivent aussitôt. La pause poumons vides s'écrit comme elle se dit : « Maintiens » (Hold, Mantén)."""
 
 JS = ['commun', 'respiration/femme', 'respiration/voix', 'sphere']   # 11-12 au soir : la femme à la bulle de chewing-gum (avant : 'sphere/bulle-de-verre') ; 23 h : consignes par voix.js
 FEMME = ('femme-bulle-de-chewing-gum', [(680, 754), (880, 975)])   # image de la femme, deux tailles (téléphone, Retina)
@@ -43,6 +49,8 @@ FEMME_PLACE = (-VUE[0] / VUE[2] * 100, -VUE[1] / VUE[3] * 100, GEO['img'][0] / V
 RYTHMES = [('detente', [4, 0, 4, 0]), ('apaisement', [4, 0, 6, 0]), ('equilibre', [5, 0, 5, 0]),
            ('sommeil', [4, 7, 8, 0]), ('carre', [4, 4, 4, 4])]
 LIBRE = [4, 2, 6, 0]                                     # rythme libre proposé au départ
+# 12-12 : vitesses des rythmes prêts (pas du rythme libre), les mêmes que l'exercice guidé (_tools/outils.py, VITESSES)
+VITESSES = (('tres_lent', 1.4), ('lent', 1.2), ('classique', 1.0))
 BORNES = [(2, 10), (0, 10), (2, 12), (0, 10)]            # secondes permises pour chaque temps du rythme libre
 TEMPS = ['inspire', 'retiens', 'expire', 'pause']
 DUREES = [1, 3, 5, 10, 0]                                # minutes ; 0 = sans fin
@@ -55,7 +63,7 @@ THEMES = {
     'or': [[255, 247, 226], [243, 217, 164], [184, 147, 79], [232, 192, 112], [255, 240, 205]],
     'nuit': [[232, 228, 255], [152, 138, 255], [68, 50, 160], [128, 108, 255], [246, 224, 176]],
 }
-DEFAUT = {'rythme': 'apaisement', 'duree': 3, 'guide': 'voix', 'theme': 'ocean'}
+DEFAUT = {'rythme': 'apaisement', 'duree': 3, 'guide': 'voix', 'theme': 'ocean', 'vitesse': 'lent'}
 # petites illustrations de l'app : clé du rythme ou du guide → (fichier, taille 1x, texte alternatif par langue)
 ICONES = {
     'detente': ('galets-empiles', 30, {'fr': 'Galets empilés entre des feuilles', 'en': 'Pebbles stacked among green leaves',
@@ -124,6 +132,7 @@ CSS = """
 .sp-f-guide .sp-ic{width:26px;height:26px;margin:0}
 .sp-f-guide input:checked+label .sp-ic{filter:drop-shadow(0 3px 4px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(243,217,164,.5))}
 .sp-libre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.sp-v-detail{margin:9px 0 0;font:13.5px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
 .sp-pas{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 3px 3px 12px;border:1px solid rgba(255,255,255,.14);border-radius:99px;min-width:0}
 .sp-pas span{font:500 13.5px/1.2 'Avenir Next',sans-serif;color:var(--muted);min-width:0}
 .sp-pas div{display:flex;align-items:center;flex:none}
@@ -227,6 +236,21 @@ def code(s):
     return '-'.join(str(x) for x in s if x)
 
 
+def temps_vitesse(s, v):
+    """Secondes d'un temps à la vitesse v, arrondies à la demi-seconde (0 reste 0) : comme l'exercice guidé."""
+    return int(s * dict(VITESSES)[v] * 2 + 0.5) / 2
+
+
+def nb(x, lang):
+    """« 8,5 » : des secondes écrites dans la langue (5.0 → « 5 »)."""
+    return f'{x:g}'.replace('.', '.' if lang == 'en' else ',')
+
+
+def detail(o, s, v, lang):
+    """« Inspire 5 s · Expire 7 s » : les temps d'un rythme prêt à la vitesse v (le script le réécrit à chaque choix)."""
+    return ' · '.join(o['phases'][TEMPS[i]] + '\u00a0' + nb(temps_vitesse(x, v), lang) + '\u00a0s' for i, x in enumerate(s) if x)
+
+
 def lu(o, s):
     """« inspire 4 secondes, expire 6 secondes » : le rythme tel qu'un lecteur d'écran le dit."""
     return ', '.join(f'{o["phases"][TEMPS[i]].lower()} {x} {o["secondes"]}' for i, x in enumerate(s) if x)
@@ -237,7 +261,7 @@ def widget(c):
     d0 = DEFAUT
     rythmes = ''.join(
         f'<input type="radio" name="sp-rythme" id="sp-r-{k}" value="{k}"' + (' checked' if k == d0['rythme'] else '')
-        + f' aria-label="{E(o["rythmes"][k] + " : " + lu(o, s))}"><label for="sp-r-{k}">{img(c, k, o["rythmes"][k])}<b>{E(o["rythmes"][k])}</b>'
+        + f' aria-label="{E(o["rythmes"][k] + (" : " if c.lang == "fr" else ": ") + lu(o, s))}"><label for="sp-r-{k}">{img(c, k, o["rythmes"][k])}<b>{E(o["rythmes"][k])}</b>'
         + f'<small aria-hidden="true">{code(s)}</small></label>' for k, s in RYTHMES)
     rythmes += (f'<input type="radio" name="sp-rythme" id="sp-r-libre" value="libre"><label for="sp-r-libre">{img(c, "libre", o["rythmes"]["libre"])}<b>{E(o["rythmes"]["libre"])}</b>'
                 f'<small aria-hidden="true">{E(o["a_toi"])}</small></label>')
@@ -269,6 +293,9 @@ def widget(c):
         '<div class="sp-r">'
         f'<fieldset class="sp-f-rythme"><legend class="ot-k">{E(o["rythme"])}</legend><div class="sp-rythmes" role="radiogroup">{rythmes}</div>'
         f'<div class="sp-libre" hidden>{pas}</div></fieldset>'
+        f'<fieldset class="sp-f-vitesse"><legend class="ot-k">{E(o["vitesse"])}</legend><div class="ot-seg" role="radiogroup">'
+        + radios('vitesse', [v for v, _ in VITESSES], d0['vitesse'], lambda v: E(o['vitesses'][v])) + '</div>'
+        f'<p class="sp-v-detail">{E(detail(o, dict(RYTHMES)[d0["rythme"]], d0["vitesse"], c.lang))}</p></fieldset>'
         f'<fieldset class="sp-f-duree"><legend class="ot-k">{E(o["duree"])}</legend><div class="ot-seg" role="radiogroup">'
         + radios('duree', DUREES, d0['duree'], lambda v: E(o['sans_fin']) if v == 0 else f'{v} {E(o["min"])}') + '</div></fieldset>'
         f'<fieldset class="sp-f-guide"><legend class="ot-k">{E(o["guide"])}</legend><div class="ot-seg" role="radiogroup">'
@@ -287,7 +314,10 @@ def donnees(c):
     return {'sphere': {'rythmes': {k: s for k, s in RYTHMES}, 'libre': LIBRE, 'bornes': BORNES, 'temps': TEMPS, 'durees': DUREES,
                        'guides': GUIDES, 'themes': THEMES, 'defaut': DEFAUT, 'intention': INTENTION,
                        'femme': {'atlas': f'/assets/outils/sphere/{ATLAS}{ver_(c, ATLAS)}', 'geo': GEO, 'vue': VUE},
-                       'codes': {code(s).replace('-', ''): k for k, s in RYTHMES}},
+                       'codes': {code(s).replace('-', ''): k for k, s in RYTHMES},
+                       'vitesses': {'ordre': [v for v, _ in VITESSES],
+                                    'rythmes': {v: {k: [temps_vitesse(x, v) for x in s] for k, s in RYTHMES} for v, _ in VITESSES}},
+                       'decimale': '.' if c.lang == 'en' else ','},
             't': dict({k: o[k] for k in ('repos', 'commencer', 'reprendre', 'pauser', 'en_pause', 'reste', 'ecoule', 'resp1', 'respn',
                                           'fin_t1', 'fin_tn', 'stats_min', 'stats_ici', 'stats_rythme', 'plein', 'quitter', 'secondes',
                                           'dire_debut', 'dire_fin', 'dire_pause', 'pop')},

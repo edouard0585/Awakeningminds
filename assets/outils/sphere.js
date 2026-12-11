@@ -22,6 +22,11 @@
    sortie comptée), il s'éteint avant la phase suivante, et les fichiers sont décodés dès que la page est au calme.
    Mouvement réduit (MDO.reduit) : image fixe (la femme et sa bulle ne bougent plus), les consignes sont écrites et dites,
    l'anneau avance par paliers d'une seconde ; à la fin, la gomme apparaît sans éclats.
+   Vitesse (12-12, Edouard : « que cela ne soit pas trop rapide !! ») : trois crans pour les rythmes prêts (C.vitesses,
+   écrits par sphere.py : Très lent, Lent par défaut, Classique). Elle change aussi pendant la séance : on garde la phase
+   en cours et la part déjà faite, l'horloge (t0) est recalée sur le nouveau rythme, les sons prévus sont reprogrammés et
+   le temps restant ne bouge pas (au cycle entier le plus proche, jamais avant la fin du cycle en cours). Le rythme libre garde
+   ses secondes (le réglage est caché).
    Réglages gardés dans ce navigateur (mdo_sphere) ; un lien #46 (ou #478…) règle le rythme.
    Mesure : MDO.mesure('debut' | 'fin' | 'stop', {rythme, minutes}). */
 (function () {
@@ -34,7 +39,7 @@
     scene: $('.sp-scene'), cv: $('.sp-cv'), gl: $('.sp-gl'), femme: $('.sp-femme'), centre: $('.sp-centre'), mot: $('.sp-mot'), compte: $('.sp-compte'), pe: $('.sp-pe'),
     i1: $('.sp-i1'), i2: $('.sp-i2'), go: $('.sp-go'), stop: $('.sp-stop'), dire: $('.sp-dire'), libre: $('.sp-libre'),
     fin: $('.sp-fin'), finT: $('.sp-fin-t'), s1: $('.sp-s1'), s2: $('.sp-s2'), s3: $('.sp-s3'), encore: $('.sp-encore'),
-    fr: $('.sp-f-rythme'), fd: $('.sp-f-duree')
+    fr: $('.sp-f-rythme'), fd: $('.sp-f-duree'), fv: $('.sp-f-vitesse'), vd: $('.sp-v-detail')
   };
   var g = el.cv.getContext && el.cv.getContext('2d'); if (!g || !C.rythmes) return;
   var PREP = 3, TAU = 6.2832, titre0 = document.title;
@@ -47,7 +52,8 @@
     libre: (R0.libre && R0.libre.length === 4) ? R0.libre.map(borne) : C.libre.slice(),
     duree: C.durees.indexOf(R0.duree) >= 0 ? R0.duree : C.defaut.duree,
     guide: C.guides.indexOf(R0.guide) >= 0 ? R0.guide : C.defaut.guide,
-    theme: C.themes[R0.theme] ? R0.theme : C.defaut.theme
+    theme: C.themes[R0.theme] ? R0.theme : C.defaut.theme,
+    vitesse: (C.vitesses && C.vitesses.rythmes[R0.vitesse]) ? R0.vitesse : (C.defaut.vitesse || 'classique')
   };
   var h0 = (location.hash || '').match(/^#(\d{2,4}|libre)$/);
   if (h0) reg.rythme = h0[1] === 'libre' ? 'libre' : (C.codes[h0[1]] || reg.rythme);
@@ -55,8 +61,13 @@
 
   // ───────────── rythme : phases d'un cycle ─────────────
   var phases = [], cycle = 0;
-  function secs() { return reg.rythme === 'libre' ? reg.libre : C.rythmes[reg.rythme]; }
-  function code() { return secs().filter(function (x) { return x > 0; }).join('-'); }
+  function secs() {             // les secondes du rythme choisi, à la vitesse choisie (le rythme libre garde les siennes)
+    if (reg.rythme === 'libre') return reg.libre;
+    var v = C.vitesses && C.vitesses.rythmes[reg.vitesse];
+    return (v && v[reg.rythme]) || C.rythmes[reg.rythme];
+  }
+  function nb(x) { return String(x).replace('.', C.decimale || ','); }   // « 8,5 »
+  function code() { return secs().filter(function (x) { return x > 0; }).map(nb).join('-'); }
   function construit() {
     var s = secs(), debut = 0; phases = [];
     C.temps.forEach(function (n, i) { if (s[i] > 0) { phases.push({ n: n, d: s[i], debut: debut }); debut += s[i]; } });
@@ -277,7 +288,7 @@
     var p = position(e); eVis = e;
     var mot = T.phases[p.n];
     ecrit('mot', el.mot, mot); el.mot.classList.toggle('sp-l', mot.length > 8);
-    ecrit('compte', el.compte, String(Math.min(p.d, Math.floor(p.dans) + 1)));
+    ecrit('compte', el.compte, String(Math.min(Math.ceil(p.d), Math.floor(p.dans) + 1)));
     if (p.k !== vuK) { vuK = p.k; if (reg.guide !== 'voix') dire(mot); }
     infos(e);
     programme(now);
@@ -434,14 +445,47 @@
     root.setAttribute('data-theme', reg.theme);
     root.style.setProperty('--sp-h', C.themes[reg.theme][3].join(','));
   }
-  function rythme(k) { reg.rythme = k; coche('rythme', k); construit(); libre(); garde(); dessine(performance.now() / 1000); }
-  coche('duree', reg.duree); coche('guide', reg.guide); coche('theme', reg.theme);
+  function rythme(k) { reg.rythme = k; coche('rythme', k); construit(); libre(); detail(); garde(); dessine(performance.now() / 1000); }
+  function detail() {           // « Inspire 5 s · Expire 7 s » sous la vitesse ; le réglage est caché pour le rythme libre
+    if (el.fv) el.fv.hidden = reg.rythme === 'libre';
+    if (el.vd) el.vd.textContent = phases.map(function (p) { return T.phases[p.n] + '\u00a0' + nb(p.d) + '\u00a0s'; }).join(' · ');
+  }
+  /* La vitesse, au repos comme pendant la séance. En séance : même phase, même part déjà faite de cette phase, sur le
+     nouveau rythme ; les sons prévus sont retirés (le mot en cours finit) puis reprogrammés depuis la phase suivante.
+     Le temps restant ne bouge pas (au cycle entier le plus proche, jamais avant la fin du cycle en cours). Pendant
+     l'expiration d'ouverture, la durée est recomptée sur le nouveau rythme. */
+  function vitesse(v) {
+    if (!C.vitesses || !C.vitesses.rythmes[v] || v === reg.vitesse) return;
+    var now = performance.now(), seance = etat === 'cours' || etat === 'pause', e = seance ? ecoule(now) : 0;
+    var p = seance && e >= 0 ? position(e) : null, n0 = phases.length, reste = total - Math.max(0, e);
+    reg.vitesse = v; coche('vitesse', v); garde();
+    construit(); detail();
+    if (seance) {
+      if (p) {
+        var c = Math.floor(p.k / n0), i = p.k % n0, e2 = c * cycle + phases[i].debut + p.f * phases[i].d;
+        t0 = (etat === 'pause' ? pauseA : now) - e2 * 1000;
+        if (isFinite(total)) total = Math.max(c + 1, Math.round((e2 + reste) / cycle)) * cycle;
+      } else if (reg.duree) total = Math.ceil(reg.duree * 60 / cycle) * cycle;
+      if (etat === 'cours') {
+        annule(false); bolPrevu = false;
+        prochain = p ? p.k + 1 : Math.min(prochain, 0);   // -1 : la première consigne attend encore l'horloge audio
+        tic(now);
+      } else {
+        var q = position(eVis = ecoule(now));
+        ecrit('compte', el.compte, String(Math.min(Math.ceil(q.d), Math.floor(q.dans) + 1)));
+        infos(eVis);
+      }
+    }
+    dessine(now / 1000);
+  }
+  coche('duree', reg.duree); coche('guide', reg.guide); coche('theme', reg.theme); coche('vitesse', reg.vitesse);
   rythme(reg.rythme); theme();
 
   root.addEventListener('change', function (e) {
     var x = e.target; if (!x || !x.name) return;
     if (x.name === 'sp-rythme') rythme(x.value);
     else if (x.name === 'sp-duree') { reg.duree = +x.value; garde(); }
+    else if (x.name === 'sp-vitesse') vitesse(x.value);
     else if (x.name === 'sp-guide') {
       reg.guide = x.value; garde();
       tais();

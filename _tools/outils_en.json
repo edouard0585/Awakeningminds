@@ -99,6 +99,13 @@
     "note": "Soft tone",
     "aucun": "Silence"
    },
+   "vitesse": "Breathing pace",
+   "vitesses": {
+    "tres_lent": "Very slow",
+    "lent": "Slow",
+    "classique": "Classic"
+   },
+   "decimale": ".",
    "restant": "Time left",
    "cycle": "Cycle {i} of {n}",
    "fin_t": "Session complete",
@@ -117,13 +124,14 @@
     ],
     "ol": [
      "Sit comfortably, with your back straight and your shoulders loose.",
-     "Pick a technique, then a length.",
+     "Pick a technique, a length and a pace.",
      "Press Start.",
      "Breathe along with the woman in the drawing. Breathe in as her chest rises, breathe out as her blue breath drifts away. When she stays still, hold your breath."
     ],
     "p2": [
      "The word in the middle tells you what to do, and the number counts down the seconds. You can pause, resume or restart at any time.",
-     "A calm voice tells you when to breathe in, hold and breathe out. You can keep your eyes closed. Prefer a soft tone or silence? Switch at the bottom of the tool. On most devices, the screen stays on while you breathe."
+     "A calm voice tells you when to breathe in, hold and breathe out. You can keep your eyes closed. Prefer a soft tone or silence? Switch at the bottom of the tool. On most devices, the screen stays on while you breathe.",
+     "By default, the pace is a little slower than the classic method. Too fast or too slow? Pick “Very slow”, “Slow” or “Classic”, even mid-session. The drawing and the voice follow at once."
     ]
    },
    {
@@ -158,7 +166,7 @@
     "h2": "What is coherent breathing?",
     "rythme": "coherence",
     "p": [
-     "Coherent breathing is slow and even, with no pause: around 5 to 6 breaths per minute. Some teachers call it resonance breathing. This timer uses 5 seconds in and 5 seconds out.",
+     "Coherent breathing is slow and even, with no pause: around 5 to 6 breaths per minute. Some teachers call it resonance breathing. On “Classic”, this timer uses 5 seconds in and 5 seconds out. The default “Slow” pace gives 6 and 6.",
      "Breathe through your nose if you can, and let your belly rise and fall. Nothing is forced.",
      "At this pace, your heart speeds up a little as you breathe in and slows down as you breathe out. It is a natural rhythm, and slow breathing makes it more marked. The effect varies from person to person, so go by how you feel.",
      "Choose 3, 5 or 10 minutes. A 5-minute breathing exercise is a good place to start."

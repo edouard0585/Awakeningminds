@@ -20,9 +20,16 @@
      (60 à 80 Ko) sont téléchargés quand la page est au calme, pour que la première consigne parte à l'heure.
      Pause : plus rien n'est programmé, le mot en cours finit. Reprise : la consigne de la phase en cours, si elle a le
      temps d'être dite. Quand la voix guide, la zone lue par les lecteurs d'écran ne répète pas chaque temps.
+   Vitesse (12-12, Edouard : « que cela ne soit pas trop rapide !! ») : trois crans, Très lent, Lent (par défaut) et
+     Classique (le rythme d'origine de chaque technique). Les temps de chaque vitesse viennent de la page (C.techniques[…].v,
+     arrondis à la demi-seconde par _tools/outils.py), comme le nombre de cycles des durées en minutes (choix[…].cv). La
+     vitesse peut changer pendant l'exercice : on garde le cycle, la phase et la part déjà faite de cette phase, l'horloge
+     repart de ce point du nouveau rythme, et les sons déjà prévus sont reprogrammés (le mot en cours finit). Le temps
+     restant ne bouge pas (au demi-cycle près) ; avec un nombre de cycles (4-7-8), c'est le nombre qui reste.
    Écran : gardé allumé pendant l'exercice quand navigator.wakeLock existe (sinon rien, sans erreur).
    Mesure : gtag('event', 'outil_respiration', {technique, etape: 'debut' | 'fin', duree}) au départ et à la fin. Rien d'autre.
-   Mémoire : la dernière technique choisie (localStorage, clé md_resp_technique) et le son choisi (md_resp_son).
+   Mémoire : la dernière technique choisie (localStorage, clé md_resp_technique), le son choisi (md_resp_son) et la
+     vitesse (mdo_resp_vitesse : avec le préfixe mdo_, l'app la garde aussi quand l'outil s'ouvre dans sa vue web).
    Ni cookie ni autre stockage. */
 (function () {
   'use strict';
@@ -38,6 +45,7 @@
     total: q('.resp-total i'), go: q('.resp-go'), re: q('.resp-re'), son: q('.resp-son'), fin: q('.resp-fin'), dire: q('.resp-dire')
   };
   for (var k0 in el) { if (!el[k0]) return; }
+  el.vit = q('.resp-vit');                     // le réglage de vitesse (12-12)
 
   var CLE = 'md_resp_technique';
   var NOTES = {inspire: 440, retiens: 554.37, expire: 329.63, pause: 277.18};   // la, do dièse, mi, do dièse grave
@@ -53,22 +61,25 @@
   try { var m0 = localStorage.getItem(CLE_SON); if (MODES.indexOf(m0) >= 0) mode = m0; } catch (e) {}
   var V = window.MDVoix ? window.MDVoix((document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)) : null;
   var audio = null, sortie = null, prevus = [], prochain = 0;   // contexte audio ; sons programmés ; rang de la prochaine phase à sonner
+  var VITS = C.vitesses || [], CLE_VIT = 'mdo_resp_vitesse', vitesse = C.vitesse || 'classique';   // très lent, lent (par défaut), classique
+  try { var v0 = localStorage.getItem(CLE_VIT); if (VITS.indexOf(v0) >= 0) vitesse = v0; } catch (e) {}
   var verrou = null, verrouDemande = false;
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var calme = function () { return !!(mq && mq.matches); };
 
   /* ---------- le rythme ---------- */
+  function secondes(t) { return (t.v && t.v[vitesse]) || t.phases.map(function (p) { return p[1]; }); }   // les temps à la vitesse choisie
   function preparer() {
-    var t = TECH[tech], niveau = 0, debut = 0;
-    phases = t.phases.map(function (p) {
+    var t = TECH[tech], s = secondes(t), niveau = 0, debut = 0, c = t.choix[choix];
+    phases = t.phases.map(function (p, i) {
       var de = niveau;
       if (p[0] === 'inspire') niveau = 1; else if (p[0] === 'expire') niveau = 0;
-      var x = {nom: p[0], ms: p[1] * 1000, debut: debut, de: de, a: niveau};
+      var x = {nom: p[0], ms: Math.round(s[i] * 1000), debut: debut, de: de, a: niveau};
       debut += x.ms;
       return x;
     });
     cycleMs = debut;
-    nCycles = t.choix[choix].c;
+    nCycles = (c.cv && c.cv[vitesse]) || c.c;
     totalMs = cycleMs * nCycles;
   }
   /* Temps écoulé depuis le départ, pauses déduites. Deux horloges :
@@ -258,12 +269,15 @@
     dire('');
   }
   /* Au départ, tout ce qui sert pendant l'exercice doit être à l'écran, sous l'en-tête collant du site : les boutons, le
-     cercle, le temps restant et le son. Le bloc est centré s'il tient dans la fenêtre, sinon calé sous l'en-tête. */
+     cercle, le temps restant et le son, et la vitesse quand tout tient. Le bloc est centré s'il tient dans la fenêtre,
+     sinon calé sous l'en-tête. */
   function montrer() {
     try {
       var h = window.innerHeight || document.documentElement.clientHeight, entete = 68;
       var a = el.scene.getBoundingClientRect(), b = el.go.getBoundingClientRect(), c = el.son.getBoundingClientRect();
       var haut = Math.min(a.top, b.top), bas = Math.max(a.bottom, c.bottom), libre = h - entete;
+      var v = el.vit ? el.vit.getBoundingClientRect() : null;   // la vitesse aussi, si tout tient : elle change en cours de route
+      if (v && v.height && bas - Math.min(haut, v.top) <= libre) haut = Math.min(haut, v.top);
       if (haut >= entete && bas <= h) return;
       var cible = bas - haut <= libre ? entete + (libre - (bas - haut)) / 2 : entete + 6;
       if ('scrollBehavior' in document.documentElement.style) window.scrollBy({top: haut - cible, behavior: calme() ? 'auto' : 'smooth'});
@@ -287,14 +301,52 @@
     var r = document.getElementById('resp-t-' + nom);
     if (r) r.checked = true;
     dessinerChoix();
-    el.rythme.textContent = '';                // le rythme en mots : « Inspire 5 s », « Expire 5 s »
-    TECH[nom].phases.forEach(function (p) {
-      var s = document.createElement('span');
-      s.textContent = T.phases[p[0]] + '\u00a0' + p[1] + '\u00a0s';
-      el.rythme.appendChild(s);
-    });
+    ecrireRythme();
     repos();
     if (retenir) { try { localStorage.setItem(CLE, nom); } catch (e) {} }
+  }
+
+  /* Le rythme en mots, à la vitesse choisie : « Inspire 6 s », « Expire 6 s » (« 8,5 s » : virgule de la langue). */
+  function ecrireRythme() {
+    var t = TECH[tech], s = secondes(t);
+    el.rythme.textContent = '';
+    t.phases.forEach(function (p, i) {
+      var x = document.createElement('span');
+      x.textContent = T.phases[p[0]] + '\u00a0' + String(s[i]).replace('.', C.decimale || ',') + '\u00a0s';
+      el.rythme.appendChild(x);
+    });
+  }
+  /* La vitesse, gardée pour la prochaine visite. Au repos ou à la fin : le nouveau rythme est prêt. Pendant l'exercice (ou
+     en pause) : même cycle, même phase, même part déjà faite de la phase, sur le nouveau rythme. Une durée en minutes
+     garde son temps restant (au cycle entier le plus proche) ; un nombre de cycles (4-7-8) reste ce nombre.
+     L'exercice ne finit jamais avant la fin du cycle en cours. */
+  function changerVitesse(v) {
+    if (VITS.indexOf(v) < 0 || v === vitesse) return;
+    var avant = null;
+    if (etat === 'cours' || etat === 'pause') {
+      var e = ecoule(), p = position(e);
+      avant = {c: p.c, i: p.i, f: p.dans / phases[p.i].ms, reste: totalMs - e};
+    }
+    vitesse = v;
+    try { localStorage.setItem(CLE_VIT, v); } catch (er) {}
+    ecrireRythme();
+    if (!avant) { repos(); return; }
+    preparer();
+    acquis = avant.c * cycleMs + phases[avant.i].debut + avant.f * phases[avant.i].ms;
+    if (TECH[tech].choix[choix].min) nCycles = Math.round((acquis + avant.reste) / cycleMs);
+    nCycles = Math.max(nCycles, avant.c + 1);
+    totalMs = cycleMs * nCycles;
+    if (etat === 'cours') {
+      caler();                                 // l'horloge repart de ce point du nouveau rythme
+      taire(false);                            // les sons prévus sur l'ancien rythme sont retirés, le mot en cours finit
+      prochain = avant.c * phases.length + avant.i + 1;
+    }
+    var d = vu.dire; vu = {}; vu.dire = d;     // tout est réécrit, sauf ce que lit le lecteur d'écran
+    afficher();
+  }
+  function cocherVitesse() {
+    var r = document.getElementById('resp-v-' + vitesse);
+    if (r) r.checked = true;
   }
 
   /* ---------- le son : voix (par défaut), note douce ou silence ---------- */
@@ -465,6 +517,9 @@
   el.tech.addEventListener('change', function (ev) {
     if (ev.target && ev.target.name === 'resp-tech') choisir(ev.target.value, true);
   });
+  if (el.vit) el.vit.addEventListener('change', function (ev) {
+    if (ev.target && ev.target.name === 'resp-vit') changerVitesse(ev.target.value);
+  });
   el.duree.addEventListener('change', function (ev) {
     if (!ev.target || ev.target.name !== 'resp-duree') return;
     var i = parseInt(ev.target.value, 10);
@@ -513,6 +568,7 @@
   if (TECH[ha]) tech = ha;
   choisir(tech, false);
   cocherSon();
+  cocherVitesse();
   window.addEventListener('hashchange', function () {
     var x = (location.hash || '').slice(1);
     if (TECH[x] && (x !== tech || etat === 'fin')) { choisir(x, true); try { racine.scrollIntoView({block: 'start'}); } catch (e) {} }

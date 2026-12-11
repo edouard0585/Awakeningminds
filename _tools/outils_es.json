@@ -67,10 +67,10 @@
     "carree": "Respiración cuadrada"
    },
    "phases": {
-    "inspire": "Inhala",
-    "retiens": "Retén",
+    "inspire": "Inspira",
+    "retiens": "Mantén",
     "expire": "Exhala",
-    "pause": "Pausa"
+    "pause": "Mantén"
    },
    "secondes": "segundos",
    "min": "{n} min",
@@ -87,6 +87,13 @@
     "note": "Nota suave",
     "aucun": "Silencio"
    },
+   "vitesse": "Velocidad de la respiración",
+   "vitesses": {
+    "tres_lent": "Muy lento",
+    "lent": "Lento",
+    "classique": "Clásico"
+   },
+   "decimale": ",",
    "restant": "Tiempo restante",
    "cycle": "Ciclo {i} de {n}",
    "fin_t": "Sesión terminada",
@@ -105,13 +112,14 @@
     ],
     "ol": [
      "Siéntate con la espalda recta y los hombros sueltos.",
-     "Elige un ejercicio y su duración.",
+     "Elige un ejercicio, su duración y su velocidad.",
      "Pulsa Comenzar.",
      "Respira con la mujer del dibujo. Inhala cuando su pecho se eleva, exhala cuando sale su aliento azul. Si se queda quieta, retén el aire."
     ],
     "p2": [
      "En el centro, una palabra te dice qué hacer y un número cuenta los segundos. Puedes pausar, reanudar o reiniciar cuando quieras.",
-     "Una voz tranquila te dice cuándo inhalar, retener y exhalar. Puedes cerrar los ojos. ¿Prefieres una nota suave o el silencio? Cámbialo en la parte de abajo de la herramienta. En la mayoría de los dispositivos, la pantalla sigue encendida durante el ejercicio."
+     "Una voz tranquila te dice cuándo inhalar, retener y exhalar. Puedes cerrar los ojos. ¿Prefieres una nota suave o el silencio? Cámbialo en la parte de abajo de la herramienta. En la mayoría de los dispositivos, la pantalla sigue encendida durante el ejercicio.",
+     "Por defecto, el ritmo es un poco más lento que el método clásico. ¿Demasiado rápido o demasiado lento? Elige «Muy lento», «Lento» o «Clásico», incluso durante el ejercicio. El dibujo y la voz se adaptan al momento."
     ]
    },
    {
@@ -119,7 +127,7 @@
     "h2": "¿Qué es la coherencia cardíaca y cómo se practica?",
     "rythme": "coherence",
     "p": [
-     "La coherencia cardíaca es una respiración lenta y regular. Inhalas 5 segundos y exhalas 5 segundos, sin pausa. Son unas 6 respiraciones por minuto.",
+     "La coherencia cardíaca es una respiración lenta y regular. Inhalas 5 segundos y exhalas 5 segundos, sin pausa. Son unas 6 respiraciones por minuto. En la herramienta, es la velocidad «Clásico». Por defecto, «Lento» da 6 segundos a cada tiempo.",
      "Respira por la nariz si puedes, sin forzar. Deja que el abdomen suba y baje, como una ola. Es una de las [técnicas de respiración](/es/blog/tecnicas-de-respiracion-para-meditar.html) más sencillas.",
      "A ese ritmo, el corazón se acelera un poco al inhalar y se frena al exhalar. Es un ritmo natural, y la respiración lenta lo hace más marcado. El efecto no es igual para todos: guíate por lo que sientes.",
      "Puedes elegir 3, 5 o 10 minutos. La opción más habitual para empezar: coherencia cardíaca, 5 minutos."

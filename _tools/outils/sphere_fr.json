@@ -69,6 +69,12 @@
   "rythme": "Rythme",
   "duree": "Durée",
   "guide": "Guide sonore",
+  "vitesse": "Vitesse",
+  "vitesses": {
+   "tres_lent": "Très lent",
+   "lent": "Lent",
+   "classique": "Classique"
+  },
   "theme": "Couleurs",
   "rythmes": {
    "detente": "Détente",
@@ -83,7 +89,7 @@
    "inspire": "Inspire",
    "retiens": "Maintiens",
    "expire": "Expire",
-   "pause": "Pause"
+   "pause": "Maintiens"
   },
   "phases_libre": {
    "inspire": "Inspire",
@@ -157,7 +163,7 @@
    "steps": [
     [
      "Choisis un rythme",
-     "Apaisement (4-6) est un bon point de départ. Le rythme libre règle chaque temps à la seconde."
+     "Apaisement (4-6) est un bon point de départ. Le rythme libre règle chaque temps à la seconde. La vitesse allonge ou raccourcit chaque temps."
     ],
     [
      "Choisis la durée et le guide",
@@ -182,7 +188,7 @@
    "h2": "Quel rythme respiratoire choisir ?",
    "toc": "Quel rythme choisir",
    "p": [
-    "Chaque rythme se lit en secondes. « 4-6 » veut dire : inspire pendant 4 secondes, puis expire pendant 6 secondes."
+    "Chaque rythme se lit en secondes. « 4-6 » veut dire : inspire pendant 4 secondes, puis expire pendant 6 secondes. Ce sont les secondes de la vitesse « Classique ». Par défaut, la bulle respire en « Lent » : chaque temps dure environ 20 % de plus."
    ],
    "table": {
     "head": [
@@ -346,7 +352,7 @@
   ],
   [
    "Quelle différence avec la cohérence cardiaque ?",
-   "La cohérence cardiaque suit un rythme précis de 6 respirations par minute. C’est le rythme Équilibre de la bulle. Notre exercice de respiration en ligne la détaille pas à pas."
+   "La cohérence cardiaque suit un rythme précis de 6 respirations par minute. C’est le rythme Équilibre de la bulle, en vitesse « Classique ». Notre exercice de respiration en ligne la détaille pas à pas."
   ],
   [
    "La bulle est-elle gratuite ?",
