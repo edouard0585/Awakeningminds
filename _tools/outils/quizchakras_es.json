@@ -17,24 +17,23 @@
    }
   ]
  },
- "seo": "Test chakras: quiz de chakras con 10 preguntas cada semana",
- "desc": "Test chakras de la semana: 10 preguntas sobre los nombres sánscritos, los colores y los mantras. Puntuación, rango y respuestas explicadas. Nuevo cada lunes.",
+ "seo": "Test chakras: quiz de chakras con 20 preguntas cada semana",
+ "desc": "Test chakras de la semana: 20 preguntas sobre los nombres sánscritos, los colores y los mantras. Balance por chakra y consejos. Nuevo test cada lunes.",
  "h1": "Test chakras: ¿conoces de verdad tus chakras?",
  "image_sujet": "Test de chakras",
  "legende": "Siete ruedas de luz, desde la base de la columna hasta lo alto de la cabeza.",
  "fil": "Test chakras",
  "court": "Test chakras",
- "carte": "10 preguntas sobre los chakras, nuevas cada lunes.",
- "lead": "Diez preguntas sobre los siete chakras, las mismas para todos hasta el domingo. Tras cada respuesta, una breve explicación. Al final, tu puntuación, tu rango y las respuestas completas de este **test de chakras**.",
+ "carte": "20 preguntas sobre los chakras, nuevas cada lunes.",
+ "lead": "Veinte preguntas sobre los siete chakras, las mismas para todo el mundo hasta el domingo. Tras cada respuesta, una explicación y un dato para recordar. Al final de este **quiz de chakras**: tu puntuación, tu balance chakra a chakra y consejos para avanzar.",
  "outil": {
   "aria": "Test de chakras de la semana",
-  "sil_alt": "Silueta en meditación con sus siete chakras, de la raíz a la corona",
   "intro_t": "¿Te atreves con el test de la semana?",
-  "intro_p": "Diez preguntas sobre los siete chakras: sus nombres, sus símbolos y su historia. Tras cada respuesta, una breve explicación.",
+  "intro_p": "Veinte preguntas sobre los siete chakras: sus nombres, sus símbolos y su historia. Tras cada respuesta, una explicación y un dato para recordar.",
   "go": "Empezar el test",
   "meta": [
-   "10 preguntas",
-   "3 minutos",
+   "20 preguntas",
+   "10 minutos",
    "Nuevo cada lunes"
   ],
   "valider": "Validar",
@@ -42,11 +41,10 @@
   "revoir": "Volver a ver mi puntuación",
   "semaine": "Test de la semana n.º {n}",
   "eyebrow": "Test de la semana",
-  "lundi": "Vuelve el {date} para 10 preguntas nuevas.",
-  "lundi_court": "Vuelve el lunes para 10 preguntas nuevas.",
+  "lundi": "Vuelve el {date} para 20 preguntas nuevas.",
+  "lundi_court": "Vuelve el lunes para 20 preguntas nuevas.",
   "score_sr": "Tu puntuación: {score} de {max}.",
   "resultat_court": "{score}/{max}, semana {n}",
-  "corrige_t": "Las respuestas",
   "ta_rep": "Tu respuesta: {r}",
   "bonne_rep": "Respuesta correcta: {r}",
   "seances_t": "Para ir más lejos en la app",
@@ -60,14 +58,114 @@
   },
   "partage": "Saqué {score}/{max} en el test de chakras de la semana. ¿Y tú?",
   "niveau": "Principiante",
+  "appris_p": "Las respuestas comentadas, con un dato más para recordar cada idea.",
+  "appris_plus": "Ver las {n} respuestas",
+  "appris_moins": "Ver menos",
+  "prog": {
+   "t": "Tu progreso",
+   "aria": "Tus puntuaciones de las últimas semanas",
+   "sem": "S{n}",
+   "sem_l": "Semana {n}: {s} de {m}",
+   "meilleur": "Mejor puntuación",
+   "semaines": "Semanas jugadas",
+   "notions": "Ideas descubiertas",
+   "notions_v": "de {t}",
+   "debut": "Tu primera semana. Vuelve el lunes: tu gráfica empieza aquí.",
+   "local": "Tus puntuaciones se quedan en este navegador. No se envía nada."
+  },
+  "fiche": {
+   "t": "La ficha de los 7 chakras",
+   "p": "Lo esencial para recordar, de la raíz a la corona, con los colores del sistema moderno.",
+   "aria": "Ficha de los siete chakras",
+   "prec": "Chakra anterior",
+   "suiv": "Chakra siguiente",
+   "cles": [
+    "Dónde",
+    "Color",
+    "Elemento",
+    "Mantra"
+   ],
+   "chakras": [
+    {
+     "nom": "Raíz",
+     "sk": "Muladhara",
+     "sens": "«soporte de la raíz»",
+     "ou": "Base de la columna",
+     "couleur": "Rojo",
+     "element": "Tierra",
+     "mantra": "LAM",
+     "petales": "4 pétalos"
+    },
+    {
+     "nom": "Sacro",
+     "sk": "Svadhisthana",
+     "sens": "«su propia morada»",
+     "ou": "Bajo vientre",
+     "couleur": "Naranja",
+     "element": "Agua",
+     "mantra": "VAM",
+     "petales": "6 pétalos"
+    },
+    {
+     "nom": "Plexo solar",
+     "sk": "Manipura",
+     "sens": "«ciudad de las joyas»",
+     "ou": "Parte alta del vientre",
+     "couleur": "Amarillo",
+     "element": "Fuego",
+     "mantra": "RAM",
+     "petales": "10 pétalos"
+    },
+    {
+     "nom": "Corazón",
+     "sk": "Anahata",
+     "sens": "«no golpeado»",
+     "ou": "Centro del pecho",
+     "couleur": "Verde",
+     "element": "Aire",
+     "mantra": "YAM",
+     "petales": "12 pétalos"
+    },
+    {
+     "nom": "Garganta",
+     "sk": "Vishuddha",
+     "sens": "«muy puro»",
+     "ou": "Garganta",
+     "couleur": "Azul",
+     "element": "Espacio",
+     "mantra": "HAM",
+     "petales": "16 pétalos"
+    },
+    {
+     "nom": "Tercer ojo",
+     "sk": "Ajna",
+     "sens": "«mando»",
+     "ou": "Entre las cejas",
+     "couleur": "Índigo",
+     "element": "Más allá de los cinco elementos",
+     "mantra": "OM",
+     "petales": "2 pétalos"
+    },
+    {
+     "nom": "Corona",
+     "sk": "Sahasrara",
+     "sens": "«de mil pétalos»",
+     "ou": "Lo alto de la cabeza",
+     "couleur": "Violeta o blanco",
+     "element": "Más allá de los cinco elementos",
+     "mantra": "El silencio",
+     "petales": "1000 pétalos"
+    }
+   ]
+  },
   "rangs": {
    "r1": {
     "nom": "Semilla de loto",
-    "texte": "Todo loto empieza siendo una semilla. Tómate dos minutos para leer las respuestas: la semana que viene sabrás más."
+    "texte": "Todo loto empieza siendo una semilla. Tu balance, justo debajo, te dice por dónde empezar."
    },
    "r2": {
     "nom": "Capullo de loto",
-    "texte": "Ya tienes las bases. Te faltan algunos nombres en sánscrito o algunos símbolos: las respuestas te esperan justo debajo."
+    "texte": "Ya tienes las bases. Tu balance, justo debajo, te muestra qué chakras repasar primero."
    },
    "r3": {
     "nom": "Loto en flor",
@@ -75,90 +173,10 @@
    },
    "r4": {
     "nom": "Loto de mil pétalos",
-    "texte": "Una puntuación de experto, digna de Sahasrara, el loto de mil pétalos. Reta a tus amigos: esta semana tienen las mismas preguntas."
+    "texte": "Una puntuación digna de Sahasrara, el loto de mil pétalos. Reta a quien quieras: esta semana, las preguntas son las mismas para todo el mundo."
    }
   },
   "questions": {
-   "n1": {
-    "q": "¿Cuál es el nombre sánscrito del chakra raíz?",
-    "ok": "Muladhara",
-    "faux": [
-     "Manipura",
-     "Anahata",
-     "Sahasrara"
-    ],
-    "expl": "Muladhara significa «soporte de la raíz». Es el primer chakra, en la base de la columna."
-   },
-   "n2": {
-    "q": "¿Cuál es el nombre sánscrito del chakra del corazón?",
-    "ok": "Anahata",
-    "faux": [
-     "Vishuddha",
-     "Svadhisthana",
-     "Ajna"
-    ],
-    "expl": "Anahata significa «no golpeado»: evoca un sonido interior que nace sin que nada lo golpee."
-   },
-   "n3": {
-    "q": "¿A qué chakra corresponde el nombre sánscrito Vishuddha?",
-    "ok": "Al chakra de la garganta",
-    "faux": [
-     "Al chakra del corazón",
-     "Al chakra sacro",
-     "Al chakra corona"
-    ],
-    "expl": "Vishuddha significa «muy puro». Es el chakra de la garganta, el de la voz."
-   },
-   "n4": {
-    "q": "¿Cómo se llama el tercer ojo en sánscrito?",
-    "ok": "Ajna",
-    "faux": [
-     "Muladhara",
-     "Manipura",
-     "Anahata"
-    ],
-    "expl": "Ajna significa «mando» o «percepción». Se sitúa entre las cejas."
-   },
-   "n5": {
-    "q": "¿A qué chakra corresponde el nombre sánscrito Svadhisthana?",
-    "ok": "Al chakra sacro",
-    "faux": [
-     "Al chakra raíz",
-     "Al plexo solar",
-     "Al chakra de la garganta"
-    ],
-    "expl": "Svadhisthana suele traducirse como «su propia morada». Es el chakra sacro, que se asocia a la creatividad."
-   },
-   "s1": {
-    "q": "¿Qué significa Sahasrara, el nombre del chakra corona?",
-    "ok": "De mil pétalos",
-    "faux": [
-     "Rueda de fuego",
-     "Puerta del cielo",
-     "Flor de medianoche"
-    ],
-    "expl": "Sahasrara significa «de mil pétalos». Se representa como un loto inmenso, abierto hacia arriba."
-   },
-   "s2": {
-    "q": "¿Qué significa Manipura, el nombre del chakra del plexo solar?",
-    "ok": "La ciudad de las joyas",
-    "faux": [
-     "El lago de fuego",
-     "La puerta del aliento",
-     "El trono del sol"
-    ],
-    "expl": "Mani significa «joya» y pura, «ciudad». Manipura es la ciudad de las joyas, que brilla como un tesoro."
-   },
-   "s3": {
-    "q": "¿Qué significa Anahata, el nombre del chakra del corazón?",
-    "ok": "No golpeado",
-    "faux": [
-     "Mil rayos",
-     "Gran rueda",
-     "Aliento de vida"
-    ],
-    "expl": "Anahata designa el sonido «no golpeado»: un sonido interior que nace sin que dos cosas choquen."
-   },
    "s4": {
     "q": "¿Qué significa Muladhara, el nombre del chakra raíz?",
     "ok": "El soporte de la raíz",
@@ -167,57 +185,8 @@
      "La puerta de las aguas",
      "El corazón de la montaña"
     ],
-    "expl": "Mula significa «raíz» y adhara, «soporte». Es la base sobre la que descansan los demás chakras."
-   },
-   "s5": {
-    "q": "¿Qué significa la palabra «chakra»?",
-    "ok": "Rueda",
-    "faux": [
-     "Luz",
-     "Aliento",
-     "Flor"
-    ],
-    "expl": "Chakra significa «rueda» o «círculo». Cada chakra se imagina como una rueda de energía que gira."
-   },
-   "l1": {
-    "q": "¿Dónde se sitúa el chakra del plexo solar?",
-    "ok": "Entre el ombligo y el esternón",
-    "faux": [
-     "En el centro del pecho",
-     "En el hueco de la garganta",
-     "En la base de la columna"
-    ],
-    "expl": "Manipura se sitúa en la parte alta del vientre, bajo las costillas. Se asocia a la energía y a la voluntad."
-   },
-   "l2": {
-    "q": "¿Dónde se encuentra el tercer ojo?",
-    "ok": "Entre las cejas",
-    "faux": [
-     "En lo alto de la cabeza",
-     "En el centro del pecho",
-     "En la nuca"
-    ],
-    "expl": "El tercer ojo se sitúa entre las cejas, un poco más arriba. Se asocia a la intuición y a la claridad."
-   },
-   "l3": {
-    "q": "¿Dónde se sitúa el chakra sacro?",
-    "ok": "En el bajo vientre",
-    "faux": [
-     "En el hueco de la garganta",
-     "Entre las cejas",
-     "En el centro del pecho"
-    ],
-    "expl": "El chakra sacro se sitúa en el bajo vientre, por debajo del ombligo. Se asocia a la creatividad y a las emociones."
-   },
-   "l4": {
-    "q": "¿Dónde se sitúa el chakra corona?",
-    "ok": "En lo alto de la cabeza",
-    "faux": [
-     "Entre las cejas",
-     "En el hueco de la garganta",
-     "A la altura del ombligo"
-    ],
-    "expl": "La corona se encuentra en lo alto del cráneo, a veces justo por encima. Se asocia a la conciencia y al sentimiento de unidad."
+    "expl": "Mula significa «raíz» y adhara, «soporte». Es la base sobre la que descansan los demás chakras.",
+    "savais": "En hindi, el rábano se llama **mooli**. La palabra viene de mula, «raíz»."
    },
    "l5": {
     "q": "¿Dónde se sitúa el chakra raíz?",
@@ -227,227 +196,8 @@
      "En el centro del pecho",
      "En el hueco de la garganta"
     ],
-    "expl": "El chakra raíz se sitúa en la base de la columna, a la altura del perineo. Es el chakra del enraizamiento."
-   },
-   "o1": {
-    "q": "Contando desde la base, ¿qué lugar ocupa el chakra del corazón?",
-    "ok": "El cuarto",
-    "faux": [
-     "El segundo",
-     "El quinto",
-     "El séptimo"
-    ],
-    "expl": "El corazón es el cuarto chakra: está en el medio, con tres chakras por debajo y tres por encima."
-   },
-   "o2": {
-    "q": "¿Cuántos chakras principales tiene el sistema más extendido hoy?",
-    "ok": "Siete",
-    "faux": [
-     "Cinco",
-     "Nueve",
-     "Doce"
-    ],
-    "expl": "El sistema más común tiene siete, alineados a lo largo del cuerpo. Otras tradiciones cuentan menos, o más."
-   },
-   "o3": {
-    "q": "¿Qué chakra está justo encima del chakra del corazón?",
-    "ok": "El chakra de la garganta",
-    "faux": [
-     "El plexo solar",
-     "El chakra corona",
-     "El chakra sacro"
-    ],
-    "expl": "En orden, después del corazón vienen la garganta, luego el tercer ojo y la corona."
-   },
-   "o4": {
-    "q": "¿Qué chakra viene justo después del chakra raíz?",
-    "ok": "El chakra sacro",
-    "faux": [
-     "El chakra del corazón",
-     "El chakra de la garganta",
-     "El tercer ojo"
-    ],
-    "expl": "El chakra sacro es el segundo, justo encima del chakra raíz. Después viene el plexo solar."
-   },
-   "c1": {
-    "q": "¿Qué color se asocia más a menudo al chakra sacro?",
-    "ok": "Naranja",
-    "faux": [
-     "Azul",
-     "Violeta",
-     "Verde"
-    ],
-    "expl": "En el sistema moderno, el chakra sacro es naranja. Los colores siguen el arcoíris, del rojo en la base al violeta en lo alto."
-   },
-   "c2": {
-    "q": "¿Cuál es el color más habitual del chakra del corazón?",
-    "ok": "Verde",
-    "faux": [
-     "Rojo",
-     "Índigo",
-     "Naranja"
-    ],
-    "expl": "El chakra del corazón es verde en el sistema moderno, a veces rosa. Está en medio del arcoíris de los chakras."
-   },
-   "c3": {
-    "q": "¿Qué color se da más a menudo al tercer ojo?",
-    "ok": "Índigo",
-    "faux": [
-     "Amarillo",
-     "Rojo",
-     "Verde"
-    ],
-    "expl": "El tercer ojo es índigo, un azul profundo que tira a violeta. Justo encima, la corona es violeta o blanca."
-   },
-   "c4": {
-    "q": "¿De qué color es el chakra raíz en el sistema moderno?",
-    "ok": "Rojo",
-    "faux": [
-     "Azul",
-     "Violeta",
-     "Amarillo"
-    ],
-    "expl": "El chakra raíz es rojo, el color más denso del arcoíris, como la tierra que evoca."
-   },
-   "c5": {
-    "q": "¿Qué color se asocia al chakra del plexo solar?",
-    "ok": "Amarillo",
-    "faux": [
-     "Índigo",
-     "Verde",
-     "Rojo"
-    ],
-    "expl": "El plexo solar es amarillo, como el sol de su nombre y el fuego que se le asocia."
-   },
-   "e1": {
-    "q": "¿A qué elemento se asocia el chakra raíz?",
-    "ok": "La tierra",
-    "faux": [
-     "El fuego",
-     "El aire",
-     "El agua"
-    ],
-    "expl": "El chakra raíz está ligado a la tierra: la estabilidad, el cuerpo, sentirse bien asentado en el suelo."
-   },
-   "e2": {
-    "q": "¿Qué elemento se asocia al chakra sacro?",
-    "ok": "El agua",
-    "faux": [
-     "La tierra",
-     "El fuego",
-     "El espacio"
-    ],
-    "expl": "El chakra sacro está ligado al agua: lo que fluye, cambia y se renueva, como las emociones."
-   },
-   "e3": {
-    "q": "¿Qué elemento se asocia al chakra del plexo solar?",
-    "ok": "El fuego",
-    "faux": [
-     "El agua",
-     "El aire",
-     "La tierra"
-    ],
-    "expl": "El plexo solar está ligado al fuego, que calienta y transforma. Ahí se sitúan la energía y el impulso."
-   },
-   "e4": {
-    "q": "¿Qué elemento corresponde al chakra del corazón?",
-    "ok": "El aire",
-    "faux": [
-     "El fuego",
-     "La tierra",
-     "El agua"
-    ],
-    "expl": "El corazón está ligado al aire, y por tanto a la respiración: el corazón y los pulmones comparten el mismo lugar en el pecho."
-   },
-   "e5": {
-    "q": "¿Qué elemento se asocia al chakra de la garganta?",
-    "ok": "El espacio",
-    "faux": [
-     "El fuego",
-     "La tierra",
-     "El agua"
-    ],
-    "expl": "La garganta está ligada al espacio, akasha en sánscrito, también llamado éter: el vacío por el que viaja el sonido."
-   },
-   "m1": {
-    "q": "¿Cuál es el mantra semilla (bija) del chakra raíz?",
-    "ok": "LAM",
-    "faux": [
-     "HAM",
-     "YAM",
-     "VAM"
-    ],
-    "expl": "Cada chakra tiene su sílaba semilla. Para la raíz es LAM, que puedes cantar despacio sintiendo la base del cuerpo."
-   },
-   "m2": {
-    "q": "¿Qué mantra semilla se asocia al chakra del corazón?",
-    "ok": "YAM",
-    "faux": [
-     "RAM",
-     "LAM",
-     "OM"
-    ],
-    "expl": "YAM es la sílaba semilla del aire, el elemento del corazón."
-   },
-   "m3": {
-    "q": "¿Cuál es el mantra semilla del chakra del plexo solar?",
-    "ok": "RAM",
-    "faux": [
-     "VAM",
-     "HAM",
-     "LAM"
-    ],
-    "expl": "RAM es la sílaba semilla del fuego, el elemento del plexo solar."
-   },
-   "m4": {
-    "q": "¿Qué sonido corresponde al chakra de la garganta?",
-    "ok": "HAM",
-    "faux": [
-     "YAM",
-     "RAM",
-     "LAM"
-    ],
-    "expl": "HAM es la sílaba semilla del espacio, el elemento de la garganta. Es también el chakra de la voz."
-   },
-   "m5": {
-    "q": "¿Qué mantra se asocia al tercer ojo?",
-    "ok": "OM",
-    "faux": [
-     "VAM",
-     "LAM",
-     "RAM"
-    ],
-    "expl": "El tercer ojo está ligado a OM, o AUM, la sílaba sagrada. Los cinco primeros chakras tienen cada uno la sílaba semilla de su elemento."
-   },
-   "y1": {
-    "q": "¿Cuántos pétalos tiene el loto del chakra del corazón?",
-    "ok": "12",
-    "faux": [
-     "4",
-     "6",
-     "16"
-    ],
-    "expl": "Anahata se representa con un loto de doce pétalos. Cada chakra tiene su propio número de pétalos."
-   },
-   "y2": {
-    "q": "¿Cuántos pétalos tiene el loto del tercer ojo?",
-    "ok": "2",
-    "faux": [
-     "8",
-     "10",
-     "16"
-    ],
-    "expl": "Ajna solo tiene dos pétalos, como dos alas a ambos lados de un círculo."
-   },
-   "y3": {
-    "q": "¿Qué forma aparece en el símbolo del plexo solar?",
-    "ok": "Un triángulo con la punta hacia abajo",
-    "faux": [
-     "Un cuadrado",
-     "Una luna creciente",
-     "Dos triángulos entrelazados"
-    ],
-    "expl": "En el símbolo de Manipura, ese triángulo vuelto hacia abajo representa el fuego, su elemento."
+    "expl": "El chakra raíz se sitúa en la base de la columna, a la altura del perineo.",
+    "savais": "El cóccix, al final de la columna, debe su nombre al pico del cuco: kokkux en griego."
    },
    "y4": {
     "q": "¿Qué forma geométrica está en el centro del símbolo del chakra raíz?",
@@ -457,7 +207,195 @@
      "Un hexágono",
      "Una estrella"
     ],
-    "expl": "El cuadrado del chakra raíz representa la tierra: estable, sólida, bien asentada sobre sus cuatro lados."
+    "expl": "El cuadrado del chakra raíz representa la tierra: estable, sólida, bien asentada sobre sus cuatro lados.",
+    "savais": "En los textos antiguos, este cuadrado de la tierra es amarillo."
+   },
+   "e1": {
+    "q": "¿A qué elemento se asocia el chakra raíz?",
+    "ok": "La tierra",
+    "faux": [
+     "El fuego",
+     "El aire",
+     "El agua"
+    ],
+    "expl": "El chakra raíz está ligado a la tierra: la estabilidad, el cuerpo, sentirse bien asentado en el suelo.",
+    "savais": "En sánscrito, la tierra se dice prithvi. También es el nombre de una diosa, la Madre Tierra."
+   },
+   "c4": {
+    "q": "¿De qué color es el chakra raíz en el sistema moderno?",
+    "ok": "Rojo",
+    "faux": [
+     "Azul",
+     "Violeta",
+     "Amarillo"
+    ],
+    "expl": "En el sistema moderno, el chakra raíz es rojo, un color cálido e intenso.",
+    "savais": "El rojo tiene la mayor longitud de onda de la luz visible. El violeta tiene la más corta."
+   },
+   "qu0": {
+    "q": "¿Con qué cualidades se asocia más a menudo el chakra raíz?",
+    "ok": "El arraigo y la seguridad",
+    "faux": [
+     "La creatividad y el placer",
+     "La intuición y la claridad",
+     "La expresión y la escucha"
+    ],
+    "expl": "El chakra raíz evoca el arraigo: la estabilidad, la seguridad y los pies bien apoyados en el suelo.",
+    "savais": "Arraigo viene de raíz: echar raíces y arraigar son, en el fondo, la misma imagen."
+   },
+   "m1": {
+    "q": "¿Cuál es el mantra semilla (bija) del chakra raíz?",
+    "ok": "LAM",
+    "faux": [
+     "HAM",
+     "YAM",
+     "VAM"
+    ],
+    "expl": "Cada chakra tiene su sílaba semilla. Para la raíz es LAM, que puedes cantar despacio sintiendo la base del cuerpo.",
+    "savais": "Estas sílabas no son palabras y no hay nada que traducir. Se cantan por su sonido."
+   },
+   "pe0": {
+    "q": "¿Cuántos pétalos tiene el loto del chakra raíz?",
+    "ok": "4",
+    "faux": [
+     "6",
+     "8",
+     "12"
+    ],
+    "expl": "El loto del chakra raíz tiene cuatro pétalos. Cada uno lleva una letra del alfabeto sánscrito.",
+    "savais": "En los textos antiguos, el dios **Brahma** se sienta en este loto con la forma de un niño."
+   },
+   "n1": {
+    "q": "¿Cuál es el nombre sánscrito del chakra raíz?",
+    "ok": "Muladhara",
+    "faux": [
+     "Manipura",
+     "Anahata",
+     "Sahasrara"
+    ],
+    "expl": "Muladhara significa «soporte de la raíz». Es el primer chakra, la base de los otros seis.",
+    "savais": "En los textos antiguos, cada chakra tiene una diosa guardiana. La del chakra raíz es **Dakini**."
+   },
+   "an0": {
+    "q": "¿Qué animal aparece en las imágenes antiguas del chakra raíz?",
+    "ok": "Un elefante",
+    "faux": [
+     "Un león",
+     "Un caballo",
+     "Un pavo real"
+    ],
+    "expl": "El animal del chakra raíz es un elefante, símbolo de fuerza serena y de estabilidad.",
+    "savais": "Este elefante se llama **Airavata**. En los relatos de la India, es la montura blanca del dios Indra."
+   },
+   "se0": {
+    "q": "¿Qué sentido se asocia al chakra raíz en la tradición?",
+    "ok": "El olfato",
+    "faux": [
+     "El gusto",
+     "La vista",
+     "El oído"
+    ],
+    "expl": "De la raíz a la garganta, cada chakra está ligado a un sentido. En la raíz, es el olfato.",
+    "savais": "En sánscrito, el olor se dice gandha. La misma palabra designa también los perfumes."
+   },
+   "pr0": {
+    "q": "¿Cómo se llama el «cierre de la raíz» del yoga?",
+    "ok": "Mula bandha",
+    "faux": [
+     "Jalandhara bandha",
+     "Uddiyana bandha",
+     "Jnana mudra"
+    ],
+    "expl": "Mula bandha se practica contrayendo suavemente el perineo, en la base del tronco.",
+    "savais": "Bandha significa «lazo» o «cierre» en sánscrito. Viene del verbo bandh, «atar»."
+   },
+   "an1": {
+    "q": "¿Qué criatura aparece en las imágenes antiguas del chakra sacro?",
+    "ok": "Un makara, una especie de cocodrilo",
+    "faux": [
+     "Un águila real",
+     "Un tigre blanco",
+     "Un caballo alado"
+    ],
+    "expl": "El makara es una criatura acuática, mitad cocodrilo y mitad pez. Recuerda el elemento de este chakra.",
+    "savais": "El makara es también la montura de **Ganga**, la diosa del río Ganges."
+   },
+   "c1": {
+    "q": "¿Qué color se asocia más a menudo al chakra sacro?",
+    "ok": "Naranja",
+    "faux": [
+     "Azul",
+     "Violeta",
+     "Verde"
+    ],
+    "expl": "En el sistema moderno, el chakra sacro es naranja, un color vivo y alegre.",
+    "savais": "La palabra «naranja» viene del sánscrito naranga, el nombre de la fruta, a través del persa y del árabe."
+   },
+   "qu1": {
+    "q": "¿Con qué cualidades se asocia más a menudo el chakra sacro?",
+    "ok": "La creatividad y las emociones",
+    "faux": [
+     "La voluntad y la confianza",
+     "La intuición y la claridad",
+     "El arraigo y la seguridad"
+    ],
+    "expl": "El chakra sacro evoca lo que fluye y se transforma: la creatividad, las emociones y el placer.",
+    "savais": "La palabra **emoción** viene del latín movere, «poner en movimiento»."
+   },
+   "mt1": {
+    "q": "¿Cuál es el mantra semilla del chakra sacro?",
+    "ok": "VAM",
+    "faux": [
+     "LAM",
+     "RAM",
+     "HAM"
+    ],
+    "expl": "La sílaba semilla del chakra sacro es VAM, la sílaba del agua.",
+    "savais": "En sánscrito, la v no suena como la b española: está a medio camino entre una v y una u."
+   },
+   "n5": {
+    "q": "¿A qué chakra corresponde el nombre sánscrito Svadhisthana?",
+    "ok": "Al chakra sacro",
+    "faux": [
+     "Al chakra raíz",
+     "Al plexo solar",
+     "Al chakra de la garganta"
+    ],
+    "expl": "Svadhisthana es el nombre sánscrito del chakra sacro, el segundo desde la base.",
+    "savais": "En los textos antiguos, el dios Vishnu habita este chakra, junto a la diosa Rakini."
+   },
+   "e2": {
+    "q": "¿Qué elemento se asocia al chakra sacro?",
+    "ok": "El agua",
+    "faux": [
+     "La tierra",
+     "El fuego",
+     "El espacio"
+    ],
+    "expl": "El chakra sacro está ligado al agua: lo que fluye, cambia y se renueva, como las emociones.",
+    "savais": "En los textos antiguos, este chakra es el reino de **Varuna**, dios de las aguas y los océanos."
+   },
+   "l3": {
+    "q": "¿Dónde se sitúa el chakra sacro?",
+    "ok": "En el bajo vientre",
+    "faux": [
+     "En el hueco de la garganta",
+     "Entre las cejas",
+     "En el centro del pecho"
+    ],
+    "expl": "El chakra sacro se sitúa en el bajo vientre, por debajo del ombligo. Se asocia a la creatividad y a las emociones.",
+    "savais": "Su nombre viene del sacro, el hueso triangular de la base de la columna. En latín, os sacrum significa «hueso sagrado»."
+   },
+   "sn1": {
+    "q": "¿Qué significa Svadhisthana, el nombre del chakra sacro?",
+    "ok": "Su propia morada",
+    "faux": [
+     "La fuente de las aguas",
+     "La luna escondida",
+     "La puerta del fuego"
+    ],
+    "expl": "Sva significa «propio» y adhisthana, «morada» o «asiento». Es la morada del propio ser.",
+    "savais": "El mismo sva aparece en svadhyaya, «el estudio de sí», una regla de vida del yoga de Patanjali."
    },
    "y5": {
     "q": "¿Qué signo aparece en el símbolo del chakra sacro?",
@@ -467,87 +405,734 @@
      "Un cuadrado",
      "Una llama"
     ],
-    "expl": "La luna creciente del chakra sacro evoca el agua, su elemento, y las mareas que la luna hace subir y bajar."
+    "expl": "Esta luna creciente evoca el agua, el elemento del chakra sacro. La luna también hace subir y bajar las mareas.",
+    "savais": "En los textos antiguos, esta luna creciente es blanca, como la luna que dibuja."
    },
-   "h1": {
-    "q": "¿En qué lengua antigua nació la palabra «chakra»?",
-    "ok": "El sánscrito",
+   "o4": {
+    "q": "¿Qué chakra viene justo después del chakra raíz?",
+    "ok": "El chakra sacro",
     "faux": [
-     "El tibetano",
-     "El chino",
-     "El hebreo"
+     "El chakra del corazón",
+     "El chakra de la garganta",
+     "El tercer ojo"
     ],
-    "expl": "Chakra es una palabra sánscrita, la lengua antigua de los textos sagrados de la India."
+    "expl": "El chakra sacro es el segundo, justo encima del chakra raíz. Después viene el plexo solar.",
+    "savais": "En sánscrito, «dos» se dice dvi, una palabra prima del latín duo."
    },
-   "h2": {
-    "q": "¿De qué tradiciones procede el sistema de los chakras?",
-    "ok": "De las tradiciones tántricas de la India",
+   "se1": {
+    "q": "¿Qué sentido se asocia al chakra sacro en la tradición?",
+    "ok": "El gusto",
     "faux": [
-     "De la medicina de la antigua Grecia",
-     "De los druidas y el arte celta",
-     "De la filosofía estoica"
+     "El olfato",
+     "El tacto",
+     "La vista"
     ],
-    "expl": "Los chakras se describen en textos tántricos de la India escritos hace más de mil años. El yoga nos los ha transmitido."
+    "expl": "Ligado al agua, el chakra sacro es el del gusto: sin saliva, no hay sabor.",
+    "savais": "La lengua percibe al menos cinco sabores, entre ellos el **umami**, bautizado en 1908 por un químico japonés."
    },
-   "h3": {
-    "q": "¿Qué libro de 1919 dio a conocer los chakras en Occidente?",
-    "ok": "«The Serpent Power», de Arthur Avalon",
+   "pt1": {
+    "q": "¿Cuántos pétalos tiene el loto del chakra sacro?",
+    "ok": "6",
     "faux": [
-     "«El hombre y sus símbolos», de Carl Jung",
-     "«La doctrina secreta», de Helena Blavatsky",
-     "«Siddhartha», de Hermann Hesse"
+     "4",
+     "10",
+     "12"
     ],
-    "expl": "Arthur Avalon es el seudónimo del británico John Woodroffe. Su libro traduce un texto indio del siglo XVI que describe los chakras."
+    "expl": "El loto del chakra sacro tiene seis pétalos, que llevan seis letras sánscritas.",
+    "savais": "En los textos antiguos, estos seis pétalos son de color **bermellón**, un rojo vivo que tira a naranja."
    },
-   "h4": {
-    "q": "¿De dónde viene la costumbre de dar a los chakras los colores del arcoíris?",
-    "ok": "De autores occidentales del siglo XX",
+   "or2": {
+    "q": "Contando desde la base, ¿qué lugar ocupa el plexo solar?",
+    "ok": "El tercero",
     "faux": [
-     "De los Vedas, hace 3000 años",
-     "De los maestros zen de Japón",
-     "De los sacerdotes del antiguo Egipto"
+     "El segundo",
+     "El cuarto",
+     "El quinto"
     ],
-    "expl": "Los textos indios antiguos dan otros colores a los chakras. La serie del rojo al violeta se extendió en Occidente durante el siglo XX."
+    "expl": "El plexo solar es el tercer chakra, justo encima del chakra sacro.",
+    "savais": "En sánscrito, «tres» se dice tri: aparece en trikona, el triángulo."
    },
-   "h5": {
-    "q": "¿Cuántos centros principales describe casi siempre el budismo tibetano?",
-    "ok": "Cuatro o cinco",
+   "y3": {
+    "q": "¿Qué forma aparece en el símbolo del plexo solar?",
+    "ok": "Un triángulo con la punta hacia abajo",
     "faux": [
-     "Nueve",
-     "Doce",
-     "Uno solo"
+     "Un cuadrado",
+     "Una luna creciente",
+     "Dos triángulos entrelazados"
     ],
-    "expl": "Según los textos, el budismo tibetano habla casi siempre de cuatro o cinco centros. El número de chakras varía según las tradiciones."
+    "expl": "En el símbolo de Manipura, ese triángulo vuelto hacia abajo representa el fuego, su elemento.",
+    "savais": "En los textos antiguos, el dios de este chakra es **Rudra**, una forma antigua de Shiva."
    },
-   "k1": {
-    "q": "Según el yoga, ¿cómo se llama la energía que duerme enroscada en la base de la columna?",
+   "nm2": {
+    "q": "¿Cuál es el nombre sánscrito del chakra del plexo solar?",
+    "ok": "Manipura",
+    "faux": [
+     "Muladhara",
+     "Vishuddha",
+     "Sahasrara"
+    ],
+    "expl": "Manipura es el nombre sánscrito del plexo solar, en la parte alta del vientre.",
+    "savais": "Un estado del noreste de la India lleva casi el mismo nombre: **Manipur**, «la tierra de las joyas»."
+   },
+   "se2": {
+    "q": "¿Qué sentido se asocia al plexo solar en la tradición?",
+    "ok": "La vista",
+    "faux": [
+     "El gusto",
+     "El oído",
+     "El olfato"
+    ],
+    "expl": "Chakra del fuego, el plexo solar está ligado a la vista: sin luz, no hay visión.",
+    "savais": "La retina humana tiene unos **120 millones** de bastones, las células que ven en la penumbra."
+   },
+   "pt2": {
+    "q": "¿Cuántos pétalos tiene el loto del plexo solar?",
+    "ok": "10",
+    "faux": [
+     "6",
+     "12",
+     "16"
+    ],
+    "expl": "El loto del plexo solar tiene diez pétalos, que llevan diez letras sánscritas.",
+    "savais": "En un texto indio de 1577, sus diez pétalos tienen el color de las nubes cargadas de lluvia."
+   },
+   "s2": {
+    "q": "¿Qué significa Manipura, el nombre del chakra del plexo solar?",
+    "ok": "La ciudad de las joyas",
+    "faux": [
+     "El lago de fuego",
+     "La puerta del aliento",
+     "El trono del sol"
+    ],
+    "expl": "Mani significa «joya» y pura, «ciudad». Manipura es la ciudad de las joyas, que brilla como un tesoro.",
+    "savais": "Mani aparece también en «Om mani padme hum», el gran mantra del budismo tibetano. Suele traducirse como «la joya en el loto»."
+   },
+   "e3": {
+    "q": "¿Qué elemento se asocia al chakra del plexo solar?",
+    "ok": "El fuego",
+    "faux": [
+     "El agua",
+     "El aire",
+     "La tierra"
+    ],
+    "expl": "El plexo solar está ligado al fuego, que calienta y transforma. Ahí se sitúan la energía y el impulso.",
+    "savais": "En sánscrito, el fuego se dice agni. Es primo del latín ignis, de donde viene la palabra «ígneo»."
+   },
+   "qu2": {
+    "q": "¿Con qué cualidades se asocia más a menudo el plexo solar?",
+    "ok": "La voluntad y la autoconfianza",
+    "faux": [
+     "El amor y la compasión",
+     "La intuición y la claridad",
+     "La creatividad y las emociones"
+    ],
+    "expl": "El plexo solar evoca la energía que pone en marcha: la voluntad, el impulso y la confianza.",
+    "savais": "El plexo solar debe su nombre a sus nervios, que se abren **como los rayos del sol**."
+   },
+   "m3": {
+    "q": "¿Cuál es el mantra semilla del chakra del plexo solar?",
+    "ok": "RAM",
+    "faux": [
+     "VAM",
+     "HAM",
+     "LAM"
+    ],
+    "expl": "RAM es la sílaba semilla del fuego, el elemento del plexo solar.",
+    "savais": "Las sílabas semilla terminan todas en una «m» nasal, llamada anusvara en sánscrito."
+   },
+   "l1": {
+    "q": "¿Dónde se sitúa el chakra del plexo solar?",
+    "ok": "Entre el ombligo y el esternón",
+    "faux": [
+     "En el centro del pecho",
+     "En el hueco de la garganta",
+     "En la base de la columna"
+    ],
+    "expl": "Manipura se sitúa en la parte alta del vientre, bajo las costillas. Se asocia a la energía y a la voluntad.",
+    "savais": "Los textos antiguos situaban Manipura a la altura del ombligo. El nombre «plexo solar» viene de la anatomía moderna."
+   },
+   "c5": {
+    "q": "¿Qué color se asocia al chakra del plexo solar?",
+    "ok": "Amarillo",
+    "faux": [
+     "Índigo",
+     "Verde",
+     "Rojo"
+    ],
+    "expl": "El plexo solar es amarillo, como el sol de su nombre y el fuego que se le asocia.",
+    "savais": "Plexo viene del latín plexus, «trenzado»: el plexo solar es una red de nervios."
+   },
+   "an2": {
+    "q": "¿Qué animal aparece en las imágenes antiguas del plexo solar?",
+    "ok": "Un carnero",
+    "faux": [
+     "Un toro",
+     "Un león",
+     "Un pavo real"
+    ],
+    "expl": "En las imágenes antiguas, un carnero lleva la sílaba semilla de este chakra.",
+    "savais": "Este carnero es la montura de **Agni**, el dios del fuego."
+   },
+   "y1": {
+    "q": "¿Cuántos pétalos tiene el loto del chakra del corazón?",
+    "ok": "12",
+    "faux": [
+     "4",
+     "6",
+     "16"
+    ],
+    "expl": "Anahata se representa con un loto de doce pétalos. Cada chakra tiene su propio número de pétalos.",
+    "savais": "Sus doce pétalos llevan doce letras sánscritas, de ka a tha."
+   },
+   "s3": {
+    "q": "¿Qué significa Anahata, el nombre del chakra del corazón?",
+    "ok": "No golpeado",
+    "faux": [
+     "Mil rayos",
+     "Gran rueda",
+     "Aliento de vida"
+    ],
+    "expl": "Anahata designa el sonido «no golpeado»: un sonido interior que nace sin que dos cosas choquen.",
+    "savais": "En sánscrito, anahata también significa «intacto»."
+   },
+   "c2": {
+    "q": "¿Cuál es el color más habitual del chakra del corazón?",
+    "ok": "Verde",
+    "faux": [
+     "Rojo",
+     "Índigo",
+     "Naranja"
+    ],
+    "expl": "En el sistema moderno, el chakra del corazón es verde. A veces también se representa en rosa.",
+    "savais": "El ojo humano es más sensible al verde que a cualquier otro color."
+   },
+   "m2": {
+    "q": "¿Qué mantra semilla se asocia al chakra del corazón?",
+    "ok": "YAM",
+    "faux": [
+     "RAM",
+     "LAM",
+     "OM"
+    ],
+    "expl": "YAM es la sílaba semilla del aire, el elemento del corazón.",
+    "savais": "Un texto indio de 1577 describe el centro de este loto como el reino del aire, de **color humo**."
+   },
+   "qu3": {
+    "q": "¿Cómo se llama la meditación de la bondad amorosa, a menudo ligada al chakra del corazón?",
+    "ok": "Metta",
+    "faux": [
+     "Vipassana",
+     "Zazen",
+     "Trataka"
+    ],
+    "expl": "Metta consiste en desear el bien, primero a ti y después a los demás. Suele practicarse con la atención en el centro del pecho.",
+    "savais": "Metta es una palabra pali. En sánscrito se dice maitri, «amistad»."
+   },
+   "li3": {
+    "q": "¿Dónde se sitúa el chakra del corazón?",
+    "ok": "En el centro del pecho",
+    "faux": [
+     "A la izquierda, sobre el corazón",
+     "En el hueco de la garganta",
+     "Debajo del ombligo"
+    ],
+    "expl": "El chakra del corazón está en el centro del pecho, no a la izquierda, donde se sienten los latidos.",
+    "savais": "El corazón físico también está casi en el centro. Su punta se inclina claramente a la izquierda."
+   },
+   "se3": {
+    "q": "¿Qué sentido se asocia al chakra del corazón en la tradición?",
+    "ok": "El tacto",
+    "faux": [
+     "La vista",
+     "El gusto",
+     "El olfato"
+    ],
+    "expl": "El chakra del corazón, ligado al aire, es el del tacto: el aire se siente en la piel.",
+    "savais": "La piel es el órgano más grande del cuerpo: cerca de **2 m²** en una persona adulta."
+   },
+   "e4": {
+    "q": "¿Qué elemento corresponde al chakra del corazón?",
+    "ok": "El aire",
+    "faux": [
+     "El fuego",
+     "La tierra",
+     "El agua"
+    ],
+    "expl": "El corazón está ligado al aire, y por tanto a la respiración. Corazón y pulmones comparten el mismo lugar en el pecho.",
+    "savais": "En sánscrito, el aire se dice vayu, que también es el nombre del dios del viento."
+   },
+   "an3": {
+    "q": "¿Qué animal aparece en las imágenes antiguas del chakra del corazón?",
+    "ok": "Un antílope",
+    "faux": [
+     "Un elefante",
+     "Un cisne",
+     "Un toro"
+    ],
+    "expl": "Un antílope, rápido y ligero como el viento, lleva la sílaba semilla de este chakra.",
+    "savais": "El antílope negro de la India puede correr a casi **80 km/h**."
+   },
+   "n2": {
+    "q": "¿Cuál es el nombre sánscrito del chakra del corazón?",
+    "ok": "Anahata",
+    "faux": [
+     "Vishuddha",
+     "Svadhisthana",
+     "Ajna"
+    ],
+    "expl": "Anahata, en el centro del pecho, significa «no golpeado». Evoca un sonido interior que surge sin que nada lo golpee.",
+    "savais": "El nada yoga, el «yoga del sonido», invita a escuchar ese sonido interior al meditar."
+   },
+   "o1": {
+    "q": "Contando desde la base, ¿qué lugar ocupa el chakra del corazón?",
+    "ok": "El cuarto",
+    "faux": [
+     "El segundo",
+     "El quinto",
+     "El séptimo"
+    ],
+    "expl": "El corazón es el cuarto chakra: está en el medio, con tres chakras por debajo y tres por encima.",
+    "savais": "En sánscrito, el corazón se dice hridaya. Comparte una raíz lejana con el latín cor, «corazón»."
+   },
+   "fo3": {
+    "q": "¿Qué forma hay en el centro del símbolo del chakra del corazón?",
+    "ok": "Dos triángulos entrelazados",
+    "faux": [
+     "Un cuadrado",
+     "Una luna creciente",
+     "Un círculo"
+    ],
+    "expl": "Un triángulo con la punta hacia arriba y otro hacia abajo se cruzan y forman una estrella de seis puntas.",
+    "savais": "Esta estrella tiene nombre en sánscrito: **shatkona**, «seis ángulos»."
+   },
+   "e5": {
+    "q": "¿Qué elemento se asocia al chakra de la garganta?",
+    "ok": "El espacio",
+    "faux": [
+     "El fuego",
+     "La tierra",
+     "El agua"
+    ],
+    "expl": "La garganta está ligada al espacio, también llamado éter: akasha en sánscrito.",
+    "savais": "En el pensamiento indio, cada elemento tiene su cualidad propia. La del espacio es el **sonido**."
+   },
+   "se4": {
+    "q": "¿Qué sentido se asocia al chakra de la garganta en la tradición?",
+    "ok": "El oído",
+    "faux": [
+     "El tacto",
+     "La vista",
+     "El gusto"
+    ],
+    "expl": "La garganta, chakra de la voz, está ligada al oído: hablar y escuchar van de la mano.",
+    "savais": "El estribo, dentro del oído, es el hueso más pequeño del cuerpo humano: mide unos 3 mm."
+   },
+   "uj4": {
+    "q": "¿Qué respiración del yoga se hace estrechando un poco la garganta, con un sonido de olas?",
+    "ok": "Ujjayi",
+    "faux": [
+     "Kapalabhati",
+     "Nadi shodhana",
+     "Bhastrika"
+    ],
+    "expl": "En ujjayi, se estrecha un poco la parte posterior de la garganta. La respiración se vuelve lenta, regular y audible.",
+    "savais": "Ujjayi significa «victorioso» en sánscrito. También se llama **respiración del océano**."
+   },
+   "fo4": {
+    "q": "¿Qué forma hay en el centro del símbolo del chakra de la garganta?",
+    "ok": "Un círculo, como una luna llena",
+    "faux": [
+     "Un cuadrado",
+     "Un triángulo con la punta hacia abajo",
+     "Dos triángulos entrelazados"
+    ],
+    "expl": "En el centro del loto de la garganta, un círculo blanco evoca la luna llena y el espacio.",
+    "savais": "La luna llena vuelve más o menos cada **29,5 días**."
+   },
+   "qu4": {
+    "q": "¿Con qué cualidades se asocia más a menudo el chakra de la garganta?",
+    "ok": "La expresión y la comunicación",
+    "faux": [
+     "El arraigo y la seguridad",
+     "La voluntad y la confianza",
+     "La intuición y la claridad"
+    ],
+    "expl": "La garganta es el chakra de la voz: decir lo que sientes y también saber escuchar.",
+    "savais": "La voz nace de las cuerdas vocales, que vibran más de cien veces por segundo al hablar."
+   },
+   "m4": {
+    "q": "¿Cuál es el mantra semilla del chakra de la garganta?",
+    "ok": "HAM",
+    "faux": [
+     "YAM",
+     "RAM",
+     "LAM"
+    ],
+    "expl": "HAM es la sílaba semilla del espacio, el elemento de la garganta. Es también el chakra de la voz.",
+    "savais": "En las imágenes antiguas, su animal es un elefante blanco."
+   },
+   "n3": {
+    "q": "¿A qué chakra corresponde el nombre sánscrito Vishuddha?",
+    "ok": "Al chakra de la garganta",
+    "faux": [
+     "Al chakra del corazón",
+     "Al chakra sacro",
+     "Al chakra corona"
+    ],
+    "expl": "Vishuddha significa «muy puro». Es el chakra de la garganta, el de la voz.",
+    "savais": "En los textos antiguos, el dios de este chakra es **Sadashiva**, mitad hombre y mitad mujer."
+   },
+   "pr4": {
+    "q": "¿Cómo se llama el «cierre de la garganta» del yoga?",
+    "ok": "Jalandhara bandha",
+    "faux": [
+     "Mula bandha",
+     "Uddiyana bandha",
+     "Shambhavi mudra"
+    ],
+    "expl": "Jalandhara bandha se practica bajando el mentón hacia el pecho, con la respiración retenida.",
+    "savais": "Practicados juntos, los tres grandes cierres forman el **maha bandha**, el «gran cierre»."
+   },
+   "o3": {
+    "q": "¿Qué chakra está justo encima del chakra del corazón?",
+    "ok": "El chakra de la garganta",
+    "faux": [
+     "El plexo solar",
+     "El chakra corona",
+     "El chakra sacro"
+    ],
+    "expl": "En orden, después del corazón vienen la garganta, luego el tercer ojo y la corona.",
+    "savais": "Los chakras se cuentan de abajo arriba. Según el yoga, es también el camino que sigue la energía al despertar."
+   },
+   "sn4": {
+    "q": "¿Qué significa Vishuddha, el nombre del chakra de la garganta?",
+    "ok": "Muy puro",
+    "faux": [
+     "Gran voz",
+     "Puerta del cielo",
+     "Aliento ligero"
+    ],
+    "expl": "Shuddha significa «puro», y el prefijo vi refuerza la palabra. Vishuddha es, por tanto, «muy puro».",
+    "savais": "La palabra shuddha aparece también en Shuddhodana, el nombre del padre de Buda."
+   },
+   "pt4": {
+    "q": "¿Cuántos pétalos tiene el loto del chakra de la garganta?",
+    "ok": "16",
+    "faux": [
+     "8",
+     "10",
+     "12"
+    ],
+    "expl": "El loto de la garganta tiene dieciséis pétalos, el número más alto antes de la corona.",
+    "savais": "Sus dieciséis pétalos llevan las dieciséis **vocales** del alfabeto sánscrito."
+   },
+   "co4": {
+    "q": "¿Qué color se da al chakra de la garganta en el sistema moderno?",
+    "ok": "Azul",
+    "faux": [
+     "Naranja",
+     "Amarillo",
+     "Rojo"
+    ],
+    "expl": "En el sistema moderno, la garganta es azul, un azul claro como el cielo.",
+    "savais": "El cielo se ve azul porque el aire dispersa mucho más la **luz azul** que la roja."
+   },
+   "y2": {
+    "q": "¿Cuántos pétalos tiene el loto del tercer ojo?",
+    "ok": "2",
+    "faux": [
+     "8",
+     "10",
+     "16"
+    ],
+    "expl": "Ajna no tiene más que dos pétalos, como dos alas a ambos lados de un círculo.",
+    "savais": "Sus dos pétalos llevan las letras ha y ksha, las **dos últimas** del alfabeto sánscrito."
+   },
+   "sh5": {
+    "q": "¿Qué dios de la India suele llevar un tercer ojo en medio de la frente?",
+    "ok": "Shiva",
+    "faux": [
+     "Ganesha",
+     "Vishnu",
+     "Hanuman"
+    ],
+    "expl": "Shiva suele aparecer con un tercer ojo en medio de la frente, señal de visión interior.",
+    "savais": "Según un relato, Shiva abrió este tercer ojo y redujo a cenizas a **Kama**, el dios del deseo."
+   },
+   "n4": {
+    "q": "¿Cómo se llama el tercer ojo en sánscrito?",
+    "ok": "Ajna",
+    "faux": [
+     "Muladhara",
+     "Manipura",
+     "Anahata"
+    ],
+    "expl": "Ajna significa «mando» o «percepción». Se sitúa entre las cejas.",
+    "savais": "En los textos antiguos, la diosa de este chakra se llama **Hakini** y tiene seis rostros."
+   },
+   "qu5": {
+    "q": "¿Con qué cualidades se asocia más a menudo el tercer ojo?",
+    "ok": "La intuición y la claridad",
+    "faux": [
+     "El arraigo y la seguridad",
+     "La creatividad y las emociones",
+     "El amor y la compasión"
+    ],
+    "expl": "El tercer ojo evoca la visión interior: la intuición, la claridad y la imaginación.",
+    "savais": "Intuición viene del latín intueri, «mirar con atención»."
+   },
+   "or5": {
+    "q": "¿Qué chakra está justo debajo de la corona?",
+    "ok": "El tercer ojo",
+    "faux": [
+     "El chakra de la garganta",
+     "El chakra del corazón",
+     "El plexo solar"
+    ],
+    "expl": "El tercer ojo es el sexto chakra, justo debajo de la corona y encima de la garganta.",
+    "savais": "Los textos sitúan este chakra donde se unen los **tres grandes canales** de energía del yoga."
+   },
+   "c3": {
+    "q": "¿Qué color se da más a menudo al tercer ojo?",
+    "ok": "Índigo",
+    "faux": [
+     "Amarillo",
+     "Rojo",
+     "Verde"
+    ],
+    "expl": "En el sistema moderno, el tercer ojo es índigo, un azul profundo que tira a violeta.",
+    "savais": "La palabra índigo viene del griego indikon, «que viene de la India». El tinte salía de una planta cultivada allí."
+   },
+   "sn5": {
+    "q": "¿Qué significa Ajna, el nombre sánscrito del tercer ojo?",
+    "ok": "Mandato",
+    "faux": [
+     "Luz interior",
+     "Ojo del cielo",
+     "Gran paz"
+    ],
+    "expl": "Ajna significa «mandato». La palabra viene de la raíz jña, «conocer»: también es el centro de la percepción.",
+    "savais": "La raíz jña aparece en jnana, «el conocimiento», y en el griego gnosis."
+   },
+   "m5": {
+    "q": "¿Qué mantra se asocia al tercer ojo?",
+    "ok": "OM",
+    "faux": [
+     "VAM",
+     "LAM",
+     "RAM"
+    ],
+    "expl": "El tercer ojo está ligado a OM, o AUM, la sílaba sagrada. Los cinco primeros chakras tienen cada uno la sílaba semilla de su elemento.",
+    "savais": "En sánscrito, OM tiene también otro nombre: el **pranava**."
+   },
+   "bi5": {
+    "q": "¿Cómo se llama el punto de color que se lleva en medio de la frente en la India?",
+    "ok": "El bindi",
+    "faux": [
+     "El mala",
+     "El sari",
+     "El mudra"
+    ],
+    "expl": "El bindi se lleva entre las cejas, en el lugar del tercer ojo.",
+    "savais": "Bindi viene del sánscrito **bindu**, «el punto» o «la gota»."
+   },
+   "re5": {
+    "q": "¿Qué gesto del yoga consiste en dirigir la mirada hacia el punto entre las cejas?",
+    "ok": "Shambhavi mudra",
+    "faux": [
+     "Jnana mudra",
+     "Mula bandha",
+     "Anjali mudra"
+    ],
+    "expl": "En shambhavi mudra, los ojos entrecerrados miran con suavidad hacia el punto entre las cejas, sin forzar.",
+    "savais": "Este punto entre las cejas tiene nombre en sánscrito: **bhrumadhya**, «el centro de las cejas»."
+   },
+   "el5": {
+    "q": "¿Qué elemento se asocia al tercer ojo en la tradición?",
+    "ok": "Ninguno de los cinco: la mente",
+    "faux": [
+     "La tierra",
+     "El fuego",
+     "El agua"
+    ],
+    "expl": "Los cinco elementos terminan en la garganta. El tercer ojo está ligado a la mente, manas en sánscrito.",
+    "savais": "Manas es pariente lejano del latín mens, de donde viene la palabra «mente»."
+   },
+   "l2": {
+    "q": "¿Dónde se encuentra el tercer ojo?",
+    "ok": "Entre las cejas",
+    "faux": [
+     "En lo alto de la cabeza",
+     "En el centro del pecho",
+     "En la nuca"
+    ],
+    "expl": "El tercer ojo se sitúa entre las cejas, un poco más arriba. Se asocia a la intuición y a la claridad.",
+    "savais": "En el siglo XVII, Descartes veía en la glándula pineal la «sede del alma». Autores modernos la relacionaron después con el tercer ojo."
+   },
+   "br6": {
+    "q": "¿Cómo llama el yoga a la abertura sutil en lo alto del cráneo?",
+    "ok": "Brahmarandhra",
+    "faux": [
+     "Bhrumadhya",
+     "Hridaya",
+     "Nabhi"
+    ],
+    "expl": "Brahmarandhra significa «la abertura de Brahma». Los textos dicen que allí termina el canal central del cuerpo.",
+    "savais": "Este punto corresponde a lo alto del cráneo, donde el bebé tiene una zona blanda: la **fontanela**."
+   },
+   "sm6": {
+    "q": "¿Cómo se llama el estado de meditación profunda que a menudo se asocia a la corona?",
+    "ok": "El samadhi",
+    "faux": [
+     "El karma",
+     "El prana",
+     "El mantra"
+    ],
+    "expl": "El samadhi es una absorción completa en la meditación. El yoga suele relacionarlo con la corona.",
+    "savais": "El samadhi es el último de los **ocho miembros** del yoga descritos por Patanjali."
+   },
+   "l4": {
+    "q": "¿Dónde se sitúa el chakra corona?",
+    "ok": "En lo alto de la cabeza",
+    "faux": [
+     "Entre las cejas",
+     "En el hueco de la garganta",
+     "A la altura del ombligo"
+    ],
+    "expl": "La corona se encuentra en lo alto del cráneo, a veces justo por encima. Se asocia a la conciencia y al sentimiento de unidad.",
+    "savais": "En el arte budista, el abultamiento en lo alto de la cabeza de Buda se llama **ushnisha**."
+   },
+   "qu6": {
+    "q": "¿Con qué se asocia más a menudo el chakra corona?",
+    "ok": "La conciencia y el sentimiento de unidad",
+    "faux": [
+     "El arraigo y la seguridad",
+     "La creatividad y el placer",
+     "La voluntad y la energía"
+    ],
+    "expl": "La corona evoca la unidad: la sensación de un vínculo con algo más grande que tú.",
+    "savais": "En el arte de muchas tradiciones, una **aureola** de luz rodea la cabeza de santos y sabios."
+   },
+   "un6": {
+    "q": "Según el yoga, ¿qué energía sube a unirse con Shiva en la corona?",
     "ok": "La kundalini",
     "faux": [
-     "El prana",
-     "El qi",
-     "El karma"
+     "El karma",
+     "El dharma",
+     "El mantra"
     ],
-    "expl": "La kundalini se representa como una serpiente enroscada sobre sí misma. En el yoga, al despertar, sube de chakra en chakra."
+    "expl": "En el yoga tántrico, la kundalini sube de chakra en chakra hasta la corona. Allí se une con Shiva, la conciencia.",
+    "savais": "Esta energía femenina suele llamarse **Shakti**, «el poder»."
    },
-   "k2": {
-    "q": "¿Cómo se llama el canal central que une los chakras a lo largo de la columna?",
-    "ok": "Sushumna",
+   "s1": {
+    "q": "¿Qué significa Sahasrara, el nombre del chakra corona?",
+    "ok": "De mil pétalos",
     "faux": [
-     "Ida",
-     "Pingala",
-     "Bindu"
+     "Rueda de fuego",
+     "Puerta del cielo",
+     "Flor de medianoche"
     ],
-    "expl": "Sushumna es el canal central. Otros dos canales, ida y pingala, suben enroscándose a cada lado."
+    "expl": "Sahasrara significa «de mil pétalos». Se representa como un loto inmenso en lo alto de la cabeza.",
+    "savais": "Palabra por palabra, ara designa los radios de una rueda: Sahasrara es también una rueda de mil radios."
    },
-   "k3": {
-    "q": "¿Cómo se llama el aliento vital que circula por los canales de energía?",
-    "ok": "El prana",
+   "co6": {
+    "q": "¿Qué color se da al chakra corona en el sistema moderno?",
+    "ok": "Violeta o blanco",
     "faux": [
-     "El mantra",
-     "El mudra",
-     "El dharma"
+     "Rojo",
+     "Naranja",
+     "Verde"
     ],
-    "expl": "Prana significa «aliento vital». En el yoga, circula por canales llamados nadis."
+    "expl": "En el sistema moderno, la corona es violeta, a veces blanca o dorada.",
+    "savais": "La luz blanca contiene todos los colores: Newton lo demostró con un **prisma** hacia 1666."
+   },
+   "or6": {
+    "q": "Contando desde la base, ¿qué lugar ocupa el chakra corona?",
+    "ok": "El séptimo",
+    "faux": [
+     "El sexto",
+     "El quinto",
+     "El primero"
+    ],
+    "expl": "La corona es el séptimo y último chakra, en lo alto de la cabeza.",
+    "savais": "En la India, las siete estrellas de la Osa Mayor llevan el nombre de los **Saptarishis**, los siete sabios."
+   },
+   "el6": {
+    "q": "¿Qué elemento se asocia al chakra corona?",
+    "ok": "Ninguno: está más allá de los elementos",
+    "faux": [
+     "El aire",
+     "El agua",
+     "La tierra"
+    ],
+    "expl": "Los cinco elementos terminan en la garganta. La corona se describe más allá de toda forma.",
+    "savais": "Los textos asocian la corona con el **shunya**, «el vacío». En sánscrito es también la palabra para el cero."
+   },
+   "lr6": {
+    "q": "¿Cómo describe un texto indio de 1577 el loto de la corona?",
+    "ok": "Vuelto hacia abajo, como invertido",
+    "faux": [
+     "Cerrado, como un capullo",
+     "Rojo como el fuego",
+     "Muy pequeño, de cuatro pétalos"
+    ],
+    "expl": "En este texto, el loto de mil pétalos tiene la cabeza vuelta hacia abajo, sobre el cráneo.",
+    "savais": "El mismo texto lo describe **más blanco que la luna llena**."
+   },
+   "nm6": {
+    "q": "¿Cuál es el nombre sánscrito del chakra corona?",
+    "ok": "Sahasrara",
+    "faux": [
+     "Svadhisthana",
+     "Vishuddha",
+     "Manipura"
+    ],
+    "expl": "Sahasrara es el nombre sánscrito de la corona, el séptimo chakra.",
+    "savais": "En los textos antiguos, la corona es la morada de **Paramashiva**, el Shiva supremo."
+   },
+   "si6": {
+    "q": "¿Qué sonido se asocia a menudo al chakra corona?",
+    "ok": "El silencio",
+    "faux": [
+     "LAM",
+     "YAM",
+     "RAM"
+    ],
+    "expl": "Los textos antiguos no dan sílaba semilla a la corona. Muchas escuelas le asocian el silencio.",
+    "savais": "En las Upanishads, OM tiene tres sonidos: A, U y M. El silencio que sigue se llama **el cuarto**."
+   },
+   "o2": {
+    "q": "¿Cuántos chakras principales tiene el sistema más extendido hoy?",
+    "ok": "Siete",
+    "faux": [
+     "Cinco",
+     "Nueve",
+     "Doce"
+    ],
+    "expl": "El sistema más común tiene siete, alineados a lo largo del cuerpo. Otras tradiciones cuentan menos, o más.",
+    "savais": "Un célebre texto indio de 1577 se titula «Descripción de los seis centros». Describe Sahasrara por separado, más allá de los seis."
+   },
+   "su1": {
+    "q": "¿Cómo se llama el disco en forma de rueda que sostiene el dios Vishnu?",
+    "ok": "El Sudarshana chakra",
+    "faux": [
+     "El Kalachakra",
+     "El Dharmachakra",
+     "El Ashoka Chakra"
+    ],
+    "expl": "Sudarshana significa «hermoso de ver». Este disco giratorio es el arma de Vishnu.",
+    "savais": "Vishnu sostiene también una caracola, una maza y un **loto**."
+   },
+   "dc1": {
+    "q": "¿Cómo se llama la rueda de ocho radios, símbolo del budismo?",
+    "ok": "El dharmachakra",
+    "faux": [
+     "El mandala",
+     "La estupa",
+     "El vajra"
+    ],
+    "expl": "Dharmachakra significa «rueda del dharma», la enseñanza de Buda. Sus ocho radios evocan el noble óctuple sendero.",
+    "savais": "El primer sermón de Buda, en **Sarnath**, se conoce como la puesta en marcha de la rueda del dharma."
    },
    "k4": {
     "q": "¿Qué dice la ciencia sobre los chakras?",
@@ -557,7 +1142,268 @@
      "Emiten un campo eléctrico medido",
      "Son nervios bien identificados"
     ],
-    "expl": "Los chakras vienen de una tradición espiritual, no de la anatomía. Puedes usarlos como un mapa para llevar la atención al cuerpo."
+    "expl": "Los chakras vienen de una tradición espiritual, no de la anatomía. Puedes usarlos como un mapa para llevar la atención al cuerpo.",
+    "savais": "En el siglo XX, algunos autores asociaron cada chakra a una glándula. Es una imagen, no un hecho demostrado."
+   },
+   "nd1": {
+    "q": "¿Cómo llama el yoga a los canales por los que circula la energía?",
+    "ok": "Los nadis",
+    "faux": [
+     "Los mudras",
+     "Los asanas",
+     "Los bandhas"
+    ],
+    "expl": "Nadi significa «canal» en sánscrito. Según el yoga, el aliento vital circula por estos canales sutiles.",
+    "savais": "Los textos de hatha yoga suelen contar **72 000**, de los cuales tres son los principales."
+   },
+   "kt1": {
+    "q": "Según los textos, ¿cuántas vueltas da la kundalini enroscada en la base de la columna?",
+    "ok": "Tres vueltas y media",
+    "faux": [
+     "Siete vueltas",
+     "Una vuelta y media",
+     "Doce vueltas"
+    ],
+    "expl": "Los textos la describen enroscada tres veces y media, como una serpiente en reposo.",
+    "savais": "Los textos dicen que cierra con la boca la entrada del canal central."
+   },
+   "k1": {
+    "q": "Según el yoga, ¿cómo se llama la energía que duerme enroscada en la base de la columna?",
+    "ok": "La kundalini",
+    "faux": [
+     "El prana",
+     "El qi",
+     "El karma"
+    ],
+    "expl": "La kundalini se representa como una serpiente enroscada sobre sí misma. En el yoga, al despertar, sube de chakra en chakra.",
+    "savais": "Su nombre viene de kundala, «anillo» o «espiral». La kundalini es la energía «enroscada»."
+   },
+   "yo1": {
+    "q": "¿Qué significa la raíz sánscrita yuj, de la que viene la palabra yoga?",
+    "ok": "Unir, uncir",
+    "faux": [
+     "Respirar",
+     "Estirarse",
+     "Callar"
+    ],
+    "expl": "Yuj significa «uncir» o «unir». El yoga une el cuerpo, la respiración y la mente.",
+    "savais": "La misma raíz dio el latín **jugum**, de donde viene la palabra «yugo»."
+   },
+   "k3": {
+    "q": "¿Cómo se llama el aliento vital que circula por los canales de energía?",
+    "ok": "El prana",
+    "faux": [
+     "El mantra",
+     "El mudra",
+     "El dharma"
+    ],
+    "expl": "Prana significa «aliento vital». En el yoga, circula por canales llamados nadis.",
+    "savais": "El pranayama, el arte de guiar la respiración en el yoga, toma su nombre del prana."
+   },
+   "le1": {
+    "q": "¿Cuántas letras sánscritas llevan en total los pétalos de los seis primeros chakras?",
+    "ok": "50",
+    "faux": [
+     "26",
+     "33",
+     "108"
+    ],
+    "expl": "Los pétalos de los seis primeros chakras llevan en total cincuenta letras, las del alfabeto sánscrito.",
+    "savais": "En sánscrito, el alfabeto se llama **varnamala**, «la guirnalda de letras»."
+   },
+   "h3": {
+    "q": "¿Qué libro de 1919 dio a conocer los chakras en Occidente?",
+    "ok": "«The Serpent Power», de Arthur Avalon",
+    "faux": [
+     "«El hombre y sus símbolos», de Carl Jung",
+     "«La doctrina secreta», de Helena Blavatsky",
+     "«Siddhartha», de Hermann Hesse"
+    ],
+    "expl": "Arthur Avalon es el seudónimo del británico John Woodroffe. Su libro traduce un texto indio del siglo XVI que describe los chakras.",
+    "savais": "John Woodroffe era juez del Tribunal Superior de Calcuta. Traducía los textos tántricos con eruditos indios."
+   },
+   "h2": {
+    "q": "¿De qué tradiciones procede el sistema de los chakras?",
+    "ok": "De las tradiciones tántricas de la India",
+    "faux": [
+     "De la medicina de la antigua Grecia",
+     "De los druidas y el arte celta",
+     "De la filosofía estoica"
+    ],
+    "expl": "Los chakras se describen en textos tántricos de la India escritos hace más de mil años. El yoga nos los ha transmitido.",
+    "savais": "Tantra significa «telar» o «trama» en sánscrito."
+   },
+   "k2": {
+    "q": "¿Cómo se llama el canal central que une los chakras a lo largo de la columna?",
+    "ok": "Sushumna",
+    "faux": [
+     "Ida",
+     "Pingala",
+     "Bindu"
+    ],
+    "expl": "Sushumna es el canal central. Otros dos canales, ida y pingala, suben enroscándose a cada lado.",
+    "savais": "El hatha yoga compara ida y pingala con dos ríos sagrados de la India: el **Ganges** y el Yamuna."
+   },
+   "h1": {
+    "q": "¿En qué lengua antigua nació la palabra «chakra»?",
+    "ok": "El sánscrito",
+    "faux": [
+     "El tibetano",
+     "El chino",
+     "El hebreo"
+    ],
+    "expl": "Chakra es una palabra sánscrita, la lengua antigua de los textos sagrados de la India.",
+    "savais": "El propio nombre de esta lengua, samskrita, significa «refinado» o «perfectamente formado»."
+   },
+   "h4": {
+    "q": "¿De dónde viene la costumbre de dar a los chakras los colores del arcoíris?",
+    "ok": "De autores occidentales del siglo XX",
+    "faux": [
+     "De los Vedas, hace 3000 años",
+     "De los maestros zen de Japón",
+     "De los sacerdotes del antiguo Egipto"
+    ],
+    "expl": "Los textos indios antiguos dan otros colores a los chakras. La serie del rojo al violeta se extendió en Occidente durante el siglo XX.",
+    "savais": "En 1927, el teósofo Charles Leadbeater publicó «Los chakras», con colores todavía distintos."
+   },
+   "s5": {
+    "q": "¿Qué significa la palabra «chakra»?",
+    "ok": "Rueda",
+    "faux": [
+     "Luz",
+     "Aliento",
+     "Flor"
+    ],
+    "expl": "Chakra significa «rueda» o «círculo». Cada chakra se imagina como una rueda de energía que gira.",
+    "savais": "La rueda de veinticuatro radios de la bandera de la India se llama precisamente Ashoka Chakra."
+   },
+   "id1": {
+    "q": "En el yoga, ¿con qué astro se asocia el canal ida, a la izquierda de la columna?",
+    "ok": "La luna",
+    "faux": [
+     "El sol",
+     "El planeta Marte",
+     "La estrella Polar"
+    ],
+    "expl": "Ida, a la izquierda, es lunar y refrescante. Pingala, a la derecha, es solar y cálido.",
+    "savais": "Hatha significa «fuerza». Una lectura más tardía ve el sol en **ha** y la luna en **tha**."
+   },
+   "h5": {
+    "q": "¿Cuántos centros principales describe casi siempre el budismo tibetano?",
+    "ok": "Cuatro o cinco",
+    "faux": [
+     "Nueve",
+     "Doce",
+     "Uno solo"
+    ],
+    "expl": "Según los textos, el budismo tibetano habla casi siempre de cuatro o cinco centros. El número de chakras varía según las tradiciones.",
+    "savais": "Kalachakra, una gran enseñanza del budismo tibetano, significa «rueda del tiempo»."
+   }
+  },
+  "axe_tradition": "Historia y yoga",
+  "sur": "de",
+  "bilan_t": "Tu balance, chakra a chakra",
+  "bilan_p": "Dos preguntas por chakra y seis sobre historia y yoga. Una barra llena significa que lo dominas.",
+  "conseils_t": "Tus consejos para la semana",
+  "co_k": {
+   "revoir": "Para repasar",
+   "pratiquer": "Para practicar",
+   "ecouter": "Para escuchar"
+  },
+  "a_revoir": {
+   "noms": "**Los nombres sánscritos.** Aprende cada nombre con su significado: Anahata, el corazón, significa «no golpeado». Un nombre con sentido se recuerda mejor.",
+   "lieux": "**El lugar de cada chakra.** Toca cada zona mientras la nombras, desde la base de la columna hasta lo alto de la cabeza.",
+   "couleurs": "**Los colores.** Recita el arcoíris de abajo arriba: rojo en la raíz, índigo entre las cejas, violeta o blanco en lo alto.",
+   "elements": "**Los elementos.** Suben del más denso al más sutil: la tierra en la raíz, el espacio en la garganta. Más arriba, ya no hay elemento.",
+   "mantras": "**Las sílabas semilla.** Cántalas una vez en voz baja, de LAM a HAM, y luego OM. El sonido se graba mejor que la lectura.",
+   "symboles": "**Los pétalos y las formas.** Los pétalos pasan de 4 en la raíz a 16 en la garganta. Recuerda también tres formas: el cuadrado, la luna creciente y el triángulo.",
+   "figures": "**Los animales y los sentidos.** Cada chakra de abajo tiene un animal y un sentido: el elefante y el olfato en la raíz, por ejemplo.",
+   "pratiques": "**Las prácticas.** Un cierre o una respiración se recuerdan mejor cuando se prueban: dedícale un minuto, sin forzar.",
+   "qualites": "**Lo que evoca cada chakra.** Del arraigo en la raíz a la unidad en la corona: asocia a cada chakra una palabra sencilla.",
+   "yoga": "**Las nociones del yoga.** Prana, nadis y kundalini: vuelve a leer sus tarjetas en las respuestas, justo debajo.",
+   "histoire": "**La historia de los chakras.** Lee [¿De dónde vienen los chakras?](#historia) más abajo en esta página: tres párrafos bastan.",
+   "sinon": "**Nada que repasar esta semana.** Vuelve el lunes: te esperan veinte preguntas nuevas."
+  },
+  "pratique": {
+   "racine": "**Para tu raíz.** Con los pies bien apoyados, siente el peso de tu cuerpo. Canta LAM en voz baja en cada exhalación, durante dos minutos.",
+   "sacre": "**Para tu chakra sacro.** Con las manos en el bajo vientre, deja que la respiración vaya y venga como una ola. Luego canta VAM, con suavidad.",
+   "plexus": "**Para tu plexo solar.** Imagina un pequeño sol amarillo justo encima del ombligo. Con cada inhalación, brilla un poco más.",
+   "coeur": "**Para tu corazón.** Con una mano en el centro del pecho, desea el bien a alguien que quieres. Después, deséatelo a ti.",
+   "gorge": "**Para tu garganta.** Con la boca cerrada, zumba al exhalar como una abeja. Siente la vibración en la garganta.",
+   "oeil": "**Para tu tercer ojo.** Con los ojos cerrados, lleva la atención al punto entre las cejas. Canta OM tres veces y quédate en silencio.",
+   "couronne": "**Para tu corona.** Imagina una luz suave sobre lo alto de la cabeza. Quédate un minuto en silencio.",
+   "sinon": "**Conoces bien tus siete chakras.** Para sentirlos, recórrelos uno a uno con la mente, de la raíz a la corona."
+  },
+  "ecouter": {
+   "racine": "Para tu raíz: quedarte de pie, inmóvil como un árbol.",
+   "sacre": "Para tu chakra sacro: dejar que el agua recorra todo el cuerpo.",
+   "plexus": "Para tu plexo solar: fortalecer la confianza con hechos.",
+   "coeur": "Para tu corazón: sentir el pecho abierto, por delante y por detrás.",
+   "gorge": "Para tu garganta: seguir un sonido lejano y luego el silencio.",
+   "oeil": "Para tu tercer ojo: sentir el punto entre las cejas.",
+   "couronne": "Para tu corona: disfrutar de silencios reales, sin llenarlos.",
+   "sinon": "Para sentir tus siete chakras alineados, de la base a la corona."
+  },
+  "images": {
+   "meditant": {
+    "alt": "Persona en meditación ante un halo dorado, con sus siete chakras encendidos a lo largo de la espalda",
+    "titre": "Los siete chakras, de la raíz a la corona"
+   },
+   "r1": {
+    "alt": "Semilla de loto dorada sobre el agua, bajo un hilo de luz",
+    "titre": "Semilla de loto"
+   },
+   "r2": {
+    "alt": "Capullo de loto rosa sobre su tallo, por encima del agua",
+    "titre": "Capullo de loto"
+   },
+   "r3": {
+    "alt": "Loto rosa en flor con pétalos de borde dorado",
+    "titre": "Loto en flor"
+   },
+   "r4": {
+    "alt": "Loto de mil pétalos violeta y dorado, con un halo de luz",
+    "titre": "Loto de mil pétalos"
+   },
+   "racine": {
+    "alt": "Emblema del chakra raíz: loto rojo de cuatro pétalos, cuadrado dorado y sílaba LAM",
+    "titre": "Muladhara, el chakra raíz"
+   },
+   "sacre": {
+    "alt": "Emblema del chakra sacro: loto naranja de seis pétalos, luna creciente y sílaba VAM",
+    "titre": "Svadhisthana, el chakra sacro"
+   },
+   "plexus": {
+    "alt": "Emblema del plexo solar: loto amarillo de diez pétalos, triángulo invertido y sílaba RAM",
+    "titre": "Manipura, el plexo solar"
+   },
+   "coeur": {
+    "alt": "Emblema del chakra del corazón: loto verde de doce pétalos, estrella de seis puntas y sílaba YAM",
+    "titre": "Anahata, el chakra del corazón"
+   },
+   "gorge": {
+    "alt": "Emblema del chakra de la garganta: loto azul de dieciséis pétalos, círculo y sílaba HAM",
+    "titre": "Vishuddha, el chakra de la garganta"
+   },
+   "oeil": {
+    "alt": "Emblema del tercer ojo: dos pétalos índigo como alas y sílaba OM",
+    "titre": "Ajna, el tercer ojo"
+   },
+   "couronne": {
+    "alt": "Emblema del chakra corona: loto violeta y blanco de innumerables pétalos",
+    "titre": "Sahasrara, el chakra corona"
+   },
+   "revoir": {
+    "alt": "Libro abierto y pluma, para repasar una idea",
+    "titre": "Para repasar"
+   },
+   "pratiquer": {
+    "alt": "Persona que medita con las piernas cruzadas, para practicar",
+    "titre": "Para practicar"
+   },
+   "ecouter": {
+    "alt": "Cuenco tibetano, para escuchar una meditación",
+    "titre": "Para escuchar"
    }
   }
  },
@@ -566,9 +1412,9 @@
    "id": "definicion",
    "h2": "¿Para qué sirve un quiz de chakras?",
    "toc": "Por qué este test",
-   "def": "Este **quiz de chakras** pone a prueba lo que sabes de los siete centros de energía del yoga: sus nombres, sus símbolos y su historia. Diez preguntas, con una breve explicación tras cada respuesta.",
+   "def": "Este **test de chakras** pone a prueba lo que sabes de los siete centros de energía del yoga. Veinte preguntas sobre sus nombres, sus símbolos y su historia. Tras cada respuesta, una explicación y un dato para recordar.",
    "p": [
-    "No es un test de chakras «bloqueados»: ningún cuestionario puede medir el estado de un chakra. Es un test de conocimientos, para aprender jugando. Cada lunes se eligen diez preguntas nuevas de un banco de casi cincuenta, las mismas para todos: puedes comparar tu puntuación con tus amigos."
+    "No es un test de chakras «bloqueados»: ningún cuestionario puede medir el estado de un chakra. Es un test de conocimientos, para aprender jugando. Cada lunes se eligen veinte preguntas nuevas de un banco de 102. Son las mismas para todo el mundo: puedes comparar tu puntuación con quien quieras."
    ]
   },
   {
@@ -579,19 +1425,19 @@
    "steps": [
     [
      "Empieza el test de la semana",
-     "Diez preguntas de opción múltiple, sin límite de tiempo."
+     "Veinte preguntas de opción múltiple, sin límite de tiempo."
     ],
     [
-     "Responde y lee la explicación",
-     "Tras cada respuesta, la correcta se ilumina en verde, con unas palabras para entenderla."
+     "Responde y lee la tarjeta",
+     "La respuesta correcta se ilumina en verde. Una tarjeta te explica por qué, con un dato más para recordar."
     ],
     [
-     "Descubre tu puntuación y tu rango",
-     "De la semilla de loto al loto de mil pétalos. Las respuestas completas te esperan justo debajo."
+     "Descubre tu puntuación y tu balance",
+     "Tu rango, después un balance chakra a chakra y tres consejos a tu medida. Luego, las respuestas, la ficha de los siete chakras y tu progreso."
     ]
    ],
    "p2": [
-    "Vuelve cada lunes: las preguntas cambian para todos a la vez. Tu última puntuación se queda en este navegador y no se envía nada."
+    "Vuelve cada lunes: las preguntas cambian para todo el mundo a la vez. Tus puntuaciones se quedan en este navegador y no se envía nada."
    ]
   },
   {
@@ -670,7 +1516,7 @@
     ]
    },
    "p2": [
-    "Para ir más lejos, nuestra guía de [meditación de chakras](/es/meditacion-chakras.html) describe cada centro en detalle, y el artículo [chakras y energía](/es/blog/chakras-y-energia.html) cuenta de dónde viene este mapa del cuerpo."
+    "Para ir más lejos, nuestra guía de [meditación de chakras](/es/meditacion-chakras.html) describe cada centro en detalle. El artículo [chakras y energía](/es/blog/chakras-y-energia.html) cuenta de dónde viene este mapa del cuerpo."
    ]
   },
   {
@@ -679,8 +1525,8 @@
    "toc": "Historia",
    "p": [
     "La palabra chakra es sánscrita y significa «rueda». Los chakras se describen en textos tántricos de la India escritos hace más de mil años. Su número varía según las tradiciones: el budismo tibetano habla a menudo de cuatro o cinco centros.",
-    "Occidente los descubrió en 1919 con «The Serpent Power», de Arthur Avalon, seudónimo del británico John Woodroffe. El libro traduce un texto indio del siglo XVI. Los colores del arcoíris llegaron más tarde, en el siglo XX.",
-    "Ningún instrumento ha medido nunca un chakra: es un mapa simbólico, no una descripción de la anatomía. Sigue siendo un bonito apoyo para llevar la atención por el cuerpo, una zona tras otra."
+    "Se dieron a conocer sobre todo en Occidente en 1919 con «The Serpent Power», de Arthur Avalon. Era el seudónimo del británico John Woodroffe. El libro traduce un texto indio del siglo XVI. Los colores del arcoíris llegaron más tarde, en el siglo XX.",
+    "Ningún instrumento ha medido nunca un chakra: es un mapa simbólico, no una descripción de la anatomía. Sigue siendo un bonito apoyo para llevar la atención por el cuerpo, una zona tras otra. Nuestro artículo sobre el [tercer ojo y la glándula pineal](/es/blog/tercer-ojo-glandula-pineal-intuicion.html) separa el mito de la realidad."
    ]
   },
   {
@@ -689,20 +1535,20 @@
    "toc": "Rangos",
    "cards": [
     [
-     "Semilla de loto · 0 a 3",
+     "Semilla de loto · 0 a 7",
      "Todo empieza aquí. Lee las respuestas: la semana que viene sabrás más."
     ],
     [
-     "Capullo de loto · 4 a 6",
-     "Ya tienes las bases. Te faltan algunos nombres en sánscrito o algunos símbolos."
+     "Capullo de loto · 8 a 13",
+     "Ya tienes las bases. Tu balance te muestra qué chakras repasar primero."
     ],
     [
-     "Loto en flor · 7 y 8",
+     "Loto en flor · 14 a 17",
      "Conoces bien los chakras. Un poco más de precisión y lograrás un pleno."
     ],
     [
-     "Loto de mil pétalos · 9 y 10",
-     "Una puntuación de experto. Reta a tus amigos con la misma serie esta semana."
+     "Loto de mil pétalos · 18 a 20",
+     "Una puntuación brillante. Reta a quien quieras con la misma serie esta semana."
     ]
    ],
    "essayer": "Hacer el test de la semana"
@@ -714,8 +1560,8 @@
   "t": "Después del test, la práctica en la app MeditaDream",
   "bandeau": "Siete chakras, tercer ojo y cuerpo energético: {meds} meditaciones guiadas",
   "p": [
-   "Conocer los chakras está bien. Sentirlos es otra cosa. En la app MeditaDream, meditaciones guiadas te enseñan a posar la atención en cada uno de los siete centros, a tu ritmo.",
-   "Empieza aprendiendo a situar los siete chakras y luego prueba la alineación o el viaje a través de los chakras, más largo y muy relajante."
+   "Conocer los chakras está bien. Sentirlos es otra cosa. En la app MeditaDream, meditaciones guiadas te enseñan a posar la atención en cada centro, a tu ritmo.",
+   "Empieza aprendiendo a situar los siete chakras. Prueba después la alineación, o el viaje a través de los chakras, más largo y muy relajante."
   ],
   "seances": [
    "chakra01",
@@ -743,15 +1589,19 @@
  "faq": [
   [
    "¿Este test de chakras dice si tengo los chakras bloqueados?",
-   "No. Es un test de conocimientos, no un diagnóstico: ningún cuestionario ni instrumento puede medir el estado de un chakra. Te ayuda a aprender sus nombres, sus símbolos y su historia."
+   "No. Es un test de conocimientos: ningún cuestionario ni instrumento puede medir el estado de un chakra. Te ayuda a aprender sus nombres, sus símbolos y su historia."
   ],
   [
    "¿Por qué los chakras tienen los colores del arcoíris?",
-   "Es una convención moderna, extendida en Occidente en el siglo XX: del rojo en la base al violeta en lo alto. Los textos indios antiguos les daban otros colores."
+   "Es una convención moderna, extendida en Occidente en el siglo XX. Va del rojo en la base al violeta en lo alto. Los textos indios antiguos les daban otros colores."
   ],
   [
    "¿Cuándo cambian las preguntas?",
-   "Cada lunes. Se eligen diez preguntas nuevas de un banco de casi cincuenta, las mismas para todos hasta el domingo por la noche."
+   "Cada lunes. Se eligen veinte preguntas nuevas de un banco de 102. Son las mismas para todo el mundo hasta el domingo por la noche."
+  ],
+  [
+   "¿Qué muestra el balance del final?",
+   "Tu puntuación en los siete chakras, con dos preguntas por chakra. También te da tres consejos: una idea para repasar, una práctica sencilla y una meditación de la app."
   ],
   [
    "¿Todas las tradiciones cuentan siete chakras?",
@@ -759,7 +1609,7 @@
   ],
   [
    "¿Se guarda mi puntuación?",
-   "Solo tu último resultado se queda en este navegador, como recordatorio. No se envía nada, sin cuenta ni cookies."
+   "Tus puntuaciones se quedan en este navegador, para seguir tu progreso semana tras semana. No se envía nada, sin cuenta ni cookies."
   ]
  ]
 }
