@@ -16,8 +16,23 @@ peindre_corps.py : verre nocturne éclairé d'en haut à gauche, nébuleuse, pou
 derrière lui ; la lampe est une lumière chaude qui balaie la zone ; les zones parcourues se couvrent d'étoiles ; frontières en
 pointillés d'étoiles ; boutons dorés en relief ; chapitres (les étapes) et « Silence » illustrés par les images de l'app
 (assets/outils/bodyscan/<nom>-30|60.webp, reprises de ~/MindExplorerOffline/assets/icones) ; animations en pause quand le
-lecteur est hors de l'écran ou l'onglet caché (assets/outils/bodyscan/veille.js)."""
-import json, os, re
+lecteur est hors de l'écran ou l'onglet caché (assets/outils/bodyscan/veille.js).
+
+11-12-2026 au soir (« un corps plus grand, sur la gauche beaucoup d'espace vide ») : même dessin, seules la taille et la mise
+en page changent. Le cadre du SVG est resserré sur le corps (CADRE, sans les marges vides) ; sa hauteur --h suit l'écran
+(ordinateur : clamp(440px, 86vh, 800px) ; tablette : de 460 à 600 px ; téléphone jusqu'à 600 px de large : de 380 à 560 px,
+calculée sur la hauteur visible (svh) pour que le bouton de lancement, le sous-titre et les boutons de lecture restent à l'écran) ; sur ordinateur la colonne
+du corps prend juste sa largeur (--scw) et le panneau le reste ; sur téléphone le titre passe au-dessus du corps (.ga-pan en
+display:contents) pour que la consigne et les boutons suivent le corps de près ; le nom de la zone (body scan) est posé sous les
+pieds. Le corps peint est rendu en haute définition (720 × 1976, 4 px par unité) par
+~/Documents/outils-meditadream-0812/travail/bodyscan/scripts-1112/peindre_corps_hd.py 4 80 <sortie> : mêmes tirages aléatoires que
+l'original (à 2 px par unité, ce script redonne l'ancienne image à l'octet près), plus net sur les écrans Retina.
+
+Vrai iPhone, barres de Safari déployées (environ 664 px utiles) : sur téléphone, le bouton de lancement (au repos) puis le bloc
+sous-titre + boutons de lecture (.ga-bas, en séance) restent collés au bas de l'écran (position: sticky) tant que leur place est
+plus bas, sur un fond sombre doux ; le minimum du corps (380 px) ne baisse pas. Quand ce bloc recouvre le nom de la zone,
+bodyscan.js efface ce nom (classe .sous) : jamais un mot à moitié caché."""
+import hashlib, json, os, re
 
 JS = ['commun', 'guide-audio', 'bodyscan', 'bodyscan/veille']
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -97,6 +112,19 @@ DETAILS = [   # frontières de la « carte » du corps, en pointillés très dis
 DOS = 'M70 104C92 95 148 95 170 104L166 200C150 214 90 214 74 200Z'   # lueur derrière le dos (halo autour du torse)
 TOUT = BASE
 CORPS = ('/assets/outils/bodyscan/corps-de-lumiere.webp', 30, 2, 180, 494)   # le corps peint et sa place dans le viewBox (x, y, l, h)
+# cadre affiché (11-12 au soir, « un corps plus grand ») : seulement le corps et sa lueur (x 38 → 202), sans les marges vides
+# de part et d'autre ; les coordonnées des zones, lueurs, lampe et vague ne changent pas. Rapport largeur / hauteur : 164 / 500.
+CADRE = (38, 0, 164, 500)
+
+
+def empreinte(rel):
+    """Empreinte d'un fichier du site (?v=… : l'adresse change quand le fichier change ; le corps peint a été refait en haute
+    définition le 11-12 sous le même nom, le cache des navigateurs ne doit pas garder l'ancien)."""
+    try:
+        racine = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        return hashlib.md5(open(os.path.join(racine, rel.lstrip('/')), 'rb').read()).hexdigest()[:8]
+    except OSError:
+        return '0'
 # zones déjà parcourues : un voile chaud semé d'étoiles (motif de 47 × 53, continu d'une zone à l'autre)
 ETOILES_VU = [(4, 6, .75, '#FFF3D6', .85), (17, 3, .5, '#FFF3D6', .6), (29, 11, .95, '#FFE2A8', .8), (41, 5, .55, '#E8DCFF', .65),
               (10, 21, .5, '#E8DCFF', .55), (23, 27, .8, '#FFF3D6', .75), (37, 24, .45, '#FFF3D6', .5), (6, 38, .9, '#FFE2A8', .7),
@@ -146,7 +174,8 @@ def silhouette(defs='', dessous='', dedans='', dessus='', lueur=None):
     gs = ''.join((f'<g transform="rotate({a} {cx} {cy})">' if a else '') + (lueur or _lueur)(k, cx, cy, rx, ry) + ('</g>' if a else '')
                  for k, (cx, cy, rx, ry, a) in LUEURS.items())
     vu = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" fill-opacity="{o}"/>' for x, y, r, c, o in ETOILES_VU)
-    return ('<svg class="ga-svg" viewBox="0 0 240 500" width="240" height="500" aria-hidden="true" focusable="false"><defs>'
+    vx, vy, vw, vh = CADRE
+    return (f'<svg class="ga-svg" viewBox="{vx} {vy} {vw} {vh}" width="{vw}" height="{vh}" aria-hidden="true" focusable="false"><defs>'
             f'<clipPath id="ga-clip"><path d="{B}"/></clipPath>'
             '<linearGradient id="ga-or" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#FFF3D4"/><stop offset=".4" stop-color="#EBCB8C"/><stop offset="1" stop-color="#A9844A"/></linearGradient>'
             '<linearGradient id="ga-chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2556"/><stop offset=".6" stop-color="#1f1d48"/><stop offset="1" stop-color="#171840"/></linearGradient>'
@@ -159,7 +188,7 @@ def silhouette(defs='', dessous='', dedans='', dessus='', lueur=None):
             f'{defs}</defs>'
             '<ellipse class="ga-sol" cx="120" cy="488" rx="80" ry="8"/>'
             f'<path class="ga-dos" d="{DOS}" filter="url(#ga-flou)"/><path class="ga-halo" d="{B}" filter="url(#ga-flou)"/>{dessous}'
-            f'<path class="ga-corps" d="{B}"/><image class="ga-peint" href="{src}" x="{x0}" y="{y0}" width="{wu}" height="{hu}" preserveAspectRatio="none"/>'
+            f'<path class="ga-corps" d="{B}"/><image class="ga-peint" href="{src}?v={empreinte(src)}" x="{x0}" y="{y0}" width="{wu}" height="{hu}" preserveAspectRatio="none"/>'
             f'<g clip-path="url(#ga-clip)"><g class="ga-zs">{zt}</g>{dedans}<g class="ga-gs">{gs}</g></g>'
             f'<g class="ga-det">{"".join(f"<path d={chr(34)}{d}{chr(34)}/>" for d in DETAILS)}</g><path class="ga-trait" d="{B}"/>{dessus}</svg>')
 
@@ -203,9 +232,9 @@ def ico(k, sfx=''):
 
 # ───────────────────────────── styles communs du lecteur (.ga-) ─────────────────────────────
 GA_CSS = """
-.ga{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:22px 44px;align-items:center}
-.ga-scene{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;height:clamp(440px,66vh,610px);isolation:isolate;-webkit-tap-highlight-color:transparent}
-.ga-scene::before{content:"";position:absolute;left:50%;top:50%;width:min(118%,500px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.96);z-index:-1;border-radius:50%;
+.ga{--h:clamp(440px,86vh,800px);--sw:calc(var(--h) * .328);display:grid;grid-template-columns:var(--scw,calc(var(--sw) + 56px)) minmax(0,1fr);gap:22px 40px;align-items:start}
+.ga-scene{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.ga-scene::before{content:"";position:absolute;left:50%;top:50%;width:min(175%,560px);height:92%;transform:translate(-50%,-50%) scale(.96);z-index:-1;border-radius:50%;
  background:radial-gradient(closest-side,rgba(255,214,150,.2),rgba(255,214,150,.06) 46%,rgba(255,214,150,0) 72%),
  radial-gradient(closest-side at 36% 38%,rgba(150,118,255,.22),rgba(150,118,255,0) 72%),
  radial-gradient(closest-side at 66% 66%,rgba(70,190,220,.14),rgba(70,190,220,0) 70%),
@@ -213,7 +242,7 @@ GA_CSS = """
  opacity:.8;animation:ga-aura 14s ease-in-out infinite}
 .ga[data-etat=lecture] .ga-scene::before{animation-duration:10s}
 @keyframes ga-aura{0%,100%{transform:translate(-50%,-50%) scale(.95);opacity:.72}50%{transform:translate(-50%,-50%) scale(1.03);opacity:1}}
-.ga-scene::after{content:"";position:absolute;inset:2% 0;z-index:-1;pointer-events:none;opacity:.85;
+.ga-scene::after{content:"";position:absolute;inset:1% -30%;z-index:-1;pointer-events:none;opacity:.85;
  background-image:radial-gradient(circle at 31% 63%,rgba(226,220,255,0.85) 0,rgba(226,220,255,0) 1.4px),
  radial-gradient(circle at 96% 13%,rgba(226,220,255,0.55) 0,rgba(226,220,255,0) 1.7px),
  radial-gradient(circle at 6% 28%,rgba(226,220,255,0.85) 0,rgba(226,220,255,0) 1px),
@@ -237,7 +266,7 @@ GA_CSS = """
  radial-gradient(circle at 65% 28%,rgba(255,246,220,0.7) 0,rgba(255,246,220,0) 1px),
  radial-gradient(circle at 70% 41%,rgba(255,246,220,0.55) 0,rgba(255,246,220,0) 1.4px);
  -webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent);mask-image:radial-gradient(closest-side,#000 58%,transparent)}
-.ga-svg{display:block;flex:none;height:100%;width:auto;aspect-ratio:240/500;max-width:100%;overflow:visible}
+.ga-svg{display:block;flex:0 1 auto;min-width:0;height:var(--h);width:var(--sw);max-width:100%;overflow:visible}
 .ga-corps{fill:url(#ga-chair)}
 .ga-peint{pointer-events:none}
 .ga-halo{fill:none;stroke:#E2C285;stroke-width:5;opacity:.2;transition:opacity 1.2s}
@@ -267,6 +296,7 @@ GA_CSS = """
 .ga-st.aide{font:15.5px/1.55 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted)}
 .ga[data-st=non]:not([data-etat=repos]) .ga-st{display:none}
 @keyframes ga-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ga-bas{display:contents}
 .ga-cmd{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .ga-cmd .ot-btn{min-width:230px}
 .ga-cmd .ot-btn svg{width:22px;height:22px}
@@ -340,7 +370,30 @@ GA_CSS = """
  background:linear-gradient(180deg,rgba(255,230,180,.12),rgba(212,175,106,.05));border-radius:99px;padding:6px 14px 6px 8px;font-variant-numeric:tabular-nums;box-shadow:0 0 18px -10px rgba(243,217,164,.6)}
 .ga-stats li::before{content:"";flex:none;width:20px;height:20px;background:url(/assets/outils/bodyscan/lotus-dore-36.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 .ga-veille .ga-scene,.ga-veille .ga-scene *,.ga-veille .ga-scene::before,.ga-veille .ga-scene::after{animation-play-state:paused!important}
-@media(max-width:820px){.ga{grid-template-columns:1fr;gap:16px}.ga-scene{height:min(56vh,430px);min-height:340px}}
+@media(min-width:821px) and (max-width:1023px){.ga{--h:clamp(440px,74vh,660px)}}
+@media(max-width:820px){.ga{--h:clamp(460px,100vh - 240px,600px);grid-template-columns:minmax(0,1fr);gap:16px}
+ .ga-pan{display:contents}.ga-tete{order:-1}.ga[data-etat=fin] .ga-pan>*{opacity:0;transition:opacity 1.4s ease}
+ .ga-scene::before{width:min(118%,500px);height:90%}.ga-scene::after{inset:1% -4%}}
+@supports(height:1svh){@media(max-width:820px){.ga{--h:clamp(460px,100svh - 240px,600px)}}}
+/* téléphone (≤ 600 px, 11-12 au soir) : tout se voit sans chercher. La carte posée sous l'en-tête du site (ancre #outil, 80 px du haut),
+   le corps prend toute la hauteur qui reste une fois comptés : marge de la carte 19, titre 48, écarts, nom de zone 24, sous-titre
+   (3 lignes au plus), boutons de lecture et 6 px de marge (--hx). Au repos, le bouton de lancement passe juste sous le corps et la
+   consigne dessous ; en séance, le sous-titre puis les boutons. */
+@media(max-width:600px){.ga{--hx:383px;--h:clamp(380px,100vh - var(--hx),560px);display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .ga-tete{order:-2}.ga-scene{order:-1;margin-top:-6px}.ga[data-etat=repos] .ga-cmd{order:-1}
+ /* vrai iPhone, barres de Safari déployées (11-12 au soir) : au repos le lancement, en séance le sous-titre et la rangée de lecture
+    (un seul bloc .ga-bas : rien ne masque le sous-titre) restent collés au bas de l'écran quand leur place est plus bas, et la
+    reprennent quand on défile jusqu'à eux. .ga en flex et non en grille : un élément collant d'une grille reste prisonnier de sa case.
+    Fonds sombres doux en ::before : ils débordent sans rien déplacer. */
+ .ga-bas{display:flex;flex-direction:column;gap:12px}
+ .ga-pan .ga-cmd,.ga:not([data-etat=repos]) .ga-bas{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:3}
+ .ga-pan .ga-cmd::before,.ga-ctl::before{content:'';position:absolute;z-index:-1;inset:-6px;border-radius:34px;pointer-events:none;
+  background:rgba(12,11,28,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 26px -12px rgba(0,0,0,.9)}
+ .ga-ctl{position:relative;isolation:isolate;align-self:center}.ga-ctl::before{inset:-6px -10px;border-radius:99px}
+ .ga:not([data-etat=repos]) .ga-st{background:linear-gradient(180deg,rgba(26,23,52,.9),rgba(14,13,32,.93));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}}
+@media(min-width:421px) and (max-width:600px){.ga-pan .ga-cmd{align-self:center}}
+@media(max-width:420px){.ga{--hx:371px}.ga-st{min-height:calc(3.9em + 20px)}}
+@supports(height:1svh){@media(max-width:600px){.ga{--h:clamp(380px,100svh - var(--hx),560px)}}}
 @media(max-width:420px){.ga-ctl{gap:7px}.ga-b{width:42px;height:42px}.ga-b.ga-play{width:62px;height:62px}.ga-chap button{grid-template-columns:26px minmax(0,1fr);column-gap:8px;padding:6px 8px 6px 7px;font-size:13.5px}
  .ga-ci{width:26px;height:26px}.ga-st{padding:10px 12px}.ga-cmd .ot-btn{min-width:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.ga-g,.ga-zt,.ga-st span,.ga-halo,.ga-ci{transition:none!important}.ga-st.neuf span,.ga-son::before,.ga-scene::before{animation:none!important}}
@@ -393,14 +446,14 @@ def lecteur(c, cle, chap, duree, scene_plus='', defs='', dessous='', dedans='', 
         f'<div class="ga-scene">{avant_scene}{silhouette(defs, dessous, dedans, dessus, lueur)}{scene_plus}</div>'
         '<div class="ga-pan">'
         f'<div class="ga-tete"><p class="ot-k ga-k">{E(o["k_repos"].replace("{d}", duree_txt(duree, o)))}</p><p class="ga-titre">{E(o["t_repos"])}</p></div>'
-        f'<p class="ga-st aide"><span>{E(o["intro"])}</span></p>'
-        f'<div class="ga-cmd"><button type="button" class="ot-btn ga-go">{ico("lire", "-go")}<span>{E(o["commencer"])}</span></button>'
-        f'<button type="button" class="ot-btn2 ga-zero" hidden>{E(o["debut"])}</button></div>'
+        f'<div class="ga-bas"><p class="ga-st aide"><span>{E(o["intro"])}</span></p>'
         f'<div class="ga-ctl" hidden><button type="button" class="ga-b ga-prec" aria-label="{E(o["prec"])}">{ico("prec")}</button>'
         f'<button type="button" class="ga-b ga-rec" aria-label="{E(o["recul"])}">{ico("rec")}</button>'
         f'<button type="button" class="ga-b ga-play" aria-label="{E(o["pause"])}">{ico("lire")}</button>'
         f'<button type="button" class="ga-b ga-av" aria-label="{E(o["avance"])}">{ico("av")}</button>'
-        f'<button type="button" class="ga-b ga-suiv" aria-label="{E(o["suiv"])}">{ico("suiv")}</button></div>'
+        f'<button type="button" class="ga-b ga-suiv" aria-label="{E(o["suiv"])}">{ico("suiv")}</button></div></div>'
+        f'<div class="ga-cmd"><button type="button" class="ot-btn ga-go">{ico("lire", "-go")}<span>{E(o["commencer"])}</span></button>'
+        f'<button type="button" class="ot-btn2 ga-zero" hidden>{E(o["debut"])}</button></div>'
         f'<p class="ga-err" role="alert" hidden><span>{E(o["erreur"])}</span><button type="button" class="ot-btn2 ga-encore-son">{E(o["reessayer"])}</button></p>'
         f'<div class="ga-prog"><div class="ga-piste"><div class="ga-rail"><i></i></div>{ticks}'
         f'<input class="ga-pos" type="range" min="0" max="{int(duree)}" step="1" value="0" aria-label="{E(o["position"])}"></div>'
@@ -424,8 +477,9 @@ def lecteur(c, cle, chap, duree, scene_plus='', defs='', dessous='', dedans='', 
 def donnees_lecteur(c, cle, C, chap, groupes, cible, plus_t=()):
     """Réglages envoyés à guide-audio.js (MDO.D.ga) et libellés (MDO.D.t)."""
     o = c.o
-    # règle d'Edouard : jamais « … » à l'écran (la voix dit « Maintiens… » : le sous-titre affiche « Maintiens. »)
-    lignes = [[x[0], x[1], c.ty(re.sub(r'\s*…\s*$', '.', x[2]).replace('…', '.'))] + x[3:] for x in C['carte']]
+    # règle d'Edouard : jamais « … » à l'écran (la voix dit « Maintiens… » : le sous-titre affiche « Maintiens. ») ;
+    # l'anglais écrit « Hold... » en trois points : même traitement (11-12 au soir)
+    lignes = [[x[0], x[1], c.ty(re.sub(r'\s*(…|\.\.\.)\s*$', '.', x[2]).replace('…', '.').replace('...', '.'))] + x[3:] for x in C['carte']]
     t = {k: o[k] for k in ('commencer', 'reprendre', 'debut', 'lecture', 'pause', 'chapitre', 'sur', 'charge', 'dire_lecture', 'dire_pause',
                            'dire_chap', 'dire_fin', 'stats') + tuple(plus_t)}
     return {'ga': {'cle': cle, 'titre': c.d['h1'], 'src': f'{c.audio}/{c.lang}/{cle}.mp3', 'duree': C['duree'], 'carte': lignes,
@@ -512,13 +566,15 @@ CSS = GA_CSS + """
 .ga[data-etat=pause] .bs-flot{animation-play-state:paused}
 .ga-bodyscan.ga-tout .ga-zt{fill:#FFE2AE;fill-opacity:.1}
 @keyframes bs-monte{0%{transform:translateY(560px);opacity:0}12%{opacity:.9}80%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
-.bs-zone{position:absolute;left:0;top:6px;display:inline-flex;align-items:center;gap:8px;max-width:calc(50% - 22px);padding:7px 13px 7px 10px;border-radius:99px;
+.ga-bodyscan .ga-scene{padding-bottom:24px}
+.bs-zone{position:absolute;left:50%;bottom:0;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 8px);margin:0;padding:7px 13px 7px 10px;border-radius:99px;white-space:nowrap;
  border:1px solid transparent;background:linear-gradient(rgba(17,15,34,.88),rgba(17,15,34,.88)) padding-box,
  linear-gradient(120deg,rgba(255,240,205,.9),rgba(196,156,86,.55) 45%,rgba(150,118,255,.5)) border-box;
  box-shadow:0 10px 22px -12px rgba(0,0,0,.85),0 0 20px -10px rgba(243,217,164,.55);
- font:600 12.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.03em;color:#fff7e8;opacity:0;transform:translateY(-4px);
+ font:600 12.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.03em;color:#fff7e8;opacity:0;transform:translate(-50%,5px);
  transition:opacity .6s,transform .6s;pointer-events:none}
-.bs-zone.on{opacity:1;transform:none}
+.bs-zone.on{opacity:1;transform:translate(-50%,0)}
+.bs-zone.on.sous{opacity:0;transform:translate(-50%,5px)}
 .bs-zone i{flex:none;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0,#FFE9B8 30%,#E0B062 70%,#9C7335 100%);
  box-shadow:0 0 10px 1px rgba(243,217,164,.75)}
 @media(prefers-reduced-motion:reduce){.bs-lampe,.bs-vague{transition:opacity .6s!important}.bs-flot,.bs-balai,.bs-eti circle{animation:none!important}}

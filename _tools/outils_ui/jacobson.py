@@ -11,7 +11,13 @@ Narration (CDN) : <AUDIO>/<langue>/jacobson.mp3 ; découpage copié dans assets/
 11-12-2026 (« bien plus joli, coloré, réaliste ») : même corps peint que le body scan ; pendant la contraction la zone
 rougeoie comme une braise et des anneaux se resserrent sur elle ; au relâchement, des ondes dorées s'élargissent ; la jauge
 est un thermomètre de verre (bulbe, reflet, ménisque lumineux) ; chapitres illustrés par les images de l'app
-(assets/outils/jacobson/<nom>-30|60.webp)."""
+(assets/outils/jacobson/<nom>-30|60.webp).
+
+11-12-2026 au soir (« un corps plus grand ») : mise en page commune de bodyscan.py ; la colonne du corps inclut la jauge
+(--scw), la jauge grandit avec le corps (34 % de --h) ; sur téléphone la hauteur du corps est aussi bornée par la largeur pour
+que corps et jauge tiennent côte à côte jusqu'à 320 px ; jusqu'à 600 px de large, même règle que bodyscan.py
+(bouton de lancement, jauge, sous-titre et boutons de lecture à l'écran ; --hx sans le nom de zone). Barres de Safari
+déployées : boutons collés au bas de l'écran comme dans bodyscan.py ; la jauge est à côté du corps, hors de la rangée collante."""
 import bodyscan as ga
 
 JS = ['commun', 'guide-audio', 'jacobson', 'bodyscan/veille']
@@ -73,6 +79,7 @@ def colonne(o, E):
 
 
 CSS = ga.GA_CSS + """
+.ga-jacobson{--scw:calc(var(--sw) + 132px)}
 .ga-jacobson .ga-scene{gap:18px}
 .ga-jacobson .ga-zt.on{fill:#FFE2AE;fill-opacity:.15}
 .ga-jacobson .ga-g.on{transform:scale(1)}
@@ -102,7 +109,7 @@ CSS = ga.GA_CSS + """
 .jc-mot{display:flex;align-items:flex-end;justify-content:center;min-height:2.5em;margin:0;font:600 21px/1.12 'Cormorant Garamond',Georgia,serif;color:#fff7e8;
  text-wrap:balance;transition:color .6s}
 .jc-mot.neuf{animation:ga-in .7s ease both}
-.jc-jauge{position:relative;width:22px;height:clamp(150px,30vh,210px);margin-bottom:14px}
+.jc-jauge{position:relative;width:22px;height:calc(var(--h) * .34);margin-bottom:14px}
 .jc-jauge::before{content:"";position:absolute;left:50%;bottom:-14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;z-index:2;
  background:radial-gradient(circle at 36% 30%,#FFF0E0 0,#FFAA80 24%,#D9503A 60%,#7E2219 100%);
  box-shadow:inset 0 -3px 6px rgba(60,10,5,.55),inset 0 0 0 1px rgba(255,230,200,.35),0 0 14px -3px rgba(255,138,92,.5);transition:box-shadow 1.2s}
@@ -130,6 +137,11 @@ CSS = ga.GA_CSS + """
 .ga-jacobson[data-ph=relache] .jc-niv{transition-duration:2.5s,1.4s}
 .ga-jacobson[data-ph=tension] .jc-mot,.ga-jacobson[data-ph=maintien] .jc-mot{color:#FFB48A}
 .ga-jacobson[data-ph=relache] .jc-mot,.ga-jacobson[data-ph=ressens] .jc-mot{color:#F6D2AE}
+@media(max-width:820px){.ga-jacobson{--h:min(clamp(460px,100vh - 215px,600px),(100vw - 172px) * 3.05)}}
+@supports(height:1svh){@media(max-width:820px){.ga-jacobson{--h:min(clamp(460px,100svh - 215px,600px),(100vw - 172px) * 3.05)}}}
+@media(max-width:600px){.ga-jacobson{--hx:359px;--h:min(clamp(380px,100vh - var(--hx),560px),(100vw - 172px) * 3.05)}}
+@media(max-width:420px){.ga-jacobson{--hx:347px}}
+@supports(height:1svh){@media(max-width:600px){.ga-jacobson{--h:min(clamp(380px,100svh - var(--hx),560px),(100vw - 172px) * 3.05)}}}
 @media(max-width:420px){.jc-ph{width:84px;gap:8px}.jc-mot{font-size:18.5px}.ga-jacobson .ga-scene{gap:10px}.jc-jauge{width:18px}.jc-jauge::before{width:26px;height:26px;margin-left:-13px;bottom:-12px}
  .jc-leg span{left:calc(100% + 6px);font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.ga-jacobson .ga-g.on,.jc-o{animation:none!important}.jc-tube i,.jc-niv{transition:none!important}.jc-mot.neuf{animation:none!important}}
