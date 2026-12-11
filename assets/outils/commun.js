@@ -1,0 +1,216 @@
+/* MeditaDream · outils en ligne : fonctions communes (08-12-2026). Aucune dépendance, aucun cookie.
+   Chargé avant le script de chaque outil (attribut defer, même ordre). Expose window.MDO :
+     MDO.D            réglages de la page (balise <script type="application/json" id="ot-donnees">)
+     MDO.lang         langue de la page
+     MDO.ac()         contexte Web Audio (créé au premier geste), MDO.debloque() à appeler dans un clic
+     MDO.son(url, {gain, quand})        joue un fichier court (gong, voix) → Promise
+     MDO.gong(nom, gain)                /assets/outils/gongs/<nom>.mp3
+     MDO.voix(nom, gain)                /assets/outils/voix/<langue>/<nom>.mp3 (consignes de souffle)
+     MDO.boucle(url, volume)            ambiance en boucle, fondu enchaîné sans coupure → {volume(v), stop(fondu)}
+     MDO.eveil(oui)                     garde l'écran allumé pendant l'exercice (si le navigateur le permet)
+     MDO.garde(cle, valeur) / MDO.lit(cle, defaut)   préférences dans ce navigateur seulement (clé « mdo_… »)
+     MDO.partage({titre, texte, url})   partage natif, sinon copie du lien → Promise
+     MDO.copie(texte)                   copie dans le presse-papiers → Promise
+     MDO.bulle(texte)                   petit message en bas de l'écran
+     MDO.mesure(etape, params)          événement Analytics « outil » (seulement si la mesure est acceptée)
+     MDO.horloge(s)                     « 4:05 » ou « 1:02:03 »
+     MDO.t(cle, {n: 3})                 libellé commun de la page, avec ses variables
+     MDO.melange(tableau, graine)       ordre pseudo-aléatoire reproductible
+*/
+(function () {
+  'use strict';
+  var D = {};
+  try { D = JSON.parse(document.getElementById('ot-donnees').textContent) || {}; } catch (e) { D = {}; }
+  var lang = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2);
+  var T = D.t || {};
+
+  // ───────────── audio ─────────────
+  var ctx = null, sortie = null, memo = {};
+  function ac() {
+    if (!ctx) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // iPhone : le son passe même en mode silencieux
+      ctx = new C();
+      sortie = ctx.createGain(); sortie.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  }
+  function debloque() {   // à appeler dans un geste (clic) : iOS n'ouvre le son qu'ainsi
+    var c = ac(); if (!c) return;
+    try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {}
+  }
+  function tampon(url) {
+    var c = ac(); if (!c) return Promise.reject(new Error('audio'));
+    if (!memo[url]) {
+      memo[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(function (a) { return new Promise(function (ok, ko) { c.decodeAudioData(a, ok, ko); }); });
+      memo[url].catch(function () { delete memo[url]; });
+    }
+    return memo[url];
+  }
+  function son(url, o) {
+    o = o || {};
+    var c = ac(); if (!c) return Promise.resolve(null);
+    return tampon(url).then(function (b) {
+      var s = c.createBufferSource(), g = c.createGain();
+      s.buffer = b; g.gain.value = o.gain == null ? 1 : o.gain;
+      s.connect(g); g.connect(o.vers || sortie);
+      s.start(o.quand || 0);
+      return { source: s, gain: g, duree: b.duration };
+    }).catch(function () { return null; });
+  }
+  var base = '/assets/outils/';
+  function gong(nom, gain) { return son(base + 'gongs/' + (nom || 'gong') + '.mp3', { gain: gain == null ? 0.9 : gain }); }
+  function voix(nom, gain) { return son(base + 'voix/' + lang + '/' + nom + '.mp3', { gain: gain == null ? 1 : gain }); }
+  function prepare(urls) { if (ac()) urls.forEach(function (u) { tampon(u).catch(function () {}); }); }
+
+  // Courbes de fondu à puissance constante (aucun creux au milieu du fondu enchaîné)
+  function courbe(monte) {
+    var n = 64, a = new Float32Array(n);
+    for (var i = 0; i < n; i++) { var x = i / (n - 1); a[i] = monte ? Math.sin(x * Math.PI / 2) : Math.cos(x * Math.PI / 2); }
+    return a;
+  }
+  var MONTE = courbe(true), DESCEND = courbe(false);
+
+  // Ambiance en boucle : chaque passage commence X s avant la fin du précédent, en fondu enchaîné.
+  // (les boucles sont déjà cousues à la fabrication ; ce fondu efface en plus le silence qu'ajoute le format MP3)
+  // 11-12 : une boucle décodée pèse ~23 Mo ; elle quitte la mémoire quand plus aucune boucle ne la joue (13 sons essayés
+  // l'un après l'autre ne s'accumulent plus sur un téléphone). Les gongs et voix, courts, restent gardés.
+  var usage = {};
+  function libere(url) { usage[url] = (usage[url] || 1) - 1; if (usage[url] <= 0) { delete usage[url]; delete memo[url]; } }
+  function boucle(url, volume) {
+    var c = ac();
+    var faux = { volume: function () {}, stop: function () {}, pret: Promise.resolve(false) };
+    if (!c) return faux;
+    usage[url] = (usage[url] || 0) + 1;
+    var out = c.createGain(), actif = true, minuterie = null, sources = [], X = 3;
+    out.gain.value = 0; out.connect(sortie);
+    out.gain.setTargetAtTime(volume == null ? 0.7 : volume, c.currentTime, 0.5);
+    var pret = tampon(url).then(function (b) {
+      if (!actif) return false;
+      var d = b.duration, premier = true;
+      function lance(t) {
+        var s = c.createBufferSource(), g = c.createGain();
+        s.buffer = b; s.connect(g); g.connect(out);
+        if (premier) { g.gain.setValueAtTime(1, t); premier = false; }
+        else g.gain.setValueCurveAtTime(MONTE, t, X);
+        g.gain.setValueCurveAtTime(DESCEND, t + d - X, X);
+        s.start(t); s.stop(t + d + 0.05);
+        sources.push(s);
+        s.onended = function () { var i = sources.indexOf(s); if (i >= 0) sources.splice(i, 1); try { g.disconnect(); } catch (e) {} };
+        var suivant = t + d - X;
+        minuterie = setTimeout(function () { if (actif) lance(suivant); }, Math.max(0, (suivant - c.currentTime - 6) * 1000));
+      }
+      lance(c.currentTime + 0.05);
+      return true;
+    }).catch(function () { return false; });
+    return {
+      pret: pret,
+      volume: function (v) { if (actif) out.gain.setTargetAtTime(v, c.currentTime, 0.12); },
+      stop: function (fondu) {
+        if (!actif) return; actif = false; clearTimeout(minuterie);
+        var f = fondu == null ? 1.2 : fondu;
+        out.gain.cancelScheduledValues(c.currentTime);
+        out.gain.setTargetAtTime(0, c.currentTime, Math.max(0.02, f / 4));
+        setTimeout(function () { sources.forEach(function (s) { try { s.stop(); } catch (e) {} }); sources = []; try { out.disconnect(); } catch (e) {} libere(url); }, f * 1000 + 300);
+      }
+    };
+  }
+
+  // ───────────── écran allumé ─────────────
+  var verrou = null, veut = false;
+  function eveil(oui) {
+    veut = !!oui;
+    if (veut) {
+      if ('wakeLock' in navigator && !verrou) {
+        navigator.wakeLock.request('screen').then(function (l) { verrou = l; l.addEventListener('release', function () { verrou = null; }); }).catch(function () {});
+      }
+    } else if (verrou) { try { verrou.release(); } catch (e) {} verrou = null; }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && veut) eveil(true); });
+
+  // ───────────── préférences locales ─────────────
+  function garde(k, v) { try { localStorage.setItem('mdo_' + k, JSON.stringify(v)); } catch (e) {} }
+  function lit(k, d) { try { var v = localStorage.getItem('mdo_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+
+  // ───────────── message, copie, partage ─────────────
+  var bulleEl = null, bulleT = null;
+  function bulle(txt) {
+    if (!bulleEl) {
+      bulleEl = document.createElement('div'); bulleEl.className = 'ot-bulle';
+      bulleEl.setAttribute('role', 'status'); bulleEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(bulleEl);
+    }
+    bulleEl.textContent = txt; bulleEl.classList.add('on');
+    clearTimeout(bulleT); bulleT = setTimeout(function () { bulleEl.classList.remove('on'); }, 2600);
+  }
+  function copie(txt) {
+    function secours() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); return ok;
+    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(function () { return true; }, function () { return secours(); });
+    return Promise.resolve(secours());
+  }
+  function partage(o) {
+    o = o || {};
+    var url = o.url || (location.origin + location.pathname);
+    mesure('partage', { via: navigator.share ? 'natif' : 'copie' });
+    if (navigator.share) {
+      return navigator.share({ title: o.titre || document.title, text: o.texte || '', url: url }).catch(function () {});
+    }
+    return copie((o.texte ? o.texte + '\n' : '') + url).then(function (ok) { bulle(ok ? (T.copie || 'Lien copié') : url); });
+  }
+
+  // ───────────── mesure d'audience (rien sans accord du visiteur : gtag n'existe qu'après « Accepter ») ─────────────
+  function mesure(etape, p) {
+    try {
+      var x = { outil: D.cle || '', etape: etape };
+      if (p) for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) x[k] = p[k];
+      if (window.gtag) window.gtag('event', 'outil', x);
+    } catch (e) {}
+  }
+
+  // ───────────── petits outils ─────────────
+  function horloge(s) {
+    s = Math.max(0, Math.round(s));
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x;
+  }
+  function t(cle, v) {
+    var s = T[cle] == null ? cle : String(T[cle]);
+    if (v) for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) s = s.split('{' + k + '}').join(v[k]);
+    return s;
+  }
+  function melange(a, graine) {   // Fisher-Yates avec un générateur à graine (mulberry32)
+    var g = graine >>> 0, r = a.slice();
+    function rnd() { g |= 0; g = g + 0x6D2B79F5 | 0; var x = Math.imul(g ^ g >>> 15, 1 | g); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }
+    for (var i = r.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), y = r[i]; r[i] = r[j]; r[j] = y; }
+    return r;
+  }
+  var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Boutons « Partager » génériques : <button data-ot-partage data-texte="…">
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ot-partage]');
+    if (!b) return;
+    e.preventDefault();
+    partage({ texte: b.getAttribute('data-texte') || '', titre: document.title });
+  });
+  // Liens vers l'app : mesure du clic (le lien /app/ choisit le bon magasin)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-ot-app]');
+    if (a) mesure('app', { lien: a.getAttribute('data-ot-app') });
+  });
+
+  window.MDO = {
+    D: D, lang: lang, ac: ac, debloque: debloque, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
+    eveil: eveil, garde: garde, lit: lit, bulle: bulle, copie: copie, partage: partage, mesure: mesure,
+    horloge: horloge, t: t, melange: melange, reduit: reduit, base: base
+  };
+})();

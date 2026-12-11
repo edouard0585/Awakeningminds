@@ -1,0 +1,766 @@
+{
+ "slug": "chakra-quiz",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (kp/par-outil.txt). US volumes. \"7 chakras\", \"chakra colors\" and each chakra's name stay with the chakra-meditation pillar and the chakra articles.",
+  "principal": {
+   "mot": "chakra quiz",
+   "volume": "260"
+  },
+  "second": {
+   "mot": "chakra test",
+   "volume": "880"
+  },
+  "autres": [
+   {
+    "mot": "chakra test free",
+    "volume": "210"
+   }
+  ]
+ },
+ "seo": "Chakra Quiz: 10 New Questions Every Week (Free Chakra Test)",
+ "desc": "Weekly chakra quiz: 10 questions on the Sanskrit names, colors and mantras of the chakras. Score, rank and full answer key. A new chakra test every Monday.",
+ "h1": "Chakra quiz: how well do you know your chakras?",
+ "image_sujet": "Chakra quiz",
+ "legende": "Seven wheels of light, from the base of the spine to the top of the head.",
+ "fil": "Chakra quiz",
+ "court": "Chakra quiz",
+ "carte": "10 chakra questions, new every Monday.",
+ "lead": "Ten questions on the seven chakras, the same for everyone until Sunday. After each answer, a short explanation. At the end, your score, your rank and the full answer key of this **chakra quiz**.",
+ "outil": {
+  "aria": "Weekly chakra quiz",
+  "sil_alt": "A meditating figure and its seven chakras, from root to crown",
+  "intro_t": "Ready for this week's quiz?",
+  "intro_p": "Ten questions on the seven chakras: their names, their symbols and their history. A short explanation follows each answer.",
+  "go": "Start the quiz",
+  "meta": [
+   "10 questions",
+   "3 minutes",
+   "New every Monday"
+  ],
+  "valider": "Check",
+  "voir_resultat": "See my score",
+  "revoir": "See my score again",
+  "semaine": "Week {n} quiz",
+  "eyebrow": "Quiz of the week",
+  "lundi": "Come back on {date} for 10 new questions.",
+  "lundi_court": "Come back on Monday for 10 new questions.",
+  "score_sr": "Your score: {score} out of {max}.",
+  "resultat_court": "{score}/{max}, week {n}",
+  "corrige_t": "Answer key",
+  "ta_rep": "Your answer: {r}",
+  "bonne_rep": "Correct answer: {r}",
+  "seances_t": "Go further in the app",
+  "app": "These guided sessions are waiting in the MeditaDream app, with {meds} meditations.",
+  "pourquoi": {
+   "chakra01": "Learn to locate each of the seven centers.",
+   "chakra02": "Align them, from the base of the spine to the top of the head.",
+   "cons02": "A slow, soothing journey through the seven chakras.",
+   "corpsc01": "Notice the subtle sensations of the body, without forcing.",
+   "3emeoe04": "Step through the door of Ajna, the third eye."
+  },
+  "partage": "I got {score}/{max} on this week's chakra quiz. Can you beat it?",
+  "niveau": "Beginner",
+  "rangs": {
+   "r1": {
+    "nom": "Lotus seed",
+    "texte": "Every lotus starts as a seed. Take two minutes to read the answer key: next week, you will already know more."
+   },
+   "r2": {
+    "nom": "Lotus bud",
+    "texte": "The basics are there. A few Sanskrit names or symbols are missing: the answer key is just below."
+   },
+   "r3": {
+    "nom": "Lotus in bloom",
+    "texte": "You know the chakras well. A little more precision and you will get a perfect score."
+   },
+   "r4": {
+    "nom": "Thousand-petal lotus",
+    "texte": "An expert score, worthy of Sahasrara, the thousand-petaled lotus. Challenge your friends: they get the same questions this week."
+   }
+  },
+  "questions": {
+   "n1": {
+    "q": "What is the Sanskrit name of the root chakra?",
+    "ok": "Muladhara",
+    "faux": [
+     "Manipura",
+     "Anahata",
+     "Sahasrara"
+    ],
+    "expl": "Muladhara means \"root support\". It is the first chakra, at the base of the spine."
+   },
+   "n2": {
+    "q": "What is the Sanskrit name of the heart chakra?",
+    "ok": "Anahata",
+    "faux": [
+     "Vishuddha",
+     "Svadhisthana",
+     "Ajna"
+    ],
+    "expl": "Anahata means \"unstruck\": it suggests an inner sound that arises without anything striking it."
+   },
+   "n3": {
+    "q": "Vishuddha is the Sanskrit name of which chakra?",
+    "ok": "The throat chakra",
+    "faux": [
+     "The heart chakra",
+     "The sacral chakra",
+     "The crown chakra"
+    ],
+    "expl": "Vishuddha means \"especially pure\". It is the throat chakra, the chakra of the voice."
+   },
+   "n4": {
+    "q": "What is the third eye called in Sanskrit?",
+    "ok": "Ajna",
+    "faux": [
+     "Muladhara",
+     "Manipura",
+     "Anahata"
+    ],
+    "expl": "Ajna means \"command\" or \"perception\". It is placed between the eyebrows."
+   },
+   "n5": {
+    "q": "Svadhisthana is the Sanskrit name of which chakra?",
+    "ok": "The sacral chakra",
+    "faux": [
+     "The root chakra",
+     "The solar plexus chakra",
+     "The throat chakra"
+    ],
+    "expl": "Svadhisthana is often translated as \"one's own abode\". It is the sacral chakra, linked to creativity."
+   },
+   "s1": {
+    "q": "What does Sahasrara, the name of the crown chakra, mean?",
+    "ok": "Thousand-petaled",
+    "faux": [
+     "Wheel of fire",
+     "Gate of heaven",
+     "Midnight flower"
+    ],
+    "expl": "Sahasrara means \"thousand-petaled\". It is shown as a huge lotus, open toward the sky."
+   },
+   "s2": {
+    "q": "What does Manipura, the name of the solar plexus chakra, mean?",
+    "ok": "City of jewels",
+    "faux": [
+     "Lake of fire",
+     "Gate of breath",
+     "Throne of the sun"
+    ],
+    "expl": "Mani means \"jewel\" and pura means \"city\". Manipura is the city of jewels, shining like a treasure."
+   },
+   "s3": {
+    "q": "What does Anahata, the name of the heart chakra, mean?",
+    "ok": "Unstruck",
+    "faux": [
+     "Thousand rays",
+     "Great wheel",
+     "Breath of life"
+    ],
+    "expl": "Anahata refers to the \"unstruck\" sound: an inner sound that arises without two things colliding."
+   },
+   "s4": {
+    "q": "What does Muladhara, the name of the root chakra, mean?",
+    "ok": "Root support",
+    "faux": [
+     "Morning light",
+     "Gate of the waters",
+     "Heart of the mountain"
+    ],
+    "expl": "Mula means \"root\" and adhara means \"support\". It is the base on which the other chakras rest."
+   },
+   "s5": {
+    "q": "What does the word \"chakra\" mean?",
+    "ok": "Wheel",
+    "faux": [
+     "Light",
+     "Breath",
+     "Flower"
+    ],
+    "expl": "Chakra means \"wheel\" or \"circle\". Each chakra is pictured as a spinning wheel of energy."
+   },
+   "l1": {
+    "q": "Where is the solar plexus chakra?",
+    "ok": "Between the navel and the breastbone",
+    "faux": [
+     "In the center of the chest",
+     "In the hollow of the throat",
+     "At the base of the spine"
+    ],
+    "expl": "Manipura sits in the upper belly, below the ribs. It is linked to energy and willpower."
+   },
+   "l2": {
+    "q": "Where is the third eye?",
+    "ok": "Between the eyebrows",
+    "faux": [
+     "At the top of the head",
+     "In the center of the chest",
+     "At the back of the neck"
+    ],
+    "expl": "The third eye sits between the eyebrows, slightly above. It is linked to intuition and clarity."
+   },
+   "l3": {
+    "q": "Where is the sacral chakra?",
+    "ok": "In the lower belly",
+    "faux": [
+     "In the hollow of the throat",
+     "Between the eyebrows",
+     "In the center of the chest"
+    ],
+    "expl": "The sacral chakra sits in the lower belly, below the navel. It is linked to creativity and emotions."
+   },
+   "l4": {
+    "q": "Where is the crown chakra?",
+    "ok": "At the top of the head",
+    "faux": [
+     "Between the eyebrows",
+     "In the hollow of the throat",
+     "At the navel"
+    ],
+    "expl": "The crown sits at the top of the skull, sometimes just above it. It is linked to awareness and a sense of oneness."
+   },
+   "l5": {
+    "q": "Where is the root chakra?",
+    "ok": "At the base of the spine",
+    "faux": [
+     "At the navel",
+     "In the center of the chest",
+     "In the hollow of the throat"
+    ],
+    "expl": "The root chakra sits at the base of the spine, at the perineum. It is the chakra of grounding."
+   },
+   "o1": {
+    "q": "Counting from the base, which number is the heart chakra?",
+    "ok": "The fourth",
+    "faux": [
+     "The second",
+     "The fifth",
+     "The seventh"
+    ],
+    "expl": "The heart is the fourth chakra: right in the middle, with three chakras below and three above."
+   },
+   "o2": {
+    "q": "How many main chakras does today's most common system have?",
+    "ok": "Seven",
+    "faux": [
+     "Five",
+     "Nine",
+     "Twelve"
+    ],
+    "expl": "The most common system has seven, lined up along the body. Other traditions count fewer, or more."
+   },
+   "o3": {
+    "q": "Which chakra sits just above the heart chakra?",
+    "ok": "The throat chakra",
+    "faux": [
+     "The solar plexus chakra",
+     "The crown chakra",
+     "The sacral chakra"
+    ],
+    "expl": "In order, after the heart come the throat, then the third eye and the crown."
+   },
+   "o4": {
+    "q": "Which chakra comes right after the root chakra?",
+    "ok": "The sacral chakra",
+    "faux": [
+     "The heart chakra",
+     "The throat chakra",
+     "The third eye"
+    ],
+    "expl": "The sacral chakra is the second, just above the root. Then comes the solar plexus."
+   },
+   "c1": {
+    "q": "Which color is most often linked to the sacral chakra?",
+    "ok": "Orange",
+    "faux": [
+     "Blue",
+     "Violet",
+     "Green"
+    ],
+    "expl": "In the modern system, the sacral chakra is orange. The colors follow the rainbow, from red at the base to violet at the top."
+   },
+   "c2": {
+    "q": "What is the most common color of the heart chakra?",
+    "ok": "Green",
+    "faux": [
+     "Red",
+     "Indigo",
+     "Orange"
+    ],
+    "expl": "The heart chakra is green in the modern system, sometimes pink. It sits in the middle of the chakra rainbow."
+   },
+   "c3": {
+    "q": "Which color is most often given to the third eye?",
+    "ok": "Indigo",
+    "faux": [
+     "Yellow",
+     "Red",
+     "Green"
+    ],
+    "expl": "The third eye is indigo, a deep blue leaning toward violet. Just above, the crown is violet or white."
+   },
+   "c4": {
+    "q": "What color is the root chakra in the modern system?",
+    "ok": "Red",
+    "faux": [
+     "Blue",
+     "Violet",
+     "Yellow"
+    ],
+    "expl": "The root chakra is red, the densest color of the rainbow, like the earth it stands for."
+   },
+   "c5": {
+    "q": "Which color is linked to the solar plexus chakra?",
+    "ok": "Yellow",
+    "faux": [
+     "Indigo",
+     "Green",
+     "Red"
+    ],
+    "expl": "The solar plexus is yellow, like the sun in its name and the fire linked to it."
+   },
+   "e1": {
+    "q": "Which element is linked to the root chakra?",
+    "ok": "Earth",
+    "faux": [
+     "Fire",
+     "Air",
+     "Water"
+    ],
+    "expl": "The root chakra is linked to earth: stability, the body, feeling firmly grounded."
+   },
+   "e2": {
+    "q": "Which element is linked to the sacral chakra?",
+    "ok": "Water",
+    "faux": [
+     "Earth",
+     "Fire",
+     "Space"
+    ],
+    "expl": "The sacral chakra is linked to water: what flows, changes and renews itself, like emotions."
+   },
+   "e3": {
+    "q": "Which element is linked to the solar plexus chakra?",
+    "ok": "Fire",
+    "faux": [
+     "Water",
+     "Air",
+     "Earth"
+    ],
+    "expl": "The solar plexus is linked to fire, which warms and transforms. It is where energy and drive are placed."
+   },
+   "e4": {
+    "q": "Which element matches the heart chakra?",
+    "ok": "Air",
+    "faux": [
+     "Fire",
+     "Earth",
+     "Water"
+    ],
+    "expl": "The heart is linked to air, and so to the breath: the heart and lungs share the same place in the chest."
+   },
+   "e5": {
+    "q": "Which element is linked to the throat chakra?",
+    "ok": "Space",
+    "faux": [
+     "Fire",
+     "Earth",
+     "Water"
+    ],
+    "expl": "The throat is linked to space, akasha in Sanskrit, also called ether: the emptiness through which sound travels."
+   },
+   "m1": {
+    "q": "What is the seed mantra (bija) of the root chakra?",
+    "ok": "LAM",
+    "faux": [
+     "HAM",
+     "YAM",
+     "VAM"
+    ],
+    "expl": "Each chakra has its seed syllable. For the root, it is LAM, which you can chant slowly while feeling the base of your body."
+   },
+   "m2": {
+    "q": "Which seed mantra is linked to the heart chakra?",
+    "ok": "YAM",
+    "faux": [
+     "RAM",
+     "LAM",
+     "OM"
+    ],
+    "expl": "YAM is the seed syllable of air, the element of the heart."
+   },
+   "m3": {
+    "q": "What is the seed mantra of the solar plexus chakra?",
+    "ok": "RAM",
+    "faux": [
+     "VAM",
+     "HAM",
+     "LAM"
+    ],
+    "expl": "RAM is the seed syllable of fire, the element of the solar plexus."
+   },
+   "m4": {
+    "q": "Which sound matches the throat chakra?",
+    "ok": "HAM",
+    "faux": [
+     "YAM",
+     "RAM",
+     "LAM"
+    ],
+    "expl": "HAM is the seed syllable of space, the element of the throat. It is also the chakra of the voice."
+   },
+   "m5": {
+    "q": "Which mantra is linked to the third eye?",
+    "ok": "OM",
+    "faux": [
+     "VAM",
+     "LAM",
+     "RAM"
+    ],
+    "expl": "The third eye is linked to OM, or AUM, the sacred syllable. The first five chakras each have the seed syllable of their element."
+   },
+   "y1": {
+    "q": "How many petals does the heart chakra lotus have?",
+    "ok": "12",
+    "faux": [
+     "4",
+     "6",
+     "16"
+    ],
+    "expl": "Anahata is shown as a lotus with twelve petals. Each chakra has its own number of petals."
+   },
+   "y2": {
+    "q": "How many petals does the third eye lotus have?",
+    "ok": "2",
+    "faux": [
+     "8",
+     "10",
+     "16"
+    ],
+    "expl": "Ajna has only two petals, like two wings on either side of a circle."
+   },
+   "y3": {
+    "q": "Which shape appears in the solar plexus chakra symbol?",
+    "ok": "A downward-pointing triangle",
+    "faux": [
+     "A square",
+     "A crescent moon",
+     "Two interlaced triangles"
+    ],
+    "expl": "In the Manipura symbol, this downward-pointing triangle stands for fire, its element."
+   },
+   "y4": {
+    "q": "Which geometric shape is at the center of the root chakra symbol?",
+    "ok": "A square",
+    "faux": [
+     "A circle",
+     "A hexagon",
+     "A star"
+    ],
+    "expl": "The square of the root chakra stands for earth: stable, solid, resting firmly on its four sides."
+   },
+   "y5": {
+    "q": "Which sign appears in the sacral chakra symbol?",
+    "ok": "A crescent moon",
+    "faux": [
+     "A sun",
+     "A square",
+     "A flame"
+    ],
+    "expl": "The crescent moon of the sacral chakra suggests water, its element, and the tides the moon pulls up and down."
+   },
+   "h1": {
+    "q": "In which ancient language was the word \"chakra\" born?",
+    "ok": "Sanskrit",
+    "faux": [
+     "Tibetan",
+     "Chinese",
+     "Hebrew"
+    ],
+    "expl": "Chakra is a Sanskrit word, the ancient language of India's sacred texts."
+   },
+   "h2": {
+    "q": "Which traditions does the chakra system come from?",
+    "ok": "The tantric traditions of India",
+    "faux": [
+     "Ancient Greek medicine",
+     "The druids and Celtic art",
+     "Stoic philosophy"
+    ],
+    "expl": "Chakras are described in Indian tantric texts written more than a thousand years ago. Yoga passed them down to us."
+   },
+   "h3": {
+    "q": "Which 1919 book introduced the chakras to the West?",
+    "ok": "The Serpent Power, by Arthur Avalon",
+    "faux": [
+     "Man and His Symbols, by Carl Jung",
+     "The Secret Doctrine, by Helena Blavatsky",
+     "Siddhartha, by Hermann Hesse"
+    ],
+    "expl": "Arthur Avalon was the pen name of the British author John Woodroffe. His book translates a 16th-century Indian text that describes the chakras."
+   },
+   "h4": {
+    "q": "Where does the habit of giving chakras the colors of the rainbow come from?",
+    "ok": "Western authors of the 20th century",
+    "faux": [
+     "The Vedas, 3,000 years ago",
+     "The Zen masters of Japan",
+     "The priests of ancient Egypt"
+    ],
+    "expl": "Ancient Indian texts give the chakras other colors. The sequence from red to violet spread in the West during the 20th century."
+   },
+   "h5": {
+    "q": "How many main centers does Tibetan Buddhism most often describe?",
+    "ok": "Four or five",
+    "faux": [
+     "Nine",
+     "Twelve",
+     "Just one"
+    ],
+    "expl": "Depending on the text, Tibetan Buddhism most often speaks of four or five centers. The number of chakras varies across traditions."
+   },
+   "k1": {
+    "q": "According to yoga, what is the energy that sleeps coiled at the base of the spine called?",
+    "ok": "Kundalini",
+    "faux": [
+     "Prana",
+     "Qi",
+     "Karma"
+    ],
+    "expl": "Kundalini is pictured as a coiled serpent. In yoga, when it awakens, it rises from chakra to chakra."
+   },
+   "k2": {
+    "q": "What is the central channel that links the chakras along the spine called?",
+    "ok": "Sushumna",
+    "faux": [
+     "Ida",
+     "Pingala",
+     "Bindu"
+    ],
+    "expl": "Sushumna is the central channel. Two other channels, ida and pingala, wind upward on either side."
+   },
+   "k3": {
+    "q": "What is the vital breath that flows through the energy channels called?",
+    "ok": "Prana",
+    "faux": [
+     "Mantra",
+     "Mudra",
+     "Dharma"
+    ],
+    "expl": "Prana means \"vital breath\". In yoga, it flows through channels called nadis."
+   },
+   "k4": {
+    "q": "What does science say about chakras?",
+    "ok": "No instrument has measured them",
+    "faux": [
+     "They are glands visible on a scan",
+     "They give off a measured electric field",
+     "They are well-identified nerves"
+    ],
+    "expl": "Chakras come from a spiritual tradition, not from anatomy. You can use them as a map to bring attention to the body."
+   }
+  }
+ },
+ "sections": [
+  {
+   "id": "definition",
+   "h2": "Why take a chakra quiz?",
+   "toc": "Why this quiz",
+   "def": "This **chakra quiz** tests what you know about the seven energy centers of yoga: their names, their symbols and their history. Ten questions, with a short explanation after each answer.",
+   "p": [
+    "It is not a test of \"blocked\" chakras: no questionnaire can measure the state of a chakra. It is a knowledge test, to learn while playing. Every Monday, ten new questions are drawn from a bank of nearly fifty, the same for everyone: you can compare scores with your friends."
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "h2": "How does the chakra test work?",
+   "toc": "How it works",
+   "howto": true,
+   "steps": [
+    [
+     "Start this week's quiz",
+     "Ten multiple-choice questions, with no time limit."
+    ],
+    [
+     "Answer, then read the explanation",
+     "After each answer, the correct one turns green, with a few words to help you understand."
+    ],
+    [
+     "See your score and rank",
+     "From lotus seed to thousand-petal lotus. The full answer key is right below."
+    ]
+   ],
+   "p2": [
+    "Come back every Monday: the questions change for everyone at the same time. Your last score stays in this browser and nothing is sent anywhere."
+   ]
+  },
+  {
+   "id": "revise",
+   "h2": "Revise before the quiz: the essentials in one table",
+   "toc": "Chakra table",
+   "p": [
+    "Here is the essential, according to today's most common seven-chakra system. The rainbow colors are a modern convention: ancient texts give other colors."
+   ],
+   "table": {
+    "head": [
+     "Chakra",
+     "Where",
+     "Color",
+     "Element",
+     "Mantra",
+     "Petals"
+    ],
+    "rows": [
+     [
+      "Root · Muladhara",
+      "Base of the spine",
+      "Red",
+      "Earth",
+      "LAM",
+      "4"
+     ],
+     [
+      "Sacral · Svadhisthana",
+      "Lower belly",
+      "Orange",
+      "Water",
+      "VAM",
+      "6"
+     ],
+     [
+      "Solar plexus · Manipura",
+      "Upper belly",
+      "Yellow",
+      "Fire",
+      "RAM",
+      "10"
+     ],
+     [
+      "Heart · Anahata",
+      "Center of the chest",
+      "Green",
+      "Air",
+      "YAM",
+      "12"
+     ],
+     [
+      "Throat · Vishuddha",
+      "Throat",
+      "Blue",
+      "Space",
+      "HAM",
+      "16"
+     ],
+     [
+      "Third eye · Ajna",
+      "Between the eyebrows",
+      "Indigo",
+      "Beyond the five",
+      "OM",
+      "2"
+     ],
+     [
+      "Crown · Sahasrara",
+      "Top of the head",
+      "Violet or white",
+      "Beyond the five",
+      "Silence",
+      "1,000"
+     ]
+    ]
+   },
+   "p2": [
+    "To go further, our [chakra meditation](/en/chakra-meditation.html) guide describes each center in detail, and [chakras and energy](/en/blog/chakras-and-energy.html) tells where this map of the body comes from."
+   ]
+  },
+  {
+   "id": "history",
+   "h2": "Where do the chakras come from?",
+   "toc": "History",
+   "p": [
+    "The word chakra is Sanskrit and means \"wheel\". Chakras are described in Indian tantric texts written more than a thousand years ago. Their number varies across traditions: Tibetan Buddhism often speaks of four or five centers.",
+    "The West discovered them in 1919 with The Serpent Power by Arthur Avalon, the pen name of the British author John Woodroffe. The book translates a 16th-century Indian text. The rainbow colors came later, in the 20th century.",
+    "No instrument has ever measured a chakra: it is a symbolic map, not a description of anatomy. It remains a beautiful support for moving your attention through the body, one area at a time."
+   ]
+  },
+  {
+   "id": "ranks",
+   "h2": "The four ranks of the quiz",
+   "toc": "Ranks",
+   "cards": [
+    [
+     "Lotus seed · 0 to 3",
+     "Everything starts here. Read the answer key: next week, you will already know more."
+    ],
+    [
+     "Lotus bud · 4 to 6",
+     "The basics are there. A few Sanskrit names or symbols are missing."
+    ],
+    [
+     "Lotus in bloom · 7 and 8",
+     "You know the chakras well. A little more precision and it is a perfect score."
+    ],
+    [
+     "Thousand-petal lotus · 9 and 10",
+     "An expert score. Challenge your friends with the same set this week."
+    ]
+   ],
+   "essayer": "Take this week's quiz"
+  }
+ ],
+ "app": {
+  "h2": "In the app: meditate with your chakras",
+  "toc": "In the app",
+  "t": "After the quiz, the practice in the MeditaDream app",
+  "bandeau": "Seven chakras, third eye and energy body: {meds} guided meditations",
+  "p": [
+   "Knowing the chakras is good. Feeling them is something else. In the MeditaDream app, guided meditations teach you to rest your attention on each of the seven centers, at your own pace.",
+   "Start by learning to locate the seven chakras, then try the alignment or the journey through the chakras, longer and deeply calming."
+  ],
+  "seances": [
+   "chakra01",
+   "chakra02",
+   "cons02",
+   "corpsc01",
+   "3emeoe04"
+  ],
+  "pourquoi": {
+   "chakra01": "Learn to locate each of the seven centers.",
+   "chakra02": "Align them, from the base of the spine to the top of the head.",
+   "cons02": "A slow, soothing journey through the seven chakras.",
+   "corpsc01": "Notice the subtle sensations of the body, without forcing.",
+   "3emeoe04": "Step through the door of Ajna, the third eye."
+  }
+ },
+ "liens": [
+  "/en/chakra-meditation.html",
+  "/en/blog/chakras-and-energy.html",
+  "/en/blog/how-to-open-heart-chakra.html",
+  "/en/blog/blocked-root-chakra-signs-grounding.html",
+  "/en/blog/third-eye-pineal-gland-intuition.html",
+  "/en/meditations/third-eye-meditation.html",
+  "/en/sessions/chakra-sleep-meditation.html"
+ ],
+ "faq": [
+  [
+   "Does this chakra test tell me if my chakras are blocked?",
+   "No. It is a knowledge quiz, not a diagnosis: no questionnaire or instrument can measure the state of a chakra. It helps you learn their names, symbols and history."
+  ],
+  [
+   "Why do the chakras have rainbow colors?",
+   "It is a modern convention that spread in the West in the 20th century: from red at the base to violet at the top. Ancient Indian texts gave them other colors."
+  ],
+  [
+   "When do the questions change?",
+   "Every Monday. Ten new questions are drawn from a bank of nearly fifty, the same for everyone until Sunday night."
+  ],
+  [
+   "Does every tradition count seven chakras?",
+   "No. Seven in today's most common system, from the base of the spine to the top of the head. Other traditions count fewer: Tibetan Buddhism often speaks of four or five centers."
+  ],
+  [
+   "Is my score saved?",
+   "Only your last result stays in this browser, as a reminder. Nothing is sent, with no account and no cookies."
+  ]
+ ]
+}

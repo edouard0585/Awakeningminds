@@ -1,0 +1,348 @@
+{
+ "slug": "relaxation-musculaire-progressive",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (kp/par-outil.txt). « relaxation pour dormir » appartient à /fr/meditations/meditation-guidee-pour-dormir.html : cité avec un lien, jamais en titre.",
+  "principal": {
+   "mot": "relaxation musculaire progressive",
+   "volume": 2900
+  },
+  "second": {
+   "mot": "méthode jacobson",
+   "volume": 480
+  },
+  "autres": [
+   {
+    "mot": "relaxation progressive",
+    "volume": 2900
+   },
+   {
+    "mot": "technique de relaxation",
+    "volume": 880
+   },
+   {
+    "mot": "relaxation progressive de jacobson",
+    "volume": 480
+   },
+   {
+    "mot": "exercice de relaxation",
+    "volume": 480
+   },
+   {
+    "mot": "jacobson relaxation",
+    "volume": 390
+   },
+   {
+    "mot": "relaxation de jacobson",
+    "volume": 320
+   },
+   {
+    "mot": "détente musculaire",
+    "volume": 170
+   },
+   {
+    "mot": "relaxation musculaire",
+    "volume": 110
+   },
+   {
+    "mot": "relaxation musculaire progressive audio",
+    "volume": 50
+   }
+  ]
+ },
+ "seo": "Relaxation musculaire progressive : méthode Jacobson guidée",
+ "desc": "Relaxation musculaire progressive gratuite et en français : la voix te guide sur 7 zones en 4 minutes. Contracte, relâche, sens la détente. Sans compte.",
+ "h1": "Relaxation musculaire progressive, guidée par la voix",
+ "image_sujet": "Relaxation musculaire progressive",
+ "legende": "Contracte doucement, puis relâche : le corps apprend la différence.",
+ "fil": "Relaxation musculaire progressive",
+ "court": "Relaxation Jacobson",
+ "carte": "Contracte, puis relâche 7 zones du corps avec la voix.",
+ "lead": "Contracte doucement une zone du corps, puis relâche-la. La voix te guide sur sept zones, des pieds au front, selon la **méthode Jacobson**. En français, gratuit et sans compte.",
+ "outil": {
+  "k_repos": "Séance guidée · {d}",
+  "commencer": "Commencer la séance",
+  "reprendre": "Reprendre à {t}",
+  "debut": "Depuis le début",
+  "lecture": "Lecture",
+  "pause": "Pause",
+  "prec": "Chapitre précédent",
+  "suiv": "Chapitre suivant",
+  "recul": "Reculer de 15 secondes",
+  "avance": "Avancer de 15 secondes",
+  "position": "Position dans la séance",
+  "sur": "{a} sur {b}",
+  "chapitre": "Chapitre {n} sur {t}",
+  "chapitres": "Chapitres",
+  "soustitres": "Sous-titres",
+  "ambiance": "Ambiance sous la voix",
+  "sons": {
+   "aucun": "Silence",
+   "pluie": "Pluie",
+   "riviere": "Rivière",
+   "bols": "Bols de cristal",
+   "f432": "432 Hz"
+  },
+  "volume": "Volume de l’ambiance",
+  "charge": "Chargement",
+  "erreur": "Le son ne se charge pas. Vérifie ta connexion.",
+  "reessayer": "Réessayer",
+  "fin_k": "Séance terminée",
+  "encore": "Réécouter",
+  "seances_t": "Pour aller plus loin dans l’app",
+  "stats": "Séances terminées ici : {n}",
+  "dire_lecture": "Lecture",
+  "dire_pause": "Pause",
+  "dire_chap": "Chapitre : {n}",
+  "dire_fin": "Séance terminée",
+  "duree_f": "{m} min {s} s",
+  "fin_p": "Bouge doucement les doigts et les pieds. Ouvre les yeux quand tu le souhaites.",
+  "aria": "Séance guidée de relaxation musculaire progressive",
+  "t_repos": "Sept zones, des pieds au front",
+  "intro": "Installe-toi sur le dos ou dans un fauteuil. Quand la voix le dit, contracte doucement la zone qui s’allume, puis relâche.",
+  "fin_t": "Prends un instant avant de te lever",
+  "partage": "Une relaxation musculaire progressive guidée, gratuite et en français. Quatre minutes pour relâcher tout le corps.",
+  "fin_app": "Dans l’app MeditaDream, des séances plus longues relâchent le corps jusqu’au sommeil. Tu y trouves {meds} méditations guidées. Gratuite, sans publicité ni compte.",
+  "chap": {
+   "installation": "Installation",
+   "souffle": "Le souffle",
+   "pieds": "Les pieds",
+   "jambes": "Les jambes",
+   "ventre": "Ventre et bassin",
+   "mains": "Les mains",
+   "bras": "Bras et épaules",
+   "machoire": "La mâchoire",
+   "front": "Le front",
+   "bilan": "Tout le corps"
+  },
+  "phases": {
+   "repos": "Contracte, puis relâche",
+   "installation": "Installe-toi",
+   "souffle": "Respire",
+   "attention": "Observe",
+   "tension": "Contracte",
+   "maintien": "Maintiens",
+   "relache": "Relâche",
+   "ressens": "Ressens",
+   "bilan": "Savoure",
+   "fin": "Reviens doucement"
+  },
+  "jauge": "Tension",
+  "legere": "légère",
+  "sec": "{n} s"
+ },
+ "sections": [
+  {
+   "id": "definition",
+   "h2": "La relaxation musculaire progressive, c’est quoi ?",
+   "toc": "Définition",
+   "def": "La **relaxation musculaire progressive** consiste à contracter doucement un groupe de muscles, puis à le relâcher. On passe ainsi d’une zone du corps à l’autre.",
+   "p": [
+    "En sentant le contraste entre tension et détente, tu apprends à repérer les crispations inutiles. Puis à les laisser partir.",
+    "C’est une technique de relaxation simple, faite pour le quotidien. Ici, la voix te guide sur sept zones en 4 min 20 s.",
+    "La silhouette s’allume là où tu travailles. Une jauge montre la tension à viser, et les secondes s’affichent."
+   ]
+  },
+  {
+   "id": "mode-d-emploi",
+   "h2": "La méthode Jacobson, étape par étape",
+   "toc": "Mode d’emploi",
+   "howto": true,
+   "steps": [
+    [
+     "Installe-toi",
+     "Sur le dos dans ton lit, ou dans un fauteuil. Lance la séance et ferme les yeux si tu le souhaites."
+    ],
+    [
+     "Contracte doucement",
+     "Quand la voix nomme une zone, serre-la à la moitié de ta force environ. La jauge s’arrête à ce niveau léger."
+    ],
+    [
+     "Maintiens quelques secondes",
+     "Garde la tension pendant que les secondes s’affichent. Respire normalement, sans bloquer ton souffle."
+    ],
+    [
+     "Relâche d’un coup",
+     "Lâche tout quand la voix le dit. Observe la détente qui s’installe : c’est ce contraste qui compte."
+    ]
+   ],
+   "p2": [
+    "Touche une zone de la silhouette pour y aller directement. Si tu t’arrêtes en route, la séance reprend là où tu l’as laissée."
+   ]
+  },
+  {
+   "id": "zones",
+   "h2": "Exercice de relaxation musculaire : les 7 zones",
+   "toc": "Les 7 zones",
+   "p": [
+    "Chaque zone suit le même rythme. Tu contractes et tu maintiens, puis tu relâches. Voici l’ordre de la séance."
+   ],
+   "table": {
+    "head": [
+     "Zone",
+     "La consigne de la voix",
+     "Contraction"
+    ],
+    "rows": [
+     [
+      "Pieds",
+      "Contracte-les très légèrement",
+      "environ 8 s"
+     ],
+     [
+      "Jambes",
+      "Contracte légèrement les mollets et les cuisses",
+      "environ 8 s"
+     ],
+     [
+      "Ventre et bassin",
+      "Contracte très légèrement le ventre et le bassin",
+      "environ 7 s"
+     ],
+     [
+      "Mains",
+      "Ferme légèrement les mains",
+      "environ 7 s"
+     ],
+     [
+      "Bras et épaules",
+      "Contracte légèrement les bras et les épaules",
+      "environ 7 s"
+     ],
+     [
+      "Mâchoire",
+      "Serre très légèrement la mâchoire",
+      "environ 2 s"
+     ],
+     [
+      "Front",
+      "Fronce légèrement le front",
+      "environ 2 s"
+     ]
+    ]
+   },
+   "p2": [
+    "La séance finit par un bilan du corps entier. Tu passes chaque zone en revue, sans rien contracter."
+   ],
+   "essayer": "Commencer par les pieds",
+   "essayer_v": "pieds"
+  },
+  {
+   "id": "origine",
+   "h2": "Jacobson et la relaxation progressive : un peu d’histoire",
+   "toc": "Origine",
+   "p": [
+    "Edmund Jacobson était un médecin et chercheur américain. Dans les années 1920, il remarque qu’un esprit agité va souvent avec des muscles tendus.",
+    "Il publie son livre « Progressive Relaxation » en 1929. Sa méthode d’origine demandait de longues séances, muscle par muscle.",
+    "Des versions plus courtes sont venues ensuite. Elles regroupent les muscles par grandes zones, comme la séance de cette page."
+   ]
+  },
+  {
+   "id": "quand",
+   "h2": "Quand pratiquer la relaxation progressive ?",
+   "toc": "Quand pratiquer",
+   "cards": [
+    [
+     "Le soir, au lit",
+     "C’est une belle [relaxation pour dormir](/fr/meditations/meditation-guidee-pour-dormir.html). Le corps lâche la journée avant le sommeil."
+    ],
+    [
+     "Avant un moment tendu",
+     "Un examen, un rendez-vous ou une prise de parole. Quatre minutes pour relâcher les épaules et la mâchoire."
+    ],
+    [
+     "Après une longue journée",
+     "Quand la nuque et les mains se crispent devant l’écran. Une pause qui remet le corps à zéro."
+    ]
+   ],
+   "p2": [
+    "Le stress revient souvent ? La page [réduire le stress](/fr/objectifs/reduire-le-stress.html) propose d’autres pistes. Tu peux aussi commencer par la [cohérence cardiaque](/fr/exercice-de-respiration-coherence-cardiaque.html)."
+   ]
+  },
+  {
+   "id": "precautions",
+   "h2": "Précautions : en douceur, sans jamais forcer",
+   "toc": "Précautions",
+   "ul": [
+    "**Jamais à fond** : la moitié de ta force suffit. La jauge s’arrête d’ailleurs à ce niveau.",
+    "**Une zone douloureuse ?** Saute-la et contente-toi de la relâcher.",
+    "**Une crampe ?** Relâche aussitôt et étire doucement le muscle."
+   ],
+   "p2": [
+    "Cette séance est un exercice de détente. Elle ne remplace pas l’avis d’un médecin, surtout si une douleur dure."
+   ]
+  },
+  {
+   "id": "contraste",
+   "h2": "Contracter ou simplement observer ?",
+   "toc": "Une autre approche",
+   "p": [
+    "La méthode Jacobson passe par le contraste : tu serres, puis tu relâches. Le [body scan guidé](/fr/outils/body-scan-guide.html) ne contracte rien. Il observe chaque zone telle qu’elle est.",
+    "Les deux se complètent bien. Pour mieux comprendre le second, lis notre article sur le [scan corporel](/fr/blog/scan-corporel-meditation.html).",
+    "D’autres idées t’attendent sur la page [détente du corps](/fr/objectifs/detente-du-corps.html)."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "Dans l’app : des séances complètes pour relâcher le corps",
+  "toc": "Dans l’app",
+  "t": "La détente continue dans l’app MeditaDream",
+  "bandeau": "{meds} méditations guidées, dont des relaxations pour dormir. Gratuite, sans publicité ni compte.",
+  "p": [
+   "Cette relaxation ouvre la séance « Astral · La Corde » de l’app. Après le relâchement, la voix part vers un voyage astral guidé.",
+   "Pour le sommeil, « Voyage du sommeil » relâche le corps zone par zone pendant 27 minutes. Et quand le temps manque, une séance de 3 minutes va à l’essentiel."
+  ],
+  "seances": [
+   "4minut05",
+   "reves02",
+   "corpsc03",
+   "appren01",
+   "cons03"
+  ],
+  "pourquoi": {
+   "4minut05": "Trois minutes pour relâcher les tensions, quand le temps manque.",
+   "reves02": "Le corps se relâche zone par zone, jusqu’au sommeil.",
+   "corpsc03": "Un glissement tout doux vers le sommeil.",
+   "appren01": "Le body scan de l’app : observer sans rien contracter.",
+   "cons03": "La séance entière : cette relaxation, puis un voyage astral (niveau avancé)."
+  }
+ },
+ "liens": [
+  "/fr/outils/body-scan-guide.html",
+  "/fr/objectifs/detente-du-corps.html",
+  "/fr/blog/scan-corporel-meditation.html",
+  "/fr/meditations/meditation-guidee-pour-dormir.html",
+  "/fr/seances/relaxation-5-minutes.html",
+  "/fr/exercice-de-respiration-coherence-cardiaque.html",
+  "/fr/objectifs/reduire-le-stress.html"
+ ],
+ "faq": [
+  [
+   "Combien de temps dure cette relaxation musculaire progressive ?",
+   "La séance dure 4 min 20 s. La méthode d’origine de Jacobson était bien plus longue. Une version courte, pratiquée souvent, est plus facile à garder."
+  ],
+  [
+   "Faut-il contracter fort ?",
+   "Non. Contracte à la moitié de ta force environ, sans douleur. Le but est de sentir le contraste, pas de fatiguer le muscle."
+  ],
+  [
+   "Peut-on faire cet exercice de relaxation au lit ?",
+   "Oui, c’est même l’idéal. Sur le dos, les bras le long du corps. Si le sommeil vient, laisse-le venir."
+  ],
+  [
+   "Quelle différence avec un body scan ?",
+   "La relaxation de Jacobson alterne tension et détente. Le body scan observe le corps sans rien contracter. Tu peux essayer les deux ici, gratuitement."
+  ],
+  [
+   "Est-ce vraiment gratuit ?",
+   "Oui. Pas d’abonnement, pas de publicité, pas de compte. La voix te guide en français, directement dans ton navigateur."
+  ],
+  [
+   "Que faire si une zone fait mal ?",
+   "Saute-la et contente-toi de la relâcher quand la voix le propose. Si une douleur dure, parles-en à un médecin."
+  ],
+  [
+   "Existe-t-il une relaxation musculaire progressive audio plus longue ?",
+   "Dans l’app MeditaDream, « Voyage du sommeil » détend tout le corps en 27 minutes. L’app est gratuite, sans publicité ni compte."
+  ]
+ ]
+}

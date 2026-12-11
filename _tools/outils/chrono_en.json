@@ -1,0 +1,223 @@
+{
+ "slug": "online-stopwatch",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). “silent meditation” belongs to /en/meditation-timer.html: linked from here, never used as a title.",
+  "principal": {"mot": "online stopwatch", "volume": 165000},
+  "second": {"mot": "meditation stopwatch", "volume": 10},
+  "autres": [
+   {"mot": "mindful minutes", "volume": 1600},
+   {"mot": "meditation journal", "volume": 590},
+   {"mot": "full screen stopwatch", "volume": 480},
+   {"mot": "how long should you meditate", "volume": 480},
+   {"mot": "sitting meditation", "volume": 480},
+   {"mot": "how long to meditate", "volume": 390},
+   {"mot": "self guided meditation", "volume": 170},
+   {"mot": "meditation tracker", "volume": 140},
+   {"mot": "unguided meditation", "volume": 70},
+   {"mot": "meditation log", "volume": 30}
+  ]
+ },
+ "seo": "Online Stopwatch: Full Screen, Laps & Meditation Journal",
+ "desc": "Free online stopwatch with full screen mode, laps and a soft interval bell. Made for unguided meditation, with a private meditation journal. No sign-up.",
+ "h1": "Online stopwatch for unguided meditation",
+ "image_sujet": "Sitting meditation",
+ "legende": "Sit down, start the clock and let the silence settle in.",
+ "fil": "Online stopwatch",
+ "court": "Stopwatch",
+ "carte": "A full screen stopwatch with laps and a journal.",
+ "lead": "Start the clock, close your eyes and sit for as long as feels right. This **meditation stopwatch** counts up without ever interrupting you, then logs your session in your journal.",
+ "sections": [
+  {
+   "id": "what-is-it",
+   "h2": "What is a meditation stopwatch?",
+   "toc": "Definition",
+   "def": "A **meditation stopwatch** counts up instead of down. You sit with no set length, in silence and without a guide, then see how much time has passed.",
+   "p": [
+    "It works for everything else too, from workouts to cooking or study sessions. It is free, needs no sign-up and runs on any phone or computer."
+   ]
+  },
+  {
+   "id": "how-to",
+   "h2": "How to use this online stopwatch",
+   "toc": "How to use it",
+   "howto": true,
+   "steps": [
+    ["Start", "Tap Start or press the space bar. The gold ring makes one full turn every minute."],
+    ["Record laps", "Lap, or the L key, saves a split time along with the difference from the previous lap."],
+    ["Add a bell if you like", "A singing bowl or a gong can ring at a set interval, so you know where you are without opening your eyes."],
+    ["Finish your session", "Tap Finish: the length goes into your meditation journal, on this device."]
+   ],
+   "p2": [
+    "On most phones, the screen stays on while the stopwatch runs. You can even close the tab: when you come back, it will have kept counting."
+   ]
+  },
+  {
+   "id": "full-screen",
+   "h2": "Full screen stopwatch with laps and a soft bell",
+   "toc": "Full screen and laps",
+   "p": [
+    "Full screen mode enlarges the dial: handy on a desk, at the gym or in the kitchen. On iPhone, the stopwatch fills the whole browser window."
+   ],
+   "ul": [
+    "**Workouts**: one lap per set or per mile, with the gap between laps.",
+    "**Cooking**: a clock that keeps running while you do something else.",
+    "**Studying**: timed blocks of work, with a bell every 15 minutes."
+   ],
+   "p2": [
+    "The tab title shows the time, so you can keep an eye on it while working in another tab."
+   ]
+  },
+  {
+   "id": "sitting-meditation",
+   "h2": "Sitting meditation without a guide: where to start",
+   "toc": "Sitting meditation",
+   "p": [
+    "Self-guided meditation needs no voice and no music. Sit down, rest your attention on your breath, and come back to it each time your mind wanders.",
+    "Find a steady posture, on a chair, a cushion or a bench. Our guide to [meditation postures](/en/blog/meditation-posture-4-positions.html) will help you find yours."
+   ],
+   "p2": [
+    "Thoughts will come, and that is normal. Learn [how to deal with thoughts in meditation](/en/blog/how-to-deal-with-thoughts-in-meditation.html). If you prefer a set length with a closing gong, our [silent meditation timer](/en/meditation-timer.html) is made for that."
+   ],
+   "essayer": "Start the stopwatch",
+   "essayer_v": "go"
+  },
+  {
+   "id": "how-long",
+   "h2": "How long should you meditate? Start with 5 minutes",
+   "toc": "How long",
+   "p": [
+    "With a stopwatch, you do not pick a length before you start: you stop when the session feels complete. The time on the dial becomes a landmark, not a target.",
+    "Start with 5 minutes. When that feels easy, add a minute or two each week."
+   ],
+   "p2": [
+    "Prefer a fixed length? Use our [meditation timer](/en/tools/meditation-timer-online.html). To get going, try a [5-minute meditation](/en/blog/5-minute-meditation.html) and read how to build a [daily meditation habit](/en/blog/daily-meditation-habit.html)."
+   ]
+  },
+  {
+   "id": "meditation-journal",
+   "h2": "A private meditation journal and tracker",
+   "toc": "Meditation journal",
+   "p": [
+    "Every session over one minute goes into your journal: date, time and length. The bars show your last 7 days and their total of mindful minutes.",
+    "Everything stays in your browser, with no account. You can delete one session, or the whole log, at any time."
+   ],
+   "p2": [
+    "Watching the minutes add up is a great motivator. In the app, your meditation minutes even help your [dragon companion](/en/meditation-dragon-companion.html) grow. To record your dreams as well, see the [dream journal app](/en/dream-journal-app.html)."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "In the app: your practice saved, your dragon growing",
+  "toc": "In the app",
+  "t": "Keep practicing in the MeditaDream app",
+  "bandeau": "Session history, a dragon companion and {meds} guided meditations. No ads, no account, no subscription.",
+  "p": [
+   "The MeditaDream app keeps track of your practice too. Every guided meditation you finish goes into your history, with its date and length.",
+   "Your dragon companion counts your minutes and grows with you.",
+   "Would a voice help you learn to sit in silence? These sessions are made for that."
+  ],
+  "seances": ["learnFirstSilence", "appren08", "appren05", "tradi02", "appren01"],
+  "pourquoi": {
+   "learnFirstSilence": "Five minutes to get comfortable with silence.",
+   "appren08": "Understand attention, then practice it.",
+   "appren05": "Watch your thoughts go by without following them.",
+   "tradi02": "Shamatha, for clear and steady attention.",
+   "appren01": "A body scan to settle into your body."
+  }
+ },
+ "liens": [
+  "/en/tools/meditation-timer-online.html",
+  "/en/tools/white-noise-nature-sounds.html",
+  "/en/meditation-timer.html",
+  "/en/blog/5-minute-meditation.html",
+  "/en/blog/daily-meditation-habit.html",
+  "/en/blog/how-to-start-meditating-beginners-guide.html",
+  "/en/meditation-dragon-companion.html"
+ ],
+ "faq": [
+  ["Is this online stopwatch free?", "Yes, completely. No sign-up, no ads and nothing to install. It works on phones, tablets and computers."],
+  ["How do I make the stopwatch full screen?", "Tap the button at the top right of the dial, or press F on a computer. The same button, or the Esc key, takes you back to the page."],
+  ["Does it keep running if I switch tabs?", "Yes. It counts from the moment you started, so you can switch tabs, lock your screen or close the page and the time stays accurate."],
+  ["What is the bell for?", "It rings every minute, or every 5, 10 or 15 minutes. During meditation, it tells you where you are without opening your eyes. On a phone, keep the screen on to hear it."],
+  ["Where are my sessions stored?", "In your browser, on this device. Nothing is sent anywhere. If you clear this site’s data, the journal is cleared too."],
+  ["What are the keyboard shortcuts?", "Space to start or pause, L for a lap, R to reset while paused, F for full screen."]
+ ],
+ "outil": {
+  "aria": "Online stopwatch",
+  "sep": ".",
+  "etat_pret": "Ready",
+  "etat_cours": "Running",
+  "etat_pause": "Paused",
+  "demarrer": "Start",
+  "pauser": "Pause",
+  "reprendre": "Resume",
+  "tour": "Lap",
+  "zero": "Reset",
+  "zero_a": "Reset to zero",
+  "terminer": "Finish",
+  "tour_n": "Lap {n}",
+  "rapide": "fastest",
+  "lent": "slowest",
+  "plein": "Full screen",
+  "quitter_plein": "Exit full screen",
+  "tours_t": "Laps",
+  "col_tour": "Lap",
+  "col_temps": "Lap time",
+  "col_total": "Total",
+  "k_espace": "Space",
+  "k_play": "start or pause",
+  "k_tour": "lap",
+  "k_zero": "reset",
+  "k_plein": "full screen",
+  "cloche": "Ring a bell every",
+  "cloches": {"0": "Never", "1": "1 min", "5": "5 min", "10": "10 min", "15": "15 min"},
+  "son": "Bell sound",
+  "sons": {"bol": "Singing bowl", "gong": "Gong"},
+  "noter": "Log my sessions in the journal",
+  "j_t": "Your meditation journal",
+  "j_semaine": "Your last 7 days",
+  "j_vide": "Sessions longer than one minute will appear here, with their date and length.",
+  "j_total": "{t} over {n} sessions in 7 days",
+  "j_total1": "{t} over 1 session in 7 days",
+  "j_rien7": "No sessions in the last 7 days",
+  "j_jour": "{j}: {t}",
+  "j_tout": "Show all",
+  "j_moins": "Show less",
+  "j_suppr": "Delete this session",
+  "j_effacer": "Clear the journal",
+  "j_confirme": "Clear everything? Deleted sessions cannot be restored.",
+  "j_oui": "Yes, clear it",
+  "j_non": "Cancel",
+  "j_efface": "Journal cleared",
+  "prive": "Your journal stays in this browser. Nothing is sent.",
+  "d_s": "{s} sec",
+  "d_m": "{m} min {s} sec",
+  "d_m0": "{m} min",
+  "d_h": "{h} h {m} min",
+  "fin_k": "Session complete",
+  "fin_t": "This quiet time was all yours.",
+  "fin_note": "Saved to your journal",
+  "fin_court": "Under one minute: not saved",
+  "fin_pas": "Not saved to the journal",
+  "fin_noter": "Save to the journal",
+  "fin_tours": "{n} laps",
+  "fin_tours1": "1 lap",
+  "fin_semaine": "Last 7 days: {t}",
+  "nouvelle": "New session",
+  "partager": "Share",
+  "fermer": "Close",
+  "partage_t": "I just meditated in silence for {t} with this free online stopwatch.",
+  "fin_seances": "To go further, a guided meditation:",
+  "fin_pq": {
+   "learnFirstSilence": "Five minutes to get comfortable with silence.",
+   "appren08": "Understand attention, then practice it.",
+   "appren05": "Watch your thoughts go by without following them.",
+   "tradi02": "Shamatha, for clear and steady attention."
+  },
+  "fin_app": "The MeditaDream app keeps track of your practice too. Every guided meditation you finish goes into your history, with its date and length. Your dragon companion counts your minutes and grows with you.",
+  "dire_debut": "Stopwatch started",
+  "dire_pause": "Paused at {t}",
+  "dire_tour": "Lap {n}: {t}",
+  "dire_zero": "Reset to zero"
+ }
+}

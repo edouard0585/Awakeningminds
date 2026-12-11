@@ -48,6 +48,12 @@ def cibles(lang):
         d = json.load(open(os.path.join(ROOT, '_tools', 'liens_cles.json'), encoding='utf-8')).get(lang, [])
     except Exception:
         return []
+    try:   # 09-12 : mots des outils gratuits (fichier à part : la carte des mots-clés réécrit liens_cles.json sans les connaître)
+        pris = {m.lower() for m, _ in d}
+        d = d + [x for x in json.load(open(os.path.join(ROOT, '_tools', 'liens_cles_outils.json'), encoding='utf-8')).get(lang, [])
+                 if x[0].lower() not in pris]
+    except Exception:
+        pass
     out = []
     for mot, url in d:
         if len(mot.split()) < 2 or not os.path.exists(_fichier(url)): continue
@@ -62,7 +68,9 @@ def _deja(url, hrefs):
 
 
 EXCLUS = ('ap-prat', 'afaq', 'crumbs', 'ap-list', 'ob-med', 'ob-feat', 'ap-ob', 'ap-links', 'ap-blog', 'pl-blog', 'pl-app',
-          'ob-tl', 'ob-road', 'objs', 'mnu', 'mdb', 'ap-shot', 'ob-hub', 'ob-others', 'ap-sons', 'cta')
+          'ob-tl', 'ob-road', 'objs', 'mnu', 'mdb', 'ap-shot', 'ob-hub', 'ob-others', 'ap-sons', 'cta',
+          'data-otx')   # 08-12 : panneaux « Outils gratuits » (_tools/outils.py), hors texte de l'article
+PANNEAUX = re.compile(r'<(aside|nav)\b[^>]*\bdata-otx\b[^>]*>.*?</\1>', re.S)
 
 
 def _internes(parts):
@@ -95,7 +103,7 @@ def lier(page, lang, url_page, cib):
     j = page.find('<section class="afaq">', i)
     j = page.find('</article>', i) if j < 0 else j
     corps = AUTO.sub(r'\1', page[i:j])
-    hrefs = [h for h in re.findall(r'href="([^"]+)"', corps) if not h.endswith('#extrait')]   # 29-11 : le renvoi d'un extrait (« texte de l'extrait : … ») n'empêche pas le lien du mot-clé
+    hrefs = [h for h in re.findall(r'href="([^"]+)"', PANNEAUX.sub('', corps)) if not h.endswith('#extrait')]   # 08-12 : un outil du panneau peut aussi être lié dans le texte   # 29-11 : le renvoi d'un extrait (« texte de l'extrait : … ») n'empêche pas le lien du mot-clé
     parts = TAG.split(corps)
     maxi = MAX_LONG if len(re.sub(r'<[^>]+>', ' ', corps).split()) >= 1200 else MAX
     if '/blog/' in url_page:   # 07-12 : jamais plus de TOTAL_BLOG liens internes dans le texte d'un article

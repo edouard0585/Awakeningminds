@@ -733,6 +733,11 @@ def _write(path, html_):
     """Écrit la page et met sa date de mise à jour à aujourd'hui seulement si son contenu a changé."""
     import hashlib
     from datetime import date
+    try:   # 08-12 : panneau « Outils gratuits » sur les pages du site (outils choisis d'après le sujet de la page)
+        import outils
+        html_ = outils.injecte(path, html_)
+    except Exception:
+        pass
     open(f'{ROOT}{path}', 'w', encoding='utf-8').write(html_)
     key = path[:-len('index.html')] if path.endswith('index.html') else path
     hsh = hashlib.sha1(html_.encode('utf-8')).hexdigest()[:16]

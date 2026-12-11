@@ -1,0 +1,352 @@
+{
+ "slug": "inhala-exhala",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « respiración consciente », « respiración cuadrada », « respiración 4 7 8 », « respiración abdominal » y « ejercicios de respiración para la ansiedad » pertenecen a artículos del blog: esta página les enlaza y busca la inmersión (una esfera que respira contigo).",
+  "principal": {
+   "mot": "inhala exhala",
+   "volume": 2400
+  },
+  "second": {
+   "mot": "respiración profunda",
+   "volume": 2900
+  },
+  "autres": [
+   {
+    "mot": "respiración para relajarse",
+    "volume": 880
+   },
+   {
+    "mot": "ejercicios de respiración para relajarse",
+    "volume": 720
+   },
+   {
+    "mot": "respiración para calmar la ansiedad",
+    "volume": 720
+   },
+   {
+    "mot": "respiración guiada",
+    "volume": 390
+   },
+   {
+    "mot": "respiración lenta",
+    "volume": 390
+   },
+   {
+    "mot": "respiración relajante",
+    "volume": 260
+   },
+   {
+    "mot": "respiración rítmica",
+    "volume": 140
+   },
+   {
+    "mot": "círculo de respiración",
+    "volume": 0
+   }
+  ]
+ },
+ "seo": "Inhala exhala: esfera de respiración profunda en español",
+ "desc": "Inhala cuando la esfera crece y exhala cuando se vacía. Respiración profunda guiada por una voz en español, a pantalla completa. Gratis y sin registro.",
+ "h1": "Inhala, exhala: la esfera que respira contigo",
+ "image_sujet": "Inhala exhala",
+ "legende": "Tu respiración sube como una espiral y luego baja muy despacio.",
+ "fil": "Inhala exhala",
+ "court": "Esfera de respiración",
+ "carte": "Una esfera de luz que respira contigo, con voz en español.",
+ "lead": "Inhala cuando la esfera crece y exhala cuando se vacía. Cierra los ojos si quieres: una voz en español te guía. Una **respiración profunda**, sin contar nada.",
+ "outil": {
+  "aria": "Esfera de respiración",
+  "repos": "Inhala, exhala",
+  "commencer": "Empezar",
+  "reprendre": "Seguir",
+  "pauser": "Pausa",
+  "arreter": "Parar",
+  "en_pause": "En pausa",
+  "rythme": "Ritmo",
+  "duree": "Duración",
+  "guide": "Guía sonora",
+  "theme": "Colores",
+  "rythmes": {
+   "detente": "Relajación",
+   "apaisement": "Calma",
+   "equilibre": "Equilibrio",
+   "sommeil": "Sueño",
+   "carre": "Cuadrado",
+   "libre": "Libre"
+  },
+  "a_toi": "a tu ritmo",
+  "phases": {
+   "inspire": "Inspira",
+   "retiens": "Mantén",
+   "expire": "Exhala",
+   "pause": "Pausa"
+  },
+  "phases_libre": {
+   "inspire": "Inspira",
+   "retiens": "Mantén",
+   "expire": "Exhala",
+   "pause": "Pausa"
+  },
+  "secondes": "segundos",
+  "moins": "{t}: un segundo menos",
+  "plus": "{t}: un segundo más",
+  "min": "min",
+  "sans_fin": "Sin fin",
+  "guides": {
+   "voix": "Voz",
+   "note": "Nota suave",
+   "aucun": "Silencio"
+  },
+  "themes": {
+   "ocean": "Océano",
+   "aurore": "Aurora",
+   "or": "Oro",
+   "nuit": "Noche"
+  },
+  "plein": "Pantalla completa",
+  "quitter": "Salir de pantalla completa",
+  "reste": "Quedan {t}",
+  "ecoule": "Tiempo: {t}",
+  "resp1": "{n} respiración",
+  "respn": "{n} respiraciones",
+  "fin_k": "Sesión terminada",
+  "fin_t1": "Una respiración profunda, solo para ti.",
+  "fin_tn": "{n} respiraciones profundas, solo para ti.",
+  "stats_min": "{n} min",
+  "stats_rythme": "Ritmo {r}",
+  "stats_ici": "Sesiones aquí: {n}",
+  "fin_p": "Quédate un momento sin hacer nada. Deja que tu respiración recupere su propio ritmo.",
+  "encore": "Respirar otra vez",
+  "partage": "Acabo de respirar con esta esfera de luz. Inhala, exhala: es gratis y sienta muy bien.",
+  "fin_seances": "Para seguir en la app",
+  "pourquoi_fin": {
+   "corps04": "Una respiración luminosa que recorre todo el cuerpo.",
+   "appren02": "Hacer de la respiración un punto de encuentro.",
+   "4minut05": "Soltar el cuerpo en pocos minutos.",
+   "corps07": "Cuando sube la ansiedad, volver al momento presente.",
+   "4minut04": "Cuando todo va demasiado rápido, recuperar el aliento.",
+   "corps01": "Sentir la respiración mucho más allá de los pulmones.",
+   "corpsc03": "Soltar todo esfuerzo y dejar que llegue el sueño.",
+   "reves02": "Deslizarte hacia el sueño sin retener nada."
+  },
+  "fin_app": "En la app MeditaDream, el temporizador tiene un «gong alterno»: un gong para inhalar y otro para exhalar. Respiras con los ojos cerrados, con {meds} meditaciones guiadas al lado. Gratis, sin publicidad ni cuenta.",
+  "dire_debut": "La sesión empieza. Primero vacía los pulmones.",
+  "dire_fin": "La sesión ha terminado.",
+  "dire_pause": "Sesión en pausa."
+ },
+ "sections": [
+  {
+   "id": "respiracion-profunda",
+   "h2": "¿Qué es la respiración profunda?",
+   "toc": "Qué es",
+   "def": "La **respiración profunda** es una forma de respirar lenta y amplia. Inhalas por la nariz y dejas que el vientre se infle. Luego exhalas sin forzar, un poco más largo.",
+   "p": [
+    "Inhala, exhala: el gesto es tan sencillo que lo olvidamos. Hacerlo más lento unos minutos suele ayudar a calmar la mente.",
+    "Esta esfera marca el ritmo. Crece cuando inhalas y se vacía cuando exhalas. Ya no tienes que contar."
+   ]
+  },
+  {
+   "id": "como-usarla",
+   "h2": "Cómo inhalar y exhalar con la esfera",
+   "toc": "Cómo usarla",
+   "howto": true,
+   "steps": [
+    [
+     "Elige un ritmo",
+     "Calma (4-6) es un buen punto de partida. El ritmo libre ajusta cada tiempo al segundo."
+    ],
+    [
+     "Elige la duración y la guía",
+     "De 1 a 10 minutos, o sin fin. La voz te dice cuándo inhalar, retener y exhalar."
+    ],
+    [
+     "Pulsa Empezar",
+     "Primero vacía los pulmones. Luego inhala cuando la esfera crece y exhala cuando se vacía."
+    ],
+    [
+     "Pasa a pantalla completa",
+     "Toca el botón de abajo de la esfera. La pantalla sigue encendida en la mayoría de los móviles."
+    ]
+   ],
+   "p2": [
+    "El anillo alrededor de la esfera muestra todo el ciclo. Un punto de luz avanza por él para indicarte dónde estás.",
+    "Tus ajustes se quedan en este navegador. La próxima vez, solo tienes que pulsar Empezar."
+   ]
+  },
+  {
+   "id": "respiracion-ritmica",
+   "h2": "¿Qué ritmo de respiración elegir?",
+   "toc": "Qué ritmo elegir",
+   "p": [
+    "Cada ritmo se lee en segundos. «4-6» quiere decir: inhala durante 4 segundos y luego exhala durante 6 segundos."
+   ],
+   "table": {
+    "head": [
+     "Ritmo",
+     "Los tiempos",
+     "Para qué sirve"
+    ],
+    "rows": [
+     [
+      "Relajación",
+      "Inhala 4 s, exhala 4 s",
+      "Una respiración rítmica muy sencilla para empezar"
+     ],
+     [
+      "Calma",
+      "Inhala 4 s, exhala 6 s",
+      "La exhalación más larga invita a la calma"
+     ],
+     [
+      "Equilibrio",
+      "Inhala 5 s, exhala 5 s",
+      "Seis respiraciones por minuto, el ritmo de la coherencia cardíaca"
+     ],
+     [
+      "Sueño",
+      "Inhala 4 s, retén 7 s, exhala 8 s",
+      "El ritmo 4-7-8, para desacelerar por la noche"
+     ],
+     [
+      "Cuadrado",
+      "4 s en cada tiempo",
+      "Cuatro tiempos iguales, como los lados de un cuadrado"
+     ],
+     [
+      "Libre",
+      "Cada tiempo al segundo",
+      "Tu propio ritmo, el que te sienta bien"
+     ]
+    ]
+   },
+   "p2": [
+    "Nuestra guía de [ejercicios de respiración para la ansiedad](/es/blog/ejercicios-de-respiracion-para-calmarse.html) explica paso a paso la respiración cuadrada y la 4-7-8. Si retener el aire te molesta, pasa al ritmo libre y acórtalo."
+   ],
+   "essayer": "Probar el ritmo 4-7-8 de la noche",
+   "essayer_v": "478"
+  },
+  {
+   "id": "respiracion-para-relajarse",
+   "h2": "Respiración para relajarse: por qué exhalar más largo",
+   "toc": "Exhalar más largo",
+   "p": [
+    "Cada vez que inhalas, tu corazón se acelera un poquito. Cada vez que exhalas, se frena. Es un movimiento natural del cuerpo.",
+    "Alargar la exhalación da más tiempo a ese frenado natural. Por eso tantas respiraciones relajantes alargan la salida del aire.",
+    "Una respiración lenta también te ayuda a notar lo que sientes. Los pensamientos suelen girar un poco más despacio."
+   ],
+   "p2": [
+    "Esta esfera te ayuda a hacer una pausa y no sustituye un consejo médico. Si el estrés dura o te preocupa, habla con un médico."
+   ],
+   "essayer": "Respirar 3 minutos en 4-6",
+   "essayer_v": "46"
+  },
+  {
+   "id": "respiracion-lenta",
+   "h2": "Respiración lenta: por la nariz y con el vientre",
+   "toc": "Respirar bien",
+   "p": [
+    "Una respiración profunda nace en el vientre. El músculo que trabaja es el diafragma, justo debajo de los pulmones."
+   ],
+   "ul": [
+    "**Inhala por la nariz**: filtra, calienta y humedece el aire.",
+    "**Deja que el vientre se infle**: los hombros se quedan bajos y sueltos.",
+    "**Exhala sin forzar**: por la nariz o con la boca entreabierta, como un largo suspiro."
+   ],
+   "p2": [
+    "Pon una mano sobre el vientre para sentir el movimiento. Sube cuando inhalas y baja cuando exhalas.",
+    "Para ir más lejos, descubre la [respiración abdominal y otras técnicas](/es/blog/tecnicas-de-respiracion-para-meditar.html)."
+   ]
+  },
+  {
+   "id": "esfera-o-ejercicio",
+   "h2": "¿Esfera o ejercicio guiado: qué elegir?",
+   "toc": "Esfera o ejercicio",
+   "p": [
+    "La esfera está hecha para dejarte llevar. La pantalla completa, la voz y los colores te ayudan a desconectar unos minutos.",
+    "¿Quieres aprender la coherencia cardíaca paso a paso? Nuestros [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html) explican cada técnica."
+   ],
+   "cards": [
+    [
+     "Antes de dormir",
+     "Colores Noche, ritmo Sueño y voz. Deja el móvil a un lado y escucha."
+    ],
+    [
+     "En el trabajo",
+     "Colores Océano, ritmo Relajación y 3 minutos. Elige Silencio si hay gente alrededor."
+    ],
+    [
+     "Para meditar",
+     "Respira 3 minutos y luego pon el [temporizador con gong](/es/herramientas/temporizador-online.html). Quédate en silencio."
+    ]
+   ],
+   "p2": [
+    "Después de la esfera, prueba esta [meditación guiada con la respiración](/es/sesiones/meditacion-de-respiracion-consciente.html). Observas tu respiración sin dirigirla."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "En la app: respirar al son del gong alterno",
+  "toc": "En la app",
+  "t": "Respira con la app MeditaDream",
+  "bandeau": "Gong alterno para respirar, {meds} meditaciones guiadas y decenas de sonidos. Gratis, sin publicidad ni cuenta.",
+  "p": [
+   "En la app MeditaDream, el temporizador ofrece un «gong alterno». Un gong suena para inhalar y otro para exhalar.",
+   "Tú eliges los segundos de cada uno. Así puedes respirar con los ojos cerrados, sin mirar la pantalla.",
+   "¿Quieres una voz que te acompañe más tiempo? Estas sesiones guiadas parten todas de la respiración."
+  ],
+  "seances": [
+   "corps04",
+   "appren02",
+   "corps01",
+   "corps07",
+   "corpsc03"
+  ],
+  "pourquoi": {
+   "corps04": "La respiración y la luz bajan juntas por el cuerpo.",
+   "appren02": "Volver a la respiración cada vez que la atención se aleja.",
+   "corps01": "Sentir la respiración mucho más allá de los pulmones.",
+   "corps07": "Cuando sube la ansiedad, sentir de nuevo los pies en el suelo.",
+   "corpsc03": "Soltar poco a poco todo esfuerzo y dejar que llegue el sueño."
+  }
+ },
+ "liens": [
+  "/es/ejercicios-de-respiracion-guiados.html",
+  "/es/blog/ejercicios-de-respiracion-para-calmarse.html",
+  "/es/blog/tecnicas-de-respiracion-para-meditar.html",
+  "/es/sesiones/meditacion-de-respiracion-consciente.html",
+  "/es/herramientas/temporizador-online.html",
+  "/es/objetivos/calmar-la-ansiedad.html",
+  "/es/objetivos/dormir-mejor.html",
+  "/es/herramientas/mandala-animado.html"
+ ],
+ "faq": [
+  [
+   "¿Cómo inhalar y exhalar correctamente?",
+   "Inhala por la nariz y deja que el vientre se infle. Luego exhala despacio, sin forzar. Mantén los hombros bajos y la mandíbula suelta."
+  ],
+  [
+   "¿Cuánto tiempo hay que respirar así?",
+   "Tres minutos ya son una pausa de verdad. Puedes llegar a 10 minutos, o elegir «Sin fin» y parar cuando quieras."
+  ],
+  [
+   "Siento un pequeño mareo, ¿es normal?",
+   "Puede pasar si respiras con demasiada fuerza o demasiado rápido. Vuelve a una respiración normal y elige un ritmo más suave, como Relajación. Si la molestia sigue, para el ejercicio."
+  ],
+  [
+   "¿Hay que retener el aire?",
+   "No, no es obligatorio. Los ritmos Relajación, Calma y Equilibrio no tienen retención. En el ritmo libre, pon la retención en 0 si te molesta."
+  ],
+  [
+   "¿Sirve la esfera para dormir?",
+   "Sí. Elige los colores Noche y el ritmo Sueño, y baja el brillo. También puedes cerrar los ojos y seguir solo la voz."
+  ],
+  [
+   "¿La voz habla en español?",
+   "Sí. Dice «Inspira», «Mantén» y «Exhala» con una voz tranquila en español. Si lo prefieres, elige una nota suave o el silencio."
+  ],
+  [
+   "¿La esfera es gratis?",
+   "Sí, totalmente. Sin registro, sin publicidad y nada que instalar. Tus ajustes se quedan en este navegador."
+  ]
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "slug": "body-scan-guiado",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (kp/par-outil.txt). «escaneo corporal» y «body scan» pertenecen a /es/blog/escaneo-corporal-meditacion.html: enlazados, nunca en un título ni en un H2.",
+  "principal": {
+   "mot": "body scan guiado",
+   "volume": 0
+  },
+  "second": {
+   "mot": "escaneo corporal guiado",
+   "volume": 10
+  },
+  "autres": [
+   {
+    "mot": "body scan mindfulness",
+    "volume": 1000
+   },
+   {
+    "mot": "exploración corporal",
+    "volume": 50
+   },
+   {
+    "mot": "meditación de escaneo corporal",
+    "volume": 50
+   },
+   {
+    "mot": "meditación body scan",
+    "volume": 30
+   },
+   {
+    "mot": "body scan para dormir",
+    "volume": 20
+   },
+   {
+    "mot": "body scan audio",
+    "volume": 20
+   }
+  ]
+ },
+ "seo": "Body scan guiado en español: 20 minutos, gratis y sin cuenta",
+ "desc": "Un body scan guiado en español y gratis: 20 minutos para recorrer tu cuerpo de la cabeza a los pies. La voz te guía y una luz sigue tu atención.",
+ "h1": "Body scan guiado en español, de la cabeza a los pies",
+ "image_sujet": "Body scan guiado",
+ "legende": "Una pequeña lámpara de atención recorre el cuerpo sin juzgar nada.",
+ "fil": "Body scan guiado",
+ "court": "Body scan guiado",
+ "carte": "Un body scan de 20 minutos, guiado por la voz y la luz.",
+ "lead": "Recorre tu cuerpo zona por zona, de la cabeza a los pies. Este **escaneo corporal guiado** dura 20 minutos, en español. Una luz sigue la voz sobre la silueta, gratis y sin cuenta.",
+ "outil": {
+  "k_repos": "Sesión guiada · {d}",
+  "commencer": "Empezar la sesión",
+  "reprendre": "Seguir en {t}",
+  "debut": "Desde el principio",
+  "lecture": "Reproducir",
+  "pause": "Pausa",
+  "prec": "Capítulo anterior",
+  "suiv": "Capítulo siguiente",
+  "recul": "Retroceder 15 segundos",
+  "avance": "Avanzar 15 segundos",
+  "position": "Posición en la sesión",
+  "sur": "{a} de {b}",
+  "chapitre": "Capítulo {n} de {t}",
+  "chapitres": "Capítulos",
+  "soustitres": "Subtítulos",
+  "ambiance": "Sonido de fondo",
+  "sons": {
+   "aucun": "Silencio",
+   "pluie": "Lluvia",
+   "riviere": "Río",
+   "bols": "Cuencos de cristal",
+   "f432": "432 Hz"
+  },
+  "volume": "Volumen del fondo",
+  "charge": "Cargando",
+  "erreur": "El audio no carga. Revisa tu conexión.",
+  "reessayer": "Reintentar",
+  "fin_k": "Sesión terminada",
+  "encore": "Escuchar otra vez",
+  "seances_t": "Para ir más lejos en la app",
+  "stats": "Sesiones terminadas aquí: {n}",
+  "dire_lecture": "Reproduciendo",
+  "dire_pause": "En pausa",
+  "dire_chap": "Capítulo: {n}",
+  "dire_fin": "Sesión terminada",
+  "duree_f": "{m} min {s} s",
+  "fin_p": "Mueve con suavidad los dedos de las manos y de los pies. Abre los ojos cuando quieras.",
+  "aria": "Body scan guiado, sesión de audio",
+  "t_repos": "De la cabeza a los pies",
+  "intro": "Acuéstate boca arriba o siéntate en una silla. La voz te guía y una luz sigue tu atención sobre la silueta.",
+  "fin_t": "Quédate un momento con esta sensación del cuerpo",
+  "partage": "Un body scan guiado en español y gratis. Veinte minutos para recorrer el cuerpo con la voz.",
+  "fin_app": "En la app MeditaDream, otras sesiones exploran el cuerpo y la respiración. Encontrarás {meds} meditaciones guiadas. Gratis, sin anuncios ni cuenta.",
+  "chap": {
+   "installation": "Preparación",
+   "appuis": "Los apoyos",
+   "tete": "Cabeza y rostro",
+   "cou": "Garganta y hombros",
+   "bras": "Brazos y manos",
+   "poitrine": "Pecho y espalda",
+   "ventre": "Vientre y pelvis",
+   "jambes": "Piernas y pies",
+   "entier": "Todo el cuerpo",
+   "retour": "El regreso"
+  },
+  "zones": {
+   "corps": "Todo el cuerpo",
+   "appuis": "Los apoyos",
+   "crane": "El cráneo",
+   "front": "La frente",
+   "visage": "El rostro",
+   "yeux": "Los ojos",
+   "gorge": "La garganta",
+   "epaules": "Los hombros",
+   "brasG": "Brazo izquierdo",
+   "mainG": "Mano izquierda",
+   "brasD": "Brazo derecho",
+   "mainD": "Mano derecha",
+   "poitrine": "El pecho",
+   "dos": "La espalda",
+   "ventre": "El vientre",
+   "bassin": "La pelvis",
+   "jambeG": "Pierna izquierda",
+   "piedG": "Pie izquierdo",
+   "jambeD": "Pierna derecha",
+   "piedD": "Pie derecho",
+   "pieds": "Los dos pies",
+   "jambes": "Las piernas",
+   "mains": "Las manos",
+   "bras": "Los brazos",
+   "torse": "El torso",
+   "tete": "La cabeza"
+  }
+ },
+ "sections": [
+  {
+   "id": "que-es",
+   "h2": "¿Qué es un body scan guiado?",
+   "toc": "Qué es",
+   "def": "Un **body scan guiado** consiste en llevar la atención a cada parte del cuerpo, una tras otra. Observas lo que hay, sin cambiar nada.",
+   "p": [
+    "También se llama exploración corporal. No se trata de relajarse a toda costa. Solo miras, como quien explora un mapa.",
+    "¿Empiezas a meditar? Es una de las mejores [meditaciones para principiantes](/es/meditaciones/meditacion-para-principiantes.html).",
+    "¿Prefieres soltar tensiones por contraste? Prueba la [relajación muscular progresiva](/es/herramientas/relajacion-muscular-progresiva.html)."
+   ]
+  },
+  {
+   "id": "paso-a-paso",
+   "h2": "Cómo seguir este escaneo corporal guiado",
+   "toc": "Paso a paso",
+   "howto": true,
+   "steps": [
+    [
+     "Acomódate",
+     "Boca arriba o en una silla, en un lugar tranquilo. Usa auriculares si puedes."
+    ],
+    [
+     "Empieza la sesión",
+     "La voz te guía durante 20 minutos. Una pequeña lámpara de luz se desliza por la silueta mientras avanza."
+    ],
+    [
+     "Sigue la lámpara",
+     "Lleva tu atención adonde ella se posa. Las zonas recorridas quedan iluminadas, como un mapa que se dibuja."
+    ],
+    [
+     "Vuelve despacio",
+     "Cerca del final, la voz reúne todo el cuerpo. Una ola de luz sube entonces de los pies a la cabeza."
+    ]
+   ],
+   "p2": [
+    "Toca una zona de la silueta para ir directo a ella. Si te detienes a mitad, la sesión sigue donde la dejaste."
+   ]
+  },
+  {
+   "id": "recorrido",
+   "h2": "El recorrido de la sesión, capítulo por capítulo",
+   "toc": "El recorrido",
+   "p": [
+    "La sesión va de la cabeza a los pies, primero el lado izquierdo y luego el derecho. Después reúne todo el cuerpo."
+   ],
+   "table": {
+    "head": [
+     "Capítulo",
+     "Lo que exploras",
+     "Empieza en"
+    ],
+    "rows": [
+     [
+      "Preparación",
+      "El cuerpo en su conjunto",
+      "0:00"
+     ],
+     [
+      "Los apoyos",
+      "Donde el cuerpo toca el suelo o la cama",
+      "1:48"
+     ],
+     [
+      "Cabeza y rostro",
+      "El cráneo, la frente y el rostro",
+      "2:44"
+     ],
+     [
+      "Garganta y hombros",
+      "La garganta y los hombros",
+      "6:28"
+     ],
+     [
+      "Brazos y manos",
+      "El brazo izquierdo y luego el derecho",
+      "7:56"
+     ],
+     [
+      "Pecho y espalda",
+      "El pecho que respira y luego la espalda",
+      "10:49"
+     ],
+     [
+      "Vientre y pelvis",
+      "El vientre y luego la pelvis",
+      "12:29"
+     ],
+     [
+      "Piernas y pies",
+      "La pierna izquierda y luego la derecha",
+      "13:38"
+     ],
+     [
+      "Todo el cuerpo",
+      "Todo el cuerpo, de los pies a la cabeza",
+      "15:14"
+     ],
+     [
+      "El regreso",
+      "Una respiración y los ojos se abren",
+      "19:29"
+     ]
+    ]
+   },
+   "essayer": "Ir a todo el cuerpo",
+   "essayer_v": "entier"
+  },
+  {
+   "id": "mbsr",
+   "h2": "Body scan mindfulness: el origen en el programa MBSR",
+   "toc": "Origen MBSR",
+   "p": [
+    "El body scan viene del programa MBSR, creado en 1979 por Jon Kabat-Zinn en la Universidad de Massachusetts. MBSR significa reducción del estrés basada en la atención plena.",
+    "El programa dura ocho semanas. El body scan es una de sus primeras prácticas.",
+    "Se inspira en antiguas prácticas budistas de observación del cuerpo. Para saber más, lee [qué es la atención plena](/es/blog/que-es-la-atencion-plena.html) o nuestro artículo sobre el [escaneo corporal](/es/blog/escaneo-corporal-meditacion.html)."
+   ]
+  },
+  {
+   "id": "cuando",
+   "h2": "¿Para dormir o durante el día?",
+   "toc": "Cuándo practicar",
+   "p": [
+    "Por la noche, en la cama, es un buen body scan para dormir. Si te duermes antes del final, no pasa nada.",
+    "De día, sentarte en una silla ayuda a mantener la atención clara. Unos minutos bastan para sentir el cuerpo de otra forma.",
+    "El [yoga nidra](/es/blog/yoga-nidra-beneficios-sueno.html) sigue una idea parecida, con un recorrido del cuerpo muy guiado."
+   ]
+  },
+  {
+   "id": "dificultades",
+   "h2": "Si tu mente se escapa o llega el sueño",
+   "toc": "Dificultades",
+   "ul": [
+    "**¿La mente se va?** Es normal. Date cuenta y vuelve a la zona donde está la lámpara.",
+    "**¿No sientes nada en una zona?** También es información. No hay nada que lograr.",
+    "**¿Te entra sueño?** Lee nuestros consejos sobre el [sueño al meditar](/es/blog/quedarse-dormido-meditando.html)."
+   ],
+   "p2": [
+    "¿Te molesta un dolor? Cambia de postura con suavidad. Esta sesión es un ejercicio de atención y no sustituye la opinión de un médico."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "En la app: la sesión completa y otras formas de sentir el cuerpo",
+  "toc": "En la app",
+  "t": "La exploración del cuerpo sigue en la app MeditaDream",
+  "bandeau": "{meds} meditaciones guiadas, varias para sentir el cuerpo. Gratis, sin anuncios ni cuenta.",
+  "p": [
+   "Este body scan es la sesión «Escaneo corporal» de la app. La encontrarás en el recorrido de aprendizaje, junto a otras bases de la meditación.",
+   "Otras sesiones van más allá: respirar con todo el cuerpo o sentir una cascada que lo atraviesa. Y por la noche, una sesión se desliza con suavidad hacia el sueño."
+  ],
+  "seances": [
+   "appren01",
+   "corps01",
+   "corps05",
+   "tradi07",
+   "corpsc03"
+  ],
+  "pourquoi": {
+   "appren01": "Este body scan, en la app junto a tus otras sesiones.",
+   "corps01": "Sentir la respiración en todo el cuerpo, no solo en el pecho.",
+   "corps05": "Una cascada imaginaria que atraviesa y calma el cuerpo.",
+   "tradi07": "La sonrisa interior, una práctica taoísta de amabilidad hacia el cuerpo.",
+   "corpsc03": "Para la noche: un deslizamiento suave hacia el sueño."
+  }
+ },
+ "liens": [
+  "/es/blog/escaneo-corporal-meditacion.html",
+  "/es/herramientas/relajacion-muscular-progresiva.html",
+  "/es/objetivos/relajacion-del-cuerpo.html",
+  "/es/meditaciones/meditacion-para-principiantes.html",
+  "/es/blog/que-es-la-atencion-plena.html",
+  "/es/blog/yoga-nidra-beneficios-sueno.html",
+  "/es/blog/quedarse-dormido-meditando.html"
+ ],
+ "faq": [
+  [
+   "¿Cuánto dura este body scan guiado?",
+   "La sesión dura 20 min 4 s. Puedes pausarla y retomarla más tarde, justo donde la dejaste."
+  ],
+  [
+   "¿Tengo que estar boca arriba?",
+   "No. Boca arriba, en una silla o sobre un cojín, todo sirve. Elige una postura en la que tu cuerpo pueda quedarse quieto."
+  ],
+  [
+   "¿Y si llega el sueño?",
+   "No pasa nada. Por la noche, es una bonita manera de dormirse. De día, una silla ayuda a mantener la atención clara."
+  ],
+  [
+   "¿Qué diferencia hay con la relajación muscular progresiva?",
+   "El body scan observa sin cambiar nada. La técnica de Jacobson contrae y luego suelta cada zona. Las dos son gratis en este sitio."
+  ],
+  [
+   "¿Este body scan es gratis?",
+   "Sí. Sin suscripción, sin anuncios y sin cuenta. La voz te guía en español, directamente en tu navegador."
+  ],
+  [
+   "¿Para qué sirve la luz sobre la silueta?",
+   "Sigue la voz y muestra dónde llevar la atención. Las zonas recorridas quedan iluminadas, como un mapa del cuerpo que se dibuja."
+  ],
+  [
+   "¿Hay un body scan para dormir más largo?",
+   "Este va muy bien por la noche, en la cama. En la app, «Deslizamiento hacia el sueño» acompaña hasta el sueño."
+  ]
+ ]
+}

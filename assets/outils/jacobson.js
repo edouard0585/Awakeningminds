@@ -1,0 +1,28 @@
+/* Relaxation musculaire progressive (méthode Jacobson) — MeditaDream, 11-12-2026. Lecteur commun : guide-audio.js (MDO_GA).
+   La phase dite par la voix (contracte, tiens, relâche, ressens…) pilote la scène : pendant la contraction la zone se serre
+   et rougeoie, la jauge monte jusqu'à la bande « légère » et les secondes de la contraction sont comptées ; au relâchement
+   la zone s'élargit et s'adoucit. Données : MDO.D.jc = {phases: {phase: mot}, tenues: {groupe: [fin de « contracte », début de « relâche »]}}. */
+(function () {
+  'use strict';
+  var M = window.MDO, J = M && M.D && M.D.jc;
+  if (!window.MDO_GA || !J) return;
+  var mot, sec, ph = 'repos';
+  function phase(p, P) {
+    if (p === ph) return;
+    ph = p;
+    P.root.setAttribute('data-ph', p);
+    mot.textContent = J.phases[p] || '';
+    if (!M.reduit) { mot.classList.remove('neuf'); void mot.offsetWidth; mot.classList.add('neuf'); }
+  }
+  window.MDO_GA({
+    exclu: { corps: 1, souffle: 1 },
+    init: function (P) { mot = P.root.querySelector('.jc-mot'); sec = P.root.querySelector('.jc-sec'); },
+    ligne: function (i, x, P) { phase(x ? x[4] : 'installation', P); },
+    temps: function (t, i, P) {
+      var x = i >= 0 ? P.L[i] : null, s = '', T = x && J.tenues[x[3]];
+      if (T && (x[4] === 'tension' || x[4] === 'maintien') && t >= T[0] && t < T[1]) s = M.t('sec', { n: Math.floor(t - T[0]) + 1 });
+      if (s !== sec.textContent) sec.textContent = s;
+    },
+    etat: function (e, P) { if (e === 'fin') { phase('fin', P); sec.textContent = ''; } }
+  });
+})();

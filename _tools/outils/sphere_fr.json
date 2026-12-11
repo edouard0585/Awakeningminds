@@ -1,0 +1,356 @@
+{
+ "slug": "inspirer-expirer",
+ "mots": {
+  "_note": "08-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « respiration carrée », « respiration 4-7-8 » et « cohérence cardiaque » appartiennent à des articles du blog et à l’exercice guidé (/fr/exercice-de-respiration-coherence-cardiaque.html) ; « respiration pour dormir » à une séance : cette page vise l’immersion (suivre une sphère qui respire) et fait des liens vers eux.",
+  "principal": {
+   "mot": "inspirer expirer",
+   "volume": 1600
+  },
+  "second": {
+   "mot": "respiration profonde",
+   "volume": 880
+  },
+  "autres": [
+   {
+    "mot": "respiration consciente",
+    "volume": 590
+   },
+   {
+    "mot": "comment bien respirer",
+    "volume": 480
+   },
+   {
+    "mot": "respiration anti stress",
+    "volume": 390
+   },
+   {
+    "mot": "rythme respiratoire",
+    "volume": 320
+   },
+   {
+    "mot": "respiration rythmée",
+    "volume": 320
+   },
+   {
+    "mot": "respiration pour se calmer",
+    "volume": 140
+   },
+   {
+    "mot": "respiration lente",
+    "volume": 140
+   },
+   {
+    "mot": "exercice de respiration profonde",
+    "volume": 140
+   },
+   {
+    "mot": "respiration guidée",
+    "volume": 140
+   }
+  ]
+ },
+ "seo": "Inspirer expirer : sphère de respiration profonde en ligne",
+ "desc": "Inspire quand la sphère grandit, expire quand elle se vide. Une respiration profonde guidée par la voix, en plein écran. Gratuit, sans inscription.",
+ "h1": "Inspirer, expirer : la sphère qui respire avec toi",
+ "image_sujet": "Inspirer expirer",
+ "legende": "Ton souffle monte comme une spirale, puis redescend tout doucement.",
+ "fil": "Inspirer expirer",
+ "court": "Sphère de respiration",
+ "carte": "Une sphère de lumière qui respire avec toi, voix comprise.",
+ "lead": "Inspire quand la sphère grandit, expire quand elle se vide. Ferme les yeux si tu veux : la voix te guide. Une **respiration profonde**, sans rien compter.",
+ "outil": {
+  "aria": "Sphère de respiration",
+  "repos": "Inspire, expire",
+  "commencer": "Commencer",
+  "reprendre": "Reprendre",
+  "pauser": "Pause",
+  "arreter": "Arrêter",
+  "en_pause": "En pause",
+  "rythme": "Rythme",
+  "duree": "Durée",
+  "guide": "Guide sonore",
+  "theme": "Couleurs",
+  "rythmes": {
+   "detente": "Détente",
+   "apaisement": "Apaisement",
+   "equilibre": "Équilibre",
+   "sommeil": "Sommeil",
+   "carre": "Carré",
+   "libre": "Libre"
+  },
+  "a_toi": "à ton rythme",
+  "phases": {
+   "inspire": "Inspire",
+   "retiens": "Maintiens",
+   "expire": "Expire",
+   "pause": "Pause"
+  },
+  "phases_libre": {
+   "inspire": "Inspire",
+   "retiens": "Maintiens",
+   "expire": "Expire",
+   "pause": "Pause"
+  },
+  "secondes": "secondes",
+  "moins": "{t} : une seconde de moins",
+  "plus": "{t} : une seconde de plus",
+  "min": "min",
+  "sans_fin": "Sans fin",
+  "guides": {
+   "voix": "Voix",
+   "note": "Note douce",
+   "aucun": "Silence"
+  },
+  "themes": {
+   "ocean": "Océan",
+   "aurore": "Aurore",
+   "or": "Or",
+   "nuit": "Nuit"
+  },
+  "plein": "Plein écran",
+  "quitter": "Quitter le plein écran",
+  "reste": "Reste {t}",
+  "ecoule": "Temps : {t}",
+  "resp1": "{n} respiration",
+  "respn": "{n} respirations",
+  "fin_k": "Séance terminée",
+  "fin_t1": "Une respiration profonde, rien que pour toi.",
+  "fin_tn": "{n} respirations profondes, rien que pour toi.",
+  "stats_min": "{n} min",
+  "stats_rythme": "Rythme {r}",
+  "stats_ici": "Séances ici : {n}",
+  "fin_p": "Reste un instant sans rien faire. Laisse ton souffle reprendre son propre rythme.",
+  "encore": "Respirer encore",
+  "partage": "Je viens de respirer avec cette sphère de lumière. Inspirer, expirer : c’est gratuit et ça fait du bien.",
+  "fin_seances": "Pour continuer dans l’app",
+  "pourquoi_fin": {
+   "corps04": "Une respiration lumineuse qui traverse le corps.",
+   "appren02": "Faire du souffle un point de rendez-vous.",
+   "4minut05": "Relâcher le corps en quelques minutes.",
+   "corps07": "Quand l’anxiété monte, revenir au moment présent.",
+   "4minut04": "Quand tout va trop vite, retrouver ton souffle.",
+   "corps01": "Sentir le souffle bien au-delà des poumons.",
+   "corpsc03": "Relâcher tout effort et laisser venir le sommeil.",
+   "reves02": "Glisser vers le sommeil, sans rien retenir."
+  },
+  "fin_app": "Dans l’app MeditaDream, le minuteur a un « gong alterné » : un gong pour inspirer, un autre pour expirer. Tu respires les yeux fermés, avec {meds} méditations guidées à côté. Gratuite, sans publicité ni compte.",
+  "dire_debut": "La séance commence. Vide d’abord tes poumons.",
+  "dire_fin": "La séance est terminée.",
+  "dire_pause": "Séance en pause."
+ },
+ "sections": [
+  {
+   "id": "definition",
+   "h2": "La respiration profonde, c’est quoi ?",
+   "toc": "Définition",
+   "def": "La **respiration profonde** est un souffle lent et ample. Tu inspires par le nez en laissant le ventre se gonfler. Puis tu expires sans forcer, un peu plus longtemps.",
+   "p": [
+    "Inspirer, expirer : ce geste est si simple qu’on l’oublie. Le ralentir quelques minutes aide souvent l’esprit à se poser.",
+    "Cette sphère te donne le tempo. Elle grandit quand tu inspires et se vide quand tu expires. Tu n’as plus rien à compter."
+   ]
+  },
+  {
+   "id": "mode-d-emploi",
+   "h2": "Comment inspirer et expirer avec la sphère ?",
+   "toc": "Mode d’emploi",
+   "howto": true,
+   "steps": [
+    [
+     "Choisis un rythme",
+     "Apaisement (4-6) est un bon point de départ. Le rythme libre règle chaque temps à la seconde."
+    ],
+    [
+     "Choisis la durée et le guide",
+     "De 1 à 10 minutes, ou sans fin. La voix te dit quand inspirer, retenir et expirer."
+    ],
+    [
+     "Appuie sur Commencer",
+     "Vide d’abord tes poumons. Puis inspire quand la sphère grandit et expire quand elle se vide."
+    ],
+    [
+     "Passe en plein écran",
+     "Touche le bouton en bas de la sphère. L’écran reste allumé sur la plupart des téléphones."
+    ]
+   ],
+   "p2": [
+    "L’anneau autour de la sphère montre tout le cycle. Un point lumineux y avance pour te dire où tu en es.",
+    "Tes réglages restent dans ce navigateur. La prochaine fois, il suffit d’appuyer sur Commencer."
+   ]
+  },
+  {
+   "id": "rythme-respiratoire",
+   "h2": "Quel rythme respiratoire choisir ?",
+   "toc": "Quel rythme choisir",
+   "p": [
+    "Chaque rythme se lit en secondes. « 4-6 » veut dire : inspire pendant 4 secondes, puis expire pendant 6 secondes."
+   ],
+   "table": {
+    "head": [
+     "Rythme",
+     "Les temps",
+     "À quoi il sert"
+    ],
+    "rows": [
+     [
+      "Détente",
+      "Inspire 4 s, expire 4 s",
+      "Une respiration rythmée toute simple, pour débuter"
+     ],
+     [
+      "Apaisement",
+      "Inspire 4 s, expire 6 s",
+      "L’expiration plus longue invite au calme"
+     ],
+     [
+      "Équilibre",
+      "Inspire 5 s, expire 5 s",
+      "Six respirations par minute, le rythme de la cohérence cardiaque"
+     ],
+     [
+      "Sommeil",
+      "Inspire 4 s, retiens 7 s, expire 8 s",
+      "La respiration 4-7-8, pour ralentir le soir"
+     ],
+     [
+      "Carré",
+      "4 s pour chaque temps",
+      "Quatre temps égaux, comme les côtés d’un carré"
+     ],
+     [
+      "Libre",
+      "Chaque temps à la seconde près",
+      "Ton propre rythme, celui qui te fait du bien"
+     ]
+    ]
+   },
+   "p2": [
+    "La [respiration carrée et la méthode 4-7-8](/fr/blog/exercices-respiration-pour-se-calmer.html) sont expliquées pas à pas dans notre guide. Si une rétention te gêne, passe en rythme libre et raccourcis-la."
+   ],
+   "essayer": "Essayer la respiration 4-7-8 du soir",
+   "essayer_v": "478"
+  },
+  {
+   "id": "comment-bien-respirer",
+   "h2": "Comment bien respirer : par le nez, avec le ventre",
+   "toc": "Bien respirer",
+   "p": [
+    "Une respiration profonde part du ventre. Le muscle qui travaille est le diaphragme, juste sous les poumons."
+   ],
+   "ul": [
+    "**Inspire par le nez** : il filtre, réchauffe et humidifie l’air.",
+    "**Laisse le ventre se gonfler** : les épaules restent basses et détendues.",
+    "**Expire sans forcer** : par le nez ou la bouche entrouverte, comme un long soupir."
+   ],
+   "p2": [
+    "Pose une main sur ton ventre pour sentir le mouvement. Elle monte quand tu inspires et redescend quand tu expires.",
+    "Pour aller plus loin, découvre la [respiration abdominale et d’autres techniques](/fr/blog/techniques-respiration-meditation.html)."
+   ]
+  },
+  {
+   "id": "expirer-longuement",
+   "h2": "Pourquoi expirer plus longtemps qu’inspirer ?",
+   "toc": "Expirer longuement",
+   "p": [
+    "À chaque inspiration, ton cœur accélère un tout petit peu. À chaque expiration, il ralentit. C’est un mouvement naturel du corps.",
+    "Allonger l’expiration laisse plus de place à ce ralentissement. Voilà pourquoi tant de respirations anti stress font durer l’expiration.",
+    "Une respiration lente aide aussi à remarquer ce que tu ressens. Les pensées tournent souvent un peu moins vite."
+   ],
+   "p2": [
+    "Cette sphère t’aide à te poser, elle ne remplace pas un avis médical. Si le stress dure ou t’inquiète, parles-en à un médecin."
+   ],
+   "essayer": "Respirer 3 minutes en 4-6",
+   "essayer_v": "46"
+  },
+  {
+   "id": "sphere-ou-exercice",
+   "h2": "Sphère ou exercice guidé : que choisir ?",
+   "toc": "Sphère ou exercice guidé",
+   "p": [
+    "La sphère est faite pour te laisser porter. Le plein écran, la voix et les couleurs t’aident à décrocher quelques minutes.",
+    "Tu veux apprendre la cohérence cardiaque pas à pas ? Notre [exercice de respiration en ligne](/fr/exercice-de-respiration-coherence-cardiaque.html) détaille chaque technique."
+   ],
+   "cards": [
+    [
+     "Avant de dormir",
+     "Thème Nuit, rythme Sommeil et voix. Pose le téléphone et écoute."
+    ],
+    [
+     "Au travail",
+     "Thème Océan, rythme Détente et 3 minutes. Choisis Silence si d’autres personnes sont autour."
+    ],
+    [
+     "Pour méditer",
+     "Respire 3 minutes, puis lance le [minuteur avec gong](/fr/outils/minuteur-en-ligne.html) et reste en silence."
+    ]
+   ],
+   "p2": [
+    "Après la sphère, essaie la [respiration en pleine conscience](/fr/seances/respiration-en-pleine-conscience.html). Tu observes ton souffle sans le diriger. C’est le cœur de la respiration consciente."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "Dans l’app : respirer au son du gong alterné",
+  "toc": "Dans l’app",
+  "t": "Respire avec l’app MeditaDream",
+  "bandeau": "Gong alterné pour respirer, {meds} méditations guidées et des dizaines de sons. Gratuite, sans publicité ni compte.",
+  "p": [
+   "Dans l’app MeditaDream, le minuteur propose un « gong alterné ». Un gong sonne pour inspirer, un autre pour expirer.",
+   "Tu règles toi-même les secondes de chacun. Tu peux alors respirer les yeux fermés, sans regarder l’écran.",
+   "Envie d’une voix qui t’accompagne plus longtemps ? Ces séances guidées partent toutes du souffle."
+  ],
+  "seances": [
+   "corps04",
+   "appren02",
+   "corps01",
+   "corps07",
+   "corpsc03"
+  ],
+  "pourquoi": {
+   "corps04": "Le souffle et la lumière descendent ensemble dans le corps.",
+   "appren02": "Revenir au souffle chaque fois que l’attention s’éloigne.",
+   "corps01": "Sentir le souffle bien au-delà des poumons.",
+   "corps07": "Quand l’anxiété monte, retrouver les pieds au sol et le moment présent.",
+   "corpsc03": "Relâcher peu à peu tout effort et laisser venir le sommeil."
+  }
+ },
+ "liens": [
+  "/fr/exercice-de-respiration-coherence-cardiaque.html",
+  "/fr/blog/exercices-respiration-pour-se-calmer.html",
+  "/fr/blog/techniques-respiration-meditation.html",
+  "/fr/seances/respiration-en-pleine-conscience.html",
+  "/fr/seances/respiration-pour-dormir.html",
+  "/fr/objectifs/apaiser-anxiete.html",
+  "/fr/outils/minuteur-en-ligne.html",
+  "/fr/outils/mandala-anime.html"
+ ],
+ "faq": [
+  [
+   "Comment inspirer et expirer correctement ?",
+   "Inspire par le nez en laissant le ventre se gonfler. Puis expire lentement, sans forcer. Garde les épaules basses et la mâchoire détendue."
+  ],
+  [
+   "Combien de temps faut-il respirer ainsi ?",
+   "Trois minutes forment déjà une vraie pause. Tu peux aller jusqu’à 10 minutes, ou choisir « Sans fin » et arrêter quand tu veux."
+  ],
+  [
+   "La tête me tourne, est-ce normal ?",
+   "Cela arrive quand on respire trop fort ou trop vite. Reprends un souffle normal et choisis un rythme plus doux, comme Détente. Si la gêne continue, arrête l’exercice."
+  ],
+  [
+   "Faut-il retenir sa respiration ?",
+   "Non, ce n’est pas obligatoire. Les rythmes Détente, Apaisement et Équilibre n’ont aucune rétention. En rythme libre, mets la rétention à 0 si elle te gêne."
+  ],
+  [
+   "Peut-on utiliser la sphère pour s’endormir ?",
+   "Oui. Choisis le thème Nuit et le rythme Sommeil, puis baisse la luminosité. Tu peux aussi fermer les yeux et suivre seulement la voix."
+  ],
+  [
+   "Quelle différence avec la cohérence cardiaque ?",
+   "La cohérence cardiaque suit un rythme précis de 6 respirations par minute. C’est le rythme Équilibre de la sphère. Notre exercice de respiration en ligne la détaille pas à pas."
+  ],
+  [
+   "La sphère est-elle gratuite ?",
+   "Oui, entièrement. Pas d’inscription, pas de publicité et rien à installer. Tes réglages restent dans ce navigateur."
+  ]
+ ]
+}

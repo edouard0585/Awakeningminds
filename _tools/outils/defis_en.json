@@ -1,0 +1,338 @@
+{
+  "slug": "30-day-challenge",
+  "mots": {
+    "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). “30 day meditation challenge” belongs to /en/blog/30-day-meditation-challenge-journal.html (out 2027-05-19) and “daily meditation” to /en/blog/daily-meditation-habit.html: this page does not target them. Intent: build a challenge and follow it day by day.",
+    "principal": {"mot": "30 day challenge", "volume": 2900},
+    "second": {"mot": "wellness challenge", "volume": 480},
+    "autres": [
+      {"mot": "challenge ideas", "volume": 720},
+      {"mot": "7 day challenge", "volume": 320},
+      {"mot": "self improvement challenge", "volume": 210},
+      {"mot": "self care challenge", "volume": 170},
+      {"mot": "30 day self care challenge", "volume": 170},
+      {"mot": "30 day wellness challenge", "volume": 90}
+    ]
+  },
+  "seo": "30 day challenge: free wellness challenge, one day at a time",
+  "desc": "Build your own 30 day challenge for calm, sleep or gratitude. One small step a day, a grid to tick and calendar reminders. No ads, no account.",
+  "h1": "30 day challenge: one small step a day, at your own pace",
+  "image_sujet": "30 day challenge",
+  "legende": "One small step a day slowly draws a path.",
+  "fil": "30 day challenge",
+  "court": "30 day challenge",
+  "carte": "Pick your challenge and take one small step a day.",
+  "lead": "Calm, sleep or confidence? Choose a theme, a length and your time per day. Your 30 day challenge becomes a gentle **wellness challenge**, with one concrete step a day.",
+  "outil": {
+    "aria": "30 day challenge",
+    "titre_compo": "Build your challenge",
+    "aide_compo": "Three choices and your challenge is ready. The same choices always give the same challenge.",
+    "q_duree": "How many days?",
+    "jours": "days",
+    "durees": {"7": "one week", "14": "two weeks", "30": "one month"},
+    "q_theme": "Which theme?",
+    "q_min": "How much time per day?",
+    "min": "min",
+    "debut_l": "Start on",
+    "creer": "Create my challenge",
+    "reprendre": "Back to my current challenge",
+    "defi_aria": "Your challenge",
+    "prec": "Previous day",
+    "suiv": "Next day",
+    "c_fait": "Done",
+    "c_defait": "Done · undo",
+    "avenir": "Coming up",
+    "grille_t": "Your grid",
+    "leg_app": "app session",
+    "leg_outil": "site tool",
+    "partager": "Share my challenge",
+    "carte_b": "Download my card",
+    "changer": "Change challenge",
+    "changer_ok": "Yes, start over",
+    "rappel_t": "A daily reminder in your calendar",
+    "rappel_aide": "Pick a time, then open the downloaded file. Your calendar adds a reminder for each day of the challenge.",
+    "heure_l": "Time",
+    "ics_b": "Download reminders",
+    "dragon_t": "Your dragon grows with your minutes",
+    "badges_p": "In the app, your Zen Passport also earns a badge at 3, 7 and 30 days in a row.",
+    "stades": {"egg": "Egg", "hatchling": "Hatchling", "young": "Young dragon", "explorer": "Explorer"},
+    "app_fin": "Do your challenge in the app: every minute helps your dragon companion grow. Free, no account.",
+    "titre_defi": "{n} day challenge · {theme}",
+    "sous": "{m} min a day · {d1} to {d2}",
+    "jour_x": "Day {n} of {t}",
+    "jour_k": "Day {n} of {t}",
+    "k_pratique": "practice",
+    "k_outil": "site tool",
+    "k_app": "app session",
+    "app_t": "A guided session in the app",
+    "app_c": "Listen to this meditation in the MeditaDream app. Let it guide you, with nothing to get right.",
+    "pc": "Done: {f} of {n}",
+    "serie_0": "no streak yet",
+    "serie_1": "day in a row",
+    "serie_n": "days in a row",
+    "etat_ok": "done",
+    "etat_auj": "today",
+    "etat_passe": "not done yet",
+    "etat_futur": "coming up",
+    "cell": "Day {n}, {etat}, {k}",
+    "partage_txt": "I’m starting a {n} day challenge: {theme}, {m} min a day. Want to join me?",
+    "carte_k": "My challenge",
+    "carte_nom": "{n} days",
+    "carte_m": "{m} min a day",
+    "carte_faits": "{f} of {n} done",
+    "carte_serie": "Current streak: {n}",
+    "ics_nom": "{theme} challenge {n} days",
+    "ics_titre": "{theme} challenge · day {j}: {titre}",
+    "ics_ok": "Reminders ready: open the file to add them to your calendar.",
+    "fini": "Well done: {n} days out of {n}. Keep your favorite step for what comes next.",
+    "dragon_p": "This challenge adds up to about {total} minutes of practice. Done in the app, they hatch your dragon and help it grow.",
+    "dire_cree": "Your {n} day challenge is ready: {theme}.",
+    "dire_fait": "Day {n} ticked. Current streak: {s}.",
+    "ouvrir_outil": "Open the tool",
+    "min_jour": "{m} min",
+    "commence": "Starts on {d}",
+    "termine": "Challenge complete",
+    "banque": {
+      "themes": {
+        "calme": {
+          "nom": "Calm", "aide": "Let the pressure come down",
+          "intro": ["Set your intention", "Sit down and breathe calmly. Then say in one sentence why you want more calm. Write it down somewhere."],
+          "fin": ["Look back at the path", "Read your sentence from day one again. Breathe in silence, then note what has changed, even a little."],
+          "cartes": [
+            ["Count ten breaths", "Count your out-breaths from one to ten, then start again. If you lose count, go back to one without judging."],
+            ["The long out-breath", "Breathe in for four counts and out for six. Let your shoulders drop a little more with each out-breath."],
+            ["Feel your support", "Feel your feet on the floor and your back against the chair. Come back to them whenever your mind wanders."],
+            ["Name it and let it pass", "When a thought shows up, silently label it “thinking.” Then gently come back to your breath."],
+            ["The quick body scan", "Move your attention from your forehead down to your feet. Wherever you feel tension, breathe out and soften."],
+            ["The farthest sound", "Close your eyes and listen for the farthest sound you can hear. Then the closest one, then the silence in between."],
+            ["Your quiet place", "Picture a place where you feel at peace. Add one detail with each breath: a color, a sound or a scent."],
+            ["Three pauses a day", "Do your practice as usual. Add three pauses of three breaths: on waking, at noon and in the evening."],
+            ["Calm in motion", "Walk slowly, outdoors or at home. Feel each foot land, then lift."],
+            ["Your anchor phrase", "Choose a short phrase, such as “I breathe, I am here.” Repeat it softly with each out-breath."]
+          ]
+        },
+        "sommeil": {
+          "nom": "Sleep", "aide": "Prepare for gentler nights",
+          "intro": ["Your evening ritual", "Do your practice in the evening, ideally before bed. Switch off screens a little earlier, then breathe slowly."],
+          "fin": ["What your evenings taught you", "Think back on the evenings of this challenge. Keep the step that helped you most and make it your ritual."],
+          "cartes": [
+            ["The slowing breath", "Lie down or find a comfortable seat. Breathe in for four counts, out for six, and let your body grow heavy."],
+            ["Close the day", "Before bed, write down three things you finished today. Everything else can wait until tomorrow."],
+            ["Sinking into the bed", "Feel the weight of your body on the bed, from your heels to your head. Each out-breath lets you sink a little deeper."],
+            ["Release from head to toe", "Gently tense each area, then let go: your face, your shoulders and your hands. Carry on down to your feet."],
+            ["Count backward", "Count down from one hundred to zero, one breath per number. If you lose track, pick up wherever you like."],
+            ["The dark room", "Dim the lights and look into the darkness with your eyes open. Then close your eyes and let the dark come in."],
+            ["The sound of rain", "Play a gentle sound, like rain. Rest your attention on it until your thoughts drift away."],
+            ["Phone out of the bedroom", "Tonight, leave your phone in another room. Use that time for your practice and a few pages of a book."],
+            ["Thoughts on paper", "If thoughts keep spinning, write them on a sheet of paper by the bed. They will still be there tomorrow."],
+            ["A gentle wake-up", "When you wake up, stay in bed for three more breaths. Notice how you feel, without changing anything."]
+          ]
+        },
+        "gratitude": {
+          "nom": "Gratitude", "aide": "Notice what is going well",
+          "intro": ["Your first thank-you", "Think of one simple thing that did you good today. Savor it for a few breaths."],
+          "fin": ["Read your thank-yous", "Read everything you noted during this challenge. Pick one moment and thank the person who was part of it."],
+          "cartes": [
+            ["Three good things", "Write down three things that went well today. Even small ones count."],
+            ["A precise thank-you", "Instead of “thanks for my family,” note one exact moment. A laugh, a gesture or a sentence."],
+            ["Thank your body", "Thank one part of your body for what it does for you. Your feet, your breath or your hands."],
+            ["Savor for twenty seconds", "Think back to a good moment from today. Stay with it for twenty seconds, like a candy melting slowly."],
+            ["What we forget", "Give thanks for something easy to forget: hot water, light or a bed. Imagine your day without it for a moment."],
+            ["Someone behind the scenes", "Think of someone who helps without being noticed. Send them a kind thought as you breathe."],
+            ["Gratitude on hard days", "Find one useful thing in a difficult day. What it taught you counts too."],
+            ["A thank-you message", "Write a short thank-you message to someone. You can send it or keep it for yourself."],
+            ["A thank-you walk", "On a walk, give thanks for what you come across. A tree, a ray of sun or a smile."],
+            ["The thank-you jar", "Write today’s thank-yous on small slips of paper. Drop them in a jar and watch it fill up."]
+          ]
+        },
+        "concentration": {
+          "nom": "Focus", "aide": "Train your attention",
+          "intro": ["Your starting point", "Rest your attention on your breath and count how often your mind wanders. This number is not a grade."],
+          "fin": ["Back to day one", "Repeat the day-one exercise and compare, without judging. Attention grows stronger like a muscle."],
+          "cartes": [
+            ["The tip of the nose", "Feel the cool air coming in through your nose and the warm air going out. Stay with that small spot."],
+            ["One object", "Place an object in front of you and look at it, doing nothing else. Notice a new detail every minute."],
+            ["Count to five", "Count five breaths, then start over. If you go past five, your mind has wandered: start again at one."],
+            ["One thing at a time", "Choose a simple task, like washing a mug. Do the whole thing without doing anything else at the same time."],
+            ["The fading sound", "Listen to a sound that fades, like a gong or a bowl. Follow it all the way into silence."],
+            ["A resting gaze", "Rest your gaze on a fixed point, slightly below eye level. Breathe without letting it go."],
+            ["Note the distractions", "Each time your mind wanders, note in one word where it went: “work,” “noise” or “memory.”"],
+            ["Phone at a distance", "For one hour of work, leave your phone in another room. Notice the urge to go and check it."],
+            ["Listen to the end", "In a conversation, listen until the other person finishes speaking. Don’t prepare your answer while they talk."],
+            ["A pause between tasks", "Between two tasks, take three breaths before starting the next one. Your attention starts fresh."]
+          ]
+        },
+        "confiance": {
+          "nom": "Confidence", "aide": "Grow your self-confidence",
+          "intro": ["Your reason to believe", "Write down one thing you have already achieved, even a small one. Breathe while keeping it in mind."],
+          "fin": ["Your list of proof", "Read everything you noted during the challenge. It is your best answer on days of doubt."],
+          "cartes": [
+            ["Sit up tall", "Straighten your back and open your shoulders. Breathe calmly and feel the space you take up."],
+            ["One proof a day", "Tonight, note one thing you did today. A phone call, a “no” or a step forward."],
+            ["The kind voice", "Notice one criticism you make of yourself. Say it again the way someone who loves you would."],
+            ["Breathe before acting", "Before a moment that feels daunting, take three slow breaths. Plant your feet flat on the floor."],
+            ["Your strengths", "Write three strengths that someone close to you sees in you. Pick one and breathe with it."],
+            ["A little discomfort", "Do one small thing that takes you slightly outside your habits. Then notice how you feel."],
+            ["A proud moment", "Think back to a moment that made you proud. Relive it in detail: the place, the sounds and how you felt."],
+            ["Speak your mind", "Today, share your opinion once, simply and calmly. Notice that things go well, or nearly."],
+            ["Eyes in the mirror", "Look yourself in the eye for a few breaths. Say one kind sentence to yourself, even if it feels strange at first."],
+            ["Celebrate small steps", "Choose a way to celebrate your progress. A good cup of tea, a walk or a message to someone close."]
+          ]
+        },
+        "energie": {
+          "nom": "Energy", "aide": "Wake up your body and your drive",
+          "intro": ["Your energy level", "Rate your energy from 1 to 10, on waking and in the evening. Little by little, you will see what lifts it."],
+          "fin": ["Your energy boosters", "Read your notes from the challenge. Keep the two steps that gave you the most momentum."],
+          "cartes": [
+            ["The energizing breath", "Breathe in through your nose for three counts, out for three. Keep your back nice and straight."],
+            ["Warm hands", "Rub your hands together, then place them on your face. Feel the warmth spread."],
+            ["A mindful stretch", "Stretch slowly with your arms toward the sky. Breathe in as you rise, breathe out as you let go."],
+            ["Daylight", "Step out into daylight for a few minutes, in the morning if you can. Breathe while looking at the sky."],
+            ["Tap your body", "Gently tap your arms, shoulders and legs with your fingertips. Your body wakes up."],
+            ["The still tree", "Stand with soft knees and imagine roots under your feet. Breathe calmly in this posture."],
+            ["A brisk walk", "Walk at a brisk pace and breathe in time with your steps. Two steps to breathe in, two to breathe out."],
+            ["A big glass of water", "Drink a big glass of water slowly, feeling every sip. Then take three deep breaths."],
+            ["A screen-free break", "Swap one screen break for a movement break. A few stretches wake you up more than a news feed."],
+            ["The inner smile", "Smile slightly, even for no reason. Feel that smile move down into your chest, then your belly."]
+          ]
+        }
+      },
+      "commun": [
+        ["5-4-3-2-1", "Name five things you can see, then four you can hear. Continue with three sensations, two smells and one taste."],
+        ["The mindful cup", "Drink something hot, slowly. Feel the warmth, the smell and the taste of each sip."],
+        ["Real silence", "Sit and do nothing, with no phone and no music. Just you and your breathing."],
+        ["The very slow walk", "Walk ten times slower than usual. Feel your heel, then your sole, then your toes."],
+        ["Hand on heart", "Place one hand on your chest and feel it rise. Breathe gently under your palm."],
+        ["Sky through the window", "Look at the sky through a window. Follow a cloud or the light, and let your thoughts drift by the same way."],
+        ["Three lines for you", "Write three lines about how you feel, without rereading. Then breathe calmly."],
+        ["The slow gesture", "Pick an everyday gesture, like brushing your teeth. Do it twice as slowly, with your full attention."]
+      ],
+      "outils": {
+        "respiration": ["The breathing circle", "Open the site’s breathing exercise. Follow the circle as it grows and shrinks, at your own pace."],
+        "sphere": ["The breathing sphere", "Open the breathing sphere. Breathe in as it grows, breathe out as it empties."],
+        "minuteur": ["Silence until the gong", "The timer is set to today’s time. Close your eyes and stay with your breath until the gong."],
+        "sons": ["A soothing soundscape", "Open the relaxing sounds and pick one or two. Listen with your eyes closed."],
+        "bodyscan": ["The guided body scan", "Start the site’s guided body scan. Let the voice guide you through each part of your body."],
+        "jacobson": ["Release your muscles", "Follow the site’s progressive muscle relaxation. Tense, then release, one area after another."],
+        "humeur": ["Your inner weather", "Do a mood check in on the site. Pick your sky, then follow the short program it suggests."]
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "definition",
+      "h2": "What is a 30 day challenge?",
+      "toc": "Definition",
+      "def": "A **30 day challenge** means taking one small step every day for a month. Here, each day has its own card with a short, concrete practice.",
+      "p": [
+        "Thirty days leave room to try, miss a day and pick up again. To ease in, you can also choose 7 or 14 days.",
+        "Your challenge is built from your three choices. The same choices always give the same challenge, so you can redo it or share it."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "h2": "How does this challenge work?",
+      "toc": "How it works",
+      "howto": true,
+      "steps": [
+        ["Choose the length", "7, 14 or 30 days. One week to try it, one month to make it stick."],
+        ["Choose a theme", "Six themes, from calm to energy. Each one has its own bank of small daily steps."],
+        ["Set your daily time", "From 3 to 15 minutes a day. The first days are a little shorter, so you can start gently."],
+        ["Tick each day", "Your streak grows day by day. Your grid stays in this browser, no account needed."]
+      ],
+      "p2": [
+        "You can also add a daily reminder to your calendar. The file is created right here on your device, and you open it in one tap."
+      ]
+    },
+    {
+      "id": "challenge-ideas",
+      "h2": "Challenge ideas for every theme",
+      "toc": "Challenge ideas",
+      "p": [
+        "Each theme has its own bank of small daily steps. Here are a few to inspire you."
+      ],
+      "cards": [
+        ["Calm", "Count ten breaths, walk slowly or take three short pauses during the day."],
+        ["Sleep", "Close the day on paper, relax your body or keep your phone out of the bedroom."],
+        ["Gratitude", "Note three good things, write a precise thank-you or savor a moment for twenty seconds."],
+        ["Focus", "Do one thing at a time, observe an object or listen until the end."],
+        ["Confidence", "Note one proof a day, sit up tall or dare to share your opinion."],
+        ["Energy", "Breathe in rhythm, step into daylight or stretch mindfully."]
+      ]
+    },
+    {
+      "id": "progression",
+      "h2": "A gentle progression in three stages",
+      "toc": "Progression",
+      "p": [
+        "Your challenge moves through three phases. The start helps you discover, the middle goes deeper and the end anchors the habit in your life."
+      ],
+      "ul": [
+        "**Discover**: simple steps, a little shorter than your chosen time.",
+        "**Deepen**: your full time, with richer practices.",
+        "**Anchor**: steps to slip into your day, so they last."
+      ],
+      "p2": [
+        "Some days send you to a site tool, like the [online meditation timer](/en/tools/meditation-timer-online.html) or the [guided breathing exercises](/en/guided-breathing-exercises.html). Others suggest a guided session in the app."
+      ]
+    },
+    {
+      "id": "no-pressure",
+      "h2": "Stay on track without pressure",
+      "toc": "No pressure",
+      "p": [
+        "A study published in 2009 by University College London followed people forming a new habit. It usually took around 66 days for the habit to feel automatic.",
+        "Missing a single day barely affected their progress. So a 30 day challenge is a great start, not the finish line.",
+        "Here, your streak counts days in a row, but your grid keeps every day you did. One missed day never erases anything."
+      ],
+      "p2": [
+        "Want it to last? Read how to make a [daily meditation](/en/blog/daily-meditation-habit.html) habit stick. New to all this? This [meditation for beginners](/en/meditations/meditation-for-beginners.html) walks you through it step by step."
+      ]
+    },
+    {
+      "id": "together",
+      "h2": "Take the challenge with a friend",
+      "toc": "With a friend",
+      "p": [
+        "The Share button sends a link to your exact challenge. Whoever opens it gets the same cards, day after day.",
+        "It is a simple way to move forward together and cheer each other on. Each grid stays private, in each person’s own browser.",
+        "In the app, your [dragon companion](/en/meditation-dragon-companion.html) grows with your meditation minutes. Compare your dragons at the end of the month."
+      ]
+    }
+  ],
+  "app": {
+    "h2": "In the app: badges and a dragon to keep you going",
+    "toc": "In the app",
+    "t": "Keep your challenge going in the app",
+    "bandeau": "{meds} guided meditations, a timer and a dragon that grows with you. Free, no ads, no account.",
+    "p": [
+      "In the MeditaDream app, every minute of meditation counts. Your dragon companion hatches after 10 minutes and becomes an explorer at 300 minutes.",
+      "Your Zen Passport also earns a badge at 3, 7 and 30 days in a row.",
+      "Here are short sessions that fit a daily challenge."
+    ],
+    "seances": ["4minut05", "4minut03", "tradi02", "cons06", "croiss09"],
+    "pourquoi": {
+      "4minut05": "Three minutes to unwind, fast.",
+      "4minut03": "Precise gratitude, in three minutes.",
+      "tradi02": "Six minutes to steady your attention.",
+      "cons06": "Seven minutes of compassion, for you and for others.",
+      "croiss09": "Six minutes to build confidence, with proof in hand."
+    }
+  },
+  "liens": [
+    "/en/blog/daily-meditation-habit.html",
+    "/en/meditation-dragon-companion.html",
+    "/en/meditations/meditation-for-beginners.html",
+    "/en/blog/meditation-practice.html",
+    "/en/tools/meditation-timer-online.html",
+    "/en/tools/mood-check-in.html",
+    "/en/gratitude-journal.html"
+  ],
+  "faq": [
+    ["How does a 30 day challenge work?", "You take one small step every day for 30 days. Here, each day has its own card and you tick your grid as you go."],
+    ["Is this challenge free?", "Yes, completely. No sign-up, no ads and nothing to install. Your grid stays in this browser."],
+    ["What if I miss a day?", "Nothing bad happens. Your streak starts again from zero, but your grid keeps every day you did. Just pick up the next day."],
+    ["How do I get a daily reminder?", "Pick a time, then download the reminders file. Open it and your calendar adds a reminder for each day of the challenge."],
+    ["Can I do the same challenge as a friend?", "Yes. The same choices always give the same challenge. Share your link and you will both get the same cards."],
+    ["Do I need the app for this challenge?", "No, everything works on the site. Some days suggest a session in the free app, with {meds} guided meditations."]
+  ]
+}

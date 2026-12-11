@@ -1,0 +1,49 @@
+{
+ "mots": {
+  "_note": "08-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « ejercicios de mindfulness » pertenece a /es/sesiones/meditacion-de-respiracion-consciente.html: no se busca aquí.",
+  "principal": {"mot": "herramientas de meditación", "volume": 0},
+  "second": {"mot": "herramientas de mindfulness", "volume": 20},
+  "autres": [{"mot": "ejercicios de relajación", "volume": 3600}, {"mot": "ejercicios de meditación", "volume": 1000}, {"mot": "meditación online", "volume": 140}, {"mot": "meditación gratis", "volume": 140}]
+ },
+ "seo": "{outils} herramientas de meditación gratis, en español",
+ "desc": "{outils} herramientas de meditación gratis y en español: temporizador con gong, respiración guiada y tests. Sin registro ni anuncios, en el móvil o el ordenador.",
+ "h1": "Herramientas de meditación gratis, en español",
+ "eye": "Herramientas gratis · en español",
+ "lead": "Respira, medita o duerme mejor. Elige una herramienta y empieza ahora mismo. Estas **herramientas de mindfulness** son gratis, sin registro ni anuncios.",
+ "faits": ["{outils} herramientas gratis", "Sin registro ni anuncios", "Móvil y ordenador"],
+ "cta1": "Ver las herramientas",
+ "cta2": "Descargar la app",
+ "ancre": "herramientas",
+ "accueil": {"h2": "Herramientas gratis para meditar, respirar y dormir", "p": "{outils} herramientas online, sin registro ni publicidad. Pruébalas aquí y sigue en la app cuando quieras ir más lejos.", "tous": "Ver las {outils} herramientas", "et": "Y también", "app": "Todas estas herramientas, y mucho más, en la app MeditaDream. Gratis, sin publicidad ni cuenta.", "ouvrir": "Probar"},
+ "image_sujet": "Herramientas de meditación",
+ "groupes": {
+  "mediter": {"id": "meditar", "h2": "Meditar online", "court": "Meditar", "p": "Un temporizador con gong, sonidos para aislarte del ruido y un mandala para posar la mirada."},
+  "respirer": {"id": "respirar-y-relajarse", "h2": "Ejercicios de respiración y de relajación", "court": "Respirar y relajarse", "p": "Sigue un círculo que respira contigo. Relaja tus músculos uno a uno o recorre todo tu cuerpo."},
+  "dormir": {"id": "dormir", "h2": "Dormir mejor", "court": "Dormir", "p": "Calcula a qué hora acostarte según tus ciclos de sueño. Luego revisa tus hábitos de la noche."},
+  "connaitre": {"id": "conocerte", "h2": "Tests para conocerte mejor", "court": "Conocerte", "p": "¿Qué meditación te conviene? ¿Cómo está tu estrés? Responde unas preguntas y recibe ideas sencillas."},
+  "pratiquer": {"id": "practicar", "h2": "Programas y retos", "court": "Practicar", "p": "Un programa de 7 días o un reto de 30 días, creados para ti con las sesiones de la app."}
+ },
+ "app": {"t": "Todas estas herramientas, y mucho más, en la app MeditaDream", "p": "{meds} meditaciones guiadas en español, un temporizador que suena con la pantalla bloqueada y tu diario. Gratis, sin anuncios ni cuenta."},
+ "sections": [
+  {"id": "que-son", "h2": "¿Para qué sirven estas herramientas de meditación?", "toc": "Para qué sirven",
+   "def": "Las **herramientas de meditación** te ayudan a practicar por tu cuenta. Cuentan el tiempo, guían tu respiración o te sugieren una sesión.",
+   "p": ["Las nuestras están en español, son gratis y no piden registro. Siguen la misma idea que la app MeditaDream: meditación para todos, sin anuncios ni cuenta."]},
+  {"id": "por-donde-empezar", "h2": "¿Por dónde empezar?", "toc": "Por dónde empezar",
+   "ul": ["**Si empiezas**: haz el [test de meditación](/es/herramientas/test-de-meditacion.html). En dos minutos te sugiere una primera sesión.",
+          "**Si el estrés aprieta**: dedica cinco minutos a la [respiración guiada](/es/ejercicios-de-respiracion-guiados.html).",
+          "**Si duermes poco**: abre la [calculadora de sueño](/es/herramientas/calculadora-de-sueno.html) y escucha el body scan al acostarte."]},
+  {"id": "ejercicios-de-relajacion", "h2": "Ejercicios de relajación para hacer online", "toc": "Ejercicios de relajación",
+   "p": ["Tres ejercicios de relajación te piden solo unos minutos. La respiración guiada calma el aliento. La [relajación muscular progresiva](/es/herramientas/relajacion-muscular-progresiva.html) suelta los músculos uno a uno. El [body scan guiado](/es/herramientas/body-scan-guiado.html) calma todo el cuerpo."],
+   "p2": ["También son ejercicios de meditación sencillos. Cada uno devuelve tu atención al aquí y ahora."]},
+  {"id": "la-app", "h2": "De las herramientas online a la app MeditaDream", "toc": "Y la app",
+   "p": ["Cada herramienta te invita a seguir en la app. Allí encuentras tus sesiones, tu diario y tu [dragón compañero](/es/dragon-companero-meditacion.html).",
+         "La app sigue siendo gratis, sin anuncios ni cuenta. Es nuestra manera de ayudar a cuanta más gente mejor."]}
+ ],
+ "faq": [
+  ["¿Estas herramientas de meditación son gratis?", "Sí. Sin suscripción, sin anuncios y sin registro."],
+  ["¿Tengo que instalar algo?", "No. Las herramientas funcionan en tu navegador, en el móvil, la tableta o el ordenador. La app MeditaDream es un extra si quieres ir más lejos."],
+  ["¿Qué herramienta elijo para empezar?", "Empieza por el test de meditación. Con unas pocas preguntas te sugiere una sesión a tu medida."],
+  ["¿Los tests de estrés y de sueño son médicos?", "No. Dan pistas sencillas y nunca un diagnóstico. Si lo estás pasando mal, habla con un médico."],
+  ["¿Se guardan mis respuestas?", "Tus respuestas no se envían ni se guardan en otro sitio. Solo tu último resultado se queda en este navegador."]
+ ]
+}

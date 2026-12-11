@@ -168,9 +168,15 @@ def charge(lang):
 
 
 def chemin(lang, cle='respiration'):
-    """Adresse publique de l'outil dans cette langue (None s'il n'existe pas)."""
-    d = charge(lang).get(cle)
-    return f'/{lang}/{d["slug"]}.html' if d else None
+    """Adresse publique de l'outil dans cette langue (None s'il n'existe pas). 08-12 : cle=None → page d'ensemble des
+    outils (/fr/outils/) ; les nouveaux outils vivent sous /<langue>/<dossier>/ ; l'exercice de respiration garde son adresse."""
+    if cle is None:
+        return f'/{lang}/{DIR[lang]}/' if textes_hub(lang) else None
+    if cle in OUTILS:
+        d = charge(lang).get(cle)
+        return f'/{lang}/{d["slug"]}.html' if d else None
+    d = textes(cle, lang)
+    return f'/{lang}/{DIR[lang]}/{d["slug"]}.html' if d else None
 
 
 def a_venir():
@@ -357,8 +363,7 @@ def liens_html(ap, lang, cat, P, cle):
     TH = ap.charge('themes', lang) or {}
     li += ''.join(f'<li><a href="/{lang}/{TH[k]["slug"]}.html">{E(TH[k]["h1"])}</a></li>' for k in THEMES if k in TH)
     li += ap.piliers.links_li(ap, lang, PILIERS)
-    D = charge(lang)
-    li += ''.join(f'<li><a href="{chemin(lang, k)}">{E(D[k]["fil"])}</a></li>' for k in OUTILS if k != cle and k in D)
+    li += ''.join(f'<li><a href="{h}">{E(nom)}</a></li>' for k, nom, h in [(x['cle'], x['nom'], x['h']) for x in liste(lang)] if k != cle)
     return f'<h2>{E(ap.XL[lang]["themes"])}</h2><ul class="ap-links">{li}</ul>' if li else ''
 
 
@@ -381,12 +386,14 @@ def respiration(ap, bb, lang, cat, P, alts):
         src = p_img or ap.img_world(IMAGE.split('/')[-1][:-4])
     secs = ''.join(section_html(ap, lang, x, o, cache, cat, P) for x in d['sections'])
     seances, titres = seances_html(ap, lang, cat, P, d['seances_t'])
-    bc = [(ap.L[lang]['home'], f'/{lang}/'), (brut['fil'], None)]
+    hub = chemin(lang, None)   # 11-12 : la page entre dans la section « Outils » (fil d'Ariane + autres outils en bas)
+    bc = [(ap.L[lang]['home'], f'/{lang}/')] + ([(COMMUN[lang]['outils'], hub)] if hub else []) + [(brut['fil'], None)]
     faq = [tuple(q) for q in d.get('faq', [])]
     body = (ap.crumbs(lang, bc) + insecable(
             f'<article class="ap-theme ol-page"><h1>{E(d["h1"])}</h1><p class="lead">{E(d["lead"])}</p>'
             '<script>document.documentElement.className+=" js"</script>'
-            + outil_html(o) + secs + seances + ap.cta(lang) + ap.faq_html(lang, faq) + liens_html(ap, lang, cat, P, 'respiration') + '</article>'))
+            + outil_html(o) + secs + seances + ap.cta(lang) + ap.faq_html(lang, faq) + liens_html(ap, lang, cat, P, 'respiration') + '</article>')
+            + grille_autres(lang, 'respiration'))
     faq_ld = [tuple(q) for q in brut.get('faq', [])]
     graph = [
         # 29-11 (audit I-01) : plus de WebApplication (élément « application » que Google veut noté) : la page décrit l'exercice
@@ -403,19 +410,947 @@ def respiration(ap, bb, lang, cat, P, alts):
                                                          for q, r in faq_ld]})
     ld = ap.ld_tag({'@context': 'https://schema.org', '@graph': graph})
     page = ap.page(bb, lang, brut['seo'], brut['desc'], path, alts, src, ld, body, alt_img or brut['h1'])
-    return page.replace('</style>', CSS + '</style>', 1)
+    return page.replace('</style>', CSS + GRILLE_CSS() + '</style>', 1)
+
+
+def grille_autres(lang, cle):
+    """11-12 : « Autres outils gratuits » (même grille que les pages des nouveaux outils), '' sans outils dans la langue."""
+    L = [x for x in liste(lang) if x['cle'] != cle]
+    if not L: return ''
+    c = COMMUN[lang]
+    li = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"])}</span><span><b>{E(x["nom"])}</b>'
+                 f'<span>{E(x["carte"])}</span><em>{E(c["ouvrir"])} →</em></span></a></li>' for x in L)
+    return f'<nav class="ot-autres" data-otx aria-label="{E(c["autres"])}"><h2>{E(c["autres"])}</h2><ul class="ot-grid">{li}</ul></nav>'
+
+
+def GRILLE_CSS():
+    """Les règles de la grille des outils, tirées de OT_CSS (une seule source)."""
+    i = OT_CSS.index('/* autres outils (bas de page)')
+    return OT_CSS[i:]
+
+
+# ═════════════════════════════════════ 08-12-2026 : la section « Outils » ═════════════════════════════════════
+# Demande d'Edouard (document « Outils site web ») : une section d'outils gratuits, bien en vue dans le menu et sur le
+# site, chacun relié à l'application, avec un mot principal et un second par page (_tools/mots_pages.json, aucun doublon :
+# lots fr/en/es-30-outils de ~/Documents/seo-meditadream-1127/pages/lots), un maillage vers de nombreuses pages et un
+# petit panneau des outils sur de nombreuses pages.
+#   page d'ensemble  /fr/outils/  /en/tools/  /es/herramientas/          textes : _tools/outils/hub_<langue>.json
+#   un outil         /fr/outils/<slug>.html …                             textes : _tools/outils/<clé>_<langue>.json
+#   rendu d'un outil _tools/outils_ui/<clé>.py (JS, CSS, widget(c), donnees(c)) ; script assets/outils/<clé>.js
+#   commun           assets/outils/commun.js (window.MDO), assets/outils/parcours.js (questionnaires)
+#   sons             assets/outils/{gongs,sons,voix/<langue>}/*.mp3 (même origine : Web Audio) ; longues narrations sur R2
+# L'exercice de respiration (27-11) garde son adresse, son titre et son H1 : il entre dans la section par le menu,
+# la page d'ensemble et les panneaux.
+import importlib, sys
+from types import SimpleNamespace
+
+LANGS = ['fr', 'en', 'es']
+DIR = {'fr': 'outils', 'en': 'tools', 'es': 'herramientas'}
+DEPTH = 2
+TXT = os.path.join(T, 'outils')
+UI = os.path.join(T, 'outils_ui')
+AUDIO = 'https://audio.meditadream.com/am-social/outils-site/v1'   # narrations longues (body scan, Jacobson)
+
+# Ordre d'affichage (page d'ensemble, menu, panneaux) : (clé, groupe, couleur d'accent, photo de _queue/photos.json)
+REG = [
+    ('test', 'connaitre', '245,190,90', 'p12'),
+    ('minuteur', 'mediter', '212,175,106', 'p36'),
+    ('respiration', 'respirer', '125,200,170', None),
+    ('sons', 'mediter', '110,200,230', 'p32'),
+    ('calcsommeil', 'dormir', '142,167,255', 'p34'),
+    ('sphere', 'respirer', '120,190,220', 'p43'),
+    ('bodyscan', 'respirer', '160,140,255', 'p38'),
+    ('jacobson', 'respirer', '230,170,120', 'p40'),
+    ('stress', 'connaitre', '125,200,170', 'p26'),
+    ('sommeil', 'dormir', '130,150,240', 'p41'),
+    ('humeur', 'connaitre', '240,170,70', 'p24'),
+    ('types', 'connaitre', '240,140,150', 'p23'),
+    ('quizchakras', 'connaitre', '166,107,224', 'p46'),
+    ('symboles', 'connaitre', '212,175,106', 'p11'),
+    ('programme', 'pratiquer', '120,220,190', 'p25'),
+    ('defis', 'pratiquer', '230,120,80', 'p09'),
+    ('mandala', 'mediter', '200,150,255', 'p49'),
+    ('chrono', 'mediter', '200,180,140', 'p05'),
+]
+ACC = {k: a for k, _, a, _ in REG}
+GROUPE = {k: g for k, g, _, _ in REG}
+PHOTO = {k: ph for k, _, _, ph in REG}
+GROUPES = ['mediter', 'respirer', 'dormir', 'connaitre', 'pratiquer']
+VEDETTES = ['test', 'minuteur', 'respiration', 'sons', 'calcsommeil', 'quizchakras']   # panneau par défaut
+# Panneau d'une page : outils choisis d'après le sujet de la page (premier motif trouvé dans l'adresse ou le titre)
+SUJETS = [
+    (r'sommeil|dormir|endorm|insomn|sleep|bedtime|insomnia|sue[nñ]o|dormir|noche|nuit|night|nidra|nsdr|reve|dream|lucid', ['calcsommeil', 'sommeil', 'sons', 'bodyscan', 'jacobson', 'sphere']),
+    (r'stress|anxi|angoiss|ansiedad|estr[eé]s|calm|panic|panique', ['stress', 'respiration', 'sphere', 'jacobson', 'humeur', 'sons']),
+    (r'chakra|kundalini|aura|energ', ['quizchakras', 'symboles', 'mandala', 'types', 'test', 'programme']),
+    (r'[eé]motion|emoci|humeur|mood|ombre|shadow|sombra|deuil|grief|duelo|col[eè]re|anger|ira', ['humeur', 'stress', 'symboles', 'respiration', 'types', 'programme']),
+    (r'respir|breath|souffle|coh[eé]rence|coherent|pranayama', ['respiration', 'sphere', 'jacobson', 'minuteur', 'stress', 'sons']),
+    (r'corps|body|cuerpo|scan|relax|d[eé]tente|yoga|qi-?gong|tension', ['bodyscan', 'jacobson', 'respiration', 'sons', 'sphere', 'minuteur']),
+    (r'symbol|s[ií]mbol|arbre-de-vie|tree-of-life|mandala|tarot|oracle|bouddh|buddh|budis', ['symboles', 'mandala', 'quizchakras', 'types', 'test', 'humeur']),
+    (r'd[eé]fi|challenge|reto|30-|21-|habit|habitude|h[aá]bito|quotidien|daily|diaria|routine|rutina|matin|morning|ma[nñ]ana', ['defis', 'programme', 'minuteur', 'chrono', 'test', 'respiration']),
+    (r'd[eé]but|beginner|principiante|commencer|start|empezar|apprendre|learn|aprender|technique|t[eé]cnica|types?-|tipos', ['test', 'types', 'programme', 'minuteur', 'respiration', 'sons']),
+    (r'astral|transe|trance|chaman|shaman|visuali|monde|world|mundo|lieux|sacred|sagrad', ['mandala', 'sons', 'symboles', 'types', 'test', 'minuteur']),
+    (r'minuteur|timer|temporiz|silence|silenc|vipassana|zen|zaz', ['minuteur', 'chrono', 'sons', 'programme', 'defis', 'test']),
+]
+
+# Icônes au trait (viewBox 0 0 32 32, couleur du texte) : une par outil, dessinées pour le site
+ICONES = {
+    'test': '<circle cx="16" cy="16" r="12"/><path d="M20.6 11.4l-2.9 6.3-6.3 2.9 2.9-6.3z"/><circle cx="16" cy="16" r="1.1" fill="currentColor" stroke="none"/>',
+    'minuteur': '<path d="M5.5 15.5h21c0 5.8-4.7 9.8-10.5 9.8S5.5 21.3 5.5 15.5z"/><path d="M11.5 27h9"/><path d="M12 11.2c-1-1.2-1-2.4 0-3.6s1-2.4 0-3.6M16 11.2c-1-1.2-1-2.4 0-3.6s1-2.4 0-3.6M20 11.2c-1-1.2-1-2.4 0-3.6s1-2.4 0-3.6"/>',
+    'respiration': '<path d="M4 11.5h13a3.5 3.5 0 1 0-3.4-4.3"/><path d="M4 16.5h19.5a3.5 3.5 0 1 1-3.4 4.3"/><path d="M4 21.5h9"/>',
+    'sons': '<path d="M4 16h1.5M8.5 12v8M12.5 7.5v17M16.5 11v10M20.5 8.5v15M24.5 12.5v7M27.5 16H28"/>',
+    'calcsommeil': '<path d="M15.5 4.5a8.5 8.5 0 1 0 9.3 11.4 7 7 0 0 1-9.3-11.4z"/><path d="M3 26.5c2.2-2.8 4.4-2.8 6.6 0s4.4 2.8 6.6 0 4.4-2.8 6.6 0 4.2 2.8 6.2 0"/>',
+    'sphere': '<circle cx="16" cy="16" r="4.2"/><circle cx="16" cy="16" r="8.4" opacity=".7"/><circle cx="16" cy="16" r="12.6" opacity=".4"/>',
+    'bodyscan': '<circle cx="16" cy="6.5" r="2.7"/><path d="M16 9.6v8.6M10.2 12.8l5.8 1.9 5.8-1.9M12.6 27l3.4-8.8 3.4 8.8"/><path d="M4.5 19h23" stroke-dasharray="1.2 2.6"/>',
+    'jacobson': '<path d="M11 18.5V9.2a1.5 1.5 0 0 1 3 0v6M14 15V7a1.5 1.5 0 0 1 3 0v8M17 15V8.2a1.5 1.5 0 0 1 3 0V16M20 16v-4.6a1.5 1.5 0 0 1 3 0v7.4c0 4.6-3.1 8.2-7.6 8.2-3 0-5.1-1.4-6.7-3.9l-3-4.6a1.6 1.6 0 0 1 2.6-1.9l2.7 2.9"/>',
+    'stress': '<path d="M5 22.5a11 11 0 1 1 22 0"/><path d="M16 22.5l5.2-7"/><circle cx="16" cy="22.5" r="1.5"/><path d="M8.6 13.8l1.3 1.1M16 9.7v1.7M23.4 13.8l-1.3 1.1"/>',
+    'sommeil': '<path d="M4 24.5V9M4 19.5h24v5M28 19.5v-3.2a4 4 0 0 0-4-4H14.5v7.2"/><circle cx="9.3" cy="15.2" r="2.4"/><path d="M20 4.5h4l-4 4h4"/>',
+    'humeur': '<circle cx="11.5" cy="11" r="3.8"/><path d="M11.5 3.8v1.4M5.4 6l1 1M3.5 11.2h1.4M17.6 6l-1 1"/><path d="M10.5 25.5h12.6a4.3 4.3 0 0 0 .6-8.6 5.8 5.8 0 0 0-11.2 1.4 3.6 3.6 0 0 0-2 7.2z"/>',
+    'types': '<circle cx="16" cy="7.3" r="2.6"/><path d="M16 10.8v6.2M9.4 15.2l6.6 1.8 6.6-1.8M6 24.2c3-1.9 6.5-2.7 10-2.7s7 .8 10 2.7M10.6 21.6l5.4-4.6 5.4 4.6"/>',
+    'quizchakras': '<ellipse cx="16" cy="16" rx="9.5" ry="13" opacity=".45"/><circle cx="16" cy="5.6" r="1.4"/><circle cx="16" cy="9.1" r="1.4"/><circle cx="16" cy="12.6" r="1.4"/><circle cx="16" cy="16.1" r="1.4"/><circle cx="16" cy="19.6" r="1.4"/><circle cx="16" cy="23.1" r="1.4"/><circle cx="16" cy="26.6" r="1.4"/>',
+    'symboles': '<circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="2.6"/><path d="M16 5.5v7.9M16 18.6v7.9M5.5 16h7.9M18.6 16h7.9M8.6 8.6l5.6 5.6M17.8 17.8l5.6 5.6M23.4 8.6l-5.6 5.6M14.2 17.8l-5.6 5.6"/>',
+    'programme': '<rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 12.5h22M11 4.5v5M21 4.5v5M11.8 19.6l3 3 5.6-6.1"/>',
+    'defis': '<path d="M3.5 26.5l8.5-12.5 5 7 3-4 8.5 9.5z"/><path d="M12 14V4.5l6 2.6-6 2.6"/>',
+    'mandala': '<circle cx="16" cy="16" r="2.4"/><path d="M16 4c2.4 2.9 2.4 6.3 0 9.2-2.4-2.9-2.4-6.3 0-9.2zM16 28c-2.4-2.9-2.4-6.3 0-9.2 2.4 2.9 2.4 6.3 0 9.2zM4 16c2.9-2.4 6.3-2.4 9.2 0-2.9 2.4-6.3 2.4-9.2 0zM28 16c-2.9 2.4-6.3 2.4-9.2 0 2.9-2.4 6.3-2.4 9.2 0z"/><path d="M7.5 7.5c3.7.3 6 2.6 6.3 6.3-3.7-.3-6-2.6-6.3-6.3zM24.5 24.5c-3.7-.3-6-2.6-6.3-6.3 3.7.3 6 2.6 6.3 6.3zM24.5 7.5c-.3 3.7-2.6 6-6.3 6.3.3-3.7 2.6-6 6.3-6.3zM7.5 24.5c.3-3.7 2.6-6 6.3-6.3-.3 3.7-2.6 6-6.3 6.3z" opacity=".6"/>',
+    'chrono': '<circle cx="16" cy="18" r="10"/><path d="M16 18v-5.4M13 3.5h6M16 3.5V8M24.2 9.6l1.9-1.9"/>',
+    'hub': '<path d="M16 3.5l2.7 9.8 9.8 2.7-9.8 2.7-2.7 9.8-2.7-9.8L3.5 16l9.8-2.7z"/>',
+}
+
+
+def icone(cle, cls='', taille=None):
+    """Icône au trait d'un outil (svg en ligne, décorative)."""
+    t = f' width="{taille}" height="{taille}"' if taille else ''
+    return (f'<svg class="{cls}" viewBox="0 0 32 32"{t} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONES.get(cle, ICONES["hub"])}</svg>')
+
+
+_T2 = {}
+
+
+def textes(cle, lang):
+    """Textes d'un nouvel outil dans une langue (None sans fichier)."""
+    f = os.path.join(TXT, f'{cle}_{lang}.json')
+    if not os.path.exists(f): return None
+    m = os.path.getmtime(f)
+    if _T2.get(f, (None,))[0] != m:
+        try:
+            _T2[f] = (m, json.load(open(f, encoding='utf-8')))
+        except Exception as e:   # un fichier de textes cassé ne bloque jamais la construction du site
+            print(f'  ! outil {cle} ({lang}) : textes illisibles ({e})')
+            return None
+    return _T2[f][1]
+
+
+def textes_hub(lang):
+    return textes('hub', lang)
+
+
+def nom(cle, lang):
+    """(nom court, une ligne de description) d'un outil, pour le menu, la page d'ensemble et les panneaux."""
+    d = charge(lang).get(cle) if cle in OUTILS else textes(cle, lang)
+    if not d: return None, None
+    return d.get('court') or d.get('fil'), d.get('carte') or d.get('lead')
+
+
+def liste(lang):
+    """Outils publiés dans la langue, dans l'ordre d'affichage : [{cle, nom, carte, h, groupe, acc}]."""
+    out = []
+    for k, g, a, _ in REG:
+        h = chemin(lang, k)
+        n, c = nom(k, lang)
+        if h and n and (k in OUTILS or ui(k)):
+            out.append({'cle': k, 'nom': n, 'carte': c, 'h': h, 'groupe': g, 'acc': a})
+    return out
+
+
+def ui(cle):
+    """Module de rendu d'un outil (_tools/outils_ui/<clé>.py), ou None."""
+    f = os.path.join(UI, f'{cle}.py')
+    if not os.path.exists(f): return None
+    if UI not in sys.path: sys.path.insert(0, UI)
+    try:
+        m = sys.modules.get(cle)
+        if m is not None and os.path.dirname(os.path.abspath(getattr(m, '__file__', None) or '')) != UI:
+            # 11-12 : nom déjà pris par un module de Python (« types ») → fichier chargé sous le nom outils_ui_<clé>
+            nom = 'outils_ui_' + cle
+            if nom not in sys.modules:
+                import importlib.util as iu   # « import importlib.util » rendrait importlib local à toute la fonction
+                spec = iu.spec_from_file_location(nom, f)
+                m = iu.module_from_spec(spec); sys.modules[nom] = m
+                try: spec.loader.exec_module(m)
+                except Exception: sys.modules.pop(nom, None); raise
+            return sys.modules[nom]
+        return importlib.import_module(cle)
+    except Exception as e:
+        print(f'  ! outil {cle} : {e}')
+        return None
+
+
+def fichier(p):
+    """Le fichier du site derrière une adresse interne (None s'il n'existe pas)."""
+    q = p.split('#')[0]
+    f = os.path.join(ROOT, q.lstrip('/') + ('index.html' if q.endswith('/') else ''))
+    return f if os.path.exists(f) else None
+
+
+def titre_page(p):
+    """H1 d'une page du site (pour l'ancre d'un lien « pour aller plus loin »)."""
+    f = fichier(p)
+    if not f: return None
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S)
+    return html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else None
+
+
+# Libellés communs (scripts et blocs partagés)
+COMMUN = {
+    'fr': {'copie': 'Lien copié', 'bravo': 'Bonne réponse.', 'presque': 'Pas tout à fait.', 'refaire': 'Recommencer', 'partager': 'Partager',
+           'dernier': 'Ton dernier résultat : {r}', 'suivant': 'Suivant', 'retour': 'Question précédente', 'question': 'Question',
+           'sur': 'sur', 'resultat': 'Ton résultat', 'dans_app': 'Dans l’application MeditaDream', 'app_b': 'Continuer dans l’app gratuite',
+           'sansjs': 'Cet outil a besoin de JavaScript pour fonctionner.', 'eye': 'Outil gratuit · sans inscription',
+           'app_t': 'Va plus loin avec l’app MeditaDream', 'outils': 'Outils', 'outils_t': 'Outils gratuits',
+           'tous': 'Tous les outils', 'autres': 'Autres outils gratuits', 'plus_loin': 'Pour aller plus loin', 'seances_app': 'Les séances de l’app',
+           'sommaire': 'Sommaire', 'ouvrir': 'Ouvrir', 'p_t': 'Pratique tout de suite, sans rien installer', 'faq': 'Questions fréquentes',
+           'min': 'min', 'type_a': 'Article', 'type_g': 'Guide', 'type_o': 'Objectif', 'type_p': 'Page', 'type_m': 'Méditations', 'type_s': 'Séance',
+           'dans_app_b': 'Télécharger l’app'},
+    'en': {'copie': 'Link copied', 'bravo': 'Correct.', 'presque': 'Not quite.', 'refaire': 'Start again', 'partager': 'Share',
+           'dernier': 'Your last result: {r}', 'suivant': 'Next', 'retour': 'Previous question', 'question': 'Question',
+           'sur': 'of', 'resultat': 'Your result', 'dans_app': 'In the MeditaDream app', 'app_b': 'Continue in the free app',
+           'sansjs': 'This tool needs JavaScript to work.', 'eye': 'Free tool · no sign-up',
+           'app_t': 'Go further with the MeditaDream app', 'outils': 'Tools', 'outils_t': 'Free tools',
+           'tous': 'All tools', 'autres': 'More free tools', 'plus_loin': 'Keep exploring', 'seances_app': 'Sessions in the app',
+           'sommaire': 'Contents', 'ouvrir': 'Open', 'p_t': 'Practice right now, nothing to install', 'faq': 'FAQ',
+           'min': 'min', 'type_a': 'Article', 'type_g': 'Guide', 'type_o': 'Goal', 'type_p': 'Page', 'type_m': 'Meditations', 'type_s': 'Session',
+           'dans_app_b': 'Get the app'},
+    'es': {'copie': 'Enlace copiado', 'bravo': 'Correcto.', 'presque': 'No exactamente.', 'refaire': 'Empezar de nuevo', 'partager': 'Compartir',
+           'dernier': 'Tu último resultado: {r}', 'suivant': 'Siguiente', 'retour': 'Pregunta anterior', 'question': 'Pregunta',
+           'sur': 'de', 'resultat': 'Tu resultado', 'dans_app': 'En la app MeditaDream', 'app_b': 'Seguir en la app gratuita',
+           'sansjs': 'Esta herramienta necesita JavaScript para funcionar.', 'eye': 'Herramienta gratuita · sin registro',
+           'app_t': 'Ve más lejos con la app MeditaDream', 'outils': 'Herramientas', 'outils_t': 'Herramientas gratis',
+           'tous': 'Todas las herramientas', 'autres': 'Más herramientas gratis', 'plus_loin': 'Para ir más lejos', 'seances_app': 'Las sesiones de la app',
+           'sommaire': 'Índice', 'ouvrir': 'Abrir', 'p_t': 'Practica ahora mismo, sin instalar nada', 'faq': 'Preguntas frecuentes',
+           'min': 'min', 'type_a': 'Artículo', 'type_g': 'Guía', 'type_o': 'Objetivo', 'type_p': 'Página', 'type_m': 'Meditaciones', 'type_s': 'Sesión',
+           'dans_app_b': 'Descargar la app'},
+}
+
+
+def ver(rel):
+    """Empreinte d'un fichier du site (?v=… : le cache des navigateurs ne garde jamais l'ancienne version)."""
+    try:
+        return hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]
+    except OSError:
+        return '0'
+
+
+# ───────────────────────────── styles ─────────────────────────────
+OT_CSS = """
+.ot{--accc:rgb(var(--acc-rgb))}
+.ot .crumbs{max-width:1100px;margin:0 auto 4px;padding:0 20px;flex-wrap:wrap}
+.ot-hero{position:relative;max-width:920px;margin:0 auto;padding:12px 20px 28px;text-align:center;isolation:isolate}
+.ot-hero::before{content:"";position:absolute;inset:-100px -30vw -20px;z-index:-1;pointer-events:none;
+ background:radial-gradient(38% 62% at 50% 34%,rgba(var(--acc-rgb),.20),rgba(10,10,20,0) 70%),radial-gradient(30% 50% at 12% 6%,rgba(122,96,180,.16),rgba(10,10,20,0) 70%)}
+.ot-hic{display:inline-flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;margin:0 0 14px;color:var(--accc);
+ border:1px solid rgba(var(--acc-rgb),.5);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.24),rgba(var(--acc-rgb),.04) 70%);box-shadow:0 0 44px -6px rgba(var(--acc-rgb),.6)}
+.ot-hic svg{width:34px;height:34px}
+.ot-hero .pl-eye{justify-content:center;margin-bottom:12px}
+.ot-hero h1{font-size:clamp(33px,4.9vw,56px);line-height:1.06;letter-spacing:-.01em;margin:0 auto 14px;max-width:20ch;text-wrap:balance;
+ background:linear-gradient(180deg,#fff9ec 35%,#E9CF98);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ot-hero .pl-lead{margin:0 auto;max-width:62ch;text-wrap:pretty}
+.ot-stage{position:relative;max-width:1100px;margin:0 auto;padding:0 20px;scroll-margin-top:80px}
+.ot-card{position:relative;isolation:isolate;border-radius:30px;border:1px solid rgba(212,175,106,.42);padding:clamp(18px,3.4vw,36px);
+ color:var(--ink);font:15px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;
+ background:radial-gradient(85% 55% at 50% -8%,rgba(var(--acc-rgb),.22),rgba(10,10,20,0) 72%),radial-gradient(55% 45% at 100% 100%,rgba(122,96,180,.16),rgba(10,10,20,0) 70%),linear-gradient(180deg,#17162d,#0d0c1a);
+ box-shadow:0 50px 110px -60px rgba(0,0,0,.95),0 0 90px -46px rgba(var(--acc-rgb),.65)}
+.ot-card::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:.7;
+ background-image:radial-gradient(1.2px 1.2px at 8% 14%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1px 1px at 22% 78%,rgba(255,255,255,.4),transparent 60%),
+ radial-gradient(1.3px 1.3px at 64% 9%,rgba(243,217,164,.6),transparent 60%),radial-gradient(1px 1px at 86% 36%,rgba(255,255,255,.45),transparent 60%),
+ radial-gradient(1.2px 1.2px at 93% 82%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1px 1px at 41% 92%,rgba(243,217,164,.45),transparent 60%),
+ radial-gradient(1px 1px at 33% 30%,rgba(255,255,255,.3),transparent 60%),radial-gradient(1px 1px at 72% 64%,rgba(255,255,255,.28),transparent 60%)}
+.ot-card [hidden]{display:none!important}
+.ot-card button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.ot-card a{color:var(--gold)}
+.ot-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.ot-k{font:600 11.5px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.ot-h{font:600 clamp(23px,2.8vw,30px)/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8;margin:0 0 10px;text-wrap:balance}
+.ot-p{font-size:15.5px;line-height:1.6;color:var(--muted);margin:0 0 14px}
+.ot-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border:0;border-radius:99px;cursor:pointer;
+ background:linear-gradient(135deg,#E2C285,#b8934f);color:#161122!important;font:600 16px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:none;
+ box-shadow:0 12px 30px -12px rgba(212,175,106,.75);transition:filter .15s,transform .15s}
+.ot-btn:hover{filter:brightness(1.07)}.ot-btn:active{transform:translateY(1px)}
+.ot-btn[disabled]{opacity:.45;cursor:default;box-shadow:none;filter:none}
+.ot-btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid rgba(212,175,106,.55);border-radius:99px;
+ background:transparent;color:var(--ink)!important;font:500 15px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.ot-btn2:hover{border-color:var(--gold);color:var(--gold)!important;background:rgba(212,175,106,.06)}
+.ot-btn:focus-visible,.ot-btn2:focus-visible,.ot-card button:focus-visible,.ot-card a:focus-visible{outline:2px solid #F3D9A4;outline-offset:3px}
+.ot-seg{display:flex;flex-wrap:wrap;gap:8px}
+.ot-seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.ot-seg label{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.16);border-radius:99px;cursor:pointer;
+ background:rgba(255,255,255,.03);color:var(--muted);font:500 14.5px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;
+ transition:border-color .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.ot-seg label:hover{border-color:rgba(212,175,106,.5);color:var(--ink)}
+.ot-seg input:checked+label{border-color:var(--gold);background:rgba(212,175,106,.15);color:#fff7e8}
+.ot-seg input:focus-visible+label{outline:2px solid #F3D9A4;outline-offset:2px}
+.ot-switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font-size:14.5px;cursor:pointer}
+.ot-switch i{position:relative;flex:none;width:42px;height:24px;border:1px solid rgba(255,255,255,.4);border-radius:99px;background:rgba(255,255,255,.1);transition:background .15s}
+.ot-switch i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#F5E6C8;transition:transform .15s}
+.ot-switch[aria-checked=true]{color:#fff7e8}.ot-switch[aria-checked=true] i{border-color:#D4AF6A;background:#b8934f}.ot-switch[aria-checked=true] i::after{transform:translateX(18px)}
+.ot-range{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;--v:50%}
+.ot-range:focus{outline:none}.ot-range:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px;border-radius:8px}
+.ot-range::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,#D4AF6A var(--v),rgba(255,255,255,.16) var(--v))}
+.ot-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#F5E6C8;border:2px solid #b8934f;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.ot-range::-moz-range-track{height:4px;border-radius:99px;background:rgba(255,255,255,.16)}
+.ot-range::-moz-range-progress{height:4px;border-radius:99px;background:#D4AF6A}
+.ot-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#F5E6C8;border:2px solid #b8934f}
+.ot-barre{height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.ot-barre i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b8934f,#F3D9A4);transition:width .35s ease}
+.ot-nojs{display:none;font-size:15px;line-height:1.6;color:var(--muted)}
+html:not(.js) .ot-nojs{display:block}html:not(.js) .ot-ui{display:none}
+.ot-bulle{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:calc(100vw - 32px);
+ padding:12px 18px;border-radius:14px;border:1px solid rgba(212,175,106,.5);background:#1d1b33;color:#fff7e8;font:500 14.5px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif;
+ box-shadow:0 20px 40px -18px #000;transition:opacity .25s,transform .25s}
+.ot-bulle.on{opacity:1;transform:translate(-50%,0)}
+/* résultat d'un outil */
+.ot-r{max-width:760px;margin:0 auto;text-align:left}
+.ot-r-h{font:600 clamp(27px,3.4vw,36px)/1.1 'Cormorant Garamond',Georgia,serif;color:#fff7e8;margin:0 0 12px;text-wrap:balance}
+.ot-r-h em{font-style:normal;background:linear-gradient(180deg,#fff9ec 30%,rgb(var(--acc-rgb)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ot-r-p{font-size:16.5px;line-height:1.65;color:var(--muted);margin:0 0 16px}
+.ot-r-p b,.ot-r-p strong{color:#fff7e8;font-weight:600}
+.ot-r-l{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.ot-r-l li{position:relative;padding:0 0 0 26px;font-size:15.5px;line-height:1.55;color:var(--ink)}
+.ot-r-l li::before{content:"✦";position:absolute;left:2px;top:1px;font-size:12px;color:var(--accc)}
+.ot-r-t{font:600 11.5px/1.25 'Avenir Next',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.ot-r-app{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 0;padding:16px 18px;border-radius:18px;border:1px solid rgba(212,175,106,.35);background:rgba(212,175,106,.06)}
+.ot-r-app p{flex:1 1 240px;margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+.ot-r-app .badges{margin:0!important;justify-content:flex-start!important}
+/* séances de l'app */
+.ot-med{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ot-med a{display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:center;height:100%;box-sizing:border-box;padding:10px 12px;border-radius:16px;
+ border:1px solid var(--line);background:rgba(255,255,255,.025);text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+.ot-med a:hover{border-color:rgba(var(--acc-rgb),.65);background:rgba(var(--acc-rgb),.06)}
+.ot-med img{width:50px;height:50px;margin:0;border:0;border-radius:12px;background:radial-gradient(circle,rgba(var(--acc-rgb),.2),rgba(0,0,0,0) 70%)}
+.ot-med b{display:block;font:600 18.5px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.ot-med em{display:block;margin-top:3px;font:normal 12.5px/1.35 'Avenir Next',sans-serif;color:var(--accc);font-variant-numeric:tabular-nums}
+.ot-med span span{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+/* questionnaires */
+.ot-pc{max-width:740px;margin:0 auto}
+.ot-pc-intro{text-align:center;padding:6px 0 4px}
+.ot-pc-intro .ot-p{max-width:54ch;margin:0 auto 20px}
+.ot-pc-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.ot-pc-meta li{font:500 12.5px/1 'Avenir Next',sans-serif;color:var(--ink);border:1px solid rgba(var(--acc-rgb),.42);background:rgba(var(--acc-rgb),.08);border-radius:99px;padding:8px 13px}
+.ot-pc-dernier{margin:14px 0 0;font-size:14px;color:var(--dim)}
+.ot-pc-top{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ot-pc-top .ot-barre{flex:1}
+.ot-pc-ret{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;font-size:17px;line-height:1}
+.ot-pc-ret:hover{border-color:var(--gold);color:var(--gold)}
+.ot-pc-n{flex:none}.ot-pc-n b{color:#fff7e8;font-weight:600}
+.ot-pc fieldset{border:0;margin:20px 0 0;padding:0;min-width:0}
+.ot-pc-quest{display:block;float:none;width:100%;padding:0;margin:0 0 6px;font:600 clamp(23px,2.9vw,30px)/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:balance;outline:none}
+.ot-pc-aide{font-size:14.5px;line-height:1.5;color:var(--dim);margin:0}
+.ot-pc-opts{display:grid;gap:10px;margin:18px 0 0}
+.ot-pc-opts.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ot-pc-opts input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ot-pc-opts label{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border:1px solid rgba(255,255,255,.14);border-radius:16px;cursor:pointer;
+ background:rgba(255,255,255,.03);color:var(--ink);font-size:16px;line-height:1.35;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.ot-pc-opts label:hover{border-color:rgba(var(--acc-rgb),.7);background:rgba(var(--acc-rgb),.07)}
+.ot-pc-c{position:relative;flex:0 0 22px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:1.5px solid rgba(255,255,255,.38);transition:background .15s,border-color .15s}
+.ot-pc-opts input[type=checkbox]+label .ot-pc-c{border-radius:7px}
+.ot-pc-opts input:checked+label{border-color:var(--accc);background:rgba(var(--acc-rgb),.15)}
+.ot-pc-opts input:checked+label .ot-pc-c{border-color:var(--accc);background:var(--accc);box-shadow:inset 0 0 0 4px #17162d}
+.ot-pc-opts input:focus-visible+label{outline:2px solid #F3D9A4;outline-offset:2px}
+.ot-pc-opts input:disabled+label{cursor:default}
+.ot-pc-opts label.bon{border-color:#7fd1a6;background:rgba(127,209,166,.15)}
+.ot-pc-opts label.faux{border-color:#e48a8a;background:rgba(228,138,138,.12)}
+.ot-pc-expl{margin:14px 0 0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:15px;line-height:1.6;color:var(--muted)}
+.ot-pc-expl b{color:#fff7e8}
+.ot-pc [data-suite]{margin:18px 0 0}
+.ot-pc-res{outline:none}
+.ot-pc-fin{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0 0}
+.ot-cl{list-style:none;padding:0;margin:6px 0 18px;display:grid;gap:10px}
+.ot-cl li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 48px;align-items:center;gap:12px;font-size:14.5px;color:var(--ink)}
+.ot-cl i{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.ot-cl b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(var(--acc-rgb),.55),var(--accc))}
+.ot-cl em{font-style:normal;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.ot-recap{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;counter-reset:rc}
+.ot-recap li{counter-increment:rc;position:relative;padding:10px 14px 10px 44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:14.5px;line-height:1.45}
+.ot-recap li::before{content:counter(rc);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 12px/1 'Avenir Next',sans-serif;background:rgba(127,209,166,.2);color:#bff0d4}
+.ot-recap li.faux::before{background:rgba(228,138,138,.2);color:#ffd0d0}
+.ot-recap b{display:block;font-weight:500;color:var(--ink)}.ot-recap span{display:block;color:var(--muted)}
+@media(max-width:560px){.ot-pc-opts.deux{grid-template-columns:1fr}.ot-cl li{grid-template-columns:minmax(0,1fr) 70px 42px}}
+/* bandeau de l'app sous l'outil */
+.ot-app{max-width:1100px;margin:18px auto 0;padding:0 20px}
+.ot-app>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 20px;align-items:center;padding:16px 20px;border-radius:22px;border:1px solid var(--line);
+ background:linear-gradient(90deg,rgba(212,175,106,.09),rgba(255,255,255,.015) 70%)}
+.ot-app img.ot-app-i{display:block;width:58px;height:58px;margin:0;border-radius:15px;box-shadow:0 10px 26px -12px rgba(0,0,0,.85)}
+.ot-app b{display:block;font:600 21px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.ot-app span{display:block;margin-top:3px;font:14.5px/1.5 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted)}
+.ot-app .badges{margin:0!important;justify-content:flex-end!important}
+@media(max-width:820px){.ot-app>div{grid-template-columns:auto minmax(0,1fr)}.ot-app .badges{grid-column:1/-1;justify-content:flex-start!important}}
+/* corps de page */
+.ot .pl-body{margin-top:44px}
+.ot-fig{margin:6px 0 22px}
+.ot-fig img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,106,.3);margin:0;box-shadow:0 30px 70px -40px rgba(0,0,0,.9)}
+.ot-fig figcaption{font:13.5px/1.5 'Avenir Next',sans-serif;color:var(--dim);margin-top:8px;text-align:center}
+.pl-art .ot-go{display:inline-flex;align-items:center;gap:8px;margin:6px 0 10px;padding:11px 20px;border:1px solid rgba(212,175,106,.6);border-radius:99px;
+ text-decoration:none;font:600 14.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--gold)}
+.pl-art .ot-go:hover{background:rgba(212,175,106,.12)}
+.ot-lies{list-style:none;padding:0;margin:14px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ot-lies a{display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-decoration:none}
+.ot-lies a:hover{border-color:rgba(212,175,106,.6)}
+.ot-lies em{font:600 11px/1 'Avenir Next',sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--accc)}
+.ot-lies b{font:600 19px/1.25 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.pl-art .ot-lies a{color:inherit}
+/* autres outils (bas de page) et page d'ensemble */
+.ot-autres{max-width:1180px;margin:46px auto 0;padding:0 20px}
+.ot-autres>h2{font-size:clamp(26px,3.2vw,34px);color:#fff7e8;font-weight:500;margin:10px 0 6px;text-align:center}
+.ot-autres>p{text-align:center;margin:0 0 20px;font:15px/1.5 'Avenir Next',sans-serif;color:var(--muted)}
+.ot-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ot-grid a{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;height:100%;box-sizing:border-box;padding:16px;border-radius:20px;
+ border:1px solid rgba(var(--acc-rgb),.3);background:linear-gradient(180deg,rgba(var(--acc-rgb),.08),rgba(255,255,255,.01));text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+.ot-grid a:hover{border-color:rgba(var(--acc-rgb),.75);box-shadow:0 18px 40px -26px rgba(var(--acc-rgb),.85);transform:translateY(-2px)}
+.ot-gi{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;color:rgb(var(--acc-rgb));border:1px solid rgba(var(--acc-rgb),.45);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.22),rgba(var(--acc-rgb),.03) 70%)}
+.ot-gi svg{width:26px;height:26px}
+.ot-grid b,.ot-grid h3{display:block;margin:2px 0 5px;font:600 21px/1.18 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.ot-grid span{display:block;font:14px/1.5 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted)}
+.ot-grid em{display:inline-block;margin-top:8px;font:600 12.5px/1 'Avenir Next',sans-serif;font-style:normal;color:rgb(var(--acc-rgb))}
+.ot-grid a[aria-current]{border-style:dashed;opacity:.6}
+@media(max-width:560px){.ot-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ot-grid a{transition:none}.ot-grid a:hover{transform:none}.ot-barre i{transition:none}}
+"""
+
+HUB_CSS = """
+.oth .pl-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.oth .pl-hero h1{font-size:clamp(36px,5.2vw,60px)}
+.ot-orb{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:1;margin:0}
+.ot-orb::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(243,217,164,.34),rgba(212,175,106,.10) 52%,rgba(122,96,180,.14) 70%,rgba(10,10,20,0) 72%);
+ box-shadow:0 0 90px -10px rgba(212,175,106,.45);animation:ot-souffle 10s ease-in-out infinite}
+.ot-orb::after{content:"";position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(212,175,106,.28)}
+.ot-orb ol{list-style:none;margin:0;padding:0;position:absolute;inset:0;animation:ot-tour 120s linear infinite}
+.ot-orb li{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;transform:rotate(var(--a)) translate(min(43vw,182px)) rotate(calc(-1 * var(--a)))}
+.ot-orb li.in{transform:rotate(var(--a)) translate(min(26vw,108px)) rotate(calc(-1 * var(--a)))}
+.ot-orb a{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;color:rgb(var(--acc-rgb));text-decoration:none;
+ border:1px solid rgba(var(--acc-rgb),.55);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.28),#0f0e1c 72%);box-shadow:0 0 24px -6px rgba(var(--acc-rgb),.7);
+ animation:ot-tour 120s linear infinite reverse;transition:transform .2s}
+.ot-orb a:hover,.ot-orb a:focus-visible{transform:scale(1.14)}
+.ot-orb svg{width:26px;height:26px}
+.ot-orb .c{position:absolute;inset:38%;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#F3D9A4}
+.ot-orb .c svg{width:46%;height:46%}
+@keyframes ot-tour{to{transform:rotate(360deg)}}
+@keyframes ot-souffle{0%,100%{transform:scale(.9);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ot-orb ol,.ot-orb a,.ot-orb::before{animation:none}}
+@media(max-width:860px){.oth .pl-hero{grid-template-columns:1fr}.ot-orb{width:min(88%,340px)}}
+.ot-grp{max-width:1180px;margin:0 auto;padding:0 20px}
+.ot-grp+.ot-grp{margin-top:38px}
+.ot-grp>h2{display:flex;align-items:center;gap:12px;font-size:clamp(27px,3.4vw,36px);color:#fff7e8;font-weight:500;margin:0 0 6px}
+.ot-grp>h2::before{content:"✦";font-size:14px;color:var(--gold)}
+.ot-grp>p{margin:0 0 18px;max-width:70ch;font:16px/1.6 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted)}
+.oth .pl-body{margin-top:56px}
+"""
+
+# Panneau « Outils gratuits » des autres pages du site (blog, catégories, guides, objectifs, accueils)
+PANNEAU_CSS = """
+.otp{margin:34px 0 26px;padding:20px 20px 18px;border-radius:22px;border:1px solid rgba(212,175,106,.38);
+ background:radial-gradient(90% 120% at 0% 0%,rgba(212,175,106,.12),rgba(255,255,255,.015) 60%),#0f0e1c;font-family:'Avenir Next','Segoe UI',system-ui,sans-serif;clear:both}
+.otp-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 14px}
+.otp-e{margin:0;font:600 11.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#D4AF6A)!important}
+.otp-t{flex:1 1 100%;order:2;margin:2px 0 0!important;font:600 22px/1.2 'Cormorant Garamond',Georgia,serif!important;color:#fff7e8!important}
+.otp-all{order:1;font:600 13.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--gold,#D4AF6A)!important;text-decoration:none!important;white-space:nowrap}
+.otp-all:hover{text-decoration:underline!important}
+.otp ul{list-style:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.otp li{margin:0!important;padding:0!important}
+.otp li::before,.otp li::marker{display:none;content:none}
+.otp li a{display:flex;align-items:center;gap:11px;height:100%;box-sizing:border-box;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+ background:rgba(255,255,255,.025);text-decoration:none!important;color:var(--ink,#ECE6DA)!important;transition:border-color .15s,background .15s}
+.otp li a:hover{border-color:rgba(var(--acc-rgb),.7);background:rgba(var(--acc-rgb),.08)}
+.otp-i{flex:0 0 38px;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;color:rgb(var(--acc-rgb));
+ border:1px solid rgba(var(--acc-rgb),.45);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.24),rgba(var(--acc-rgb),.03) 70%)}
+.otp-i svg{width:21px;height:21px}
+.otp li b{display:block;font:600 17px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.otp li em{display:block;margin-top:2px;font:normal 12.5px/1.35 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted,#B8B1C9)}
+@media(max-width:760px){.otp ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.otp{padding:16px 14px}.otp ul{grid-template-columns:1fr}.otp li em{display:none}}
+"""
+
+# Entrée « Outils » du menu principal (ordinateur : menu à part, doré ; téléphone : section en tête du panneau « Menu »)
+MENU_CSS = """
+details.mnu.mnu-ot>summary{color:#F3D9A4}
+.mnu-ot summary .mnu-n{font:600 10px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.04em;color:#161122;background:linear-gradient(135deg,#E2C285,#b8934f);border-radius:99px;padding:3px 6px 2px;margin-left:2px}
+.mnu .mnu-ots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 22px}
+.mnu .mnu-ots>div>b{display:block;font:600 11px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:4px 0 6px 10px}
+.mnu .mnu-p .mnu-ots ul{display:block}
+.mnu .mnu-p .mnu-ots a,.mnu .mnu-otm a{gap:10px}
+.mnu .mnu-p a .mnu-oi{flex:0 0 26px;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:rgb(var(--acc-rgb));border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.1)}
+.mnu .mnu-p a .mnu-oi svg{width:15px;height:15px}
+.mnu .mnu-otm{display:none}
+@media(max-width:600px){details.mnu.mnu-ot{display:none}.mnu .mnu-otm{display:block;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+ .mnu .mnu-otm ul{grid-template-columns:1fr 1fr}.mnu .mnu-p .mnu-otm a{font-size:16px;padding:7px 8px}}
+"""
+
+
+def menu_outils(lang, current=None):
+    """(menu « Outils » pour ordinateur, section du panneau « Menu » sur téléphone) ; ('', '') sans outils dans la langue."""
+    L = liste(lang); hub = chemin(lang, None)
+    if not L or not hub: return '', ''
+    c = COMMUN[lang]; H = textes_hub(lang) or {}
+    gn = H.get('groupes', {})
+    cols = ''
+    for g in GROUPES:
+        xs = [x for x in L if x['groupe'] == g]
+        if not xs: continue
+        cols += (f'<div><b>{E((gn.get(g) or {}).get("court") or g)}</b><ul>' + ''.join(
+            f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"' + (' aria-current="page"' if current == x['h'] else '')
+            + f'><span class="mnu-oi">{icone(x["cle"])}</span>{E(x["nom"])}</a></li>' for x in xs) + '</ul></div>')
+    tous = f'<p class="mnu-all"><a href="{hub}">{E(c["tous"])} ({len(L)}) →</a></p>'
+    det = (f'<details class="mnu mnu-ot"><summary' + (' class="on"' if current and current.startswith(hub) else '')
+           + f'>{E(c["outils"])}</summary><div class="mnu-p"><div class="mnu-in"><b class="mnu-t">{E(c["outils_t"])}</b>'
+           + f'<div class="mnu-ots">{cols}</div>{tous}</div></div></details>')
+    vedettes = [x for k in VEDETTES for x in L if x['cle'] == k][:6]
+    sec = (f'<div class="mnu-otm"><b class="mnu-t">{E(c["outils_t"])}</b><ul>' + ''.join(
+        f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="mnu-oi">{icone(x["cle"])}</span>{E(x["nom"])}</a></li>' for x in vedettes)
+        + f'</ul>{tous}</div>')
+    return det, sec
+
+
+def choix(lang, sujet='', sauf=None, n=6):
+    """Outils du panneau d'une page : d'après son sujet (adresse, titre), sinon les vedettes."""
+    dispo = {x['cle']: x for x in liste(lang)}
+    s = sujet.lower()
+    for rx, ks in SUJETS:
+        if re.search(rx, s):
+            pris = [k for k in ks if k in dispo and k != sauf]
+            break
+    else:
+        pris = []
+    for k in VEDETTES + [x for x in dispo]:
+        if len(pris) >= n: break
+        if k in dispo and k != sauf and k not in pris: pris.append(k)
+    return [dispo[k] for k in pris[:n]]
+
+
+def panneau(lang, sujet='', sauf=None, n=6):
+    """Petit panneau « Outils gratuits » à poser sur une page du site ('' sans outils dans la langue)."""
+    xs = choix(lang, sujet, sauf, n); hub = chemin(lang, None)
+    if not xs or not hub: return ''
+    c = COMMUN[lang]; tot = len(liste(lang))
+    return (f'<aside class="otp" data-otx aria-label="{E(c["outils_t"])}"><div class="otp-h"><p class="otp-e">✦ {E(c["outils_t"])}</p>'
+            f'<a class="otp-all" href="{hub}">{E(c["tous"])} ({tot}) →</a><p class="otp-t">{E(c["p_t"])}</p></div><ul>'
+            + ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="otp-i">{icone(x["cle"])}</span>'
+                      f'<span><b>{E(x["nom"])}</b><em>{E(court(x["carte"]))}</em></span></a></li>' for x in xs)
+            + '</ul></aside>')
+
+
+# Vitrine des accueils (/fr/, /en/, /es/ : scripts/site/build_site.py) : 6 grandes tuiles, les autres outils en pastilles, l'app
+VITRINE_CSS = """
+#outils{position:relative}
+#outils::before{content:"";position:absolute;inset:-40px 0 auto;height:420px;pointer-events:none;
+ background:radial-gradient(60% 70% at 18% 30%,rgba(212,175,106,.10),transparent 70%),radial-gradient(50% 60% at 85% 20%,rgba(122,96,180,.12),transparent 70%)}
+#outils .wrap{position:relative}
+.otv-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 28px;margin-bottom:26px}
+.otv-top .sec-head{margin-bottom:0}
+.otv-all{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid rgba(212,175,106,.55);color:var(--gold2);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
+.otv-all:hover{background:var(--gold);color:#0A0A14}
+.otv-v{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.otv-v a{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;height:100%;box-sizing:border-box;padding:20px 20px 18px;border-radius:22px;
+ border:1px solid var(--line);background:radial-gradient(120% 90% at 0% 0%,rgba(var(--acc-rgb),.16),rgba(var(--acc-rgb),0) 62%),var(--bg2);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.otv-v a:hover,.otv-v a:focus-visible{transform:translateY(-4px);border-color:rgba(var(--acc-rgb),.65);box-shadow:0 18px 40px -18px rgba(var(--acc-rgb),.55)}
+.otv-i{grid-row:1/4;align-self:start;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;color:rgb(var(--acc-rgb));
+ border:1px solid rgba(var(--acc-rgb),.5);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.3),rgba(var(--acc-rgb),.04) 70%);box-shadow:0 0 30px -8px rgba(var(--acc-rgb),.75)}
+.otv-i svg{width:32px;height:32px}
+.otv-v a:hover .otv-i{box-shadow:0 0 38px -4px rgba(var(--acc-rgb),.9)}
+.otv-v b{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;line-height:1.1;color:#fff7e8}
+.otv-v em{font-style:normal;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:6px}
+.otv-v .otv-go{margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.04em;color:rgb(var(--acc-rgb))}
+.otv-et{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 0}
+.otv-et>span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.otv-et a{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 7px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none;font-size:14.5px;transition:border-color .2s,background .2s}
+.otv-et a:hover{border-color:rgba(var(--acc-rgb),.7);background:rgba(var(--acc-rgb),.1)}
+.otv-et a i{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:rgb(var(--acc-rgb));border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.1)}
+.otv-et a i svg{width:15px;height:15px}
+.otv-app{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 22px;margin-top:26px;padding:18px 22px;border-radius:20px;
+ border:1px solid rgba(212,175,106,.32);background:linear-gradient(135deg,rgba(212,175,106,.12),rgba(255,255,255,.02))}
+.otv-app p{margin:0;color:var(--ink);font-size:16px;max-width:62ch}
+.otv-app .cta{padding:12px 22px}
+@media(max-width:900px){.otv-v{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.otv-v{grid-template-columns:1fr}.otv-v a{grid-template-columns:52px minmax(0,1fr);padding:16px}.otv-i{width:52px;height:52px}.otv-i svg{width:26px;height:26px}.otv-v b{font-size:22px}
+ .otv-all{width:100%;justify-content:center}.otv-app .cta{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.otv-v a,.otv-v a:hover{transition:none;transform:none}}
+"""
+
+
+def vitrine(lang):
+    """08-12 : section « Outils gratuits » des pages d'accueil ('' sans outils dans la langue). Textes : clé « accueil » de hub_<langue>.json."""
+    L = liste(lang); hub = chemin(lang, None); H = textes_hub(lang) or {}
+    a = H.get('accueil')
+    if not L or not hub or not a: return ''
+    c = COMMUN[lang]; n = str(len(L))
+    v = [x for k in VEDETTES for x in L if x['cle'] == k][:6]
+    autres = [x for x in L if x not in v]
+    tuiles = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="otv-i">{icone(x["cle"])}</span><b>{E(x["nom"])}</b>'
+                     f'<em>{E(x["carte"])}</em><span class="otv-go">{E(a.get("ouvrir") or c["ouvrir"])} →</span></a></li>' for x in v)
+    pastilles = ('<p class="otv-et"><span>' + E(a['et']) + '</span>' + ''.join(
+        f'<a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><i>{icone(x["cle"])}</i>{E(x["nom"])}</a>' for x in autres) + '</p>') if autres else ''
+    return (f'<section id="outils"><div class="wrap"><div class="otv-top"><div class="sec-head"><div class="kicker">✦ {E(c["outils_t"])}</div>'
+            f'<h2>{E(a["h2"])}</h2><p>{E(a["p"].replace("{outils}", n))}</p></div>'
+            f'<a class="otv-all" href="{hub}">{E(a["tous"].replace("{outils}", n))} →</a></div>'
+            f'<ul class="otv-v">{tuiles}</ul>{pastilles}'
+            f'<div class="otv-app"><p>{E(a["app"])}</p><a class="cta" href="/app/" data-ot-app="accueil">✦ {E(c["dans_app_b"])}</a></div></div></section>')
+
+
+EXCLUES = re.compile(r'/(legal|mentions|confidentialite|privacy|privacidad|terms|cgu|conditions|terminos|aviso)', re.I)
+
+
+def injecte(path, h):
+    """08-12 : pose le panneau « Outils gratuits » sur une page du site écrite par app_pages._write (catégories, mondes,
+    thèmes, piliers, objectifs, séances…), juste avant le bandeau final de l'app, sinon en bas du contenu. Jamais sur les
+    pages des outils, les pages légales, ni deux fois."""
+    m = re.match(r'/(fr|en|es)/', path or '')
+    if not m or 'class="otp"' in h or EXCLUES.search(path): return h
+    lang = m.group(1)
+    if f'/{lang}/{DIR[lang]}/' in path or any(path == chemin(lang, k) for k in OUTILS): return h
+    if '</main>' not in h: return h
+    t = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
+    sujet = ' '.join([path, html.unescape(re.sub(r'<[^>]+>', ' ', t.group(1))) if t else ''])
+    p = panneau(lang, sujet)
+    if not p: return h
+    fin = h.rfind('</main>')
+    i = h.rfind('<div class="cta">', 0, fin)
+    j = i if i >= 0 else fin
+    return h[:j] + p + h[j:]
+
+
+def court(txt, n=58):
+    """Une ligne de description, coupée au dernier mot entier (jamais de mot coupé ni de « … »)."""
+    if not txt or len(txt) <= n: return txt or ''
+    t = txt[:n]
+    t = t[:t.rfind(' ')] if ' ' in t else t
+    return t.rstrip(' ,;:·—-')
+
+
+# ───────────────────────────── contexte d'un outil ─────────────────────────────
+def contexte(ap, bb, lang, cle, cat, P, d):
+    """Tout ce qu'un module _tools/outils_ui/<clé>.py peut utiliser pour dessiner son outil."""
+    import objectifs, magasins
+    ty = lambda x: typo(ap, lang, x)
+    meds = {m['id']: (cid, m) for cid, c in cat['categories'].items() for m in c['meds']}
+    tl = ap.L[lang]; cm = COMMUN[lang]
+
+    def seance(mid):
+        if mid not in meds: return None
+        cid, m = meds[mid]
+        if cid not in P[lang].get('categories', {}) or not m['title'].get(lang): return None
+        return {'id': mid, 'titre': m['title'][lang], 'desc': (m.get('desc') or {}).get(lang, ''), 'min': ap.dmin(m, lang),
+                'niveau': tl['level'].get(m['level'], m['level']), 'cat': cat['categories'][cid]['name'][lang], 'cid': cid,
+                'h': ap.u(lang, 'med', P[lang]['categories'][cid]['slug']) + '#' + mid,
+                'icone': objectifs.icone_med(ap, lang, mid, m['title'][lang])}
+
+    def seances(mids, pourquoi=None, n=None):
+        xs = [x for x in (seance(m) for m in mids) if x][:n]
+        if not xs: return ''
+        return '<ul class="ot-med">' + ''.join(
+            f'<li><a href="{x["h"]}">{x["icone"] or "<span></span>"}<span><b>{E(x["titre"])}</b><em>{x["min"]} {E(cm["min"])} · {E(x["niveau"])} · {E(x["cat"])}</em>'
+            + (f'<span>{E(ty((pourquoi or {}).get(x["id"], "")))}</span>' if (pourquoi or {}).get(x['id']) else '')
+            + '</span></a></li>' for x in xs) + '</ul>'
+
+    def app(texte=None, ou='outil'):
+        return f'<a class="ot-btn" href="/app/" data-ot-app="{E(cle)}-{E(ou)}"><span aria-hidden="true">✦</span>{E(texte or cm["app_b"])}</a>'
+
+    def badges(h=40, ou='outil'):
+        return magasins.rangee(lang, h, '0', f'outil-{cle}-{ou}')
+
+    def bloc_app(texte, ou='resultat'):
+        """Encadré « continuer dans l'app » d'un résultat : une phrase et les badges des magasins."""
+        return f'<div class="ot-r-app"><p>{E(ty(texte))}</p>{badges(40, ou)}</div>'
+
+    def resultat(titre, texte='', points=(), mids=(), pourquoi=None, app_texte=None, extra='', eyebrow=None, seances_t=None):
+        h = f'<div class="ot-r"><p class="ot-k">{E(eyebrow or cm["resultat"])}</p><p class="ot-r-h">{titre}</p>'
+        if texte: h += f'<p class="ot-r-p">{texte}</p>'
+        h += extra
+        if points: h += '<ul class="ot-r-l">' + ''.join(f'<li>{p}</li>' for p in points) + '</ul>'
+        sm = seances(mids, pourquoi) if mids else ''
+        if sm: h += f'<p class="ot-r-t">{E(seances_t or cm["seances_app"])}</p>{sm}'
+        if app_texte: h += bloc_app(app_texte)
+        return h + '</div>'
+
+    def parcours(titre, texte, bouton, resultats, meta=()):
+        """Questionnaire complet (écran d'accueil, questions, résultats déjà écrits) pour assets/outils/parcours.js."""
+        return (f'<div class="ot-pc" data-pc="{E(cle)}"><div class="ot-pc-intro" data-ecran="intro">'
+                + (('<ul class="ot-pc-meta">' + ''.join(f'<li>{E(m)}</li>' for m in meta) + '</ul>') if meta else '')
+                + f'<p class="ot-h">{E(titre)}</p><p class="ot-p">{E(texte)}</p>'
+                f'<button type="button" class="ot-btn" data-go>{E(bouton)}</button><p class="ot-pc-dernier" data-dernier hidden></p></div>'
+                f'<div class="ot-pc-q" data-ecran="q" hidden><div class="ot-pc-top"><button type="button" class="ot-pc-ret" data-ret aria-label="{E(cm["retour"])}">←</button>'
+                f'<div class="ot-barre ot-pc-barre"><i></i></div><span class="ot-pc-n">{E(cm["question"])} <b>1</b> {E(cm["sur"])} <i>…</i></span></div>'
+                f'<fieldset><legend class="ot-pc-quest" tabindex="-1"></legend><p class="ot-pc-aide" hidden></p><div class="ot-pc-opts"></div></fieldset>'
+                f'<div class="ot-pc-expl" role="status" hidden></div><button type="button" class="ot-btn" data-suite hidden>{E(cm["suivant"])}</button></div>'
+                f'<div class="ot-pc-res" data-ecran="res" tabindex="-1" hidden></div>'
+                + ''.join(f'<template data-r="{E(k)}">{v}</template>' for k, v in resultats.items()) + '</div>')
+
+    nombres = dict(meds=sum(len(c['meds']) for c in cat['categories'].values()), cats=len(cat['categories']), worlds=len(cat['worlds']))
+    return SimpleNamespace(
+        lang=lang, cle=cle, ap=ap, bb=bb, cat=cat, P=P, E=E, R=ap.piliers.rich, ty=ty, d=d, o=d.get('outil', {}), cm=cm,
+        chemin=lambda k=None: chemin(lang, k), seance=seance, seances=seances, app=app, badges=badges, bloc_app=bloc_app,
+        resultat=resultat, parcours=parcours, n=nombres, audio=AUDIO, base='/assets/outils/', icone=icone,
+        icone_son=lambda k, nom, taille: icone_son(lang, k, nom, taille),
+        sons=json.load(open(os.path.join(T, 'sons_app.json'), encoding='utf-8')))
+
+
+
+# 11-12 : pictogrammes des sons d'ambiance (minuteur, sons, body scan, Jacobson, mandala) : nom de fichier, texte
+# alternatif et titre descriptifs dans la langue de la page (audit des images : ni alt vide ni nom d'un seul mot).
+FICHIER_SON = {'pluie': 'son-pluie', 'ocean': 'son-ocean', 'riviere': 'son-riviere', 'foret': 'son-foret',
+               'oiseaux': 'son-oiseaux', 'nuit': 'son-rossignol', 'feu': 'son-feu-de-bois', 'bols': 'son-bols-de-cristal',
+               'carillons': 'son-carillons', 'monocorde': 'son-monocorde', 'aum': 'son-aum',
+               'f432': 'son-nappe-432-hz', 'f528': 'son-nappe-528-hz'}
+ALT_SON = {'fr': 'Pictogramme du son « {n} »', 'en': '{n} sound icon', 'es': 'Pictograma del sonido «{n}»'}
+
+
+def icone_son(lang, cle, nom, taille):
+    return (f'<img src="/assets/outils/icones/{FICHIER_SON.get(cle, cle)}.webp" alt="{E(ALT_SON[lang].format(n=nom))}" '
+            f'title="{E(nom)}" width="{taille}" height="{taille}" loading="lazy" decoding="async">')
+
+
+# ───────────────────────────── pages ─────────────────────────────
+def photo(ap, lang, ph, sujet):
+    """(balise <img>, chemin, alt) d'une photo de _queue/photos.json, alt = sujet + description (comme les objectifs)."""
+    Q = {x['id']: x for x in json.load(open(os.path.join(ROOT, '_queue', 'photos.json'), encoding='utf-8'))}
+    x = Q[ph]
+    src, s440 = '/assets/blog/' + x['src'], '/assets/blog/' + x['src_s']
+    alt = x.get(f'alt_{lang}') or x['alt_fr']
+    if sujet: alt = f"{sujet}{' : ' if lang == 'fr' else ': '}{alt[0].lower()}{alt[1:]}"
+    titre = alt if len(alt) <= 70 else alt[:alt.rfind(' ', 0, 66)].rstrip(' ,;:')
+    tag = (f'<img src="{ap.rel(src, DEPTH)}" srcset="{ap.rel(s440, DEPTH)} 440w, {ap.rel(src, DEPTH)} 760w" sizes="(max-width: 760px) 92vw, 720px" '
+           f'alt="{E(alt)}" title="{E(titre)}"{ap.dims(src)} loading="lazy" decoding="async">')
+    return tag, src, alt
+
+
+def enveloppe(ap, bb, lang, title, desc, me, alts, src, ld, body, img_alt, css):
+    import piliers
+    langs = [x for x in LANGS if x in alts]
+    h = bb.head(lang, title, desc, lambda x: alts[x], me, src, ld, img_alt=img_alt, og_type='website', langs=langs if langs != LANGS else None)
+    h = h.replace('</style>', ap.CSS + piliers.CSS + OT_CSS + css + '</style>', 1)
+    h += ap.header(lang, me, lambda x: alts.get(x, f'/{x}/'))
+    foot = bb.footer_html(lang).replace('href="../"', f'href="/{lang}/"').replace('href="./"', f'href="/{lang}/blog/"')
+    return h + '<main class="plm">' + body + '</main>' + foot + '</body></html>'
+
+
+def type_lien(lang, p):
+    c = COMMUN[lang]
+    if '/blog/' in p: return c['type_a']
+    if f'/{lang}/{DIR[lang]}/' in p: return c['outils']
+    if any(f'/{lang}/{x}/' in p for x in ('objectifs', 'goals', 'objetivos')): return c['type_o']
+    if any(f'/{lang}/{x}/' in p for x in ('meditations', 'meditaciones')): return c['type_m']
+    if any(f'/{lang}/{x}/' in p for x in ('seances', 'sessions', 'sesiones')): return c['type_s']
+    return c['type_g']
+
+
+def lies_html(ap, lang, items, cle):
+    """« Pour aller plus loin » : pages du site liées à l'outil (adresse seule → titre de la page ; [texte, adresse])."""
+    out = []
+    for it in items or []:
+        t, p = (it if isinstance(it, (list, tuple)) else (None, it))
+        if not fichier(p):
+            print(f'  ! outil {cle} ({lang}) : lien absent du site {p}')
+            continue
+        t = t or titre_page(p)
+        if t: out.append(f'<li><a href="{p}"><em>{E(type_lien(lang, p))}</em><b>{E(typo(ap, lang, t))}</b></a></li>')
+    return f'<ul class="ot-lies">{"".join(out)}</ul>' if out else ''
+
+
+def section_outil(ap, lang, x, c):
+    """Une section de texte d'une page outil (format des pages piliers) : h2, définition, paragraphes, listes, étapes,
+    cartes, tableau, bouton vers l'outil, séances de l'app, figure."""
+    R = ap.piliers.rich; ty = lambda y: typo(ap, lang, y)
+    h = f'<section id="{E(x["id"])}"><h2>{E(x["h2"])}</h2>'
+    if x.get('def'): h = f'<section id="{E(x["id"])}" class="pl-def"><h2>{E(x["h2"])}</h2><p>{R(x["def"])}</p>'
+    h += x.get('_avant', '')
+    h += ''.join(f'<p>{R(q)}</p>' for q in x.get('p', []))
+    if x.get('steps'):
+        h += '<ol class="pl-steps">' + ''.join(f'<li><b>{E(a)}</b><p>{R(b)}</p></li>' for a, b in x['steps']) + '</ol>'
+    if x.get('ol'): h += '<ol class="ap-etapes">' + ''.join(f'<li>{R(b)}</li>' for b in x['ol']) + '</ol>'
+    if x.get('ul'): h += '<ul>' + ''.join(f'<li>{R(b)}</li>' for b in x['ul']) + '</ul>'
+    if x.get('cards'): h += '<ul class="pl-cards">' + ''.join(f'<li><b>{E(a)}</b><p>{R(b)}</p></li>' for a, b in x['cards']) + '</ul>'
+    if x.get('table'):
+        tb = x['table']
+        h += ('<div class="pl-table"><table><thead><tr>' + ''.join(f'<th scope="col">{E(k)}</th>' for k in tb['head']) + '</tr></thead><tbody>'
+              + ''.join('<tr>' + ''.join(f'<th scope="row">{R(k)}</th>' if i == 0 else f'<td>{R(k)}</td>' for i, k in enumerate(r)) + '</tr>' for r in tb['rows'])
+              + '</tbody></table></div>')
+    h += ''.join(f'<p>{R(q)}</p>' for q in x.get('p2', []))
+    if x.get('seances'): h += c.seances(x['seances'], x.get('pourquoi'))
+    if x.get('essayer'):
+        h += f'<a class="ot-go" href="#outil"{(" data-ot=" + chr(34) + E(x.get("essayer_v", "")) + chr(34)) if x.get("essayer_v") else ""}><span aria-hidden="true">↑</span>{E(x["essayer"])}</a>'
+    return h + '</section>'
+
+
+def page_outil(ap, bb, lang, cle, cat, P, alts):
+    """La page d'un outil (HTML complet)."""
+    import piliers
+    brut = textes(cle, lang); U = ui(cle)
+    c = COMMUN[lang]
+    nombres = dict(meds=sum(len(x['meds']) for x in cat['categories'].values()), cats=len(cat['categories']), worlds=len(cat['worlds']))
+    brut = jetons(brut, nombres)
+    d = typo(ap, lang, {k: v for k, v in brut.items() if k not in ('slug', 'seo', 'desc', 'mots', 'image_alt', 'liens')})
+    me = alts[lang]; url = bb.BASE + me; hub = chemin(lang, None)
+    C = contexte(ap, bb, lang, cle, cat, P, d)
+    widget = U.widget(C)
+    D = {'cle': cle, 'lang': lang, 't': dict(c, **(d.get('outil', {}).get('t') or {}))}
+    plus = dict(U.donnees(C)) if hasattr(U, 'donnees') else {}
+    D['t'].update(plus.pop('t', {}) or {})
+    D.update(plus)
+    js = ''.join(f'<script src="/assets/outils/{n}.js?v={ver(f"assets/outils/{n}.js")}" defer></script>' for n in getattr(U, 'JS', ['commun', cle]))
+    # photo (dans l'article et image de partage)
+    ph = PHOTO.get(cle)
+    tag, src, img_alt = photo(ap, lang, ph, brut.get('image_sujet') or brut.get('court')) if ph else ('', '/assets/brand/og-image.jpg', brut['h1'])
+    # sections, sommaire
+    secs = d.get('sections', [])
+    for i, x in enumerate(secs):
+        if tag and i == 1: x['_avant'] = f'<figure class="ot-fig">{tag}<figcaption>{E(d.get("legende") or "")}</figcaption></figure>' if d.get('legende') else f'<figure class="ot-fig">{tag}</figure>'
+    corps = ''.join(section_outil(ap, lang, x, C) for x in secs)
+    toc = [(x['id'], x.get('toc') or x['h2']) for x in secs]
+    apb = d.get('app') or {}
+    if apb.get('seances'):
+        corps += (f'<section id="app"><h2>{E(apb.get("h2") or c["seances_app"])}</h2>' + ''.join(f'<p>{ap.piliers.rich(q)}</p>' for q in apb.get('p', []))
+                  + C.seances(apb['seances'], apb.get('pourquoi')) + '</section>')
+        toc.append(('app', apb.get('toc') or apb.get('h2') or c['seances_app']))
+    lies = lies_html(ap, lang, brut.get('liens'), cle)
+    if lies:
+        corps += f'<section id="plus-loin"><h2>{E(d.get("plus_loin_t") or c["plus_loin"])}</h2>{lies}</section>'
+        toc.append(('plus-loin', d.get('plus_loin_t') or c['plus_loin']))
+    faq = [tuple(q) for q in d.get('faq', [])]
+    if faq:
+        corps += ap.faq_html(lang, faq).replace('<section class="afaq">', '<section class="afaq" id="faq">')
+        toc.append(('faq', c['faq']))
+    autres = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"])}</span><span><b>{E(x["nom"])}</b>'
+                     f'<span>{E(x["carte"])}</span><em>{E(c["ouvrir"])} →</em></span></a></li>' for x in liste(lang) if x['cle'] != cle)
+    bc = [(ap.L[lang]['home'], f'/{lang}/'), (c['outils'], hub), (brut.get('fil') or brut['court'], None)]
+    app_t = apb.get('t') or c['app_t']; app_p = apb.get('bandeau') or ''
+    body = (f'<div class="pl ot" style="--acc-rgb:{ACC[cle]}">' + ap.crumbs(lang, bc)
+            + f'<header class="ot-hero"><span class="ot-hic">{icone(cle)}</span><p class="pl-eye"><span aria-hidden="true">✦</span>{E(d.get("eye") or c["eye"])}</p>'
+            f'<h1>{E(d["h1"])}</h1><p class="pl-lead">{ap.piliers.rich(d["lead"])}</p></header>'
+            f'<section class="ot-stage" id="outil" aria-label="{E(d.get("outil", {}).get("aria") or brut["court"])}"><script>document.documentElement.className+=" js"</script>'
+            f'<div class="ot-card ot-{cle}"><div class="ot-ui">{widget}</div><p class="ot-nojs">{E(c["sansjs"])}</p></div>'
+            + '<script type="application/json" id="ot-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>' + js + '</section>'
+            + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
+            f'<div><b>{E(typo(ap, lang, app_t))}</b><span>{E(typo(ap, lang, app_p))}</span></div>{magasins_badges(lang, cle)}</div></aside>'
+            + f'<div class="pl-body"><nav class="pl-toc" aria-label="{E(c["sommaire"])}"><b>{E(c["sommaire"])}</b><ol>'
+            + ''.join(f'<li><a href="#{E(i)}">{E(n)}</a></li>' for i, n in toc) + f'</ol></nav><article class="pl-art">{corps}{ap.cta(lang)}</article></div>'
+            + f'<nav class="ot-autres" data-otx aria-label="{E(c["autres"])}"><h2>{E(c["autres"])}</h2><ul class="ot-grid">{autres}</ul></nav></div>' + piliers.TOC_JS)
+    graph = [{'@type': 'WebPage', '@id': url + '#page', 'name': brut['h1'], 'headline': brut['h1'], 'description': brut['desc'], 'url': url, 'inLanguage': lang,
+              'isAccessibleForFree': True, 'isPartOf': {'@type': 'WebSite', 'name': 'MeditaDream', 'url': bb.BASE + '/'},
+              'primaryImageOfPage': {'@type': 'ImageObject', 'url': bb.BASE + src, 'caption': img_alt},
+              'about': {'@type': 'Thing', 'name': brut.get('mots', {}).get('principal', {}).get('mot') if isinstance(brut.get('mots', {}).get('principal'), dict) else brut['court']},
+              'publisher': {'@type': 'Organization', 'name': 'MeditaDream', 'url': bb.BASE + '/'}},
+             ap.bc_ld(bb, bc)]
+    st = [x for x in secs if x.get('steps') and x.get('howto')]
+    if st:
+        x = st[0]
+        graph.append({'@type': 'HowTo', 'name': brut_section(brut, x['id']).get('h2', x['h2']), 'step': [
+            {'@type': 'HowToStep', 'position': i + 1, 'name': a, 'text': ap.piliers.plain(b)} for i, (a, b) in enumerate(brut_section(brut, x['id'])['steps'])]})
+    if apb.get('seances'):
+        xs = [C.seance(m) for m in apb['seances']]; xs = [x for x in xs if x]
+        if xs: graph.append({'@type': 'ItemList', 'name': brut.get('app', {}).get('h2') or c['seances_app'], 'numberOfItems': len(xs), 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': x['titre'], 'url': bb.BASE + x['h']} for i, x in enumerate(xs)]})
+    if brut.get('faq'):
+        graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ap.piliers.plain(r)}}
+                                                         for q, r in brut['faq']]})
+    if hasattr(U, 'ld'): graph += U.ld(C)
+    ld = ap.ld_tag({'@context': 'https://schema.org', '@graph': graph})
+    return enveloppe(ap, bb, lang, brut['seo'], brut['desc'], me, alts, src, ld, body, brut.get('image_alt') or img_alt, getattr(U, 'CSS', ''))
+
+
+def brut_section(brut, sid):
+    return next((x for x in brut.get('sections', []) if x.get('id') == sid), {})
+
+
+def magasins_badges(lang, cle):
+    import magasins
+    return magasins.rangee(lang, 40, '0', f'outil-{cle}')
+
+
+def page_hub(ap, bb, lang, cat, P):
+    """Page d'ensemble des outils d'une langue."""
+    import piliers
+    brut = textes_hub(lang)
+    nombres = dict(meds=sum(len(x['meds']) for x in cat['categories'].values()), cats=len(cat['categories']), worlds=len(cat['worlds']))
+    L = liste(lang); nb = len(L)
+    brut = jetons(brut, dict(nombres, outils=nb))
+    d = typo(ap, lang, {k: v for k, v in brut.items() if k not in ('seo', 'desc', 'mots')})
+    c = COMMUN[lang]; me = chemin(lang, None); url = bb.BASE + me
+    alts = {x: chemin(x, None) for x in LANGS if chemin(x, None)}
+    tag, src, img_alt = photo(ap, lang, 'p30', d.get('image_sujet'))
+    # orbite d'icônes (héros)
+    ext = [x for x in L][:12]; inn = [x for x in L][12:]
+    orb = ''.join(f'<li style="--a:{round(360 * i / max(1, len(ext)) - 90)}deg"><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}" title="{E(x["nom"])}" aria-label="{E(x["nom"])}">{icone(x["cle"])}</a></li>'
+                  for i, x in enumerate(ext))
+    orb += ''.join(f'<li class="in" style="--a:{round(360 * i / max(1, len(inn)) - 60)}deg"><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}" title="{E(x["nom"])}" aria-label="{E(x["nom"])}">{icone(x["cle"])}</a></li>'
+                   for i, x in enumerate(inn))
+    grp = ''
+    for g in GROUPES:
+        xs = [x for x in L if x['groupe'] == g]
+        if not xs: continue
+        G = d.get('groupes', {}).get(g, {})
+        grp += (f'<section class="ot-grp" id="{E(G.get("id") or g)}"><h2>{E(G.get("h2") or g)}</h2>' + (f'<p>{ap.piliers.rich(G["p"])}</p>' if G.get('p') else '')
+                + '<ul class="ot-grid">' + ''.join(
+                    f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"])}</span><span><h3>{E(x["nom"])}</h3>'
+                    f'<span>{E(x["carte"])}</span><em>{E(c["ouvrir"])} →</em></span></a></li>' for x in xs) + '</ul></section>')
+    secs = d.get('sections', [])
+    C = SimpleNamespace(seances=lambda *a, **k: '')
+    corps = ''.join(section_outil(ap, lang, x, C) for x in secs)
+    toc = [(x['id'], x.get('toc') or x['h2']) for x in secs]
+    faq = [tuple(q) for q in d.get('faq', [])]
+    if faq:
+        corps += ap.faq_html(lang, faq).replace('<section class="afaq">', '<section class="afaq" id="faq">')
+        toc.append(('faq', c['faq']))
+    bc = [(ap.L[lang]['home'], f'/{lang}/'), (c['outils'], None)]
+    facts = ''.join(f'<li>{E(x)}</li>' for x in d.get('faits', []))
+    body = (f'<div class="pl ot oth" style="--acc-rgb:212,175,106">' + ap.crumbs(lang, bc)
+            + f'<div class="pl-hero"><div class="pl-ht"><p class="pl-eye"><span aria-hidden="true">✦</span>{E(d["eye"])}</p><h1>{E(d["h1"])}</h1>'
+            f'<p class="pl-lead">{ap.piliers.rich(d["lead"])}</p><ul class="pl-facts">{facts}</ul>'
+            f'<p class="pl-cta"><a class="b1" href="#{E(d.get("ancre") or "outils")}">{E(d["cta1"])} ↓</a><a class="b2" href="/app/" data-ot-app="hub">✦ {E(d["cta2"])}</a></p></div>'
+            f'<div class="ot-orb" aria-label="{E(c["outils_t"])}"><span class="c">{icone("hub")}</span><ol>{orb}</ol></div></div>'
+            f'<div id="{E(d.get("ancre") or "outils")}">{grp}</div>'
+            + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
+            f'<div><b>{E(d["app"]["t"])}</b><span>{E(d["app"]["p"])}</span></div>{magasins_badges(lang, "hub")}</div></aside>'
+            + f'<div class="pl-body"><nav class="pl-toc" aria-label="{E(c["sommaire"])}"><b>{E(c["sommaire"])}</b><ol>'
+            + ''.join(f'<li><a href="#{E(i)}">{E(n)}</a></li>' for i, n in toc)
+            + f'</ol></nav><article class="pl-art"><figure class="ot-fig">{tag}</figure>{corps}{ap.cta(lang)}</article></div></div>' + piliers.TOC_JS)
+    graph = [{'@type': 'CollectionPage', '@id': url + '#page', 'name': brut['h1'], 'description': brut['desc'], 'url': url, 'inLanguage': lang,
+              'isAccessibleForFree': True, 'isPartOf': {'@type': 'WebSite', 'name': 'MeditaDream', 'url': bb.BASE + '/'},
+              'primaryImageOfPage': {'@type': 'ImageObject', 'url': bb.BASE + src, 'caption': img_alt},
+              'mainEntity': {'@type': 'ItemList', 'numberOfItems': nb, 'itemListElement': [
+                  {'@type': 'ListItem', 'position': i + 1, 'name': x['nom'], 'url': bb.BASE + x['h']} for i, x in enumerate(L)]}},
+             ap.bc_ld(bb, bc)]
+    if brut.get('faq'):
+        graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ap.piliers.plain(r)}}
+                                                         for q, r in brut['faq']]})
+    ld = ap.ld_tag({'@context': 'https://schema.org', '@graph': graph})
+    return enveloppe(ap, bb, lang, brut['seo'], brut['desc'], me, alts, src, ld, body, img_alt, HUB_CSS)
 
 
 RENDU = {'respiration': respiration}
+SEULS = set()   # construction partielle (scripts de vérification) : seulement ces outils ; vide = tous
 
 
 def build(ap, bb, P):
-    """Écrit la page de chaque outil dans chaque langue ; renvoie [(chemin, {langue: chemin})] pour le plan du site."""
+    """Écrit les pages des outils dans chaque langue ; renvoie [(chemin, {langue: chemin})] pour le plan du site."""
     written = []
     cat = ap.load()[0]
-    for cle in OUTILS:
+    for cle in OUTILS:   # exercice de respiration (27-11)
         alts = {l: chemin(l, cle) for l in P if chemin(l, cle)}
         for lang in alts:
             ap._write(alts[lang], RENDU[cle](ap, bb, lang, cat, P, alts))
+            written.append((alts[lang], alts))
+    for lang in LANGS:   # 08-12 : page d'ensemble et nouveaux outils
+        if lang not in P or not textes_hub(lang): continue
+        os.makedirs(f'{ROOT}/{lang}/{DIR[lang]}', exist_ok=True)
+        hub = chemin(lang, None)
+        ap._write(hub + 'index.html', page_hub(ap, bb, lang, cat, P))
+        written.append((hub, {x: chemin(x, None) for x in LANGS if chemin(x, None)}))
+        for k, *_ in REG:
+            if k in OUTILS or not textes(k, lang) or not ui(k): continue
+            if SEULS and k not in SEULS: continue
+            alts = {x: chemin(x, k) for x in LANGS if textes(k, x) and chemin(x, k)}
+            try:
+                h = page_outil(ap, bb, lang, k, cat, P, alts)
+            except Exception:   # un outil en erreur est signalé et sauté, les autres pages se construisent
+                import traceback
+                print(f'  ! outil {k} ({lang}) : page non construite\n' + traceback.format_exc())
+                continue
+            ap._write(alts[lang], h)
             written.append((alts[lang], alts))
     return written

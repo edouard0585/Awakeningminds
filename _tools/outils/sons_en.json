@@ -1,0 +1,248 @@
+{
+ "slug": "white-noise-nature-sounds",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). “rain sounds” belongs to /en/sleep-sounds.html: linked from here, never targeted.",
+  "principal": {"mot": "white noise", "volume": 368000},
+  "second": {"mot": "nature sounds", "volume": 12100},
+  "autres": [
+   {"mot": "brown noise", "volume": 110000},
+   {"mot": "pink noise", "volume": 49500},
+   {"mot": "bird sounds", "volume": 40500},
+   {"mot": "ocean sounds", "volume": 33100},
+   {"mot": "rain noise", "volume": 14800},
+   {"mot": "birds chirping", "volume": 9900},
+   {"mot": "ambient sounds", "volume": 6600},
+   {"mot": "background noise", "volume": 6600},
+   {"mot": "calming sounds", "volume": 4400},
+   {"mot": "ambient noise", "volume": 3600}
+  ]
+ },
+ "seo": "White Noise & Nature Sounds: Free Online Mixer with Timer",
+ "desc": "Mix white noise, brown noise and nature sounds like rain, the ocean or birdsong. Add a sleep timer and share your mix. Free, no ads, no account needed.",
+ "h1": "White noise and nature sounds, mixed your way",
+ "image_sujet": "Nature sounds",
+ "legende": "Close your eyes. Let the rain, the sea or the fire do the rest.",
+ "fil": "White noise and nature sounds",
+ "court": "Nature sounds",
+ "carte": "Mix white noise, rain and a crackling fire your way.",
+ "lead": "Tap a sound, then another: these **nature sounds** blend into a mix of your own. Rain, a crackling fire or brown noise can keep you company while you work, meditate or fall asleep.",
+ "sections": [
+  {
+   "id": "what-is-white-noise",
+   "h2": "What is white noise?",
+   "toc": "Definition",
+   "def": "**White noise** is a steady hiss in which every frequency plays at the same strength, like a radio tuned between stations. It covers sudden sounds, which is why so many people use it to shut out the world.",
+   "p": [
+    "This free mixer brings together 3 noise colors and 13 calming sounds, from rain and the ocean to crystal bowls. Layer them freely, each at its own volume.",
+    "It runs in your browser, on a phone as well as a computer. Nothing to install, no sign-up, no ads."
+   ]
+  },
+  {
+   "id": "how-to",
+   "h2": "How to mix your own ambient sounds",
+   "toc": "How to use it",
+   "howto": true,
+   "steps": [
+    ["Tap a sound", "The tile lights up and the sound fades in. Tap it again to turn it off."],
+    ["Set each volume", "Drag the slider under each sound. The master volume moves the whole mix at once."],
+    ["Add a sleep timer", "15, 30, 60 or 90 minutes. The sound fades out over the last 30 seconds, then stops."],
+    ["Keep or share your mix", "Your last mix is waiting next time you visit. The Share button creates a link that plays it back exactly."]
+   ],
+   "p2": [
+    "Not sure where to start? The ready-made mixes are a lovely first step. On a computer, the space bar plays and pauses."
+   ],
+   "essayer": "Play “Forest rain”",
+   "essayer_v": "pluie-foret"
+  },
+  {
+   "id": "white-pink-brown-noise",
+   "h2": "White noise vs pink noise vs brown noise",
+   "toc": "White, pink or brown",
+   "p": [
+    "All three contain every frequency. What changes is the balance between highs and lows: the darker the noise, the softer it feels."
+   ],
+   "table": {
+    "head": ["Noise", "What it sounds like", "Often chosen for"],
+    "rows": [
+     ["**White noise**", "A bright, airy hiss, like an untuned radio", "Masking voices and sudden sounds"],
+     ["**Pink noise**", "Rounder and softer, close to steady rain", "Reading, working, resting"],
+     ["**Brown noise**", "A deep rumble, like a distant waterfall", "Long focus sessions when high pitches feel tiring"]
+    ]
+   },
+   "p2": [
+    "Pink noise drops 3 decibels per octave as it climbs. Brown noise drops 6, so its low end clearly dominates. It owes its name to the botanist Robert Brown and Brownian motion, not to the color.",
+    "Here, all three noises are generated live by your browser, with no file to download."
+   ],
+   "essayer": "Play brown noise",
+   "essayer_v": "brun"
+  },
+  {
+   "id": "focus",
+   "h2": "Background noise and nature sounds for focus",
+   "toc": "For focus",
+   "p": [
+    "A steady sound masks sudden ones. A slamming door or a nearby conversation is less likely to pull you away.",
+    "Many people prefer background noise to music while they work: no lyrics, no melody, nothing for your ear to catch on."
+   ],
+   "ul": [
+    "**At the office**: brown noise or a stream, at low volume.",
+    "**While studying**: pink noise with a little rain.",
+    "**Working from home**: birds chirping in the morning, a crackling fire at night."
+   ],
+   "p2": [
+    "Everyone reacts differently, and some people simply work better in silence. Try it on a real task for twenty minutes or so.",
+    "For more, explore our meditations for [focus and creativity](/en/goals/focus-and-creativity.html), or take a [5-minute meditation](/en/blog/5-minute-meditation.html) between two tasks."
+   ],
+   "essayer": "Try the “Deep focus” mix",
+   "essayer_v": "concentration"
+  },
+  {
+   "id": "nature-sounds",
+   "h2": "Bird sounds, ocean sounds or rain noise: which one to pick?",
+   "toc": "Nature sounds",
+   "p": [
+    "Every nature sound has its own character. Listen to them one at a time, then keep the ones that feel good."
+   ],
+   "cards": [
+    ["Rain noise", "Steady and enveloping. It covers street noise well and blends with almost anything."],
+    ["Ocean sounds", "The surf rolls in and out slowly. Many people match their breathing to it."],
+    ["Bird sounds", "Dawn in the woods, full of life. Lovely in the morning, less so at night."]
+   ],
+   "p2": [
+    "The forest, the stream and the crackling fire complete the palette. The nightingale sings at night over a chorus of frogs.",
+    "For rain sounds and gentle music at bedtime, visit our [sleep sounds](/en/sleep-sounds.html) page too."
+   ]
+  },
+  {
+   "id": "sleep-and-meditation",
+   "h2": "Calming sounds for sleep and meditation",
+   "toc": "Sleep and meditation",
+   "p": [
+    "At night, pick something soft and steady: rain, pink noise or the nightingale. Set a 30 or 60 minute timer so the sound fades out and the night stays quiet.",
+    "Keep the volume low. The sound should cover household noise, not drown it out."
+   ],
+   "p2": [
+    "For meditation, crystal bowls, the monochord and the Aum hold one long tone to rest your attention on. The 432 Hz and 528 Hz pads have their fans, but no solid study shows any special effect: choose them if you like their color.",
+    "Prefer a set length and a gong? Use our [meditation timer](/en/tools/meditation-timer-online.html), which also offers rain, ocean or bowls. To fall asleep to a voice, try a [guided sleep meditation](/en/blog/guided-sleep-meditation.html)."
+   ],
+   "essayer": "Play “Sleep cocoon”",
+   "essayer_v": "cocon"
+  },
+  {
+   "id": "credits",
+   "h2": "Sound credits",
+   "toc": "Credits"
+  }
+ ],
+ "app": {
+  "h2": "In the app: ambient sounds that keep playing with your screen locked",
+  "toc": "In the app",
+  "t": "Keep listening in the MeditaDream app",
+  "bandeau": "Dozens of ambient sounds, a fade-out timer and {meds} guided meditations. No ads, no account, no subscription.",
+  "p": [
+   "In the MeditaDream app, dozens of ambient sounds play on a loop, even when your screen is locked. Pick a sound and a length: it fades out gently at the end.",
+   "You can also add the ambient sound of your choice under any guided meditation.",
+   "Want nature sounds with a voice to guide you? These sessions are made for that."
+  ],
+  "seances": ["tradi05", "corps05", "lieux04", "visual04", "corpsc03"],
+  "pourquoi": {
+   "tradi05": "Japanese forest bathing, guided by sound.",
+   "corps05": "The sound of water flowing down your body.",
+   "lieux04": "Facing the ocean and the wind, staying steady.",
+   "visual04": "Follow a singing bowl by ear alone.",
+   "corpsc03": "Drift into sleep, with no wake-up at the end."
+  }
+ },
+ "liens": [
+  "/en/sleep-sounds.html",
+  "/en/tools/meditation-timer-online.html",
+  "/en/tools/online-stopwatch.html",
+  "/en/goals/focus-and-creativity.html",
+  "/en/goals/better-sleep.html",
+  "/en/blog/guided-sleep-meditation.html",
+  "/en/guided-breathing-exercises.html"
+ ],
+ "faq": [
+  ["Are these nature sounds free?", "Yes, completely. No sign-up, no ads, nothing to install. Your mix stays on your device."],
+  ["What is the difference between white noise and pink noise?", "White noise gives every frequency the same strength, so it sounds bright and a little hissy. Pink noise rolls off the highs, so it feels softer, closer to steady rain."],
+  ["Is brown noise good for focus?", "Many people find it more pleasant than white noise for work because it is deeper. It is a personal thing: try it on a real task and compare it with silence."],
+  ["Does the sound keep playing when my screen locks?", "On a computer, yes, as long as it does not go to sleep. On phones, many browsers stop web audio when the screen locks. The MeditaDream app keeps playing."],
+  ["How do I share my mix?", "Tap Share: it creates a link with your sounds and their volumes. Whoever opens it just has to press play."],
+  ["Can I play white noise all night?", "If you do, keep the volume low and place your device away from your pillow. The timer can also stop the sound gently once you are asleep."]
+ ],
+ "outil": {
+  "aria": "Ambient sound mixer",
+  "console_k": "Your mix",
+  "ecouter": "Play",
+  "pauser": "Pause",
+  "maitre": "Master volume",
+  "minuterie": "Sleep timer",
+  "minuteries": {"0": "No end", "15": "15 min", "30": "30 min", "60": "60 min", "90": "90 min"},
+  "partager": "Share",
+  "raz": "Turn all off",
+  "relancer": "Play again",
+  "fermer": "Close",
+  "melanges_t": "Ready-made mixes",
+  "melanges": {
+   "pluie-foret": "Forest rain",
+   "feu-etoiles": "Campfire under the stars",
+   "concentration": "Deep focus: brown noise",
+   "grand-large": "Ocean drift",
+   "aube": "Dawn in the woods",
+   "nuit-ete": "Summer night by the water",
+   "temple": "Inner temple",
+   "cocon": "Sleep cocoon"
+  },
+  "groupes": {"bruits": "Noise colors", "nature": "Nature", "vibrations": "Bowls and vibrations"},
+  "noms": {
+   "blanc": "White noise", "rose": "Pink noise", "brun": "Brown noise",
+   "pluie": "Rain", "ocean": "Ocean", "riviere": "Stream", "foret": "Forest", "oiseaux": "Birds", "nuit": "Nightingale", "feu": "Crackling fire",
+   "bols": "Crystal bowls", "carillons": "Space chimes", "monocorde": "Monochord", "aum": "Aum", "f432": "Pad 432 Hz", "f528": "Pad 528 Hz"
+  },
+  "vol_de": "Volume: {s}",
+  "k_espace": "Space",
+  "k_play": "play or pause",
+  "prive": "Your mix stays on this device. Nothing is sent.",
+  "credits_l": "Sound credits",
+  "st_vide": "Tap a sound to begin",
+  "st_pret": "{n} sounds ready",
+  "st_pret1": "1 sound ready",
+  "st_joue": "{n} sounds playing",
+  "st_joue1": "1 sound playing",
+  "st_pause": "Paused",
+  "st_partage": "A mix is waiting for you: press play",
+  "arret_dans": "Stops in {t}",
+  "fondu": "Fading out gently",
+  "allume": "Sound on: {s}",
+  "eteint": "Sound off: {s}",
+  "erreur": "This sound won’t load. Check your connection.",
+  "partage_t": "My calming sound mix: {liste}.",
+  "fin_k": "Timer finished",
+  "fin_t": "The sound faded out gently.",
+  "pause_k": "A good break",
+  "pause_t": "You just gave yourself a real moment of calm.",
+  "ecoute_de": "Listening time: {t}",
+  "dire_melange": "Mix: {m}",
+  "duree_m": "{m} min",
+  "duree_h": "{h} h",
+  "duree_hm": "{h} h {m} min",
+  "fin_seances": "To stay with this calm, a guided meditation:",
+  "fin_pq": {
+   "visual04": "Follow a singing bowl by ear alone.",
+   "tradi05": "Japanese forest bathing, in 6 minutes.",
+   "corpsc03": "To drift into sleep."
+  },
+  "fin_app": "In the MeditaDream app, dozens of ambient sounds play on a loop, even with your screen locked. Pick a sound and a length: it fades out at the end. No ads, no account, no subscription.",
+  "cred_p": "The nature sounds and bowls come from Freesound, shared under free licenses by their authors. Thank you to them. Each sound was looped and its level matched.",
+  "cred_ti": "“{t}”",
+  "cred_par": "by",
+  "cred_by": "CC BY 4.0 license",
+  "cred_modif": "Excerpt looped, level matched.",
+  "cred_cc0_t": "Public domain (CC0)",
+  "cred_cc0": "CC0 1.0 license",
+  "cred_ed_t": "432 Hz and 528 Hz pads",
+  "cred_ed": "Created by Edouard Richemond for MeditaDream.",
+  "cred_br_t": "White, pink and brown noise",
+  "cred_br": "Generated live by your browser, with no recording."
+ }
+}

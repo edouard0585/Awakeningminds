@@ -1,0 +1,339 @@
+{
+ "slug": "guided-body-scan",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (kp/par-outil.txt). “body scan”, “body scan meditation”, “body scan mindfulness” and “body scan meditation for sleep” belong to /en/blog/body-scan-meditation.html: linked, never in a heading.",
+  "principal": {
+   "mot": "guided body scan",
+   "volume": 170
+  },
+  "second": {
+   "mot": "body scan exercise",
+   "volume": 320
+  },
+  "autres": [
+   {
+    "mot": "body scan meditation script",
+    "volume": 720
+   },
+   {
+    "mot": "guided body scan meditation",
+    "volume": 720
+   },
+   {
+    "mot": "body scan for sleep",
+    "volume": 390
+   },
+   {
+    "mot": "body scan relaxation",
+    "volume": 170
+   },
+   {
+    "mot": "free body scan meditation",
+    "volume": 90
+   },
+   {
+    "mot": "body scan audio",
+    "volume": 40
+   }
+  ]
+ },
+ "seo": "Guided Body Scan Exercise: Free Audio, No Ads, No Account",
+ "desc": "A free guided body scan in English: about 17 minutes from head to toe. A soft light follows the voice across the body. No subscription, no ads, no account.",
+ "h1": "Guided body scan, from head to toe",
+ "image_sujet": "Guided body scan",
+ "legende": "A small lamp of attention moves through the body, without judging.",
+ "fil": "Guided body scan",
+ "court": "Guided body scan",
+ "carte": "A head-to-toe body scan, guided by voice and light.",
+ "lead": "Move your attention through your body, area by area, from head to toe. This **body scan exercise** takes about 17 minutes. A soft light follows the voice across the figure. No subscription, no ads, no account.",
+ "outil": {
+  "k_repos": "Guided session · {d}",
+  "commencer": "Start the session",
+  "reprendre": "Resume at {t}",
+  "debut": "From the beginning",
+  "lecture": "Play",
+  "pause": "Pause",
+  "prec": "Previous chapter",
+  "suiv": "Next chapter",
+  "recul": "Back 15 seconds",
+  "avance": "Forward 15 seconds",
+  "position": "Position in the session",
+  "sur": "{a} of {b}",
+  "chapitre": "Chapter {n} of {t}",
+  "chapitres": "Chapters",
+  "soustitres": "Subtitles",
+  "ambiance": "Background sound",
+  "sons": {
+   "aucun": "Silence",
+   "pluie": "Rain",
+   "riviere": "River",
+   "bols": "Crystal bowls",
+   "f432": "432 Hz"
+  },
+  "volume": "Background volume",
+  "charge": "Loading",
+  "erreur": "The audio won’t load. Check your connection.",
+  "reessayer": "Try again",
+  "fin_k": "Session complete",
+  "encore": "Listen again",
+  "seances_t": "Go further in the app",
+  "stats": "Sessions completed here: {n}",
+  "dire_lecture": "Playing",
+  "dire_pause": "Paused",
+  "dire_chap": "Chapter: {n}",
+  "dire_fin": "Session complete",
+  "duree_f": "{m} min {s} s",
+  "fin_p": "Gently move your fingers and toes. Open your eyes whenever you like.",
+  "aria": "Guided body scan audio session",
+  "t_repos": "From head to toe",
+  "intro": "Lie on your back or sit on a chair. The voice guides you while a light follows your attention across the figure.",
+  "fin_t": "Stay with this feeling for a moment",
+  "partage": "A free guided body scan with no ads. About 17 minutes from head to toe.",
+  "fin_app": "In the MeditaDream app, more sessions explore the body and the breath. You’ll find {meds} guided meditations in all. Free, no ads, no account.",
+  "chap": {
+   "installation": "Settling in",
+   "appuis": "Points of contact",
+   "tete": "Head and face",
+   "cou": "Throat and shoulders",
+   "bras": "Arms and hands",
+   "poitrine": "Chest and back",
+   "ventre": "Belly and pelvis",
+   "jambes": "Legs and feet",
+   "entier": "The whole body",
+   "retour": "Coming back"
+  },
+  "zones": {
+   "corps": "Whole body",
+   "appuis": "Points of contact",
+   "crane": "Scalp",
+   "front": "Forehead",
+   "visage": "Face",
+   "yeux": "Eyes",
+   "gorge": "Throat",
+   "epaules": "Shoulders",
+   "brasG": "Left arm",
+   "mainG": "Left hand",
+   "brasD": "Right arm",
+   "mainD": "Right hand",
+   "poitrine": "Chest",
+   "dos": "Back",
+   "ventre": "Belly",
+   "bassin": "Pelvis",
+   "jambeG": "Left leg",
+   "piedG": "Left foot",
+   "jambeD": "Right leg",
+   "piedD": "Right foot",
+   "pieds": "Both feet",
+   "jambes": "Both legs",
+   "mains": "Both hands",
+   "bras": "Both arms",
+   "torse": "Torso",
+   "tete": "Head"
+  }
+ },
+ "sections": [
+  {
+   "id": "what-is-it",
+   "h2": "What is a guided body scan?",
+   "toc": "What it is",
+   "def": "A **guided body scan** means resting your attention on each part of the body, one after another. You notice what is there, without changing anything.",
+   "p": [
+    "It isn’t about forcing yourself to relax. You simply look, the way you would explore a map.",
+    "New to meditation? It’s one of the best [meditations for beginners](/en/meditations/meditation-for-beginners.html).",
+    "Prefer to release tension through contrast? Try [progressive muscle relaxation](/en/tools/progressive-muscle-relaxation.html) instead."
+   ]
+  },
+  {
+   "id": "how-to",
+   "h2": "How to do this body scan exercise",
+   "toc": "How to do it",
+   "howto": true,
+   "steps": [
+    [
+     "Get comfortable",
+     "Lie on your back or sit on a chair, somewhere quiet. Use headphones if you can."
+    ],
+    [
+     "Start the session",
+     "The voice guides you for about 17 minutes. A small lamp of light glides across the figure as it goes."
+    ],
+    [
+     "Follow the lamp",
+     "Rest your attention where it rests. Areas you’ve explored stay softly lit, like a map taking shape."
+    ],
+    [
+     "Come back slowly",
+     "Near the end, the voice gathers the whole body. A wave of light then rises from your feet to your head."
+    ]
+   ],
+   "p2": [
+    "Tap any area on the figure to jump straight to it. If you stop halfway, the session picks up where you left off."
+   ]
+  },
+  {
+   "id": "script",
+   "h2": "The guided body scan script, chapter by chapter",
+   "toc": "The script",
+   "p": [
+    "The session moves from head to toe, left side first and then right. After that, it gathers the whole body together."
+   ],
+   "table": {
+    "head": [
+     "Chapter",
+     "What you explore",
+     "Starts at"
+    ],
+    "rows": [
+     [
+      "Settling in",
+      "The body as a whole",
+      "0:00"
+     ],
+     [
+      "Points of contact",
+      "Where your body touches the floor or bed",
+      "1:35"
+     ],
+     [
+      "Head and face",
+      "Scalp, forehead and face",
+      "2:19"
+     ],
+     [
+      "Throat and shoulders",
+      "Throat and shoulders",
+      "5:31"
+     ],
+     [
+      "Arms and hands",
+      "Left arm, then right",
+      "6:48"
+     ],
+     [
+      "Chest and back",
+      "The breathing chest, then the back",
+      "9:23"
+     ],
+     [
+      "Belly and pelvis",
+      "Belly, then pelvis",
+      "10:58"
+     ],
+     [
+      "Legs and feet",
+      "Left leg, then right",
+      "12:00"
+     ],
+     [
+      "The whole body",
+      "The whole body, from feet to head",
+      "13:24"
+     ],
+     [
+      "Coming back",
+      "One deeper breath, then eyes open",
+      "17:01"
+     ]
+    ]
+   },
+   "essayer": "Jump to the whole body",
+   "essayer_v": "entier"
+  },
+  {
+   "id": "mbsr",
+   "h2": "Mindfulness roots: the MBSR program",
+   "toc": "MBSR origins",
+   "p": [
+    "The body scan comes from MBSR, a program created in 1979 by Jon Kabat-Zinn at the University of Massachusetts. MBSR stands for Mindfulness-Based Stress Reduction.",
+    "The program lasts eight weeks. The body scan is one of the very first practices it teaches.",
+    "It draws on ancient Buddhist ways of observing the body. Learn [what mindfulness is](/en/blog/what-is-mindfulness.html), or read our full guide to [body scan meditation](/en/blog/body-scan-meditation.html)."
+   ]
+  },
+  {
+   "id": "sleep-or-day",
+   "h2": "Body scan for sleep, or during the day?",
+   "toc": "Sleep or daytime",
+   "p": [
+    "At night in bed, it’s a lovely way to let go of the day. If you fall asleep before the end, that’s fine.",
+    "During the day, sitting on a chair helps keep your attention clear. It works as a short body scan relaxation between two tasks.",
+    "[Yoga nidra](/en/blog/yoga-nidra-benefits-sleep-nsdr.html) follows a similar idea, with a very guided journey through the body."
+   ]
+  },
+  {
+   "id": "hurdles",
+   "h2": "If your mind wanders or you drift off",
+   "toc": "Common hurdles",
+   "ul": [
+    "**Mind wandering?** That’s normal. Notice it, then come back to the area where the lamp is.",
+    "**Feel nothing in one area?** That’s information too. There’s nothing to get right.",
+    "**Getting sleepy?** Read our tips on [falling asleep while meditating](/en/blog/falling-asleep-while-meditating.html)."
+   ],
+   "p2": [
+    "Does pain bother you? Gently change position. This session is an attention exercise and doesn’t replace advice from a doctor."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "In the app: the full session and more ways to feel your body",
+  "toc": "In the app",
+  "t": "Keep exploring your body in the MeditaDream app",
+  "bandeau": "{meds} guided meditations, many of them for feeling the body. Free, no ads, no account.",
+  "p": [
+   "This body scan is the app’s “Body Scan” session. You’ll find it in the learning path, alongside other meditation basics.",
+   "Other sessions take it further: breathing with your whole body, or feeling a waterfall flow through you. And at night, one session slides gently into sleep."
+  ],
+  "seances": [
+   "appren01",
+   "corps01",
+   "corps05",
+   "tradi07",
+   "corpsc03"
+  ],
+  "pourquoi": {
+   "appren01": "This body scan, ready in the app with your other sessions.",
+   "corps01": "Feel the breath in your whole body, not just your chest.",
+   "corps05": "An imagined waterfall that flows through and soothes the body.",
+   "tradi07": "The Inner Smile, a Taoist practice of kindness toward the body.",
+   "corpsc03": "For the evening: a gentle slide into sleep."
+  }
+ },
+ "liens": [
+  "/en/blog/body-scan-meditation.html",
+  "/en/tools/progressive-muscle-relaxation.html",
+  "/en/goals/body-relaxation.html",
+  "/en/meditations/meditation-for-beginners.html",
+  "/en/blog/what-is-mindfulness.html",
+  "/en/blog/yoga-nidra-benefits-sleep-nsdr.html",
+  "/en/blog/falling-asleep-while-meditating.html"
+ ],
+ "faq": [
+  [
+   "How long is this guided body scan?",
+   "The session lasts 17 min 35 s. You can pause it and pick it up later, right where you left off."
+  ],
+  [
+   "Do I have to lie down?",
+   "No. Lying down, sitting on a chair or on a cushion all work. Choose a position where your body can stay still."
+  ],
+  [
+   "What if I fall asleep?",
+   "No problem. At night, it’s a lovely way to fall asleep. During the day, sitting up helps you stay alert."
+  ],
+  [
+   "What’s the difference between a body scan and PMR?",
+   "A body scan notices without changing anything. Progressive muscle relaxation tenses and then releases each area. Both are free on this site."
+  ],
+  [
+   "Is this a free body scan meditation?",
+   "Yes. No subscription, no ads and no account. It runs right in your browser."
+  ],
+  [
+   "What is the light on the figure for?",
+   "It follows the voice and shows where to rest your attention. Areas you’ve explored stay lit, like a map of the body taking shape."
+  ],
+  [
+   "Is there a longer body scan for sleep?",
+   "This one works well at night, in bed. In the app, “Drifting into Sleep” goes further, all the way into sleep."
+  ]
+ ]
+}

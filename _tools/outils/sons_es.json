@@ -1,0 +1,247 @@
+{
+ "slug": "ruido-blanco-sonidos-relajantes",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). «sonido de lluvia» y «sonidos de la naturaleza» pertenecen a /es/sonidos-para-dormir.html: enlace desde aquí, nunca objetivo.",
+  "principal": {"mot": "ruido blanco", "volume": 49500},
+  "second": {"mot": "sonidos relajantes", "volume": 6600},
+  "autres": [
+   {"mot": "sonido de pájaros", "volume": 8100},
+   {"mot": "ruido rosa", "volume": 5400},
+   {"mot": "canto de pájaros", "volume": 3600},
+   {"mot": "sonido del mar", "volume": 2900},
+   {"mot": "sonido de agua", "volume": 2900},
+   {"mot": "mezclador de sonidos", "volume": 2400},
+   {"mot": "ruido de lluvia", "volume": 1900},
+   {"mot": "ruido marrón", "volume": 880},
+   {"mot": "ruido ambiente", "volume": 880}
+  ]
+ },
+ "seo": "Ruido blanco y sonidos relajantes: mezclador gratis online",
+ "desc": "Mezcla ruido blanco, canto de pájaros y sonido del mar a tu gusto. Ajusta cada volumen, añade un temporizador y comparte tu mezcla. Gratis y sin registro.",
+ "h1": "Ruido blanco y sonidos relajantes: tu mezclador de sonidos",
+ "image_sujet": "Sonidos relajantes",
+ "legende": "Cierra los ojos: la lluvia, el mar o el fuego hacen el resto.",
+ "fil": "Ruido blanco y sonidos relajantes",
+ "court": "Sonidos relajantes",
+ "carte": "Mezcla ruido blanco, lluvia y fuego de leña a tu gusto.",
+ "lead": "Toca un sonido y luego otro: estos **sonidos relajantes** se mezclan a tu gusto. La lluvia, el fuego de leña o el ruido marrón te acompañan para trabajar, meditar o dormirte.",
+ "sections": [
+  {
+   "id": "que-es",
+   "h2": "¿Qué es el ruido blanco?",
+   "toc": "Qué es",
+   "def": "El **ruido blanco** es un soplido continuo en el que todas las frecuencias suenan con la misma fuerza, como una radio entre dos emisoras. Tapa los ruidos repentinos y ayuda a mucha gente a aislarse.",
+   "p": [
+    "Este mezclador de sonidos reúne 3 ruidos de colores y 13 sonidos relajantes: lluvia, mar o cuencos de cristal. Puedes superponerlos libremente, cada uno con su volumen.",
+    "Funciona en tu navegador, en el móvil o en el ordenador. Es gratis, sin registro ni anuncios."
+   ]
+  },
+  {
+   "id": "como-usarlo",
+   "h2": "Cómo crear tu mezcla de sonidos relajantes",
+   "toc": "Cómo usarlo",
+   "howto": true,
+   "steps": [
+    ["Toca un sonido", "La tarjeta se ilumina y el sonido entra suavemente. Vuelve a tocarla para apagarlo."],
+    ["Ajusta los volúmenes", "Desliza el control bajo cada sonido. El volumen general mueve toda la mezcla a la vez."],
+    ["Añade un temporizador", "15, 30, 60 o 90 minutos: el sonido baja poco a poco durante los últimos 30 segundos y luego se detiene."],
+    ["Guarda o comparte tu mezcla", "Tu última mezcla te espera en tu próxima visita. El botón Compartir crea un enlace que la reproduce tal cual."]
+   ],
+   "p2": [
+    "¿Sin ideas? Las mezclas listas son un buen punto de partida. En el ordenador, la barra espaciadora reproduce o pausa."
+   ],
+   "essayer": "Escuchar «Lluvia en el bosque»",
+   "essayer_v": "pluie-foret"
+  },
+  {
+   "id": "ruido-rosa-ruido-marron",
+   "h2": "Ruido blanco, ruido rosa o ruido marrón: ¿qué diferencia hay?",
+   "toc": "Blanco, rosa o marrón",
+   "p": [
+    "Los tres contienen todas las frecuencias. Lo que cambia es el equilibrio entre graves y agudos: cuanto más oscuro es el ruido, más suave parece."
+   ],
+   "table": {
+    "head": ["Ruido", "Cómo suena", "Se suele elegir para"],
+    "rows": [
+     ["**Ruido blanco**", "Un soplido claro y agudo, como una radio mal sintonizada", "Tapar voces y ruidos repentinos"],
+     ["**Ruido rosa**", "Más redondo y suave, parecido a una lluvia constante", "Leer, trabajar, descansar"],
+     ["**Ruido marrón**", "Un rumor grave, como una cascada a lo lejos", "Concentrarse mucho rato si los agudos cansan"]
+    ]
+   },
+   "p2": [
+    "El ruido rosa pierde 3 decibelios por octava hacia los agudos. El ruido marrón pierde 6: los graves dominan claramente. Su nombre viene del botánico Robert Brown y del movimiento browniano, no del color.",
+    "Aquí, los tres ruidos los genera tu navegador en directo, sin descargar ningún archivo."
+   ],
+   "essayer": "Escuchar el ruido marrón",
+   "essayer_v": "brun"
+  },
+  {
+   "id": "concentrarte",
+   "h2": "Ruido ambiente y sonido de agua para concentrarte",
+   "toc": "Concentrarte",
+   "p": [
+    "Un sonido continuo enmascara los ruidos repentinos. Una puerta que se cierra o una conversación cercana te distraen menos.",
+    "Mucha gente prefiere un ruido ambiente a la música para trabajar: sin letra ni melodía, nada atrapa tu oído."
+   ],
+   "ul": [
+    "**En la oficina**: ruido marrón o arroyo, a volumen bajo.",
+    "**Para estudiar**: ruido rosa y un poco de lluvia.",
+    "**Teletrabajando**: canto de pájaros por la mañana, fuego de leña por la tarde."
+   ],
+   "p2": [
+    "Cada persona reacciona a su manera, y hay quien trabaja mejor en silencio. Pruébalo con una tarea real durante unos veinte minutos.",
+    "Para ir más lejos, lee [cómo concentrarte en el trabajo](/es/blog/como-concentrarse-en-el-trabajo.html) y descubre nuestras meditaciones para la [concentración y la creatividad](/es/objetivos/concentracion-y-creatividad.html)."
+   ],
+   "essayer": "Probar la mezcla «Concentración»",
+   "essayer_v": "concentration"
+  },
+  {
+   "id": "pajaros-mar-lluvia",
+   "h2": "Canto de pájaros, sonido del mar o ruido de lluvia: ¿cuál elegir?",
+   "toc": "Pájaros, mar o lluvia",
+   "p": [
+    "Cada sonido tiene su carácter. Escúchalos uno a uno y quédate con los que te sientan bien."
+   ],
+   "cards": [
+    ["Ruido de lluvia", "Constante y envolvente. Tapa bien el ruido de la calle y combina con casi todo."],
+    ["Sonido del mar", "El oleaje va y viene despacio. Mucha gente acompasa su respiración a su ritmo."],
+    ["Canto de pájaros", "El amanecer en el bosque, lleno de vida. Ideal por la mañana, menos para la noche."]
+   ],
+   "p2": [
+    "El bosque, el arroyo y el fuego de leña completan la paleta. El ruiseñor canta de noche con un coro de ranas de fondo.",
+    "Para el sonido de lluvia y los sonidos de la naturaleza a la hora de dormir, visita también nuestros [sonidos para dormir](/es/sonidos-para-dormir.html)."
+   ]
+  },
+  {
+   "id": "dormir-meditar",
+   "h2": "Sonidos relajantes para dormir o meditar",
+   "toc": "Dormir y meditar",
+   "p": [
+    "Por la noche, elige un sonido suave y constante: lluvia, ruido rosa o ruiseñor. Pon un temporizador de 30 o 60 minutos: el sonido se apaga poco a poco y la noche sigue en calma.",
+    "Mantén el volumen bajo. El sonido debe tapar los ruidos de casa, no dominarlos."
+   ],
+   "p2": [
+    "Para meditar, los cuencos de cristal, el monocordio y el Aum sostienen una nota larga donde posar la atención. Los mantos de 432 Hz y 528 Hz tienen sus seguidores, pero ningún estudio sólido les atribuye un efecto especial: elígelos si te gusta su color.",
+    "¿Prefieres una duración exacta y un gong? Usa nuestro [temporizador online](/es/herramientas/temporizador-online.html), que también ofrece lluvia, océano o cuencos. Para dormirte con una voz, prueba una [meditación guiada para dormir](/es/meditaciones/meditacion-guiada-para-dormir.html)."
+   ],
+   "essayer": "Escuchar «Refugio para dormir»",
+   "essayer_v": "cocon"
+  },
+  {
+   "id": "credits",
+   "h2": "Créditos de los sonidos",
+   "toc": "Créditos"
+  }
+ ],
+ "app": {
+  "h2": "En la app: tus sonidos de ambiente, con la pantalla bloqueada",
+  "toc": "En la app",
+  "t": "Sigue escuchando en la app MeditaDream",
+  "bandeau": "Decenas de sonidos de ambiente, un temporizador con fundido y {meds} meditaciones guiadas. Gratis, sin anuncios ni cuenta.",
+  "p": [
+   "En la aplicación MeditaDream, decenas de sonidos de ambiente suenan en bucle, incluso con la pantalla bloqueada. Elige un sonido y una duración: se apaga con un fundido al final.",
+   "En cada meditación guiada también puedes añadir el sonido de ambiente que prefieras.",
+   "¿Quieres escuchar la naturaleza con una voz que te guíe? Estas sesiones están hechas para eso."
+  ],
+  "seances": ["tradi05", "corps05", "lieux04", "visual04", "corpsc03"],
+  "pourquoi": {
+   "tradi05": "El baño de bosque japonés, guiado por los sonidos.",
+   "corps05": "El sonido del agua que corre por el cuerpo.",
+   "lieux04": "Frente al océano y al viento, mantenerse estable.",
+   "visual04": "Seguir un cuenco cantor solo con el oído.",
+   "corpsc03": "Deslizarse hacia el sueño, sin despertar al final."
+  }
+ },
+ "liens": [
+  "/es/sonidos-para-dormir.html",
+  "/es/herramientas/temporizador-online.html",
+  "/es/herramientas/cronometro-online.html",
+  "/es/objetivos/concentracion-y-creatividad.html",
+  "/es/objetivos/dormir-mejor.html",
+  "/es/blog/meditacion-para-dormir.html",
+  "/es/ejercicios-de-respiracion-guiados.html"
+ ],
+ "faq": [
+  ["¿Estos sonidos relajantes son gratis?", "Sí, del todo. Sin registro, sin anuncios y sin nada que instalar. Tu mezcla se queda en tu dispositivo."],
+  ["¿Qué diferencia hay entre ruido blanco y ruido rosa?", "El ruido blanco da la misma fuerza a todas las frecuencias: suena claro, algo agudo. El ruido rosa baja en los agudos: parece más suave, parecido a una lluvia constante."],
+  ["¿El ruido marrón ayuda a concentrarse?", "A mucha gente le resulta más agradable que el ruido blanco para trabajar, porque es más grave. Es algo personal: pruébalo con una tarea real y compáralo con el silencio."],
+  ["¿El sonido sigue con la pantalla bloqueada?", "En el ordenador, sí, mientras no entre en reposo. En el móvil, muchos navegadores cortan el sonido al bloquear la pantalla. La app MeditaDream sigue sonando."],
+  ["¿Cómo comparto mi mezcla?", "Toca Compartir: se crea un enlace con tus sonidos y sus volúmenes. Quien lo abra solo tiene que darle a reproducir."],
+  ["¿Se puede escuchar ruido blanco toda la noche?", "Si lo haces, mantén el volumen bajo y aleja el dispositivo de la almohada. El temporizador también puede apagar el sonido suavemente cuando ya duermas."]
+ ],
+ "outil": {
+  "aria": "Mezclador de sonidos relajantes",
+  "console_k": "Tu mezcla",
+  "ecouter": "Escuchar",
+  "pauser": "Pausa",
+  "maitre": "Volumen general",
+  "minuterie": "Apagado automático",
+  "minuteries": {"0": "Sin fin", "15": "15 min", "30": "30 min", "60": "60 min", "90": "90 min"},
+  "partager": "Compartir",
+  "raz": "Apagar todo",
+  "relancer": "Volver a escuchar",
+  "fermer": "Cerrar",
+  "melanges_t": "Mezclas listas",
+  "melanges": {
+   "pluie-foret": "Lluvia en el bosque",
+   "feu-etoiles": "Fogata bajo las estrellas",
+   "concentration": "Concentración: ruido marrón",
+   "grand-large": "Mar adentro",
+   "aube": "Amanecer en el bosque",
+   "nuit-ete": "Noche de verano junto al agua",
+   "temple": "Templo interior",
+   "cocon": "Refugio para dormir"
+  },
+  "groupes": {"bruits": "Ruidos de colores", "nature": "Naturaleza", "vibrations": "Cuencos y vibraciones"},
+  "noms": {
+   "blanc": "Ruido blanco", "rose": "Ruido rosa", "brun": "Ruido marrón",
+   "pluie": "Lluvia", "ocean": "Mar", "riviere": "Arroyo", "foret": "Bosque", "oiseaux": "Pájaros", "nuit": "Ruiseñor", "feu": "Fuego de leña",
+   "bols": "Cuencos de cristal", "carillons": "Carillones", "monocorde": "Monocordio", "aum": "Aum", "f432": "Manto 432 Hz", "f528": "Manto 528 Hz"
+  },
+  "vol_de": "Volumen: {s}",
+  "k_espace": "Espacio",
+  "k_play": "reproducir o pausar",
+  "prive": "Tu mezcla se queda en este dispositivo: no se envía nada.",
+  "credits_l": "Créditos de los sonidos",
+  "st_vide": "Toca un sonido para empezar",
+  "st_pret": "{n} sonidos listos",
+  "st_pret1": "1 sonido listo",
+  "st_joue": "{n} sonidos en marcha",
+  "st_joue1": "1 sonido en marcha",
+  "st_pause": "En pausa",
+  "st_partage": "Te espera una mezcla: dale a reproducir",
+  "arret_dans": "Se apaga en {t}",
+  "fondu": "El sonido se apaga suavemente",
+  "allume": "Sonido encendido: {s}",
+  "eteint": "Sonido apagado: {s}",
+  "erreur": "Este sonido no carga. Revisa tu conexión.",
+  "partage_t": "Mi mezcla de sonidos relajantes: {liste}.",
+  "fin_k": "Temporizador terminado",
+  "fin_t": "El sonido se ha apagado suavemente.",
+  "pause_k": "Buena pausa",
+  "pause_t": "Acabas de regalarte un verdadero momento de calma.",
+  "ecoute_de": "Tiempo de escucha: {t}",
+  "dire_melange": "Mezcla «{m}»",
+  "duree_m": "{m} min",
+  "duree_h": "{h} h",
+  "duree_hm": "{h} h {m} min",
+  "fin_seances": "Para prolongar esta calma, una meditación guiada:",
+  "fin_pq": {
+   "visual04": "Seguir un cuenco cantor solo con el oído.",
+   "tradi05": "El baño de bosque japonés, en 6 minutos.",
+   "corpsc03": "Para deslizarte hacia el sueño."
+  },
+  "fin_app": "En la app MeditaDream, decenas de sonidos de ambiente suenan en bucle, incluso con la pantalla bloqueada. Elige un sonido y una duración: se apaga con un fundido al final. Gratis, sin anuncios ni cuenta.",
+  "cred_p": "Los sonidos de la naturaleza y los cuencos vienen de Freesound, publicados con licencia libre por sus autores. Gracias a ellos. Cada sonido se puso en bucle y se igualó su nivel.",
+  "cred_ti": "«{t}»",
+  "cred_par": "de",
+  "cred_by": "licencia CC BY 4.0",
+  "cred_modif": "Fragmento en bucle, nivel igualado.",
+  "cred_cc0_t": "Dominio público (CC0)",
+  "cred_cc0": "licencia CC0 1.0",
+  "cred_ed_t": "Mantos de 432 Hz y 528 Hz",
+  "cred_ed": "Creados por Edouard Richemond para MeditaDream.",
+  "cred_br_t": "Ruido blanco, rosa y marrón",
+  "cred_br": "Generados en directo por tu navegador, sin grabación."
+ }
+}

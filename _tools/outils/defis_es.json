@@ -1,0 +1,337 @@
+{
+  "slug": "reto-30-dias",
+  "mots": {
+    "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). «reto de meditación de 30 días» pertenece a /es/blog/beneficios-de-meditar-todos-los-dias.html (sale el 2027-05-19) y «rutina de meditación» a /es/blog/rutina-de-meditacion.html: esta página no los busca. Intención: crear su reto y seguirlo día a día.",
+    "principal": {"mot": "reto 30 días", "volume": 260},
+    "second": {"mot": "retos personales", "volume": 260},
+    "autres": [
+      {"mot": "reto de 30 días", "volume": 170},
+      {"mot": "reto 7 días", "volume": 30},
+      {"mot": "reto de autocuidado", "volume": 10},
+      {"mot": "reto de bienestar", "volume": 0},
+      {"mot": "desafío 30 días", "volume": 0}
+    ]
+  },
+  "seo": "Reto 30 días gratis: un pequeño paso cada día, en español",
+  "desc": "Crea tu reto 30 días gratis: calma, sueño o gratitud. Un mini reto al día, una cuadrícula para marcar y recordatorios. En español y sin registro.",
+  "h1": "Reto 30 días: un pequeño paso cada día, a tu ritmo",
+  "image_sujet": "Reto 30 días",
+  "legende": "Un pequeño paso cada día acaba dibujando un camino.",
+  "fil": "Reto 30 días",
+  "court": "Reto 30 días",
+  "carte": "Elige tu reto y avanza un pequeño paso cada día.",
+  "lead": "¿Calma, sueño o confianza? Elige un tema, una duración y tu tiempo diario. Este reto 30 días te propone **retos personales** concretos, uno por día, con una cuadrícula para marcar.",
+  "outil": {
+    "aria": "Reto 30 días",
+    "titre_compo": "Crea tu reto",
+    "aide_compo": "Tres elecciones y tu reto queda creado. Las mismas elecciones dan siempre el mismo reto.",
+    "q_duree": "¿Cuántos días?",
+    "jours": "días",
+    "durees": {"7": "una semana", "14": "dos semanas", "30": "un mes"},
+    "q_theme": "¿Qué tema?",
+    "q_min": "¿Cuánto tiempo al día?",
+    "min": "min",
+    "debut_l": "Empezar el",
+    "creer": "Crear mi reto",
+    "reprendre": "Volver a mi reto en curso",
+    "defi_aria": "Tu reto",
+    "prec": "Día anterior",
+    "suiv": "Día siguiente",
+    "c_fait": "Hecho",
+    "c_defait": "Hecho · deshacer",
+    "avenir": "Más adelante",
+    "grille_t": "Tu cuadrícula",
+    "leg_app": "sesión de la app",
+    "leg_outil": "herramienta de la web",
+    "partager": "Compartir mi reto",
+    "carte_b": "Descargar mi tarjeta",
+    "changer": "Cambiar de reto",
+    "changer_ok": "Sí, empezar de cero",
+    "rappel_t": "Un recordatorio al día en tu calendario",
+    "rappel_aide": "Elige la hora y abre el archivo descargado. Tu calendario añade un recordatorio para cada día del reto.",
+    "heure_l": "Hora",
+    "ics_b": "Descargar los recordatorios",
+    "dragon_t": "Tu dragón crece con tus minutos",
+    "badges_p": "En la app, tu Pasaporte Zen también gana una insignia a los 3, 7 y 30 días seguidos.",
+    "stades": {"egg": "Huevo", "hatchling": "Dragón bebé", "young": "Dragón joven", "explorer": "Explorador"},
+    "app_fin": "Haz tu reto en la app: cada minuto hace crecer a tu dragón compañero. Gratis y sin cuenta.",
+    "titre_defi": "Reto de {n} días · {theme}",
+    "sous": "{m} min al día · del {d1} al {d2}",
+    "jour_x": "Día {n} de {t}",
+    "jour_k": "Día {n} de {t}",
+    "k_pratique": "práctica",
+    "k_outil": "herramienta web",
+    "k_app": "sesión de la app",
+    "app_t": "Una sesión guiada en la app",
+    "app_c": "Escucha esta meditación en la app MeditaDream. Déjate guiar, sin intentar hacerlo bien.",
+    "pc": "Hechos: {f} de {n}",
+    "serie_0": "aún sin racha",
+    "serie_1": "día seguido",
+    "serie_n": "días seguidos",
+    "etat_ok": "hecho",
+    "etat_auj": "hoy",
+    "etat_passe": "sin hacer",
+    "etat_futur": "más adelante",
+    "cell": "Día {n}, {etat}, {k}",
+    "partage_txt": "Empiezo un reto de {n} días: {theme}, {m} min al día. ¿Te apuntas?",
+    "carte_k": "Mi reto",
+    "carte_nom": "{n} días",
+    "carte_m": "{m} min al día",
+    "carte_faits": "{f} de {n} hechos",
+    "carte_serie": "Racha actual: {n}",
+    "ics_nom": "reto {theme} {n} dias",
+    "ics_titre": "Reto {theme} · día {j}: {titre}",
+    "ics_ok": "Recordatorios creados: abre el archivo para añadirlos a tu calendario.",
+    "fini": "¡Enhorabuena! {n} días de {n}. Guarda tu gesto favorito para lo que viene.",
+    "dragon_p": "Este reto suma unos {total} minutos de práctica. Hechos en la app, hacen eclosionar y crecer a tu dragón.",
+    "dire_cree": "Tu reto de {n} días ya está creado: {theme}.",
+    "dire_fait": "Día {n} marcado. Racha actual: {s}.",
+    "ouvrir_outil": "Abrir la herramienta",
+    "min_jour": "{m} min",
+    "commence": "Empieza el {d}",
+    "termine": "Reto terminado",
+    "banque": {
+      "themes": {
+        "calme": {
+          "nom": "Calma", "aide": "Bajar la presión",
+          "intro": ["Tu intención", "Siéntate y respira con calma. Luego di en una frase por qué quieres más calma. Escríbela en algún sitio."],
+          "fin": ["Mirar el camino", "Vuelve a leer tu frase del primer día. Respira en silencio y anota lo que ha cambiado, aunque sea poco."],
+          "cartes": [
+            ["Contar diez respiraciones", "Cuenta tus espiraciones del uno al diez y vuelve a empezar. Si pierdes la cuenta, regresa al uno sin juzgarte."],
+            ["La espiración larga", "Inspira en cuatro tiempos y espira en seis. Deja que los hombros bajen un poco más en cada espiración."],
+            ["Los apoyos del cuerpo", "Siente los pies en el suelo y la espalda contra el asiento. Vuelve a esos apoyos cada vez que la mente se vaya."],
+            ["Nombrar y dejar pasar", "Cuando llegue un pensamiento, dile «pensamiento» por dentro. Luego vuelve con suavidad a la respiración."],
+            ["El escáner exprés", "Recorre tu cuerpo desde la frente hasta los pies. Donde notes tensión, espira y suelta."],
+            ["El sonido más lejano", "Cierra los ojos y escucha el sonido más lejano posible. Luego el más cercano y después el silencio entre ambos."],
+            ["Tu lugar tranquilo", "Imagina un lugar donde sientas paz. Añade un detalle en cada respiración: un color, un sonido o un olor."],
+            ["Tres pausas al día", "Haz tu práctica como siempre. Añade tres pausas de tres respiraciones: al despertar, a mediodía y por la noche."],
+            ["La calma en movimiento", "Camina despacio, fuera o en casa. Siente cada pie apoyarse y luego levantarse."],
+            ["Tu frase ancla", "Elige una frase corta, como «Respiro, estoy aquí». Repítela con suavidad en cada espiración."]
+          ]
+        },
+        "sommeil": {
+          "nom": "Sueño", "aide": "Preparar noches más tranquilas",
+          "intro": ["Tu ritual de la noche", "Haz tu práctica por la noche, si puedes antes de acostarte. Apaga las pantallas un poco antes y respira despacio."],
+          "fin": ["Lo que te enseñaron tus noches", "Piensa en las noches de este reto. Quédate con el gesto que más te ayudó y conviértelo en tu ritual."],
+          "cartes": [
+            ["La respiración que se calma", "Túmbate o busca una postura cómoda. Inspira en cuatro tiempos, espira en seis y deja que el cuerpo pese."],
+            ["Cerrar el día", "Antes de acostarte, escribe tres cosas que terminaste hoy. Lo demás puede esperar a mañana."],
+            ["El cuerpo que se hunde", "Siente el peso de tu cuerpo sobre la cama, de los talones a la cabeza. Cada espiración te hunde un poco más."],
+            ["Soltar de la cabeza a los pies", "Tensa con suavidad cada zona y luego suelta: la cara, los hombros y las manos. Sigue así hasta los pies."],
+            ["Cuenta atrás", "Cuenta de cien a cero, una respiración por número. Si te pierdes, retoma donde quieras."],
+            ["La habitación a oscuras", "Baja la luz y mira la oscuridad con los ojos abiertos. Luego cierra los ojos y deja que llegue la noche."],
+            ["El sonido de la lluvia", "Pon un sonido suave, como la lluvia. Deja tu atención en él hasta que los pensamientos se alejen."],
+            ["El móvil fuera del dormitorio", "Esta noche deja el móvil en otra habitación. Usa ese tiempo para tu práctica y unas páginas de un libro."],
+            ["Los pensamientos en papel", "Si los pensamientos dan vueltas, escríbelos en una hoja junto a la cama. Mañana seguirán ahí."],
+            ["Un despertar suave", "Al despertar, quédate en la cama tres respiraciones más. Observa cómo te sientes, sin cambiar nada."]
+          ]
+        },
+        "gratitude": {
+          "nom": "Gratitud", "aide": "Fijarte en lo que va bien",
+          "intro": ["Tu primer gracias", "Piensa en algo sencillo que hoy te hizo bien. Saboréalo durante unas respiraciones."],
+          "fin": ["Releer tus gracias", "Relee todo lo que anotaste durante el reto. Elige un momento y da las gracias a la persona que estaba ahí."],
+          "cartes": [
+            ["Tres cosas buenas", "Anota tres cosas que salieron bien hoy. Aunque sean pequeñas, cuentan."],
+            ["Un gracias concreto", "En lugar de «gracias por mi familia», anota un momento exacto. Una risa, un gesto o una frase."],
+            ["Agradecer al cuerpo", "Da las gracias a una parte de tu cuerpo por lo que hace por ti. Tus pies, tu respiración o tus manos."],
+            ["Saborear veinte segundos", "Recuerda un buen momento del día. Quédate con él veinte segundos, como un caramelo que se deshace."],
+            ["Lo que ya no vemos", "Agradece algo que solemos olvidar: el agua caliente, la luz o una cama. Imagina un instante tu día sin ello."],
+            ["Una persona discreta", "Piensa en alguien que te ayuda sin que se note. Envíale un pensamiento amable mientras respiras."],
+            ["Gratitud en días difíciles", "Encuentra algo útil en un día complicado. Lo que te enseñó también cuenta."],
+            ["El mensaje de gracias", "Escribe un mensaje corto de agradecimiento a alguien. Puedes enviarlo o guardarlo para ti."],
+            ["Gracias al caminar", "Durante un paseo, da las gracias a lo que encuentres. Un árbol, un rayo de sol o una sonrisa."],
+            ["El bote de los gracias", "Escribe tus gracias del día en papelitos. Mételos en un bote y míralo llenarse."]
+          ]
+        },
+        "concentration": {
+          "nom": "Concentración", "aide": "Entrenar tu atención",
+          "intro": ["Tu punto de partida", "Lleva la atención a la respiración y cuenta cuántas veces se va la mente. Esa cifra no es una nota."],
+          "fin": ["Repetir el primer día", "Repite el ejercicio del primer día y compara, sin juzgarte. La atención se entrena como un músculo."],
+          "cartes": [
+            ["La punta de la nariz", "Siente el aire fresco que entra por la nariz y el aire tibio que sale. Quédate en ese pequeño punto."],
+            ["Un objeto", "Pon un objeto delante de ti y míralo sin hacer nada más. Descubre un detalle nuevo cada minuto."],
+            ["Contar hasta cinco", "Cuenta cinco respiraciones y vuelve a empezar. Si pasas de cinco, la mente se ha ido: retoma desde uno."],
+            ["Una tarea cada vez", "Elige una tarea sencilla, como lavar una taza. Hazla entera sin hacer nada más a la vez."],
+            ["El sonido que se apaga", "Escucha un sonido que se desvanece, como un gong o un cuenco. Síguelo hasta el silencio total."],
+            ["La mirada quieta", "Posa la mirada en un punto fijo, un poco por debajo de los ojos. Respira sin apartarla."],
+            ["Anotar las distracciones", "Cada vez que la mente se vaya, anota en una palabra adónde fue: «trabajo», «ruido» o «recuerdo»."],
+            ["El móvil lejos", "Durante una hora de trabajo, deja el móvil en otra habitación. Observa las ganas de ir a mirarlo."],
+            ["Escuchar hasta el final", "En una conversación, escucha hasta que la otra persona termine su frase. No prepares tu respuesta mientras habla."],
+            ["Una pausa entre tareas", "Entre dos tareas, haz tres respiraciones antes de empezar la siguiente. La atención arranca de nuevo."]
+          ]
+        },
+        "confiance": {
+          "nom": "Confianza", "aide": "Crecer en confianza en ti",
+          "intro": ["Tu razón para creer", "Anota algo que ya hayas logrado, aunque sea pequeño. Respira con ese logro en mente."],
+          "fin": ["Tu lista de pruebas", "Relee todo lo que anotaste durante el reto. Es tu mejor respuesta para los días de duda."],
+          "cartes": [
+            ["La espalda recta", "Endereza la espalda y abre los hombros. Respira con calma y siente el espacio que ocupas."],
+            ["Una prueba al día", "Esta noche, anota algo que hiciste hoy. Una llamada, un «no» o un paso adelante."],
+            ["La voz amable", "Fíjate en una crítica que te haces. Repítela como lo haría alguien que te quiere."],
+            ["Respirar antes de actuar", "Antes de un momento que te impone, haz tres respiraciones lentas. Apoya bien los pies en el suelo."],
+            ["Tus cualidades", "Escribe tres cualidades que una persona cercana ve en ti. Elige una y respira con ella."],
+            ["Una pequeña incomodidad", "Haz algo pequeño que te saque un poco de tus costumbres. Luego observa lo que sientes."],
+            ["Un momento de orgullo", "Recuerda un momento del que sientas orgullo. Revívelo en detalle: el lugar, los sonidos y lo que sentías."],
+            ["Decir lo que piensas", "Hoy da tu opinión una vez, con sencillez y calma. Observa que todo va bien, o casi."],
+            ["La mirada en el espejo", "Mírate a los ojos durante unas respiraciones. Dite una frase amable, aunque al principio resulte extraño."],
+            ["Celebrar los pequeños pasos", "Elige una forma de celebrar tus avances. Un buen té, un paseo o un mensaje a alguien cercano."]
+          ]
+        },
+        "energie": {
+          "nom": "Energía", "aide": "Despertar el cuerpo y las ganas",
+          "intro": ["Tu nivel de energía", "Puntúa tu energía del 1 al 10, al despertar y por la noche. Poco a poco verás qué la hace subir."],
+          "fin": ["Tus gestos de energía", "Relee tus notas del reto. Quédate con los dos gestos que más impulso te dieron."],
+          "cartes": [
+            ["La respiración tónica", "Inspira por la nariz en tres tiempos y espira en tres. Mantén la espalda bien recta."],
+            ["Manos calientes", "Frota las manos entre sí y luego apóyalas en la cara. Siente cómo se extiende el calor."],
+            ["Estirarte con atención", "Estírate despacio con los brazos hacia el cielo. Inspira al subir y espira al soltar."],
+            ["La luz del día", "Sal unos minutos a la luz del día, por la mañana si puedes. Respira mirando el cielo."],
+            ["Despertar con golpecitos", "Da golpecitos suaves en los brazos, los hombros y las piernas con la punta de los dedos. El cuerpo se despierta."],
+            ["El árbol inmóvil", "De pie y con las rodillas flexibles, imagina raíces bajo tus pies. Respira con calma en esta postura."],
+            ["Caminar a buen paso", "Camina a paso vivo y respira al ritmo de tus pasos. Dos pasos para inspirar y dos para espirar."],
+            ["Un gran vaso de agua", "Bebe un gran vaso de agua despacio, sintiendo cada sorbo. Luego respira hondo tres veces."],
+            ["Una pausa sin pantallas", "Cambia una pausa con pantalla por una pausa en movimiento. Unos estiramientos despiertan más que las noticias."],
+            ["La sonrisa interior", "Sonríe un poco, aunque no haya motivo. Siente cómo esa sonrisa baja al pecho y luego al vientre."]
+          ]
+        }
+      },
+      "commun": [
+        ["El 5-4-3-2-1", "Nombra cinco cosas que ves y luego cuatro que oyes. Sigue con tres sensaciones, dos olores y un sabor."],
+        ["La taza consciente", "Bebe algo caliente despacio. Siente el calor, el olor y el sabor de cada sorbo."],
+        ["El silencio de verdad", "Quédate sin hacer nada, sin móvil ni música. Nada más que tú y tu respiración."],
+        ["El paseo muy lento", "Camina diez veces más despacio de lo habitual. Siente el talón, luego la planta y después los dedos."],
+        ["La mano en el corazón", "Pon una mano sobre el pecho y siente cómo sube. Respira con suavidad bajo la palma."],
+        ["El cielo por la ventana", "Mira el cielo por una ventana. Sigue una nube o la luz y deja pasar los pensamientos del mismo modo."],
+        ["Tres líneas para ti", "Escribe tres líneas sobre lo que sientes, sin releer. Luego respira con calma."],
+        ["El gesto lento", "Elige un gesto cotidiano, como lavarte los dientes. Hazlo el doble de lento y con toda tu atención."]
+      ],
+      "outils": {
+        "respiration": ["El círculo de respiración", "Abre el ejercicio de respiración de la web. Sigue el círculo que crece y se encoge, a tu ritmo."],
+        "sphere": ["La esfera que respira", "Abre la esfera de respiración. Inspira cuando crece y espira cuando se vacía."],
+        "minuteur": ["El silencio hasta el gong", "El temporizador ya marca tu tiempo del día. Cierra los ojos y quédate con tu respiración hasta el gong."],
+        "sons": ["Un fondo sonoro relajante", "Abre los sonidos relajantes y elige uno o dos. Escúchalos con los ojos cerrados."],
+        "bodyscan": ["El escaneo corporal guiado", "Inicia el escaneo corporal guiado de la web. Deja que la voz te guíe por cada parte del cuerpo."],
+        "jacobson": ["Soltar los músculos", "Sigue la relajación muscular progresiva de la web. Tensa y luego suelta, zona por zona."],
+        "humeur": ["Tu tiempo interior", "Responde a «cómo me siento hoy» en la web. Elige tu cielo y sigue el pequeño programa que te propone."]
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "definicion",
+      "h2": "¿Qué es un reto de 30 días?",
+      "toc": "Definición",
+      "def": "Un **reto de 30 días** consiste en hacer un pequeño gesto cada día durante un mes. Aquí, cada día tiene su tarjeta con una práctica corta y concreta.",
+      "p": [
+        "Treinta días dan tiempo para probar, fallar un día y retomar. Para empezar con suavidad, también puedes elegir 7 o 14 días.",
+        "Tu reto se crea a partir de tus tres elecciones. Las mismas elecciones dan siempre el mismo reto, para repetirlo o compartirlo."
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "h2": "¿Cómo funciona este reto?",
+      "toc": "Cómo funciona",
+      "howto": true,
+      "steps": [
+        ["Elige la duración", "7, 14 o 30 días. Una semana para probar y un mes para afianzar."],
+        ["Elige un tema", "Seis temas, de la calma a la energía. Cada uno tiene su propio banco de mini retos."],
+        ["Ajusta tu tiempo diario", "De 3 a 15 minutos al día. Los primeros días son algo más cortos, para empezar con suavidad."],
+        ["Marca cada día", "Tu racha crece día tras día. Tu cuadrícula se queda en este navegador, sin cuenta."]
+      ],
+      "p2": [
+        "También puedes añadir un recordatorio diario a tu calendario. El archivo se crea aquí, en tu dispositivo, y lo abres con un toque."
+      ]
+    },
+    {
+      "id": "ideas-de-retos",
+      "h2": "Ideas de retos personales para cada tema",
+      "toc": "Ideas de retos",
+      "p": [
+        "Cada tema tiene su banco de mini retos. Aquí tienes algunos para inspirarte."
+      ],
+      "cards": [
+        ["Calma", "Contar diez respiraciones, caminar despacio o hacer tres pausas al día."],
+        ["Sueño", "Cerrar el día por escrito, soltar el cuerpo o dejar el móvil fuera del dormitorio."],
+        ["Gratitud", "Anotar tres cosas buenas, escribir un gracias concreto o saborear un momento veinte segundos."],
+        ["Concentración", "Hacer una tarea cada vez, observar un objeto o escuchar hasta el final."],
+        ["Confianza", "Anotar una prueba al día, enderezar la espalda o atreverte a dar tu opinión."],
+        ["Energía", "Respirar con ritmo, salir a la luz del día o estirarte con atención."]
+      ]
+    },
+    {
+      "id": "progresion",
+      "h2": "Una progresión suave en tres etapas",
+      "toc": "Progresión",
+      "p": [
+        "El reto avanza en tres fases. El inicio sirve para descubrir, el centro para profundizar y el final para afianzar el hábito."
+      ],
+      "ul": [
+        "**Descubrir**: gestos sencillos, algo más cortos que el tiempo elegido.",
+        "**Profundizar**: tu tiempo completo, con prácticas más ricas.",
+        "**Afianzar**: gestos para integrar en tu día, para que duren."
+      ],
+      "p2": [
+        "Algunos días te llevan a una herramienta de la web, como el [temporizador online](/es/herramientas/temporizador-online.html) o los [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html). Otros te proponen una sesión guiada de la app."
+      ]
+    },
+    {
+      "id": "sin-presion",
+      "h2": "Mantener tu reto sin presión",
+      "toc": "Sin presión",
+      "p": [
+        "Un estudio del University College de Londres, publicado en 2009, siguió a personas que adoptaban un hábito nuevo. En general, hicieron falta unos 66 días para que el gesto se volviera automático.",
+        "Saltarse un día apenas cambió sus avances. Por eso un reto de 30 días es un gran comienzo, no un final.",
+        "Aquí, tu racha cuenta los días seguidos, pero tu cuadrícula guarda todos los días hechos. Un día perdido no borra nada."
+      ],
+      "p2": [
+        "Para ir más allá, descubre cómo crear tu [rutina de meditación](/es/blog/rutina-de-meditacion.html) paso a paso. ¿Empiezas de cero? Prueba esta [meditación para principiantes](/es/meditaciones/meditacion-para-principiantes.html)."
+      ]
+    },
+    {
+      "id": "en-compania",
+      "h2": "Hacer el reto en compañía",
+      "toc": "En compañía",
+      "p": [
+        "El botón Compartir envía un enlace a tu reto exacto. Quien lo abre encuentra las mismas tarjetas, día tras día.",
+        "Es una forma sencilla de avanzar en compañía y animarse mutuamente. Cada cuadrícula sigue siendo privada, en el navegador de cada persona.",
+        "En la app, tu [dragón compañero](/es/dragon-companero-meditacion.html) crece con tus minutos de meditación. Al final del mes, compara tu dragón con el de tus amistades."
+      ]
+    }
+  ],
+  "app": {
+    "h2": "En la app: insignias y un dragón para mantener el ritmo",
+    "toc": "En la app",
+    "t": "Sigue tu reto en la app",
+    "bandeau": "{meds} meditaciones guiadas en español, un temporizador y un dragón que crece contigo. Gratis, sin anuncios ni cuenta.",
+    "p": [
+      "En la app MeditaDream, cada minuto de meditación cuenta. Tu dragón compañero eclosiona a los 10 minutos y llega a explorador a los 300 minutos.",
+      "Tu Pasaporte Zen también gana una insignia a los 3, 7 y 30 días seguidos.",
+      "Aquí tienes sesiones cortas, perfectas para un reto diario."
+    ],
+    "seances": ["4minut05", "4minut03", "tradi02", "cons06", "croiss09"],
+    "pourquoi": {
+      "4minut05": "Tres minutos para relajarte muy rápido.",
+      "4minut03": "La gratitud concreta, en tres minutos.",
+      "tradi02": "Seis minutos para estabilizar tu atención.",
+      "cons06": "Siete minutos de compasión, para ti y para los demás.",
+      "croiss09": "Seis minutos para nutrir tu confianza, con pruebas."
+    }
+  },
+  "liens": [
+    "/es/blog/rutina-de-meditacion.html",
+    "/es/blog/meditacion-en-el-dia-a-dia.html",
+    "/es/dragon-companero-meditacion.html",
+    "/es/meditaciones/meditacion-para-principiantes.html",
+    "/es/blog/como-empezar-a-meditar-guia-principiantes.html",
+    "/es/herramientas/temporizador-online.html",
+    "/es/herramientas/como-me-siento-hoy.html"
+  ],
+  "faq": [
+    ["¿Cómo funciona un reto de 30 días?", "Haces un pequeño gesto cada día durante 30 días. Aquí, cada día tiene su tarjeta y marcas tu cuadrícula a medida que avanzas."],
+    ["¿Este reto es gratis?", "Sí, del todo. Sin registro, sin publicidad y sin nada que instalar. Tu cuadrícula se queda en este navegador."],
+    ["¿Qué pasa si me salto un día?", "Nada grave. Tu racha vuelve a cero, pero tu cuadrícula guarda todos los días hechos. Retoma al día siguiente."],
+    ["¿Cómo recibo un recordatorio cada día?", "Elige una hora y descarga el archivo de recordatorios. Ábrelo y tu calendario añadirá un aviso para cada día del reto."],
+    ["¿Puedo hacer el mismo reto que otra persona?", "Sí. Las mismas elecciones dan siempre el mismo reto. Comparte tu enlace: quien lo abra tendrá las mismas tarjetas."],
+    ["¿Necesito la app para hacer el reto?", "No, todo funciona en la web. Algunos días proponen una sesión de la app, gratuita y con {meds} meditaciones guiadas."]
+  ]
+}

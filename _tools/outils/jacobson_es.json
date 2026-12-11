@@ -1,0 +1,348 @@
+{
+ "slug": "relajacion-muscular-progresiva",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (kp/par-outil.txt). Ángulo: en español primero. «relajación guiada» y «relajación para dormir» pertenecen a otras páginas: enlazadas, nunca en un título.",
+  "principal": {
+   "mot": "relajación muscular progresiva",
+   "volume": 3600
+  },
+  "second": {
+   "mot": "relajación progresiva de jacobson",
+   "volume": 1900
+  },
+  "autres": [
+   {
+    "mot": "técnicas de relajación",
+    "volume": 5400
+   },
+   {
+    "mot": "ejercicios de relajación",
+    "volume": 3600
+   },
+   {
+    "mot": "relajación muscular",
+    "volume": 1600
+   },
+   {
+    "mot": "técnica de jacobson",
+    "volume": 720
+   },
+   {
+    "mot": "relajación de jacobson",
+    "volume": 480
+   },
+   {
+    "mot": "relajación progresiva",
+    "volume": 390
+   },
+   {
+    "mot": "ejercicios de relajación muscular",
+    "volume": 390
+   },
+   {
+    "mot": "técnica de relajación muscular",
+    "volume": 140
+   },
+   {
+    "mot": "relajación muscular progresiva audio",
+    "volume": 10
+   }
+  ]
+ },
+ "seo": "Relajación muscular progresiva guiada en español, gratis",
+ "desc": "Relajación muscular progresiva guiada en español: la voz te lleva por 7 zonas en 5 minutos. Contrae, suelta y siente la calma. Gratis y sin cuenta.",
+ "h1": "Relajación muscular progresiva, guiada en español",
+ "image_sujet": "Relajación muscular progresiva",
+ "legende": "Contrae con suavidad y luego suelta: el cuerpo aprende la diferencia.",
+ "fil": "Relajación muscular progresiva",
+ "court": "Relajación muscular",
+ "carte": "Contrae y suelta 7 zonas del cuerpo con la voz.",
+ "lead": "Contrae con suavidad una zona del cuerpo y luego suéltala. Esta **relajación progresiva de Jacobson** te guía de los pies a la frente, en español y gratis.",
+ "outil": {
+  "k_repos": "Sesión guiada · {d}",
+  "commencer": "Empezar la sesión",
+  "reprendre": "Seguir en {t}",
+  "debut": "Desde el principio",
+  "lecture": "Reproducir",
+  "pause": "Pausa",
+  "prec": "Capítulo anterior",
+  "suiv": "Capítulo siguiente",
+  "recul": "Retroceder 15 segundos",
+  "avance": "Avanzar 15 segundos",
+  "position": "Posición en la sesión",
+  "sur": "{a} de {b}",
+  "chapitre": "Capítulo {n} de {t}",
+  "chapitres": "Capítulos",
+  "soustitres": "Subtítulos",
+  "ambiance": "Sonido de fondo",
+  "sons": {
+   "aucun": "Silencio",
+   "pluie": "Lluvia",
+   "riviere": "Río",
+   "bols": "Cuencos de cristal",
+   "f432": "432 Hz"
+  },
+  "volume": "Volumen del fondo",
+  "charge": "Cargando",
+  "erreur": "El audio no carga. Revisa tu conexión.",
+  "reessayer": "Reintentar",
+  "fin_k": "Sesión terminada",
+  "encore": "Escuchar otra vez",
+  "seances_t": "Para ir más lejos en la app",
+  "stats": "Sesiones terminadas aquí: {n}",
+  "dire_lecture": "Reproduciendo",
+  "dire_pause": "En pausa",
+  "dire_chap": "Capítulo: {n}",
+  "dire_fin": "Sesión terminada",
+  "duree_f": "{m} min {s} s",
+  "fin_p": "Mueve con suavidad los dedos de las manos y de los pies. Abre los ojos cuando quieras.",
+  "aria": "Sesión guiada de relajación muscular progresiva",
+  "t_repos": "Siete zonas, de los pies a la frente",
+  "intro": "Acuéstate boca arriba o siéntate en un sillón. Cuando la voz lo diga, contrae con suavidad la zona que se ilumina y luego suelta.",
+  "fin_t": "Tómate un momento antes de levantarte",
+  "partage": "Una relajación muscular progresiva guiada, gratis y en español. Cinco minutos para soltar todo el cuerpo.",
+  "fin_app": "En la app MeditaDream, sesiones más largas relajan el cuerpo hasta el sueño. También encontrarás {meds} meditaciones guiadas. Gratis, sin anuncios ni cuenta.",
+  "chap": {
+   "installation": "Preparación",
+   "souffle": "La respiración",
+   "pieds": "Los pies",
+   "jambes": "Las piernas",
+   "ventre": "Vientre y pelvis",
+   "mains": "Las manos",
+   "bras": "Brazos y hombros",
+   "machoire": "La mandíbula",
+   "front": "La frente",
+   "bilan": "Todo el cuerpo"
+  },
+  "phases": {
+   "repos": "Contrae y luego suelta",
+   "installation": "Acomódate",
+   "souffle": "Respira",
+   "attention": "Observa",
+   "tension": "Contrae",
+   "maintien": "Mantén",
+   "relache": "Suelta",
+   "ressens": "Siente",
+   "bilan": "Disfruta",
+   "fin": "Vuelve despacio"
+  },
+  "jauge": "Tensión",
+  "legere": "suave",
+  "sec": "{n} s"
+ },
+ "sections": [
+  {
+   "id": "que-es",
+   "h2": "¿Qué es la relajación muscular progresiva?",
+   "toc": "Qué es",
+   "def": "La **relajación muscular progresiva** consiste en contraer con suavidad un grupo de músculos y luego soltarlo. Así recorres el cuerpo, zona por zona.",
+   "p": [
+    "Al sentir el contraste entre tensión y calma, aprendes a notar las tensiones que sobran. Y a dejarlas ir.",
+    "Es una de las técnicas de relajación más sencillas. Aquí la voz te guía por siete zonas en unos cinco minutos.",
+    "La silueta se ilumina donde trabajas. Un indicador muestra cuánta tensión buscar, y los segundos avanzan mientras sostienes."
+   ]
+  },
+  {
+   "id": "paso-a-paso",
+   "h2": "Cómo hacer la técnica de Jacobson, paso a paso",
+   "toc": "Paso a paso",
+   "howto": true,
+   "steps": [
+    [
+     "Acomódate",
+     "Boca arriba en la cama o en un sillón. Empieza la sesión y cierra los ojos si quieres."
+    ],
+    [
+     "Contrae con suavidad",
+     "Cuando la voz nombre una zona, apriétala a la mitad de tu fuerza. El indicador se detiene en ese nivel suave."
+    ],
+    [
+     "Mantén unos segundos",
+     "Sostén la tensión mientras avanzan los segundos. Respira con normalidad, sin bloquear el aire."
+    ],
+    [
+     "Suelta de golpe",
+     "Suelta todo cuando la voz lo diga. Observa la calma que llega: ese contraste es lo que cuenta."
+    ]
+   ],
+   "p2": [
+    "Toca una zona de la silueta para ir directo a ella. Si te detienes a mitad, la sesión sigue donde la dejaste."
+   ]
+  },
+  {
+   "id": "las-7-zonas",
+   "h2": "Ejercicios de relajación muscular: las 7 zonas",
+   "toc": "Las 7 zonas",
+   "p": [
+    "Cada zona sigue el mismo ritmo. Contraes y mantienes, y luego sueltas. Este es el orden de la sesión."
+   ],
+   "table": {
+    "head": [
+     "Zona",
+     "Lo que dice la voz",
+     "Tensión"
+    ],
+    "rows": [
+     [
+      "Pies",
+      "Contráelos muy ligeramente",
+      "unos 9 s"
+     ],
+     [
+      "Piernas",
+      "Contrae ligeramente las pantorrillas y los muslos",
+      "unos 7 s"
+     ],
+     [
+      "Vientre y pelvis",
+      "Contrae muy ligeramente el vientre y la pelvis",
+      "unos 7 s"
+     ],
+     [
+      "Manos",
+      "Cierra ligeramente las manos",
+      "unos 8 s"
+     ],
+     [
+      "Brazos y hombros",
+      "Contrae ligeramente los brazos y los hombros",
+      "unos 7 s"
+     ],
+     [
+      "Mandíbula",
+      "Aprieta muy ligeramente la mandíbula",
+      "unos 2 s"
+     ],
+     [
+      "Frente",
+      "Frunce ligeramente la frente",
+      "unos 2 s"
+     ]
+    ]
+   },
+   "p2": [
+    "La sesión termina con un repaso de todo el cuerpo. Recorres cada zona sin contraer nada."
+   ],
+   "essayer": "Empezar por los pies",
+   "essayer_v": "pieds"
+  },
+  {
+   "id": "origen",
+   "h2": "Relajación de Jacobson: de dónde viene",
+   "toc": "Origen",
+   "p": [
+    "Edmund Jacobson fue un médico e investigador estadounidense. En los años 1920 notó que una mente agitada suele ir con músculos tensos.",
+    "Publicó su libro «Progressive Relaxation» en 1929. Su método original pedía muchas sesiones largas, músculo por músculo.",
+    "Luego llegaron versiones más cortas. Agrupan los músculos por zonas grandes, como la sesión de esta página."
+   ]
+  },
+  {
+   "id": "cuando",
+   "h2": "¿Cuándo practicar estos ejercicios de relajación?",
+   "toc": "Cuándo practicar",
+   "cards": [
+    [
+     "Por la noche, en la cama",
+     "La sesión relaja el cuerpo antes de dormir. Después puedes seguir con una [meditación guiada para dormir](/es/meditaciones/meditacion-guiada-para-dormir.html)."
+    ],
+    [
+     "Antes de un momento tenso",
+     "Un examen, una entrevista o hablar en público. Cinco minutos para soltar los hombros y la mandíbula."
+    ],
+    [
+     "Después de un día largo",
+     "Cuando el cuello y las manos se tensan frente a la pantalla. Una pausa que pone el cuerpo a cero."
+    ]
+   ],
+   "p2": [
+    "Si el estrés vuelve a menudo, la página [reducir el estrés](/es/objetivos/reducir-el-estres.html) reúne otras ideas. También puedes empezar con unos [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html)."
+   ]
+  },
+  {
+   "id": "precauciones",
+   "h2": "Precauciones: con suavidad, sin forzar nunca",
+   "toc": "Precauciones",
+   "ul": [
+    "**Nunca a fondo**: la mitad de tu fuerza basta. El indicador se detiene justo ahí.",
+    "**¿Te duele una zona?** Sáltala y limítate a relajarla.",
+    "**¿Un calambre?** Suelta enseguida y estira el músculo con suavidad."
+   ],
+   "p2": [
+    "Esta sesión es un ejercicio de relajación. No sustituye la opinión de un médico, sobre todo si un dolor persiste."
+   ]
+  },
+  {
+   "id": "otro-enfoque",
+   "h2": "¿Contraer o simplemente observar?",
+   "toc": "Otro enfoque",
+   "p": [
+    "La técnica de Jacobson funciona por contraste: aprietas y luego sueltas. El [body scan guiado](/es/herramientas/body-scan-guiado.html) no contrae nada. Solo observa cada zona tal como está.",
+    "Los dos se complementan bien. Para entender mejor el segundo, lee nuestro artículo sobre el [escaneo corporal](/es/blog/escaneo-corporal-meditacion.html).",
+    "Encontrarás más ideas en la página [relajación del cuerpo](/es/objetivos/relajacion-del-cuerpo.html)."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "En la app: sesiones completas para relajar el cuerpo",
+  "toc": "En la app",
+  "t": "La calma sigue en la app MeditaDream",
+  "bandeau": "{meds} meditaciones guiadas, también para dormir. Gratis, sin anuncios ni cuenta.",
+  "p": [
+   "Esta relajación abre la sesión «Astral · La Cuerda» de la app. Después de soltar el cuerpo, la voz sigue hacia un viaje astral guiado.",
+   "Para dormir, «Viaje hacia el sueño» relaja el cuerpo zona por zona durante 27 minutos. Y si tienes poco tiempo, una sesión de 3 minutos va a lo esencial."
+  ],
+  "seances": [
+   "4minut05",
+   "reves02",
+   "corpsc03",
+   "appren01",
+   "cons03"
+  ],
+  "pourquoi": {
+   "4minut05": "Tres minutos para soltar tensiones cuando falta tiempo.",
+   "reves02": "El cuerpo se relaja zona por zona, hasta el sueño.",
+   "corpsc03": "Un deslizamiento suave hacia el sueño.",
+   "appren01": "El escaneo corporal de la app: observar sin contraer nada.",
+   "cons03": "La sesión entera: esta relajación y luego un viaje astral (nivel avanzado)."
+  }
+ },
+ "liens": [
+  "/es/herramientas/body-scan-guiado.html",
+  "/es/objetivos/relajacion-del-cuerpo.html",
+  "/es/blog/escaneo-corporal-meditacion.html",
+  "/es/meditaciones/meditacion-guiada-para-dormir.html",
+  "/es/ejercicios-de-respiracion-guiados.html",
+  "/es/objetivos/reducir-el-estres.html",
+  "/es/blog/yoga-nidra-beneficios-sueno.html"
+ ],
+ "faq": [
+  [
+   "¿Cuánto dura esta relajación muscular progresiva?",
+   "La sesión dura 5 min 7 s. El método original de Jacobson era mucho más largo. Una versión corta y frecuente es más fácil de mantener."
+  ],
+  [
+   "¿Hay que apretar fuerte?",
+   "No. Contrae a la mitad de tu fuerza, sin dolor. La idea es sentir el contraste, no cansar el músculo."
+  ],
+  [
+   "¿Puedo hacer esta técnica de relajación muscular en la cama?",
+   "Sí, es lo ideal. Boca arriba, con los brazos a lo largo del cuerpo. Si llega el sueño, déjalo llegar."
+  ],
+  [
+   "¿Es gratis de verdad?",
+   "Sí. Sin suscripción, sin anuncios y sin cuenta. La voz te guía en español, directamente en tu navegador."
+  ],
+  [
+   "¿Qué diferencia hay con un body scan?",
+   "La relajación de Jacobson alterna tensión y calma. El body scan observa el cuerpo sin contraer nada. Aquí puedes probar los dos gratis."
+  ],
+  [
+   "¿Y si me duele una zona?",
+   "Sáltala y limítate a relajarla cuando la voz lo proponga. Si un dolor persiste, consulta a un médico."
+  ],
+  [
+   "¿Hay una relajación muscular progresiva en audio más larga?",
+   "En la app MeditaDream, «Viaje hacia el sueño» relaja todo el cuerpo en 27 minutos. La app es gratis, sin anuncios ni cuenta."
+  ]
+ ]
+}

@@ -1,0 +1,404 @@
+{
+  "slug": "test-de-stress",
+  "mots": {
+    "_note": "08-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). Test NON MÉDICAL : « symptômes du stress », « test burn out » et « stress chronique » ne sont jamais visés (seulement cités pour renvoyer vers un médecin). « gestion du stress » appartient à un article du blog.",
+    "principal": {
+      "mot": "test de stress",
+      "volume": 210
+    },
+    "second": {
+      "mot": "échelle de stress",
+      "volume": 210
+    },
+    "autres": [
+      {
+        "mot": "test stress",
+        "volume": 260
+      },
+      {
+        "mot": "signes de stress",
+        "volume": 210
+      },
+      {
+        "mot": "comment gérer le stress",
+        "volume": 880
+      },
+      {
+        "mot": "gérer son stress",
+        "volume": 720
+      },
+      {
+        "mot": "charge mentale",
+        "volume": 4400
+      },
+      {
+        "mot": "niveau de stress",
+        "volume": 90
+      },
+      {
+        "mot": "questionnaire stress",
+        "volume": 90
+      },
+      {
+        "mot": "quiz stress",
+        "volume": 90
+      },
+      {
+        "mot": "test stress gratuit",
+        "volume": 70
+      }
+    ]
+  },
+  "seo": "Test de stress gratuit : fais le point en 10 questions",
+  "desc": "Test de stress gratuit et non médical. Dix questions sur tes deux dernières semaines, une échelle de stress en 4 paliers et des conseils pour souffler.",
+  "h1": "Test de stress : où en es-tu en ce moment ?",
+  "image_sujet": "Test de stress",
+  "legende": "Le stress se desserre mieux quand on le voit venir.",
+  "fil": "Test de stress",
+  "court": "Test de stress",
+  "carte": "Dix questions pour faire le point sur ton stress.",
+  "eye": "Test gratuit · non médical · 2 minutes",
+  "lead": "Dix questions simples sur tes deux dernières semaines. Cette **échelle de stress** en quatre paliers te donne un repère, trois conseils et des séances pour souffler. Ce test n’est pas médical.",
+  "outil": {
+    "aria": "Test de stress",
+    "intro_t": "Où en est ton stress ?",
+    "intro_p": "Réponds selon ce que tu as vécu ces deux dernières semaines. Il n’y a ni bonne ni mauvaise réponse.",
+    "commencer": "Commencer le test",
+    "meta": [
+      "10 questions",
+      "2 minutes",
+      "Non médical"
+    ],
+    "aide": "Ces deux dernières semaines",
+    "options": [
+      "Jamais",
+      "Parfois",
+      "Souvent",
+      "Très souvent"
+    ],
+    "questions": {
+      "corps": "As-tu senti ton corps se crisper : épaules, mâchoire ou ventre ?",
+      "pensees": "Tes pensées ont-elles tourné en boucle, même dans les moments calmes ?",
+      "charge": "As-tu eu trop de choses à gérer en même temps ?",
+      "sommeil": "Tes soucis ont-ils retardé ton sommeil ou écourté tes nuits ?",
+      "irritabilite": "Un petit rien a-t-il suffi à t’agacer ?",
+      "pause": "As-tu pris un moment rien que pour toi dans la journée ?",
+      "energie": "As-tu manqué d’énergie bien avant la fin de la journée ?",
+      "attention": "As-tu eu du mal à garder ton attention sur une tâche ?",
+      "detente": "As-tu eu du mal à te détendre, même pendant ton temps libre ?",
+      "temps": "As-tu eu l’impression de courir après le temps ?"
+    },
+    "zones": {
+      "calme": "Calme",
+      "tension": "Tensions",
+      "charge": "Charge",
+      "forte": "Forte charge"
+    },
+    "paliers": {
+      "calme": {
+        "nom": "Plutôt calme",
+        "titre": "Ton quotidien est plutôt **calme**",
+        "texte": "Ces deux dernières semaines, la tension est restée légère. Tu as sans doute de bons appuis : garde-les bien vivants.",
+        "conseils": [
+          "Repère ce qui t’a fait du bien ces derniers jours et garde-lui une place.",
+          "Une minute de souffle lent chaque jour suffit à entretenir ce calme.",
+          "Quand une journée se charge, expire plus longtemps que tu n’inspires, trois fois de suite."
+        ]
+      },
+      "tension": {
+        "nom": "Quelques tensions",
+        "titre": "**Quelques tensions** traversent tes journées",
+        "texte": "Rien d’inhabituel : la vie apporte son lot de pressions. C’est le bon moment pour installer de petits gestes, avant que la charge ne monte.",
+        "conseils": [
+          "Trois fois par jour, prends trois respirations lentes, l’expiration plus longue que l’inspiration.",
+          "Ce soir, écris les trois choses qui te pèsent. Puis choisis-en une seule pour demain.",
+          "Garde chaque jour un moment rien qu’à toi, même dix minutes."
+        ]
+      },
+      "charge": {
+        "nom": "Une période chargée",
+        "titre": "Ta période est **chargée**",
+        "texte": "Ton corps et ta tête portent beaucoup en ce moment. Ce n’est pas un échec : c’est un signal pour ralentir et prendre soin de toi.",
+        "conseils": [
+          "Allège ta liste : trois priorités par jour, pas plus.",
+          "Toutes les deux heures, offre-toi deux minutes pour respirer lentement.",
+          "Parle de ce que tu vis à une personne de confiance. Dire les choses les allège souvent."
+        ]
+      },
+      "forte": {
+        "nom": "Une période très chargée",
+        "titre": "Ta période est **très chargée**",
+        "texte": "Tu portes beaucoup, peut-être depuis un moment. Ce test n’est qu’un repère, mais ce repère mérite ton attention. Accorde-toi de la douceur cette semaine.",
+        "conseils": [
+          "Parles-en à un médecin ou à une personne de confiance, dès cette semaine.",
+          "Garde chaque jour dix minutes d’arrêt complet, sans écran.",
+          "Quand tout monte d’un coup, pose tes pieds au sol et souffle lentement."
+        ]
+      }
+    },
+    "conseils_t": "Trois idées pour cette semaine",
+    "note": "Ce test donne un repère, pas un avis médical. Si tu souffres ou si ce poids dure depuis longtemps, parles-en à un médecin.",
+    "outils_t": "Des outils gratuits pour souffler",
+    "outils": {
+      "respiration": [
+        "Respiration guidée",
+        "La cohérence cardiaque en 5 minutes"
+      ],
+      "sphere": [
+        "Inspirer, expirer",
+        "Une sphère qui respire avec toi"
+      ],
+      "jacobson": [
+        "Relaxation musculaire",
+        "Relâche tes muscles un à un"
+      ]
+    },
+    "seances_t": "Des séances de l’app pour souffler",
+    "pourquoi": {
+      "4minut03": "Trois minutes pour savourer ce qui va bien.",
+      "appren02": "Poser ton attention sur le souffle, pour garder ce calme.",
+      "tradi07": "Un sourire intérieur adressé à ton corps, en douceur.",
+      "4minut05": "Relâcher le corps zone par zone, en trois minutes.",
+      "corps01": "Sentir le souffle se diffuser dans tout le corps.",
+      "4minut01": "Un refuge intérieur, le temps de quelques respirations.",
+      "4minut04": "Les yeux ouverts : le sol, un objet, puis le souffle.",
+      "corps05": "Une cascade imaginaire qui emporte les tensions.",
+      "croiss01": "Accueillir une émotion difficile sans la combattre.",
+      "corps07": "Quand la tension monte d’un coup : les pieds au sol et les sens en éveil.",
+      "cons06": "De la bienveillance pour toi, puis pour les autres.",
+      "lieux02": "Une pagode au milieu des lotus, sous une pluie douce.",
+      "appren05": "Regarder passer les pensées comme des trains, sans monter dedans.",
+      "appren01": "Parcourir le corps région par région, pour sentir où ça serre."
+    },
+    "app": "Dans l’app MeditaDream, l’Oracle te demande comment tu te sens et te propose des séances pour souffler. {meds} méditations guidées, gratuites, sans publicité ni compte.",
+    "partage": "J’ai fait le point sur mon stress avec ce test gratuit et non médical. Deux minutes, dix questions.",
+    "avant": "La fois précédente ({quand}) : {s} sur {m}.",
+    "auj": "aujourd’hui",
+    "hier": "hier",
+    "jours": "il y a {n} jours",
+    "baisse": "Ton score a baissé de {n} {u}.",
+    "hausse": "Ton score a augmenté de {n} {u}.",
+    "egal": "Ton score n’a pas bougé.",
+    "pt": "point",
+    "pts": "points",
+    "voir_resultat": "Voir mon résultat",
+    "revoir": "Le revoir"
+  },
+  "sections": [
+    {
+      "id": "definition",
+      "h2": "Un test de stress, c’est quoi ?",
+      "toc": "Définition",
+      "def": "Un **test de stress** est une courte série de questions sur ton vécu récent. Il te donne un repère sur ta charge du moment. Ce n’est ni une mesure médicale ni un diagnostic.",
+      "p": [
+        "Celui-ci a été écrit par l’équipe MeditaDream, avec des mots de tous les jours. Il est gratuit, sans inscription et en français."
+      ]
+    },
+    {
+      "id": "mode-d-emploi",
+      "h2": "Comment faire ce test de stress gratuit ?",
+      "toc": "Mode d’emploi",
+      "howto": true,
+      "steps": [
+        [
+          "Pense à tes deux dernières semaines",
+          "Pas seulement à ta pire journée ni à ta meilleure. Garde en tête toute la période."
+        ],
+        [
+          "Réponds aux dix questions",
+          "Jamais, parfois, souvent ou très souvent. Ta première réponse est souvent la plus juste."
+        ],
+        [
+          "Découvre ton palier",
+          "La jauge te place sur une échelle de stress en quatre paliers, du calme à la forte charge."
+        ],
+        [
+          "Choisis un premier geste",
+          "Trois conseils, des outils gratuits et des séances guidées t’attendent sous ton résultat."
+        ]
+      ],
+      "p2": [
+        "Tes réponses restent dans ton navigateur. Refais le test dans deux semaines pour voir comment ton niveau de stress évolue."
+      ]
+    },
+    {
+      "id": "paliers",
+      "h2": "Une échelle de stress en quatre paliers",
+      "toc": "Les quatre paliers",
+      "p": [
+        "Chaque réponse compte de 0 à 3 points. Le total va de 0 à 30 et te place sur l’un des quatre paliers."
+      ],
+      "table": {
+        "head": [
+          "Palier",
+          "Score",
+          "Ce que ça veut dire"
+        ],
+        "rows": [
+          [
+            "Plutôt calme",
+            "0 à 7",
+            "La tension reste légère. Tes appuis fonctionnent bien."
+          ],
+          [
+            "Quelques tensions",
+            "8 à 14",
+            "La pression monte par moments. De petits gestes suffisent souvent."
+          ],
+          [
+            "Une période chargée",
+            "15 à 22",
+            "Ton corps et ta tête portent beaucoup. Il est temps de ralentir."
+          ],
+          [
+            "Une période très chargée",
+            "23 à 30",
+            "Le poids est lourd. Parles-en à un médecin ou à une personne de confiance."
+          ]
+        ]
+      },
+      "p2": [
+        "Le score n’est pas une note. Il change avec les périodes de ta vie, et c’est normal."
+      ]
+    },
+    {
+      "id": "signes",
+      "h2": "Les signes de stress à écouter",
+      "toc": "Les signes de stress",
+      "p": [
+        "Le stress est une réaction normale face à une pression. Il devient pesant quand il dure ou s’accumule. Ses signes se montrent souvent à trois endroits."
+      ],
+      "cards": [
+        [
+          "Dans le corps",
+          "Épaules hautes, mâchoire serrée, ventre noué. Le corps parle souvent avant la tête."
+        ],
+        [
+          "Dans la tête",
+          "Des pensées qui tournent, une attention qui s’éparpille, une liste qui ne finit jamais."
+        ],
+        [
+          "Dans tes journées",
+          "Moins de patience, des nuits plus courtes et l’impression de courir après le temps."
+        ]
+      ],
+      "p2": [
+        "Ces signes sont des messages, pas des fautes. Les repérer tôt aide à ralentir avant que la charge ne monte.",
+        "Ce sont surtout tes nuits qui en pâtissent ? Fais aussi notre [test sommeil](/fr/outils/test-sommeil.html) en deux minutes."
+      ]
+    },
+    {
+      "id": "gerer",
+      "h2": "Comment gérer son stress au quotidien ?",
+      "toc": "Gérer son stress",
+      "p": [
+        "Pas besoin de tout changer. Quelques gestes répétés chaque jour desserrent le stress peu à peu."
+      ],
+      "ul": [
+        "**Respirer lentement** : quelques minutes de [cohérence cardiaque](/fr/exercice-de-respiration-coherence-cardiaque.html) apaisent le souffle, et le corps suit.",
+        "**Poser ce qui pèse** : le soir, écris tes soucis puis choisis-en un seul pour demain.",
+        "**Faire une vraie pause** : une [méditation rapide](/fr/meditations/meditation-courte-4-minutes.html) de 4 minutes suffit à couper la course."
+      ],
+      "p2": [
+        "Tu veux d’autres idées ? Lis nos [exercices de respiration contre le stress](/fr/blog/exercices-respiration-pour-se-calmer.html) ou découvre [comment se calmer rapidement](/fr/seances/comment-se-calmer-rapidement.html)."
+      ],
+      "essayer": "Faire le test de stress"
+    },
+    {
+      "id": "charge-mentale",
+      "h2": "Charge mentale et stress : quel lien ?",
+      "toc": "Charge mentale",
+      "p": [
+        "La **charge mentale**, c’est la liste invisible que ta tête porte en permanence. Rendez-vous, courses, messages à rappeler : elle ne s’arrête jamais vraiment.",
+        "Plus cette liste est longue, plus il devient difficile de décrocher. C’est souvent elle qui garde le stress allumé le soir."
+      ],
+      "ul": [
+        "Écris tout ce qui te passe par la tête, sans trier.",
+        "Garde trois priorités pour demain, pas plus.",
+        "Confie une tâche à quelqu’un dès cette semaine."
+      ],
+      "p2": [
+        "Au travail aussi, quelques minutes suffisent pour relâcher la pression. Notre article sur la [méditation au travail](/fr/blog/meditation-et-productivite-travail.html) te montre comment."
+      ]
+    },
+    {
+      "id": "medecin",
+      "h2": "Quand en parler à un médecin ?",
+      "toc": "Quand consulter",
+      "p": [
+        "Ce test ne remplace pas l’avis d’un médecin. Prends rendez-vous si l’un de ces points te parle."
+      ],
+      "ul": [
+        "Le stress dure depuis plusieurs semaines et ne baisse pas.",
+        "Il pèse sur ton sommeil, ton travail ou tes proches.",
+        "Tu te sens à bout ou tu as du mal à faire face."
+      ],
+      "p2": [
+        "Un médecin peut t’écouter et t’orienter. En cas d’urgence, appelle le 15 ou le 112."
+      ]
+    }
+  ],
+  "app": {
+    "h2": "Dans l’app : l’Oracle et des séances pour souffler",
+    "toc": "Dans l’app",
+    "t": "Souffle un peu avec l’app MeditaDream",
+    "bandeau": "L’Oracle te demande comment tu te sens et te propose des séances. {meds} méditations guidées, gratuites, sans publicité ni compte.",
+    "p": [
+      "Dans l’app MeditaDream, l’Oracle commence par une question simple : « Comment te sens-tu ? » Il te propose ensuite des conseils et des séances adaptées.",
+      "Les jours chargés, les séances de 4 minutes se glissent partout. Les plus longues t’aident à relâcher le corps en profondeur."
+    ],
+    "seances": [
+      "4minut04",
+      "4minut05",
+      "4minut01",
+      "corps01",
+      "croiss01"
+    ],
+    "pourquoi": {
+      "4minut04": "Les yeux ouverts : le sol, un objet, puis le souffle.",
+      "4minut05": "Relâcher le corps zone par zone, en trois minutes.",
+      "4minut01": "Un refuge intérieur, le temps de quelques respirations.",
+      "corps01": "Sentir le souffle se diffuser dans tout le corps.",
+      "croiss01": "Accueillir une émotion difficile sans la combattre."
+    }
+  },
+  "liens": [
+    "/fr/objectifs/reduire-le-stress.html",
+    "/fr/objectifs/apaiser-anxiete.html",
+    "/fr/blog/exercices-respiration-pour-se-calmer.html",
+    "/fr/seances/comment-se-calmer-rapidement.html",
+    "/fr/meditations/meditation-courte-4-minutes.html",
+    "/fr/exercice-de-respiration-coherence-cardiaque.html",
+    "/fr/gestion-des-emotions.html"
+  ],
+  "faq": [
+    [
+      "Ce test de stress est-il fiable ?",
+      "C’est un repère simple, pas une mesure médicale. Il t’aide à faire le point et à suivre ton niveau de stress dans le temps."
+    ],
+    [
+      "Ce test pose-t-il un diagnostic ?",
+      "Non. Il ne pose aucun diagnostic et ne remplace pas un médecin. Si tu souffres, parles-en à un médecin."
+    ],
+    [
+      "Est-ce un test de burn-out ?",
+      "Non. Le burn-out demande l’avis d’un médecin. Si ton travail te pèse depuis longtemps ou si tu te sens à bout, prends rendez-vous."
+    ],
+    [
+      "Combien de temps dure le test ?",
+      "Deux minutes environ. Dix questions, une seule réponse à chaque fois."
+    ],
+    [
+      "Mes réponses sont-elles enregistrées ?",
+      "Non. Rien n’est envoyé. Seul ton dernier passage reste dans ce navigateur, pour te le rappeler la prochaine fois."
+    ],
+    [
+      "Tous les combien refaire ce test ?",
+      "Toutes les deux semaines, par exemple. Tu verras si tes nouveaux gestes allègent ta charge."
+    ],
+    [
+      "Que faire si mon score est élevé ?",
+      "Commence par un seul geste, comme trois respirations lentes plusieurs fois par jour. Et si ce poids dure, parles-en à un médecin."
+    ]
+  ]
+}

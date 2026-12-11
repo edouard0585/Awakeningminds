@@ -688,6 +688,78 @@
   "p": "spirit guides",
   "s": "how to connect with your spirit guides"
  },
+ "/en/tools/": {
+  "p": "meditation tools",
+  "s": "mindfulness tools"
+ },
+ "/en/tools/30-day-challenge.html": {
+  "p": "30 day challenge",
+  "s": "wellness challenge"
+ },
+ "/en/tools/breathing-bubble.html": {
+  "p": "breathing bubble",
+  "s": "breathe in breathe out"
+ },
+ "/en/tools/chakra-quiz.html": {
+  "p": "chakra quiz",
+  "s": "chakra test"
+ },
+ "/en/tools/guided-body-scan.html": {
+  "p": "guided body scan",
+  "s": "body scan exercise"
+ },
+ "/en/tools/mandala-meditation.html": {
+  "p": "mandala meditation",
+  "s": "online kaleidoscope"
+ },
+ "/en/tools/meditation-program.html": {
+  "p": "meditation program",
+  "s": "meditation plan"
+ },
+ "/en/tools/meditation-quiz.html": {
+  "p": "meditation quiz",
+  "s": "meditation test"
+ },
+ "/en/tools/meditation-styles-quiz.html": {
+  "p": "meditation styles",
+  "s": "spiritual personality test"
+ },
+ "/en/tools/meditation-timer-online.html": {
+  "p": "meditation timer online",
+  "s": "online timer"
+ },
+ "/en/tools/mood-check-in.html": {
+  "p": "mood check in",
+  "s": "how am i feeling"
+ },
+ "/en/tools/online-stopwatch.html": {
+  "p": "online stopwatch",
+  "s": "meditation stopwatch"
+ },
+ "/en/tools/progressive-muscle-relaxation.html": {
+  "p": "progressive muscle relaxation",
+  "s": "guided progressive muscle relaxation"
+ },
+ "/en/tools/sleep-calculator.html": {
+  "p": "sleep calculator",
+  "s": "bedtime calculator"
+ },
+ "/en/tools/sleep-quiz.html": {
+  "p": "sleep quiz",
+  "s": "sleep habits"
+ },
+ "/en/tools/spiritual-symbols.html": {
+  "p": "spiritual symbols",
+  "s": "buddhist symbols"
+ },
+ "/en/tools/stress-level-test.html": {
+  "p": "stress level test",
+  "s": "am i stressed"
+ },
+ "/en/tools/white-noise-nature-sounds.html": {
+  "p": "white noise",
+  "s": "nature sounds"
+ },
  "/en/worlds/": {
   "p": "immersive meditation",
   "s": "guided visualization"
@@ -1139,6 +1211,78 @@
  "/es/guias-espirituales.html": {
   "p": "guías espirituales",
   "s": "ángel de la guarda"
+ },
+ "/es/herramientas/": {
+  "p": "herramientas de meditación",
+  "s": "herramientas de mindfulness"
+ },
+ "/es/herramientas/body-scan-guiado.html": {
+  "p": "body scan guiado",
+  "s": "escaneo corporal guiado"
+ },
+ "/es/herramientas/calculadora-de-sueno.html": {
+  "p": "calculadora de sueño",
+  "s": "calculadora ciclos de sueño"
+ },
+ "/es/herramientas/como-me-siento-hoy.html": {
+  "p": "cómo me siento hoy",
+  "s": "termómetro de emociones"
+ },
+ "/es/herramientas/cronometro-online.html": {
+  "p": "cronómetro online",
+  "s": "cronómetro de meditación"
+ },
+ "/es/herramientas/inhala-exhala.html": {
+  "p": "inhala exhala",
+  "s": "respiración profunda"
+ },
+ "/es/herramientas/mandala-animado.html": {
+  "p": "mandala animado",
+  "s": "caleidoscopio online"
+ },
+ "/es/herramientas/programa-de-meditacion.html": {
+  "p": "programa de meditación",
+  "s": "plan de meditación"
+ },
+ "/es/herramientas/que-tipo-de-meditacion-me-conviene.html": {
+  "p": "qué tipo de meditación me conviene",
+  "s": "test espiritual"
+ },
+ "/es/herramientas/relajacion-muscular-progresiva.html": {
+  "p": "relajación muscular progresiva",
+  "s": "relajación progresiva de jacobson"
+ },
+ "/es/herramientas/reto-30-dias.html": {
+  "p": "reto 30 días",
+  "s": "retos personales"
+ },
+ "/es/herramientas/ruido-blanco-sonidos-relajantes.html": {
+  "p": "ruido blanco",
+  "s": "sonidos relajantes"
+ },
+ "/es/herramientas/simbolos-budistas.html": {
+  "p": "símbolos budistas",
+  "s": "test espiritual de símbolos"
+ },
+ "/es/herramientas/temporizador-online.html": {
+  "p": "temporizador online",
+  "s": "temporizador para meditar"
+ },
+ "/es/herramientas/test-chakras.html": {
+  "p": "test chakras",
+  "s": "quiz de chakras"
+ },
+ "/es/herramientas/test-de-estres.html": {
+  "p": "test de estrés",
+  "s": "nivel de estrés"
+ },
+ "/es/herramientas/test-de-meditacion.html": {
+  "p": "test de meditación",
+  "s": "qué meditación hacer"
+ },
+ "/es/herramientas/test-del-sueno.html": {
+  "p": "test del sueño",
+  "s": "hábitos de sueño"
  },
  "/es/meditacion-chakras.html": {
   "p": "chakras",
@@ -2199,6 +2343,78 @@
  "/fr/oracle-meditation.html": {
   "p": "quelle méditation choisir",
   "s": "oracle méditation"
+ },
+ "/fr/outils/": {
+  "p": "outils de méditation",
+  "s": "outils de relaxation"
+ },
+ "/fr/outils/body-scan-guide.html": {
+  "p": "body scan guidé",
+  "s": "body scan audio"
+ },
+ "/fr/outils/bruit-blanc-sons-relaxants.html": {
+  "p": "bruit blanc",
+  "s": "sons relaxants"
+ },
+ "/fr/outils/calculateur-de-sommeil.html": {
+  "p": "calculateur de sommeil",
+  "s": "calcul cycle sommeil"
+ },
+ "/fr/outils/chronometre-en-ligne.html": {
+  "p": "chronomètre en ligne",
+  "s": "chronomètre méditation"
+ },
+ "/fr/outils/defi-30-jours.html": {
+  "p": "défi 30 jours",
+  "s": "idées de défis"
+ },
+ "/fr/outils/inspirer-expirer.html": {
+  "p": "inspirer expirer",
+  "s": "respiration profonde"
+ },
+ "/fr/outils/mandala-anime.html": {
+  "p": "mandala animé",
+  "s": "kaléidoscope en ligne"
+ },
+ "/fr/outils/meteo-des-emotions.html": {
+  "p": "météo des émotions",
+  "s": "humeur du jour"
+ },
+ "/fr/outils/minuteur-en-ligne.html": {
+  "p": "minuteur en ligne",
+  "s": "minuteur méditation"
+ },
+ "/fr/outils/programme-de-meditation.html": {
+  "p": "programme de méditation",
+  "s": "méditation quotidienne"
+ },
+ "/fr/outils/quel-type-de-meditation.html": {
+  "p": "quel type de méditation",
+  "s": "test de personnalité spirituel"
+ },
+ "/fr/outils/quiz-chakras.html": {
+  "p": "quiz chakras",
+  "s": "test chakras"
+ },
+ "/fr/outils/relaxation-musculaire-progressive.html": {
+  "p": "relaxation musculaire progressive",
+  "s": "méthode jacobson"
+ },
+ "/fr/outils/symboles-spirituels.html": {
+  "p": "symboles spirituels",
+  "s": "symbole bouddhiste"
+ },
+ "/fr/outils/test-de-stress.html": {
+  "p": "test de stress",
+  "s": "échelle de stress"
+ },
+ "/fr/outils/test-meditation.html": {
+  "p": "test méditation",
+  "s": "quiz méditation"
+ },
+ "/fr/outils/test-sommeil.html": {
+  "p": "test sommeil",
+  "s": "quiz sommeil"
  },
  "/fr/qi-gong.html": {
   "p": "qi gong",

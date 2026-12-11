@@ -1,0 +1,457 @@
+{
+ "slug": "spiritual-symbols",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (kp/par-outil.txt). US volumes. \"meditation symbols\" stays with the queued article meditation-symbols-and-meanings.",
+  "principal": {
+   "mot": "spiritual symbols",
+   "volume": "8100"
+  },
+  "second": {
+   "mot": "buddhist symbols",
+   "volume": "90500"
+  },
+  "autres": [
+   {
+    "mot": "lotus flower meaning",
+    "volume": "40500"
+   },
+   {
+    "mot": "om symbol",
+    "volume": "33100"
+   },
+   {
+    "mot": "flower of life",
+    "volume": "33100"
+   },
+   {
+    "mot": "spiritual symbol meanings",
+    "volume": "1000"
+   },
+   {
+    "mot": "enso symbol",
+    "volume": "1000"
+   }
+  ]
+ },
+ "seo": "Spiritual Symbols Quiz: Find Yours, Plus Buddhist Symbols",
+ "desc": "Find your spiritual symbol in 6 questions: lotus, ensō, mandala… Its meaning, origin and an intention for the day, plus the 8 Buddhist symbols explained.",
+ "h1": "Spiritual symbols: which one reflects you today?",
+ "image_sujet": "Spiritual symbols",
+ "legende": "Look at a symbol the way you look at a flower: slowly.",
+ "fil": "Spiritual symbols",
+ "court": "Symbols",
+ "carte": "Your symbol among 12, drawn for you in gold.",
+ "lead": "Six questions about how you feel, and your symbol draws itself in gold: lotus, ensō, mandala or another of twelve. Each **spiritual symbol** comes with its meaning, its origin and an intention for your day.",
+ "outil": {
+  "aria": "Quiz: find your spiritual symbol",
+  "intro_t": "Which symbol reflects you today?",
+  "intro_p": "Six questions about how you feel. Then your symbol draws itself for you, with its meaning, its origin and an intention for the day.",
+  "go": "Find my symbol",
+  "meta": [
+   "6 questions",
+   "2 minutes",
+   "12 symbols"
+  ],
+  "voir_resultat": "See my symbol",
+  "revoir": "See it again",
+  "eyebrow": "Your symbol right now",
+  "origine_t": "Its origin",
+  "intention_t": "Your intention for today",
+  "proches_t": "Also close to you",
+  "seances_t": "To meditate on it in the app",
+  "app": "These sessions are waiting in the MeditaDream app, with {meds} guided meditations.",
+  "partage": "My symbol right now: {resultat}. Which one reflects you?",
+  "symboles": {
+   "lotus": {
+    "nom": "the lotus",
+    "titre": "The lotus",
+    "trad": "Buddhism · Hinduism",
+    "sens": "The lotus grows in mud and blooms above the water without a single stain. It says you can open up from what has been heavy. It is the symbol of a pure heart and of awakening.",
+    "origine": "In India it has been sacred since ancient times. The Buddha is often shown seated on a lotus, and it is one of the eight auspicious symbols of Buddhism. In Hinduism, it accompanies Lakshmi and Brahma.",
+    "intention": "What was hard can feed what blooms in me.",
+    "seances": [
+     "A lotus lake, rain and an ancient pagoda.",
+     "To meet the person you are becoming."
+    ]
+   },
+   "roue": {
+    "nom": "the dharma wheel",
+    "titre": "The dharma wheel",
+    "trad": "Buddhism · dharmachakra",
+    "sens": "The dharma wheel stands for the Buddha's teaching, always in motion. Its eight spokes recall the Noble Eightfold Path: right ways of seeing, speaking and acting. It invites you to move forward wisely, one step at a time.",
+    "origine": "The Buddha is said to have \"set the wheel of dharma in motion\" with his first teaching, at Sarnath in India. In the 3rd century BCE, Emperor Ashoka had it carved on his pillars. A wheel of this kind, with twenty-four spokes, now sits on the flag of India.",
+    "intention": "Today I take one right step, then the next.",
+    "seances": [
+     "Where the Buddha awoke, before his first teaching.",
+     "Sudhana's pilgrimage, from teacher to teacher."
+    ]
+   },
+   "noeud": {
+    "nom": "the endless knot",
+    "titre": "The endless knot",
+    "trad": "Tibetan Buddhism",
+    "sens": "This knot has no beginning and no end: everything in it is connected. It reminds you that nothing exists alone, and that wisdom and compassion go together. Each of your gestures touches other lives.",
+    "origine": "It is one of the eight auspicious symbols of Buddhism, which come from ancient India. You see it everywhere in Tibet and the Himalayas: on hangings, rugs and prayer flags.",
+    "intention": "I take care of the bonds that connect me to others.",
+    "seances": [
+     "Sending wishes of peace, to yourself and then to others.",
+     "Tibetan tonglen: giving and receiving with the breath."
+    ]
+   },
+   "enso": {
+    "nom": "the ensō",
+    "titre": "The ensō",
+    "trad": "Zen Buddhism · Japan",
+    "sens": "The ensō is a circle painted with a brush in a single stroke. It is never perfect, and that is its beauty: it shows a present, free mind that lets the hand move. It suggests both emptiness and fullness.",
+    "origine": "Japanese Zen masters have painted it for centuries, often beside a short poem. It is drawn in one breath, with no retouching. Some leave it open, like a door.",
+    "intention": "I do my best, in a single gesture, and let it be.",
+    "seances": [
+     "Korean Zen: staying with one living question.",
+     "A first session with real silences."
+    ]
+   },
+   "unalome": {
+    "nom": "the unalome",
+    "titre": "The unalome",
+    "trad": "Southeast Asian Buddhism",
+    "sens": "The unalome tells the story of a path. The spiral at the bottom is our beginnings and our confusion. The loops are our detours and doubts. Then the line becomes straight and clear, and opens into dots of light: awakening.",
+    "origine": "Its name is thought to come from the Pali uṇṇā, the curl of hair between the Buddha's eyebrows, one of the marks of a great being. It appears in the sacred yantras of Thailand and Cambodia, and in sak yant tattoos.",
+    "intention": "My detours are part of the path.",
+    "seances": [
+     "Vipassana, a practice of Southeast Asian Buddhism.",
+     "Watching thoughts pass by without getting lost in them."
+    ]
+   },
+   "om": {
+    "nom": "Om",
+    "titre": "Om",
+    "trad": "Hinduism · Buddhism · Jainism",
+    "sens": "Om is a sacred syllable, said to be the sound everything comes from. Its three sounds, A, U and M, stand for waking, dreaming and deep sleep. The silence that follows is the fourth state: pure awareness.",
+    "origine": "It already appears in the Vedas, the oldest texts of India, and the Mandukya Upanishad is devoted entirely to it. It is chanted at the start and end of prayers and mantras.",
+    "intention": "Before I speak, I take a breath.",
+    "seances": [
+     "Following the sound of a singing bowl into silence.",
+     "Tibetan calm abiding, simple and steady."
+    ]
+   },
+   "mandala": {
+    "nom": "the mandala",
+    "titre": "The mandala",
+    "trad": "Hinduism · Tibetan Buddhism",
+    "sens": "Mandala means \"circle\" in Sanskrit. It is an image of the universe arranged around a center. Looking at it means coming back to that center in you, calm and whole, even when everything moves around you.",
+    "origine": "Tibetan monks make them from colored sand, grain by grain, over several days, then sweep them away: a lesson in impermanence. The psychiatrist Carl Jung, who drew mandalas himself, saw in them an image of the whole self.",
+    "intention": "I come back to my center, as many times as it takes.",
+    "seances": [
+     "Laying down a mandala, then letting it build itself.",
+     "Building simple shapes to rest your attention."
+    ]
+   },
+   "arbre": {
+    "nom": "the tree of life",
+    "titre": "The tree of life",
+    "trad": "Many cultures",
+    "sens": "Its roots reach into the earth and its branches touch the sky. The tree of life links the world below and the world above, the ancestors and those to come. It speaks of slow growth, quiet strength and connection.",
+    "origine": "It appears in Mesopotamia, among the Celts and in Norse myth, with the ash tree Yggdrasil. It was also under a tree, the Bodhi fig, that the Buddha awoke.",
+    "intention": "I root myself before I rise.",
+    "seances": [
+     "Standing qigong, still as a tree.",
+     "Seeing your own growth, six months ahead."
+    ]
+   },
+   "fleur": {
+    "nom": "the flower of life",
+    "titre": "The flower of life",
+    "trad": "Sacred geometry",
+    "sens": "Nineteen circles of the same size overlap and form petals. The flower of life shows that everything grows from one shape and that everything is connected. It suggests harmony, balance and creation.",
+    "origine": "This pattern of overlapping circles appears in several cultures since antiquity, and Leonardo da Vinci studied its geometry in his notebooks. The name \"flower of life\" is recent: it comes from the New Age movement of the late 20th century.",
+    "intention": "I look for harmony rather than perfection.",
+    "seances": [
+     "Simple shapes built in the mind to quiet it.",
+     "Letting ideas come, even imperfect ones."
+    ]
+   },
+   "hamsa": {
+    "nom": "the hamsa",
+    "titre": "The hamsa",
+    "trad": "Middle East · North Africa",
+    "sens": "The hamsa is an open hand, often with an eye in the palm. It is an amulet that protects against the evil eye, and a sign of blessing. It says: I keep my door open, but I protect myself.",
+    "origine": "Its name comes from the Arabic word for \"five\", for the five fingers. Also called the Hand of Fatima or the Hand of Miriam, it is shared by Jewish and Muslim traditions and worn far beyond, from North Africa to the Middle East.",
+    "intention": "I protect my energy and choose what I let in.",
+    "seances": [
+     "Drawing a circle of protection with an element.",
+     "A refuge of your own, in four minutes."
+    ]
+   },
+   "lune": {
+    "nom": "the crescent moon",
+    "titre": "The crescent moon",
+    "trad": "Many traditions",
+    "sens": "The moon waxes, wanes, disappears and returns. It speaks of cycles, rest and intuition. The crescent is the start of a new cycle: the moment to let the old go and welcome what is coming.",
+    "origine": "Since antiquity, many calendars have followed its phases. In Hinduism, Shiva wears a crescent moon in his hair. Buddhists celebrate Vesak at the full moon: the birth, awakening and death of the Buddha.",
+    "intention": "I accept my rhythm: there is a time to act and a time to rest.",
+    "seances": [
+     "Drifting into sleep, holding on to nothing.",
+     "The northern lights and a circle of crystals."
+    ]
+   },
+   "triskele": {
+    "nom": "the triskele",
+    "titre": "The triskele",
+    "trad": "Celtic art · Ireland",
+    "sens": "Three spirals turn around one center. The triskele suggests movement, flowing energy and the cycles of life: being born, growing, changing. It invites you to get moving again.",
+    "origine": "A triple spiral was carved inside the tomb of Newgrange, in Ireland, more than 5,000 years ago, long before the Celts. Celtic art later spread these spirals everywhere. Brittany made it one of its emblems.",
+    "intention": "I start moving again, at my own pace.",
+    "seances": [
+     "A Scottish cliff facing the ocean.",
+     "Dawn light at the center of Stonehenge."
+    ]
+   }
+  },
+  "questions": [
+   {
+    "q": "What do you need most right now?",
+    "o": [
+     "Calm and silence",
+     "Momentum to move forward",
+     "Shelter and protection",
+     "Clarity about my path",
+     "Connection with others",
+     "Stability, roots",
+     "A fresh start after a hard time",
+     "Rest, letting go"
+    ]
+   },
+   {
+    "q": "What soothes you most?",
+    "o": [
+     "A simple gesture, done with full presence",
+     "A walk in the forest",
+     "The night sky",
+     "Time with the people I love",
+     "The beauty of a flower or a pattern",
+     "Drawing, coloring, making things by hand",
+     "Reading something that inspires me",
+     "Water: a bath, a lake, the rain"
+    ]
+   },
+   {
+    "q": "Which image draws you in right away?",
+    "aide": "Don't think too much: pick the first one that calls you.",
+    "o": [
+     "A flower opening on the water",
+     "A great tree with deep roots",
+     "A thin crescent moon",
+     "An open hand",
+     "A turning spiral",
+     "A circle drawn in a single stroke"
+    ]
+   },
+   {
+    "q": "And which of these shapes speaks to you?",
+    "o": [
+     "A wheel with eight spokes",
+     "A knot with no beginning or end",
+     "A line that winds, then rises straight up",
+     "Circles around a center",
+     "Circles woven together like petals",
+     "A sacred syllable written in ink"
+    ]
+   },
+   {
+    "q": "Which color does you good today?",
+    "o": [
+     "Gold",
+     "Pink",
+     "Midnight blue",
+     "Green",
+     "Red",
+     "Turquoise",
+     "Violet",
+     "The black and white of ink"
+    ]
+   },
+   {
+    "q": "Which element do you feel closest to?",
+    "o": [
+     "Earth",
+     "Water",
+     "Fire",
+     "Air",
+     "Space, the vast sky"
+    ]
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "definition",
+   "h2": "What is a spiritual symbol?",
+   "toc": "Definition",
+   "def": "A **spiritual symbol** is a simple image that carries an idea bigger than itself: awakening, protection, connection. You look at it, draw it or meditate on it to keep that idea close.",
+   "p": [
+    "The twelve symbols in this quiz come from living traditions: mostly Buddhism, but also Hinduism, Celtic art and the Middle East. Your result is not a prediction. It is an image to contemplate for a day, to shed light on what you are living."
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "h2": "How to find your symbol",
+   "toc": "How it works",
+   "howto": true,
+   "steps": [
+    [
+     "Answer six questions",
+     "What you need right now, what soothes you, an image, a shape, a color and an element. There is no right answer."
+    ],
+    [
+     "Watch your symbol draw itself",
+     "It appears in gold lines, with its meaning, its origin and an intention for your day."
+    ],
+    [
+     "Keep it with you",
+     "Rest your eyes on it for a few breaths, morning or evening. Take the quiz again when your life changes: your symbol may change too."
+    ]
+   ],
+   "p2": [
+    "Your last symbol stays in this browser and nothing is sent anywhere. You can share it with a friend in one tap."
+   ]
+  },
+  {
+   "id": "bibliotheque",
+   "h2": "Spiritual symbol meanings: the 12 in the quiz",
+   "toc": "The 12 symbols",
+   "bib_intro": "Here are the twelve symbols of the quiz, with their meaning and origin. Each drawing traces itself as you reach it."
+  },
+  {
+   "id": "buddhist-symbols",
+   "h2": "The eight auspicious Buddhist symbols",
+   "toc": "Buddhist symbols",
+   "p": [
+    "In Tibetan Buddhism, eight auspicious **Buddhist symbols**, the *ashtamangala*, decorate temples, banners and offerings. They come from ancient India, where they also appear in Hinduism and Jainism."
+   ],
+   "table": {
+    "head": [
+     "Symbol",
+     "What it stands for"
+    ],
+    "rows": [
+     [
+      "The parasol",
+      "Protection from what causes suffering"
+     ],
+     [
+      "The two golden fish",
+      "Joy and freedom, without fear of drowning in the world"
+     ],
+     [
+      "The treasure vase",
+      "An abundance that never runs out"
+     ],
+     [
+      "The lotus",
+      "Purity of body, speech and mind"
+     ],
+     [
+      "The white conch",
+      "The voice of the teaching, carrying far"
+     ],
+     [
+      "The endless knot",
+      "The bond of all things with all others"
+     ],
+     [
+      "The victory banner",
+      "The victory of wisdom over ignorance"
+     ],
+     [
+      "The dharma wheel",
+      "The Buddha's teaching, in motion"
+     ]
+    ]
+   },
+   "p2": [
+    "Three of them are in the quiz: the lotus, the endless knot and the dharma wheel. The ensō and the unalome come from other Buddhist schools: Japanese Zen and Southeast Asian Buddhism. To practice, try a [guided Buddhist meditation](/en/meditations/buddhist-guided-meditation.html)."
+   ]
+  },
+  {
+   "id": "meditate",
+   "h2": "How to meditate with a symbol",
+   "toc": "Meditating with a symbol",
+   "steps": [
+    [
+     "Place it in front of you",
+     "Open your result on screen, or draw your symbol on a sheet of paper."
+    ],
+    [
+     "Look at it as you breathe",
+     "Three minutes are enough. When your mind wanders, gently bring your eyes back to the drawing."
+    ],
+    [
+     "Close your eyes",
+     "Keep the image inside for a few breaths, then let it fade."
+    ]
+   ],
+   "p2": [
+    "It is a simple form of concentration meditation: the image gives your attention something to rest on. In India and Tibet, mandalas and yantras have been used this way for centuries. The [chakras](/en/chakra-meditation.html) have their own symbols too: lotuses with a set number of petals."
+   ],
+   "essayer": "Find my symbol"
+  }
+ ],
+ "app": {
+  "h2": "In the app: meditate with your symbol",
+  "toc": "In the app",
+  "t": "Your symbols come alive in the MeditaDream app",
+  "bandeau": "Mandalas, sacred places and great traditions: {meds} guided meditations",
+  "p": [
+   "In the MeditaDream app, symbols become inner journeys: a mandala that builds itself, a pagoda among the lotuses, the Bodhi tree.",
+   "The world traditions meditations teach the practices these symbols come from: Vipassana, Shamatha or Tibetan tonglen."
+  ],
+  "seances": [
+   "3emeoe05",
+   "lieux02",
+   "lieux01",
+   "tradi03",
+   "corpsc04"
+  ],
+  "pourquoi": {
+   "3emeoe05": "Lay down the first shapes of a mandala, then let it grow.",
+   "lieux02": "The lotus, the rain and an ancient pagoda.",
+   "lieux01": "Sitting where the Buddha awoke.",
+   "tradi03": "Giving and receiving with the breath, as in Tibet.",
+   "corpsc04": "Sacred geometry to quiet the mind."
+  }
+ },
+ "liens": [
+  "/en/chakra-meditation.html",
+  "/en/meditations/buddhist-guided-meditation.html",
+  "/en/goals/buddhism-and-qigong.html",
+  "/en/blog/sacred-places-and-wisdom.html",
+  "/en/worlds/tree-of-life-guided-meditation.html",
+  "/en/blog/meditation-symbols-and-meanings.html"
+ ],
+ "faq": [
+  [
+   "What is a spiritual symbol?",
+   "A simple image that carries an idea bigger than itself, such as awakening, protection or connection. People contemplate it, draw it or wear it to remember that idea."
+  ],
+  [
+   "What are the main Buddhist symbols?",
+   "The best known are the dharma wheel, emblem of the Buddha's teaching, and the lotus, symbol of awakening. With the endless knot, they belong to the eight auspicious symbols of Tibetan Buddhism."
+  ],
+  [
+   "What does the lotus flower mean?",
+   "The lotus grows in mud and blooms above the water without being stained. In Buddhism and Hinduism, it stands for purity and awakening: opening up from what has been hard."
+  ],
+  [
+   "What does the Om symbol mean?",
+   "It is the sacred syllable of Hinduism, also chanted in Buddhism and Jainism. According to the Mandukya Upanishad, its sounds A, U and M stand for waking, dreaming and deep sleep, and the silence after them for pure awareness."
+  ],
+  [
+   "Does this quiz say something about my personality?",
+   "No, it is neither a psychological test nor a prediction. It offers an image that echoes what you are living today. Your symbol may change from one month to the next, and that is normal."
+  ],
+  [
+   "Are my answers saved?",
+   "Only your last symbol stays in this browser, so you can see it again. Nothing is sent, with no account and no cookies."
+  ]
+ ]
+}

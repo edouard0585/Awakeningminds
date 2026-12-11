@@ -577,9 +577,11 @@ def menu_html(lang, current=None, extra=()):
     t, tt = MENU_L[lang]
     x = ''.join(f'<li><a href="{h}">{E(n)}</a></li>' for n, h in extra)
     ob_det, ob_sec = menu_objectifs(lang, current)
-    lab = f'<span class="mnu-d">{E(t)}</span><span class="mnu-m">Menu</span>' if (extra or ob_sec) else E(t)
-    return (ob_det + f'<details class="mnu"><summary>{lab}</summary><div class="mnu-p"><div class="mnu-in">'
+    ot_det, ot_sec = menu_outils(lang, current)   # 08-12 : entrée « Outils » (section des outils gratuits)
+    lab = f'<span class="mnu-d">{E(t)}</span><span class="mnu-m">Menu</span>' if (extra or ob_sec or ot_sec) else E(t)
+    return (ot_det + ob_det + f'<details class="mnu"><summary>{lab}</summary><div class="mnu-p"><div class="mnu-in">'
             + (f'<ul class="mnu-x">{x}</ul>' if x else '')
+            + ot_sec
             + (f'<div class="mnu-obm">{ob_sec}</div>' if ob_sec else '')
             + f'<b class="mnu-t">{E(tt)}</b><ul>{li}</ul></div></div></details>')
 
@@ -605,6 +607,15 @@ def menu_objectifs(lang, current=None):
     sec = f'<b class="mnu-t">{E(tt)}</b><ul>{li}</ul><p class="mnu-all"><a href="{hub}">{E(tous)} →</a></p>'
     cur = ' class="on"' if current and current.startswith(hub) else ''
     return (f'<details class="mnu mnu-ob"><summary{cur}>{E(t)}</summary><div class="mnu-p"><div class="mnu-in">{sec}</div></div></details>', sec)
+
+
+def menu_outils(lang, current=None):
+    """08-12 : entrée « Outils » du menu principal (_tools/outils.py) : (menu pour ordinateur, section du panneau « Menu »)."""
+    try:
+        import outils
+        return outils.menu_outils(lang, current)
+    except Exception:
+        return '', ''
 
 
 MENU_JS = ('<script>(function(){var d=document.querySelectorAll("details.mnu");if(!d.length)return;'
@@ -639,6 +650,12 @@ details.mnu>summary{padding:0;font-family:'Cormorant Garamond',Georgia,serif;fon
 .mnu summary.on{color:var(--gold)}
 @media(max-width:600px){details.mnu.mnu-ob{display:none}.mnu .mnu-obm{display:block;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}}
 """
+
+try:   # 08-12 : menu « Outils » et panneau « Outils gratuits » (mêmes pages que le menu)
+    import outils as _outils
+    MENU_CSS += _outils.MENU_CSS + _outils.PANNEAU_CSS
+except Exception:
+    pass
 
 
 def cat_piliers(cid):

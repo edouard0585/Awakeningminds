@@ -1,0 +1,360 @@
+{
+ "slug": "progressive-muscle-relaxation",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (kp/par-outil.txt). Angle: no subscription, no ads, no account. “body scan meditation” belongs to /en/blog/body-scan-meditation.html: linked, never in a heading.",
+  "principal": {
+   "mot": "progressive muscle relaxation",
+   "volume": 27100
+  },
+  "second": {
+   "mot": "guided progressive muscle relaxation",
+   "volume": 590
+  },
+  "autres": [
+   {
+    "mot": "pmr",
+    "volume": 49500
+   },
+   {
+    "mot": "pmr relaxation",
+    "volume": 27100
+   },
+   {
+    "mot": "relaxation techniques",
+    "volume": 12100
+   },
+   {
+    "mot": "progressive muscle relaxation script",
+    "volume": 5400
+   },
+   {
+    "mot": "progressive muscle relaxation for sleep",
+    "volume": 5400
+   },
+   {
+    "mot": "progressive muscle relaxation anxiety",
+    "volume": 2900
+   },
+   {
+    "mot": "progressive relaxation",
+    "volume": 1600
+   },
+   {
+    "mot": "how to relax muscles",
+    "volume": 1000
+   },
+   {
+    "mot": "muscle relaxation techniques",
+    "volume": 720
+   },
+   {
+    "mot": "progressive muscle relaxation exercise",
+    "volume": 480
+   },
+   {
+    "mot": "progressive muscle relaxation audio",
+    "volume": 390
+   },
+   {
+    "mot": "jacobson relaxation",
+    "volume": 210
+   }
+  ]
+ },
+ "seo": "Progressive Muscle Relaxation: Free Guided PMR Audio, No Ads",
+ "desc": "Free guided progressive muscle relaxation in 4 minutes. The voice walks you through 7 muscle groups: tense, hold, release. No subscription, no account.",
+ "h1": "Progressive muscle relaxation, guided step by step",
+ "image_sujet": "Progressive muscle relaxation",
+ "legende": "Tense gently, then let go: your body learns the difference.",
+ "fil": "Progressive muscle relaxation",
+ "court": "Muscle relaxation",
+ "carte": "Tense, then release 7 muscle groups with the voice.",
+ "lead": "Gently tense one part of your body, then let it go. This **guided progressive muscle relaxation** takes you from your feet to your forehead in about 4 minutes. No subscription, no ads, no account.",
+ "outil": {
+  "k_repos": "Guided session · {d}",
+  "commencer": "Start the session",
+  "reprendre": "Resume at {t}",
+  "debut": "From the beginning",
+  "lecture": "Play",
+  "pause": "Pause",
+  "prec": "Previous chapter",
+  "suiv": "Next chapter",
+  "recul": "Back 15 seconds",
+  "avance": "Forward 15 seconds",
+  "position": "Position in the session",
+  "sur": "{a} of {b}",
+  "chapitre": "Chapter {n} of {t}",
+  "chapitres": "Chapters",
+  "soustitres": "Subtitles",
+  "ambiance": "Background sound",
+  "sons": {
+   "aucun": "Silence",
+   "pluie": "Rain",
+   "riviere": "River",
+   "bols": "Crystal bowls",
+   "f432": "432 Hz"
+  },
+  "volume": "Background volume",
+  "charge": "Loading",
+  "erreur": "The audio won’t load. Check your connection.",
+  "reessayer": "Try again",
+  "fin_k": "Session complete",
+  "encore": "Listen again",
+  "seances_t": "Go further in the app",
+  "stats": "Sessions completed here: {n}",
+  "dire_lecture": "Playing",
+  "dire_pause": "Paused",
+  "dire_chap": "Chapter: {n}",
+  "dire_fin": "Session complete",
+  "duree_f": "{m} min {s} s",
+  "fin_p": "Gently move your fingers and toes. Open your eyes whenever you like.",
+  "aria": "Guided progressive muscle relaxation session",
+  "t_repos": "Seven areas, feet to forehead",
+  "intro": "Lie on your back or sit in a comfy chair. When the voice says so, gently tense the glowing area, then let go.",
+  "fin_t": "Take a moment before you get up",
+  "partage": "A free guided progressive muscle relaxation with no ads. Four minutes to release your whole body.",
+  "fin_app": "In the MeditaDream app, longer sessions relax your body all the way into sleep. You’ll also find {meds} guided meditations. Free, no ads, no account.",
+  "chap": {
+   "installation": "Settling in",
+   "souffle": "Breathing",
+   "pieds": "Feet",
+   "jambes": "Legs",
+   "ventre": "Stomach and pelvis",
+   "mains": "Hands",
+   "bras": "Arms and shoulders",
+   "machoire": "Jaw",
+   "front": "Forehead",
+   "bilan": "Whole body"
+  },
+  "phases": {
+   "repos": "Tense, then release",
+   "installation": "Settle in",
+   "souffle": "Breathe",
+   "attention": "Notice",
+   "tension": "Tense",
+   "maintien": "Hold",
+   "relache": "Release",
+   "ressens": "Feel",
+   "bilan": "Rest",
+   "fin": "Come back slowly"
+  },
+  "jauge": "Tension",
+  "legere": "light",
+  "sec": "{n} s"
+ },
+ "sections": [
+  {
+   "id": "what-is-pmr",
+   "h2": "What is progressive muscle relaxation (PMR)?",
+   "toc": "What is PMR",
+   "def": "**Progressive muscle relaxation**, or PMR, means gently tensing one muscle group and then releasing it. You move through the body one area at a time.",
+   "p": [
+    "Feeling the contrast between tension and release teaches you to spot tension you don’t need. Then you can let it go.",
+    "It’s one of the simplest relaxation techniques to learn. If you’ve ever wondered how to relax muscles that stay tight, start here.",
+    "The figure lights up where you work. A gauge shows how much to tense, and the seconds count up while you hold."
+   ]
+  },
+  {
+   "id": "how-to",
+   "h2": "How to do progressive muscle relaxation, step by step",
+   "toc": "How to do it",
+   "howto": true,
+   "steps": [
+    [
+     "Get comfortable",
+     "Lie on your back in bed or sit in a chair. Start the session and close your eyes if you like."
+    ],
+    [
+     "Tense gently",
+     "When the voice names an area, tense it to about half your strength. The gauge stops at this light level."
+    ],
+    [
+     "Hold for a few seconds",
+     "Keep the tension while the seconds count up. Breathe normally and don’t hold your breath."
+    ],
+    [
+     "Release all at once",
+     "Let go when the voice says so. Notice the relaxation spreading. That contrast is the whole point."
+    ]
+   ],
+   "p2": [
+    "Tap any area on the figure to jump straight to it. If you stop halfway, the session picks up where you left off."
+   ]
+  },
+  {
+   "id": "script",
+   "h2": "A short progressive muscle relaxation script",
+   "toc": "The script",
+   "p": [
+    "Each muscle group follows the same rhythm. You tense and hold, then you release. Here is the order of the session."
+   ],
+   "table": {
+    "head": [
+     "Muscle group",
+     "What the voice says",
+     "Hold"
+    ],
+    "rows": [
+     [
+      "Feet",
+      "Tense them very slightly",
+      "about 7 s"
+     ],
+     [
+      "Legs",
+      "Slightly tense your calves and thighs",
+      "about 7 s"
+     ],
+     [
+      "Stomach and pelvis",
+      "Slightly tense your stomach and pelvis",
+      "about 7 s"
+     ],
+     [
+      "Hands",
+      "Curl your hands slightly",
+      "about 7 s"
+     ],
+     [
+      "Arms and shoulders",
+      "Slightly tense your arms and shoulders",
+      "about 7 s"
+     ],
+     [
+      "Jaw",
+      "Slightly clench your jaw",
+      "about 2 s"
+     ],
+     [
+      "Forehead",
+      "Slightly furrow your brow",
+      "about 2 s"
+     ]
+    ]
+   },
+   "p2": [
+    "The session ends with a calm review of the whole body. You go through each area again without tensing anything."
+   ],
+   "essayer": "Start with the feet",
+   "essayer_v": "pieds"
+  },
+  {
+   "id": "origins",
+   "h2": "Jacobson relaxation: where PMR comes from",
+   "toc": "Origins",
+   "p": [
+    "Edmund Jacobson was an American physician and researcher. In the 1920s, he noticed that a busy mind often comes with tight muscles.",
+    "He published his book “Progressive Relaxation” in 1929. His original method took many long sessions, one muscle at a time.",
+    "Shorter versions came later. They group muscles into larger areas, just like the session on this page."
+   ]
+  },
+  {
+   "id": "sleep-and-stress",
+   "h2": "Progressive muscle relaxation for sleep and stress",
+   "toc": "Sleep and stress",
+   "cards": [
+    [
+     "At night, in bed",
+     "The session relaxes your body before sleep. Follow it with a [guided sleep meditation](/en/meditations/guided-sleep-meditation.html) if you like."
+    ],
+    [
+     "Before a tense moment",
+     "An exam, an interview or a talk. Four minutes to loosen your shoulders and jaw."
+    ],
+    [
+     "After a long day",
+     "When your neck and hands tighten up at the screen. A short reset for your whole body."
+    ]
+   ],
+   "p2": [
+    "Some people also use PMR relaxation when they feel anxious. Our page on [calming anxiety](/en/goals/calm-anxiety.html) has more ideas. For everyday stress, try our [guided breathing exercises](/en/guided-breathing-exercises.html)."
+   ]
+  },
+  {
+   "id": "precautions",
+   "h2": "Stay gentle: a few simple precautions",
+   "toc": "Precautions",
+   "ul": [
+    "**Never at full strength**: half your strength is plenty. The gauge stops right there.",
+    "**An area hurts?** Skip it and simply relax it.",
+    "**A cramp?** Release at once and gently stretch the muscle."
+   ],
+   "p2": [
+    "This is a relaxation exercise. It doesn’t replace advice from a doctor, especially if pain lasts."
+   ]
+  },
+  {
+   "id": "another-approach",
+   "h2": "Tense and release, or simply notice?",
+   "toc": "Another approach",
+   "p": [
+    "PMR works through contrast: you tense, then you let go. A [guided body scan](/en/tools/guided-body-scan.html) tenses nothing. It simply notices each area as it is.",
+    "The two work well together. To learn more about the second, read our article on [body scan meditation](/en/blog/body-scan-meditation.html).",
+    "You’ll find more ideas on our page about [body relaxation](/en/goals/body-relaxation.html)."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "In the app: full sessions to relax your body",
+  "toc": "In the app",
+  "t": "Keep relaxing in the MeditaDream app",
+  "bandeau": "{meds} guided meditations, including sessions for sleep. Free, no ads, no account.",
+  "p": [
+   "This relaxation opens the app’s “Astral · Rope Technique” session. After the release, the voice moves on to a guided astral journey.",
+   "For sleep, “Sleep Journey” relaxes your body area by area for 27 minutes. Short on time? A 3-minute session gets straight to the point."
+  ],
+  "seances": [
+   "4minut05",
+   "reves02",
+   "corpsc03",
+   "appren01",
+   "cons03"
+  ],
+  "pourquoi": {
+   "4minut05": "Three minutes to release tension when time is short.",
+   "reves02": "Your body relaxes area by area, all the way into sleep.",
+   "corpsc03": "A gentle slide into sleep.",
+   "appren01": "The app’s body scan: notice without tensing anything.",
+   "cons03": "The full session: this relaxation, then an astral journey (advanced)."
+  }
+ },
+ "liens": [
+  "/en/tools/guided-body-scan.html",
+  "/en/goals/body-relaxation.html",
+  "/en/blog/body-scan-meditation.html",
+  "/en/meditations/guided-sleep-meditation.html",
+  "/en/guided-breathing-exercises.html",
+  "/en/goals/stress-relief.html",
+  "/en/blog/yoga-nidra-benefits-sleep-nsdr.html"
+ ],
+ "faq": [
+  [
+   "How long does this progressive muscle relaxation take?",
+   "The session lasts 4 min 8 s. Jacobson’s original method was much longer. A short version done often is easier to keep up."
+  ],
+  [
+   "How hard should I tense my muscles?",
+   "About half your strength, never to the point of pain. The goal is to feel the contrast, not to tire the muscle."
+  ],
+  [
+   "Can I do PMR in bed?",
+   "Yes, it’s ideal. Lie on your back with your arms by your sides. If sleep comes, let it come."
+  ],
+  [
+   "Is this progressive muscle relaxation exercise really free?",
+   "Yes. No subscription, no ads and no account. It runs right in your browser."
+  ],
+  [
+   "What’s the difference between PMR and a body scan?",
+   "PMR alternates tension and release. A body scan notices the body without tensing anything. You can try both here for free."
+  ],
+  [
+   "What if an area hurts?",
+   "Skip it and just relax it when the voice suggests. If pain lasts, talk to a doctor."
+  ],
+  [
+   "Is there a longer progressive muscle relaxation audio?",
+   "In the MeditaDream app, “Sleep Journey” relaxes your whole body in 27 minutes. The app is free, with no ads and no account."
+  ]
+ ]
+}

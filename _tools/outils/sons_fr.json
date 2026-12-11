@@ -1,0 +1,248 @@
+{
+ "slug": "bruit-blanc-sons-relaxants",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « bruit des vagues » appartient à /fr/sons-pour-dormir.html : simple lien depuis cette page, jamais visé.",
+  "principal": {"mot": "bruit blanc", "volume": 27100},
+  "second": {"mot": "sons relaxants", "volume": 320},
+  "autres": [
+   {"mot": "chant des oiseaux", "volume": 9900},
+   {"mot": "bruit de pluie", "volume": 6600},
+   {"mot": "bruit de la mer", "volume": 5400},
+   {"mot": "bruit rose", "volume": 2900},
+   {"mot": "musique pour se concentrer", "volume": 1600},
+   {"mot": "bruit de forêt", "volume": 1300},
+   {"mot": "bruit brun", "volume": 1300},
+   {"mot": "bruit de fond", "volume": 720},
+   {"mot": "bruit de rivière", "volume": 320},
+   {"mot": "sons de la nature", "volume": 260}
+  ]
+ },
+ "seo": "Bruit blanc et sons relaxants : mélangeur gratuit en ligne",
+ "desc": "Bruit blanc, pluie ou chant des oiseaux : mélange tes sons relaxants, règle chaque volume et ajoute une minuterie. Gratuit, sans compte ni publicité.",
+ "h1": "Bruit blanc et sons relaxants : crée ton ambiance",
+ "image_sujet": "Sons de la nature",
+ "legende": "Ferme les yeux : la pluie, la mer ou le feu font le reste.",
+ "fil": "Bruit blanc et sons relaxants",
+ "court": "Sons relaxants",
+ "carte": "Mélange bruit blanc, pluie et feu de bois à ton goût.",
+ "lead": "Touche un son, puis un autre : ces **sons relaxants** se mélangent à ton goût. La pluie, le feu de bois ou le bruit brun t’accompagnent pour travailler, méditer ou t’endormir.",
+ "sections": [
+  {
+   "id": "definition",
+   "h2": "Le bruit blanc, c’est quoi ?",
+   "toc": "Définition",
+   "def": "Le **bruit blanc** est un souffle continu où toutes les fréquences sonnent avec la même force, comme une radio entre deux stations. Il couvre les bruits soudains et aide beaucoup de gens à s’isoler.",
+   "p": [
+    "Ce mélangeur réunit 3 bruits colorés et 13 sons relaxants : la pluie, la mer ou les bols de cristal. Tu les superposes librement, chacun avec son volume.",
+    "Il fonctionne dans ton navigateur, sur téléphone comme sur ordinateur. Il est gratuit, sans inscription ni publicité."
+   ]
+  },
+  {
+   "id": "mode-d-emploi",
+   "h2": "Comment mélanger tes sons relaxants ?",
+   "toc": "Mode d’emploi",
+   "howto": true,
+   "steps": [
+    ["Touche un son", "La tuile s’allume et le son démarre en douceur. Touche-la encore pour l’éteindre."],
+    ["Règle les volumes", "Glisse le curseur sous chaque son. Le volume général règle tout le mélange d’un coup."],
+    ["Ajoute une minuterie", "15, 30, 60 ou 90 minutes : le son baisse lentement pendant les 30 dernières secondes, puis s’arrête."],
+    ["Garde ou partage ton mélange", "Ton dernier mélange t’attend à ta prochaine visite. Le bouton Partager crée un lien qui le rejoue tel quel."]
+   ],
+   "p2": [
+    "Pas d’idée ? Les ambiances toutes prêtes font un très bon départ. Sur ordinateur, la barre d’espace lance ou met en pause."
+   ],
+   "essayer": "Écouter « Pluie sur la forêt »",
+   "essayer_v": "pluie-foret"
+  },
+  {
+   "id": "bruit-rose-bruit-brun",
+   "h2": "Bruit blanc, bruit rose ou bruit brun : quelle différence ?",
+   "toc": "Blanc, rose ou brun",
+   "p": [
+    "Les trois contiennent toutes les fréquences. Ce qui change, c’est la place des graves et des aigus : plus le bruit est sombre, plus il paraît doux."
+   ],
+   "table": {
+    "head": ["Bruit", "Ce que tu entends", "Souvent choisi pour"],
+    "rows": [
+     ["**Bruit blanc**", "Un souffle clair et aigu, comme une radio mal réglée", "Couvrir les voix et les bruits soudains"],
+     ["**Bruit rose**", "Plus rond et plus doux, proche d’une pluie régulière", "Lire, travailler, se reposer"],
+     ["**Bruit brun**", "Un grondement grave, comme une cascade au loin", "Se concentrer longtemps quand les aigus fatiguent"]
+    ]
+   },
+   "p2": [
+    "Le bruit rose perd 3 décibels à chaque octave vers les aigus. Le bruit brun en perd 6 : ses graves dominent nettement. Son nom vient du botaniste Robert Brown et du mouvement brownien, pas de la couleur.",
+    "Ici, les trois bruits sont fabriqués en direct par ton navigateur, sans fichier à télécharger."
+   ],
+   "essayer": "Écouter le bruit brun",
+   "essayer_v": "brun"
+  },
+  {
+   "id": "concentration",
+   "h2": "Bruit de fond et sons de la nature pour se concentrer",
+   "toc": "Se concentrer",
+   "p": [
+    "Un son continu masque les bruits soudains. Une porte qui claque ou une conversation voisine attirent alors moins ton attention.",
+    "Plutôt qu’une musique pour se concentrer, essaie un bruit de fond sans paroles ni mélodie : rien n’accroche ton oreille."
+   ],
+   "ul": [
+    "**Au bureau** : bruit brun ou rivière, à volume bas.",
+    "**Pour réviser** : bruit rose et un peu de pluie.",
+    "**En télétravail** : le chant des oiseaux le matin, le feu de bois le soir."
+   ],
+   "p2": [
+    "Chacun réagit à sa façon, et certains travaillent mieux dans le silence. Fais l’essai sur une vraie tâche, une vingtaine de minutes.",
+    "Pour aller plus loin, découvre comment [méditer pour mieux travailler](/fr/blog/meditation-et-productivite-travail.html) et nos méditations pour la [concentration et la créativité](/fr/objectifs/concentration-et-creativite.html)."
+   ],
+   "essayer": "Essayer l’ambiance « Concentration »",
+   "essayer_v": "concentration"
+  },
+  {
+   "id": "sons-de-la-nature",
+   "h2": "Chant des oiseaux, bruit de pluie ou bruit de la mer : quel son choisir ?",
+   "toc": "Sons de la nature",
+   "p": [
+    "Chaque son de la nature a son caractère. Écoute-les un par un, puis garde ceux qui te font du bien."
+   ],
+   "cards": [
+    ["Bruit de pluie", "Régulier et enveloppant. Il couvre bien les bruits de la rue et se marie avec presque tout."],
+    ["Bruit de la mer", "Le ressac va et vient lentement. Beaucoup calent leur respiration sur son rythme."],
+    ["Chant des oiseaux", "L’aube en forêt, pleine de vie. Parfait le matin, moins pour la nuit."]
+   ],
+   "p2": [
+    "La forêt, la rivière et le feu de bois complètent la palette. Le rossignol, lui, chante la nuit sur fond de grenouilles.",
+    "Pour le bruit des vagues et la musique du soir, va voir aussi nos [sons pour dormir](/fr/sons-pour-dormir.html)."
+   ]
+  },
+  {
+   "id": "dormir-mediter",
+   "h2": "Des sons relaxants pour dormir ou méditer",
+   "toc": "Dormir et méditer",
+   "p": [
+    "Le soir, choisis un son doux et régulier : la pluie, le bruit rose ou le rossignol. Règle une minuterie de 30 ou 60 minutes : le son s’éteint en fondu et la nuit reste calme.",
+    "Garde un volume bas. Le son doit couvrir les bruits de la maison, pas les dominer."
+   ],
+   "p2": [
+    "Pour méditer, les bols de cristal, le monocorde et l’Aum tiennent une note longue où poser ton attention. Les nappes à 432 Hz et 528 Hz ont leurs adeptes, mais aucune étude solide ne leur prête d’effet particulier : choisis-les si leur couleur te plaît.",
+    "Tu préfères une durée précise et un gong ? Lance notre [minuteur en ligne](/fr/outils/minuteur-en-ligne.html) : il propose aussi la pluie, l’océan ou les bols. Pour t’endormir avec une voix, essaie une [méditation pour dormir](/fr/blog/meditation-pour-dormir.html)."
+   ],
+   "essayer": "Écouter « Cocon pour dormir »",
+   "essayer_v": "cocon"
+  },
+  {
+   "id": "credits",
+   "h2": "Crédits des sons",
+   "toc": "Crédits"
+  }
+ ],
+ "app": {
+  "h2": "Dans l’app : tes sons d’ambiance, même écran verrouillé",
+  "toc": "Dans l’app",
+  "t": "Tes sons continuent dans l’app MeditaDream",
+  "bandeau": "Des dizaines de sons d’ambiance, une minuterie en fondu et {meds} méditations guidées. Gratuite, sans publicité ni compte.",
+  "p": [
+   "Dans l’application MeditaDream, des dizaines de sons d’ambiance tournent en boucle, même quand l’écran est verrouillé. Choisis un son et une durée : il s’éteint en fondu à la fin.",
+   "Sous chaque méditation guidée, tu peux aussi glisser le son d’ambiance de ton choix.",
+   "Envie d’écouter la nature avec une voix pour te guider ? Ces séances sont faites pour ça."
+  ],
+  "seances": ["tradi05", "corps05", "lieux04", "visual04", "corpsc03"],
+  "pourquoi": {
+   "tradi05": "Le bain de forêt japonais, guidé par les sons.",
+   "corps05": "Le bruit de l’eau qui coule le long du corps.",
+   "lieux04": "Face à l’océan et au vent, rester stable.",
+   "visual04": "Suivre un bol chantant, rien qu’à l’oreille.",
+   "corpsc03": "Glisser vers le sommeil, sans réveil à la fin."
+  }
+ },
+ "liens": [
+  "/fr/sons-pour-dormir.html",
+  "/fr/outils/minuteur-en-ligne.html",
+  "/fr/outils/chronometre-en-ligne.html",
+  "/fr/objectifs/concentration-et-creativite.html",
+  "/fr/objectifs/mieux-dormir.html",
+  "/fr/blog/meditation-pour-dormir.html",
+  "/fr/exercice-de-respiration-coherence-cardiaque.html"
+ ],
+ "faq": [
+  ["Ces sons relaxants sont-ils gratuits ?", "Oui, entièrement. Pas d’inscription, pas de publicité et rien à installer. Ton mélange reste sur ton appareil."],
+  ["Quelle différence entre bruit blanc et bruit rose ?", "Le bruit blanc donne la même force à toutes les fréquences : il sonne clair, un peu aigu. Le bruit rose baisse dans les aigus : il paraît plus doux, proche d’une pluie régulière."],
+  ["Le bruit brun aide-t-il à se concentrer ?", "Beaucoup de gens le trouvent plus agréable que le bruit blanc pour travailler, car il est plus grave. Cela reste personnel : essaie-le sur une vraie tâche et compare avec le silence."],
+  ["Le son continue-t-il écran verrouillé ?", "Sur ordinateur, oui, tant que l’ordinateur ne se met pas en veille. Sur téléphone, beaucoup de navigateurs coupent le son quand l’écran se verrouille. L’app MeditaDream, elle, continue de jouer."],
+  ["Comment partager mon mélange ?", "Touche Partager : un lien est créé avec tes sons et leurs volumes. La personne qui l’ouvre n’a plus qu’à toucher lecture."],
+  ["Peut-on écouter du bruit blanc toute la nuit ?", "Si tu le fais, garde un volume bas et pose l’appareil loin de ton oreiller. La minuterie peut aussi arrêter le son en douceur une fois que tu dors."]
+ ],
+ "outil": {
+  "aria": "Mélangeur de sons relaxants",
+  "console_k": "Ton ambiance",
+  "ecouter": "Écouter",
+  "pauser": "Pause",
+  "maitre": "Volume général",
+  "minuterie": "Arrêt automatique",
+  "minuteries": {"0": "Sans fin", "15": "15 min", "30": "30 min", "60": "60 min", "90": "90 min"},
+  "partager": "Partager",
+  "raz": "Tout éteindre",
+  "relancer": "Relancer",
+  "fermer": "Fermer",
+  "melanges_t": "Ambiances toutes prêtes",
+  "melanges": {
+   "pluie-foret": "Pluie sur la forêt",
+   "feu-etoiles": "Feu de camp sous les étoiles",
+   "concentration": "Concentration : bruit brun",
+   "grand-large": "Grand large",
+   "aube": "L’aube en forêt",
+   "nuit-ete": "Nuit d’été au bord de l’eau",
+   "temple": "Temple intérieur",
+   "cocon": "Cocon pour dormir"
+  },
+  "groupes": {"bruits": "Bruits colorés", "nature": "Nature", "vibrations": "Bols et vibrations"},
+  "noms": {
+   "blanc": "Bruit blanc", "rose": "Bruit rose", "brun": "Bruit brun",
+   "pluie": "Pluie", "ocean": "Océan", "riviere": "Rivière", "foret": "Forêt", "oiseaux": "Oiseaux", "nuit": "Rossignol", "feu": "Feu de bois",
+   "bols": "Bols de cristal", "carillons": "Carillons", "monocorde": "Monocorde", "aum": "Aum", "f432": "Nappe 432 Hz", "f528": "Nappe 528 Hz"
+  },
+  "vol_de": "Volume : {s}",
+  "k_espace": "Espace",
+  "k_play": "lecture ou pause",
+  "prive": "Ton mélange reste sur cet appareil : rien n’est envoyé.",
+  "credits_l": "Crédits des sons",
+  "st_vide": "Touche un son pour commencer",
+  "st_pret": "{n} sons prêts",
+  "st_pret1": "1 son prêt",
+  "st_joue": "{n} sons en cours",
+  "st_joue1": "1 son en cours",
+  "st_pause": "En pause",
+  "st_partage": "Un mélange t’attend : touche lecture",
+  "arret_dans": "Arrêt dans {t}",
+  "fondu": "Le son s’éteint doucement",
+  "allume": "Son allumé : {s}",
+  "eteint": "Son éteint : {s}",
+  "erreur": "Ce son ne se charge pas. Vérifie ta connexion.",
+  "partage_t": "Mon mélange de sons relaxants : {liste}.",
+  "fin_k": "Minuterie terminée",
+  "fin_t": "Le son s’est éteint en douceur.",
+  "pause_k": "Belle pause",
+  "pause_t": "Tu viens de t’offrir un vrai moment de calme.",
+  "ecoute_de": "Temps d’écoute : {t}",
+  "dire_melange": "Ambiance « {m} »",
+  "duree_m": "{m} min",
+  "duree_h": "{h} h",
+  "duree_hm": "{h} h {m}",
+  "fin_seances": "Pour prolonger ce calme, une méditation guidée :",
+  "fin_pq": {
+   "visual04": "Suivre un bol chantant, rien qu’à l’oreille.",
+   "tradi05": "Le bain de forêt japonais, en 6 minutes.",
+   "corpsc03": "Pour glisser vers le sommeil."
+  },
+  "fin_app": "Dans l’app MeditaDream, des dizaines de sons d’ambiance tournent en boucle, même écran verrouillé. Choisis un son et une durée : il s’éteint en fondu à la fin. Gratuite, sans publicité ni compte.",
+  "cred_p": "Les sons de la nature et les bols viennent de Freesound, publiés sous licence libre par leurs auteurs. Merci à eux. Chaque son a été mis en boucle et son niveau harmonisé.",
+  "cred_ti": "« {t} »",
+  "cred_par": "par",
+  "cred_by": "licence CC BY 4.0",
+  "cred_modif": "Extrait mis en boucle, niveau harmonisé.",
+  "cred_cc0_t": "Domaine public (CC0)",
+  "cred_cc0": "licence CC0 1.0",
+  "cred_ed_t": "Nappes 432 Hz et 528 Hz",
+  "cred_ed": "Créées par Edouard Richemond pour MeditaDream.",
+  "cred_br_t": "Bruits blanc, rose et brun",
+  "cred_br": "Fabriqués en direct par ton navigateur, sans enregistrement."
+ }
+}

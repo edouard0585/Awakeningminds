@@ -1,0 +1,591 @@
+{
+  "slug": "meteo-des-emotions",
+  "mots": {
+    "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « roue des émotions » appartient à /fr/gestion-des-emotions.html : la page y renvoie sans la viser. Intention : faire le point sur son humeur et repartir avec des gestes.",
+    "principal": {
+      "mot": "météo des émotions",
+      "volume": 880
+    },
+    "second": {
+      "mot": "humeur du jour",
+      "volume": 880
+    },
+    "autres": [
+      {
+        "mot": "thermomètre des émotions",
+        "volume": 1300
+      },
+      {
+        "mot": "météo intérieure",
+        "volume": 480
+      },
+      {
+        "mot": "comment je me sens",
+        "volume": 210
+      },
+      {
+        "mot": "baromètre des émotions",
+        "volume": 210
+      },
+      {
+        "mot": "identifier ses émotions",
+        "volume": 50
+      },
+      {
+        "mot": "émotion du jour",
+        "volume": 30
+      },
+      {
+        "mot": "nommer ses émotions",
+        "volume": 20
+      }
+    ]
+  },
+  "seo": "Météo des émotions : ton humeur du jour en 4 questions",
+  "desc": "Météo des émotions gratuite : choisis ton ciel et nomme ton humeur du jour. Reçois trois gestes pour maintenant, aujourd’hui et ce soir. En français.",
+  "h1": "Météo des émotions : quel temps fait-il en toi ?",
+  "image_sujet": "Météo des émotions",
+  "legende": "Mettre un mot sur ce que tu ressens, c’est déjà t’en approcher.",
+  "fil": "Météo des émotions",
+  "court": "Météo des émotions",
+  "carte": "Ton ciel intérieur du jour, puis trois gestes adaptés.",
+  "lead": "Soleil, pluie ou brouillard ? Choisis le ciel qui te ressemble, puis le mot juste. Cette météo des émotions transforme ton **humeur du jour** en trois gestes simples : maintenant, aujourd’hui et ce soir.",
+  "outil": {
+    "aria": "Météo des émotions",
+    "retour": "Revenir à l’étape précédente",
+    "etape": "Étape {n} sur {t}",
+    "q_ciel": "Quel temps fait-il en toi ?",
+    "q_ciel_aide": "Ne réfléchis pas trop. Choisis le ciel qui te ressemble à cet instant.",
+    "ciels": {
+      "soleil": [
+        "Soleil",
+        "De la lumière et de l’élan",
+        "soleil"
+      ],
+      "eclaircies": [
+        "Éclaircies",
+        "Ça s’ouvre peu à peu",
+        "éclaircies"
+      ],
+      "arcenciel": [
+        "Arc-en-ciel",
+        "Du beau après la pluie",
+        "arc-en-ciel"
+      ],
+      "nuages": [
+        "Nuages",
+        "Un peu gris, sans plus",
+        "nuages"
+      ],
+      "brouillard": [
+        "Brouillard",
+        "Tout est flou",
+        "brouillard"
+      ],
+      "pluie": [
+        "Pluie",
+        "Le cœur un peu lourd",
+        "pluie"
+      ],
+      "orage": [
+        "Orage",
+        "Ça gronde fort",
+        "orage"
+      ],
+      "vent": [
+        "Grand vent",
+        "Ça bouge dans tous les sens",
+        "grand vent"
+      ]
+    },
+    "emos": {
+      "joie": "joie",
+      "serenite": "sérénité",
+      "gratitude": "gratitude",
+      "enthousiasme": "enthousiasme",
+      "fierte": "fierté",
+      "tendresse": "tendresse",
+      "soulagement": "soulagement",
+      "espoir": "espoir",
+      "curiosite": "curiosité",
+      "emerveillement": "émerveillement",
+      "fatigue": "fatigue",
+      "ennui": "ennui",
+      "nostalgie": "nostalgie",
+      "doute": "doute",
+      "confusion": "confusion",
+      "vide": "vide",
+      "decouragement": "découragement",
+      "tristesse": "tristesse",
+      "chagrin": "chagrin",
+      "deception": "déception",
+      "solitude": "solitude",
+      "culpabilite": "culpabilité",
+      "inquietude": "inquiétude",
+      "stress": "stress",
+      "tropplein": "trop-plein",
+      "angoisse": "angoisse",
+      "peur": "peur",
+      "colere": "colère",
+      "frustration": "frustration",
+      "agitation": "agitation"
+    },
+    "besoins": {
+      "calmer": [
+        "Te calmer",
+        "Faire redescendre la pression"
+      ],
+      "comprendre": [
+        "Comprendre",
+        "Voir plus clair en toi"
+      ],
+      "reconforter": [
+        "Te réconforter",
+        "Un peu de douceur"
+      ],
+      "energie": [
+        "Retrouver de l’énergie",
+        "Relancer le corps et l’envie"
+      ],
+      "savourer": [
+        "Savourer",
+        "Faire durer ce qui va bien"
+      ]
+    },
+    "q_mot": "Quel mot va avec ce ciel ?",
+    "q_mot_aide": "Les mots les plus proches de ton ciel viennent en premier. Prends celui qui sonne juste.",
+    "autres_mots": "Voir d’autres mots",
+    "moins_mots": "Moins de mots",
+    "continuer": "Continuer",
+    "q_force": "Avec quelle force ?",
+    "q_force_aide": "Fais glisser le curseur. Le ciel change avec toi.",
+    "force_min": "à peine",
+    "force_max": "très fort",
+    "forces": [
+      "légère",
+      "douce",
+      "présente",
+      "forte",
+      "très forte"
+    ],
+    "force_v": "{n} sur 10, intensité {mot}",
+    "q_besoin": "De quoi as-tu besoin ?",
+    "q_besoin_aide": "Choisis ce qui te ferait du bien maintenant. Ton programme part de là.",
+    "voir": "Voir mon programme",
+    "res_aria": "Ta météo intérieure et ton programme",
+    "partager": "Partager ma météo",
+    "refaire": "Refaire ma météo",
+    "app_fin": "Dans l’app, tu peux demander chaque jour à l’Oracle « Comment te sens-tu ? ». Il te répond avec trois méditations. Gratuite, sans compte.",
+    "res_k": "Ta météo intérieure · {date}",
+    "res_force": "Intensité {mot}, {n} sur 10",
+    "oracle_cite": "Ce que te dirait l’Oracle de l’app MeditaDream",
+    "lourd": "Quand une émotion pèse autant, en parler aide souvent. Une personne de confiance peut t’écouter, aujourd’hui même.",
+    "lourd2": "Ce que tu ressens est fort. Ne le garde pas pour toi : appelle une personne proche ou un professionnel de l’écoute dès aujourd’hui.",
+    "prog_t": "Ton programme en trois temps",
+    "p_now": "Maintenant",
+    "p_now_d": "1 à 3 minutes",
+    "p_day": "Aujourd’hui",
+    "p_day_d": "un geste simple",
+    "p_eve": "Ce soir",
+    "p_eve_d": "dans l’app",
+    "p_eve_t": "Une méditation guidée, au calme",
+    "p_eve_p": "Trois séances choisies pour ce mot : {emo}. Elles t’attendent dans l’app MeditaDream, gratuite et en français.",
+    "souffle_b": "Respirer une minute ici",
+    "souffle_stop": "Arrêter",
+    "inspire": "Inspire",
+    "expire": "Expire",
+    "souffle_fin": "C’est fait. Une minute rien que pour toi.",
+    "souffle_encore": "Encore une minute",
+    "semaine_t": "Ta semaine",
+    "semaine_0": "Rien de noté cette semaine",
+    "semaine_1": "1 jour noté cette semaine",
+    "semaine_n": "{n} jours notés cette semaine",
+    "semaine_aide": "Ta semaine reste dans ce navigateur. Rien n’est envoyé.",
+    "effacer": "Effacer",
+    "effacer_ok": "Oui, tout effacer",
+    "efface": "Ta semaine est effacée.",
+    "jour_ciel": "{jour} : {ciel}",
+    "deja": "Aujourd’hui, tu as noté : {ciel}.",
+    "revoir": "Revoir mon programme",
+    "partage": "Ma météo intérieure du jour : {ciel}.",
+    "dire_res": "Ton programme est prêt.",
+    "ouvrir": "Ouvrir",
+    "vide_j": "pas de météo notée",
+    "messages": {
+      "joie": "Quelle belle énergie. Ancrons-la, pour qu’elle t’accompagne longtemps.",
+      "serenite": "Ce calme est précieux. Prends le temps de le sentir, il se cultive.",
+      "gratitude": "La gratitude grandit quand on la rend précise. Allons-y.",
+      "enthousiasme": "Cet élan est une belle force. Donne-lui une direction, il te portera loin.",
+      "fierte": "Ce que tu as accompli mérite d’être savouré. Laisse cette fierté se poser en toi.",
+      "tendresse": "La tendresse est une force douce. Garde-en un peu pour toi aussi.",
+      "soulagement": "Quelque chose se dénoue. Respire, et laisse ce soulagement descendre dans tout le corps.",
+      "espoir": "L’espoir ouvre une porte. Un tout petit pas suffit pour la franchir aujourd’hui.",
+      "curiosite": "Ta curiosité est bien vivante. Suis-la, elle mène souvent vers de belles découvertes.",
+      "emerveillement": "L’émerveillement ouvre grand les yeux. Reste un moment avec ce qui t’émerveille.",
+      "fatigue": "Ton corps demande une pause. Voici de quoi recharger doucement.",
+      "ennui": "L’ennui cache souvent une envie. Écoute-le un instant, il a peut-être une idée.",
+      "nostalgie": "Les souvenirs ont leur chaleur. Allons les retrouver, en douceur.",
+      "doute": "Tu vaux plus que ce que ta petite voix raconte. Regardons ce qui est vrai.",
+      "confusion": "Quand tout se mélange, changer d’angle éclaire souvent. Essayons.",
+      "vide": "Le vide peut devenir un espace. Allons voir ce qu’il contient.",
+      "decouragement": "Pas besoin de tout porter aujourd’hui. Retrouvons juste le premier pas.",
+      "tristesse": "Tu as le droit de te sentir ainsi. Accueillons ce qui est là, avec douceur.",
+      "chagrin": "Ce qui fait mal mérite d’être entendu. Accueillons-le, doucement.",
+      "deception": "La déception pèse. Revenons à ce qui est vrai, ici, maintenant.",
+      "solitude": "Même sans personne à tes côtés, un lien reste possible, en toi et autour de toi.",
+      "culpabilite": "Une erreur ne dit pas qui tu es. On peut réparer sans s’accabler.",
+      "inquietude": "L’inquiétude vit souvent dans demain. Revenons à aujourd’hui, à ce souffle-ci.",
+      "stress": "Je sens que tout se bouscule. Ralentissons ensemble, maintenant.",
+      "tropplein": "Tout déborde un peu. Posons une chose à la fois, en commençant par ton souffle.",
+      "angoisse": "Revenons ici et maintenant : ce que tu vois, le sol, ta respiration.",
+      "peur": "La peur protège, parfois trop. Montrons-lui qu’elle peut se reposer.",
+      "colere": "Cette énergie peut redescendre sans que tu la retiennes. Commençons par là.",
+      "frustration": "Quelque chose bloque, et c’est usant. Relâchons d’abord le corps, la suite viendra.",
+      "agitation": "Tout bouge vite en toi. Trouvons un point fixe, puis laissons le reste passer."
+    },
+    "maintenant": {
+      "respiration": {
+        "t": "Respirer en cohérence cardiaque",
+        "p": "Commence par une minute ici. Puis suis le cercle de l’exercice complet pendant trois minutes.",
+        "b": "Ouvrir l’exercice de respiration"
+      },
+      "jacobson": {
+        "t": "Relâcher les muscles un à un",
+        "p": "Les tensions se logent souvent dans les épaules et la mâchoire. Contracte puis relâche chaque zone, comme un grand soupir du corps.",
+        "b": "Ouvrir la relaxation musculaire"
+      },
+      "sphere": {
+        "t": "Respirer avec la sphère",
+        "p": "Inspire quand la sphère grandit, expire quand elle se vide. Deux ou trois minutes suffisent pour relancer ton souffle.",
+        "b": "Ouvrir la sphère de respiration"
+      },
+      "bodyscan": {
+        "t": "Parcourir ton corps",
+        "p": "Une émotion laisse souvent une trace dans le corps. Le body scan guidé t’aide à la repérer, sans rien forcer.",
+        "b": "Ouvrir le body scan guidé"
+      },
+      "sons": {
+        "t": "Un son doux pour te poser",
+        "p": "La pluie ou le feu de bois, par exemple. Choisis un son qui te plaît, puis ferme les yeux trois minutes.",
+        "b": "Ouvrir les sons relaxants"
+      },
+      "minuteur": {
+        "t": "Trois minutes pour savourer",
+        "p": "Lance le minuteur et ferme les yeux. Laisse ce bon moment s’installer dans tout le corps.",
+        "b": "Ouvrir le minuteur de 3 minutes"
+      }
+    },
+    "souffle_aide": {
+      "calmer": "Inspire 4 secondes, expire 6. Une expiration plus longue invite le corps à ralentir.",
+      "comprendre": "Inspire 5 secondes, expire 5. Observe simplement où l’émotion se loge.",
+      "reconforter": "Inspire 4 secondes, expire 6. Pose une main sur ta poitrine si tu en as envie.",
+      "energie": "Inspire 3 secondes, expire 3, un peu plus vite. Redresse doucement le dos.",
+      "savourer": "Inspire 5 secondes, expire 5. Laisse ce bon moment grandir à chaque souffle."
+    },
+    "conseils": {
+      "blessures": {
+        "t": "Apaiser une vieille blessure",
+        "c": [
+          "Une vieille blessure s’apaise par petites touches, jamais d’un coup. Quand elle se réveille, parle-toi comme à quelqu’un de cher : « Je comprends que ça fasse encore mal. » Ce ton doux, répété, change peu à peu la mémoire de la blessure.",
+          "Pardonner ne veut pas dire oublier ni excuser. C’est décider que le passé ne gouvernera plus ta journée. Écris une lettre que tu n’enverras pas, puis note ce que tu ressens après : souvent, quelque chose s’est desserré."
+        ]
+      },
+      "calme": {
+        "t": "Ton calme intérieur",
+        "c": [
+          "Le calme se cultive surtout quand tout va bien, pour être là quand ça secoue. Garde chaque jour une minute de silence, au même moment, même sans en avoir besoin. C’est cette minute qui te portera les jours agités.",
+          "Ton souffle est la porte la plus proche vers le calme. Plusieurs fois par jour, allonge simplement l’expiration, comme un long soupir silencieux. Le corps comprend vite qu’il peut ralentir."
+        ]
+      },
+      "colere": {
+        "t": "Ce que dit ta colère",
+        "c": [
+          "La colère signale souvent une limite qui a été franchie. Quand elle monte, attends trois respirations avant de répondre, puis demande-toi ce qui a été touché. Tu pourras alors le dire calmement, sans perdre ce qu’elle t’apprend.",
+          "La colère est une énergie : elle a besoin de sortir par le corps. Marche vite dix minutes, ou serre puis relâche les poings plusieurs fois. Une fois le corps apaisé, les mots justes viennent plus facilement."
+        ]
+      },
+      "culpabilite": {
+        "t": "Alléger la culpabilité",
+        "c": [
+          "Une erreur ne dit pas qui tu es. Demande-toi ce qui peut se réparer, puis fais un seul geste dans ce sens. Le reste peut attendre.",
+          "Parle-toi comme à une personne que tu aimes. Elle aussi s’est trompée un jour, et tu lui as pardonné. Tu mérites la même douceur."
+        ]
+      },
+      "estime": {
+        "t": "Ta confiance en toi",
+        "c": [
+          "La confiance se construit avec des preuves, pas avec des pensées positives. Chaque soir, note une chose que tu as faite, même petite : un appel passé ou un « non » dit. Au bout d’un mois, cette liste devient ta meilleure réponse au doute.",
+          "Se comparer aux autres, c’est mesurer ses coulisses à leur vitrine. Compare-toi plutôt à toi il y a trois mois : qu’est-ce qui est plus facile aujourd’hui ? C’est là que se voit ton vrai chemin."
+        ]
+      },
+      "fatigue": {
+        "t": "Retrouver de l’élan",
+        "c": [
+          "La fatigue est un message, pas un échec. Cette semaine, repère le moment de la journée où elle tombe, puis offre-toi là cinq minutes d’arrêt complet. Recharger un peu chaque jour vaut mieux que tout rattraper le week-end.",
+          "Quand l’énergie baisse, le corps a souvent besoin de bouger un peu plus que de dormir. Lève-toi, étire les bras vers le ciel et respire trois fois en grand. Remarque ensuite si ta tête est plus claire."
+        ]
+      },
+      "gratitude": {
+        "t": "Ta gratitude",
+        "c": [
+          "La gratitude agit surtout quand elle est précise. Au lieu de « merci pour ma famille », note un moment exact : un rire au dîner, une main sur ton épaule. Savoure-le vingt secondes, c’est ce temps qui le fait rester.",
+          "Pense aussi à te remercier toi-même. Ce soir, note une chose que tu as bien faite aujourd’hui, et pourquoi elle compte. Cette gratitude envers soi nourrit la confiance plus sûrement que n’importe quel compliment."
+        ]
+      },
+      "joie": {
+        "t": "Faire durer la joie",
+        "c": [
+          "Les bons moments passent vite si on ne s’y arrête pas. Quand tu te sens bien, arrête-toi dix secondes et remarque où cela se loge dans ton corps. Ce repère t’aidera à retrouver ce ressenti les jours plus gris.",
+          "La joie grandit quand elle se partage. Raconte aujourd’hui une bonne nouvelle, même petite, à quelqu’un. Tu la revivras en la racontant, et l’autre en recevra un peu."
+        ]
+      },
+      "motivation": {
+        "t": "Garder l’élan",
+        "c": [
+          "La motivation vient souvent après l’action, pas avant. Fixe-toi une version si petite qu’elle est impossible à refuser : deux minutes, pas plus. Une fois lancée, l’action continue souvent d’elle-même.",
+          "On remet souvent à plus tard ce qui paraît trop grand. Découpe ta tâche en un premier pas si clair qu’il tient en une phrase, et fais-le aujourd’hui. Chaque pas fait rend le suivant plus léger."
+        ]
+      },
+      "nature": {
+        "t": "Le lien à la nature",
+        "c": [
+          "La nature apaise plus vite qu’on ne le croit : quelques minutes suffisent. Cette semaine, sors au moins une fois sans téléphone et regarde un arbre, le ciel ou l’eau pendant cinq minutes. Remarque ce qui se pose en toi.",
+          "Ce que tu ressens dans un paysage imaginé peut te suivre dans la vraie vie. Quand tu es dehors, retrouve une sensation de tes voyages intérieurs : le vent, la lumière ou l’odeur de la terre. Le monde intérieur et le monde réel se répondent."
+        ]
+      },
+      "pensees": {
+        "t": "Quand les pensées tournent",
+        "c": [
+          "Une pensée qui tourne cherche à être entendue, pas combattue. Quand elle revient, nomme-la d’un mot comme « souci » ou « projet ». Puis reviens à ce que tu fais. Avec le temps, elle revient moins fort et tu la quittes plus vite.",
+          "Les pensées tournent plus fort le soir, quand rien d’autre ne les occupe. Avant de te coucher, vide ta tête sur un carnet pendant cinq minutes, sans trier. Ce qui est écrit n’a plus besoin d’être retenu."
+        ]
+      },
+      "peur": {
+        "t": "Apprivoiser la peur",
+        "c": [
+          "La peur de l’avenir vit dans des scénarios qui n’existent pas encore. Quand elle vient, ramène-toi ici : cinq choses que tu vois, trois que tu entends et une que tu touches. Le présent est presque toujours plus sûr que ce que l’esprit imagine.",
+          "La peur grandit dans le flou et rétrécit à la lumière. Écris ta crainte en une phrase, puis ce que tu ferais si elle arrivait vraiment. Voir un plan, même petit, rend souvent à l’esprit son calme."
+        ]
+      },
+      "relations": {
+        "t": "Tes liens",
+        "c": [
+          "Les liens se nourrissent d’attention plus que de grands gestes. Aujourd’hui, écoute quelqu’un jusqu’au bout, sans préparer ta réponse. Remarque ce que cela change dans l’échange, et en toi.",
+          "La patience avec ceux qu’on aime commence par la patience avec soi. Quand l’agacement monte, respire une fois avant de parler et pense à ce que tu apprécies chez l’autre. Ce petit écart suffit souvent à changer le ton."
+        ]
+      },
+      "solitude": {
+        "t": "Retisser du lien",
+        "c": [
+          "Le sentiment d’isolement diminue souvent avec un petit pas, pas avec un grand. Aujourd’hui, envoie un message simple à une personne qui compte pour toi, sans attendre de réponse. Le lien se retisse fil par fil.",
+          "Être bien avec soi rend les liens plus faciles. Prends un moment pour toi comme tu le ferais avec quelqu’un que tu aimes : une promenade, un thé, du silence. Plus tu te tiens compagnie, moins le vide pèse."
+        ]
+      },
+      "stress": {
+        "t": "Desserrer le stress",
+        "c": [
+          "Le stress ne disparaît pas d’un coup : il se desserre par petits moments répétés. Trois fois par jour, arrête-toi pour trois respirations lentes, l’expiration plus longue que l’inspiration. Le signe que ça avance : tu remarques la tension plus tôt, avant qu’elle ne monte.",
+          "Ce qui pèse le plus, c’est souvent de tout porter en même temps. Ce soir, écris les trois choses qui te pèsent, puis choisis-en une seule pour demain. L’esprit lâche plus facilement ce qui est posé quelque part."
+        ]
+      },
+      "tristesse": {
+        "t": "Traverser la tristesse",
+        "c": [
+          "La tristesse passe mieux quand on lui fait une place, au lieu de la fuir. Accorde-lui dix minutes : assieds-toi, pose une main sur ta poitrine et laisse-la être là. Souvent, elle s’allège d’elle-même une fois accueillie.",
+          "Dans les jours gris, un seul petit plaisir compte plus qu’un grand projet. Note chaque soir une chose douce de la journée, même minuscule. Relues dans une semaine, ces lignes montrent que la lumière n’a jamais tout à fait disparu."
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "definition",
+      "h2": "C’est quoi, une météo des émotions ?",
+      "toc": "Définition",
+      "def": "Une **météo des émotions** décrit ce que tu ressens avec une image de ciel : soleil, pluie ou orage. L’image vient d’abord, le mot juste ensuite.",
+      "p": [
+        "On l’utilise souvent avec les enfants, à l’école ou à la maison. Elle marche aussi très bien pour les adultes, en une minute.",
+        "Ici, ton ciel mène à un mot puis à une intensité. Vient ensuite un petit programme pour prendre soin de ce moment."
+      ]
+    },
+    {
+      "id": "mode-d-emploi",
+      "h2": "Comment faire ta météo intérieure ?",
+      "toc": "Mode d’emploi",
+      "howto": true,
+      "steps": [
+        [
+          "Choisis ton ciel",
+          "Soleil, nuages ou orage : prends l’image qui te ressemble, sans trop réfléchir."
+        ],
+        [
+          "Trouve le mot juste",
+          "Les mots proches de ton ciel viennent en premier. D’autres mots attendent juste en dessous."
+        ],
+        [
+          "Règle l’intensité",
+          "Le curseur sert de thermomètre des émotions, de 1 à 10. Le ciel se charge ou s’illumine avec toi."
+        ],
+        [
+          "Dis ce dont tu as besoin",
+          "Te calmer, comprendre ou te réconforter ? Ton programme en trois temps part de là."
+        ]
+      ],
+      "p2": [
+        "Tout se fait en moins d’une minute. Tes réponses restent dans ce navigateur et rien n’est envoyé."
+      ]
+    },
+    {
+      "id": "pourquoi-nommer",
+      "h2": "Pourquoi nommer ton humeur du jour ?",
+      "toc": "Pourquoi nommer",
+      "p": [
+        "Mettre un mot sur une émotion aide souvent à prendre un peu de recul. En 2007, une équipe de l’université de Californie à Los Angeles l’a observé en imagerie cérébrale.",
+        "Nommer un sentiment y atténuait l’activité de l’amygdale, une zone du cerveau qui réagit vite aux émotions. Le mot crée une petite distance.",
+        "Le ciel aide à trouver ce mot. Dire « brouillard » est plus facile que d’expliquer tout ce qui se mélange en toi.",
+        "Pour explorer les grandes familles d’émotions, la [roue des émotions](/fr/gestion-des-emotions.html) est un bon point de départ."
+      ]
+    },
+    {
+      "id": "les-ciels",
+      "h2": "Ce que peut dire chaque ciel",
+      "toc": "Les huit ciels",
+      "p": [
+        "Chaque ciel ouvre sur des mots différents. Ce ne sont que des pistes : c’est toi qui sais ce qui se passe en toi."
+      ],
+      "cards": [
+        [
+          "Soleil",
+          "Joie, gratitude ou fierté. Un bon moment à faire durer."
+        ],
+        [
+          "Éclaircies",
+          "Soulagement ou espoir. Quelque chose se dégage."
+        ],
+        [
+          "Arc-en-ciel",
+          "De l’émerveillement, souvent après un moment difficile."
+        ],
+        [
+          "Nuages",
+          "Fatigue, ennui ou doute. Rien de grave, juste un peu gris."
+        ],
+        [
+          "Brouillard",
+          "Confusion ou sensation de vide. Difficile de voir loin."
+        ],
+        [
+          "Pluie",
+          "Tristesse, chagrin ou solitude. Le cœur pèse un peu."
+        ],
+        [
+          "Orage",
+          "Colère, stress ou peur. L’énergie monte fort."
+        ],
+        [
+          "Grand vent",
+          "Agitation ou inquiétude. Tout bouge en même temps."
+        ]
+      ]
+    },
+    {
+      "id": "programme",
+      "h2": "Ton programme en trois temps",
+      "toc": "Le programme",
+      "p": [
+        "Après ta météo, l’outil te propose trois gestes. Ils sont choisis selon ton mot et ton besoin."
+      ],
+      "ul": [
+        "**Maintenant** : une minute de souffle ici, puis un outil de 1 à 3 minutes. Par exemple l’[exercice de respiration](/fr/exercice-de-respiration-coherence-cardiaque.html) ou le [minuteur en ligne](/fr/outils/minuteur-en-ligne.html).",
+        "**Aujourd’hui** : un geste simple pour ta journée, tiré des conseils de l’Oracle de l’app.",
+        "**Ce soir** : trois méditations guidées de l’app, choisies pour ton émotion."
+      ],
+      "p2": [
+        "Les conseils et les séances viennent de l’[Oracle de MeditaDream](/fr/oracle-meditation.html). Le site te répond comme l’app."
+      ]
+    },
+    {
+      "id": "ta-semaine",
+      "h2": "Suivre ton humeur sur la semaine",
+      "toc": "Ta semaine",
+      "p": [
+        "Chaque météo notée s’ajoute à une petite frise de sept jours. Tu vois ta semaine d’un coup d’œil, comme un bulletin météo.",
+        "Avec le temps, des motifs apparaissent. Un lundi plus gris, un dimanche plus clair, ou l’inverse.",
+        "Ta frise reste dans ce navigateur. Le bouton Effacer la supprime en deux touchers."
+      ],
+      "p2": [
+        "Envie de garder trace des éclaircies ? Un [journal de gratitude](/fr/journal-de-gratitude.html) aide à les remarquer chaque soir."
+      ]
+    },
+    {
+      "id": "en-parler",
+      "h2": "Quand une émotion pèse trop longtemps",
+      "toc": "En parler",
+      "p": [
+        "Cette météo t’aide à faire le point. Elle ne remplace pas une vraie écoute.",
+        "Si un ciel lourd revient jour après jour, parles-en à une personne de confiance. Un professionnel de l’écoute peut aussi t’accompagner.",
+        "Pour un moment d’agitation très fort, cette [séance pour se calmer rapidement](/fr/seances/comment-se-calmer-rapidement.html) aide tout de suite."
+      ]
+    }
+  ],
+  "app": {
+    "h2": "Dans l’app : l’Oracle te demande comment tu te sens",
+    "toc": "Dans l’app",
+    "t": "Chaque jour, l’Oracle de l’app t’écoute",
+    "bandeau": "{meds} méditations guidées en français, cinq journaux et un Oracle qui répond à ton humeur. Gratuite, sans publicité ni compte.",
+    "p": [
+      "Dans l’app MeditaDream, l’Oracle te pose une question simple : « Comment te sens-tu ? ». Tu réponds, il te propose trois méditations.",
+      "Tu peux aussi écrire ce que tu ressens dans l’un des cinq journaux de l’app.",
+      "Voici des séances qui reviennent souvent dans ses réponses."
+    ],
+    "seances": [
+      "croiss01",
+      "4minut04",
+      "croiss03",
+      "corps07",
+      "cons06"
+    ],
+    "pourquoi": {
+      "croiss01": "Accueillir une émotion difficile, sans la fuir.",
+      "4minut04": "Quatre minutes quand tout va trop vite.",
+      "croiss03": "Faire grandir la gratitude, jour après jour.",
+      "corps07": "Sept minutes pour apaiser une montée d’anxiété.",
+      "cons06": "La compassion, pour toi et pour les autres."
+    }
+  },
+  "liens": [
+    "/fr/gestion-des-emotions.html",
+    "/fr/objectifs/gerer-ses-emotions.html",
+    "/fr/oracle-meditation.html",
+    "/fr/blog/emotions-et-vie-interieure.html",
+    "/fr/journal-de-gratitude.html",
+    "/fr/seances/comment-se-calmer-rapidement.html",
+    "/fr/outils/test-de-stress.html"
+  ],
+  "faq": [
+    [
+      "Qu’est-ce que la météo des émotions ?",
+      "C’est une façon simple de dire ce que tu ressens avec une image de ciel. Le soleil pour la joie, la pluie pour la tristesse, l’orage pour la colère. L’image aide à trouver le mot juste."
+    ],
+    [
+      "Cet outil est-il gratuit ?",
+      "Oui, entièrement. Pas d’inscription ni de publicité, et rien à installer. Il marche sur téléphone comme sur ordinateur."
+    ],
+    [
+      "Mes réponses sont-elles enregistrées ?",
+      "Seulement dans ce navigateur, pour afficher ta semaine. Rien n’est envoyé ni partagé. Le bouton Effacer supprime tout."
+    ],
+    [
+      "Peut-on l’utiliser avec des enfants ?",
+      "Oui, les ciels parlent très bien aux enfants. Lis-leur les mots et laisse-les choisir. Le programme, lui, est pensé pour les adultes."
+    ],
+    [
+      "Que faire si un ciel lourd dure plusieurs jours ?",
+      "Parles-en à une personne de confiance ou à un professionnel de l’écoute. Cet outil aide à faire le point, il ne remplace pas une vraie écoute."
+    ],
+    [
+      "Quelle différence avec l’Oracle de l’app ?",
+      "Le principe est le même : un ressenti, puis des méditations choisies pour lui. Dans l’app, l’Oracle t’accompagne chaque jour avec {meds} méditations guidées."
+    ]
+  ]
+}

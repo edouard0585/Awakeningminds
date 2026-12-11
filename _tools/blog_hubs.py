@@ -337,6 +337,11 @@ def render(bb, lang, g, act, by):
         h += f'<section class="hub-plus">{plus["html"]}</section>'
     if faq:
         h += f'<section class="afaq"><h2>{E(FAQ_T[lang])}</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in faq) + '</section>'
+    try:   # 08-12 : panneau « Outils gratuits » (outils choisis d'après le thème, _tools/outils.py)
+        import outils
+        h += outils.panneau(lang, ' '.join([g, H.get('slug', ''), H['h1']]))
+    except Exception:
+        pass
     h += app_pages.practice_links(lang, g) + themes_nav(lang, act, current=g) + '</main>' + bb.footer_html(lang) + '</body></html>'
     return h
 

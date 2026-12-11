@@ -1,0 +1,587 @@
+{
+  "slug": "mood-check-in",
+  "mots": {
+    "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). “emotion wheel” and “feelings wheel” belong to /en/emotional-growth.html: this page links there without targeting them. Intent: a quick check in that ends with small steps.",
+    "principal": {
+      "mot": "mood check in",
+      "volume": 720
+    },
+    "second": {
+      "mot": "how am i feeling",
+      "volume": 480
+    },
+    "autres": [
+      {
+        "mot": "mood meter",
+        "volume": 12100
+      },
+      {
+        "mot": "mood tracker",
+        "volume": 6600
+      },
+      {
+        "mot": "mood checker",
+        "volume": 720
+      },
+      {
+        "mot": "what am i feeling",
+        "volume": 590
+      },
+      {
+        "mot": "how do i feel today",
+        "volume": 210
+      },
+      {
+        "mot": "what emotion am i feeling",
+        "volume": 170
+      }
+    ]
+  },
+  "seo": "Mood check in: how am I feeling today? Free, in 4 steps",
+  "desc": "A free mood check in: pick your inner weather and name how you feel. Get three small steps for now, today and tonight. No ads, no account, no sign-up.",
+  "h1": "Mood check in: what’s the weather like inside you?",
+  "image_sujet": "Mood check in",
+  "legende": "Putting a word on what you feel already brings you closer to it.",
+  "fil": "Mood check in",
+  "court": "Mood check in",
+  "carte": "Your inner weather today, then three gentle steps.",
+  "lead": "Sunny, rainy or foggy? Pick the sky that fits you, then the word that rings true. Wondering **how am I feeling**? This mood check in turns the answer into three small steps: now, today and tonight.",
+  "outil": {
+    "aria": "Mood check in",
+    "retour": "Go back to the previous step",
+    "etape": "Step {n} of {t}",
+    "q_ciel": "What’s the weather like inside you?",
+    "q_ciel_aide": "Don’t overthink it. Pick the sky that feels like you right now.",
+    "ciels": {
+      "soleil": [
+        "Sunny",
+        "Light and momentum",
+        "sunny"
+      ],
+      "eclaircies": [
+        "Clearing up",
+        "Opening up bit by bit",
+        "clearing up"
+      ],
+      "arcenciel": [
+        "Rainbow",
+        "Beauty after the rain",
+        "rainbow"
+      ],
+      "nuages": [
+        "Cloudy",
+        "A bit gray, nothing more",
+        "cloudy"
+      ],
+      "brouillard": [
+        "Foggy",
+        "Everything feels blurry",
+        "foggy"
+      ],
+      "pluie": [
+        "Rainy",
+        "A heavy heart",
+        "rainy"
+      ],
+      "orage": [
+        "Stormy",
+        "Thunder rumbling inside",
+        "stormy"
+      ],
+      "vent": [
+        "Windy",
+        "Pulled in every direction",
+        "windy"
+      ]
+    },
+    "emos": {
+      "joie": "joy",
+      "serenite": "serenity",
+      "gratitude": "gratitude",
+      "enthousiasme": "enthusiasm",
+      "fierte": "pride",
+      "tendresse": "tenderness",
+      "soulagement": "relief",
+      "espoir": "hope",
+      "curiosite": "curiosity",
+      "emerveillement": "wonder",
+      "fatigue": "tiredness",
+      "ennui": "boredom",
+      "nostalgie": "nostalgia",
+      "doute": "self-doubt",
+      "confusion": "confusion",
+      "vide": "emptiness",
+      "decouragement": "discouragement",
+      "tristesse": "sadness",
+      "chagrin": "heartache",
+      "deception": "disappointment",
+      "solitude": "loneliness",
+      "culpabilite": "guilt",
+      "inquietude": "worry",
+      "stress": "stress",
+      "tropplein": "overwhelm",
+      "angoisse": "anxiety",
+      "peur": "fear",
+      "colere": "anger",
+      "frustration": "frustration",
+      "agitation": "restlessness"
+    },
+    "besoins": {
+      "calmer": [
+        "Calm down",
+        "Bring the pressure down"
+      ],
+      "comprendre": [
+        "Understand",
+        "See more clearly inside"
+      ],
+      "reconforter": [
+        "Feel comforted",
+        "A little gentleness"
+      ],
+      "energie": [
+        "Find energy",
+        "Wake up your body and drive"
+      ],
+      "savourer": [
+        "Savor it",
+        "Make the good part last"
+      ]
+    },
+    "q_mot": "Which word goes with this sky?",
+    "q_mot_aide": "Words closest to your sky come first. Pick the one that rings true.",
+    "autres_mots": "Show more words",
+    "moins_mots": "Fewer words",
+    "continuer": "Continue",
+    "q_force": "How strong is it?",
+    "q_force_aide": "Move the slider. The sky changes with you.",
+    "force_min": "barely",
+    "force_max": "very strong",
+    "forces": [
+      "faint",
+      "mild",
+      "clear",
+      "strong",
+      "very strong"
+    ],
+    "force_v": "{n} out of 10, {mot}",
+    "q_besoin": "What do you need?",
+    "q_besoin_aide": "Choose what would help right now. Your plan starts from there.",
+    "voir": "See my plan",
+    "res_aria": "Your inner weather and your plan",
+    "partager": "Share my weather",
+    "refaire": "Check in again",
+    "app_fin": "In the app, you can ask the Oracle “How are you feeling?” any day. It answers with three meditations. Free, no account.",
+    "res_k": "Your inner weather · {date}",
+    "res_force": "Intensity: {mot}, {n} out of 10",
+    "oracle_cite": "What the Oracle in the MeditaDream app would tell you",
+    "lourd": "When a feeling weighs this much, talking about it often helps. Someone you trust can listen, today.",
+    "lourd2": "What you feel is strong. Don’t keep it to yourself: call someone close or someone trained to listen, today.",
+    "prog_t": "Your three-step plan",
+    "p_now": "Now",
+    "p_now_d": "1 to 3 minutes",
+    "p_day": "Today",
+    "p_day_d": "one simple gesture",
+    "p_eve": "Tonight",
+    "p_eve_d": "in the app",
+    "p_eve_t": "A guided meditation, in a quiet moment",
+    "p_eve_p": "Three sessions picked for this word: {emo}. They are waiting in the MeditaDream app, free with no account.",
+    "souffle_b": "Breathe for one minute here",
+    "souffle_stop": "Stop",
+    "inspire": "Breathe in",
+    "expire": "Breathe out",
+    "souffle_fin": "Done. One minute just for you.",
+    "souffle_encore": "One more minute",
+    "semaine_t": "Your week",
+    "semaine_0": "Nothing noted this week",
+    "semaine_1": "1 day noted this week",
+    "semaine_n": "{n} days noted this week",
+    "semaine_aide": "Your week stays in this browser. Nothing is sent.",
+    "effacer": "Clear",
+    "effacer_ok": "Yes, clear it all",
+    "efface": "Your week has been cleared.",
+    "jour_ciel": "{jour}: {ciel}",
+    "deja": "Today, you noted: {ciel}.",
+    "revoir": "See my plan again",
+    "partage": "My inner weather today: {ciel}.",
+    "dire_res": "Your plan is ready.",
+    "ouvrir": "Open",
+    "vide_j": "no weather noted",
+    "messages": {
+      "joie": "What lovely energy. Let’s anchor it so it stays with you.",
+      "serenite": "This calm is precious. Take a moment to feel it, it grows with care.",
+      "gratitude": "Gratitude grows when you make it precise. Let’s go.",
+      "enthousiasme": "This drive is a real strength. Give it a direction and it will carry you far.",
+      "fierte": "What you achieved deserves to be savored. Let this pride settle in.",
+      "tendresse": "Tenderness is a gentle strength. Keep a little of it for yourself too.",
+      "soulagement": "Something is loosening. Breathe, and let this relief spread through your whole body.",
+      "espoir": "Hope opens a door. One tiny step is enough to walk through it today.",
+      "curiosite": "Your curiosity is wide awake. Follow it, it often leads somewhere good.",
+      "emerveillement": "Wonder opens your eyes wide. Stay a moment with what amazes you.",
+      "fatigue": "Your body is asking for a pause. Here is something to recharge gently.",
+      "ennui": "Boredom often hides a wish. Listen to it for a moment, it may have an idea.",
+      "nostalgie": "Memories carry their own warmth. Let’s go and find them, gently.",
+      "doute": "You’re worth more than that little voice says. Let’s look at what’s true.",
+      "confusion": "When everything blurs together, a new angle often brings light. Let’s try.",
+      "vide": "Emptiness can become space. Let’s see what it holds.",
+      "decouragement": "No need to carry everything today. Let’s just find the first step.",
+      "tristesse": "It’s okay to feel this way. Let’s welcome what’s here, gently.",
+      "chagrin": "What hurts deserves to be heard. Let’s welcome it, gently.",
+      "deception": "Disappointment weighs on you. Let’s come back to what’s true, here and now.",
+      "solitude": "Even with no one beside you, connection is still possible, within and around you.",
+      "culpabilite": "A mistake doesn’t define you. You can make amends without crushing yourself.",
+      "inquietude": "Worry lives in tomorrow. Let’s come back to today, to this very breath.",
+      "stress": "I can feel everything rushing. Let’s slow down together, right now.",
+      "tropplein": "Everything is spilling over a little. Let’s set things down one at a time, starting with your breath.",
+      "angoisse": "Let’s come back to here and now: what you see, the ground, your breathing.",
+      "peur": "Fear protects, sometimes too much. Let’s show it that it can rest.",
+      "colere": "This energy can settle without you holding it in. Let’s start there.",
+      "frustration": "Something is stuck, and it’s draining. Let’s release the body first, the rest will follow.",
+      "agitation": "Everything is moving fast inside. Let’s find a still point, then let the rest pass."
+    },
+    "maintenant": {
+      "respiration": {
+        "t": "Coherent breathing",
+        "p": "Start with one minute here. Then follow the circle in the full exercise for three minutes.",
+        "b": "Open the breathing exercise"
+      },
+      "jacobson": {
+        "t": "Release your muscles one by one",
+        "p": "Tension often hides in the shoulders and the jaw. Tense then release each area, like a big sigh for the body.",
+        "b": "Open muscle relaxation"
+      },
+      "sphere": {
+        "t": "Breathe with the bubble",
+        "p": "Breathe in as the bubble grows, breathe out as it empties. Two or three minutes are enough to restart your breath.",
+        "b": "Open the breathing bubble"
+      },
+      "bodyscan": {
+        "t": "Scan through your body",
+        "p": "A feeling often leaves a trace in the body. The guided body scan helps you find it, without forcing anything.",
+        "b": "Open the guided body scan"
+      },
+      "sons": {
+        "t": "A soft sound to settle",
+        "p": "Rain or a crackling fire, for example. Pick a sound you like, then close your eyes for three minutes.",
+        "b": "Open the nature sounds"
+      },
+      "minuteur": {
+        "t": "Three minutes to savor it",
+        "p": "Start the timer and close your eyes. Let this good moment settle into your whole body.",
+        "b": "Open the 3-minute timer"
+      }
+    },
+    "souffle_aide": {
+      "calmer": "Breathe in for 4 seconds, out for 6. A longer out-breath invites the body to slow down.",
+      "comprendre": "Breathe in for 5 seconds, out for 5. Simply notice where the feeling lives.",
+      "reconforter": "Breathe in for 4 seconds, out for 6. Rest a hand on your chest if you like.",
+      "energie": "Breathe in for 3 seconds, out for 3, a little faster. Gently straighten your back.",
+      "savourer": "Breathe in for 5 seconds, out for 5. Let this good moment grow with each breath."
+    },
+    "conseils": {
+      "blessures": {
+        "t": "Soothing an old wound",
+        "c": [
+          "An old wound eases in small touches, never all at once. When it wakes up, speak to yourself as you would to someone dear: “I understand it still hurts.” That gentle tone, repeated, slowly changes how the wound is remembered.",
+          "Forgiving does not mean forgetting or excusing. It means deciding that the past will no longer run your day. Write a letter you will never send, then note how you feel afterwards: often, something has loosened."
+        ]
+      },
+      "calme": {
+        "t": "Your inner calm",
+        "c": [
+          "Calm is best cultivated when all is well, so it is there when things shake. Keep one minute of silence each day at the same time, even when you do not need it. That minute is what will carry you on restless days.",
+          "Your breath is the nearest door to calm. Several times a day, simply lengthen the out-breath, like a long silent sigh. The body quickly understands that it can slow down."
+        ]
+      },
+      "colere": {
+        "t": "What your anger says",
+        "c": [
+          "Anger often signals that a limit has been crossed. When it rises, wait three breaths before answering, then ask yourself what was touched. You can then say it calmly, without losing what it teaches you.",
+          "Anger is energy: it needs to leave through the body. Walk briskly for ten minutes, or clench and release your fists several times. Once the body calms down, the right words come more easily."
+        ]
+      },
+      "culpabilite": {
+        "t": "Easing guilt",
+        "c": [
+          "A mistake does not define you. Ask yourself what can be repaired, then take one single step toward it. The rest can wait.",
+          "Speak to yourself as you would to someone you love. They got things wrong one day too, and you forgave them. You deserve the same kindness."
+        ]
+      },
+      "estime": {
+        "t": "Your self-confidence",
+        "c": [
+          "Confidence is built with evidence, not with positive thoughts. Each evening, note one thing you did, however small: a call made or a “no” said. After a month, that list becomes your best answer to doubt.",
+          "Comparing yourself with others means measuring your backstage against their shop window. Compare yourself with who you were three months ago instead: what is easier today? That is where your real path shows."
+        ]
+      },
+      "fatigue": {
+        "t": "Finding energy again",
+        "c": [
+          "Tiredness is a message, not a failure. This week, notice the time of day when it hits, then give yourself five minutes of complete stop right there. Recharging a little each day beats catching up at the weekend.",
+          "When energy drops, the body often needs a little movement more than sleep. Stand up, stretch your arms to the sky and take three big breaths. Then notice whether your head feels clearer."
+        ]
+      },
+      "gratitude": {
+        "t": "Your gratitude",
+        "c": [
+          "Gratitude works best when it is precise. Instead of “thanks for my family”, note an exact moment: a laugh at dinner, a hand on your shoulder. Savor it for twenty seconds. That time is what makes it stay.",
+          "Remember to thank yourself too. Tonight, note one thing you did well today, and why it matters. Gratitude towards yourself feeds confidence more surely than any compliment."
+        ]
+      },
+      "joie": {
+        "t": "Making joy last",
+        "c": [
+          "Good moments slip away if you do not pause in them. When you feel good, stop for ten seconds and notice where it lives in your body. That marker will help you find the feeling again on grayer days.",
+          "Joy grows when it is shared. Today, tell someone a piece of good news, even a small one. You will live it again as you tell it, and they will receive a little of it."
+        ]
+      },
+      "motivation": {
+        "t": "Keeping momentum",
+        "c": [
+          "Motivation often comes after action, not before. Set yourself a version so small it is impossible to refuse: two minutes, no more. Once started, the action often carries on by itself.",
+          "We often put off what seems too big. Cut your task into a first step so clear it fits in one sentence, and do it today. Each step taken makes the next one lighter."
+        ]
+      },
+      "nature": {
+        "t": "Your bond with nature",
+        "c": [
+          "Nature soothes faster than we think: a few minutes are enough. This week, go out at least once without your phone. Look at a tree, the sky or water for five minutes. Notice what settles inside you.",
+          "What you feel in an imagined landscape can follow you into real life. When you are outside, find a sensation from your inner journeys: wind, light or the smell of earth. The inner world and the real world answer each other."
+        ]
+      },
+      "pensees": {
+        "t": "When thoughts go round",
+        "c": [
+          "A thought that goes round wants to be heard, not fought. When it comes back, name it with one word like “worry” or “plan”. Then return to what you are doing. Over time it returns less strongly, and you leave it sooner.",
+          "Thoughts spin hardest in the evening, when nothing else holds them. Before bed, empty your head into a notebook for five minutes, without sorting. What is written down no longer needs holding on to."
+        ]
+      },
+      "peur": {
+        "t": "Taming fear",
+        "c": [
+          "Fear of the future lives in scenarios that do not exist yet. When it comes, bring yourself back here: five things you see, three you hear and one you touch. The present is almost always safer than what the mind imagines.",
+          "Fear grows in the blur and shrinks in the light. Write your fear in one sentence, then what you would do if it really happened. Seeing a plan, even a small one, often gives the mind back its calm."
+        ]
+      },
+      "relations": {
+        "t": "Your relationships",
+        "c": [
+          "Relationships feed on attention more than grand gestures. Today, listen to someone all the way through, without preparing your reply. Notice what it changes in the exchange, and in you.",
+          "Patience with the people you love starts with patience with yourself. When irritation rises, breathe once before speaking and think of something you appreciate in them. That small gap is often enough to change the tone."
+        ]
+      },
+      "solitude": {
+        "t": "Weaving connection again",
+        "c": [
+          "Feeling isolated often eases with a small step, not a big one. Today, send a simple message to someone who matters to you, expecting no reply. Connection is rewoven thread by thread.",
+          "Being at ease with yourself makes other bonds easier. Take a moment for yourself as you would with someone you love: a walk, a cup of tea, some silence. The better company you keep yourself, the less the emptiness weighs."
+        ]
+      },
+      "stress": {
+        "t": "Loosening stress",
+        "c": [
+          "Stress does not vanish all at once: it loosens through small, repeated moments. Three times a day, stop for three slow breaths, with the out-breath longer than the in-breath. The sign it is working: you notice the tension sooner, before it builds.",
+          "What weighs most is often carrying everything at once. Tonight, write down the three things that weigh on you, then pick just one for tomorrow. The mind lets go more easily of what has been set down somewhere."
+        ]
+      },
+      "tristesse": {
+        "t": "Moving through sadness",
+        "c": [
+          "Sadness passes more easily when you make room for it instead of running from it. Give it ten minutes: sit down, rest a hand on your chest and let it be there. Often it lightens by itself once it is welcomed.",
+          "On gray days, one small pleasure matters more than a big plan. Each evening, note one gentle thing from the day, however tiny. Read again in a week, these lines show that the light never fully went away."
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "what-is-it",
+      "h2": "What is a mood check in?",
+      "toc": "Definition",
+      "def": "A **mood check in** is a short pause to notice how you feel right now. Here you start with an image of the weather, then find the word.",
+      "p": [
+        "Many classrooms use a weather check in to talk about feelings. It works just as well for adults, in under a minute.",
+        "Your sky leads to a word, then to an intensity. Then comes a small plan to care for this moment."
+      ]
+    },
+    {
+      "id": "how-to",
+      "h2": "How to do your mood check in",
+      "toc": "How to",
+      "howto": true,
+      "steps": [
+        [
+          "Pick your sky",
+          "Sun, clouds or a storm: choose the image that feels like you, without overthinking."
+        ],
+        [
+          "Find the right word",
+          "Words that match your sky come first. More words wait just below."
+        ],
+        [
+          "Set the intensity",
+          "Slide from 1 to 10, like a mood meter. The sky grows heavier or brighter with you."
+        ],
+        [
+          "Say what you need",
+          "To calm down, understand or feel comforted? Your three-step plan starts there."
+        ]
+      ],
+      "p2": [
+        "It all takes less than a minute. Your answers stay in this browser and nothing is sent."
+      ]
+    },
+    {
+      "id": "why-name-it",
+      "h2": "Why name how you feel?",
+      "toc": "Why name it",
+      "p": [
+        "Putting a feeling into words often brings a little distance. In 2007, a team at the University of California, Los Angeles observed this with brain imaging.",
+        "Naming a feeling reduced activity in the amygdala, a brain area that reacts quickly to emotions. The word creates a small gap.",
+        "The sky helps you find that word. Saying “foggy” is easier than explaining everything that blurs together inside.",
+        "To explore the big families of feelings, the [emotion wheel](/en/emotional-growth.html) is a good place to start."
+      ]
+    },
+    {
+      "id": "the-skies",
+      "h2": "What each sky can mean",
+      "toc": "The eight skies",
+      "p": [
+        "Each sky opens onto different words. They are only hints: you are the one who knows what is going on inside."
+      ],
+      "cards": [
+        [
+          "Sunny",
+          "Joy, gratitude or pride. A good moment to make last."
+        ],
+        [
+          "Clearing up",
+          "Relief or hope. Something is lifting."
+        ],
+        [
+          "Rainbow",
+          "Wonder, often after a hard moment."
+        ],
+        [
+          "Cloudy",
+          "Tiredness, boredom or self-doubt. Nothing serious, just a bit gray."
+        ],
+        [
+          "Foggy",
+          "Confusion or a sense of emptiness. Hard to see far ahead."
+        ],
+        [
+          "Rainy",
+          "Sadness, heartache or loneliness. The heart feels heavy."
+        ],
+        [
+          "Stormy",
+          "Anger, stress or fear. The energy rises fast."
+        ],
+        [
+          "Windy",
+          "Restlessness or worry. Everything moves at once."
+        ]
+      ]
+    },
+    {
+      "id": "your-plan",
+      "h2": "Your three-step plan",
+      "toc": "The plan",
+      "p": [
+        "After your check in, the tool suggests three small steps. They are chosen from your word and your need."
+      ],
+      "ul": [
+        "**Now**: one minute of breathing right here, then a 1 to 3 minute tool. For example the [guided breathing exercises](/en/guided-breathing-exercises.html) or the [meditation timer](/en/tools/meditation-timer-online.html).",
+        "**Today**: one simple gesture for your day, drawn from the tips of the app’s Oracle.",
+        "**Tonight**: three guided meditations from the app, picked for your feeling."
+      ],
+      "p2": [
+        "The tips and sessions come from the [MeditaDream Oracle](/en/meditation-oracle.html). The site answers you the way the app does."
+      ]
+    },
+    {
+      "id": "your-week",
+      "h2": "Track your mood across the week",
+      "toc": "Your week",
+      "p": [
+        "Each check in adds a small sky to a seven-day strip. It works like a simple mood tracker, readable at a glance.",
+        "Over time, patterns appear. A grayer Monday, a brighter Sunday, or the other way round.",
+        "Your strip stays in this browser. The Clear button deletes it in two taps."
+      ],
+      "p2": [
+        "Want to keep track of the brighter moments too? A [gratitude journal](/en/gratitude-journal.html) helps you notice them each evening."
+      ]
+    },
+    {
+      "id": "talk-to-someone",
+      "h2": "When a feeling weighs on you for too long",
+      "toc": "Talk about it",
+      "p": [
+        "This check in helps you take stock. It does not replace real listening.",
+        "If a heavy sky comes back day after day, talk to someone you trust. Someone trained to listen, like a counselor, can also help.",
+        "When everything moves too fast, this session on [how to calm down quickly](/en/sessions/how-to-calm-down-quickly.html) helps right away."
+      ]
+    }
+  ],
+  "app": {
+    "h2": "In the app: the Oracle asks how you feel",
+    "toc": "In the app",
+    "t": "Every day, the app’s Oracle listens",
+    "bandeau": "{meds} guided meditations, five journals and an Oracle that answers your mood. Free, no ads, no account.",
+    "p": [
+      "In the MeditaDream app, the Oracle asks you a simple question: “How are you feeling?” You answer, and it suggests three meditations.",
+      "You can also write down what you feel in one of the app’s five journals.",
+      "Here are sessions that often come up in its answers."
+    ],
+    "seances": [
+      "croiss01",
+      "4minut04",
+      "croiss03",
+      "corps07",
+      "cons06"
+    ],
+    "pourquoi": {
+      "croiss01": "Welcoming a difficult emotion instead of running from it.",
+      "4minut04": "Four minutes for when everything moves too fast.",
+      "croiss03": "Growing gratitude, one day at a time.",
+      "corps07": "Seven minutes to ease a wave of anxiety.",
+      "cons06": "Compassion, for yourself and for others."
+    }
+  },
+  "liens": [
+    "/en/emotional-growth.html",
+    "/en/goals/emotional-regulation.html",
+    "/en/meditation-oracle.html",
+    "/en/blog/emotions-and-inner-life.html",
+    "/en/gratitude-journal.html",
+    "/en/sessions/how-to-calm-down-quickly.html",
+    "/en/tools/stress-level-test.html"
+  ],
+  "faq": [
+    [
+      "What is a mood check in?",
+      "It is a short pause to notice how you feel, using an image of the weather. Sun for joy, rain for sadness, a storm for anger. The image helps you find the right word."
+    ],
+    [
+      "Is this mood check in free?",
+      "Yes, completely. No sign-up, no ads and nothing to install. It works on phones and computers."
+    ],
+    [
+      "Are my answers saved?",
+      "Only in this browser, to show your week. Nothing is sent or shared. The Clear button deletes everything."
+    ],
+    [
+      "Can I use it with children?",
+      "Yes, kids relate to the skies very easily. Read the words with them and let them choose. The plan itself is designed for adults."
+    ],
+    [
+      "What if a heavy sky lasts for days?",
+      "Talk to someone you trust, or to someone trained to listen. This tool helps you take stock, it does not replace real support."
+    ],
+    [
+      "How is it different from the app’s Oracle?",
+      "The idea is the same: a feeling, then meditations picked for it. In the app, the Oracle is there every day with {meds} guided meditations."
+    ]
+  ]
+}

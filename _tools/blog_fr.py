@@ -369,6 +369,12 @@ def render_article(bb, a0, arts, lang='fr'):
     except Exception:
         pass
     h += toc + f'<div class="body">{body}</div>' + ext_html
+    if not inv and not sans_app:
+        try:   # 08-12 : panneau « Outils gratuits » (outils choisis d'après le sujet de l'article, _tools/outils.py)
+            import outils
+            h += outils.panneau(lang, ' '.join(x for x in (a.get('slug', ''), a.get('title', ''), a.get('kw', ''), a0.get('group', '')) if isinstance(x, str)))
+        except Exception:
+            pass
     if a.get('faq'):
         qa = ''.join(f'<details><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in a['faq'])
         h += f'<section class="afaq"><h2>{E(bb.FAQ_LABEL[lang])}</h2>{qa}</section>'

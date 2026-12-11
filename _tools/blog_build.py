@@ -615,9 +615,14 @@ def footer_html(lang):
     villes = '<a href="/fr/formation-meditation/">Formations par ville</a>' if lang == 'fr' else ''
     ap = apropos_path(lang)
     apropos = f'<a href="{ap}">{E(APROPOS_T.get(lang, "About"))}</a>' if ap else ''
-    try:   # 28-11 : outil en ligne (exercice de respiration guidé)
-        ou = json.load(open(f'{ROOT}/_tools/outils_{lang}.json', encoding='utf-8'))['respiration']
-        outil = f'<a href="/{lang}/{ou["slug"]}.html">{E(ou["fil"])}</a>'
+    try:   # 28-11 : outil en ligne (exercice de respiration guidé) ; 08-12 : la page d'ensemble des outils gratuits
+        import outils
+        hub = outils.chemin(lang, None)
+        if hub:
+            outil = f'<a href="{hub}">{E(outils.COMMUN[lang]["outils_t"])}</a>'
+        else:
+            ou = json.load(open(f'{ROOT}/_tools/outils_{lang}.json', encoding='utf-8'))['respiration']
+            outil = f'<a href="/{lang}/{ou["slug"]}.html">{E(ou["fil"])}</a>'
     except Exception:
         outil = ''
     return f'<footer><div class="wrap"><span>MeditaDream</span><a href="../">meditadream.com/{lang}</a><a href="./">{E(T[lang]["blog"])}</a>{villes}{outil}{apropos}</div></footer>'
@@ -729,6 +734,11 @@ def render_article(a, lang, arts):
     if (a.get('takeaways') or {}).get(lang):   # 28-11 : par langue (ne casse plus les autres langues)
         pts = ''.join(f'<li>{E(x)}</li>' for x in a['takeaways'][lang])
         h += f'<aside class="take"><b>{E(TAKE_LABEL[lang])}</b><ul>{pts}</ul></aside>'
+    try:   # 08-12 : panneau « Outils gratuits » (outils choisis d'après le sujet de l'article, _tools/outils.py)
+        import outils
+        h += outils.panneau(lang, ' '.join([a['slug'][lang], a['title'][lang], (a.get('kw') or {}).get(lang, '')]))
+    except Exception:
+        pass
     if not ext_haut: h += ext_html
     if (a.get('faq') or {}).get(lang):
         qa = ''.join(f'<details><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in a['faq'][lang])
@@ -760,6 +770,115 @@ def _img_slug(a, lang):
 
 DERNIERS = {'fr': 'Derniers articles pour apprendre à méditer seul', 'en': 'Latest on the meditation blog', 'es': 'Últimos artículos'}
 
+# 11-12 : page d'accueil du blog (grille de 4 aperçus par ligne + colonne des catégories)
+BX_N = 24   # aperçus visibles d'emblée (6 rangées) ; « Voir plus » en montre 24 de plus
+BX_T = {
+    'fr': {'eye': 'Le blog MeditaDream', 'tous': 'Tous', 'tous_t': 'Tous les articles', 'ordre': 'Du plus récent au plus ancien',
+           'plus': 'Voir plus d’articles', 'cats': 'Les catégories', 'autres': 'Voir les {n} autres', 'autre1': 'Voir l’autre article'},
+    'en': {'eye': 'The MeditaDream blog', 'tous': 'All', 'tous_t': 'All articles', 'ordre': 'Newest first',
+           'plus': 'Show more articles', 'cats': 'Categories', 'autres': 'See {n} more', 'autre1': 'See one more'},
+    'es': {'eye': 'El blog de MeditaDream', 'tous': 'Todos', 'tous_t': 'Todos los artículos', 'ordre': 'Del más reciente al más antiguo',
+           'plus': 'Ver más artículos', 'cats': 'Las categorías', 'autres': 'Ver {n} más', 'autre1': 'Ver el otro artículo'},
+}
+BX_K = {'bases': '212,175,106', 'sommeil': '142,167,255', 'energie': '178,128,236', 'psy': '240,146,160', 'transe': '200,150,255',
+        'vie': '125,200,170', 'lieux': '232,176,120', 'chamanisme': '230,128,90', 'astral': '110,200,230'}
+BX_CSS = """
+header .wrap,footer .wrap{max-width:1500px}
+.bx{display:block}
+.bx-w{max-width:1500px;margin:0 auto;padding:34px 24px 8px}
+.bx-hd{max-width:860px;margin:0 0 24px}
+.bx-eye{margin:0 0 12px;font:600 12px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.bx-hd h1{font-size:clamp(38px,5vw,60px);line-height:1.04;margin:0 0 14px;color:#fff7e8;font-weight:500;text-wrap:balance}
+.bx-hd .lead{margin:0;font-size:18.5px;line-height:1.55;color:var(--muted);max-width:68ch}
+.bx-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.bx-f a{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.025);
+ color:var(--muted);text-decoration:none;font:500 14px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;transition:border-color .2s,color .2s,background .2s}
+.bx-f a::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:rgb(var(--k,212,175,106));box-shadow:0 0 8px rgba(var(--k,212,175,106),.7)}
+.bx-f a:first-child::before{display:none}
+.bx-f a span{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bx-f a:hover{border-color:rgba(var(--k,212,175,106),.6);color:#fff7e8}
+.bx-f a[aria-current]{background:linear-gradient(135deg,#E2C285,#c49a55);border-color:transparent;color:#161122}
+.bx-f a[aria-current] span{color:rgba(22,17,34,.72)}
+.bx-f a[aria-current]::before{background:#161122;box-shadow:none}
+.bx-g{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:44px;align-items:start}
+.bx-m{min-width:0}
+.bx-mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 20px}
+.bx-mh h2{margin:0;font-size:32px;line-height:1.1;color:#fff7e8;font-weight:500}
+.bx-o{margin:0;font:13px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--dim);letter-spacing:.04em}
+.bx-th{margin-left:auto;font:600 14px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--gold);text-decoration:none}
+.bx-th:hover{text-decoration:underline}
+.bx-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+.bx-cards li{margin:0;min-width:0}
+.bx-cards li[hidden]{display:none}
+.bx-cards a{display:flex;flex-direction:column;height:100%;box-sizing:border-box;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;
+ border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));transition:transform .25s,border-color .25s,box-shadow .25s}
+.bx-cards a:hover,.bx-cards a:focus-visible{transform:translateY(-4px);border-color:rgba(var(--k),.6);box-shadow:0 20px 44px -24px rgba(var(--k),.75)}
+.bx-im{position:relative;display:block;flex:none;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,rgba(var(--k),.38),#120f22 72%)}
+.bx-im img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border:0;border-radius:0;transition:transform .6s}
+.bx-cards a:hover .bx-im img{transform:scale(1.05)}
+.bx-im::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(0deg,rgba(10,10,20,.5),rgba(10,10,20,0));pointer-events:none}
+.bx-im em{position:absolute;left:10px;top:10px;right:auto;z-index:1;max-width:calc(100% - 20px);box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 4px;border-radius:99px;
+ background:rgba(10,10,20,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(var(--k),.5);
+ font:600 10.5px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff7e8;font-style:normal}
+.bx-im em::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:rgb(var(--k))}
+.bx-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:34px/1 'Cormorant Garamond',Georgia,serif;color:rgb(var(--k,212,175,106))}
+.bx-tx{display:flex;flex-direction:column;gap:8px;padding:14px 16px 18px}
+.bx-tx time{font:600 11.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(var(--k),.95)}
+.bx-tx h3{margin:0;font:500 21px/1.18 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:pretty}
+.bx-tx p{display:none}
+.bx-more-w{margin:30px 0 0;text-align:center}
+.bx-more{font:600 15px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;color:#161122;background:linear-gradient(135deg,#E2C285,#c49a55);border:0;border-radius:99px;
+ padding:14px 26px;cursor:pointer;box-shadow:0 12px 30px -14px rgba(212,175,106,.8);transition:transform .2s}
+.bx-more:hover{transform:translateY(-2px)}
+.bx-more-w[hidden]{display:none}
+.bx-soon{margin:26px 0 0;color:var(--dim);font-size:15px;text-align:center}
+.bx-s{display:flex;flex-direction:column;gap:14px;min-width:0}
+.bx-s>h2{margin:0 0 4px;font-size:26px;line-height:1.1;color:#fff7e8;font-weight:500}
+.bx-sc{scroll-margin-top:90px;padding:14px 12px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.08);
+ background:radial-gradient(120% 70% at 0% 0%,rgba(var(--k),.12),rgba(var(--k),0) 60%),rgba(255,255,255,.02)}
+.bx-sc h3{display:flex;align-items:center;gap:9px;margin:0 4px 8px;font:600 12px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.bx-sc h3::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:rgb(var(--k));box-shadow:0 0 10px rgba(var(--k),.85)}
+.bx-sc h3 a{color:#fff7e8;text-decoration:none}
+.bx-sc h3 a:hover{color:rgb(var(--k))}
+.bx-sc h3 span{margin-left:auto;font-weight:500;letter-spacing:0;color:var(--dim);font-variant-numeric:tabular-nums}
+.bx-sc ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.bx-sc li{margin:0}
+.bx-sc li a{display:flex;gap:11px;align-items:center;padding:6px;border-radius:12px;text-decoration:none;transition:background .2s}
+.bx-sc li a:hover{background:rgba(var(--k),.1)}
+.bx-sc li img,.bx-sc li .bx-ph{flex:0 0 54px;width:54px;height:54px;border-radius:11px;object-fit:cover;margin:0;border:1px solid rgba(255,255,255,.08)}
+.bx-sc li .bx-ph{font-size:20px;background:rgba(var(--k),.12)}
+.bx-sc li span{min-width:0}
+.bx-sc li b{display:block;font:600 16px/1.18 'Cormorant Garamond',Georgia,serif;color:#f6ead2}
+.bx-sc li time{display:block;margin-top:3px;font:11.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--dim)}
+.bx-all{display:inline-block;margin:8px 6px 0;font:600 13px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;color:rgb(var(--k));text-decoration:none}
+.bx-all:hover{text-decoration:underline}
+.bx .otp{margin-top:40px}
+@media(max-width:1320px){.bx-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1080px){.bx-g{grid-template-columns:1fr;gap:48px}.bx-s{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}.bx-s>h2{grid-column:1/-1}}
+@media(max-width:760px){.bx-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.bx-tx h3{font-size:19px}.bx-w{padding-top:24px}}
+@media(max-width:520px){.bx-w{padding:20px 16px 6px}.bx-f{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 26px;padding:0 16px 18px;scrollbar-width:none}.bx-f::-webkit-scrollbar{display:none}
+ .bx-f a{flex:none}.bx-cards{grid-template-columns:1fr;gap:12px}.bx-cards a{flex-direction:row;align-items:stretch;border-radius:16px}
+ .bx-im{flex:0 0 116px;width:116px;aspect-ratio:auto;min-height:104px}.bx-im em{display:none}.bx-tx{padding:12px 14px;gap:6px;justify-content:center}.bx-tx h3{font-size:18.5px}
+ .bx-mh h2{font-size:27px}.bx-s{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bx-cards a,.bx-im img,.bx-more{transition:none}.bx-cards a:hover{transform:none}.bx-cards a:hover .bx-im img{transform:none}}
+"""
+BX_JS = r"""(function(){var m=document.querySelector('.bx');if(!m)return;
+var C=[].slice.call(m.querySelectorAll('.bx-cards li')),N=%d,vu=N,f='',plus=m.querySelector('.bx-more'),pw=plus&&plus.parentNode,
+t=m.querySelector('#bx-t'),t0=t.textContent,th=m.querySelector('.bx-th'),P=[].slice.call(m.querySelectorAll('.bx-f a'));
+function voir(){var n=0;C.forEach(function(li){var ok=!f||li.getAttribute('data-c')===f;if(ok)n++;li.hidden=!ok||(!f&&n>vu);});if(pw)pw.hidden=!!f||vu>=C.length;}
+function filtre(g,maj){f=g||'';var p=null;P.forEach(function(a){if((a.getAttribute('data-f')||'')===f){a.setAttribute('aria-current','true');p=a;}else a.removeAttribute('aria-current');});
+t.textContent=f&&p?p.getAttribute('data-n'):t0;var hh=f&&p&&p.getAttribute('data-h');
+if(hh){th.href=hh;th.textContent=th.getAttribute('data-tt').replace('{n}',p.getAttribute('data-n'))+' →';th.hidden=false;}else th.hidden=true;
+voir();if(maj){try{history.replaceState(null,'',f?'#cat-'+f:location.pathname);}catch(e){}}}
+function haut(){var r=m.querySelector('.bx-m').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-90,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+m.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-f]');if(!a)return;
+if(a.closest('.bx-s')&&a.getAttribute('data-h'))return;e.preventDefault();filtre(a.getAttribute('data-f'),true);haut();});
+if(plus)plus.addEventListener('click',function(){vu+=N;voir();});
+var h=(location.hash||'').match(/^#cat-([a-z]+)$/);
+if(h&&P.some(function(a){return a.getAttribute('data-f')===h[1];})){filtre(h[1],false);addEventListener('load',function(){setTimeout(haut,30);});}
+})();""" % BX_N
+
+
 def render_index(lang, arts):
     t = T[lang]
     pub = [a for a in arts if a.get('published')]
@@ -776,8 +895,9 @@ def render_index(lang, arts):
     h = head(lang, t['idx_seo'], t['idx_desc'], path_of, path_of(lang), '/assets/brand/og-image.jpg',
              ld_tag, kw=SITE_KW[lang], img_alt='MeditaDream', og_type='website')
     h += header_html(lang, lambda x: f'../../{x}/blog/')
-    h += f'<main class="wrap bidx"><h1>{E(t["idx_title"])}</h1><p class="lead">{E(t["idx_desc"])}</p>'
-    # 06-11 : le blog divisé en catégories (une section par catégorie, articles du plus récent au plus ancien)
+    # 11-12 (Edouard : « 4 articles par ligne en aperçu, classés par date, et à côté une colonne à droite avec les catégories,
+    # 4 aperçus en tout petit et voir les autres ») : grille de tous les articles du plus récent au plus ancien, filtres par
+    # catégorie, colonne des catégories. Les ancres #cat-<groupe> d'avant restent valables (bloc de la colonne + filtre).
     fr_items = blog_fr.index_items(blog_fr.load(), lang) if lang in ('fr', 'en', 'es') else []
     entries = [('a', a['published'], '', a, blog_hubs.SERIES_GROUP.get(a['id'], 'bases')) for a in pub] + \
               [('f', x['published'], x['order'], x, x.get('group') or 'bases') for x in fr_items]
@@ -786,33 +906,56 @@ def render_index(lang, arts):
     for e in entries: par_cat.setdefault(e[4] if e[4] in blog_hubs.ORDER else 'bases', []).append(e)
     cats = [g for g in blog_hubs.ORDER if par_cat.get(g)]
     CT, CTT = blog_hubs.CATS[lang], blog_hubs.CATS_T[lang]
-    h += (f'<nav class="themes topnav" aria-label="{E(CTT[0])}"><h2>{E(CTT[0])}</h2><ul class="pill-list">'
-          + ''.join(f'<li><a href="#cat-{g}">{E(CT[g][0])} <span class="nb">{len(par_cat[g])}</span></a></li>' for g in cats) + '</ul></nav>')
-    def carte(kind, a):
+    B = BX_T[lang]
+
+    def infos(kind, a):
+        """(adresse, titre, description, image ou None, texte alternatif, date)"""
         if kind == 'f':
-            th = f'<span class="th"><img src="../../assets/blog/{a["thumb"]}" alt="{E(a["alt"])}" loading="lazy" width="640" height="400"></span>'
-            return (f'<li><a href="{a["slug"]}.html">{th}<span class="tw"><h3>{E(a["title"])}</h3>'
-                    f'<p>{E(a["desc"])}</p><span class="d">{E(fmt_date(a["published"], lang))}</span></span></a></li>')
+            return f'{a["slug"]}.html', a['title'], a['desc'], a.get('thumb'), a.get('alt', ''), a['published']
+        img = alt = None
         if a.get('image') is not None:
             alt = SCHEMA_PREFIX.sub('', HERO_ALTS.get((a['image'], lang), a['title'][lang]))
-            th = f'<span class="th"><img src="../../assets/blog/{vignette(a["image"], lang)}" alt="{E(alt)}" loading="lazy" width="640" height="480"></span>'
-        else:
-            th = '<span class="th n">✦</span>'
-        return (f'<li><a href="{a["slug"][lang]}.html">{th}<span class="tw"><h3>{E(a["title"][lang])}</h3>'
-                f'<p>{E(a["desc"][lang])}</p><span class="d">{E(fmt_date(a["published"], lang))}</span></span></a></li>')
-    # 27-11 (Edouard : « sur le site je ne vois aucun article de blog entre le 9/11 et le 23/11 ») : les articles étaient en ligne,
-    # mais rangés par catégorie — la première passait du 23 au 9 novembre. Les 7 derniers parus, toutes catégories, en tête du blog.
-    h += (f'<section class="bcat" id="derniers"><h2>{E(DERNIERS[lang])}</h2><ul class="alist">'
-          + ''.join(carte(kind, a) for kind, _, _, a, _ in entries[:7]) + '</ul></section>')
+            img = vignette(a['image'], lang)
+        return f'{a["slug"][lang]}.html', a['title'][lang], a['desc'][lang], img, alt or '', a['published']
+
+    def carte(kind, a, g, k):
+        u, ti, de, img, alt, d = infos(kind, a)
+        im = (f'<img src="../../assets/blog/{img}" alt="{E(alt)}" loading="{"eager" if k < 4 else "lazy"}" decoding="async" width="640" height="400">'
+              if img else f'<span class="bx-ph" aria-hidden="true">✦</span>')
+        return (f'<li data-c="{g}"' + (' hidden' if k >= BX_N else '') + f' style="--k:{BX_K.get(g, BX_K["bases"])}"><a href="{u}">'
+                f'<span class="bx-im">{im}<em>{E(CT[g][0])}</em></span><span class="bx-tx"><time datetime="{d}">{E(fmt_date(d, lang))}</time>'
+                f'<h3>{E(ti)}</h3><p>{E(de)}</p></span></a></li>')
+
+    def mini(kind, a):
+        u, ti, de, img, alt, d = infos(kind, a)
+        im = f'<img src="../../assets/blog/{img}" alt="" loading="lazy" decoding="async" width="64" height="64">' if img else '<span class="bx-ph">✦</span>'
+        return f'<li><a href="{u}">{im}<span><b>{E(ti)}</b><time datetime="{d}">{E(fmt_date(d, lang))}</time></span></a></li>'
+
+    theme = {g: blog_hubs.group_link(lang, g, HUB_ACT) for g in cats}
+    h += (f'<main class="bx"><style>{BX_CSS}</style><div class="bx-w"><div class="bx-hd"><p class="bx-eye">✦ {E(B["eye"])}</p>'
+          f'<h1>{E(t["idx_title"])}</h1><p class="lead">{E(t["idx_desc"])}</p></div>'
+          f'<nav class="bx-f" aria-label="{E(CTT[0])}"><a href="#tous" data-f="" aria-current="true">{E(B["tous"])} <span>{len(entries)}</span></a>'
+          + ''.join(f'<a href="#cat-{g}" data-f="{g}" data-h="{theme[g] or ""}" data-n="{E(CT[g][0])}" style="--k:{BX_K.get(g, BX_K["bases"])}">'
+                    f'{E(CT[g][0])} <span>{len(par_cat[g])}</span></a>' for g in cats)
+          + '</nav><div class="bx-g"><section class="bx-m" aria-labelledby="bx-t">'
+          f'<div class="bx-mh"><h2 id="bx-t">{E(B["tous_t"])}</h2><p class="bx-o">{E(B["ordre"])}</p><a class="bx-th" hidden data-tt="{E(CTT[1])}"></a></div>'
+          '<ol class="bx-cards">' + ''.join(carte(kind, a, g, k) for k, (kind, _, _, a, g) in enumerate(entries)) + '</ol>'
+          + (f'<p class="bx-more-w"><button type="button" class="bx-more">{E(B["plus"])}</button></p>'
+             f'<noscript><style>.bx-cards li[hidden]{{display:block}}.bx-more-w{{display:none}}</style></noscript>' if len(entries) > BX_N else ''))
+    try:   # 08-12 : panneau « Outils gratuits » (outils vedettes)
+        import outils
+        h += outils.panneau(lang, '')
+    except Exception:
+        pass
+    h += f'<p class="bx-soon">{E(t["soon"])}</p></section><aside class="bx-s" aria-labelledby="bx-c"><h2 id="bx-c">{E(B["cats"])}</h2>'
     for g in cats:
-        h += f'<section class="bcat" id="cat-{g}"><h2>{E(CT[g][0])}</h2><p class="bcat-i">{E(CT[g][1])}</p><ul class="alist">'
-        for kind, _, _, a, _ in par_cat[g]:
-            h += carte(kind, a)
-        h += '</ul>'
-        hub = blog_hubs.group_link(lang, g, HUB_ACT)
-        if hub: h += f'<p class="bcat-l"><a href="{hub}">{E(CTT[1].format(n=CT[g][0]))} →</a></p>'
-        h += '</section>'
-    h += f'<p class="lead" style="font-size:16px">{E(t["soon"])}</p></main>'
+        L = par_cat[g]; lien = theme[g] or f'#cat-{g}'
+        h += (f'<section class="bx-sc" id="cat-{g}" style="--k:{BX_K.get(g, BX_K["bases"])}"><h3><a href="{lien}" data-f="{g}" data-h="{theme[g] or ""}">'
+              f'{E(CT[g][0])}</a><span>{len(L)}</span></h3><ul>' + ''.join(mini(kind, a) for kind, _, _, a, _ in L[:4]) + '</ul>'
+              + (f'<a class="bx-all" href="{lien}" data-f="{g}" data-h="{theme[g] or ""}">{E(B["autres"].format(n=len(L) - 4) if len(L) > 5 else B["autre1"])} →</a>' if len(L) > 4
+                 else (f'<a class="bx-all" href="{lien}">{E(CTT[1].format(n=CT[g][0]))} →</a>' if theme[g] else ''))
+              + '</section>')
+    h += f'</aside></div></div><script>{BX_JS}</script></main>'
     h += footer_html(lang) + '</body></html>'
     return h
 

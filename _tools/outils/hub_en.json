@@ -1,0 +1,49 @@
+{
+ "mots": {
+  "_note": "08-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « mindfulness exercises » belongs to /en/sessions/guided-breathing-meditation.html: not targeted here.",
+  "principal": {"mot": "meditation tools", "volume": 880},
+  "second": {"mot": "mindfulness tools", "volume": 590},
+  "autres": [{"mot": "relaxation exercises", "volume": 12100}, {"mot": "mindfulness activities", "volume": 8100}, {"mot": "free online meditation", "volume": 390}]
+ },
+ "seo": "{outils} Free Meditation Tools: Breathing, Sleep and Calm",
+ "desc": "{outils} free meditation tools: a timer with a gong, guided breathing and calming quizzes. No ads, no account, no subscription. Works on any phone or computer.",
+ "h1": "Free meditation tools you can use right now",
+ "eye": "Free tools · no sign-up",
+ "lead": "Breathe, meditate or sleep better. Pick a tool and start in seconds. These **mindfulness tools** are free: no ads, no account, no subscription.",
+ "faits": ["{outils} free tools", "No ads, no account", "Phone and computer"],
+ "cta1": "See the tools",
+ "cta2": "Get the app",
+ "ancre": "tools",
+ "accueil": {"h2": "Free tools to meditate, breathe and sleep", "p": "{outils} online tools, with no sign-up and no ads. Try them here, then carry on in the app when you want more.", "tous": "See all {outils} tools", "et": "Also", "app": "All these tools and much more in the MeditaDream app. Free, with no ads and no account.", "ouvrir": "Try it"},
+ "image_sujet": "Free meditation tools",
+ "groupes": {
+  "mediter": {"id": "meditate", "h2": "Meditate online", "court": "Meditate", "p": "A timer with a gong, sounds to block out noise and a mandala to rest your eyes on."},
+  "respirer": {"id": "breathe-and-relax", "h2": "Breathing and relaxation exercises", "court": "Breathe and relax", "p": "Follow a circle that breathes with you. Release your muscles one by one, or scan your whole body."},
+  "dormir": {"id": "sleep", "h2": "Sleep better", "court": "Sleep", "p": "Work out your bedtime from your sleep cycles. Then check in on your evening habits."},
+  "connaitre": {"id": "know-yourself", "h2": "Quizzes and check-ins", "court": "Know yourself", "p": "Which meditation suits you? How stressed are you? Answer a few questions and get simple ideas."},
+  "pratiquer": {"id": "practice", "h2": "Programs and challenges", "court": "Practice", "p": "A 7-day program or a 30-day challenge, built for you from the app’s sessions."}
+ },
+ "app": {"t": "All these tools, and much more, in the MeditaDream app", "p": "{meds} guided meditations, a timer that rings with the screen locked and your own journal. No ads, no account, no subscription."},
+ "sections": [
+  {"id": "what-are-they", "h2": "What are meditation tools for?", "toc": "What they’re for",
+   "def": "**Meditation tools** help you practice on your own. They keep time, guide your breath or suggest a session that fits you.",
+   "p": ["Ours are free and need no sign-up. They follow the same idea as the MeditaDream app: meditation for everyone, with no ads and no account."]},
+  {"id": "where-to-start", "h2": "Where to start", "toc": "Where to start",
+   "ul": ["**New to meditation**: take the [meditation quiz](/en/tools/meditation-quiz.html). In two minutes it suggests a first session.",
+          "**Feeling tense**: give five minutes to the [guided breathing](/en/guided-breathing-exercises.html).",
+          "**Short nights**: open the [sleep calculator](/en/tools/sleep-calculator.html), then play the body scan at bedtime."]},
+  {"id": "relaxation-exercises", "h2": "Relaxation exercises you can do online", "toc": "Relaxation exercises",
+   "p": ["Three relaxation exercises take only a few minutes. Guided breathing slows your breath. [Progressive muscle relaxation](/en/tools/progressive-muscle-relaxation.html) releases your muscles one by one. The [guided body scan](/en/tools/guided-body-scan.html) settles your whole body."],
+   "p2": ["They also make simple mindfulness activities. Each one brings your attention back to here and now."]},
+  {"id": "the-app", "h2": "From online tools to the MeditaDream app", "toc": "And the app",
+   "p": ["Every tool offers to continue in the app. There you’ll find your sessions, your journal and your [dragon companion](/en/meditation-dragon-companion.html).",
+         "The app stays free, with no ads and no account. It’s our way of helping as many people as we can."]}
+ ],
+ "faq": [
+  ["Are these meditation tools really free?", "Yes. No subscription, no ads and no sign-up."],
+  ["Do I need to install anything?", "No. The tools work in your browser, on a phone, tablet or computer. The MeditaDream app is an extra if you want to go further."],
+  ["Which tool should I try first?", "Start with the meditation quiz. In a few questions it suggests a session that suits you."],
+  ["Are the stress and sleep quizzes medical tests?", "No. They give simple pointers and never a diagnosis. If you are struggling, please talk to a doctor."],
+  ["Are my answers stored?", "Your answers aren’t sent or kept anywhere else. Only your last result stays in this browser."]
+ ]
+}

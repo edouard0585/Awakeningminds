@@ -377,5 +377,12 @@
 
   /* ---------- départ ---------- */
   try { var m = localStorage.getItem(CLE); if (m && TECH[m]) tech = m; } catch (e) {}
+  /* 11-12 : une adresse #coherence, #478 ou #carree (liens des outils et du blog) ouvre directement cette technique. */
+  var ha = (location.hash || '').slice(1);
+  if (TECH[ha]) tech = ha;
   choisir(tech, false);
+  window.addEventListener('hashchange', function () {
+    var x = (location.hash || '').slice(1);
+    if (TECH[x] && (x !== tech || etat === 'fin')) { choisir(x, true); try { racine.scrollIntoView({block: 'start'}); } catch (e) {} }
+  });
 })();

@@ -1,0 +1,224 @@
+{
+ "slug": "cronometro-online",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt).",
+  "principal": {"mot": "cronómetro online", "volume": 165000},
+  "second": {"mot": "cronómetro de meditación", "volume": 0},
+  "autres": [
+   {"mot": "contador de tiempo", "volume": 4400},
+   {"mot": "cronómetro en línea", "volume": 590},
+   {"mot": "cronometro gratis", "volume": 210},
+   {"mot": "cronómetro pantalla completa", "volume": 140},
+   {"mot": "meditación en silencio", "volume": 110},
+   {"mot": "diario de meditación", "volume": 70},
+   {"mot": "meditación sentada", "volume": 40},
+   {"mot": "meditación silenciosa", "volume": 10},
+   {"mot": "cuánto tiempo meditar", "volume": 10},
+   {"mot": "meditación sin guía", "volume": 0},
+   {"mot": "registro de meditación", "volume": 0}
+  ]
+ },
+ "seo": "Cronómetro online gratis con pantalla completa y vueltas",
+ "desc": "Cronómetro online gratis con pantalla completa, vueltas y campana suave. Perfecto para la meditación en silencio, con un diario de meditación privado.",
+ "h1": "Cronómetro online para meditar en silencio",
+ "image_sujet": "Meditación en silencio",
+ "legende": "Siéntate, pon en marcha el cronómetro y deja que llegue el silencio.",
+ "fil": "Cronómetro online",
+ "court": "Cronómetro",
+ "carte": "Un cronómetro a pantalla completa, con vueltas y diario.",
+ "lead": "Pon en marcha el cronómetro, cierra los ojos y medita el tiempo que quieras. Este **cronómetro de meditación** cuenta sin interrumpirte nunca y luego anota tu sesión en tu diario.",
+ "sections": [
+  {
+   "id": "que-es",
+   "h2": "¿Para qué sirve un cronómetro de meditación?",
+   "toc": "Qué es",
+   "def": "Un **cronómetro de meditación** cuenta el tiempo hacia delante en lugar de hacia atrás. Meditas sin una duración fijada, en silencio y sin guía, y al final ves cuánto tiempo ha pasado.",
+   "p": [
+    "También sirve para todo lo demás: el deporte, la cocina o el estudio. Es gratis, sin registro, y funciona en el móvil y en el ordenador."
+   ]
+  },
+  {
+   "id": "como-usarlo",
+   "h2": "Cómo usar este cronómetro online",
+   "toc": "Cómo usarlo",
+   "howto": true,
+   "steps": [
+    ["Ponlo en marcha", "Toca Iniciar o la barra espaciadora. El anillo dorado da una vuelta completa por minuto."],
+    ["Marca vueltas", "El botón Vuelta, o la tecla L, guarda un tiempo parcial con la diferencia respecto a la vuelta anterior."],
+    ["Añade una campana si quieres", "Un cuenco cantor o un gong puede sonar a intervalos regulares: sabes en qué punto estás sin abrir los ojos."],
+    ["Termina tu sesión", "Toca Terminar: la duración entra en tu diario de meditación, en este dispositivo."]
+   ],
+   "p2": [
+    "En la mayoría de los móviles, la pantalla sigue encendida mientras el cronómetro corre. Incluso puedes cerrar la pestaña: al volver, habrá seguido contando."
+   ]
+  },
+  {
+   "id": "pantalla-completa",
+   "h2": "Cronómetro en pantalla completa, con vueltas y campana",
+   "toc": "Pantalla completa",
+   "p": [
+    "El modo de pantalla completa agranda la esfera: práctico sobre una mesa, en el gimnasio o en la cocina. En el iPhone, el cronómetro ocupa toda la ventana del navegador."
+   ],
+   "ul": [
+    "**Deporte**: una vuelta por serie o por kilómetro, con la diferencia entre vueltas.",
+    "**Cocina**: un tiempo que corre mientras haces otra cosa.",
+    "**Estudio**: bloques de trabajo cronometrados, con una campana cada 15 minutos."
+   ],
+   "p2": [
+    "El título de la pestaña muestra el tiempo: lo ves aunque trabajes en otra pestaña. En el fondo, es un contador de tiempo sencillo y bonito."
+   ]
+  },
+  {
+   "id": "meditacion-en-silencio",
+   "h2": "Meditación en silencio y sin guía: cómo empezar",
+   "toc": "Meditar en silencio",
+   "p": [
+    "La meditación libre se practica sin voz ni música. Siéntate, lleva la atención a la respiración y vuelve a ella cada vez que la mente se vaya.",
+    "Para tu meditación sentada, busca una postura estable: en una silla, un cojín o un banquito. Nuestra guía de [posturas de meditación](/es/blog/postura-de-meditacion-4-posiciones.html) te ayuda a encontrar la tuya."
+   ],
+   "p2": [
+    "Los pensamientos llegarán, y es normal. Si quieres más bases, lee [cómo empezar a meditar](/es/blog/como-empezar-a-meditar-guia-principiantes.html) o descubre los [tipos de meditación](/es/blog/tipos-de-meditacion.html)."
+   ],
+   "essayer": "Iniciar el cronómetro",
+   "essayer_v": "go"
+  },
+  {
+   "id": "cuanto-tiempo",
+   "h2": "¿Cuánto tiempo meditar? Empieza por 5 minutos",
+   "toc": "Cuánto tiempo",
+   "p": [
+    "Con un cronómetro no eliges la duración antes de empezar: paras cuando la sesión te parece completa. El tiempo de la esfera se vuelve una referencia, no una meta.",
+    "Empieza por 5 minutos. Cuando te resulte fácil, añade uno o dos minutos cada semana."
+   ],
+   "p2": [
+    "¿Prefieres una duración fija? Usa nuestro [temporizador online](/es/herramientas/temporizador-online.html). Para arrancar, prueba la [meditación de 5 minutos](/es/blog/meditacion-de-5-minutos.html)."
+   ]
+  },
+  {
+   "id": "diario-de-meditacion",
+   "h2": "Diario de meditación: sigue tu práctica sin cuenta",
+   "toc": "Diario de meditación",
+   "p": [
+    "Cada sesión de más de un minuto se anota en tu diario: fecha, hora y duración. Las barras muestran tus últimos 7 días, con su total.",
+    "Todo se queda en tu navegador, sin cuenta. Puedes borrar una sesión, o todo tu registro de meditación, cuando quieras."
+   ],
+   "p2": [
+    "Ver cómo se suman los minutos motiva mucho. En la app, tus minutos de meditación incluso hacen crecer a tu [dragón compañero](/es/dragon-companero-meditacion.html). Y para anotar también tus sueños, descubre el [diario de sueños de la app](/es/diario-de-suenos-y-diarios.html)."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "En la app: tu práctica guardada y tu dragón creciendo",
+  "toc": "En la app",
+  "t": "Tu práctica sigue en la app MeditaDream",
+  "bandeau": "Historial de sesiones, dragón compañero y {meds} meditaciones guiadas. Gratis, sin anuncios ni cuenta.",
+  "p": [
+   "La app MeditaDream también guarda tu práctica. Cada meditación guiada que terminas entra en tu historial, con su fecha y su duración.",
+   "Tu dragón compañero cuenta tus minutos y crece contigo.",
+   "¿Te ayudaría una voz para aprender a estar en silencio? Estas sesiones están hechas para eso."
+  ],
+  "seances": ["learnFirstSilence", "appren08", "appren05", "tradi02", "appren01"],
+  "pourquoi": {
+   "learnFirstSilence": "Cinco minutos para hacerte amigo del silencio.",
+   "appren08": "Entender la atención y luego practicarla.",
+   "appren05": "Ver pasar tus pensamientos sin seguirlos.",
+   "tradi02": "Shamatha, para una atención clara y estable.",
+   "appren01": "Un escáner corporal para habitar tu cuerpo."
+  }
+ },
+ "liens": [
+  "/es/herramientas/temporizador-online.html",
+  "/es/herramientas/ruido-blanco-sonidos-relajantes.html",
+  "/es/blog/meditacion-de-5-minutos.html",
+  "/es/blog/como-empezar-a-meditar-guia-principiantes.html",
+  "/es/blog/postura-de-meditacion-4-posiciones.html",
+  "/es/dragon-companero-meditacion.html",
+  "/es/diario-de-suenos-y-diarios.html"
+ ],
+ "faq": [
+  ["¿Este cronómetro online es gratis?", "Sí, del todo. Sin registro, sin anuncios y sin nada que instalar. Funciona en móviles, tabletas y ordenadores."],
+  ["¿Cómo pongo el cronómetro en pantalla completa?", "Toca el botón de arriba a la derecha de la esfera, o la tecla F en el ordenador. El mismo botón, o la tecla Esc, te devuelve a la página."],
+  ["¿Sigue contando si cambio de pestaña?", "Sí. Cuenta desde la hora de inicio: puedes cambiar de pestaña, bloquear la pantalla o cerrar la página y el tiempo sigue siendo exacto."],
+  ["¿Para qué sirve la campana?", "Suena cada minuto, o cada 5, 10 o 15 minutos. Durante la meditación, te sitúa en el tiempo sin abrir los ojos. En el móvil, deja la pantalla encendida para oírla."],
+  ["¿Dónde se guardan mis sesiones?", "En tu navegador, en este dispositivo. No se envía nada. Si borras los datos del sitio, el diario también se borra."],
+  ["¿Qué atajos de teclado hay?", "Espacio para iniciar o pausar, L para una vuelta, R para poner a cero durante una pausa y F para la pantalla completa."]
+ ],
+ "outil": {
+  "aria": "Cronómetro online",
+  "sep": ",",
+  "etat_pret": "Listo",
+  "etat_cours": "En marcha",
+  "etat_pause": "En pausa",
+  "demarrer": "Iniciar",
+  "pauser": "Pausa",
+  "reprendre": "Seguir",
+  "tour": "Vuelta",
+  "zero": "Cero",
+  "zero_a": "Poner a cero",
+  "terminer": "Terminar",
+  "tour_n": "Vuelta {n}",
+  "rapide": "la más rápida",
+  "lent": "la más lenta",
+  "plein": "Pantalla completa",
+  "quitter_plein": "Salir de la pantalla completa",
+  "tours_t": "Vueltas",
+  "col_tour": "Vuelta",
+  "col_temps": "Tiempo",
+  "col_total": "Total",
+  "k_espace": "Espacio",
+  "k_play": "iniciar o pausar",
+  "k_tour": "vuelta",
+  "k_zero": "cero",
+  "k_plein": "pantalla completa",
+  "cloche": "Una campana cada",
+  "cloches": {"0": "Nunca", "1": "1 min", "5": "5 min", "10": "10 min", "15": "15 min"},
+  "son": "Sonido de la campana",
+  "sons": {"bol": "Cuenco cantor", "gong": "Gong"},
+  "noter": "Anotar mis sesiones en el diario",
+  "j_t": "Tu diario de meditación",
+  "j_semaine": "Tus últimos 7 días",
+  "j_vide": "Tus sesiones de más de un minuto aparecerán aquí, con su fecha y su duración.",
+  "j_total": "{t} en {n} sesiones en 7 días",
+  "j_total1": "{t} en 1 sesión en 7 días",
+  "j_rien7": "Ninguna sesión en los últimos 7 días",
+  "j_jour": "{j}: {t}",
+  "j_tout": "Ver todo",
+  "j_moins": "Ver menos",
+  "j_suppr": "Borrar esta sesión",
+  "j_effacer": "Borrar el diario",
+  "j_confirme": "¿Borrarlo todo? Las sesiones no se podrán recuperar.",
+  "j_oui": "Sí, borrar",
+  "j_non": "Cancelar",
+  "j_efface": "Diario borrado",
+  "prive": "Tu diario se queda en este navegador: no se envía nada.",
+  "d_s": "{s} s",
+  "d_m": "{m} min {s} s",
+  "d_m0": "{m} min",
+  "d_h": "{h} h {m} min",
+  "fin_k": "Sesión terminada",
+  "fin_t": "Este tiempo de silencio es tuyo.",
+  "fin_note": "Anotada en tu diario",
+  "fin_court": "Menos de un minuto: sin anotar",
+  "fin_pas": "Sin anotar en el diario",
+  "fin_noter": "Anotar en el diario",
+  "fin_tours": "{n} vueltas",
+  "fin_tours1": "1 vuelta",
+  "fin_semaine": "7 días: {t}",
+  "nouvelle": "Nueva sesión",
+  "partager": "Compartir",
+  "fermer": "Cerrar",
+  "partage_t": "Acabo de meditar {t} en silencio con este cronómetro gratis.",
+  "fin_seances": "Para ir más lejos, una meditación guiada:",
+  "fin_pq": {
+   "learnFirstSilence": "Cinco minutos para hacerte amigo del silencio.",
+   "appren08": "Entender la atención y luego practicarla.",
+   "appren05": "Ver pasar tus pensamientos sin seguirlos.",
+   "tradi02": "Shamatha, para una atención clara y estable."
+  },
+  "fin_app": "La app MeditaDream también guarda tu práctica. Cada meditación guiada que terminas entra en tu historial, con su fecha y su duración. Tu dragón compañero cuenta tus minutos y crece contigo.",
+  "dire_debut": "Cronómetro en marcha",
+  "dire_pause": "En pausa en {t}",
+  "dire_tour": "Vuelta {n}: {t}",
+  "dire_zero": "Puesto a cero"
+ }
+}
