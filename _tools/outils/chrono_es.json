@@ -219,6 +219,16 @@
   "dire_debut": "Cronómetro en marcha",
   "dire_pause": "En pausa en {t}",
   "dire_tour": "Vuelta {n}: {t}",
-  "dire_zero": "Puesto a cero"
+  "dire_zero": "Puesto a cero",
+  "depart": "Campana al empezar",
+  "fond": "Sonido de fondo",
+  "fonds": {"aucun": "Silencio", "pluie": "Lluvia", "riviere": "Arroyo", "feu": "Fuego de leña", "bols": "Cuencos de cristal", "f432": "Manto 432 Hz"},
+  "volume": "Volumen del fondo",
+  "calme_t": "Toca la pantalla para ver de nuevo los botones",
+  "calme_s": "Mueve el ratón para ver de nuevo los botones",
+  "j_serie": "días seguidos",
+  "j_serie1": "día seguido",
+  "j_tot": "en total, en {n} sesiones",
+  "j_tot1": "en total, en 1 sesión"
  }
 }

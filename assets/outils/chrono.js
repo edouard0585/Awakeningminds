@@ -4,6 +4,9 @@
    s'efface la suivante. Cloche facultative toutes les N minutes, programmée sur l'horloge audio jusqu'à 150 s à l'avance
    (un onglet en arrière-plan n'a plus que des minuteries lentes). Journal de méditation local (mdo_chrono_journal) : chaque
    séance terminée, de 1 min à 6 h. Raccourcis : Espace, L (tour), R (zéro, en pause), F (plein écran).
+   12-12 : fond sonore facultatif (MDO.boucle, assets/outils/sons/, niveaux égalisés NIV, muet à la pause, fondu à la fin),
+   cloche au départ, écran apaisé en plein écran (après 6 s sans geste pendant la séance : boutons effacés, cadran baissé ;
+   un geste les ramène sans rien déclencher), série de jours d'affilée et total du journal. Aucune mesure nouvelle.
    Mesure : MDO.mesure('debut' | 'fin' | 'plein', …). */
 (function () {
   'use strict';
@@ -18,7 +21,8 @@
     go: $('.ch-go'), goL: $('.ch-go .ch-bl'), gauche: $('.ch-gauche'), gaucheL: $('.ch-gauche .ch-bl'), stop: $('.ch-stop'), pl: $('.ch-pl'),
     tours: $('.ch-tours'), tbody: $('.ch-tours tbody'),
     fin: $('.ch-fin'), finD: $('.ch-fin-d'), finC: $('.ch-fin-c'), nouv: $('.ch-nouv'), noter1: $('.ch-noter1'), part: $('.ch-part'), fermer: $('.ch-fermer'),
-    sonf: $('.ch-sonf'), noter: $('.ch-noter'),
+    sonf: $('.ch-sonf'), noter: $('.ch-noter'), dep: $('.ch-dep'), vol: $('.ch-vol'), volr: $('.ch-volr'), calmeT: $('.ch-calme-t'),
+    js: $('.ch-js'), jsS: $('.ch-js-s b'), jsSl: $('.ch-js-s span'), jsT: $('.ch-js-t b'), jsTl: $('.ch-js-t span'),
     j: $('.ch-j'), jt: $('.ch-jt'), jb: $('.ch-jb'), jvide: $('.ch-jvide'), jl: $('.ch-jl'), jtout: $('.ch-jtout'), jeff: $('.ch-jeff'),
     jconf: $('.ch-jconf'), jconfP: $('.ch-jconf p'), joui: $('.ch-joui'), jnon: $('.ch-jnon'),
     dire: $('.ch-dire')
@@ -33,6 +37,9 @@
   if ((C.cloches || []).indexOf(reg.c) < 0) reg.c = 0;
   if ((C.sons || []).indexOf(reg.s) < 0) reg.s = (C.sons || ['bol'])[0];
   if (typeof reg.j !== 'boolean') reg.j = true;
+  if (typeof reg.d !== 'boolean') reg.d = false;                       // cloche au départ
+  if ((C.fonds || []).indexOf(reg.a) < 0) reg.a = 'aucun';             // fond sonore
+  if (!(reg.av >= 0 && reg.av <= 100)) reg.av = C.vol == null ? 50 : C.vol;
   var J = M.lit('chrono_journal', []);
   J = Array.isArray(J) ? J.filter(function (e) { return e && e.d > 0 && e.s > 0; }) : [];
   var etat = 'repos', debut = 0, cumul = 0, tours = [];
@@ -105,6 +112,43 @@
   function ouvre() { if (ouvert) return; ouvert = true; M.debloque(); setTimeout(cloches, 60); }
   ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { document.addEventListener(ev, ouvre, { passive: true }); });
 
+  // ───── fond sonore (boucles du site, même origine : MDO.boucle) ─────
+  var fondB = null;
+  function gainFond() { return Math.pow(reg.av / 100, 1.5) * Math.pow(10, ((C.niv || {})[reg.a] || 0) / 20) * 0.9; }
+  function fond(on, f) {
+    if (on && reg.a !== 'aucun') {
+      if (fondB) fondB.volume(gainFond()); else fondB = M.boucle(M.base + 'sons/' + reg.a + '.mp3', gainFond());
+    } else if (fondB) {
+      if (on === 'muet') fondB.volume(0);
+      else { fondB.stop(f == null ? 1.2 : f); fondB = null; }
+    }
+  }
+  function sonVisible() { el.sonf.disabled = !reg.c && !reg.d; }
+
+  // ───── écran apaisé (plein écran, séance en cours) ─────
+  var calmeT = 0, calme = false, px = -1, py = -1;
+  var eveilT = 0;
+  function apaise(oui) {
+    if (calme === oui) return;
+    calme = oui; el.g.classList.toggle('ch-calme', oui);
+    // au réveil, les boutons restent inertes un court instant : le toucher qui réveille ne déclenche rien (Safari iOS
+    // envoie son « click » à l'élément trouvé sous le doigt à la fin du toucher)
+    clearTimeout(eveilT);
+    if (!oui) { el.g.classList.add('ch-eveil'); eveilT = setTimeout(function () { el.g.classList.remove('ch-eveil'); }, 500); }
+  }
+  function veille() {   // 6 s sans geste pendant la séance en plein écran : l'écran s'apaise
+    clearTimeout(calmeT);
+    if (etat === 'cours' && estPlein()) calmeT = setTimeout(function () { if (etat === 'cours' && estPlein()) apaise(true); }, 6000);
+  }
+  function reveil() { if (calme) apaise(false); veille(); }
+  el.g.addEventListener('pointermove', function (e) {   // la souris qui bouge vraiment (pas un tremblement)
+    if (e.pointerType === 'touch') return;
+    if (px >= 0 && Math.abs(e.clientX - px) + Math.abs(e.clientY - py) < 8) return;
+    px = e.clientX; py = e.clientY; reveil();
+  });
+  el.g.addEventListener('pointerdown', reveil, true);   // boutons inactifs tant que l'écran est apaisé : ce geste ne fait que réveiller
+  document.addEventListener('keydown', function () { if (calme || estPlein()) reveil(); }, true);
+
   // ───── titre de l'onglet, cloches à venir ─────
   var tic = 0;
   function tique() {
@@ -134,21 +178,22 @@
     if (etat === 'repos') {
       cumul = 0; tours = []; rendTours();
       if (!mesure) { mesure = true; M.mesure('debut', { cloche: reg.c }); }
+      if (reg.d) M.son(urlCloche(), { gain: reg.s === 'gong' ? 0.72 : 0.62 });   // la cloche du départ
     }
     dire(M.t(etat === 'repos' ? 'dire_debut' : 'reprendre'));
     etat = 'cours'; debut = Date.now();
-    sauve(); maj(); anime(); lanceTic(); M.eveil(true);
+    sauve(); maj(); anime(); lanceTic(); M.eveil(true); fond(true); veille();
   }
   function pause() {
     if (etat !== 'cours') return;
     cumul = ecoule(); etat = 'pause';
-    annule(); clearInterval(tic); tique(); sauve(); maj(); dessine(); M.eveil(false);
+    annule(); clearInterval(tic); tique(); sauve(); maj(); dessine(); M.eveil(false); fond('muet'); reveil();
     dire(M.t('dire_pause', { t: M.horloge(Math.floor(cumul / 1000)) }));
   }
   function zero() {
     if (etat !== 'pause') return;
     etat = 'repos'; cumul = 0; tours = [];
-    annule(); clearInterval(tic); tique(); sauve(); maj(); dessine(); rendTours();
+    annule(); clearInterval(tic); tique(); sauve(); maj(); dessine(); rendTours(); fond(false);
     dire(M.t('dire_zero'));
   }
   function tour() {
@@ -163,7 +208,7 @@
     var ms = ecoule(), s = Math.round(ms / 1000), n = tours.length;
     if (estPlein()) sortPlein();
     etat = 'repos'; cumul = 0; tours = [];
-    annule(); clearInterval(tic); tique(); sauve(); maj(); dessine(); rendTours(); M.eveil(false);
+    annule(); clearInterval(tic); tique(); sauve(); maj(); dessine(); rendTours(); M.eveil(false); fond(false, 6); reveil();
     var note = reg.j ? noter(s) : false;
     montreFin({ s: s, n: n, note: note });
     M.mesure('fin', { minutes: Math.round(s / 60), tours: n, note: note ? 1 : 0 });
@@ -219,6 +264,17 @@
     }).join('');
     el.jvide.hidden = !!J.length;
     el.jt.hidden = !J.length;
+    // série de jours d'affilée (jusqu'à aujourd'hui, ou jusqu'à hier tant qu'aujourd'hui n'est pas encore médité) et total
+    var jours = {}, tot = 0;
+    J.forEach(function (e) { jours[minuit(e.d)] = 1; tot += e.s; });
+    var d0 = new Date(minuit(Date.now())), serie = 0;
+    if (!jours[d0.getTime()]) d0.setDate(d0.getDate() - 1);
+    while (jours[minuit(d0.getTime())]) { serie++; d0.setDate(d0.getDate() - 1); }
+    el.js.hidden = !J.length;
+    el.js.classList.toggle('un', !serie);
+    el.jsS.parentNode.hidden = !serie;
+    el.jsS.textContent = serie; el.jsSl.textContent = M.t(serie === 1 ? 'j_serie1' : 'j_serie');
+    el.jsT.textContent = duree(tot); el.jsTl.textContent = M.t(J.length === 1 ? 'j_tot1' : 'j_tot', { n: J.length });
     el.jt.textContent = w.n ? M.t(w.n === 1 ? 'j_total1' : 'j_total', { t: duree(w.s), n: w.n }) : M.t('j_rien7');
     var idx = []; for (var i = J.length - 1; i >= 0 && idx.length < (tout ? 60 : 4); i--) idx.push(i);
     el.jl.innerHTML = idx.map(function (i) {
@@ -300,6 +356,7 @@
   }
   function majPlein() {
     var p = estPlein();
+    if (!p) { clearTimeout(calmeT); apaise(false); } else veille();
     root.setAttribute('data-plein', p ? '1' : '0');
     el.pl.setAttribute('aria-label', M.t(p ? 'quitter_plein' : 'plein'));
     el.pl.setAttribute('title', M.t(p ? 'quitter_plein' : 'plein'));
@@ -319,10 +376,24 @@
   el.noter.addEventListener('click', function () {
     reg.j = !reg.j; el.noter.setAttribute('aria-checked', reg.j ? 'true' : 'false'); gardeReg();
   });
+  el.dep.addEventListener('click', function () {
+    reg.d = !reg.d; el.dep.setAttribute('aria-checked', reg.d ? 'true' : 'false'); gardeReg(); sonVisible();
+    if (reg.d) { ouvre(); M.prepare([urlCloche()]); }
+  });
+  el.volr.addEventListener('input', function () {
+    reg.av = +el.volr.value; el.volr.style.setProperty('--v', reg.av + '%');
+    el.volr.setAttribute('aria-valuetext', reg.av + ' %');
+    if (fondB && etat === 'cours') fondB.volume(gainFond());
+  });
+  el.volr.addEventListener('change', gardeReg);
   root.addEventListener('change', function (e) {
     var x = e.target; if (!x || !x.name) return;
-    if (x.name === 'ch-cl') {
-      reg.c = +x.value; gardeReg(); annule(); el.sonf.disabled = !reg.c;
+    if (x.name === 'ch-amb') {
+      reg.a = x.value; gardeReg(); el.vol.hidden = reg.a === 'aucun'; ouvre(); M.debloque();
+      if (fondB) { fondB.stop(1.5); fondB = null; }
+      if (etat === 'cours') fond(true);
+    } else if (x.name === 'ch-cl') {
+      reg.c = +x.value; gardeReg(); annule(); sonVisible();
       if (reg.c) { ouvre(); M.prepare([urlCloche()]); }
       cloches();
     } else if (x.name === 'ch-son') {
@@ -356,10 +427,20 @@
 
   // ───── départ ─────
   function coche(nom, v) { var r = root.querySelector('input[name="' + nom + '"][value="' + v + '"]'); if (r) r.checked = true; }
-  coche('ch-cl', reg.c); coche('ch-son', reg.s);
-  el.sonf.disabled = !reg.c;
+  coche('ch-cl', reg.c); coche('ch-son', reg.s); coche('ch-amb', reg.a);
+  sonVisible();
   el.noter.setAttribute('aria-checked', reg.j ? 'true' : 'false');
+  el.dep.setAttribute('aria-checked', reg.d ? 'true' : 'false');
+  el.vol.hidden = reg.a === 'aucun';
+  el.volr.value = reg.av; el.volr.style.setProperty('--v', reg.av + '%'); el.volr.setAttribute('aria-valuetext', reg.av + ' %');
+  if (el.calmeT && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) el.calmeT.textContent = M.t('calme_s');
   maj(); rendTours(); rendJournal(); dessine(); majPlein();
   if (etat !== 'repos') tique();
-  if (etat === 'cours') { anime(); lanceTic(); M.eveil(true); }
+  if (etat === 'cours') {
+    anime(); lanceTic(); M.eveil(true);
+    if (reg.a !== 'aucun') {   // séance reprise après un rechargement : le son ne peut repartir qu'après un geste
+      var relance = function () { document.removeEventListener('pointerdown', relance, true); document.removeEventListener('keydown', relance, true); if (etat === 'cours') fond(true); };
+      document.addEventListener('pointerdown', relance, true); document.addEventListener('keydown', relance, true);
+    }
+  }
 })();

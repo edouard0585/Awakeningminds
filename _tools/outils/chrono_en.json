@@ -218,6 +218,16 @@
   "dire_debut": "Stopwatch started",
   "dire_pause": "Paused at {t}",
   "dire_tour": "Lap {n}: {t}",
-  "dire_zero": "Reset to zero"
+  "dire_zero": "Reset to zero",
+  "depart": "Bell when you start",
+  "fond": "Background sound",
+  "fonds": {"aucun": "Silence", "pluie": "Rain", "riviere": "Stream", "feu": "Crackling fire", "bols": "Crystal bowls", "f432": "Pad 432 Hz"},
+  "volume": "Background volume",
+  "calme_t": "Tap the screen to bring the buttons back",
+  "calme_s": "Move the mouse to bring the buttons back",
+  "j_serie": "days in a row",
+  "j_serie1": "day in a row",
+  "j_tot": "in total, over {n} sessions",
+  "j_tot1": "in total, over 1 session"
  }
 }

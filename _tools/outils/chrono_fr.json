@@ -219,6 +219,16 @@
   "dire_debut": "Chronomètre lancé",
   "dire_pause": "En pause à {t}",
   "dire_tour": "Tour {n} : {t}",
-  "dire_zero": "Remis à zéro"
+  "dire_zero": "Remis à zéro",
+  "depart": "Cloche au départ",
+  "fond": "Fond sonore",
+  "fonds": {"aucun": "Silence", "pluie": "Pluie", "riviere": "Rivière", "feu": "Feu de bois", "bols": "Bols de cristal", "f432": "Nappe 432 Hz"},
+  "volume": "Volume du fond",
+  "calme_t": "Touche l’écran pour revoir les boutons",
+  "calme_s": "Bouge la souris pour revoir les boutons",
+  "j_serie": "jours d’affilée",
+  "j_serie1": "jour d’affilée",
+  "j_tot": "au total, en {n} séances",
+  "j_tot1": "au total, en 1 séance"
  }
 }

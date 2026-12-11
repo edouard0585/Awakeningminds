@@ -8,12 +8,30 @@ toutes les N minutes (bol ou gong du dépôt, assets/outils/gongs/, programmée 
 Habillage (11-12-2026) : boîtier de laiton poli au bord moleté et cadran bleu nuit soleillé (images peintes
 assets/outils/chrono/cadran-laiton-soleille-*.webp), chiffres et graduations dorés, verre bombé, aiguille fine qui suit
 la perle, boutons-poussoirs de laiton, icônes du bol et du gong (les mêmes que dans l'app).
-Script : assets/outils/chrono.js (inchangé). Textes : _tools/outils/chrono_<langue>.json (clé « outil »)."""
+Script : assets/outils/chrono.js. Textes : _tools/outils/chrono_<langue>.json (clé « outil »).
+
+12-12-2026 (demande d'Edouard : « réfléchis à comment améliorer », de vraies aides, rien de gadget) :
+- fond sonore facultatif sous le silence (pluie, rivière, feu de bois, bols de cristal, nappe 432 Hz : boucles CC0 ou
+  d'Edouard, aucun crédit obligatoire), volume réglable, niveaux égalisés comme dans l'outil des sons (NIV) ; il se tait à la
+  pause et s'éteint en fondu à la fin ;
+- cloche au départ (facultative) : le son choisi marque le début de la séance ;
+- écran apaisé en plein écran : pendant la séance, après quelques secondes sans geste, boutons et graduations s'effacent et
+  le cadran baisse sa lumière (pratique dans le noir) ; un toucher, la souris ou une touche les ramènent ;
+- journal : série de jours d'affilée et total depuis le début ;
+- téléphone : le choix de la cloche passe sur deux rangées (3 + 2) sous 420 px, plus aucun libellé serré."""
 import math
 
 JS = ['commun', 'chrono']
 CLOCHES = [0, 1, 5, 10, 15]        # une cloche toutes les N minutes (0 : aucune)
 SONS = ['bol', 'gong']             # assets/outils/gongs/<nom>.mp3
+FONDS = ['aucun', 'pluie', 'riviere', 'feu', 'bols', 'f432']   # assets/outils/sons/<nom>.mp3 (CC0, f432 d'Edouard)
+# Niveaux des boucles (dB) : les mêmes que l'outil des sons (sons.py, NIV : -18 LUFS à plein volume, feu -20 LUFS)
+NIV = {'pluie': 0.1, 'riviere': -1.0, 'feu': 8.2, 'bols': -0.1, 'f432': 1.0}
+VOL = 50                           # volume du fond sonore au départ (0 à 100)
+SILENCE = ('plume-sur-galet', {    # image de l'app pour « Silence » (copie de assets/outils/bodyscan/)
+    'fr': ('Plume blanche posée sur un galet', 'Silence, sans fond sonore'),
+    'en': ('White feather resting on a pebble', 'Silence, no background sound'),
+    'es': ('Pluma blanca sobre un guijarro', 'Silencio, sin sonido de fondo')})
 SEANCES_COURT = ['learnFirstSilence', 'appren08']   # après une séance de moins de 10 min
 SEANCES_LONG = ['appren05', 'tradi02']              # après une séance plus longue
 IMG = '/assets/outils/chrono/'
@@ -42,6 +60,11 @@ _PLEIN = """
 .ch-g§ .ch-sous{font-size:clamp(13px,2vmin,17px)}
 .ch-g§ .ch-tours{max-height:24vh}
 .ch-g§ .ch-pl{top:max(16px,env(safe-area-inset-top));right:16px}
+.ch-g§.ch-calme{cursor:none}
+.ch-g§.ch-calme .ch-cmd,.ch-g§.ch-calme .ch-pl,.ch-g§.ch-calme .ch-tours,.ch-g§.ch-calme .ch-clav{opacity:0;pointer-events:none}
+.ch-g§.ch-calme .ch-cadran{opacity:.34}
+.ch-g§.ch-calme .ch-calme-t{opacity:.5}
+.ch-g§.ch-eveil .ch-cmd,.ch-g§.ch-eveil .ch-pl{pointer-events:none}
 """
 CSS_PLEIN = ''.join(_PLEIN.replace('§', s) for s in (':fullscreen', ':-webkit-full-screen', '.ch-plein'))
 
@@ -135,6 +158,19 @@ CSS = """
 .ch-sonf .ot-seg label{gap:8px;padding-left:7px}
 .ch-sonf label img{width:28px;height:28px;margin:0;border:0;border-radius:50%;flex:none;object-fit:cover;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 .ch-r .ot-switch{justify-self:start;margin:-4px 0 -6px;text-align:left}
+.ch-r .ot-switch+.ot-switch{margin-top:-10px}
+.ch-ambf .ot-seg label{gap:8px;padding-left:7px}
+.ch-ambf label img{width:28px;height:28px;margin:0;border:0;border-radius:50%;flex:none;object-fit:cover;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.ch-vol{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.ch-vol .ot-range{flex:1;max-width:240px}
+.ch-js{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 0}.ch-js.un{grid-template-columns:minmax(0,1fr)}
+.ch-js p{display:grid;align-content:start;gap:3px;margin:0;padding:11px 13px 10px;border-radius:15px;border:1px solid rgba(212,175,106,.24);
+ background:linear-gradient(160deg,rgba(212,175,106,.1),rgba(255,255,255,.01) 70%)}
+.ch-js b{font:600 clamp(19px,5.4vw,27px)/1.1 'Cormorant Garamond',Georgia,serif;color:#F3D9A4;font-variant-numeric:lining-nums tabular-nums}
+.ch-js span{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.ch-calme-t{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));margin:0;padding:0 24px;text-align:center;pointer-events:none;
+ font:500 13.5px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.02em;color:var(--muted);opacity:0;transition:opacity 1.6s ease}
+.ch-g .ch-cmd,.ch-g .ch-pl,.ch-g .ch-tours,.ch-g .ch-clav,.ch-g .ch-cadran{transition:opacity 1.4s ease}
 .ch-j .ot-k{margin:0}
 .ch-jt{margin:-6px 0 0;font:600 23px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .ch-jb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:96px;margin:0;padding:0;list-style:none}
@@ -173,11 +209,14 @@ CSS = """
 .ch-fin-a .ot-btn,.ch-fin-a .ot-btn2{min-height:46px}
 .ch-fin .ot-r-t{margin:6px 0 0}
 @media(max-width:880px){.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "f" "r"}}
+@media(max-width:420px){.ch-clf .ot-seg{grid-template-columns:repeat(6,minmax(0,1fr))}.ch-clf .ot-seg label{grid-column:span 2;font-size:14px}
+ .ch-clf .ot-seg input:nth-of-type(n+4)+label{grid-column:span 3}}
 @media(max-width:560px){.ch{gap:16px}.ch-g{padding:20px 10px 14px;border-radius:22px;gap:14px}.ch-cadran{width:min(100%,318px)}
  .ch-temps{font-size:clamp(46px,14vw,58px)}.ch.ch-h .ch-temps{font-size:clamp(36px,11vw,46px)}
  .ch-bi{width:52px;height:52px}.ch-go .ch-bi{width:70px;height:70px}.ch-bw{height:72px}.ch-b{min-width:62px}
  .ch-bloc{padding:16px 14px 14px}.ch-clf .ot-seg label{padding:0 2px;font-size:13px}.ch-tours th,.ch-tours td{padding:8px 5px}}
-@media(prefers-reduced-motion:reduce){.ch[data-etat="cours"] .ch-cs{visibility:hidden}.ch[data-etat="cours"] .ch-perle .h{animation:none}}
+@media(prefers-reduced-motion:reduce){.ch[data-etat="cours"] .ch-cs{visibility:hidden}.ch[data-etat="cours"] .ch-perle .h{animation:none}
+ .ch-g .ch-cmd,.ch-g .ch-pl,.ch-g .ch-tours,.ch-g .ch-clav,.ch-g .ch-cadran,.ch-calme-t{transition:none}}
 """ + CSS_PLEIN
 
 _SVG = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"'
@@ -251,7 +290,8 @@ def widget(c):
     g = (f'<div class="ch-g"><button type="button" class="ch-pl" aria-label="{E(o["plein"])}" title="{E(o["plein"])}">{I_PLEIN}{I_SORT}</button>'
          f'<div class="ch-cadran">{scene()}<div class="ch-centre"><p class="ch-etat">{E(o["etat_pret"])}</p>'
          f'<p class="ch-temps" role="timer"><span class="ch-hms">00:00</span><span class="ch-cs">{E(o["sep"])}00</span></p>'
-         f'<p class="ch-sous" hidden></p></div></div>{cmd}{tours}{clav}</div>')
+         f'<p class="ch-sous" hidden></p></div></div>{cmd}{tours}{clav}'
+         f'<p class="ch-calme-t" aria-hidden="true">{E(o["calme_t"])}</p></div>')
     fin = (f'<div class="ch-fin" hidden tabindex="-1"><p class="ot-k">{E(o["fin_k"])}</p><p class="ch-fin-d"></p>'
            f'<ul class="ch-fin-c"></ul><p class="ch-fin-t">{E(o["fin_t"])}</p>'
            f'<div class="ch-fin-a"><button type="button" class="ot-btn ch-nouv">{E(o["nouvelle"])}</button>'
@@ -270,9 +310,17 @@ def widget(c):
          + ''.join(f'<input type="radio" name="ch-son" id="ch-son-{v}" value="{v}"><label for="ch-son-{v}">'
                    f'{_img(c, ICONES_SON[v][0], 28, *ICONES_SON[v][1][lg])}{E(o["sons"][v])}</label>' for v in SONS)
          + '</div></fieldset>'
+         f'<button type="button" class="ot-switch ch-dep" role="switch" aria-checked="false"><i aria-hidden="true"></i>{E(o["depart"])}</button>'
          f'<button type="button" class="ot-switch ch-noter" role="switch" aria-checked="true"><i aria-hidden="true"></i>{E(o["noter"])}</button></div>'
+         f'<div class="ch-bloc ch-ambf"><fieldset><legend class="ot-k">{E(o["fond"])}</legend><div class="ot-seg" role="radiogroup">'
+         + ''.join(f'<input type="radio" name="ch-amb" id="ch-amb-{k}" value="{k}"' + (' checked' if k == 'aucun' else '') + f'><label for="ch-amb-{k}">'
+                   + (_img(c, SILENCE[0], 28, *SILENCE[1][lg]) if k == 'aucun' else c.icone_son(k, o['fonds'][k], 28))
+                   + f'{E(o["fonds"][k])}</label>' for k in FONDS)
+         + f'</div><label class="ch-vol" hidden><span>{E(o["volume"])}</span><input class="ot-range ch-volr" type="range" min="0" max="100" '
+         f'value="{VOL}" style="--v:{VOL}%"></label></fieldset></div>'
          f'<div class="ch-bloc ch-j"><p class="ot-k">{E(o["j_t"])}</p><p class="ch-jt"></p>'
-         f'<ol class="ch-jb" aria-label="{E(o["j_semaine"])}"></ol><p class="ch-jvide">{E(o["j_vide"])}</p><ul class="ch-jl" data-x="{E(croix)}"></ul>'
+         f'<ol class="ch-jb" aria-label="{E(o["j_semaine"])}"></ol><div class="ch-js" hidden><p class="ch-js-s"><b></b><span></span></p>'
+         f'<p class="ch-js-t"><b></b><span></span></p></div><p class="ch-jvide">{E(o["j_vide"])}</p><ul class="ch-jl" data-x="{E(croix)}"></ul>'
          f'<div class="ch-ja"><button type="button" class="ch-lien ch-jtout" hidden></button>'
          f'<button type="button" class="ch-lien ch-jeff" hidden>{E(o["j_effacer"])}</button></div>'
          f'<div class="ch-jconf" hidden><p></p><button type="button" class="ot-btn2 ch-joui">{E(o["j_oui"])}</button>'
@@ -283,12 +331,13 @@ def widget(c):
 
 def donnees(c):
     o = c.o
-    return {'chrono': {'cloches': CLOCHES, 'sons': SONS},
+    return {'chrono': {'cloches': CLOCHES, 'sons': SONS, 'fonds': FONDS, 'niv': NIV, 'vol': VOL},
             't': {k: o[k] for k in ('sep', 'etat_pret', 'etat_cours', 'etat_pause', 'demarrer', 'pauser', 'reprendre', 'tour', 'zero',
                                     'zero_a', 'tour_n', 'rapide', 'lent', 'plein', 'quitter_plein', 'd_s', 'd_m', 'd_m0', 'd_h',
                                     'j_total', 'j_total1', 'j_rien7', 'j_jour', 'j_tout', 'j_moins', 'j_suppr', 'j_confirme', 'j_efface',
                                     'fin_k', 'fin_note', 'fin_court', 'fin_pas', 'fin_tours', 'fin_tours1', 'fin_semaine', 'partage_t',
-                                    'dire_debut', 'dire_pause', 'dire_tour', 'dire_zero')}}
+                                    'dire_debut', 'dire_pause', 'dire_tour', 'dire_zero', 'calme_t', 'calme_s',
+                                    'j_serie', 'j_serie1', 'j_tot', 'j_tot1')}}
 
 
 def ld(c):
