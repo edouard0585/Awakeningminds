@@ -1,15 +1,24 @@
-/* MeditaDream · sphère de respiration « inspirer expirer » (08-12-2026). Dépend de commun.js (window.MDO).
-   La sphère (canvas 2D : dégradés, halo, particules) grandit à l'inspiration, se tient pendant la rétention et se vide à
-   l'expiration. L'anneau autour montre tout le cycle (trait plein : inspire et expire ; pointillés : rétentions) et un
-   point lumineux y avance. États : repos → cours ⇄ pause → fin.
+/* MeditaDream · « inspirer expirer » (08-12-2026 ; femme à la bulle de chewing-gum du 11-12-2026 au soir). Dépend de commun.js
+   (window.MDO) et de respiration/femme.js (window.MDFemme). Même moteur que assets/outils/sphere/bulle-de-verre.js (rythmes,
+   durées, consignes vocales, note douce, bol de fin, pause, plein écran, mémoire des réglages) : seul le dessin change.
+   La jeune femme dessinée par Edouard tient une bulle de chewing-gum rose aux lèvres. La bulle gonfle quand on expire et
+   dégonfle quand on inspire, sans jamais quitter les lèvres ; la poitrine, les épaules et la cape suivent le souffle
+   (WebGL, femme.js). Derrière elle, un halo qui respire et l'anneau du cycle (trait : inspire et expire ; perles :
+   rétentions ; losange doré au début de chaque temps), où une petite comète avance. Les mots du souffle et le décompte
+   sont écrits sous elle, jamais sur son visage.
+   Fin de séance : la bulle enfle une dernière fois puis lui éclate dans la figure (« pop » : morceaux de la bulle, petits
+   traits, un petit bruit si le son est choisi) ; la gomme reste collée sur le nez, les joues et le menton, elle sourit,
+   et le bloc de fin arrive une seconde et demie plus tard.
+   États : repos → cours ⇄ pause → fin.
    Minutage : tout se déduit de l'horloge (performance.now), jamais d'un compteur : un onglet ralenti retrouve la bonne
    phase. Une expiration de 3 s ouvre la séance (vider les poumons), puis les cycles s'enchaînent ; une durée en minutes
    est arrondie au cycle entier (on ne s'arrête jamais au milieu d'un souffle).
    Son : consignes de la voix de l'app (inspire, retiens, expire, « puis relâche » après une rétention) ou note douce,
    programmées sur l'horloge audio 2,2 s à l'avance (70 s quand l'onglet est caché : ses minuteries ralentissent),
-   annulées à la pause. Fin : un bol chantant, la sphère se pose, puis le bloc de fin et les séances de l'app.
-   Mouvement réduit (MDO.reduit) : la sphère garde sa taille ; sa lumière monte et descend, l'anneau avance par paliers
-   d'une seconde. Réglages gardés dans ce navigateur (mdo_sphere) ; un lien #46 (ou #478…) règle le rythme.
+   annulées à la pause. Fin : un bol chantant.
+   Mouvement réduit (MDO.reduit) : image fixe (la femme et sa bulle ne bougent plus), les consignes sont écrites et dites,
+   l'anneau avance par paliers d'une seconde ; à la fin, la gomme apparaît sans éclats.
+   Réglages gardés dans ce navigateur (mdo_sphere) ; un lien #46 (ou #478…) règle le rythme.
    Mesure : MDO.mesure('debut' | 'fin' | 'stop', {rythme, minutes}). */
 (function () {
   'use strict';
@@ -18,7 +27,7 @@
   var C = M.D.sphere || {}, T = M.D.t || {};
   var $ = function (s) { return root.querySelector(s); };
   var el = {
-    scene: $('.sp-scene'), cv: $('.sp-cv'), centre: $('.sp-centre'), mot: $('.sp-mot'), compte: $('.sp-compte'), pe: $('.sp-pe'),
+    scene: $('.sp-scene'), cv: $('.sp-cv'), gl: $('.sp-gl'), femme: $('.sp-femme'), centre: $('.sp-centre'), mot: $('.sp-mot'), compte: $('.sp-compte'), pe: $('.sp-pe'),
     i1: $('.sp-i1'), i2: $('.sp-i2'), go: $('.sp-go'), stop: $('.sp-stop'), dire: $('.sp-dire'), libre: $('.sp-libre'),
     fin: $('.sp-fin'), finT: $('.sp-fin-t'), s1: $('.sp-s1'), s2: $('.sp-s2'), s3: $('.sp-s3'), encore: $('.sp-encore'),
     fr: $('.sp-f-rythme'), fd: $('.sp-f-duree')
@@ -125,121 +134,116 @@
     }
   }
 
-  // ───────────── dessin ─────────────
-  var parts = [];
-  function particules() {
-    var n = window.innerWidth < 640 ? 60 : 104; parts = [];
-    for (var i = 0; i < n; i++) {
-      var gros = Math.random() < 0.08;
-      parts.push({ a: Math.random() * TAU, w: (Math.random() < 0.5 ? -1 : 1) * (0.025 + Math.random() * 0.08), d: Math.pow(Math.random(), 0.85),
-        s: gros ? 2.2 + Math.random() * 1.6 : 0.5 + Math.random() * 1.2, tw: 0.5 + Math.random() * 1.4, ph: Math.random() * TAU, k: 0.35 + Math.random() * 0.8, c: Math.random() < 0.55 });
-    }
-  }
-  var spr = {};
-  function sprite(c) {          // un point de lumière flou, dessiné une seule fois par couleur
+  // ───────────── dessin : la femme à la bulle de chewing-gum ─────────────
+  // Deux toiles : derrière, le halo et l'anneau du cycle (canvas 2D) ; devant, la femme, sa bulle, les éclats et la gomme
+  // (WebGL, respiration/femme.js). Tant que la seconde n'est pas prête, l'image fixe de la page reste visible.
+  var spr = {}, BLANC = [255, 255, 255], KMIN = 0.44, KMAX = 1, ENFLE = 0.45;
+  var F = null, popA = 0, popDit = false, tVie = 0, Hh = 0;
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a < 0 ? 0 : a > 1 ? 1 : a).toFixed(3) + ')'; }
+  function mix(a, b, f) { return [Math.round(a[0] + (b[0] - a[0]) * f), Math.round(a[1] + (b[1] - a[1]) * f), Math.round(a[2] + (b[2] - a[2]) * f)]; }
+  function toile(n) { var c = document.createElement('canvas'); c.width = c.height = n; return c; }
+  function sprite(c) {           // point de lumière, dessiné une fois par couleur
     var k = String(c); if (spr[k]) return spr[k];
-    var cv = document.createElement('canvas'); cv.width = cv.height = 64;
-    var x = cv.getContext('2d'), q = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-    q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.15, rgba(c, 0.95)); q.addColorStop(0.4, rgba(c, 0.26)); q.addColorStop(1, rgba(c, 0));
+    var cv = toile(64), x = cv.getContext('2d'), q = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.14, rgba(c, 0.95)); q.addColorStop(0.38, rgba(c, 0.26)); q.addColorStop(1, rgba(c, 0));
     x.fillStyle = q; x.fillRect(0, 0, 64, 64);
     return (spr[k] = cv);
   }
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a < 0 ? 0 : a > 1 ? 1 : a).toFixed(3) + ')'; }
   function taille() {
     var w = el.scene.clientWidth; if (!w) return;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var px = Math.round(w * dpr);
-    if (el.cv.width !== px) { el.cv.width = px; el.cv.height = px; }
-    W = px; dessine(performance.now() / 1000);
+    var px = Math.round(w * dpr), py = Math.round(el.scene.clientHeight * dpr);
+    if (el.cv.width !== px || el.cv.height !== py) { el.cv.width = px; el.cv.height = py; }
+    W = px; Hh = py;
+    if (F) F.taille();
+    dessine(performance.now() / 1000);
   }
-  function anneau(cx, cy, r, A, B) {
-    var i, gap = phases.length > 1 ? 0.045 : 0;
-    g.lineCap = 'round';
+  function losange(x, y, a, O) { // repère doré au début de chaque temps du cycle
+    var z = 2.5 * dpr;
+    g.save(); g.translate(x, y); g.rotate(a);
+    g.fillStyle = rgba(O, 0.75); g.beginPath(); g.moveTo(0, -z); g.lineTo(z * 0.75, 0); g.lineTo(0, z); g.lineTo(-z * 0.75, 0); g.closePath(); g.fill();
+    g.restore();
+  }
+  function anneau(cx, cy, r, A, B, O) {
+    var i, k, gap = phases.length > 1 ? 0.05 : 0;
+    g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    g.lineWidth = 1 * dpr; g.strokeStyle = rgba(A, 0.06); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
     for (i = 0; i < phases.length; i++) {
-      var p = phases[i], tenu = p.n === 'retiens' || p.n === 'pause';
+      var p = phases[i], tenu = p.n === 'retiens' || p.n === 'pause', c = p.n === 'inspire' ? A : B;
       var a0 = -Math.PI / 2 + TAU * p.debut / cycle + gap, a1 = -Math.PI / 2 + TAU * (p.debut + p.d) / cycle - gap;
-      g.setLineDash(tenu ? [1.2 * dpr, 5.5 * dpr] : []);
-      g.lineWidth = (tenu ? 2.4 : 2) * dpr;
-      g.strokeStyle = rgba(p.n === 'inspire' ? A : B, p.n === 'inspire' ? 0.5 : tenu ? 0.55 : 0.32);
-      g.beginPath(); g.arc(cx, cy, r, a0, Math.max(a0 + 0.02, a1)); g.stroke();
+      if (tenu) {                // rétention : une rangée de perles de lumière
+        var nb = Math.max(2, Math.round((a1 - a0) * r / (7.5 * dpr)));
+        g.fillStyle = rgba(B, 0.55);
+        for (k = 0; k <= nb; k++) { var aa = a0 + (a1 - a0) * k / nb; g.beginPath(); g.arc(cx + Math.cos(aa) * r, cy + Math.sin(aa) * r, 1.25 * dpr, 0, TAU); g.fill(); }
+      } else {
+        g.lineWidth = 5 * dpr; g.strokeStyle = rgba(c, 0.05); g.beginPath(); g.arc(cx, cy, r, a0, Math.max(a0 + 0.02, a1)); g.stroke();
+        g.lineWidth = 1.6 * dpr; g.strokeStyle = rgba(c, p.n === 'inspire' ? 0.42 : 0.28); g.beginPath(); g.arc(cx, cy, r, a0, Math.max(a0 + 0.02, a1)); g.stroke();
+      }
+      if (phases.length > 1) losange(cx + Math.cos(a0 - gap) * r, cy + Math.sin(a0 - gap) * r, a0 - gap, O);
     }
-    g.setLineDash([]);
-    if (etat !== 'cours' && etat !== 'pause') return;
+    if (etat !== 'cours' && etat !== 'pause') { g.globalCompositeOperation = 'source-over'; return; }
     var w = eVis < 0 ? 0 : eVis - Math.floor(eVis / cycle) * cycle;
     if (M.reduit) w = Math.floor(w);
     var ang = -Math.PI / 2 + TAU * w / cycle, x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
-    if (w > 0.05) { g.lineWidth = 2.6 * dpr; g.strokeStyle = rgba(A, 0.8); g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, ang); g.stroke(); }
-    var q = g.createRadialGradient(x, y, 0, x, y, 10 * dpr);
-    q.addColorStop(0, rgba([255, 255, 255], 0.95)); q.addColorStop(0.3, rgba(A, 0.75)); q.addColorStop(1, rgba(B, 0));
-    g.fillStyle = q; g.beginPath(); g.arc(x, y, 10 * dpr, 0, TAU); g.fill();
+    if (w > 0.05) {              // le chemin parcouru, puis une traîne plus claire près de la tête
+      g.lineWidth = 6 * dpr; g.strokeStyle = rgba(A, 0.07); g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, ang); g.stroke();
+      g.lineWidth = 1.8 * dpr; g.strokeStyle = rgba(A, 0.5); g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, ang); g.stroke();
+      var tr = Math.min(0.55, ang + Math.PI / 2), cl = mix(A, BLANC, 0.5);
+      for (k = 0; k < 8; k++) {
+        g.lineWidth = (2.8 - k * 0.22) * dpr; g.strokeStyle = rgba(cl, 0.34 * (1 - k / 8));
+        g.beginPath(); g.arc(cx, cy, r, ang - tr * (k + 1) / 8, ang - tr * k / 8); g.stroke();
+      }
+    }
+    var z = 16 * dpr; g.drawImage(sprite(A), x - z, y - z, 2 * z, 2 * z);
+    z = 6.5 * dpr; g.drawImage(sprite(O), x - z, y - z, 2 * z, 2 * z);
+    g.globalCompositeOperation = 'source-over';
   }
-  function onde(cx, cy, R, Rout, A, H) {   // une onde à chaque souffle : elle s’éloigne à l’expiration, revient à l’inspiration
+  function onde(cx, cy, R, Rout, A, H) {   // une onde à chaque souffle : elle part de la bulle à l'expiration, y revient à l'inspiration
     if ((etat !== 'cours' && etat !== 'pause') || M.reduit) return;
     var p = position(eVis); if (p.n !== 'inspire' && p.n !== 'expire') return;
     var f = (eVis - debutK(p.k)) / Math.min(2.8, p.d); if (f < 0 || f >= 1) return;
     var r = p.n === 'expire' ? R + (Rout - R) * Math.pow(f, 0.7) : Rout - (Rout - R * 1.06) * doux(f);
-    var a = p.n === 'expire' ? 0.42 * (1 - f) * (1 - f) : 0.3 * Math.sin(Math.PI * f);
-    g.lineWidth = (0.8 + 1.6 * (1 - f)) * dpr; g.strokeStyle = rgba(p.n === 'expire' ? H : A, a);
-    g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
+    var a = p.n === 'expire' ? 0.3 * (1 - f) * (1 - f) : 0.2 * Math.sin(Math.PI * f), c = p.n === 'expire' ? H : A;
+    g.globalCompositeOperation = 'lighter';
+    g.lineWidth = (5 + 9 * (1 - f)) * dpr; g.strokeStyle = rgba(c, a * 0.16); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
+    g.lineWidth = (0.8 + 1.4 * (1 - f)) * dpr; g.strokeStyle = rgba(c, a); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
+    g.globalCompositeOperation = 'source-over';
+  }
+  function pop(t) {               // secondes depuis l'éclatement (< 0 : la bulle est encore là)
+    return etat === 'fin' && popA ? t - popA : -1;
   }
   function dessine(t) {
     if (!W) return;
-    var th = C.themes[reg.theme], A = th[0], B = th[1], D = th[2], H = th[3];
-    var s = W, cx = s / 2, cy = s / 2, Rmax = s * 0.33, Rmin = Rmax * 0.5, Rout = s * 0.49;
-    var calme = M.reduit, L = Ld, tl = calme ? 0.66 : L, lum = calme ? 0.3 + 0.7 * L : 0.55 + 0.45 * L;
-    var R = Rmin + (Rmax - Rmin) * tl, i, q, x, y;
-    if (reg.theme === 'nuit') lum *= 0.85;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, s, s);
-    // halo lointain, qui s’ouvre avec le souffle
-    q = g.createRadialGradient(cx, cy, R * 0.6, cx, cy, Math.min(Rout, R * 2.4));
-    q.addColorStop(0, rgba(H, 0.34 * lum)); q.addColorStop(0.4, rgba(H, 0.11 * lum)); q.addColorStop(1, rgba(H, 0));
-    g.fillStyle = q; g.fillRect(0, 0, s, s);
-    anneau(cx, cy, s * 0.435, A, B);
-    onde(cx, cy, R, Rout, A, H);
-    // corps : un verre profond, lumineux sur le bord (le texte reste lisible au centre)
-    q = g.createRadialGradient(cx, cy + R * 0.08, R * 0.05, cx, cy, R);
-    q.addColorStop(0, rgba(D, 0.58 + 0.14 * lum)); q.addColorStop(0.62, rgba(D, 0.7 + 0.12 * lum));
-    q.addColorStop(0.9, rgba(B, 0.62 + 0.25 * lum)); q.addColorStop(1, rgba(A, 0.78 + 0.2 * lum));
-    g.fillStyle = q; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill();
-    // lumière vivante à l’intérieur, et lumière qui traverse le verre vers le bas
-    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.clip(); g.globalCompositeOperation = 'lighter';
-    for (i = 0; i < 3; i++) {
-      var aa = (calme ? 0 : t * (0.08 + i * 0.035) * (i % 2 ? -1 : 1)) + i * 2.1, rr = R * (0.28 + 0.13 * i);
-      x = cx + Math.cos(aa) * rr; y = cy + Math.sin(aa * 1.3) * rr * 0.8;
-      q = g.createRadialGradient(x, y, 0, x, y, R * 0.75);
-      q.addColorStop(0, rgba(i === 1 ? B : H, 0.17 * lum)); q.addColorStop(1, rgba(H, 0));
-      g.fillStyle = q; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    var th = C.themes[reg.theme], A = th[0], B = th[1], D = th[2], H = th[3], O = th[4] || [255, 228, 178];
+    var s = W, cx = s / 2, cy = s * 0.47, calme = M.reduit, L = calme ? 0.5 : Ld, lum = 0.5 + 0.5 * L, q;
+    if (reg.theme === 'nuit') lum *= 0.9;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, s, Hh);
+    // halo : une lumière qui respire derrière elle (plus claire poumons pleins)
+    q = g.createRadialGradient(cx, cy * 0.92, s * 0.06, cx, cy, s * 0.5);
+    q.addColorStop(0, rgba(mix(H, A, 0.35), 0.3 * lum)); q.addColorStop(0.4, rgba(H, 0.17 * lum)); q.addColorStop(0.75, rgba(mix(H, D, 0.5), 0.07 * lum)); q.addColorStop(1, rgba(D, 0));
+    g.fillStyle = q; g.fillRect(0, 0, s, Hh);
+    anneau(cx, cy, s * 0.445, A, B, O);
+    // l'onde part de la bulle (à droite du visage)
+    onde(s * 0.62, s * 0.235, s * 0.03 + s * 0.05 * (1 - L), s * 0.4, A, H);
+    if (!F || !F.ok) return;
+    var p = pop(t), k = KMIN + (KMAX - KMIN) * (calme ? 0.55 : 1 - L);
+    if (etat === 'fin' && popA) {                       // la bulle enfle une dernière fois, puis éclate
+      var e = Math.min(1, Math.max(0, (t - (popA - ENFLE)) / ENFLE)); k = kFin * (1 + 0.17 * e * e);
+      if (p >= 0 && !popDit) { popDit = true; ecrit('mot', el.mot, M.t('pop')); }
     }
-    q = g.createRadialGradient(cx + R * 0.12, cy + R * 0.62, 0, cx + R * 0.12, cy + R * 0.62, R * 0.62);
-    q.addColorStop(0, rgba(A, 0.26 * lum)); q.addColorStop(0.5, rgba(B, 0.1 * lum)); q.addColorStop(1, rgba(B, 0));
-    g.fillStyle = q; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-    g.restore();
-    g.globalCompositeOperation = 'lighter';
-    // bord net et halo proche
-    g.lineWidth = 1.3 * dpr; g.strokeStyle = rgba(A, 0.35 + 0.4 * lum); g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
-    q = g.createRadialGradient(cx, cy, R * 0.97, cx, cy, R * 1.36);
-    q.addColorStop(0, rgba(H, 0.34 * lum)); q.addColorStop(1, rgba(H, 0));
-    g.fillStyle = q; g.beginPath(); g.arc(cx, cy, R * 1.36, 0, TAU); g.arc(cx, cy, R * 0.97, 0, TAU, true); g.fill();
-    // reflet en croissant, en haut à gauche, et petit éclat
-    q = g.createLinearGradient(cx - R * 0.75, cy - R * 0.75, cx - R * 0.05, cy - R * 0.05);
-    q.addColorStop(0, 'rgba(255,255,255,' + (0.3 + 0.22 * lum).toFixed(3) + ')'); q.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = q; g.beginPath(); g.arc(cx, cy, R * 0.95, 0, TAU); g.arc(cx + R * 0.055, cy + R * 0.075, R * 0.95, 0, TAU); g.fill('evenodd');
-    g.save(); g.translate(cx - R * 0.44, cy - R * 0.47); g.rotate(-0.75); g.scale(1, 0.48);
-    q = g.createRadialGradient(0, 0, 0, 0, 0, R * 0.24); q.addColorStop(0, 'rgba(255,255,255,' + (0.22 + 0.16 * lum).toFixed(3) + ')'); q.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = q; g.beginPath(); g.arc(0, 0, R * 0.24, 0, TAU); g.fill(); g.restore();
-    // particules : serrées contre la sphère poumons pleins, dispersées poumons vides
-    var sa = sprite(A), sh = sprite(H);
-    for (i = 0; i < parts.length; i++) {
-      var p = parts[i], a = p.a + (calme ? 0 : p.w * t + p.k * L * 0.9);
-      var r0 = Rmin + 10 * dpr + p.d * (Rout - Rmin - 10 * dpr), r1 = Rmax + 5 * dpr + p.d * (Rout - Rmax - 5 * dpr) * 0.42;
-      var r = r0 + (r1 - r0) * (calme ? 0.5 : L) + (calme ? 0 : Math.sin(t * p.tw + p.ph) * 2.5 * dpr);
-      var al = (0.22 + 0.6 * (1 - p.d)) * (calme ? 0.7 : 0.62 + 0.38 * Math.sin(t * p.tw * 1.6 + p.ph)) * (0.5 + 0.5 * lum) * (p.s > 2 ? 0.3 : 1);
-      var z = p.s * dpr * (p.s > 2 ? 2.6 : 3.4 + 1.4 * L);
-      g.globalAlpha = al < 0 ? 0 : al > 1 ? 1 : al;
-      g.drawImage(p.c ? sa : sh, cx + Math.cos(a) * r - z, cy + Math.sin(a) * r - z, 2 * z, 2 * z);
-    }
-    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    if (!calme) el.centre.style.transform = 'scale(' + (0.9 + 0.16 * L).toFixed(3) + ')';
+    var fini = etat === 'fin' && (calme || !popA);      // fin sans animation : la gomme est déjà là
+    F.dessine({ L: L, t: calme ? 0 : tVie, bulle: fini ? null : k, pop: fini ? 9 : p,
+      gomme: fini ? 1 : p < 0.13 ? 0 : Math.min(1, (p - 0.13) / 0.1), sourire: fini ? 1 : p < 0.3 ? 0 : Math.min(1, (p - 0.3) / 0.6) });
+  }
+  var kFin = 1;
+  function bruitPop(dans) {       // un petit « pop » (seulement si un guide sonore est choisi)
+    var c = M.ac(); if (!c || reg.guide === 'aucun') return;
+    try {
+      var q0 = c.currentTime + dans, o = c.createOscillator(), a = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(540, q0); o.frequency.exponentialRampToValueAtTime(70, q0 + 0.09);
+      a.gain.setValueAtTime(0.0001, q0); a.gain.exponentialRampToValueAtTime(0.2, q0 + 0.006); a.gain.exponentialRampToValueAtTime(0.0001, q0 + 0.15);
+      o.connect(a); a.connect(c.destination); o.start(q0); o.stop(q0 + 0.2);
+    } catch (e) {}
   }
 
   // ───────────── boucle : horloge, textes, sons, image ─────────────
@@ -265,7 +269,7 @@
   function cible(t) {
     if (etat === 'cours') { var p = position(eVis); return niveau(p); }
     if (etat === 'repos') return M.reduit ? 0.55 : 0.5 + 0.07 * Math.sin(t * TAU / 8);
-    if (etat === 'fin') return 0.58;
+    if (etat === 'fin') return M.reduit ? 0.5 : 0.45 + 0.1 * Math.sin(t * TAU / 8);
     return Ld;
   }
   function boucle(now) {
@@ -274,10 +278,12 @@
     tic(now);
     var t = now / 1000, k = cible(t), tau = etat === 'cours' ? 0.05 : 0.7;
     Ld += (k - Ld) * (1 - Math.exp(-dt / tau));
+    var pv = etat === 'cours' ? position(eVis).n : '';
+    tVie += dt * (pv === 'retiens' || pv === 'pause' || etat === 'pause' ? 0.12 : 1);
     if (visible) dessine(t);
     if (actif()) raf = requestAnimationFrame(boucle);
   }
-  function actif() { return !document.hidden && (etat === 'cours' || (visible && (!M.reduit || Math.abs(cible(0) - Ld) > 0.002))); }
+  function actif() { return !document.hidden && (etat === 'cours' || (visible && (!M.reduit || (etat === 'fin' && popA && performance.now() / 1000 - popA < 1.4)))); }
   function lance() {
     if (!raf && actif()) { last = 0; raf = requestAnimationFrame(boucle); }
     if (etat === 'cours' && !minut) minut = setInterval(function () { tic(performance.now()); }, 250);
@@ -294,7 +300,8 @@
     if (e !== 'cours') el.mot.classList.remove('sp-l');
     if (e === 'pause') { ecrit('mot', el.mot, M.t('en_pause')); }
     if (e === 'repos') { ecrit('mot', el.mot, M.t('repos')); ecrit('compte', el.compte, ''); ecrit('i1', el.i1, ''); ecrit('i2', el.i2, ''); }
-    if (e === 'fin') { ecrit('mot', el.mot, '✦'); ecrit('compte', el.compte, ''); }
+    if (e === 'fin') { ecrit('mot', el.mot, popA && !M.reduit ? '' : M.t('pop')); ecrit('compte', el.compte, ''); }
+    if (e !== 'fin') { popA = 0; popDit = false; root.classList.remove('sp-finie'); }
     calmeFs();
     lance();
   }
@@ -337,14 +344,19 @@
     var it = (C.intention || {})[reg.rythme] || 'calme';
     Array.prototype.forEach.call(root.querySelectorAll('.sp-med'), function (x) { x.hidden = x.getAttribute('data-i') !== it; });
     ecrit('i1', el.i1, ''); ecrit('i2', el.i2, '');
+    kFin = KMIN + (KMAX - KMIN) * (1 - Ld); popDit = false;
+    popA = M.reduit ? 0 : performance.now() / 1000 + ENFLE;      // la bulle enfle 0,45 s puis éclate
+    if (popA) bruitPop(ENFLE);
     mode('fin');
     var montre = function () {
+      if (etat !== 'fin') return;
+      root.classList.add('sp-finie');
       if (root.classList.contains('sp-fs')) pleinEcran(false);
       el.fin.hidden = false;
       try { el.fin.focus({ preventScroll: true }); } catch (e) {}
       try { var r = el.fin.getBoundingClientRect(); if (r.top > window.innerHeight || r.bottom < 0) el.fin.scrollIntoView({ block: 'nearest', behavior: M.reduit ? 'auto' : 'smooth' }); } catch (e) {}
     };
-    if (root.classList.contains('sp-fs')) setTimeout(montre, 2600); else montre();
+    if (M.reduit) montre(); else setTimeout(montre, root.classList.contains('sp-fs') ? 3000 : 1900);   // le temps de voir la bulle éclater
     dire(M.t('dire_fin'));
     M.mesure('fin', { rythme: code(), minutes: Math.round(total / 60) });
   }
@@ -447,5 +459,12 @@
   }
   if ('ResizeObserver' in window) new ResizeObserver(function () { taille(); }).observe(el.scene);
   else window.addEventListener('resize', taille);
-  particules(); taille(); mode('repos');
+  if (window.MDFemme && C.femme) {
+    try {
+      F = window.MDFemme({ cv: el.gl, img: el.femme, atlas: C.femme.atlas, geo: C.femme.geo,
+        pret: function () { root.classList.add('sp-ok'); dessine(performance.now() / 1000); lance(); },
+        perdu: function () { root.classList.remove('sp-ok'); } });
+    } catch (e) { F = null; }
+  }
+  taille(); mode('repos');
 })();

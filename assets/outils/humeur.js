@@ -1,7 +1,10 @@
 /* MeditaDream · météo intérieure (11-12-2026). Dépend de commun.js (window.MDO).
-   Parcours : ciel → mot → intensité → besoin → programme en trois temps (maintenant, aujourd'hui, ce soir).
+   Parcours : ciel → mot → intensité → sept questions (corps, origine, énergie, nuit, entourage, temps, ce qui aide) → besoin
+   → programme en trois temps (maintenant, aujourd'hui, ce soir). Chaque réponse change le bilan : voir resultat().
+   Les météos notées avant le 11-12 au soir n'ont pas ces réponses (co, de, en, nu, au, tp, ai) : elles se relisent comme avant.
    Un toucher passe à l'étape suivante ; au clavier, les flèches choisissent, Entrée ou « Continuer » avance.
-   Historique dans ce navigateur seulement : mdo_humeur = [{d:'2026-12-11', c:'pluie', e:'tristesse', f:6, b:'reconforter'}] (60 jours au plus).
+   Historique dans ce navigateur seulement : mdo_humeur = [{d:'2026-12-11', c:'pluie', e:'tristesse', f:6, b:'reconforter', co:'poitrine', de:'relation', en:'basse',
+   nu:'courte', au:'personne', tp:'5', ai:'ecrire'}] (60 jours au plus).
    Mesure : MDO.mesure('debut' | 'fin' | 'souffle' | 'lien') ; aucune réponse (ciel, mot, besoin) n'est envoyée. */
 (function () {
   'use strict';
@@ -10,11 +13,14 @@
   var H = M.D.humeur || {}, X = H.txt || {};
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
-  var ETAPES = ['ciel', 'emo', 'force', 'besoin', 'res'];
+  var ETAPES = H.etapes || ['ciel', 'emo', 'force', 'besoin', 'res'], NQ = ETAPES.length - 1;
+  var CLES = H.cles || {}, PLUS = Object.keys(CLES).map(function (k) { return CLES[k]; });   // étape → clé du stockage (corps → co…)
   var TEINTE = { soleil: '243,200,110', eclaircies: '240,186,120', arcenciel: '206,164,240', nuages: '168,180,204',
     brouillard: '190,186,214', pluie: '118,160,226', orage: '152,118,226', vent: '130,204,190' };
   var lang = M.lang || document.documentElement.lang || 'fr';
-  var S = { c: null, e: null, f: 5, b: null }, ici = 'ciel', parti = false, tPointeur = 0, suite = 0, sf = null, effT = 0;
+  var S = { c: null, e: null, f: 5, b: null }, ici = 'ciel', parti = false, tPointeur = 0, suite = 0, sf = null, effT = 0, souffleB = null;
+  function complet() { return PLUS.length > 0 && PLUS.every(function (k) { return !!S[k]; }); }
+  function remplis(gab, o) { return String(gab || '').replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? '' : o[k]; }); }
   if (M.reduit) root.classList.add('hu-fixe');
 
   // ───────────── petits outils ─────────────
@@ -44,8 +50,8 @@
     var i = ETAPES.indexOf(cible);
     $$('.hu-e[data-e]').forEach(function (x) { x.hidden = x.getAttribute('data-e') !== cible; });
     root.setAttribute('data-e', cible);
-    $$('.hu-pas li').forEach(function (li, j) { li.classList.toggle('on', j <= Math.min(i, 3)); });
-    $('.hu-n').textContent = i < 4 ? M.t('etape', { n: i + 1, t: 4 }) : '';
+    $$('.hu-pas li').forEach(function (li, j) { li.classList.toggle('on', j <= Math.min(i, NQ - 1)); });
+    $('.hu-n').textContent = i < NQ ? M.t('etape', { n: i + 1, t: NQ }) : '';
     $('.hu-ret').hidden = i === 0;
     if (cible !== 'res') arreteSouffle();
     if (focus === false) return;
@@ -113,48 +119,99 @@
     eve: '<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'
   };
   function ico(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICO[k] + '</svg>'; }
-  function seances(em, be) {
-    var a = (em.ids || []).slice(), b = (be.ids || []).slice(), out = [];
+  function seances(em, be, plein) {
+    var a = (em.ids || []).slice(), b = (be.ids || []).slice(), out = [], MIN = H.mins || {};
     var reste = a.slice(1), dec = reste.length ? numJour() % reste.length : 0;
     reste = reste.slice(dec).concat(reste.slice(0, dec));   // une autre séance chaque jour, la plus juste reste en tête
-    [a[0], reste[0], b[0], reste[1], b[1], b[2]].forEach(function (m) { if (m && out.length < 3 && out.indexOf(m) < 0 && $('template[data-s="' + m + '"]')) out.push(m); });
+    function ok(m) { return m && out.indexOf(m) < 0 && $('template[data-s="' + m + '"]'); }
+    var cand = [a[0], reste[0], b[0], reste[1], b[1], b[2]];
+    if (plein) {
+      // l'énergie puis l'endroit du corps proposent chacun une séance ; une nuit courte ou agitée ouvre la soirée ;
+      // le temps disponible décide de la durée de la suivante (courte, ou plus longue avec un quart d'heure)
+      var ctx = ((H.energie_ids || {})[S.en] || []).concat((H.corps_ids || {})[S.co] || []);
+      cand = [a[0], ctx[0], b[0], reste[0], ctx[1], reste[1], b[1], b[2]];
+      ((H.nuit_ids || {})[S.nu] || []).some(function (m) { if (ok(m)) { out.push(m); return true; } return false; });
+      var court = S.tp !== '15';
+      cand.some(function (m) { if (ok(m) && MIN[m] && (court ? MIN[m] <= 7 : MIN[m] >= 10)) { out.push(m); return true; } return false; });
+    }
+    cand.forEach(function (m) { if (out.length < 3 && ok(m)) out.push(m); });
     var ul = document.createElement('ul'); ul.className = 'ot-med';
     out.forEach(function (m) { var li = $('template[data-s="' + m + '"]').content.querySelector('li'); if (li) ul.appendChild(li.cloneNode(true)); });
     return ul;
   }
+  function pourquoi() {   // deux phrases : les réponses qui ont mené à ces conseils
+    var P = X.pq || {}, g = function (k, v) { return (P[k] || {})[v] || ''; };
+    var etat = g('nuit', S.nu) || g('energie', S.en);
+    return remplis(P.s1, { corps: g('corps', S.co), temps: g('temps', S.tp), autour: g('autour', S.au) }) + ' '
+      + remplis(P.s2, { decl: g('decl', S.de), etat: etat, aide: g('aide', S.ai) });
+  }
   function resultat() {
-    var em = (H.emos || {})[S.e] || {}, be = (H.besoins || {})[S.b] || {}, n = niveau(S.f);
-    var outil = S.b === 'calmer' && em.cal && H.outils[em.cal] ? em.cal : be.o;
+    var em = (H.emos || {})[S.e] || {}, be = (H.besoins || {})[S.b] || {}, n = niveau(S.f), plein = complet();
+    var outil = S.b === 'calmer' && em.cal && H.outils[em.cal] ? em.cal : be.o, outil2 = '', outil3 = '';
+    souffleB = S.b;
+    if (plein) {
+      // ce qui aide d'habitude choisit l'outil ; une énergie débordante ne reçoit rien de tonique ; avec du monde ou dehors, rien à écouter ni à faire au sol
+      var pa = (H.aide_o || {})[S.ai];
+      if (pa === 'respiration' && S.b === 'energie') pa = 'sphere';
+      if (pa && H.outils[pa]) outil = pa;
+      if (S.en === 'vive') { if (outil === 'sphere') outil = 'respiration'; if (souffleB === 'energie') souffleB = 'calmer'; }
+      if ((S.au === 'monde' || S.au === 'dehors') && (outil === 'sons' || outil === 'bodyscan' || outil === 'jacobson'))
+        outil = S.b === 'energie' && S.en !== 'vive' ? 'sphere' : 'respiration';
+      outil2 = em.p ? 'programme' : (H.decl_o || {})[S.de] || '';
+      if (outil2 === outil || !H.outils[outil2]) outil2 = H.outils.programme ? 'programme' : '';
+      outil3 = (H.nuit_o || {})[S.nu] || '';
+      if (!H.outils[outil3]) outil3 = '';
+    }
     if (!H.outils[outil]) outil = Object.keys(H.outils || {})[0];
     var T = (X.maintenant || {})[outil] || {}, cons = (X.conseils || {})[em.th] || {}, cc = cons.c || [];
     var date = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     var lourd = em.l ? (S.f >= 8 ? 'lourd2' : 'lourd') : (!em.p && S.f >= 9 ? 'lourd' : '');
     var emo = (X.emos || {})[S.e] || '';
+    var G = plein ? (X.gestes || {})[S.co] || {} : {}, tail = plein ? (X.autour_g || {})[S.au] || '' : '';
+    var Tp = T.p || '';
+    if (plein && S.tp === '1') Tp = M.t('now_1'); else if (plein && S.tp === '15') Tp += ' ' + M.t('now_15');
+    var dg = plein ? ((X.decl_g || {})[S.de] || {})[em.p ? 'p' : 'n'] || '' : '', ag = plein ? (X.aide_g || {})[S.ai] || '' : '';
+    var SN = plein ? (X.soir_nuit || {})[S.nu] : null, O2 = X.outil2 || {};
     var h = '<div class="hu-r-tete"><div class="hu-scene hu-scene-r"></div><div>'
       + '<p class="ot-k">' + E(M.t('res_k', { date: date })) + '</p>'
       + '<h2 class="ot-r-h">' + E(ciel(S.c)) + ' <em>· ' + E(emo) + '</em></h2>'
       + '<p class="hu-r-f">' + E(M.t('res_force', { n: S.f, mot: (X.forces || [])[n - 1] || '' })) + '</p></div></div>'
       + '<blockquote class="hu-oracle"><p>' + E((X.messages || {})[S.e] || '') + '</p><cite>' + E(M.t('oracle_cite')) + '</cite></blockquote>'
       + (lourd ? '<p class="hu-doux">' + E(M.t(lourd)) + '</p>' : '')
-      + '<p class="ot-k hu-prog-t">' + E(M.t('prog_t')) + '</p><ol class="hu-prog">'
-      // maintenant : une minute ici, puis l'outil du site
-      + '<li class="hu-p1"><span class="hu-num">' + ico('now') + '</span><p class="hu-pk">' + E(M.t('p_now')) + ' <span>· ' + E(M.t('p_now_d')) + '</span></p>'
-      + '<b class="hu-pt">' + E(T.t) + '</b><p class="hu-pp">' + E(T.p) + '</p>'
+      + '<p class="ot-k hu-prog-t">' + E(M.t('prog_t')) + '</p>'
+      + (plein ? '<p class="hu-pq"><b>' + E(M.t('pq_t')) + '</b>' + E(pourquoi()) + '</p>' : '')
+      + '<ol class="hu-prog">'
+      // maintenant : le geste du corps (là où l'émotion se loge), une minute de souffle ici, puis l'outil du site
+      + '<li class="hu-p1"><span class="hu-num">' + ico('now') + '</span><p class="hu-pk">' + E(M.t('p_now')) + ' <span>· '
+      + E(plein ? (X.temps_d || {})[S.tp] || M.t('p_now_d') : M.t('p_now_d')) + '</span></p>'
+      + (G.t ? '<b class="hu-pt">' + E(G.t) + '</b><p class="hu-pp">' + E(G.p + (tail ? ' ' + tail : '')) + '</p>'
+        : '<b class="hu-pt">' + E(T.t) + '</b><p class="hu-pp">' + E(Tp) + '</p>')
       + '<div class="hu-souffle"><div class="hu-scene"></div><div><p class="hu-sp" aria-live="polite">1:00</p>'
-      + '<p class="hu-sa">' + E((X.souffle_aide || {})[S.b] || '') + '</p><div class="ot-barre" aria-hidden="true"><i></i></div>'
+      + '<p class="hu-sa">' + E((X.souffle_aide || {})[souffleB] || '') + '</p><div class="ot-barre" aria-hidden="true"><i></i></div>'
       + '<div class="hu-pb"><button type="button" class="ot-btn hu-sb" aria-pressed="false">' + E(M.t('souffle_b')) + '</button></div></div></div>'
-      + '<div class="hu-pb"><a class="ot-btn2 hu-lien" href="' + E(H.outils[outil] || '#') + '">' + E(T.b) + ' →</a></div></li>'
-      // aujourd'hui : le conseil de l'Oracle pour ce thème (il change d'un jour à l'autre)
+      + (G.t ? '<b class="hu-pt2">' + E(T.t) + '</b><p class="hu-pp">' + E(Tp) + '</p>' : '')
+      + '<div class="hu-pb"><a class="ot-btn2 hu-lien" href="' + E(H.outils[outil] || '#') + '">' + E(T.b) + '\u00a0→</a></div></li>'
+      // aujourd'hui : un geste selon l'origine de l'émotion et ce qui aide d'habitude, puis le conseil de l'Oracle pour ce thème
       + '<li><span class="hu-num">' + ico('day') + '</span><p class="hu-pk">' + E(M.t('p_day')) + ' <span>· ' + E(M.t('p_day_d')) + '</span></p>'
-      + '<b class="hu-pt">' + E(cons.t || '') + '</b><p class="hu-pp">' + E(cc[numJour() % Math.max(1, cc.length)] || '') + '</p></li>'
-      // ce soir : trois séances de l'app
+      + '<b class="hu-pt">' + E(cons.t || '') + '</b>'
+      + (dg ? '<p class="hu-pp">' + E(dg + (ag ? ' ' + ag : '')) + '</p>' : '')
+      + '<p class="hu-pp' + (dg ? ' hu-pp-o' : '') + '">' + E(cc[numJour() % Math.max(1, cc.length)] || '') + '</p>'
+      + (outil2 && O2[outil2] ? '<div class="hu-pb"><a class="ot-btn2 hu-lien" href="' + E(H.outils[outil2]) + '">' + E(O2[outil2]) + '\u00a0→</a></div>' : '')
+      + '</li>'
+      // ce soir : trois séances de l'app (la première prépare la nuit si la dernière a été courte ou agitée)
       + '<li class="hu-p3"><span class="hu-num">' + ico('eve') + '</span><p class="hu-pk">' + E(M.t('p_eve')) + ' <span>· ' + E(M.t('p_eve_d')) + '</span></p>'
-      + '<b class="hu-pt">' + E(M.t('p_eve_t')) + '</b><p class="hu-pp">' + E(M.t('p_eve_p', { emo: emo })) + '</p></li></ol>'
+      + '<b class="hu-pt">' + E(SN ? SN.t : M.t('p_eve_t')) + '</b><p class="hu-pp">' + E(SN ? SN.p : M.t('p_eve_p', { emo: emo })) + '</p></li></ol>'
       + '<div class="hu-sem hu-sem1"></div>';
     var box = $('.hu-r-in'); box.innerHTML = h;
     $('.hu-scene-r', box).appendChild(dessin(S.c, n));
     var mini = dessin(S.c, 2); mini.classList.add('hu-fixe'); $('.hu-souffle .hu-scene', box).appendChild(mini);
-    $('.hu-p3', box).appendChild(seances(em, be));
+    var p3 = $('.hu-p3', box);
+    p3.appendChild(seances(em, be, plein));
+    if (outil3 && O2[outil3]) {
+      var d3 = document.createElement('div'); d3.className = 'hu-pb'; d3.style.marginTop = '12px';
+      d3.innerHTML = '<a class="ot-btn2 hu-lien" href="' + E(H.outils[outil3]) + '">' + E(O2[outil3]) + '\u00a0→</a>';
+      p3.appendChild(d3);
+    }
     note();
     semaine($('.hu-sem1', box));
     M.mesure('fin');
@@ -164,7 +221,7 @@
   function souffle() {
     var box = $('.hu-souffle'); if (!box) return;
     if (sf) { arreteSouffle(); return; }
-    var r = ((H.besoins || {})[S.b] || {}).r || [4, 6], cyc = r[0] + r[1], total = Math.max(1, Math.round(60 / cyc)) * cyc;
+    var r = ((H.besoins || {})[souffleB || S.b] || {}).r || [4, 6], cyc = r[0] + r[1], total = Math.max(1, Math.round(60 / cyc)) * cyc;
     var btn = $('.hu-sb', box), sp = $('.hu-sp', box), bar = $('.ot-barre i', box), svg = $('.hu-scene svg', box);
     sf = { t0: Date.now(), total: total, tm: 0, iv: 0 };
     btn.textContent = M.t('souffle_stop'); btn.setAttribute('aria-pressed', 'true');
@@ -200,7 +257,9 @@
   // ───────────── la semaine (ce navigateur seulement) ─────────────
   function note() {
     var a = jour(), h = histo().filter(function (x) { return x.d !== a; });
-    h.push({ d: a, c: S.c, e: S.e, f: S.f, b: S.b });
+    var x = { d: a, c: S.c, e: S.e, f: S.f, b: S.b };
+    PLUS.forEach(function (k) { if (S[k]) x[k] = S[k]; });
+    h.push(x);
     M.garde('humeur', h.slice(-60));
   }
   function semaine(box) {
@@ -245,6 +304,12 @@
     var x = duJour(); if (!x) return;
     S = { c: x.c, e: x.e, f: x.f || 5, b: x.b };
     coche('hu-ciel', x.c); choisitCiel(x.c); coche('hu-emo', x.e); coche('hu-besoin', x.b);
+    Object.keys(CLES).forEach(function (q) {   // réponses des sept questions (absentes d'une météo d'avant le 11-12 au soir)
+      var k = CLES[q], v = x[k] && $('input[name="hu-' + q + '"][value="' + x[k] + '"]');
+      $$('input[name="hu-' + q + '"]').forEach(function (i) { i.checked = false; });
+      if (v) { S[k] = x[k]; v.checked = true; }
+      var b = bouton(q); if (b) b.disabled = !v;
+    });
     $('#hu-fr').value = S.f; majForce();
     ['ciel', 'emo', 'besoin'].forEach(function (k) { var b = bouton(k); if (b) b.disabled = false; });
     parti = true; aller('res');
@@ -254,7 +319,7 @@
     arreteSouffle();
     S = { c: null, e: null, f: 5, b: null };
     $$('input[type=radio]').forEach(function (x) { x.checked = false; });
-    ['ciel', 'emo', 'besoin'].forEach(function (k) { var b = bouton(k); if (b) b.disabled = true; });
+    ETAPES.forEach(function (k) { var b = k !== 'force' && k !== 'res' && bouton(k); if (b) b.disabled = true; });
     var r = $('#hu-fr'); r.value = 5; r.style.setProperty('--v', '44.4%');
     $('.hu-tete').innerHTML = ''; root.style.removeProperty('--hu-rgb');
     accueil(); montre('ciel');
@@ -267,6 +332,7 @@
     if (t.name === 'hu-ciel') { choisitCiel(t.value); pret('ciel'); }
     else if (t.name === 'hu-emo') { S.e = t.value; pret('emo'); }
     else if (t.name === 'hu-besoin') { S.b = t.value; pret('besoin'); }
+    else if (CLES[t.name.slice(3)]) { S[CLES[t.name.slice(3)]] = t.value; pret(t.name.slice(3)); }
   }
   root.addEventListener('change', function (ev) { choix(ev.target); });
   root.addEventListener('click', function (ev) {

@@ -14,7 +14,14 @@ Script : assets/outils/humeur.js. Textes : _tools/outils/humeur_<langue>.json (c
 demi-sphères éclairées, arc-en-ciel, voiles de brume, éclair, pluie en traînées de lumière, soleil doré et lune d'argent de l'app,
 feuilles de l'app dans le vent, halo coloré propre à chaque ciel), icônes des besoins et du programme reprises de l'app.
 Images : assets/outils/humeur/ (fabrication : ~/Documents/outils-meditadream-0812/travail/visuels/humeur/fabriquer_ciels.py).
-assets/outils/humeur/ciel-vivant.js met les ciels en pause hors de l'écran ou quand l'onglet est caché."""
+assets/outils/humeur/ciel-vivant.js met les ciels en pause hors de l'écran ou quand l'onglet est caché.
+
+11-12 (soir, « mettre plus de questions pour le mood check […] que la personne trouve les questions utiles ») : onze questions au
+lieu de quatre. Après le ciel, le mot et sa force viennent QUESTIONS (corps, origine, énergie, nuit, entourage, temps, ce qui
+aide), puis le besoin. Chaque réponse change le bilan (humeur.js, resultat) : geste du corps et outil de « maintenant », conseil
+et second outil d'« aujourd'hui », séances et outil du soir ; deux phrases « pourquoi ce programme » reprennent les réponses.
+Icônes peintes de l'app : assets/outils/icones/q-*.webp (144 px ; travail/humeur/icones/faire_icones.py). Les météos notées
+avant ce jour (sans ces réponses) se relisent comme avant."""
 
 JS = ['commun', 'humeur', 'humeur/ciel-vivant']
 
@@ -76,6 +83,52 @@ BESOINS = {
     'savourer': ('minuteur', [5, 5], ['croiss03', '4minut03', '4minut02', 'guides01', 'lieux07', 'tradi04']),
 }
 
+# 11-12 (soir) : les sept questions ajoutées, dans l'ordre du parcours.
+# (étape, clé du stockage, icône de la question, [(valeur, icône de l'option ou None : jamais d'icône sur une échelle)])
+QUESTIONS = [
+    ('corps', 'co', 'mains-lumiere', [('tete', 'buste-serein'), ('gorge', 'souffle-profil'), ('poitrine', 'mains-sur-coeur'),
+                                      ('ventre', 'main-sur-ventre'), ('epaules', 'etirement'), ('partout', 'corps-allonge')]),
+    ('decl', 'de', 'vague-rocher', [('travail', 'livre-et-plume'), ('relation', 'anneaux-lies'), ('corps', 'personne-debout'),
+                                    ('nouvelle', 'parchemin'), ('pensees', 'tourbillon-eau'), ('flou', 'labyrinthe')]),
+    ('energie', 'en', 'feu-de-pierre', [('plat', None), ('basse', None), ('bonne', None), ('vive', None)]),
+    ('nuit', 'nu', 'masque-de-nuit', [('bonne', None), ('correcte', None), ('courte', None), ('agitee', None)]),
+    ('autour', 'au', 'carpes-koi', [('personne', 'face-a-la-montagne'), ('proches', 'grues-en-coeur'), ('monde', 'village-montagne'),
+                                    ('dehors', 'chemin-de-pierre')]),
+    ('temps', 'tp', 'sablier', [('1', None), ('5', None), ('15', None)]),
+    ('aide', 'ai', 'coffre-tresors', [('respirer', 'souffle-profil'), ('bouger', 'marcheur'), ('son', 'bol-chantant'),
+                                      ('ecrire', 'plume-encrier'), ('parler', 'colombe'), ('silence', 'coussin-zafu')]),
+]
+ETAPES = ['ciel', 'emo', 'force'] + [q[0] for q in QUESTIONS] + ['besoin', 'res']
+Q_BESOIN = 'boussole'   # icône de la dernière question
+# Ce que les réponses changent (une seule source pour les trois langues ; les textes sont dans outil.*)
+AIDE_OUTIL = {'respirer': 'respiration', 'bouger': 'jacobson', 'son': 'sons', 'silence': 'minuteur'}   # outil de « maintenant »
+DECL_OUTIL = {'travail': 'stress', 'relation': 'respiration', 'corps': 'bodyscan', 'nouvelle': 'minuteur', 'pensees': 'mandala',
+              'flou': 'bodyscan'}                                                                    # second outil, « aujourd'hui »
+NUIT_OUTIL = {'courte': 'calcsommeil', 'agitee': 'sommeil'}                                          # outil du soir
+NUIT_IDS = {'courte': ['corpsc03', 'corps05'], 'agitee': ['corps05', 'corpsc03']}                    # première séance du soir
+ENERGIE_IDS = {'plat': ['corps04', '4minut05'], 'basse': ['corps04', '4minut05'], 'vive': ['corps01', '4minut04']}
+CORPS_IDS = {'tete': ['appren05', 'tradi02'], 'gorge': ['tradi07', 'corps02'], 'poitrine': ['croiss04', 'corps01'],
+             'ventre': ['corps01', 'corps07'], 'epaules': ['corps05', '4minut05'], 'partout': ['appren01', 'corps01']}
+ICONES = '/assets/outils/icones/q-'
+
+import os
+
+def _alts():
+    """Descriptions des icônes peintes des questions (alt et title, par langue) : icones_questions.json, à côté de ce module."""
+    import json as _j
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icones_questions.json'), encoding='utf-8') as f:
+        return _j.load(f)
+
+
+ICONES_ALT = _alts()
+
+
+def q_img(c, nom, px, paresseux=True):
+    """Balise d'une icône peinte : description de l'objet en alt et en title, dans la langue de la page."""
+    d = c.E(ICONES_ALT[nom][c.lang])
+    return (f'<img src="{ICONES}{nom}.webp" width="{px}" height="{px}" alt="{d}" title="{d}"'
+            + (' loading="lazy"' if paresseux else '') + ' decoding="async" data-nosm>')
+
 # Adresses des autres outils (plan.json, clé « url ») : servent tant que l'outil n'est pas encore construit
 PLAN = {
     'sphere': {'fr': '/fr/outils/inspirer-expirer.html', 'en': '/en/tools/breathing-bubble.html', 'es': '/es/herramientas/inhala-exhala.html'},
@@ -96,7 +149,7 @@ CSS = """
 .hu-ret{flex:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;font-size:18px;line-height:1}
 .hu-ret:hover{border-color:var(--gold);color:var(--gold)}
 .hu-ret[hidden]{display:inline-flex!important;visibility:hidden}
-.hu-pas{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex:1;min-width:0}
+.hu-pas{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex:1;min-width:0}
 .hu-pas li{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .3s}
 .hu-pas li.on{background:linear-gradient(90deg,#b8934f,#F3D9A4)}
 .hu-n{flex:none;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -109,7 +162,7 @@ CSS = """
 .hu legend{padding:0;width:100%}
 /* ciels */
 .hu-ciels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 0}
-.hu-ciels input,.hu-mots input,.hu-besoins input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.hu-ciels input,.hu-mots input,.hu-besoins input,.hu-choix input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .hu-ciels label{display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;box-sizing:border-box;padding:10px 8px 14px;border:1px solid rgba(255,255,255,.12);border-radius:22px;
  cursor:pointer;background:rgba(255,255,255,.025);text-align:center;transition:border-color .2s,background .2s,transform .2s;-webkit-tap-highlight-color:transparent}
 .hu-ciels label:hover{border-color:rgba(var(--acc-rgb),.6);background:rgba(var(--acc-rgb),.06);transform:translateY(-2px)}
@@ -154,6 +207,25 @@ CSS = """
 .hu-besoins label:hover i img,.hu-besoins input:checked+label i img{transform:scale(1.08)}
 .hu-besoins b{display:block;font:600 19px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .hu-besoins small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+/* 11-12 (soir) : icône de la question sur un halo doré, options en cartes (icône peinte à gauche quand ce sont des catégories) */
+.hu-qi{display:flex;align-items:center;justify-content:center;width:108px;height:108px;margin:0 auto 2px;border-radius:50%;
+ background:radial-gradient(circle,rgba(226,194,133,.18),rgba(226,194,133,0) 70%)}
+.hu-qi img{display:block;width:72px;height:72px;max-width:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.hu-choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px auto 0;max-width:700px}
+.hu-choix label{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;height:100%;box-sizing:border-box;min-height:64px;padding:10px 14px;
+ border:1px solid rgba(255,255,255,.14);border-radius:18px;cursor:pointer;background:rgba(255,255,255,.03);transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.hu-choix label:hover{border-color:rgba(var(--acc-rgb),.6);background:rgba(var(--acc-rgb),.06)}
+.hu-choix input:checked+label{border-color:var(--accc);background:rgba(var(--acc-rgb),.15)}
+.hu-choix label>img{display:block;width:40px;height:40px;max-width:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));transition:transform .3s}
+.hu-choix label:hover>img,.hu-choix input:checked+label>img{transform:scale(1.08)}
+.hu-choix b{display:block;font:600 19px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.hu-choix small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.hu-ech{grid-template-columns:minmax(0,1fr);max-width:440px}
+.hu-ech label{grid-template-columns:minmax(0,1fr);min-height:58px;padding:9px 18px;text-align:center}
+.hu-pq{margin:0 0 14px;padding:12px 16px;border-radius:16px;border:1px solid rgba(226,194,133,.28);background:rgba(226,194,133,.05);font-size:15px;line-height:1.6;color:var(--ink)}
+.hu-pq b{display:block;margin:0 0 3px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.hu-pt2{display:block;margin:2px 0 4px;font:600 18px/1.25 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.hu-prog p.hu-pp-o{padding-left:12px;border-left:2px solid rgba(226,194,133,.35)}
 /* résultat */
 .hu-r{max-width:780px;margin:0 auto}
 .hu-r-tete{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 26px;align-items:center}
@@ -279,6 +351,9 @@ CSS = """
  .hu-mots label{padding:0 15px;font-size:15.5px}
  .hu-mots .s+label{padding:0 17px;font-size:16.5px}
 }
+@media(max-width:700px){.hu-choix{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px}.hu-choix label{min-height:58px;padding:8px 12px;border-radius:16px}
+ .hu-choix label>img{width:36px;height:36px}.hu-choix:not(.hu-ech) label{grid-template-columns:36px minmax(0,1fr)}.hu-choix b{font-size:18px}.hu-choix small{font-size:13px}.hu-pas{gap:3px}}
+@media(max-width:480px){.hu-qi{width:90px;height:90px}.hu-qi img{width:60px;height:60px}}
 @media(max-width:380px){.hu-ciels b{font-size:18px}.hu-ciels .hu-ciel{max-width:84px}}
 @media(prefers-reduced-motion:reduce){.hu-e{animation:none}.hu-ciel *{animation:none!important}.hu-souffle .hu-ciel{transition:none}.hu-ciels label:hover{transform:none}}
 """
@@ -456,7 +531,7 @@ def icone(k, c):
 def outils(c):
     """Adresse de chaque outil cité dans « maintenant » (adresse construite, sinon celle du plan)."""
     out = {}
-    for k in ('respiration', 'jacobson', 'sphere', 'bodyscan', 'sons', 'minuteur'):
+    for k in ('respiration', 'jacobson', 'sphere', 'bodyscan', 'sons', 'minuteur', 'mandala', 'stress', 'sommeil', 'calcsommeil', 'programme'):
         h = c.chemin(k) or PLAN.get(k, {}).get(c.lang)
         if h: out[k] = h + SUFFIXE.get(k, '#outil')
     return out
@@ -470,7 +545,32 @@ def toutes_seances():
     for v in BESOINS.values():
         for m in v[2]:
             if m not in vus: vus.append(m)
+    for t in (NUIT_IDS, ENERGIE_IDS, CORPS_IDS):
+        for v in t.values():
+            for m in v:
+                if m not in vus: vus.append(m)
     return vus
+
+
+def q_icone(c, nom):
+    """Icône d'une question : 72 px (60 px sous 480 px), sur son halo doré."""
+    return f'<span class="hu-qi">{q_img(c, nom, 72)}</span>'
+
+
+def etape(c, cle, ico, opts, vers):
+    """Une question à choix : cartes en un geste, icône peinte à gauche quand les options sont des catégories."""
+    E, q = c.E, c.o['qs'][cle]
+    peint = any(i for _, i in opts)
+    items = ''
+    for v, i in opts:
+        t = q['o'][v]
+        t = t if isinstance(t, list) else [t]
+        im = q_img(c, i, 40) if i else ''
+        items += (f'<input type="radio" name="hu-{cle}" id="hu-{cle}-{v}" value="{v}"><label for="hu-{cle}-{v}">{im}'
+                  f'<span><b>{E(t[0])}</b>' + (f'<small>{E(t[1])}</small>' if len(t) > 1 and t[1] else '') + '</span></label>')
+    return (f'<fieldset class="hu-e" data-e="{cle}" tabindex="-1" hidden><legend class="hu-q">{q_icone(c, ico)}<span class="ot-h">{E(q["q"])}</span></legend>'
+            f'<p class="hu-aide">{E(q["aide"])}</p><div class="hu-choix{"" if peint else " hu-ech"}">{items}</div>'
+            f'<div class="hu-cmd"><button type="button" class="ot-btn hu-suite" data-vers="{vers}" disabled>{E(c.o["continuer"])}</button></div></fieldset>')
 
 
 def widget(c):
@@ -484,11 +584,13 @@ def widget(c):
         f'<span><b>{E(o["besoins"][k][0])}</b><small>{E(o["besoins"][k][1])}</small></span></label>' for k in BESOINS)
     seances = ''.join(f'<template data-s="{m}">{c.seances([m])}</template>' for m in toutes_seances() if c.seance(m))
     dessins = ''.join(f'<template data-c="{k}">{ciel(k)}</template>' for k in CIELS)
+    nq = len(ETAPES) - 1
+    questions = ''.join(etape(c, q[0], q[2], q[3], ETAPES[ETAPES.index(q[0]) + 1]) for q in QUESTIONS)
     return (
         DEFS + '<div class="hu" data-e="ciel"><div class="hu-aura" aria-hidden="true"></div>'
         f'<div class="hu-top"><button type="button" class="hu-ret" aria-label="{E(o["retour"])}" hidden>←</button>'
-        '<ol class="hu-pas" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>'
-        f'<span class="hu-n" aria-live="polite">{E(o["etape"].replace("{n}", "1").replace("{t}", "4"))}</span></div>'
+        '<ol class="hu-pas" aria-hidden="true"><li class="on"></li>' + '<li></li>' * (nq - 1) + '</ol>'
+        f'<span class="hu-n" aria-live="polite">{E(o["etape"].replace("{n}", "1").replace("{t}", str(nq)))}</span></div>'
         # 1. le ciel
         f'<fieldset class="hu-e" data-e="ciel" tabindex="-1"><legend class="hu-q"><span class="ot-h">{E(o["q_ciel"])}</span></legend>'
         f'<p class="hu-aide">{E(o["q_ciel_aide"])}</p><div class="hu-ciels">{ciels}</div>'
@@ -505,9 +607,10 @@ def widget(c):
         f'<div class="hu-force"><output class="hu-fv" for="hu-fr" aria-live="polite"></output>'
         f'<input class="ot-range" id="hu-fr" type="range" min="1" max="10" step="1" value="5" style="--v:44.4%" aria-labelledby="hu-qf">'
         f'<div class="hu-bornes" aria-hidden="true"><span>{E(o["force_min"])}</span><span>{E(o["force_max"])}</span></div></div>'
-        f'<div class="hu-cmd"><button type="button" class="ot-btn hu-suite" data-vers="besoin">{E(o["continuer"])}</button></div></div>'
+        f'<div class="hu-cmd"><button type="button" class="ot-btn hu-suite" data-vers="{ETAPES[3]}">{E(o["continuer"])}</button></div></div>'
+        + questions +
         # 4. le besoin
-        f'<fieldset class="hu-e" data-e="besoin" tabindex="-1" hidden><legend class="hu-q"><span class="ot-h">{E(o["q_besoin"])}</span></legend>'
+        f'<fieldset class="hu-e" data-e="besoin" tabindex="-1" hidden><legend class="hu-q">{q_icone(c, Q_BESOIN)}<span class="ot-h">{E(o["q_besoin"])}</span></legend>'
         f'<p class="hu-aide">{E(o["q_besoin_aide"])}</p><div class="hu-besoins">{besoins}</div>'
         f'<div class="hu-cmd"><button type="button" class="ot-btn hu-suite" data-vers="res" disabled>{E(o["voir"])}</button></div></fieldset>'
         # 5. le programme (rempli par le script ; bloc de l'app écrit ici)
@@ -527,12 +630,17 @@ def donnees(c):
             'emos': {k: {'th': v[0], 'l': v[1], 'p': v[2], 'cal': v[3], 'ids': [m for m in v[4] if c.seance(m)]} for k, v in EMOS.items()},
             'besoins': {k: {'o': v[0], 'r': v[1], 'ids': [m for m in v[2] if c.seance(m)]} for k, v in BESOINS.items()},
             'outils': outils(c),
-            'txt': {k: o[k] for k in ('ciels', 'emos', 'besoins', 'forces', 'messages', 'conseils', 'maintenant', 'souffle_aide')},
+            'etapes': ETAPES, 'cles': {q[0]: q[1] for q in QUESTIONS},
+            'aide_o': AIDE_OUTIL, 'decl_o': DECL_OUTIL, 'nuit_o': NUIT_OUTIL,
+            'nuit_ids': NUIT_IDS, 'energie_ids': ENERGIE_IDS, 'corps_ids': CORPS_IDS,
+            'mins': {m: c.seance(m)['min'] for m in toutes_seances() if c.seance(m)},
+            'txt': {k: o[k] for k in ('ciels', 'emos', 'besoins', 'forces', 'messages', 'conseils', 'maintenant', 'souffle_aide',
+                                      'gestes', 'autour_g', 'decl_g', 'aide_g', 'pq', 'temps_d', 'soir_nuit', 'outil2')},
         },
         't': {k: o[k] for k in ('etape', 'force_v', 'res_k', 'res_force', 'oracle_cite', 'lourd', 'lourd2', 'prog_t', 'p_now', 'p_now_d', 'p_day',
                                 'p_day_d', 'p_eve', 'p_eve_d', 'p_eve_t', 'p_eve_p', 'souffle_b', 'souffle_stop', 'inspire', 'expire',
                                 'souffle_fin', 'souffle_encore', 'semaine_t', 'semaine_0', 'semaine_1', 'semaine_n', 'semaine_aide', 'effacer', 'effacer_ok', 'efface', 'jour_ciel', 'revoir',
-                                'deja', 'partage', 'autres_mots', 'moins_mots', 'q_mot_aide', 'dire_res', 'ouvrir', 'vide_j')},
+                                'deja', 'partage', 'autres_mots', 'moins_mots', 'q_mot_aide', 'dire_res', 'ouvrir', 'vide_j', 'pq_t', 'now_1', 'now_15')},
     }
 
 

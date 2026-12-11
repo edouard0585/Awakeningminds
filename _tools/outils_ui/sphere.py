@@ -11,9 +11,20 @@ Réglages gardés dans ce navigateur (mdo_sphere) ; un lien « #46 » du texte d
 11-12-2026 (« plus réaliste, joli, artistique ») : la sphère devient une bulle de verre (assets/outils/sphere/bulle-de-verre.js,
 qui remplace assets/outils/sphere.js : même comportement, seul le dessin change) ; les rythmes et le guide sonore ont les
 petites illustrations de l'app (assets/outils/sphere/<nom>-<taille>.webp, 1x et 2x, reprises de ~/MindExplorerOffline/assets/
-icones) ; les pastilles de couleur sont des billes de verre ; le bouton plein écran a des coins dorés."""
+icones) ; les pastilles de couleur sont des billes de verre ; le bouton plein écran a des coins dorés.
 
-JS = ['commun', 'sphere/bulle-de-verre']                 # 11-12 : bulle de verre (remplace assets/outils/sphere.js, même comportement)
+11-12-2026 au soir (demande d'Edouard) : la bulle de verre laisse la place à la jeune femme qu'il a dessinée, une bulle de
+chewing-gum aux lèvres. La bulle gonfle quand on expire et dégonfle quand on inspire, sans jamais quitter les lèvres ; la
+poitrine et les épaules suivent le souffle. À la fin de la séance la bulle lui éclate dans la figure : un « pop » (morceaux,
+petits traits), puis de la gomme rose collée sur le nez, les joues et le menton, et elle sourit sur l'écran de fin.
+Script : assets/outils/sphere.js (même moteur de rythme, de sons et de réglages qu'avant) + assets/outils/respiration/femme.js
+(animation WebGL du dessin, commune avec l'exercice de respiration). Images : assets/outils/sphere/femme-bulle-de-chewing-gum-
+{680,880}.webp (la femme sans sa bulle, visage reconstruit) et bulle-et-gomme.webp (atlas : bulle, gomme, sourire)."""
+
+JS = ['commun', 'respiration/femme', 'sphere']           # 11-12 au soir : la femme à la bulle de chewing-gum (avant : 'sphere/bulle-de-verre')
+FEMME = ('femme-bulle-de-chewing-gum', [(680, 754), (880, 975)])   # image de la femme, deux tailles (téléphone, Retina)
+ATLAS = 'bulle-et-gomme.webp'                            # bulle, gomme éclatée et sourire, dans une seule image
+GEO = {"img": [1191, 1320], "atlas": [526, 230], "bulle": {"b": [693, 170, 880, 365], "a": [3, 3, 187, 195]}, "gomme": {"b": [590, 168, 790, 392], "a": [193, 3, 200, 224]}, "sourire": {"b": [653, 221, 780, 298], "a": [396, 3, 127, 77]}}   # boîtes des calques dans le dessin d'origine (1191 × 1320) et dans l'atlas ; écrit par travail/femmes/exporte.py
 # rythmes prêts : clé → secondes [inspire, retiens, expire, pause] ; la clé « code » sert aux liens du texte (#46…)
 RYTHMES = [('detente', [4, 0, 4, 0]), ('apaisement', [4, 0, 6, 0]), ('equilibre', [5, 0, 5, 0]),
            ('sommeil', [4, 7, 8, 0]), ('carre', [4, 4, 4, 4])]
@@ -57,15 +68,18 @@ SEANCES = {'calme': ['corps04', 'appren02', '4minut05'], 'apaise': ['corps07', '
 CSS = """
 .sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 40px;align-items:center}
 .sp-g{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
-.sp-scene{position:relative;width:min(100%,410px);aspect-ratio:1;border-radius:50%;touch-action:manipulation}
-.sp-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sp-centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;pointer-events:none;will-change:transform}
-.sp-mot{font:600 clamp(30px,3.6vw,40px)/1.05 'Cormorant Garamond',Georgia,serif;color:#fff9ee;text-shadow:0 0 18px rgba(8,8,24,.55),0 1px 2px rgba(8,8,24,.6);max-width:72%;text-wrap:balance}
+.sp-scene{position:relative;width:min(100%,410px);aspect-ratio:1231/1348;touch-action:manipulation}
+.sp-cv,.sp-gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.sp-gl{opacity:0}.sp-ok .sp-gl{opacity:1}
+.sp-femme{position:absolute;left:1.625%;top:2.077%;width:96.75%;max-width:none;height:auto;display:block;margin:0;border:0;border-radius:0;background:none;box-shadow:none;pointer-events:none;-webkit-user-select:none;user-select:none}
+.sp-ok .sp-femme{visibility:hidden}
+.sp-centre{position:absolute;left:0;right:0;bottom:-3%;display:flex;align-items:baseline;justify-content:center;gap:12px;min-height:54px;text-align:center;pointer-events:none}
+.sp-mot{font:600 clamp(30px,3.6vw,40px)/1.05 'Cormorant Garamond',Georgia,serif;color:#fff9ee;text-shadow:0 0 16px #0b0a18,0 0 7px #0b0a18,0 1px 2px rgba(8,8,24,.8);text-wrap:balance}
 .sp[data-etat=repos] .sp-mot,.sp[data-etat=fin] .sp-mot{font-size:clamp(23px,2.6vw,28px)}
 .sp-mot.sp-l{font-size:clamp(25px,3vw,33px)}
-.sp-compte{font:500 clamp(38px,4.4vw,50px)/1 'Cormorant Garamond',Georgia,serif;color:#fff1d6;font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(8,8,24,.5);min-height:1em}
+.sp-compte{font:500 clamp(38px,4.4vw,50px)/1 'Cormorant Garamond',Georgia,serif;color:#fff1d6;font-variant-numeric:tabular-nums;text-shadow:0 0 16px #0b0a18,0 0 7px #0b0a18;min-width:.6em}
 .sp-compte:empty{display:none}
-.sp-pe{position:absolute;right:2%;bottom:2%;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;cursor:pointer;
+.sp-pe{position:absolute;right:0;top:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;cursor:pointer;
  border:1px solid rgba(226,194,133,.42);color:#fff7e8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s;
  background:radial-gradient(circle at 50% 22%,rgba(255,236,190,.16),rgba(255,236,190,0) 58%),radial-gradient(circle,rgba(24,21,44,.82),rgba(10,9,22,.86) 74%);
  box-shadow:inset 0 1px 0 rgba(255,240,210,.18),inset 0 -2px 6px rgba(0,0,0,.45),0 6px 16px -8px rgba(0,0,0,.85)}
@@ -126,12 +140,13 @@ CSS = """
 .sp-fin .ot-med{grid-template-columns:1fr;text-align:left;margin:0 0 4px}
 .sp-fin .ot-r-t{text-align:left}
 .sp-fin .ot-r-app{text-align:left}
-.sp[data-etat=fin] .sp-r{display:none}
+.sp.sp-finie .sp-r,.sp.sp-finie .sp-info,.sp.sp-finie .sp-g .sp-cmd{display:none}
+.sp[data-etat=fin]:not(.sp-finie) .sp-g .sp-cmd{min-height:52px}
 .sp.sp-fs{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));
  background:radial-gradient(70% 60% at 50% 45%,rgba(var(--sp-h),.16),rgba(6,6,16,0) 70%),#07060f;overflow:hidden}
 .sp.sp-fs .sp-r,.sp.sp-fs .sp-fin{display:none!important}
 .sp.sp-fs .sp-g{gap:12px;width:100%}
-.sp.sp-fs .sp-scene{width:min(94vw,calc(100vh - 150px),calc(100dvh - 150px))}
+.sp.sp-fs .sp-scene{width:min(94vw,calc((100vh - 170px)*.913),calc((100dvh - 170px)*.913))}
 .sp.sp-fs .sp-mot{font-size:clamp(32px,5vw,58px)}
 .sp.sp-fs .sp-mot.sp-l{font-size:clamp(28px,4.2vw,48px)}
 .sp.sp-fs .sp-compte{font-size:clamp(40px,6vw,70px)}
@@ -145,7 +160,7 @@ html.sp-fs-on .ot-card.ot-sphere{z-index:150}
 @media(max-width:820px){.sp{grid-template-columns:1fr;gap:22px}.sp-scene{width:min(86vw,340px)}.sp-fin{grid-column:1;grid-row:auto}}
 @media(max-width:560px){.sp-libre{grid-template-columns:1fr}}
 @media(max-width:380px){.sp-rythmes label{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.sp-centre{will-change:auto}.sp.sp-fs .sp-cmd,.sp.sp-fs .sp-info,.sp.sp-fs .sp-pe{transition:none}}
+@media(prefers-reduced-motion:reduce){.sp.sp-fs .sp-cmd,.sp.sp-fs .sp-info,.sp.sp-fs .sp-pe{transition:none}}
 """
 
 def _coins(cls, d):
@@ -169,6 +184,27 @@ def img(c, k, titre):
     b = f'/assets/outils/sphere/{f}'
     return (f'<img class="sp-ic" src="{b}-{t}.webp" srcset="{b}-{2 * t}.webp 2x" width="{t}" height="{t}" alt="{c.E(alts[c.lang])}" '
             f'title="{c.E(titre)}" loading="lazy" decoding="async" aria-hidden="true" data-nosm>')
+
+
+def femme(c):
+    """La femme dessinée par Edouard (sans sa bulle : le script la pose et l'anime). Image fixe tant que le script n'a pas
+    pris le relais ; il reprend exactement le fichier choisi par le navigateur (aucun second téléchargement)."""
+    nom, tailles = FEMME
+    b = f'/assets/outils/sphere/{nom}'
+    v = lambda w: ver_(c, f'{nom}-{w}.webp')
+    return (f'<img class="sp-femme" src="{b}-{tailles[0][0]}.webp{v(tailles[0][0])}" srcset="' + ', '.join(f'{b}-{w}.webp{v(w)} {w}w' for w, _ in tailles)
+            + f'" sizes="(max-width:820px) min(86vw,340px), 410px" width="{tailles[0][0]}" height="{tailles[0][1]}" alt="{c.E(c.o["femme_alt"])}" decoding="async" fetchpriority="high">'
+            + f'<link rel="preload" as="image" href="/assets/outils/sphere/{ATLAS}{ver_(c, ATLAS)}">')
+
+
+def ver_(c, f):
+    """« ?v=empreinte » d'un fichier de assets/outils/sphere/ (le cache ne garde jamais une ancienne image)."""
+    import hashlib, os
+    try:
+        racine = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        return '?v=' + hashlib.md5(open(os.path.join(racine, 'assets', 'outils', 'sphere', f), 'rb').read()).hexdigest()[:8]
+    except OSError:
+        return ''
 
 
 def code(s):
@@ -208,7 +244,7 @@ def widget(c):
     return (
         f'<div class="sp" data-etat="repos" data-theme="{d0["theme"]}">'
         '<div class="sp-g">'
-        f'<div class="sp-scene"><canvas class="sp-cv" aria-hidden="true"></canvas>'
+        f'<div class="sp-scene"><canvas class="sp-cv" aria-hidden="true"></canvas>{femme(c)}<canvas class="sp-gl" aria-hidden="true"></canvas>'
         f'<div class="sp-centre" aria-hidden="true"><span class="sp-mot">{E(o["repos"])}</span><span class="sp-compte"></span></div>'
         f'<button type="button" class="sp-pe" aria-pressed="false" aria-label="{E(o["plein"])}" title="{E(o["plein"])}">{PE}</button></div>'
         f'<p class="sp-info" aria-hidden="true"><span class="sp-i1"></span><span class="sp-i2"></span></p>'
@@ -235,8 +271,9 @@ def donnees(c):
     o = c.o
     return {'sphere': {'rythmes': {k: s for k, s in RYTHMES}, 'libre': LIBRE, 'bornes': BORNES, 'temps': TEMPS, 'durees': DUREES,
                        'guides': GUIDES, 'themes': THEMES, 'defaut': DEFAUT, 'intention': INTENTION,
+                       'femme': {'atlas': f'/assets/outils/sphere/{ATLAS}{ver_(c, ATLAS)}', 'geo': GEO},
                        'codes': {code(s).replace('-', ''): k for k, s in RYTHMES}},
             't': dict({k: o[k] for k in ('repos', 'commencer', 'reprendre', 'pauser', 'en_pause', 'reste', 'ecoule', 'resp1', 'respn',
                                           'fin_t1', 'fin_tn', 'stats_min', 'stats_ici', 'stats_rythme', 'plein', 'quitter', 'secondes',
-                                          'dire_debut', 'dire_fin', 'dire_pause')},
+                                          'dire_debut', 'dire_fin', 'dire_pause', 'pop')},
                       phases=o['phases'], rythmes=o['rythmes'])}

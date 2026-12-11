@@ -41,7 +41,7 @@
       }
     ]
   },
-  "seo": "Météo des émotions : ton humeur du jour en 4 questions",
+  "seo": "Météo des émotions : ton humeur du jour en 11 questions",
   "desc": "Météo des émotions gratuite : choisis ton ciel et nomme ton humeur du jour. Reçois trois gestes pour maintenant, aujourd’hui et ce soir. En français.",
   "h1": "Météo des émotions : quel temps fait-il en toi ?",
   "image_sujet": "Météo des émotions",
@@ -246,7 +246,7 @@
     "maintenant": {
       "respiration": {
         "t": "Respirer en cohérence cardiaque",
-        "p": "Commence par une minute ici. Puis suis le cercle de l’exercice complet pendant trois minutes.",
+        "p": "Commence par une minute ici. Puis fais l’exercice complet trois minutes, au rythme de la femme qui respire.",
         "b": "Ouvrir l’exercice de respiration"
       },
       "jacobson": {
@@ -255,9 +255,9 @@
         "b": "Ouvrir la relaxation musculaire"
       },
       "sphere": {
-        "t": "Respirer avec la sphère",
-        "p": "Inspire quand la sphère grandit, expire quand elle se vide. Deux ou trois minutes suffisent pour relancer ton souffle.",
-        "b": "Ouvrir la sphère de respiration"
+        "t": "Respirer avec la bulle",
+        "p": "Inspire quand la bulle gonfle, expire quand elle dégonfle. Deux ou trois minutes suffisent pour relancer ton souffle.",
+        "b": "Ouvrir « Inspirer, expirer »"
       },
       "bodyscan": {
         "t": "Parcourir ton corps",
@@ -395,6 +395,322 @@
           "Dans les jours gris, un seul petit plaisir compte plus qu’un grand projet. Note chaque soir une chose douce de la journée, même minuscule. Relues dans une semaine, ces lignes montrent que la lumière n’a jamais tout à fait disparu."
         ]
       }
+    },
+    "qs": {
+      "corps": {
+        "q": "Où la sens-tu dans ton corps ?",
+        "aide": "Une émotion se loge souvent quelque part. Ton premier geste partira de là.",
+        "o": {
+          "tete": [
+            "Dans la tête",
+            "Le front, les tempes"
+          ],
+          "gorge": [
+            "Dans la gorge",
+            "La gorge ou la mâchoire"
+          ],
+          "poitrine": [
+            "Dans la poitrine",
+            "Autour du cœur"
+          ],
+          "ventre": [
+            "Dans le ventre",
+            "Le creux de l’estomac"
+          ],
+          "epaules": [
+            "Dans les épaules",
+            "La nuque, le haut du dos"
+          ],
+          "partout": [
+            "Un peu partout",
+            "Ou nulle part de précis"
+          ]
+        }
+      },
+      "decl": {
+        "q": "D’où vient cette émotion ?",
+        "aide": "Choisis ce qui s’en approche le plus. Ton conseil du jour en dépend.",
+        "o": {
+          "travail": [
+            "Le travail",
+            "Ou les études"
+          ],
+          "relation": [
+            "Une relation",
+            "Famille, couple, amitié"
+          ],
+          "corps": [
+            "Mon corps",
+            "Fatigue, tensions, forme"
+          ],
+          "nouvelle": [
+            "Une nouvelle",
+            "Quelque chose vient d’arriver"
+          ],
+          "pensees": [
+            "Mes pensées",
+            "Elles tournent toutes seules"
+          ],
+          "flou": [
+            "Je ne sais pas",
+            "C’est là, sans raison claire"
+          ]
+        }
+      },
+      "energie": {
+        "q": "Où en est ton énergie ?",
+        "aide": "Ton souffle et tes séances s’y adaptent.",
+        "o": {
+          "plat": [
+            "À plat",
+            "Tout me coûte"
+          ],
+          "basse": [
+            "Plutôt basse",
+            "J’avance au ralenti"
+          ],
+          "bonne": [
+            "Bonne",
+            "J’ai de l’élan"
+          ],
+          "vive": [
+            "Débordante",
+            "Je ne tiens pas en place"
+          ]
+        }
+      },
+      "nuit": {
+        "q": "Comment était ta dernière nuit ?",
+        "aide": "Après une nuit courte, tout pèse un peu plus. Ta soirée en tiendra compte.",
+        "o": {
+          "bonne": [
+            "Bonne",
+            "J’ai bien récupéré"
+          ],
+          "correcte": [
+            "Correcte",
+            "Ni bien ni mal"
+          ],
+          "courte": [
+            "Trop courte",
+            "Il me manque des heures"
+          ],
+          "agitee": [
+            "Agitée",
+            "Des réveils, un sommeil léger"
+          ]
+        }
+      },
+      "autour": {
+        "q": "Qui est autour de toi ?",
+        "aide": "Ton geste restera discret s’il le faut.",
+        "o": {
+          "personne": [
+            "Personne",
+            "J’ai un moment à moi"
+          ],
+          "proches": [
+            "Des proches",
+            "À la maison ou entre amis"
+          ],
+          "monde": [
+            "Du monde",
+            "Au travail, dans les transports"
+          ],
+          "dehors": [
+            "Je suis dehors",
+            "En chemin ou dans la nature"
+          ]
+        }
+      },
+      "temps": {
+        "q": "Combien de temps as-tu maintenant ?",
+        "aide": "Même une minute suffit pour commencer.",
+        "o": {
+          "1": [
+            "Une minute"
+          ],
+          "5": [
+            "Cinq minutes"
+          ],
+          "15": [
+            "Un quart d’heure ou plus"
+          ]
+        }
+      },
+      "aide": {
+        "q": "Qu’est-ce qui t’aide d’habitude ?",
+        "aide": "On part de ce qui marche déjà pour toi.",
+        "o": {
+          "respirer": [
+            "Respirer",
+            "Quelques souffles lents"
+          ],
+          "bouger": [
+            "Bouger",
+            "Marcher, m’étirer"
+          ],
+          "son": [
+            "Écouter",
+            "Un son, une musique"
+          ],
+          "ecrire": [
+            "Écrire",
+            "Poser les mots sur le papier"
+          ],
+          "parler": [
+            "Parler",
+            "À quelqu’un de confiance"
+          ],
+          "silence": [
+            "Le silence",
+            "Un moment sans rien"
+          ]
+        }
+      }
+    },
+    "gestes": {
+      "tete": {
+        "t": "Relâche le front",
+        "p": "Desserre les dents et laisse la langue se poser. Lisse ton front, comme si une main passait dessus."
+      },
+      "gorge": {
+        "t": "Desserre la gorge",
+        "p": "Avale une fois, puis laisse la mâchoire se relâcher. Expire lentement par la bouche, comme sur une vitre."
+      },
+      "poitrine": {
+        "t": "Une main sur la poitrine",
+        "p": "Pose une main à plat sur ta poitrine. Sens-la se soulever puis redescendre, trois fois."
+      },
+      "ventre": {
+        "t": "Respire dans le ventre",
+        "p": "Pose une main sur ton ventre. Laisse-le se gonfler à l’inspiration, puis se creuser doucement."
+      },
+      "epaules": {
+        "t": "Laisse tomber les épaules",
+        "p": "Monte les épaules vers les oreilles en inspirant. Relâche-les d’un coup en soufflant, trois fois."
+      },
+      "partout": {
+        "t": "Sens tes appuis",
+        "p": "Sens tes pieds sur le sol, puis le poids de tout ton corps. Laisse-le peser un peu plus à chaque expiration."
+      }
+    },
+    "autour_g": {
+      "personne": "",
+      "proches": "",
+      "monde": "Fais-le tout doucement : personne ne le remarquera.",
+      "dehors": "Tu peux le faire en marchant, un peu plus lentement."
+    },
+    "decl_g": {
+      "travail": {
+        "n": "Côté travail, choisis une seule chose à finir aujourd’hui. Le reste attendra demain.",
+        "p": "Ce que le travail t’a donné aujourd’hui, note-le en une ligne. Tu la reliras un jour moins facile."
+      },
+      "relation": {
+        "n": "Avant de répondre à cette personne, laisse passer trois souffles. Les mots justes viennent mieux après.",
+        "p": "Dis à cette personne ce qu’elle t’apporte, en une phrase simple. Un lien grandit quand on le nomme."
+      },
+      "corps": {
+        "n": "Ton corps demande de l’attention. Bois un grand verre d’eau, puis étire-toi deux minutes.",
+        "p": "Ton corps te porte bien aujourd’hui. Remercie-le par une marche, même courte."
+      },
+      "nouvelle": {
+        "n": "Une nouvelle a besoin de temps pour se poser. Ne décide rien d’important avant ce soir.",
+        "p": "Une bonne nouvelle se savoure. Raconte-la à quelqu’un aujourd’hui, tu la vivras une deuxième fois."
+      },
+      "pensees": {
+        "n": "Quand les pensées tournent, pose-les sur une feuille. Ce qui est écrit pèse moins dans la tête.",
+        "p": "Tes pensées sont légères aujourd’hui. Note la plus belle, elle te servira un autre jour."
+      },
+      "flou": {
+        "n": "Tu n’as pas besoin de savoir d’où cela vient. Demande-toi seulement ce qui te ferait du bien dans l’heure.",
+        "p": "Pas besoin de raison pour se sentir bien. Laisse simplement ce moment durer un peu plus."
+      }
+    },
+    "aide_g": {
+      "respirer": "Garde aussi trois souffles lents pour chaque pause de la journée.",
+      "bouger": "Et bouge dix minutes avant ce soir, à ton rythme.",
+      "son": "Et offre-toi un morceau que tu aimes, les yeux fermés.",
+      "ecrire": "Ce soir, écris trois lignes sur ta journée, sans te relire.",
+      "parler": "Et appelle quelqu’un de confiance, juste pour donner des nouvelles.",
+      "silence": "Et garde cinq minutes sans écran ni bruit avant ce soir."
+    },
+    "pq_t": "Pourquoi ce programme",
+    "pq": {
+      "s1": "Tu sens cela {corps}, tu as {temps} et {autour} : ton geste de maintenant part de là.",
+      "s2": "{decl}, {etat} et {aide} : ton conseil du jour et tes séances du soir en tiennent compte.",
+      "corps": {
+        "tete": "dans la tête",
+        "gorge": "dans la gorge",
+        "poitrine": "dans la poitrine",
+        "ventre": "dans le ventre",
+        "epaules": "dans les épaules",
+        "partout": "dans tout le corps"
+      },
+      "temps": {
+        "1": "une minute",
+        "5": "cinq minutes",
+        "15": "un bon quart d’heure"
+      },
+      "autour": {
+        "personne": "personne autour de toi",
+        "proches": "des proches près de toi",
+        "monde": "du monde autour de toi",
+        "dehors": "le grand air pour toi"
+      },
+      "decl": {
+        "travail": "Cela vient du travail",
+        "relation": "Cela vient d’une relation",
+        "corps": "Cela vient de ton corps",
+        "nouvelle": "Cela vient d’une nouvelle",
+        "pensees": "Cela vient de tes pensées",
+        "flou": "Tu ne sais pas d’où cela vient"
+      },
+      "nuit": {
+        "courte": "ta nuit a été courte",
+        "agitee": "ta nuit a été agitée"
+      },
+      "energie": {
+        "plat": "ton énergie est à plat",
+        "basse": "ton énergie est basse",
+        "bonne": "ton énergie est bonne",
+        "vive": "ton énergie déborde"
+      },
+      "aide": {
+        "respirer": "respirer t’aide d’habitude",
+        "bouger": "bouger t’aide d’habitude",
+        "son": "les sons t’aident d’habitude",
+        "ecrire": "écrire t’aide d’habitude",
+        "parler": "parler t’aide d’habitude",
+        "silence": "le silence t’aide d’habitude"
+      }
+    },
+    "temps_d": {
+      "1": "1 minute",
+      "5": "3 à 5 minutes",
+      "15": "15 minutes"
+    },
+    "now_1": "Tu as une minute : ce geste et le souffle suffisent. Garde l’exercice complet pour plus tard.",
+    "now_15": "Tu as du temps : après l’exercice, ouvre une séance de l’app sans attendre ce soir.",
+    "soir_nuit": {
+      "courte": {
+        "t": "Une soirée qui prépare ta nuit",
+        "p": "Ta dernière nuit a été courte. La première séance t’aide à glisser vers le sommeil."
+      },
+      "agitee": {
+        "t": "Une soirée qui prépare ta nuit",
+        "p": "Ta dernière nuit a été agitée. La première séance relâche le corps avant de dormir."
+      }
+    },
+    "outil2": {
+      "stress": "Faire le test de stress",
+      "respiration": "Respirer trois minutes",
+      "bodyscan": "Écouter le body scan guidé",
+      "mandala": "Regarder le mandala animé",
+      "minuteur": "Trois minutes de silence",
+      "programme": "Créer mon programme de 7 jours",
+      "calcsommeil": "Trouver mon heure de coucher",
+      "sommeil": "Faire le test sommeil"
     }
   },
   "sections": [
@@ -404,8 +720,8 @@
       "toc": "Définition",
       "def": "Une **météo des émotions** décrit ce que tu ressens avec une image de ciel : soleil, pluie ou orage. L’image vient d’abord, le mot juste ensuite.",
       "p": [
-        "On l’utilise souvent avec les enfants, à l’école ou à la maison. Elle marche aussi très bien pour les adultes, en une minute.",
-        "Ici, ton ciel mène à un mot puis à une intensité. Vient ensuite un petit programme pour prendre soin de ce moment."
+        "On l’utilise souvent avec les enfants, à l’école ou à la maison. Elle marche aussi très bien pour les adultes, en deux minutes.",
+        "Ici, ton ciel mène à un mot, puis à quelques questions simples. Vient ensuite un petit programme pour prendre soin de ce moment."
       ]
     },
     {
@@ -427,12 +743,16 @@
           "Le curseur sert de thermomètre des émotions, de 1 à 10. Le ciel se charge ou s’illumine avec toi."
         ],
         [
+          "Réponds à sept questions rapides",
+          "Où tu sens l’émotion, d’où elle vient, ton énergie et ta dernière nuit. Chaque réponse se donne d’un toucher."
+        ],
+        [
           "Dis ce dont tu as besoin",
           "Te calmer, comprendre ou te réconforter ? Ton programme en trois temps part de là."
         ]
       ],
       "p2": [
-        "Tout se fait en moins d’une minute. Tes réponses restent dans ce navigateur et rien n’est envoyé."
+        "Tout se fait en deux minutes environ. Tes réponses restent dans ce navigateur et rien n’est envoyé."
       ]
     },
     {
@@ -493,12 +813,12 @@
       "h2": "Ton programme en trois temps",
       "toc": "Le programme",
       "p": [
-        "Après ta météo, l’outil te propose trois gestes. Ils sont choisis selon ton mot et ton besoin."
+        "Après ta météo, l’outil te propose trois gestes. Ils sont choisis selon tes onze réponses, et le bilan te dit lesquelles ont compté."
       ],
       "ul": [
-        "**Maintenant** : une minute de souffle ici, puis un outil de 1 à 3 minutes. Par exemple l’[exercice de respiration](/fr/exercice-de-respiration-coherence-cardiaque.html) ou le [minuteur en ligne](/fr/outils/minuteur-en-ligne.html).",
-        "**Aujourd’hui** : un geste simple pour ta journée, tiré des conseils de l’Oracle de l’app.",
-        "**Ce soir** : trois méditations guidées de l’app, choisies pour ton émotion."
+        "**Maintenant** : un geste pour l’endroit du corps où tu sens l’émotion, puis une minute de souffle ici. Ensuite un outil du site, par exemple l’[exercice de respiration](/fr/exercice-de-respiration-coherence-cardiaque.html) ou le [minuteur en ligne](/fr/outils/minuteur-en-ligne.html).",
+        "**Aujourd’hui** : un geste simple selon l’origine de ton émotion, puis un conseil de l’Oracle de l’app.",
+        "**Ce soir** : trois méditations guidées de l’app. Elles tiennent compte de ton énergie et de ta dernière nuit."
       ],
       "p2": [
         "Les conseils et les séances viennent de l’[Oracle de MeditaDream](/fr/oracle-meditation.html). Le site te répond comme l’app."

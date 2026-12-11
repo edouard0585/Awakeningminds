@@ -47,9 +47,9 @@
    ]
   },
   "seo": "Cohérence cardiaque 5 minutes : exercice gratuit en ligne",
-  "desc": "Cohérence cardiaque 5 minutes, respiration 4-7-8 ou respiration carrée : suis le cercle et respire. Exercice en ligne, gratuit et sans inscription.",
+  "desc": "Cohérence cardiaque 5 minutes, respiration 4-7-8 ou respiration carrée : respire au rythme du dessin animé. En ligne, gratuit et sans inscription.",
   "h1": "Exercice de respiration en ligne : cohérence cardiaque 5 minutes",
-  "image_alt": "Cercle doré sur fond de nuit : le guide de respiration en ligne de MeditaDream",
+  "image_alt": "Femme dessinée aux crayons de couleur qui respire les yeux fermés, un ruban de souffle bleu devant elle",
   "fil": "Exercice de respiration",
   "court": "Respiration guidée",
   "carte": "Cohérence cardiaque, 4-7-8 ou respiration carrée.",
@@ -57,6 +57,7 @@
   "outil": {
    "nom": "Exercice de respiration guidé MeditaDream",
    "aria": "Guide de respiration",
+   "femme_alt": "Jeune femme aux yeux fermés qui respire, dessinée aux crayons de couleur",
    "ordre": [
     "coherence",
     "478",
@@ -105,7 +106,7 @@
      "Assieds-toi, le dos droit et les épaules relâchées.",
      "Choisis ta respiration, puis sa durée.",
      "Appuie sur Démarrer.",
-     "Inspire quand le cercle grandit, expire quand il rétrécit. S’il reste immobile, retiens ton souffle."
+     "Respire avec la femme du dessin. Inspire quand sa poitrine se soulève, expire quand son souffle bleu s’échappe. Si elle reste immobile, retiens ton souffle."
     ],
     "p2": [
      "Au centre, un mot te dit quoi faire et un chiffre compte les secondes. Tu peux mettre en pause, reprendre ou recommencer quand tu veux.",
@@ -190,7 +191,7 @@
     "monde": "antiqueTemple",
     "monde_cap": "{monde}, l’un des {worlds} mondes immersifs de l’app.",
     "p": [
-     "Ici, un cercle guide ton souffle. Dans l’app MeditaDream, une voix t’accompagne : {meds} méditations guidées, {cats} catégories et {worlds} mondes immersifs."
+     "Ici, un dessin animé guide ton souffle. Dans l’app MeditaDream, une voix t’accompagne : {meds} méditations guidées, {cats} catégories et {worlds} mondes immersifs."
     ],
     "ul": [
      {

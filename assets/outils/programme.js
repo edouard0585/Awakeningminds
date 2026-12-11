@@ -4,7 +4,11 @@
    monte de 60 % à 100 % du temps choisi, dans l'ordre de l'intention (de la plus douce à la plus profonde), sans séance
    avancée pour qui débute, rien pour s'endormir le matin. Le même choix donne toujours le même plan : l'adresse #pg=…
    le refait à l'identique. « Fait » remplit une lune (MDO.garde, clé « programme »). Le fichier d'agenda (.ics) est
-   construit ici, dans le navigateur : sept rendez-vous, un rappel doux à l'heure choisie. Rien n'est envoyé ailleurs. */
+   construit ici, dans le navigateur : sept rendez-vous, un rappel doux à l'heure choisie. Rien n'est envoyé ailleurs.
+   11-12 (soir) : douze questions posées une par une. Les sept nouvelles (frein, lieu, posture, voix, sons, sommeil, jour 7)
+   voyagent dans l'adresse en sept chiffres de plus (calme-10-0-soir-1900-2013120) et changent le plan : séances préférées ou
+   écartées, séance du jour 7, mini-pratiques, suite de la séance, conseil du jour, lignes « pourquoi ce plan ». Un plan
+   d'avant (cinq champs) se relit et se redessine exactement comme avant. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -19,6 +23,13 @@
     S[li.getAttribute('data-id')] = { min: +li.getAttribute('data-min') || 10, niv: +li.getAttribute('data-niv') || 0, g: li.getAttribute('data-g') || '', li: li };
   });
   var cur = null, touche = { mo: false, h: false };
+  var QK = ['qf', 'ql', 'qp', 'qv', 'qs', 'qd', 'qe'], QV = D.q || {};   // nouvelles questions : ordre des chiffres de l'adresse
+  function plus(v) {   // « 2013120 » → { qf: 'oubli', ql: 'maison', … } ; null pour un plan d'avant
+    if (!v || !v.x) return null;
+    var o = {};
+    QK.forEach(function (k, i) { o[k] = (QV[k] || [])[+v.x.charAt(i)]; });
+    return o;
+  }
 
   function t(k, x) { return M.t(k, x); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -44,16 +55,31 @@
   }
 
   // ----- le choix -----
-  function code(v) { return [v.o, v.m, v.n, v.mo, v.h.replace(':', '')].join('-'); }
+  function code(v) { return [v.o, v.m, v.n, v.mo, v.h.replace(':', '')].join('-') + (v.x ? '-' + v.x : ''); }
   function lis(s) {
-    var m = /^([a-z]+)-(\d+)-([0-2])-([a-z]+)-([0-2]\d)([0-5]\d)$/.exec(s || '');
+    var m = /^([a-z]+)-(\d+)-([0-2])-([a-z]+)-([0-2]\d)([0-5]\d)(?:-(\d{7}))?$/.exec(s || '');
     if (!m || D.objectifs.indexOf(m[1]) < 0 || D.minutes.indexOf(+m[2]) < 0 || !(D.heures || {})[m[4]] || +m[5] > 23) return null;
-    return { o: m[1], m: +m[2], n: +m[3], mo: m[4], h: m[5] + ':' + m[6] };
+    var x = m[7] || null;
+    if (x && !QK.every(function (k, i) { return +x.charAt(i) < (QV[k] || []).length; })) x = null;   // chiffres inconnus : plan de base
+    return { o: m[1], m: +m[2], n: +m[3], mo: m[4], h: m[5] + ':' + m[6], x: x };
   }
   function choisir(v) {
     var pool = (D.pools[v.o] || []).filter(function (id) { return S[id]; });
     var tous = pool.concat((D.secours || []).filter(function (id) { return S[id] && pool.indexOf(id) < 0; }));
     var pris = {}, out = [];
+    // les sept nouvelles réponses : séances préférées (B) ou écartées (P), séances du jour 7 (FI)
+    var x = plus(v), B = {}, P = {}, FI = [];
+    if (x) {
+      var ajoute = function (T, l, w) { (l || []).forEach(function (id) { if (S[id]) T[id] = (T[id] || 0) + w; }); };
+      var bo = D.bonus || {}, ma = D.malus || {}, soir = v.mo === 'soir' || v.mo === 'coucher';
+      ajoute(B, (bo.qf || {})[x.qf], 0.7); ajoute(B, (bo.ql || {})[x.ql], 0.7); ajoute(B, (bo.qp || {})[x.qp], 0.7);
+      ajoute(B, (bo.qv || {})[x.qv], 0.5);
+      if (soir) ajoute(B, (bo.qd || {})[x.qd], 0.7);
+      if (x.qf === 'endors' && v.mo !== 'coucher') ajoute(P, ma.endors, 2);
+      if (x.ql === 'travail' || x.ql === 'dehors') ajoute(P, ma.dehors, 3);
+      FI = ((D.fin || {})[x.qe] || []).filter(function (id) { return S[id]; });
+      Object.keys(B).concat(FI).forEach(function (id) { if (tous.indexOf(id) < 0) tous.push(id); });
+    }
     for (var d = 0; d < 7; d++) {
       var cible = Math.max(3, v.m * F[d]), best = null, bc = Infinity;
       var cands = d === 0 && v.n === 0 ? (D.debut || []).filter(function (id) { return S[id]; }) : tous;
@@ -67,7 +93,12 @@
         else if (v.n === 1) c += s.niv === 2 ? 1.2 : 0;
         else c += s.niv === 0 ? (d < 3 ? 0.2 : 0.4) : 0;
         var p = pool.indexOf(id);
-        c += p >= 0 ? 0.7 * Math.abs(p / Math.max(1, pool.length - 1) - d / 6) : 1.2;   // l'ordre de l'intention
+        c += p >= 0 ? 0.7 * Math.abs(p / Math.max(1, pool.length - 1) - d / 6) : (x && (B[id] || FI.indexOf(id) >= 0) ? 0.5 : 1.2);   // l'ordre de l'intention
+        if (x) {
+          c += (P[id] || 0) - (B[id] || 0);
+          if (x.qf === 'temps' && s.min > v.m) c += 3;                         // manque de temps : jamais plus long que le temps choisi
+          if (FI.indexOf(id) >= 0) c += d === 6 ? -2.5 : 0.9;                  // gardée pour le jour 7
+        }
         if ((v.mo === 'matin' || v.mo === 'midi') && s.g.indexOf('n') >= 0) c += 6;
         if (v.mo === 'coucher' && s.g.indexOf('e') >= 0) c += v.o === 'energie' ? 0.6 : 1.5;
         if (v.mo === 'coucher' && s.g.indexOf('n') >= 0) c -= 0.3;
@@ -78,7 +109,47 @@
     }
     return out;
   }
-  function micro(o, d) { var x = (D.ovr || {})[o] || {}; return x[d] || x[String(d)] || (D.arc || [])[d]; }
+  function micro(o, d, x) {
+    var ov = (D.ovr || {})[o] || {}, k = ov[d] || ov[String(d)] || (D.arc || [])[d];
+    if (!x) return k;
+    if (d === 0 && x.qf === 'pensees') k = 'respiration';                      // pensées qui s'emballent : le souffle d'abord
+    if (d === 1 && x.qd === 'mal') k = 'calcsommeil';                          // nuits difficiles : l'heure du coucher
+    var dejaJ = Object.keys(ov).some(function (j) { return ov[j] === 'jacobson'; });
+    if (d === 2 && x.qf === 'agite' && k === 'bodyscan' && !dejaJ) k = 'jacobson';   // du mal à rester en place : contracter, relâcher
+    if (k === 'bodyscan' && (x.ql === 'travail' || x.ql === 'dehors')) k = x.qf === 'pensees' ? 'sphere' : 'respiration';   // rien à faire au sol hors de chez soi
+    if (k === 'sons' && x.qs === 'sans') k = 'chrono';                         // aucun son : méditer librement
+    return k;
+  }
+  function microTexte(k, x) {
+    var mi = (D.micro || {})[k] || {};
+    var t = k === 'sons' && x && (D.micro_sons || {})[x.qs] ? D.micro_sons[x.qs] : mi.t;
+    return { t: t, h: mi.h };
+  }
+  function suite(p, x, plusMin) {   // ce qui suit une séance plus courte que le temps choisi
+    if (plusMin < 5) return '';
+    if (!x) return t(p.mo === 'coucher' ? 'pg_plus_nuit' : 'pg_plus', { n: plusMin });
+    if (x.qf === 'temps') return '';
+    var silence = x.qv === 'silence' || x.qs === 'sans', sons = !silence && (x.qv === 'guidee' || p.mo === 'coucher');
+    if (!sons) return t('pg_plus', { n: plusMin });
+    var g = (D.plus_sons || {})[x.qs];
+    return g ? g.replace('{n}', plusMin) : t('pg_plus_nuit', { n: plusMin });
+  }
+  var TIPJ = ['qp', 'qf', 'ql', 'qv', 'qs', 'qd', 'qe'];   // le conseil de chaque jour reprend une réponse
+  function conseil(p, x, d) {
+    if (!x) return '';
+    var k = TIPJ[d], T = (D.tips || {})[k] || {}, v = x[k];
+    if (k === 'qf' && v === 'endors' && p.mo === 'coucher' && T.endors_nuit) return T.endors_nuit;
+    return T[v] || '';
+  }
+  function pourquoi(p, x) {   // quatre lignes au plus : ce que les réponses ont changé
+    var Q = D.pq || {}, L = [], g = function (k, v) { return (Q[k] || {})[v] || ''; };
+    if ((Q.niv || [])[p.n]) L.push(Q.niv[p.n].replace('{min}', p.m));
+    if (!x) return L;
+    var f = x.qf === 'endors' && p.mo === 'coucher' ? g('qf', 'endors_nuit') : g('qf', x.qf);
+    var vx = x.qf === 'temps' || (x.qv === 'guidee' && x.qs === 'sans') ? '' : g('qv', x.qv);
+    [f, g('qd', x.qd), g('qe', x.qe), x.qf === 'endors' && x.qp === 'marche' && p.mo !== 'coucher' ? '' : g('qp', x.qp), g('ql', x.ql), vx].forEach(function (l) { if (l && L.length < 4) L.push(l); });
+    return L;
+  }
 
   // ----- le formulaire -----
   function groupe(n) { return form.querySelectorAll('input[name^="pg-' + n + '-"]'); }
@@ -88,20 +159,62 @@
   var hIn = form.querySelector('input[type=time]');
   function valeurs() {
     var h = hIn && /^\d{2}:\d{2}/.test(hIn.value) ? hIn.value.slice(0, 5) : (D.heures || {})[val('mo')] || '19:00';
-    return { o: val('o'), m: +val('m') || 10, n: +(val('n') || 0), mo: val('mo') || 'soir', h: h, dem: val('d') === '1' };
+    var x = QK.map(function (k) { return val(k); });
+    return { o: val('o'), m: +val('m') || 10, n: +(val('n') || 0), mo: val('mo') || 'soir', h: h, dem: val('d') === '1',
+      x: x.every(function (c) { return c != null; }) ? x.join('') : null };
   }
   function remplis(v) {
     coche('o', v.o); coche('m', v.m); coche('n', v.n); coche('mo', v.mo);
+    QK.forEach(function (k, i) { coche(k, v.x ? v.x.charAt(i) : '\u0000'); });   // plan d'avant : ces questions restent à répondre
     if (hIn) hIn.value = v.h;
-    touche = { mo: true, h: true };
+    touche = { mo: true, h: v.h !== (D.heures || {})[v.mo] };   // heure restée celle du moment : elle suit encore le moment choisi
   }
+  // ----- douze écrans, un par question -----
+  var ECR = [].slice.call(form.querySelectorAll('fieldset[data-pg-q]')), pas = 0, tPointeur = 0, tSuite = 0;
+  var intro = form.querySelector('[data-pg-intro]'), bRet = form.querySelector('[data-pg-ret]'), bSuiv = form.querySelector('[data-pg-suiv]'),
+    bCreer = form.querySelector('[data-pg-creer]'), msg = form.querySelector('[data-pg-msg]'), nTxt = form.querySelector('[data-pg-n]');
+  function repondu(i) { return !!ECR[i].querySelector('input[type=radio]:checked'); }
+  function ecran(i, aller) {
+    clearTimeout(tSuite);
+    pas = Math.max(0, Math.min(ECR.length - 1, i));
+    ECR.forEach(function (f, j) { f.hidden = j !== pas; });
+    if (intro) intro.hidden = pas !== 0;
+    if (bRet) bRet.hidden = pas === 0;
+    if (bSuiv) bSuiv.hidden = pas === ECR.length - 1;
+    if (bCreer) bCreer.hidden = pas !== ECR.length - 1;
+    if (msg) msg.hidden = true;
+    [].forEach.call(form.querySelectorAll('.pg-pas li'), function (li, j) { li.classList.toggle('on', j <= pas); });
+    if (nTxt) nTxt.textContent = t('pg_etape', { n: pas + 1, t: ECR.length });
+    if (aller) {
+      vers(pg.closest('.ot-card') || pg);
+      try { ECR[pas].querySelector('legend').focus({ preventScroll: true }); } catch (e) { /* rien */ }
+    }
+  }
+  function avance() {
+    if (!repondu(pas)) { if (msg) msg.hidden = false; return; }
+    if (pas < ECR.length - 1) ecran(pas + 1, true);
+  }
+  form.addEventListener('pointerdown', function () { tPointeur = Date.now(); }, true);
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b && b === bSuiv) { avance(); return; }
+    if (b && b === bRet) { ecran(pas - 1, true); return; }
+    var i = e.target;   // un toucher sur une réponse passe à la question suivante (sauf l'heure du rappel et le dernier écran)
+    if (i && i.type === 'radio' && Date.now() - tPointeur < 900 && pas < ECR.length - 1 && !ECR[pas].querySelector('input[type=time]')) {
+      clearTimeout(tSuite); var ici = pas;
+      tSuite = setTimeout(function () { if (pas === ici && !form.hidden) ecran(ici + 1, true); }, M.reduit ? 140 : 380);
+    }
+  });
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target && e.target.type === 'radio') { e.preventDefault(); if (pas < ECR.length - 1) avance(); else if (bCreer) bCreer.click(); }
+  });
   form.addEventListener('change', function (e) {
     var i = e.target;
     if (i === hIn) { touche.h = true; return; }
     if (!i || i.type !== 'radio') return;
     var n = (i.name || '').split('-')[1];
+    if (msg) msg.hidden = true;
     if (n === 'o') {
-      var m = form.querySelector('[data-pg-msg]'); if (m) m.hidden = true;
       if (i.value === 'sommeil' && !touche.mo) { coche('mo', 'coucher'); if (!touche.h && hIn) hIn.value = D.heures.coucher; }
     }
     if (n === 'mo') { touche.mo = true; if (!touche.h && hIn) hIn.value = (D.heures || {})[i.value] || hIn.value; }
@@ -109,11 +222,11 @@
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var v = valeurs();
-    if (!v.o) {
-      var m = form.querySelector('[data-pg-msg]'); if (m) m.hidden = false;
-      var f = form.querySelector('[data-pg-obj]'); if (f) vers(f);
-      var i0 = groupe('o')[0]; if (i0) i0.focus({ preventScroll: true });
+    var v = valeurs(), manque = -1;
+    ECR.forEach(function (f, j) { if (manque < 0 && !repondu(j)) manque = j; });
+    if (manque >= 0 || !v.o) {   // une question sans réponse : on y retourne
+      ecran(Math.max(0, manque), true);
+      if (msg) msg.hidden = false;
       return;
     }
     var d0 = new Date(); if (v.dem) d0.setDate(d0.getDate() + 1);
@@ -126,7 +239,7 @@
 
   // ----- le plan -----
   function cree(v, debut, fait) {
-    cur = { o: v.o, m: v.m, n: v.n, mo: v.mo, h: v.h, debut: debut, code: code(v), ids: choisir(v), fait: [] };
+    cur = { o: v.o, m: v.m, n: v.n, mo: v.mo, h: v.h, x: v.x || null, debut: debut, code: code(v), ids: choisir(v), fait: [] };
     for (var d = 0; d < 7; d++) cur.fait.push(fait && fait[d] ? 1 : 0);
     dessine();
   }
@@ -136,10 +249,16 @@
     vue.querySelector('[data-pg-titre]').textContent = t('pg_plan_t', { obj: nom, min: p.m });
     vue.querySelector('[data-pg-sous]').textContent = t('pg_plan_s', { moment: (D.moments || {})[p.mo] || '', heure: heure(p.h),
       date: fmt({ weekday: 'long', day: 'numeric', month: 'long' })(jour(p.debut, 0)) });
-    var auj = iso(new Date()), h = '';
+    var auj = iso(new Date()), h = '', x = plus(p);
+    var pq = vue.querySelector('[data-pg-pq]');
+    if (pq) {
+      var L = pourquoi(p, x);
+      pq.hidden = !L.length;
+      pq.innerHTML = '<li class="pg-pq-k">' + esc(t('pg_pq_k')) + '</li>' + L.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
+    }
     p.ids.forEach(function (id, d) {
-      var s = S[id], dj = jour(p.debut, d), k = micro(p.o, d), mi = (D.micro || {})[k] || {};
-      var plus = Math.floor((p.m - s.min) / 5) * 5, today = iso(dj) === auj;
+      var s = S[id], dj = jour(p.debut, d), mi = microTexte(micro(p.o, d, x), x);
+      var apres = suite(p, x, Math.floor((p.m - s.min) / 5) * 5), today = iso(dj) === auj, tip = conseil(p, x, d);
       var ln = lunes[d] ? lunes[d].querySelector('svg').outerHTML : '';
       h += '<li class="pg-j' + (today ? ' auj' : '') + '" data-j="' + d + '"><div class="pg-j-n">' + ln + '</div><div class="pg-j-c">'
         + '<div class="pg-j-tete"><p class="pg-j-d"><b>' + esc(t('pg_jour', { n: d + 1 })) + '</b><span>' + esc(court(dj)) + '</span>'
@@ -147,7 +266,8 @@
         + '<button type="button" class="pg-fait" aria-pressed="false" data-pg-fait="' + d + '">'
         + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg><span></span></button></div>'
         + '<p class="pg-j-e">' + esc((D.etapes || [])[d] || '') + '</p><ul class="ot-med pg-med"></ul>'
-        + (plus >= 5 ? '<p class="pg-plus">' + esc(t(p.mo === 'coucher' ? 'pg_plus_nuit' : 'pg_plus', { n: plus })) + '</p>' : '')
+        + (apres ? '<p class="pg-plus">' + esc(apres) + '</p>' : '')
+        + (tip ? '<p class="pg-tip"><b>' + esc(t('pg_tip_k')) + '</b> ' + esc(tip) + '</p>' : '')
         + (mi.t ? '<p class="pg-micro"><span class="pg-micro-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2-2.2 7.3-2.2-7.3L2.5 12l7.3-2.2z"/></svg>'
           + esc(t('pg_micro_k')) + '</span>' + (mi.h ? '<a href="' + esc(mi.h) + '">' + esc(mi.t) + '</a>' : '<span>' + esc(mi.t) + '</span>') + '</p>' : '')
         + '</div></li>';
@@ -210,7 +330,7 @@
     } else if (b.hasAttribute('data-pg-partage')) {
       M.partage({ titre: document.title, texte: t('pg_partage', { obj: (D.noms || {})[cur.o] || '', min: cur.m }), url: base() + '#pg=' + cur.code });
     } else if (b.hasAttribute('data-pg-modifier')) {
-      remplis(cur); montre('form', true);
+      remplis(cur); ecran(0, false); montre('form', true);
     }
   });
 
@@ -231,16 +351,17 @@
     return out;
   }
   function ics() {
-    var p = cur, L = [], now = z(new Date()), url = base() + '#pg=' + p.code, hm = p.h.split(':');
+    var p = cur, L = [], now = z(new Date()), url = base() + '#pg=' + p.code, hm = p.h.split(':'), x = plus(p);
     L.push('BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MeditaDream//Programme 7 jours//' + LANG.toUpperCase(), 'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH', 'X-WR-CALNAME:MeditaDream');
     p.ids.forEach(function (id, d) {
       var s = S[id], dj = jour(p.debut, d), deb = new Date(dj.getFullYear(), dj.getMonth(), dj.getDate(), +hm[0], +hm[1]);
       var fin = new Date(deb.getTime() + Math.max(p.m, s.min) * 60000);
       var b = s.li.querySelector('b'), titre = t('pg_ics_titre', { n: d + 1, titre: b ? b.textContent : '' });
-      var mi = (D.micro || {})[micro(p.o, d)] || {}, em = s.li.querySelector('em');
+      var mi = microTexte(micro(p.o, d, x), x), em = s.li.querySelector('em'), tip = conseil(p, x, d);
       var desc = [(em ? em.textContent : s.min + ' min') + ' · ' + ((D.etapes || [])[d] || '')];
       if (mi.t) desc.push(t('pg_ics_micro', { t: mi.t }) + (mi.h ? ' ' + abs(mi.h) : ''));
+      if (tip) desc.push(t('pg_ics_tip', { t: tip }));
       desc.push(t('pg_ics_plan', { url: url }));
       L.push('BEGIN:VEVENT', 'UID:pg-' + p.code + '-' + p.debut + '-j' + (d + 1) + '@meditadream.com', 'DTSTAMP:' + now,
         'DTSTART:' + z(deb), 'DTEND:' + z(fin), 'SUMMARY:' + e5(titre), 'DESCRIPTION:' + e5(desc.join('\n')), 'URL:' + url,
@@ -268,9 +389,10 @@
     }
     v = st && lis(st.code);
     if (v && /^\d{4}-\d{2}-\d{2}$/.test(st.debut || '')) { remplis(v); cree(v, st.debut, st.fait); montre('plan', false); return; }
-    marque(); montre('form', false);
+    marque(); ecran(0, false); montre('form', false);
   }
   window.addEventListener('hashchange', function () { if (/^#pg=/.test(location.hash)) demarre(); });
+  ecran(0, false);
   demarre();
   pg.classList.add('pret');
 })();

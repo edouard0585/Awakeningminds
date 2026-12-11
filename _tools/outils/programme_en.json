@@ -2,9 +2,22 @@
   "slug": "meditation-program",
   "mots": {
     "_note": "11-12 — words set by plan.json; related words from kp/par-outil.txt (programme). “daily meditation” belongs to /en/blog/daily-meditation-habit.html, “meditation for beginners” to /en/meditations/meditation-for-beginners.html (links only, never the subject of a title).",
-    "principal": {"mot": "meditation program", "volume": 390},
-    "second": {"mot": "meditation plan", "volume": 40},
-    "autres": ["meditation schedule", "7 day meditation", "free meditation program", "meditation every day", "meditation journey", "meditation plan for beginners"]
+    "principal": {
+      "mot": "meditation program",
+      "volume": 390
+    },
+    "second": {
+      "mot": "meditation plan",
+      "volume": 40
+    },
+    "autres": [
+      "meditation schedule",
+      "7 day meditation",
+      "free meditation program",
+      "meditation every day",
+      "meditation journey",
+      "meditation plan for beginners"
+    ]
   },
   "seo": "Meditation Program: Your Free 7-Day Plan, Made for You",
   "desc": "Free 7-day meditation program: one guided session a day, matched to your goal and your time, with calendar reminders. No subscription, no ads, no account.",
@@ -20,33 +33,67 @@
     "aria": "7-day meditation program",
     "intro_k": "Your week, from crescent to full moon",
     "intro_t": "Create your 7-day program",
-    "intro_p": "Five quick choices and your week takes shape: one guided session a day, a little deeper each time.",
+    "intro_p": "Twelve quick questions and your week takes shape: one guided session a day, a little deeper each time.",
     "f_obj": "Your intention",
     "objectifs": {
-      "calme": {"nom": "Find calm"},
-      "stress": {"nom": "Less stress"},
-      "sommeil": {"nom": "Sleep better"},
-      "concentration": {"nom": "Focus better"},
-      "emotions": {"nom": "Soothe my emotions"},
-      "energie": {"nom": "Get my energy back"},
-      "explorer": {"nom": "Explore my inner world"}
+      "calme": {
+        "nom": "Find calm"
+      },
+      "stress": {
+        "nom": "Less stress"
+      },
+      "sommeil": {
+        "nom": "Sleep better"
+      },
+      "concentration": {
+        "nom": "Focus better"
+      },
+      "emotions": {
+        "nom": "Soothe my emotions"
+      },
+      "energie": {
+        "nom": "Get my energy back"
+      },
+      "explorer": {
+        "nom": "Explore my inner world"
+      }
     },
     "f_min": "Your time each day",
     "min": "min",
     "f_niv": "Your experience",
-    "niveaux": ["I’m new to this", "I’ve tried a few times", "I meditate often"],
+    "niveaux": [
+      "I’m new to this",
+      "I’ve tried a few times",
+      "I meditate often"
+    ],
     "f_mom": "Your moment",
-    "moments": {"matin": "Morning", "midi": "Midday", "soir": "Evening", "coucher": "Bedtime"},
+    "moments": {
+      "matin": "Morning",
+      "midi": "Midday",
+      "soir": "Evening",
+      "coucher": "Bedtime"
+    },
     "f_heure": "Reminder time",
     "f_debut": "I’m starting",
-    "debuts": ["Today", "Tomorrow"],
+    "debuts": [
+      "Today",
+      "Tomorrow"
+    ],
     "creer": "Create my program",
-    "choisis": "Choose your intention first, just above.",
+    "choisis": "Pick an answer to continue.",
     "plan_k": "Your 7-day program",
     "plan_t": "{obj} · {min} min a day",
     "plan_s": "{moment} at {heure}, starting {date}",
     "jour": "Day {n}",
-    "etapes": ["First step", "Finding the rhythm", "A little further", "Halfway", "Going deeper", "Opening up", "Looking back"],
+    "etapes": [
+      "First step",
+      "Finding the rhythm",
+      "A little further",
+      "Halfway",
+      "Going deeper",
+      "Opening up",
+      "Looking back"
+    ],
     "auj": "Today",
     "fait": "Mark as done",
     "fait_ok": "Done",
@@ -69,8 +116,9 @@
       "jacobson": "Try progressive muscle relaxation: tense, then release.",
       "calcsommeil": "Find your bedtime with the sleep calculator.",
       "chrono": "Meditate freely while the stopwatch counts for you.",
-      "types": "Discover your meditation style in 11 questions.",
-      "quizchakras": "Have fun with the chakra quiz."
+      "types": "Discover your meditation style with the styles quiz.",
+      "quizchakras": "Have fun with the chakra quiz.",
+      "respiration": "Before your session, do three minutes of coherent breathing."
     },
     "plus": "Then {n} min of silence with the app’s timer.",
     "plus_nuit": "Then {n} min of ambient sounds in the app.",
@@ -86,63 +134,445 @@
     "app_t": "Start day 1 in the app",
     "app": "Your first session is waiting in the MeditaDream app. It is free, with no ads and no account.",
     "dern": "Your current program: {obj}.",
-    "reprendre": "Pick it up again"
+    "reprendre": "Pick it up again",
+    "retour": "Back to the previous question",
+    "continuer": "Continue",
+    "etape": "Question {n} of {t}",
+    "q": {
+      "o": {
+        "q": "What is your intention?",
+        "aide": "It picks the seven sessions of your week."
+      },
+      "m": {
+        "q": "How much time each day?",
+        "aide": "The week starts shorter, then builds up to this time."
+      },
+      "n": {
+        "q": "How familiar are you with meditation?",
+        "aide": "If you are new, day 1 teaches you the basics."
+      },
+      "qf": {
+        "q": "What makes practice hard for you?",
+        "aide": "Your plan works around it, and a tip waits for you on day 2.",
+        "o": {
+          "temps": [
+            "Not enough time"
+          ],
+          "pensees": [
+            "My mind races"
+          ],
+          "oubli": [
+            "I forget"
+          ],
+          "endors": [
+            "I fall asleep"
+          ],
+          "agite": [
+            "I can’t sit still"
+          ],
+          "rien": [
+            "Nothing special"
+          ]
+        }
+      },
+      "mo": {
+        "q": "What time of day?",
+        "aide": "Your reminder will ring at the time you choose."
+      },
+      "ql": {
+        "q": "Where will you meditate?",
+        "aide": "The mini practices adapt to the place.",
+        "o": {
+          "maison": [
+            "At home"
+          ],
+          "travail": [
+            "At work"
+          ],
+          "dehors": [
+            "Outdoors"
+          ],
+          "partout": [
+            "Here and there"
+          ]
+        }
+      },
+      "qp": {
+        "q": "In which posture?",
+        "aide": "Some sessions suit some postures better.",
+        "o": {
+          "assise": [
+            "On a chair or a cushion"
+          ],
+          "dos": [
+            "Lying on my back"
+          ],
+          "marche": [
+            "Walking"
+          ],
+          "nesais": [
+            "I don’t know yet"
+          ]
+        }
+      },
+      "qv": {
+        "q": "A voice or silence?",
+        "aide": "Your answer decides what follows each short session.",
+        "o": {
+          "guidee": [
+            "A voice from start to finish"
+          ],
+          "mixte": [
+            "A bit of both"
+          ],
+          "silence": [
+            "Mostly silence"
+          ]
+        }
+      },
+      "qs": {
+        "q": "Which sounds do you like?",
+        "aide": "They go with your mini practices and the end of your sessions.",
+        "o": {
+          "nature": [
+            "Nature",
+            "Rain, forest, ocean"
+          ],
+          "bols": [
+            "Singing bowls",
+            "And chimes"
+          ],
+          "frequences": [
+            "Soft frequencies",
+            "432 Hz, 528 Hz"
+          ],
+          "sans": [
+            "No sound",
+            "Quiet is enough"
+          ]
+        }
+      },
+      "qd": {
+        "q": "How are you sleeping these days?",
+        "aide": "If your nights are hard, your week looks after them.",
+        "o": {
+          "bien": [
+            "Well"
+          ],
+          "moyen": [
+            "So-so"
+          ],
+          "mal": [
+            "Badly"
+          ]
+        }
+      },
+      "qe": {
+        "q": "What do you want to feel on day 7?",
+        "aide": "Your last session is chosen for that.",
+        "o": {
+          "calme": [
+            "More calm"
+          ],
+          "clarte": [
+            "More clarity"
+          ],
+          "energie": [
+            "More energy"
+          ],
+          "douceur": [
+            "More gentleness"
+          ],
+          "fierte": [
+            "The joy of sticking with it"
+          ]
+        }
+      },
+      "d": {
+        "q": "When do you want to start?",
+        "aide": "Your day 1 will carry this date."
+      }
+    },
+    "tip_k": "Tip of the day",
+    "pq_k": "Why this plan",
+    "ics_tip": "Tip of the day: {t}",
+    "tips": {
+      "qp": {
+        "assise": "Sit near the edge of the chair or cushion, back straight but not stiff.",
+        "dos": "On your back, bend your knees if your lower back pulls. Rest your hands on your belly.",
+        "marche": "Walk slowly, going nowhere. Feel each foot land before you lift the other.",
+        "nesais": "Try a chair first, back straight. You can change if your body asks for it."
+      },
+      "qf": {
+        "temps": "Short on time today? Keep the session and drop the rest. Three minutes count.",
+        "pensees": "Thoughts will come back, and that is normal. Each return to the breath is the practice itself.",
+        "oubli": "Tie your session to something you already do, like your morning coffee.",
+        "endors": "If sleep comes, straighten your back and half-open your eyes.",
+        "endors_nuit": "At bedtime, falling asleep during the session is no failure. It is the whole point.",
+        "agite": "Before you begin, shake out your hands and shoulders for thirty seconds.",
+        "rien": "Keep the same time every day. Regularity matters more than length."
+      },
+      "ql": {
+        "maison": "Pick one corner at home, always the same. Your body will soon recognize it.",
+        "travail": "At work, headphones and a closed door are enough. Just say you are taking a break.",
+        "dehors": "Outdoors, pick a bench or a tree. Let the noises be part of the session.",
+        "partout": "Wherever you are, start by feeling your feet. That anchor goes everywhere with you."
+      },
+      "qv": {
+        "guidee": "Let the voice carry you. There is nothing to achieve, only to listen.",
+        "mixte": "When the voice goes quiet, stay a little longer. That silence is part of the session.",
+        "silence": "After the session, stay two minutes without a voice. Count your breaths from one to ten."
+      },
+      "qs": {
+        "nature": "Add a rain or forest sound in the app, at low volume.",
+        "bols": "Add the app’s singing bowls, at low volume.",
+        "frequences": "Try a 432 Hz tone in the app, at low volume.",
+        "sans": "With no added sound, listen to the noises around you like a landscape."
+      },
+      "qd": {
+        "bien": "Your sleep is doing well. Keep regular hours, they support your practice.",
+        "moyen": "Tonight, put your phone down half an hour before bed.",
+        "mal": "Tonight in bed, breathe out longer than you breathe in, ten times."
+      },
+      "qe": {
+        "calme": "Last day. Notice what feels calmer in you than a week ago.",
+        "clarte": "Last day. Write down in one sentence what is clearer for you.",
+        "energie": "Last day. Notice at what time of day your energy comes back.",
+        "douceur": "Last day. Thank yourself for taking this time for you.",
+        "fierte": "Seven days in a row is a real achievement. Tell someone today."
+      }
+    },
+    "pq": {
+      "niv": [
+        "You are new: day 1 teaches the basics, then the length builds gently up to {min} min.",
+        "You have tried before: the week starts with short sessions and builds up to {min} min.",
+        "You meditate often: deeper sessions are allowed, up to {min} min."
+      ],
+      "qf": {
+        "temps": "You are short on time: sessions stay short, and nothing is added after.",
+        "pensees": "Your mind races: sessions anchored in the breath come first.",
+        "oubli": "You forget easily: use the “Add to my calendar” button under your plan.",
+        "endors": "You fall asleep fast: eyes-open and moving sessions come first.",
+        "endors_nuit": "You fall asleep during the session: at bedtime, that is just fine.",
+        "agite": "You find it hard to sit still: sessions that go through the body come first."
+      },
+      "ql": {
+        "travail": "You meditate at work: the mini practices stay discreet.",
+        "dehors": "You meditate outdoors: the mini practices need no lying down."
+      },
+      "qp": {
+        "dos": "You meditate on your back: body relaxation sessions come first.",
+        "marche": "You like walking: moving and eyes-open sessions come first."
+      },
+      "qv": {
+        "guidee": "You prefer a voice: after a short session, sounds take over.",
+        "silence": "You like silence: each short session continues with the timer."
+      },
+      "qd": {
+        "mal": "You are sleeping badly these days: day 2 helps you find your bedtime."
+      },
+      "qe": {
+        "calme": "You want to end with more calm: day 7 is built for that.",
+        "clarte": "You want to end with more clarity: day 7 is built for that.",
+        "energie": "You want to end with more energy: day 7 is built for that.",
+        "douceur": "You want to end with more gentleness: day 7 is built for that.",
+        "fierte": "You want the joy of sticking with it: day 7 celebrates it."
+      }
+    },
+    "micro_sons": {
+      "nature": "Listen to two minutes of rain or forest, eyes closed.",
+      "bols": "Listen to two minutes of singing bowls, eyes closed.",
+      "frequences": "Listen to two minutes of the 432 Hz tone, eyes closed."
+    },
+    "plus_sons": {
+      "nature": "Then {n} min of nature sounds in the app.",
+      "bols": "Then {n} min of singing bowls in the app.",
+      "frequences": "Then {n} min of soft frequencies in the app."
+    }
   },
   "sections": [
-    {"id": "the-program", "h2": "A meditation program made to measure", "toc": "The program",
-     "def": "This **meditation program** gives you seven days of practice, with one guided session a day. It adapts to your intention, your time and your experience.",
-     "p": ["The sessions come from the MeditaDream app, and all of them are open from the start. Each day also brings a mini practice here on the site.",
-           "The program is free, with no sign-up. The days you tick off stay in your browser."]},
-    {"id": "how-it-works", "h2": "How to build your meditation plan", "toc": "How it works", "howto": true,
-     "steps": [["Choose your intention", "Less stress, better sleep or sharper focus: seven intentions to pick from."],
-               ["Set your time and your moment", "From 5 to 30 minutes a day, at the hour that suits you."],
-               ["Follow your program day by day", "One guided session and one mini practice. Tap “Mark as done” and the moon fills up."],
-               ["Add the reminders to your calendar", "The calendar file creates seven events, each with a gentle reminder at your chosen time."]],
-     "p2": ["The same choices always give the same program. So you can share it, or find it again later."]},
-    {"id": "progression", "h2": "A week that builds gently", "toc": "The progression",
-     "p": ["Day one is short, so that starting stays easy. Then the sessions grow longer until they reach your chosen time.",
-           "If you are new, day one is a learning session. Advanced sessions are kept for people who already meditate often."],
-     "table": {"head": ["Day", "Stage", "What awaits you"],
-               "rows": [["1", "First step", "A short session to begin without effort."],
-                        ["2", "Finding the rhythm", "The same appointment, at the same time."],
-                        ["3", "A little further", "The session grows a little longer."],
-                        ["4", "Halfway", "A moment to see where you are."],
-                        ["5", "Going deeper", "A deeper session, close to your chosen time."],
-                        ["6", "Opening up", "Your session at your chosen time, with no rush."],
-                        ["7", "Looking back", "The last session, then you choose what comes next."]]}},
-    {"id": "every-day", "h2": "Why meditate every day, even briefly?", "toc": "Every day",
-     "p": ["A little every day beats a lot now and then. Five minutes at the same time make an appointment that is easy to keep.",
-           "To make it last, read our tips to build a [daily meditation](/en/blog/daily-meditation-habit.html) habit. Short on time? Try a [5-minute mindfulness meditation](/en/blog/5-minute-meditation.html)."]},
-    {"id": "new-to-meditation", "h2": "New to meditation?", "toc": "Getting started",
-     "p": ["The program starts with a learning session, with nothing to know beforehand. To go further, follow our guided [meditation for beginners](/en/meditations/meditation-for-beginners.html).",
-           "No need for a perfect posture. On a chair or on your bed, what matters is being comfortable. Torn between two intentions? Our [meditation quiz](/en/tools/meditation-quiz.html) picks a first practice from your answers."]},
-    {"id": "after", "h2": "What comes after the 7 days?", "toc": "After",
-     "p": ["Keep the rhythm you enjoyed. Three more weeks with our [21 day challenge](/en/tools/21-day-challenge.html) can help that rhythm settle in. Ready for a longer run? Try the [30-day challenge](/en/tools/30-day-challenge.html), or start a new program.",
-           "To discover your deeper style, also try our [meditation styles quiz](/en/tools/meditation-styles-quiz.html)."],
-     "essayer": "Create my program"}
+    {
+      "id": "the-program",
+      "h2": "A meditation program made to measure",
+      "toc": "The program",
+      "def": "This **meditation program** gives you seven days of practice, with one guided session a day. It is built from your answers to twelve simple questions.",
+      "p": [
+        "The sessions come from the MeditaDream app, and all of them are open from the start. Each day also brings a mini practice here on the site.",
+        "The program is free, with no sign-up. The days you tick off stay in your browser."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "h2": "How to build your meditation plan",
+      "toc": "How it works",
+      "howto": true,
+      "steps": [
+        [
+          "Choose your intention",
+          "Less stress, better sleep or sharper focus: seven intentions to pick from."
+        ],
+        [
+          "Answer the quick questions",
+          "Your time, your place or your sleep: twelve questions in all. One tap answers each."
+        ],
+        [
+          "Follow your program day by day",
+          "One guided session, one mini practice and a tip of the day. Tap “Mark as done” and the moon fills up."
+        ],
+        [
+          "Add the reminders to your calendar",
+          "The calendar file creates seven events, each with a gentle reminder at your chosen time."
+        ]
+      ],
+      "p2": [
+        "The same choices always give the same program. So you can share it, or find it again later."
+      ]
+    },
+    {
+      "id": "progression",
+      "h2": "A week that builds gently",
+      "toc": "The progression",
+      "p": [
+        "Day one is short, so that starting stays easy. Then the sessions grow longer until they reach your chosen time.",
+        "If you are new, day one is a learning session. Advanced sessions are kept for people who already meditate often."
+      ],
+      "table": {
+        "head": [
+          "Day",
+          "Stage",
+          "What awaits you"
+        ],
+        "rows": [
+          [
+            "1",
+            "First step",
+            "A short session to begin without effort."
+          ],
+          [
+            "2",
+            "Finding the rhythm",
+            "The same appointment, at the same time."
+          ],
+          [
+            "3",
+            "A little further",
+            "The session grows a little longer."
+          ],
+          [
+            "4",
+            "Halfway",
+            "A moment to see where you are."
+          ],
+          [
+            "5",
+            "Going deeper",
+            "A deeper session, close to your chosen time."
+          ],
+          [
+            "6",
+            "Opening up",
+            "Your session at your chosen time, with no rush."
+          ],
+          [
+            "7",
+            "Looking back",
+            "The last session, then you choose what comes next."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "every-day",
+      "h2": "Why meditate every day, even briefly?",
+      "toc": "Every day",
+      "p": [
+        "A little every day beats a lot now and then. Five minutes at the same time make an appointment that is easy to keep.",
+        "To make it last, read our tips to build a [daily meditation](/en/blog/daily-meditation-habit.html) habit. Short on time? Try a [5-minute mindfulness meditation](/en/blog/5-minute-meditation.html)."
+      ]
+    },
+    {
+      "id": "new-to-meditation",
+      "h2": "New to meditation?",
+      "toc": "Getting started",
+      "p": [
+        "The program starts with a learning session, with nothing to know beforehand. To go further, follow our guided [meditation for beginners](/en/meditations/meditation-for-beginners.html).",
+        "No need for a perfect posture. On a chair or on your bed, what matters is being comfortable. Torn between two intentions? Our [meditation quiz](/en/tools/meditation-quiz.html) picks a first practice from your answers."
+      ]
+    },
+    {
+      "id": "after",
+      "h2": "What comes after the 7 days?",
+      "toc": "After",
+      "p": [
+        "Keep the rhythm you enjoyed. Three more weeks with our [21 day challenge](/en/tools/21-day-challenge.html) can help that rhythm settle in. Ready for a longer run? Try the [30-day challenge](/en/tools/30-day-challenge.html), or start a new program.",
+        "To discover your deeper style, also try our [meditation styles quiz](/en/tools/meditation-styles-quiz.html)."
+      ],
+      "essayer": "Create my program"
+    }
   ],
   "app": {
     "h2": "In the app: your first week, then more",
     "toc": "In the app",
     "t": "Start day 1 in the app",
     "bandeau": "{meds} guided meditations. No subscription, no ads, no account.",
-    "p": ["The MeditaDream app brings together {meds} guided meditations in {cats} categories. All the sessions in your program are open from the start.",
-          "When you first open the app, it asks you a few questions. It then suggests your first week, with one session a day."],
-    "seances": ["learnFirstSilence", "appren02", "4minut05", "corpsc03", "tradi02", "cons06", "chi01", "consci05"],
-    "pourquoi": {"learnFirstSilence": "Getting started: a first session of silence.", "appren02": "Getting started: resting your attention on the breath.",
-                 "4minut05": "Stress: relaxing in three minutes.", "corpsc03": "Sleep: gently gliding toward sleep.",
-                 "tradi02": "Focus: Tibetan calm abiding.", "cons06": "Emotions: compassion in seven minutes.",
-                 "chi01": "Energy: a gentle warmth between your palms.", "consci05": "Exploring: a guided waking dream."}
+    "p": [
+      "The MeditaDream app brings together {meds} guided meditations in {cats} categories. All the sessions in your program are open from the start.",
+      "When you first open the app, it asks you a few questions. It then suggests your first week, with one session a day."
+    ],
+    "seances": [
+      "learnFirstSilence",
+      "appren02",
+      "4minut05",
+      "corpsc03",
+      "tradi02",
+      "cons06",
+      "chi01",
+      "consci05"
+    ],
+    "pourquoi": {
+      "learnFirstSilence": "Getting started: a first session of silence.",
+      "appren02": "Getting started: resting your attention on the breath.",
+      "4minut05": "Stress: relaxing in three minutes.",
+      "corpsc03": "Sleep: gently gliding toward sleep.",
+      "tradi02": "Focus: Tibetan calm abiding.",
+      "cons06": "Emotions: compassion in seven minutes.",
+      "chi01": "Energy: a gentle warmth between your palms.",
+      "consci05": "Exploring: a guided waking dream."
+    }
   },
-  "liens": ["/en/meditations/meditation-for-beginners.html", "/en/blog/daily-meditation-habit.html", "/en/blog/4-week-beginner-meditation-program.html",
-            "/en/blog/how-to-start-meditating-beginners-guide.html", "/en/blog/5-minute-meditation.html", "/en/meditation-oracle.html",
-            "/en/blog/morning-meditation.html"],
+  "liens": [
+    "/en/meditations/meditation-for-beginners.html",
+    "/en/blog/daily-meditation-habit.html",
+    "/en/blog/4-week-beginner-meditation-program.html",
+    "/en/blog/how-to-start-meditating-beginners-guide.html",
+    "/en/blog/5-minute-meditation.html",
+    "/en/meditation-oracle.html",
+    "/en/blog/morning-meditation.html"
+  ],
   "faq": [
-    ["Is this meditation program free?", "Yes. The program, the app sessions and the calendar file are all free, with no sign-up."],
-    ["How much time do I need each day?", "From 5 to 30 minutes, as you choose. Day one is shorter, so you can begin gently."],
-    ["How do I add the reminders to my calendar?", "Tap “Add to my calendar”. Your phone or computer opens a file that creates the seven events."],
-    ["What if I skip a day?", "Nothing bad happens. Simply pick up again the next day, the moon will wait for you."],
-    ["Is my program saved?", "Your program and the days you tick off stay in your browser. Nothing is sent anywhere."],
-    ["Can I make another program?", "Yes, as often as you like. Change your intention or your time for a new week."]
+    [
+      "Is this meditation program free?",
+      "Yes. The program, the app sessions and the calendar file are all free, with no sign-up."
+    ],
+    [
+      "How much time do I need each day?",
+      "From 5 to 30 minutes, as you choose. Day one is shorter, so you can begin gently."
+    ],
+    [
+      "How do I add the reminders to my calendar?",
+      "Tap “Add to my calendar”. Your phone or computer opens a file that creates the seven events."
+    ],
+    [
+      "What if I skip a day?",
+      "Nothing bad happens. Simply pick up again the next day, the moon will wait for you."
+    ],
+    [
+      "Is my program saved?",
+      "Your program and the days you tick off stay in your browser. Nothing is sent anywhere."
+    ],
+    [
+      "Can I make another program?",
+      "Yes, as often as you like. Change your intention or your time for a new week."
+    ]
   ]
 }

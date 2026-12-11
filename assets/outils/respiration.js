@@ -1,14 +1,16 @@
 /* Exercice de respiration guidé de meditadream.com (27-11-2026). Aucune dépendance, aucun fichier audio.
    La page fournit le balisage (#outil) et les réglages (#resp-donnees, JSON : techniques, ordre, libellés), tous deux
-   écrits par _tools/outils.py. Ce script s'occupe du minutage, du cercle, du son et de l'accessibilité.
+   écrits par _tools/outils.py. Ce script s'occupe du minutage, du dessin, du son et de l'accessibilité.
 
    Minutage : tout se déduit de l'horloge (heure courante − heure de départ). Aucun compteur de tics : un onglet passé à
      l'arrière-plan, un téléphone verrouillé ou une page ralentie retrouvent la bonne phase et le bon temps restant.
      L'horloge suivie est l'horloge monotone du navigateur (performance.now) : un réglage de l'heure du système pendant
      l'exercice ne le décale pas. Comme elle s'arrête quand l'appareil dort, l'heure du système sert à rattraper la veille.
-   Cercle : il grandit à l'inspiration, reste pendant la rétention, rétrécit à l'expiration (requestAnimationFrame).
-     Avec « mouvement réduit » (prefers-reduced-motion), il ne change plus de taille : restent le mot, le décompte et
-     une barre qui avance par paliers d'une seconde.
+   Dessin (11-12) : la femme dessinée par Edouard respire au rythme exact de l'exercice (assets/outils/respiration/femme.js,
+     WebGL). Inspiration : la poitrine, les épaules et la cape montent, un ruban de souffle léger revient vers le nez.
+     Rétention : elle reste immobile, une lueur douce derrière elle. Expiration : son ruban de souffle bleu sort du nez
+     puis se dissout. Avec « mouvement réduit » (prefers-reduced-motion), l'image reste fixe : restent le mot, le
+     décompte et une barre qui avance par paliers d'une seconde.
    Son (facultatif, coupé au départ) : une note très douce à chaque changement de phase, fabriquée par WebAudio et
      programmée sur l'horloge audio. Plus aiguë pour inspirer, plus grave pour expirer.
    Écran : gardé allumé pendant l'exercice quand navigator.wakeLock existe (sinon rien, sans erreur).
@@ -23,14 +25,13 @@
   var TECH = C.techniques, T = C.t;
   var q = function (s) { return racine.querySelector(s); };
   var el = {
-    tech: q('.resp-tech'), duree: q('.resp-duree'), rythme: q('.resp-rythme'), scene: q('.resp-scene'), disque: q('.resp-disque'),
+    tech: q('.resp-tech'), duree: q('.resp-duree'), rythme: q('.resp-rythme'), scene: q('.resp-scene'), cv: q('.resp-cv'), femme: q('.resp-femme'), lueur: q('.resp-lueur'),
     mot: q('.resp-mot'), compte: q('.resp-compte'), phase: q('.resp-phase i'), restant: q('.resp-restant'), cycle: q('.resp-cycle'),
     total: q('.resp-total i'), go: q('.resp-go'), re: q('.resp-re'), son: q('.resp-son'), fin: q('.resp-fin'), dire: q('.resp-dire')
   };
   for (var k0 in el) { if (!el[k0]) return; }
 
   var CLE = 'md_resp_technique';
-  var PETIT = 0.56, GRAND = 1;                 // taille du cercle, poumons vides et poumons pleins
   var NOTES = {inspire: 440, retiens: 554.37, expire: 329.63, pause: 277.18};   // la, do dièse, mi, do dièse grave
   var tech = C.ordre[0], choix = TECH[tech].defaut;
   var etat = 'repos';                          // repos | cours | pause | fin
@@ -97,9 +98,6 @@
     if (etat === 'cours' && e >= totalMs) { finir(); return; }
     var p = position(e), ph = phases[p.i], sec = Math.ceil((ph.ms - p.dans) / 1000);
     var actif = etat === 'cours' || etat === 'pause';
-    // le cercle
-    if (calme()) style('taille', el.disque, 'transform', '');
-    else style('taille', el.disque, 'transform', 'scale(' + (actif ? PETIT + (GRAND - PETIT) * (ph.de + (ph.a - ph.de) * doux(p.dans / ph.ms)) : PETIT).toFixed(4) + ')');
     // le mot et le décompte
     if (etat === 'cours') {
       ecrire('mot', el.mot, T.phases[ph.nom]);
@@ -124,7 +122,47 @@
     el.son.hidden = etat === 'fin';
     el.fin.hidden = etat !== 'fin';
   }
-  /* Deux réveils pendant l'exercice : l'image suivante (cercle fluide) et, en secours, une minuterie vers la prochaine
+  /* ---------- le dessin : la femme respire ---------- */
+  /* Sa boucle d'images est à part : elle relit la même horloge que les textes (aucun décalage possible), tourne aussi au
+     repos (elle respire doucement en attendant) et s'arrête quand le dessin n'est plus à l'écran. */
+  var femme = null, peint = 0, tPeint = 0, tVie = 0, Ld = 0.4, Lu = 0.3, visible = true;
+  function peindre(now) {
+    peint = 0;
+    if (!femme || !femme.ok || calme()) return;
+    var t = now / 1000, dt = tPeint ? Math.min(0.1, t - tPeint) : 0.016, cible, lueur, ruban = null, vie = 1;
+    tPeint = t;
+    if (etat === 'cours' || etat === 'pause') {
+      var p = position(ecoule()), ph = phases[p.i], f = p.dans / ph.ms;
+      cible = ph.de + (ph.a - ph.de) * doux(f);
+      if (etat === 'cours') {
+        if (ph.nom === 'expire') ruban = {sens: 1, f: f}; else if (ph.nom === 'inspire') ruban = {sens: -1, f: f};
+      }
+      lueur = ph.nom === 'retiens' ? 1 : ph.nom === 'pause' ? 0.5 : 0.18 + 0.3 * cible;
+      if (ph.nom === 'retiens' || ph.nom === 'pause') vie = 0.12;          // poumons tenus : presque plus rien ne bouge
+    } else { cible = 0.4 + 0.13 * Math.sin(t * 6.2832 / 9); lueur = 0.3; }
+    Ld += (cible - Ld) * (1 - Math.exp(-dt / (etat === 'cours' ? 0.05 : 0.6)));
+    Lu += (lueur - Lu) * (1 - Math.exp(-dt / 0.45));
+    tVie += dt * vie;
+    femme.dessine({L: Ld, t: tVie, ruban: ruban});
+    el.lueur.style.opacity = Lu.toFixed(3);
+    if (visible && !document.hidden) peint = requestAnimationFrame(peindre);
+  }
+  function animer() {
+    var ok = !!(femme && femme.ok) && !calme();
+    if (ok && !peint) { tPeint = 0; peindre(tic()); }      // une première image tout de suite : la toile n'est jamais montrée vide
+    racine.classList.toggle('resp-gl', ok);
+    if (!ok) el.lueur.style.opacity = '';
+  }
+  if (window.MDFemme && C.femme) {
+    try { femme = window.MDFemme({cv: el.cv, img: el.femme, atlas: C.femme.atlas, geo: C.femme.geo, pret: animer, perdu: animer}); } catch (e) { femme = null; }
+    if (femme) {
+      if ('ResizeObserver' in window) new ResizeObserver(function () { femme.taille(); }).observe(el.cv);
+      else window.addEventListener('resize', function () { femme.taille(); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; animer(); }).observe(el.scene);
+    }
+  }
+
+  /* Deux réveils pendant l'exercice : l'image suivante (textes à l'heure) et, en secours, une minuterie vers la prochaine
      seconde (un onglet à l'arrière-plan n'a plus d'images). Les deux ne font que relire l'horloge. */
   function tourner() {
     image = 0;
@@ -363,6 +401,7 @@
   });
   /* Retour au premier plan : l'affichage rattrape l'horloge d'un coup, l'écran est de nouveau gardé allumé. */
   document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) animer();
     if (document.hidden || etat !== 'cours') return;
     afficher();
     if (etat !== 'cours') return;
@@ -371,7 +410,7 @@
     lancer();
   });
   if (mq) {
-    var change = function () { vu = {}; afficher(); };
+    var change = function () { vu = {}; afficher(); animer(); };
     if (mq.addEventListener) mq.addEventListener('change', change); else if (mq.addListener) mq.addListener(change);
   }
 

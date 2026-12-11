@@ -37,7 +37,7 @@
       }
     ]
   },
-  "seo": "Mood check in: how am I feeling today? Free, in 4 steps",
+  "seo": "Mood check in: how am I feeling today? Free, in 11 steps",
   "desc": "A free mood check in: pick your inner weather and name how you feel. Get three small steps for now, today and tonight. No ads, no account, no sign-up.",
   "h1": "Mood check in: what’s the weather like inside you?",
   "image_sujet": "Mood check in",
@@ -242,7 +242,7 @@
     "maintenant": {
       "respiration": {
         "t": "Coherent breathing",
-        "p": "Start with one minute here. Then follow the circle in the full exercise for three minutes.",
+        "p": "Start with one minute here. Then breathe along with the woman in the full exercise for three minutes.",
         "b": "Open the breathing exercise"
       },
       "jacobson": {
@@ -252,7 +252,7 @@
       },
       "sphere": {
         "t": "Breathe with the bubble",
-        "p": "Breathe in as the bubble grows, breathe out as it empties. Two or three minutes are enough to restart your breath.",
+        "p": "Breathe in as the bubble swells, breathe out as it shrinks. Two or three minutes are enough to restart your breath.",
         "b": "Open the breathing bubble"
       },
       "bodyscan": {
@@ -391,6 +391,322 @@
           "On gray days, one small pleasure matters more than a big plan. Each evening, note one gentle thing from the day, however tiny. Read again in a week, these lines show that the light never fully went away."
         ]
       }
+    },
+    "qs": {
+      "corps": {
+        "q": "Where do you feel it in your body?",
+        "aide": "A feeling often settles somewhere. Your first step starts there.",
+        "o": {
+          "tete": [
+            "In my head",
+            "Forehead, temples"
+          ],
+          "gorge": [
+            "In my throat",
+            "Throat or jaw"
+          ],
+          "poitrine": [
+            "In my chest",
+            "Around the heart"
+          ],
+          "ventre": [
+            "In my belly",
+            "The pit of the stomach"
+          ],
+          "epaules": [
+            "In my shoulders",
+            "Neck and upper back"
+          ],
+          "partout": [
+            "All over",
+            "Or nowhere in particular"
+          ]
+        }
+      },
+      "decl": {
+        "q": "Where does this feeling come from?",
+        "aide": "Pick the closest one. Today’s tip depends on it.",
+        "o": {
+          "travail": [
+            "Work",
+            "Or school"
+          ],
+          "relation": [
+            "A relationship",
+            "Family, partner, friends"
+          ],
+          "corps": [
+            "My body",
+            "Tiredness, tension, fitness"
+          ],
+          "nouvelle": [
+            "Some news",
+            "Something just happened"
+          ],
+          "pensees": [
+            "My thoughts",
+            "They keep going round"
+          ],
+          "flou": [
+            "I don’t know",
+            "It’s just there"
+          ]
+        }
+      },
+      "energie": {
+        "q": "How is your energy right now?",
+        "aide": "Your breathing pace and sessions adapt to it.",
+        "o": {
+          "plat": [
+            "Running on empty",
+            "Everything takes effort"
+          ],
+          "basse": [
+            "Rather low",
+            "I’m moving slowly"
+          ],
+          "bonne": [
+            "Good",
+            "I feel some drive"
+          ],
+          "vive": [
+            "Overflowing",
+            "I can’t sit still"
+          ]
+        }
+      },
+      "nuit": {
+        "q": "How was last night?",
+        "aide": "After a short night, everything feels heavier. Your evening will take it into account.",
+        "o": {
+          "bonne": [
+            "Good",
+            "I feel rested"
+          ],
+          "correcte": [
+            "Fair",
+            "Not great, not bad"
+          ],
+          "courte": [
+            "Too short",
+            "I’m missing hours"
+          ],
+          "agitee": [
+            "Restless",
+            "Waking up, light sleep"
+          ]
+        }
+      },
+      "autour": {
+        "q": "Who is around you?",
+        "aide": "Your step will stay discreet if it needs to.",
+        "o": {
+          "personne": [
+            "No one",
+            "I have a moment to myself"
+          ],
+          "proches": [
+            "Loved ones",
+            "At home or with friends"
+          ],
+          "monde": [
+            "Other people",
+            "At work, on the train"
+          ],
+          "dehors": [
+            "I’m outside",
+            "On my way or in nature"
+          ]
+        }
+      },
+      "temps": {
+        "q": "How much time do you have now?",
+        "aide": "Even one minute is enough to start.",
+        "o": {
+          "1": [
+            "One minute"
+          ],
+          "5": [
+            "Five minutes"
+          ],
+          "15": [
+            "Fifteen minutes or more"
+          ]
+        }
+      },
+      "aide": {
+        "q": "What usually helps you?",
+        "aide": "We start from what already works for you.",
+        "o": {
+          "respirer": [
+            "Breathing",
+            "A few slow breaths"
+          ],
+          "bouger": [
+            "Moving",
+            "A walk, a stretch"
+          ],
+          "son": [
+            "Listening",
+            "A sound, some music"
+          ],
+          "ecrire": [
+            "Writing",
+            "Putting words on paper"
+          ],
+          "parler": [
+            "Talking",
+            "To someone I trust"
+          ],
+          "silence": [
+            "Silence",
+            "A moment with nothing"
+          ]
+        }
+      }
+    },
+    "gestes": {
+      "tete": {
+        "t": "Soften your forehead",
+        "p": "Unclench your teeth and let your tongue rest. Smooth your forehead, as if a hand passed over it."
+      },
+      "gorge": {
+        "t": "Loosen your throat",
+        "p": "Swallow once, then let your jaw go slack. Breathe out slowly through your mouth, as if fogging a window."
+      },
+      "poitrine": {
+        "t": "A hand on your chest",
+        "p": "Rest a hand flat on your chest. Feel it rise and fall, three times."
+      },
+      "ventre": {
+        "t": "Breathe into your belly",
+        "p": "Rest a hand on your belly. Let it fill as you breathe in, then gently sink."
+      },
+      "epaules": {
+        "t": "Drop your shoulders",
+        "p": "Lift your shoulders toward your ears as you breathe in. Let them drop as you breathe out, three times."
+      },
+      "partout": {
+        "t": "Feel what holds you",
+        "p": "Feel your feet on the floor, then the weight of your whole body. Let it sink a little more with each out-breath."
+      }
+    },
+    "autour_g": {
+      "personne": "",
+      "proches": "",
+      "monde": "Do it gently: no one will notice.",
+      "dehors": "You can do it while walking, a little slower."
+    },
+    "decl_g": {
+      "travail": {
+        "n": "At work, choose one single thing to finish today. The rest can wait until tomorrow.",
+        "p": "Write down in one line what work gave you today. You will read it again on a harder day."
+      },
+      "relation": {
+        "n": "Before you answer this person, let three breaths go by. The right words come more easily after.",
+        "p": "Tell this person what they bring you, in one simple sentence. A bond grows when you name it."
+      },
+      "corps": {
+        "n": "Your body is asking for attention. Drink a tall glass of water, then stretch for two minutes.",
+        "p": "Your body is carrying you well today. Thank it with a walk, even a short one."
+      },
+      "nouvelle": {
+        "n": "News needs time to settle. Decide nothing important before tonight.",
+        "p": "Good news is worth savoring. Tell someone today and you will live it twice."
+      },
+      "pensees": {
+        "n": "When thoughts go round, put them on paper. What is written weighs less in the head.",
+        "p": "Your thoughts are light today. Write down the best one, it will help on another day."
+      },
+      "flou": {
+        "n": "You don’t need to know where it comes from. Just ask what would do you good in the next hour.",
+        "p": "You need no reason to feel good. Simply let this moment last a little longer."
+      }
+    },
+    "aide_g": {
+      "respirer": "Keep three slow breaths for every break in your day, too.",
+      "bouger": "And move for ten minutes before tonight, at your own pace.",
+      "son": "And treat yourself to a piece of music you love, eyes closed.",
+      "ecrire": "Tonight, write three lines about your day without reading them back.",
+      "parler": "And call someone you trust, just to say how you are.",
+      "silence": "And keep five minutes with no screen and no noise before tonight."
+    },
+    "pq_t": "Why this plan",
+    "pq": {
+      "s1": "You feel it {corps}, you have {temps} and {autour}: your step for right now starts there.",
+      "s2": "{decl}, {etat} and {aide}: today’s tip and tonight’s sessions take that into account.",
+      "corps": {
+        "tete": "in your head",
+        "gorge": "in your throat",
+        "poitrine": "in your chest",
+        "ventre": "in your belly",
+        "epaules": "in your shoulders",
+        "partout": "all over your body"
+      },
+      "temps": {
+        "1": "one minute",
+        "5": "five minutes",
+        "15": "a good fifteen minutes"
+      },
+      "autour": {
+        "personne": "no one around",
+        "proches": "loved ones nearby",
+        "monde": "people around you",
+        "dehors": "open air around you"
+      },
+      "decl": {
+        "travail": "It comes from work",
+        "relation": "It comes from a relationship",
+        "corps": "It comes from your body",
+        "nouvelle": "It comes from some news",
+        "pensees": "It comes from your thoughts",
+        "flou": "You don’t know where it comes from"
+      },
+      "nuit": {
+        "courte": "your night was short",
+        "agitee": "your night was restless"
+      },
+      "energie": {
+        "plat": "your energy is empty",
+        "basse": "your energy is low",
+        "bonne": "your energy is good",
+        "vive": "your energy is overflowing"
+      },
+      "aide": {
+        "respirer": "breathing usually helps you",
+        "bouger": "moving usually helps you",
+        "son": "sounds usually help you",
+        "ecrire": "writing usually helps you",
+        "parler": "talking usually helps you",
+        "silence": "silence usually helps you"
+      }
+    },
+    "temps_d": {
+      "1": "1 minute",
+      "5": "3 to 5 minutes",
+      "15": "15 minutes"
+    },
+    "now_1": "You have one minute: this step and your breath are enough. Keep the full exercise for later.",
+    "now_15": "You have time: after the exercise, open a session in the app without waiting for tonight.",
+    "soir_nuit": {
+      "courte": {
+        "t": "An evening that prepares your night",
+        "p": "Last night was short. The first session helps you drift toward sleep."
+      },
+      "agitee": {
+        "t": "An evening that prepares your night",
+        "p": "Last night was restless. The first session relaxes the body before bed."
+      }
+    },
+    "outil2": {
+      "stress": "Take the stress test",
+      "respiration": "Breathe for three minutes",
+      "bodyscan": "Listen to the guided body scan",
+      "mandala": "Watch the animated mandala",
+      "minuteur": "Three minutes of silence",
+      "programme": "Build my 7-day plan",
+      "calcsommeil": "Find my bedtime",
+      "sommeil": "Take the sleep quiz"
     }
   },
   "sections": [
@@ -400,8 +716,8 @@
       "toc": "Definition",
       "def": "A **mood check in** is a short pause to notice how you feel right now. Here you start with an image of the weather, then find the word.",
       "p": [
-        "Many classrooms use a weather check in to talk about feelings. It works just as well for adults, in under a minute.",
-        "Your sky leads to a word, then to an intensity. Then comes a small plan to care for this moment."
+        "Many classrooms use a weather check in to talk about feelings. It works just as well for adults, in about two minutes.",
+        "Your sky leads to a word, then to a few simple questions. Then comes a small plan to care for this moment."
       ]
     },
     {
@@ -423,17 +739,21 @@
           "Slide from 1 to 10, like a mood meter. The sky grows heavier or brighter with you."
         ],
         [
+          "Answer seven quick questions",
+          "Where you feel it, where it comes from, your energy and last night’s sleep. One tap per answer."
+        ],
+        [
           "Say what you need",
           "To calm down, understand or feel comforted? Your three-step plan starts there."
         ]
       ],
       "p2": [
-        "It all takes less than a minute. Your answers stay in this browser and nothing is sent."
+        "It all takes about two minutes. Your answers stay in this browser and nothing is sent."
       ]
     },
     {
       "id": "why-name-it",
-      "h2": "Why name how you feel?",
+      "h2": "How am I feeling? Why naming it helps",
       "toc": "Why name it",
       "p": [
         "Putting a feeling into words often brings a little distance. In 2007, a team at the University of California, Los Angeles observed this with brain imaging.",
@@ -489,12 +809,12 @@
       "h2": "Your three-step plan",
       "toc": "The plan",
       "p": [
-        "After your check in, the tool suggests three small steps. They are chosen from your word and your need."
+        "After your check in, the tool suggests three small steps. They are chosen from your eleven answers, and the plan tells you which ones counted."
       ],
       "ul": [
-        "**Now**: one minute of breathing right here, then a 1 to 3 minute tool. For example the [guided breathing exercises](/en/guided-breathing-exercises.html) or the [online timer](/en/tools/meditation-timer-online.html).",
-        "**Today**: one simple gesture for your day, drawn from the tips of the app’s Oracle.",
-        "**Tonight**: three guided meditations from the app, picked for your feeling."
+        "**Now**: a small move where the feeling sits in your body, then one minute of breathing here. After that, a tool from the site, like the [guided breathing exercises](/en/guided-breathing-exercises.html) or the [online timer](/en/tools/meditation-timer-online.html).",
+        "**Today**: one simple gesture based on where the feeling comes from, then a tip from the app’s Oracle.",
+        "**Tonight**: three guided meditations from the app. They take your energy and last night’s sleep into account."
       ],
       "p2": [
         "The tips and sessions come from the [MeditaDream Oracle](/en/meditation-oracle.html). The site answers you the way the app does."

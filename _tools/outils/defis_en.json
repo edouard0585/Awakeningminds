@@ -260,8 +260,8 @@
         ["The slow gesture", "Pick an everyday gesture, like brushing your teeth. Do it twice as slowly, with your full attention.", "According to psychologist Wendy Wood, about 43% of daily actions are habits. Slowing a routine gesture brings attention back into it.", "Leave autopilot"]
       ],
       "outils": {
-        "respiration": ["The breathing circle", "Open the site’s breathing exercise. Follow the circle as it grows and shrinks, at your own pace.", "A visual guide sets your breathing without counting. At about six breaths a minute, the heart rhythm becomes more regular.", "Pace your breathing"],
-        "sphere": ["The breathing sphere", "Open the breathing sphere. Breathe in as it grows, breathe out as it empties.", "A visual guide frees your mind from counting. You follow the movement and your breath finds its rhythm.", "Follow a rhythm"],
+        "respiration": ["Breathe along with her", "Open the site’s breathing exercise. Breathe in and out with the woman in the drawing, nice and easy.", "A visual guide sets your breathing without counting. At about six breaths a minute, the heart rhythm becomes more regular.", "Pace your breathing"],
+        "sphere": ["The breathing bubble", "Open the breathing bubble. Breathe in as it swells, breathe out as it shrinks.", "A visual guide frees your mind from counting. You follow the movement and your breath finds its rhythm.", "Follow a rhythm"],
         "minuteur": ["Silence until the gong", "The timer is set to today’s time. Close your eyes and stay with your breath until the gong.", "A timer removes the worry about time. Your attention can stay with the breath until the end.", "Hold your session"],
         "sons": ["A soothing soundscape", "Open the relaxing sounds and pick one or two. Listen with your eyes closed.", "Several studies find nature sounds restful. They also cover distracting noise.", "Create your soundscape"],
         "bodyscan": ["The guided body scan", "Start the site’s guided body scan. Let the voice guide you through each part of your body.", "The body scan comes from Jon Kabat-Zinn’s MBSR program. A guiding voice helps you skip no area.", "Listen to your body"],
@@ -298,7 +298,7 @@
     },
     {
       "id": "challenge-ideas",
-      "h2": "Challenge ideas for every theme",
+      "h2": "Wellness challenge ideas for every theme",
       "toc": "Challenge ideas",
       "p": [
         "Each theme has its own bank of small daily steps. Here are a few to inspire you."

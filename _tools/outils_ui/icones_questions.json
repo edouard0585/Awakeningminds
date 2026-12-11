@@ -1,0 +1,268 @@
+{
+ "_note": "11-12 — descriptions (alt et title) des icônes peintes des questions de la météo des émotions et du programme 7 jours : assets/outils/icones/q-<nom>.webp. Une description par langue, écrite pour elle-même.",
+ "mains-lumiere": {
+  "fr": "Deux mains tenant une sphère de lumière dorée",
+  "en": "Two hands holding a sphere of golden light",
+  "es": "Dos manos que sostienen una esfera de luz dorada"
+ },
+ "vague-rocher": {
+  "fr": "Vague qui se brise sur un rocher",
+  "en": "Wave breaking over a rock",
+  "es": "Ola que rompe contra una roca"
+ },
+ "feu-de-pierre": {
+  "fr": "Feu allumé dans une vasque de pierre",
+  "en": "Fire burning in a stone bowl",
+  "es": "Fuego encendido en un cuenco de piedra"
+ },
+ "masque-de-nuit": {
+  "fr": "Masque de nuit bleu orné d’un croissant de lune",
+  "en": "Blue sleep mask with a crescent moon",
+  "es": "Antifaz azul con una luna creciente"
+ },
+ "carpes-koi": {
+  "fr": "Deux carpes koï qui nagent en cercle",
+  "en": "Two koi fish swimming in a circle",
+  "es": "Dos carpas koi que nadan en círculo"
+ },
+ "sablier": {
+  "fr": "Sablier de bois au sable doré",
+  "en": "Wooden hourglass with golden sand",
+  "es": "Reloj de arena de madera con arena dorada"
+ },
+ "coffre-tresors": {
+  "fr": "Coffre de bois ouvert rempli de lingots d’or",
+  "en": "Open wooden chest filled with gold bars",
+  "es": "Cofre de madera abierto lleno de lingotes de oro"
+ },
+ "boussole": {
+  "fr": "Boussole ancienne ornée d’un lotus",
+  "en": "Antique compass with a lotus at its center",
+  "es": "Brújula antigua con un loto en el centro"
+ },
+ "buste-serein": {
+  "fr": "Buste de pierre au visage serein, les yeux clos",
+  "en": "Stone bust with a serene face and closed eyes",
+  "es": "Busto de piedra de rostro sereno con los ojos cerrados"
+ },
+ "souffle-profil": {
+  "fr": "Personne de profil qui expire un souffle doré",
+  "en": "Person in profile breathing out a golden breath",
+  "es": "Persona de perfil que exhala un aliento dorado"
+ },
+ "mains-sur-coeur": {
+  "fr": "Personne souriante, les deux mains sur le cœur",
+  "en": "Smiling person with both hands on the heart",
+  "es": "Persona sonriente con las dos manos sobre el corazón"
+ },
+ "main-sur-ventre": {
+  "fr": "Personne assise en tailleur, une main sur le ventre",
+  "en": "Person sitting cross-legged with a hand on the belly",
+  "es": "Persona sentada con las piernas cruzadas y una mano en la barriga"
+ },
+ "etirement": {
+  "fr": "Personne assise qui étire un bras au-dessus de la tête",
+  "en": "Seated person stretching one arm overhead",
+  "es": "Persona sentada que estira un brazo por encima de la cabeza"
+ },
+ "corps-allonge": {
+  "fr": "Personne allongée sur le dos sur un tapis",
+  "en": "Person lying on their back on a mat",
+  "es": "Persona tumbada boca arriba sobre una esterilla"
+ },
+ "livre-et-plume": {
+  "fr": "Carnet ouvert et plume d’écriture",
+  "en": "Open notebook with a writing quill",
+  "es": "Cuaderno abierto con una pluma de escribir"
+ },
+ "anneaux-lies": {
+  "fr": "Deux anneaux de bois sculpté entrelacés",
+  "en": "Two carved wooden rings linked together",
+  "es": "Dos anillos de madera tallada entrelazados"
+ },
+ "personne-debout": {
+  "fr": "Personne debout, droite et détendue",
+  "en": "Person standing upright and relaxed",
+  "es": "Persona de pie, erguida y relajada"
+ },
+ "parchemin": {
+  "fr": "Parchemin déroulé orné d’un mandala",
+  "en": "Unrolled scroll showing a mandala",
+  "es": "Pergamino desenrollado con un mandala"
+ },
+ "tourbillon-eau": {
+  "fr": "Tourbillon d’eau bleue",
+  "en": "Swirl of blue water",
+  "es": "Remolino de agua azul"
+ },
+ "labyrinthe": {
+  "fr": "Labyrinthe de pierre avec un lotus au centre",
+  "en": "Stone labyrinth with a lotus at its center",
+  "es": "Laberinto de piedra con un loto en el centro"
+ },
+ "face-a-la-montagne": {
+  "fr": "Personne assise de dos face à une montagne",
+  "en": "Person sitting with their back turned, facing a mountain",
+  "es": "Persona sentada de espaldas frente a una montaña"
+ },
+ "grues-en-coeur": {
+  "fr": "Deux grues dont les cous dessinent un cœur",
+  "en": "Two cranes whose necks form a heart",
+  "es": "Dos grullas cuyos cuellos forman un corazón"
+ },
+ "village-montagne": {
+  "fr": "Monastère aux toits rouges sur une colline",
+  "en": "Red-roofed monastery on a hill",
+  "es": "Monasterio de tejados rojos sobre una colina"
+ },
+ "chemin-de-pierre": {
+  "fr": "Chemin de pierres qui monte dans la mousse",
+  "en": "Stone path climbing through moss",
+  "es": "Sendero de piedras que sube entre el musgo"
+ },
+ "marcheur": {
+  "fr": "Personne en tunique verte qui marche pieds nus",
+  "en": "Person in a green tunic walking barefoot",
+  "es": "Persona con túnica verde que camina descalza"
+ },
+ "bol-chantant": {
+  "fr": "Bol chantant de bronze avec son maillet",
+  "en": "Bronze singing bowl with its mallet",
+  "es": "Cuenco tibetano de bronce con su mazo"
+ },
+ "plume-encrier": {
+  "fr": "Plume blanche dans un encrier de bronze",
+  "en": "White quill in a bronze inkwell",
+  "es": "Pluma blanca en un tintero de bronce"
+ },
+ "colombe": {
+  "fr": "Colombe blanche en vol, un rameau dans le bec",
+  "en": "White dove in flight with a sprig in its beak",
+  "es": "Paloma blanca en vuelo con una ramita en el pico"
+ },
+ "coussin-zafu": {
+  "fr": "Coussin de méditation rouge brodé d’un lotus",
+  "en": "Red meditation cushion embroidered with a lotus",
+  "es": "Cojín de meditación rojo bordado con un loto"
+ },
+ "etoile-sur-lotus": {
+  "fr": "Étoile de cristal posée sur un lotus doré",
+  "en": "Crystal star resting on a golden lotus",
+  "es": "Estrella de cristal sobre un loto dorado"
+ },
+ "escalier-lanternes": {
+  "fr": "Escalier de pierre bordé de lanternes et de fleurs",
+  "en": "Stone stairway lined with lanterns and flowers",
+  "es": "Escalera de piedra bordeada de farolillos y flores"
+ },
+ "clochette": {
+  "fr": "Clochette de bronze au manche de bois et pompon rouge",
+  "en": "Bronze hand bell with a wooden handle and a red tassel",
+  "es": "Campanilla de bronce con mango de madera y borla roja"
+ },
+ "porte-ouverte": {
+  "fr": "Porte rouge ouverte sur un chemin de jardin",
+  "en": "Red gate open onto a garden path",
+  "es": "Puerta roja abierta a un sendero de jardín"
+ },
+ "pousse-sur-rocher": {
+  "fr": "Jeune pousse verte sortant d’un rocher fendu",
+  "en": "Green sprout growing out of a cracked rock",
+  "es": "Brote verde que sale de una roca agrietada"
+ },
+ "meditant": {
+  "fr": "Personne en méditation assise en tailleur",
+  "en": "Person meditating, sitting cross-legged",
+  "es": "Persona meditando sentada con las piernas cruzadas"
+ },
+ "pavillon": {
+  "fr": "Petit pavillon de bois au toit recourbé",
+  "en": "Small wooden pavilion with a curved roof",
+  "es": "Pequeño pabellón de madera con tejado curvo"
+ },
+ "conque": {
+  "fr": "Conque marine ornée d’un cordon rouge",
+  "en": "Conch shell with a red cord",
+  "es": "Caracola marina con un cordón rojo"
+ },
+ "carillon": {
+  "fr": "Carillon à vent en métal",
+  "en": "Metal wind chime",
+  "es": "Carillón de viento de metal"
+ },
+ "lune-sur-nuage": {
+  "fr": "Croissant de lune doré posé sur un nuage",
+  "en": "Golden crescent moon resting on a cloud",
+  "es": "Luna creciente dorada sobre una nube"
+ },
+ "lotus-dore": {
+  "fr": "Lotus doré épanoui",
+  "en": "Golden lotus in full bloom",
+  "es": "Loto dorado abierto"
+ },
+ "cloche-bronze": {
+  "fr": "Cloche de bronze à manche ciselé",
+  "en": "Bronze bell with a carved handle",
+  "es": "Campana de bronce con mango labrado"
+ },
+ "chat-endormi": {
+  "fr": "Chat endormi sur un coussin rouge",
+  "en": "Cat asleep on a red cushion",
+  "es": "Gato dormido sobre un cojín rojo"
+ },
+ "papillon-lotus": {
+  "fr": "Papillon orange posé sur un lotus rose",
+  "en": "Orange butterfly resting on a pink lotus",
+  "es": "Mariposa naranja posada sobre un loto rosa"
+ },
+ "galets": {
+  "fr": "Galets gris empilés entre des feuilles vertes",
+  "en": "Gray pebbles stacked among green leaves",
+  "es": "Guijarros grises apilados entre hojas verdes"
+ },
+ "arbre": {
+  "fr": "Grand arbre au tronc noueux et au feuillage vert",
+  "en": "Large tree with a gnarled trunk and green leaves",
+  "es": "Gran árbol de tronco nudoso y hojas verdes"
+ },
+ "cascade": {
+  "fr": "Cascade entre des rochers couverts de fougères",
+  "en": "Waterfall between fern-covered rocks",
+  "es": "Cascada entre rocas cubiertas de helechos"
+ },
+ "diapason": {
+  "fr": "Diapason doré sur un socle de bois",
+  "en": "Golden tuning fork on a wooden base",
+  "es": "Diapasón dorado sobre una base de madera"
+ },
+ "plume-blanche": {
+  "fr": "Plume blanche posée sur un galet",
+  "en": "White feather resting on a pebble",
+  "es": "Pluma blanca sobre un guijarro"
+ },
+ "jardin-zen": {
+  "fr": "Petit jardin zen de sable ratissé avec un bonsaï",
+  "en": "Small Zen garden of raked sand with a bonsai",
+  "es": "Pequeño jardín zen de arena rastrillada con un bonsái"
+ },
+ "cristal": {
+  "fr": "Pointes de cristal de roche",
+  "en": "Clear quartz crystal points",
+  "es": "Puntas de cristal de roca"
+ },
+ "soleil-dore": {
+  "fr": "Soleil doré aux rayons ondulés",
+  "en": "Golden sun with wavy rays",
+  "es": "Sol dorado de rayos ondulados"
+ },
+ "coeur-quartz": {
+  "fr": "Cœur de quartz rose posé sur un lotus doré",
+  "en": "Rose quartz heart resting on a golden lotus",
+  "es": "Corazón de cuarzo rosa sobre un loto dorado"
+ },
+ "etoile-cristal": {
+  "fr": "Étoile de cristal bleu sur un socle",
+  "en": "Blue crystal star on a stand",
+  "es": "Estrella de cristal azul sobre un pedestal"
+ }
+}

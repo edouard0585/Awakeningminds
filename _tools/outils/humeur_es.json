@@ -242,7 +242,7 @@
     "maintenant": {
       "respiration": {
         "t": "Respirar en coherencia cardíaca",
-        "p": "Empieza con un minuto aquí. Después sigue el círculo del ejercicio completo durante tres minutos.",
+        "p": "Empieza con un minuto aquí. Después respira con la mujer del ejercicio completo durante tres minutos.",
         "b": "Abrir el ejercicio de respiración"
       },
       "jacobson": {
@@ -251,9 +251,9 @@
         "b": "Abrir la relajación muscular"
       },
       "sphere": {
-        "t": "Respirar con la esfera",
-        "p": "Inhala cuando la esfera crece y exhala cuando se vacía. Dos o tres minutos bastan para reactivar tu respiración.",
-        "b": "Abrir la esfera de respiración"
+        "t": "Respirar con la pompa",
+        "p": "Inhala cuando la pompa se infla y exhala cuando se desinfla. Dos o tres minutos bastan para reactivar tu respiración.",
+        "b": "Abrir «Inhala, exhala»"
       },
       "bodyscan": {
         "t": "Recorrer tu cuerpo",
@@ -391,6 +391,322 @@
           "En los días grises, un pequeño placer cuenta más que un gran proyecto. Anota cada noche una cosa amable del día, aunque sea diminuta. Releídas dentro de una semana, esas líneas muestran que la luz nunca desapareció del todo."
         ]
       }
+    },
+    "qs": {
+      "corps": {
+        "q": "¿Dónde la sientes en el cuerpo?",
+        "aide": "Una emoción suele quedarse en algún sitio. Tu primer gesto saldrá de ahí.",
+        "o": {
+          "tete": [
+            "En la cabeza",
+            "La frente, las sienes"
+          ],
+          "gorge": [
+            "En la garganta",
+            "La garganta o la mandíbula"
+          ],
+          "poitrine": [
+            "En el pecho",
+            "Cerca del corazón"
+          ],
+          "ventre": [
+            "En la barriga",
+            "La boca del estómago"
+          ],
+          "epaules": [
+            "En los hombros",
+            "La nuca, la parte alta de la espalda"
+          ],
+          "partout": [
+            "Un poco por todo",
+            "O en ningún sitio concreto"
+          ]
+        }
+      },
+      "decl": {
+        "q": "¿De dónde viene esta emoción?",
+        "aide": "Elige lo que más se acerque. El consejo de hoy depende de ello.",
+        "o": {
+          "travail": [
+            "El trabajo",
+            "O los estudios"
+          ],
+          "relation": [
+            "Una relación",
+            "Familia, pareja, amistad"
+          ],
+          "corps": [
+            "Mi cuerpo",
+            "Cansancio, tensiones, forma"
+          ],
+          "nouvelle": [
+            "Una noticia",
+            "Algo acaba de pasar"
+          ],
+          "pensees": [
+            "Mis pensamientos",
+            "Dan vueltas sin parar"
+          ],
+          "flou": [
+            "No lo sé",
+            "Está ahí, sin motivo claro"
+          ]
+        }
+      },
+      "energie": {
+        "q": "¿Cómo está tu energía?",
+        "aide": "Tu respiración y tus sesiones se adaptan a ella.",
+        "o": {
+          "plat": [
+            "Por los suelos",
+            "Todo me cuesta"
+          ],
+          "basse": [
+            "Más bien baja",
+            "Voy a cámara lenta"
+          ],
+          "bonne": [
+            "Buena",
+            "Tengo ganas"
+          ],
+          "vive": [
+            "Desbordante",
+            "No paro de moverme"
+          ]
+        }
+      },
+      "nuit": {
+        "q": "¿Cómo fue tu última noche?",
+        "aide": "Tras una noche corta, todo pesa un poco más. Tu noche de hoy lo tendrá en cuenta.",
+        "o": {
+          "bonne": [
+            "Buena",
+            "He descansado bien"
+          ],
+          "correcte": [
+            "Normal",
+            "Ni bien ni mal"
+          ],
+          "courte": [
+            "Demasiado corta",
+            "Me faltan horas"
+          ],
+          "agitee": [
+            "Agitada",
+            "Despertares, sueño ligero"
+          ]
+        }
+      },
+      "autour": {
+        "q": "¿Quién hay a tu alrededor?",
+        "aide": "Tu gesto será discreto si hace falta.",
+        "o": {
+          "personne": [
+            "Nadie",
+            "Tengo un momento para mí"
+          ],
+          "proches": [
+            "Gente querida",
+            "En casa o con amistades"
+          ],
+          "monde": [
+            "Gente",
+            "En el trabajo, en el transporte"
+          ],
+          "dehors": [
+            "Estoy en la calle",
+            "De camino o en la naturaleza"
+          ]
+        }
+      },
+      "temps": {
+        "q": "¿Cuánto tiempo tienes ahora?",
+        "aide": "Hasta un minuto basta para empezar.",
+        "o": {
+          "1": [
+            "Un minuto"
+          ],
+          "5": [
+            "Cinco minutos"
+          ],
+          "15": [
+            "Un cuarto de hora o más"
+          ]
+        }
+      },
+      "aide": {
+        "q": "¿Qué suele ayudarte?",
+        "aide": "Partimos de lo que ya te funciona.",
+        "o": {
+          "respirer": [
+            "Respirar",
+            "Unas respiraciones lentas"
+          ],
+          "bouger": [
+            "Moverme",
+            "Caminar, estirarme"
+          ],
+          "son": [
+            "Escuchar",
+            "Un sonido, una música"
+          ],
+          "ecrire": [
+            "Escribir",
+            "Poner palabras en el papel"
+          ],
+          "parler": [
+            "Hablar",
+            "Con alguien de confianza"
+          ],
+          "silence": [
+            "El silencio",
+            "Un momento sin nada"
+          ]
+        }
+      }
+    },
+    "gestes": {
+      "tete": {
+        "t": "Suelta la frente",
+        "p": "Separa los dientes y deja que la lengua descanse. Alisa la frente, como si una mano pasara por ella."
+      },
+      "gorge": {
+        "t": "Afloja la garganta",
+        "p": "Traga una vez y deja que la mandíbula se suelte. Exhala despacio por la boca, como sobre un cristal."
+      },
+      "poitrine": {
+        "t": "Una mano en el pecho",
+        "p": "Pon una mano abierta sobre el pecho. Siente cómo sube y baja, tres veces."
+      },
+      "ventre": {
+        "t": "Respira con la barriga",
+        "p": "Pon una mano sobre la barriga. Deja que se hinche al inhalar y que baje despacio."
+      },
+      "epaules": {
+        "t": "Deja caer los hombros",
+        "p": "Sube los hombros hacia las orejas al inhalar. Suéltalos de golpe al exhalar, tres veces."
+      },
+      "partout": {
+        "t": "Siente tus apoyos",
+        "p": "Siente los pies en el suelo y luego el peso de todo el cuerpo. Deja que pese un poco más en cada exhalación."
+      }
+    },
+    "autour_g": {
+      "personne": "",
+      "proches": "",
+      "monde": "Hazlo muy despacio: nadie lo notará.",
+      "dehors": "Puedes hacerlo caminando, un poco más lento."
+    },
+    "decl_g": {
+      "travail": {
+        "n": "En el trabajo, elige una sola cosa para terminar hoy. Lo demás puede esperar a mañana.",
+        "p": "Apunta en una línea lo que el trabajo te ha dado hoy. La leerás un día menos fácil."
+      },
+      "relation": {
+        "n": "Antes de contestar a esa persona, deja pasar tres respiraciones. Las palabras justas llegan mejor después.",
+        "p": "Dile a esa persona lo que te aporta, con una frase sencilla. Un vínculo crece cuando se nombra."
+      },
+      "corps": {
+        "n": "Tu cuerpo pide atención. Bebe un vaso grande de agua y estírate dos minutos.",
+        "p": "Tu cuerpo te lleva bien hoy. Dale las gracias con un paseo, aunque sea corto."
+      },
+      "nouvelle": {
+        "n": "Una noticia necesita tiempo para posarse. No decidas nada importante antes de esta noche.",
+        "p": "Una buena noticia se saborea. Cuéntasela hoy a alguien y la vivirás dos veces."
+      },
+      "pensees": {
+        "n": "Cuando los pensamientos dan vueltas, ponlos en una hoja. Lo escrito pesa menos en la cabeza.",
+        "p": "Hoy tus pensamientos son ligeros. Apunta el más bonito, te servirá otro día."
+      },
+      "flou": {
+        "n": "No necesitas saber de dónde viene. Pregúntate solo qué te sentaría bien en la próxima hora.",
+        "p": "No hace falta un motivo para sentirse bien. Deja que este momento dure un poco más."
+      }
+    },
+    "aide_g": {
+      "respirer": "Guarda también tres respiraciones lentas para cada pausa del día.",
+      "bouger": "Y muévete diez minutos antes de esta noche, a tu ritmo.",
+      "son": "Y regálate una canción que te guste, con los ojos cerrados.",
+      "ecrire": "Esta noche, escribe tres líneas sobre tu día, sin releerlas.",
+      "parler": "Y llama a alguien de confianza, solo para contar cómo estás.",
+      "silence": "Y guarda cinco minutos sin pantalla ni ruido antes de esta noche."
+    },
+    "pq_t": "Por qué este plan",
+    "pq": {
+      "s1": "Lo sientes {corps}, tienes {temps} y {autour}: tu gesto de ahora parte de ahí.",
+      "s2": "{decl}, {etat} y {aide}: el consejo de hoy y las sesiones de esta noche lo tienen en cuenta.",
+      "corps": {
+        "tete": "en la cabeza",
+        "gorge": "en la garganta",
+        "poitrine": "en el pecho",
+        "ventre": "en la barriga",
+        "epaules": "en los hombros",
+        "partout": "en todo el cuerpo"
+      },
+      "temps": {
+        "1": "un minuto",
+        "5": "cinco minutos",
+        "15": "un buen cuarto de hora"
+      },
+      "autour": {
+        "personne": "nadie alrededor",
+        "proches": "gente querida cerca",
+        "monde": "gente alrededor",
+        "dehors": "el aire libre para ti"
+      },
+      "decl": {
+        "travail": "Viene del trabajo",
+        "relation": "Viene de una relación",
+        "corps": "Viene de tu cuerpo",
+        "nouvelle": "Viene de una noticia",
+        "pensees": "Viene de tus pensamientos",
+        "flou": "No sabes de dónde viene"
+      },
+      "nuit": {
+        "courte": "tu noche fue corta",
+        "agitee": "tu noche fue agitada"
+      },
+      "energie": {
+        "plat": "tu energía está por los suelos",
+        "basse": "tu energía está baja",
+        "bonne": "tu energía es buena",
+        "vive": "tu energía se desborda"
+      },
+      "aide": {
+        "respirer": "respirar suele ayudarte",
+        "bouger": "moverte suele ayudarte",
+        "son": "los sonidos suelen ayudarte",
+        "ecrire": "escribir suele ayudarte",
+        "parler": "hablar suele ayudarte",
+        "silence": "el silencio suele ayudarte"
+      }
+    },
+    "temps_d": {
+      "1": "1 minuto",
+      "5": "de 3 a 5 minutos",
+      "15": "15 minutos"
+    },
+    "now_1": "Tienes un minuto: este gesto y la respiración bastan. Guarda el ejercicio completo para más tarde.",
+    "now_15": "Tienes tiempo: después del ejercicio, abre una sesión de la app sin esperar a la noche.",
+    "soir_nuit": {
+      "courte": {
+        "t": "Una tarde que prepara tu noche",
+        "p": "Tu última noche fue corta. La primera sesión te ayuda a deslizarte hacia el sueño."
+      },
+      "agitee": {
+        "t": "Una tarde que prepara tu noche",
+        "p": "Tu última noche fue agitada. La primera sesión relaja el cuerpo antes de dormir."
+      }
+    },
+    "outil2": {
+      "stress": "Hacer el test de estrés",
+      "respiration": "Respirar tres minutos",
+      "bodyscan": "Escuchar el body scan guiado",
+      "mandala": "Mirar el mandala animado",
+      "minuteur": "Tres minutos de silencio",
+      "programme": "Crear mi programa de 7 días",
+      "calcsommeil": "Calcular mi hora de dormir",
+      "sommeil": "Hacer el test de sueño"
     }
   },
   "sections": [
@@ -400,8 +716,8 @@
       "toc": "Qué es",
       "def": "Un **termómetro de emociones** mide cómo te sientes en este momento, de leve a muy fuerte. Aquí empieza con una imagen del cielo y termina con un número.",
       "p": [
-        "En muchas aulas se usa con niños para hablar de lo que sienten. También funciona muy bien con adultos, en un minuto.",
-        "Saber cómo me siento hoy ayuda a entender mi estado de ánimo. Tu cielo lleva a una palabra, la palabra a una intensidad y la intensidad a un pequeño programa."
+        "En muchas aulas se usa con niños para hablar de lo que sienten. También funciona muy bien con adultos, en dos minutos.",
+        "Saber cómo me siento hoy ayuda a entender mi estado de ánimo. Tu cielo lleva a una palabra, la palabra a unas preguntas sencillas y tus respuestas a un pequeño programa."
       ]
     },
     {
@@ -423,12 +739,16 @@
           "Desliza el cursor de 1 a 10. El cielo se carga o se ilumina contigo."
         ],
         [
+          "Responde a siete preguntas rápidas",
+          "Dónde sientes la emoción, de dónde viene, tu energía y tu última noche. Cada respuesta es un solo toque."
+        ],
+        [
           "Di lo que necesitas",
           "¿Calmarte, entender o reconfortarte? Tu programa en tres tiempos parte de ahí."
         ]
       ],
       "p2": [
-        "Todo lleva menos de un minuto. Tus respuestas se quedan en este navegador y no se envía nada."
+        "Todo lleva unos dos minutos. Tus respuestas se quedan en este navegador y no se envía nada."
       ]
     },
     {
@@ -489,12 +809,12 @@
       "h2": "Tu programa en tres tiempos",
       "toc": "El programa",
       "p": [
-        "Después de tu clima interior, la herramienta te propone tres gestos. Se eligen según tu palabra y tu necesidad."
+        "Después de tu clima interior, la herramienta te propone tres gestos. Se eligen según tus once respuestas, y el resultado te dice cuáles han contado."
       ],
       "ul": [
-        "**Ahora**: un minuto de respiración aquí y luego una herramienta de 1 a 3 minutos. Por ejemplo los [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html) o el [temporizador online](/es/herramientas/temporizador-online.html).",
-        "**Hoy**: un gesto sencillo para tu día, sacado de los consejos del Oráculo de la app.",
-        "**Esta noche**: tres meditaciones guiadas de la app, elegidas para tu emoción."
+        "**Ahora**: un gesto para la zona del cuerpo donde sientes la emoción y un minuto de respiración aquí. Después, una herramienta de la web, como los [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html) o el [temporizador online](/es/herramientas/temporizador-online.html).",
+        "**Hoy**: un gesto sencillo según el origen de tu emoción y un consejo del Oráculo de la app.",
+        "**Esta noche**: tres meditaciones guiadas de la app. Tienen en cuenta tu energía y tu última noche."
       ],
       "p2": [
         "Los consejos y las sesiones vienen del [Oráculo de MeditaDream](/es/oraculo-meditacion.html). La web te responde como la app."
@@ -561,7 +881,7 @@
   "faq": [
     [
       "¿Cómo saber cómo me siento hoy?",
-      "Empieza por una imagen: sol, lluvia o tormenta. Luego busca la palabra que mejor encaja y mide su fuerza de 1 a 10. Esta herramienta te guía en menos de un minuto."
+      "Empieza por una imagen: sol, lluvia o tormenta. Luego busca la palabra que mejor encaja y mide su fuerza de 1 a 10. Esta herramienta te guía en unos dos minutos."
     ],
     [
       "¿Es gratis?",

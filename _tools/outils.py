@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Outils en ligne du site, par langue (27-11-2026) : des pages où l'on PRATIQUE tout de suite, dans le navigateur.
 
-  « respiration » : cohérence cardiaque (5-5), respiration 4-7-8, respiration carrée (4-4-4-4), guidées par un cercle
+  « respiration » : cohérence cardiaque (5-5), respiration 4-7-8, respiration carrée (4-4-4-4), guidées par une femme dessinée qui respire au rythme de l'exercice
       /fr/exercice-de-respiration-coherence-cardiaque.html   /en/guided-breathing-exercises.html   /es/ejercicios-de-respiracion-guiados.html
 
 Textes : _tools/outils_<langue>.json, une clé par outil :
@@ -14,7 +14,7 @@ Textes : _tools/outils_<langue>.json, une clé par outil :
 dans p, ol, ul, p2. Jetons {meds} {cats} {worlds} remplis depuis le catalogue. Un texte {"si": "gong", "t": "…"} décrit
 une fonction de l'app : il se cache en ajoutant "fonctions": ["gong"] à _tools/a_venir.json.
 Rythmes et durées : TECHNIQUES ci-dessous, seule source (affichés dans la page ET envoyés au script).
-Script : assets/outils/respiration.js (aucune dépendance, aucun fichier audio). Style : CSS ci-dessous, mis dans
+Script : assets/outils/respiration.js, dessin animé par assets/outils/respiration/femme.js (aucune dépendance, aucun fichier audio). Style : CSS ci-dessous, mis dans
 l'en-tête de la page (aucune requête de plus, aucun décalage à l'affichage).
 Même enveloppe que les pages thématiques : app_pages.page(), fil d'Ariane, encadré « cta », FAQ, données structurées
 (WebPage + Thing décrit + BreadcrumbList + FAQPage, et la liste des séances de l'app citées ; pas de HowTo).
@@ -30,6 +30,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(ROOT, '_tools')
 OUTILS = ('respiration',)
 SCRIPT = 'assets/outils/respiration.js'
+# 11-12 : la femme qui respire (dessin d'Edouard) remplace le cercle. Module d'animation commun avec « inspirer expirer »,
+# image de la femme (680 px : 340 px à l'écran en Retina), atlas du ruban de souffle (ruban + carte de son trajet) et
+# géométrie des calques dans le dessin d'origine (1191 × 1320 ; écrite par travail/femmes/exporte.py).
+FEMME_JS = 'assets/outils/respiration/femme.js'
+FEMME_IMG = ('assets/outils/respiration/femme-qui-respire-680.webp', 680, 754)
+FEMME_ATLAS = 'assets/outils/respiration/souffle.webp'
+FEMME_GEO = {"img": [1191, 1320], "atlas": [656, 161], "ruban": {"b": [763, 163, 1089, 324], "a": [0, 0, 326, 161], "s": [330, 0, 326, 161]}}
 
 # Les trois respirations : temps d'un cycle (nom du temps, secondes) et durées au choix (« min » = minutes, « cycles » =
 # nombre de cycles ; « defaut » = rang du choix présélectionné). Une durée en minutes est arrondie au cycle entier
@@ -39,10 +46,10 @@ TECHNIQUES = {
     '478': {'phases': [('inspire', 4), ('retiens', 7), ('expire', 8)], 'choix': [('cycles', 4), ('cycles', 8)], 'defaut': 0},
     'carree': {'phases': [('inspire', 4), ('retiens', 4), ('expire', 4), ('pause', 4)], 'choix': [('min', 2), ('min', 4), ('min', 5)], 'defaut': 1},
 }
-# Dans la page : image de partage (le cercle de l'outil, 1200 × 630, sans texte ; à défaut un monde de l'app), image d'un
+# Dans la page : image de partage (la femme qui respire, 1200 × 630, sans texte ; à défaut un monde de l'app), image d'un
 # monde de l'app dans la section sur l'app (clé « monde » de la section : pas de capture d'écran, leurs chiffres vieillissent),
 # séances de l'app autour du souffle, catégories et objectifs liés en bas de page.
-PARTAGE = 'assets/outils/respiration-cercle.jpg'      # texte alternatif : clé « image_alt » de outils_<langue>.json
+PARTAGE = 'assets/outils/respiration-femme.jpg'       # texte alternatif : clé « image_alt » de outils_<langue>.json
 IMAGE = 'assets/worlds/antiqueTemple.jpg'             # secours si l'image de partage n'existe pas
 SEANCES = ['appren02', 'corps01', 'corps04']
 CATEGORIES = ['calm', 'fourMin', 'learningBasics']
@@ -78,18 +85,20 @@ main.wrap:has(.ol-page){padding-top:24px}
  border:1px solid rgba(255,255,255,.16);border-radius:99px;color:var(--muted);font-size:14.5px;font-variant-numeric:tabular-nums}
 .resp-rythme{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .resp-rythme span{white-space:nowrap}
-.resp-scene{position:relative;width:100%;max-width:300px;margin:16px auto 14px}
-.resp-scene::before{content:"";display:block;padding-top:100%}
-.resp-anneau,.resp-disque,.resp-centre{position:absolute;top:0;right:0;bottom:0;left:0}
-.resp-anneau{border:1px dashed rgba(212,175,106,.32);border-radius:50%}
-.resp-disque{border:1.5px solid rgba(212,175,106,.85);border-radius:50%;transform:scale(.56);will-change:transform;
- background:radial-gradient(circle at 50% 40%,rgba(243,217,164,.3),rgba(212,175,106,.13) 58%,rgba(122,96,180,.16));
- box-shadow:0 0 46px rgba(212,175,106,.22),inset 0 0 34px rgba(212,175,106,.12)}
-.resp-centre{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 14%;text-align:center}
+.resp-scene{position:relative;width:100%;max-width:330px;margin:8px auto 12px}
+.resp-fig{position:relative;aspect-ratio:1231/1348}
+.resp-lueur{position:absolute;left:4%;right:4%;top:1%;aspect-ratio:1;border-radius:50%;opacity:.3;pointer-events:none;
+ background:radial-gradient(circle,rgba(243,217,164,.36),rgba(212,175,106,.16) 42%,rgba(122,96,180,.1) 60%,rgba(122,96,180,0) 71%)}
+.resp-femme{position:absolute;left:1.625%;top:2.077%;width:96.75%;max-width:none;height:auto;display:block;margin:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+.resp-cv{position:absolute;top:0;left:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+.resp-gl .resp-cv{opacity:1}
+.resp-gl .resp-femme{visibility:hidden}
+.resp-centre{position:relative;display:flex;align-items:baseline;justify-content:center;gap:12px;min-height:50px;margin-top:-9%;padding:0 6px;text-align:center;
+ text-shadow:0 0 14px #0e0d1b,0 0 6px #0e0d1b,0 1px 2px rgba(8,8,24,.8)}
 .resp-mot{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:600;line-height:1.08;color:#fff7e8}
-.resp-compte{margin-top:2px;font-size:44px;font-weight:500;line-height:1.05;color:#F3D9A4;font-variant-numeric:tabular-nums}
+.resp-compte{min-width:.6em;font-size:44px;font-weight:500;line-height:1.05;color:#F3D9A4;font-variant-numeric:tabular-nums}
 .resp-compte:empty{display:none}
-.resp[data-etat=repos] .resp-mot{max-width:62%;font-size:22px;text-wrap:balance}
+.resp[data-etat=repos] .resp-mot{font-size:24px;text-wrap:balance}
 .resp[data-etat=fin] .resp-mot{font-size:34px;color:var(--gold)}
 .resp-phase{display:none;height:8px;max-width:300px;margin:0 auto 12px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12)}
 .resp-phase i{display:block;width:0;height:100%;border-radius:99px;background:var(--gold)}
@@ -132,14 +141,14 @@ html:not(.js) .resp-sansjs{display:block}
 @media(min-width:760px){
  .ol-page .lead{font-size:18.5px}
  .resp{padding:26px 28px}
- .resp-ui{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:34px;align-items:center;
+ .resp-ui{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:34px;align-items:center;
   grid-template-areas:"scene a" "scene b" "scene fin" "scene cmd" "scene son"}
  .resp-a{grid-area:a;align-self:end}
  .resp-b{grid-area:b;margin-top:22px}
  .resp-fin{grid-area:fin;margin:16px 0 0 -10px;text-align:left}
  .resp-cmd{grid-area:cmd;justify-content:flex-start;max-width:none;margin:18px 0 0}
  .resp-son{grid-area:son;justify-self:start;margin:6px 0 0 -8px}
- .resp-scene{grid-area:scene;margin:0}
+ .resp-scene{grid-area:scene;max-width:340px;margin:0}
  .resp-go{flex:0 1 176px;min-width:120px;padding:0 20px}
  .resp-re{flex:0 1 auto;padding:0 22px}
  .resp-duree{justify-content:flex-start}
@@ -147,7 +156,8 @@ html:not(.js) .resp-sansjs{display:block}
  .resp-phase,.resp-etat,.resp-total{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){
- .resp-disque{transform:scale(.8)!important;will-change:auto}
+ .resp-cv{display:none}
+ .resp-gl .resp-femme{visibility:visible}
  .resp-phase{display:block}
  .resp[data-etat=repos] .resp-phase,.resp[data-etat=fin] .resp-phase{visibility:hidden}
  .resp-son i,.resp-son i::after{transition:none}
@@ -259,13 +269,14 @@ def donnees(o):
         tech[k] = {'nom': o['techniques'][k], 'phases': [[n, s] for n, s in t['phases']], 'defaut': t['defaut'],
                    'choix': [{'t': o[g].replace('{n}', str(n)), 'c': cycles(k, g, n)} for g, n in t['choix']]}
     libelles = {k: o[k] for k in ('phases', 'pret', 'demarrer', 'pause', 'reprendre', 'en_pause', 'cycle', 'dire_pause', 'dire_fin')}
-    return {'ordre': ordre(o), 'techniques': tech, 't': libelles}
+    return {'ordre': ordre(o), 'techniques': tech, 't': libelles,
+            'femme': {'atlas': f'/{FEMME_ATLAS}?v={version(FEMME_ATLAS)}', 'geo': FEMME_GEO}}
 
 
-def version():
+def version(rel=None):
     """Empreinte du script : l'adresse change quand il change (le cache des navigateurs ne garde jamais l'ancien)."""
     try:
-        return hashlib.md5(open(os.path.join(ROOT, SCRIPT), 'rb').read()).hexdigest()[:8]
+        return hashlib.md5(open(os.path.join(ROOT, rel or SCRIPT), 'rb').read()).hexdigest()[:8]
     except OSError:
         return '0'
 
@@ -273,7 +284,7 @@ def version():
 def outil_html(o):
     """Le guide de respiration, déjà dessiné dans son état de départ (première technique, durée par défaut) : rien ne bouge
     quand le script arrive. Ordre du balisage = ordre sur téléphone : techniques, durées, boutons (visibles sans faire
-    défiler), cercle, temps restant, son, message de fin ; sur grand écran la grille CSS met le cercle à gauche.
+    défiler), femme qui respire, temps restant, son, message de fin ; sur grand écran la grille CSS met la femme à gauche.
     Sans JavaScript : un texte qui donne les rythmes. Ni <p> ni <li> ici : les liens internes automatiques
     (liens_auto.py) ne passent pas dans l'outil."""
     D = donnees(o); k0 = D['ordre'][0]; t0 = D['techniques'][k0]
@@ -295,7 +306,9 @@ def outil_html(o):
         '<div class="resp-rythme" aria-hidden="true">' + ''.join(f'<span>{E(o["phases"][n])}\u00a0{s}\u00a0s</span>' for n, s in TECHNIQUES[k0]['phases']) + '</div></div>'
         f'<div class="resp-cmd"><button type="button" class="resp-go">{E(o["demarrer"])}</button>'
         f'<button type="button" class="resp-re" hidden>{E(o["recommencer"])}</button></div>'
-        '<div class="resp-scene" aria-hidden="true"><span class="resp-anneau"></span><span class="resp-disque"></span>'
+        '<div class="resp-scene" aria-hidden="true"><div class="resp-fig"><span class="resp-lueur"></span>'
+        f'<img class="resp-femme" src="/{FEMME_IMG[0]}?v={version(FEMME_IMG[0])}" width="{FEMME_IMG[1]}" height="{FEMME_IMG[2]}" alt="{E(o["femme_alt"])}" decoding="async" fetchpriority="high">'
+        '<canvas class="resp-cv"></canvas></div>'
         f'<div class="resp-centre"><span class="resp-mot">{E(o["pret"])}</span><span class="resp-compte"></span></div></div>'
         '<div class="resp-b"><div class="resp-phase" aria-hidden="true"><i></i></div>'
         f'<div class="resp-etat"><span>{E(o["restant"])} <b class="resp-restant">{horloge(total)}</b></span>'
@@ -307,6 +320,8 @@ def outil_html(o):
         '<span class="resp-sr resp-dire" role="status" aria-live="polite" aria-atomic="true"></span></div>'
         + sansjs
         + '<script type="application/json" id="resp-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
+        + f'<link rel="preload" as="image" href="/{FEMME_ATLAS}?v={version(FEMME_ATLAS)}">'
+        + f'<script src="/{FEMME_JS}?v={version(FEMME_JS)}" defer></script>'
         + f'<script src="/{SCRIPT}?v={version()}" defer onerror="document.documentElement.classList.remove(\'js\')"></script></section>')
 
 
@@ -394,7 +409,7 @@ def respiration(ap, bb, lang, cat, P, alts):
     d = typo(ap, lang, {k: v for k, v in brut.items() if k not in ('slug', 'seo', 'desc', 'mots', 'image_alt')})   # textes affichés
     o = d['outil']
     cache = a_venir()
-    # image de partage (non affichée : l'outil occupe le haut de la page) : le cercle de l'outil, sinon un monde de l'app
+    # image de partage (non affichée : l'outil occupe le haut de la page) : la femme qui respire, sinon un monde de l'app
     # dans sa copie nommée dans la langue
     if os.path.exists(os.path.join(ROOT, PARTAGE)) and brut.get('image_alt'):
         src, alt_img = '/' + PARTAGE, brut['image_alt']

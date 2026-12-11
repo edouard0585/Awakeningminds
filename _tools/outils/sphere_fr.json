@@ -1,7 +1,7 @@
 {
  "slug": "inspirer-expirer",
  "mots": {
-  "_note": "08-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « respiration carrée », « respiration 4-7-8 » et « cohérence cardiaque » appartiennent à des articles du blog et à l’exercice guidé (/fr/exercice-de-respiration-coherence-cardiaque.html) ; « respiration pour dormir » à une séance : cette page vise l’immersion (suivre une sphère qui respire) et fait des liens vers eux.",
+  "_note": "08-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « respiration carrée », « respiration 4-7-8 » et « cohérence cardiaque » appartiennent à des articles du blog et à l’exercice guidé (/fr/exercice-de-respiration-coherence-cardiaque.html) ; « respiration pour dormir » à une séance : cette page vise l’immersion (suivre une bulle de chewing-gum qui respire) et fait des liens vers eux.",
   "principal": {
    "mot": "inspirer expirer",
    "volume": 1600
@@ -49,18 +49,18 @@
    }
   ]
  },
- "seo": "Inspirer expirer : sphère de respiration profonde en ligne",
- "desc": "Inspire quand la sphère grandit, expire quand elle se vide. Une respiration profonde guidée par la voix, en plein écran. Gratuit, sans inscription.",
- "h1": "Inspirer, expirer : la sphère qui respire avec toi",
+ "seo": "Inspirer expirer : respiration profonde guidée par une bulle",
+ "desc": "Expire : la bulle de chewing-gum gonfle. Inspire : elle dégonfle. Une respiration profonde guidée par la voix, en plein écran. Gratuit, sans inscription.",
+ "h1": "Inspirer, expirer : la bulle qui respire avec toi",
  "image_sujet": "Inspirer expirer",
  "legende": "Ton souffle monte comme une spirale, puis redescend tout doucement.",
  "fil": "Inspirer expirer",
- "court": "Sphère de respiration",
- "carte": "Une sphère de lumière qui respire avec toi, voix comprise.",
- "lead": "Inspire quand la sphère grandit, expire quand elle se vide. Ferme les yeux si tu veux : la voix te guide. Une **respiration profonde**, sans rien compter.",
+ "court": "Inspirer, expirer",
+ "carte": "Une bulle de chewing-gum respire avec toi, voix comprise.",
+ "lead": "Expire, la bulle de chewing-gum gonfle. Inspire, elle dégonfle. Ferme les yeux si tu veux : la voix te guide. Une **respiration profonde**, sans rien compter.",
  "outil": {
-  "aria": "Sphère de respiration",
-  "repos": "Inspire, expire",
+  "aria": "Inspirer, expirer avec la bulle de chewing-gum",
+  "repos": "Inspire, expire", "pop": "Pop !", "femme_alt": "Jeune femme qui fait une bulle de chewing-gum rose, dessinée aux crayons de couleur",
   "commencer": "Commencer",
   "reprendre": "Reprendre",
   "pauser": "Pause",
@@ -121,7 +121,7 @@
   "stats_ici": "Séances ici : {n}",
   "fin_p": "Reste un instant sans rien faire. Laisse ton souffle reprendre son propre rythme.",
   "encore": "Respirer encore",
-  "partage": "Je viens de respirer avec cette sphère de lumière. Inspirer, expirer : c’est gratuit et ça fait du bien.",
+  "partage": "Je viens de respirer avec une bulle de chewing-gum. Inspirer, expirer : c’est gratuit et ça fait du bien.",
   "fin_seances": "Pour continuer dans l’app",
   "pourquoi_fin": {
    "corps04": "Une respiration lumineuse qui traverse le corps.",
@@ -146,12 +146,12 @@
    "def": "La **respiration profonde** est un souffle lent et ample. Tu inspires par le nez en laissant le ventre se gonfler. Puis tu expires sans forcer, un peu plus longtemps.",
    "p": [
     "Inspirer, expirer : ce geste est si simple qu’on l’oublie. Le ralentir quelques minutes aide souvent l’esprit à se poser.",
-    "Cette sphère te donne le tempo. Elle grandit quand tu inspires et se vide quand tu expires. Tu n’as plus rien à compter."
+    "Ici, une jeune femme dessinée te donne le tempo. Sa bulle de chewing-gum gonfle quand tu expires et dégonfle quand tu inspires. Tu n’as plus rien à compter."
    ]
   },
   {
    "id": "mode-d-emploi",
-   "h2": "Comment inspirer et expirer avec la sphère ?",
+   "h2": "Comment inspirer et expirer avec la bulle ?",
    "toc": "Mode d’emploi",
    "howto": true,
    "steps": [
@@ -165,15 +165,15 @@
     ],
     [
      "Appuie sur Commencer",
-     "Vide d’abord tes poumons. Puis inspire quand la sphère grandit et expire quand elle se vide."
+     "Vide d’abord tes poumons. Puis inspire quand la bulle dégonfle et expire quand elle gonfle."
     ],
     [
      "Passe en plein écran",
-     "Touche le bouton en bas de la sphère. L’écran reste allumé sur la plupart des téléphones."
+     "Touche le bouton en haut du dessin. L’écran reste allumé sur la plupart des téléphones."
     ]
    ],
    "p2": [
-    "L’anneau autour de la sphère montre tout le cycle. Un point lumineux y avance pour te dire où tu en es.",
+    "L’anneau derrière elle montre tout le cycle. Un point lumineux y avance pour te dire où tu en es. À la fin, la bulle éclate : garde le sourire.",
     "Tes réglages restent dans ce navigateur. La prochaine fois, il suffit d’appuyer sur Commencer."
    ]
   },
@@ -256,17 +256,17 @@
     "Une respiration lente aide aussi à remarquer ce que tu ressens. Les pensées tournent souvent un peu moins vite."
    ],
    "p2": [
-    "Cette sphère t’aide à te poser, elle ne remplace pas un avis médical. Si le stress dure ou t’inquiète, parles-en à un médecin."
+    "Cette bulle t’aide à te poser, elle ne remplace pas un avis médical. Si le stress dure ou t’inquiète, parles-en à un médecin."
    ],
    "essayer": "Respirer 3 minutes en 4-6",
    "essayer_v": "46"
   },
   {
-   "id": "sphere-ou-exercice",
-   "h2": "Sphère ou exercice guidé : que choisir ?",
-   "toc": "Sphère ou exercice guidé",
+   "id": "bulle-ou-exercice",
+   "h2": "Bulle ou exercice guidé : que choisir ?",
+   "toc": "Bulle ou exercice guidé",
    "p": [
-    "La sphère est faite pour te laisser porter. Le plein écran, la voix et les couleurs t’aident à décrocher quelques minutes.",
+    "La bulle est faite pour te laisser porter. Le plein écran, la voix et les couleurs t’aident à décrocher quelques minutes.",
     "Tu veux apprendre la cohérence cardiaque pas à pas ? Notre [exercice de respiration en ligne](/fr/exercice-de-respiration-coherence-cardiaque.html) détaille chaque technique."
    ],
    "cards": [
@@ -284,7 +284,7 @@
     ]
    ],
    "p2": [
-    "Après la sphère, essaie la [respiration en pleine conscience](/fr/seances/respiration-en-pleine-conscience.html). Tu observes ton souffle sans le diriger. C’est le cœur de la respiration consciente."
+    "Après la bulle, essaie la [respiration en pleine conscience](/fr/seances/respiration-en-pleine-conscience.html). Tu observes ton souffle sans le diriger. C’est le cœur de la respiration consciente."
    ]
   }
  ],
@@ -341,15 +341,15 @@
    "Non, ce n’est pas obligatoire. Les rythmes Détente, Apaisement et Équilibre n’ont aucune rétention. En rythme libre, mets la rétention à 0 si elle te gêne."
   ],
   [
-   "Peut-on utiliser la sphère pour s’endormir ?",
+   "Peut-on utiliser la bulle pour s’endormir ?",
    "Oui. Choisis le thème Nuit et le rythme Sommeil, puis baisse la luminosité. Tu peux aussi fermer les yeux et suivre seulement la voix."
   ],
   [
    "Quelle différence avec la cohérence cardiaque ?",
-   "La cohérence cardiaque suit un rythme précis de 6 respirations par minute. C’est le rythme Équilibre de la sphère. Notre exercice de respiration en ligne la détaille pas à pas."
+   "La cohérence cardiaque suit un rythme précis de 6 respirations par minute. C’est le rythme Équilibre de la bulle. Notre exercice de respiration en ligne la détaille pas à pas."
   ],
   [
-   "La sphère est-elle gratuite ?",
+   "La bulle est-elle gratuite ?",
    "Oui, entièrement. Pas d’inscription, pas de publicité et rien à installer. Tes réglages restent dans ce navigateur."
   ]
  ]

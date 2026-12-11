@@ -6,7 +6,15 @@ outil du site, et « fait », qui remplit une lune : la semaine va du premier cr
 l'identique depuis son adresse (#pg=…), se partage, et s'ajoute à l'agenda (fichier .ics construit dans le navigateur :
 sept rendez-vous, un rappel doux à l'heure choisie). Choix des séances et dessin : assets/outils/programme.js. Textes :
 _tools/outils/programme_<langue>.json (clé « outil »). Rien n'est envoyé ailleurs : le plan et les jours cochés restent
-dans le navigateur (MDO.garde)."""
+dans le navigateur (MDO.garde).
+
+11-12 (soir, « au minimum 10 questions […] que la personne trouve les questions utiles ») : douze questions au lieu de cinq,
+posées une par une (icône peinte, barre de progression, retour, choix en un geste). Les sept nouvelles (QUESTIONS : ce qui
+rend la pratique difficile, lieu, posture, voix ou silence, sons, sommeil, ce que la personne veut ressentir au jour 7)
+changent le plan : séances préférées ou écartées (BONUS, MALUS), séance du jour 7 (FIN_IDS), mini-pratiques, suite de la
+séance, un « conseil du jour » par réponse et de courtes lignes « pourquoi ce plan ». L'adresse d'un plan garde ses cinq
+premiers champs et reçoit sept chiffres de plus (calme-10-0-soir-1900-2013120) : un plan d'avant se relit et se redessine
+à l'identique. Icônes : assets/outils/icones/q-*.webp (travail/humeur/icones/faire_icones.py)."""
 import importlib.util, math, os, sys
 
 JS = ['commun', 'programme', 'defis/lumieres']   # 11-12 (soir) : lumières partagées avec les défis (braises, lanternes)
@@ -73,6 +81,49 @@ MOMENTS = {'matin': '07:30', 'midi': '12:30', 'soir': '19:00', 'coucher': '22:30
 ARC = ['sphere', 'humeur', 'bodyscan', 'sons', 'mandala', 'minuteur', 'defis']
 OVR = {'stress': {1: 'stress', 3: 'jacobson'}, 'sommeil': {1: 'calcsommeil', 4: 'jacobson'}, 'concentration': {3: 'chrono'},
        'explorer': {4: 'types', 5: 'quizchakras'}}
+# 11-12 (soir) : les sept nouvelles questions. (clé du formulaire, icône de la question, [(valeur, icône ou None)]) ;
+# jamais d'icône sur une échelle (voix, sommeil). L'ordre des valeurs est celui des chiffres de l'adresse : ne pas le changer.
+QUESTIONS = [
+    ('qf', 'pousse-sur-rocher', [('temps', 'sablier'), ('pensees', 'tourbillon-eau'), ('oubli', 'cloche-bronze'), ('endors', 'chat-endormi'),
+                                 ('agite', 'papillon-lotus'), ('rien', 'galets')]),
+    ('ql', 'pavillon', [('maison', 'pavillon'), ('travail', 'livre-et-plume'), ('dehors', 'arbre'), ('partout', 'chemin-de-pierre')]),
+    ('qp', 'meditant', [('assise', 'coussin-zafu'), ('dos', 'corps-allonge'), ('marche', 'marcheur'), ('nesais', 'boussole')]),
+    ('qv', 'conque', [('guidee', None), ('mixte', None), ('silence', None)]),
+    ('qs', 'carillon', [('nature', 'cascade'), ('bols', 'bol-chantant'), ('frequences', 'diapason'), ('sans', 'plume-blanche')]),
+    ('qd', 'lune-sur-nuage', [('bien', None), ('moyen', None), ('mal', None)]),
+    ('qe', 'lotus-dore', [('calme', 'jardin-zen'), ('clarte', 'cristal'), ('energie', 'soleil-dore'), ('douceur', 'coeur-quartz'),
+                          ('fierte', 'etoile-cristal')]),
+]
+Q_ICONE = {'o': 'etoile-sur-lotus', 'm': 'sablier', 'n': 'escalier-lanternes', 'mo': 'clochette', 'd': 'porte-ouverte'}
+ORDRE = ['o', 'm', 'n', 'qf', 'mo', 'ql', 'qp', 'qv', 'qs', 'qd', 'qe', 'd']   # ordre des douze écrans
+# Séances préférées (toutes déjà dans POOLS ou SECOURS, donc ouvertes) ou écartées selon les réponses ; séance du jour 7
+BONUS = {'qf': {'pensees': ['appren02', 'appren08', 'tradi02', '4minut01', 'corps01'], 'endors': ['appren04', 'tradi05', '4minut10'],
+                'agite': ['tradi05', 'corps01', 'chi01']},
+         'ql': {'travail': ['appren04', '4minut05', 'tradi02'], 'dehors': ['tradi05', 'appren04']},
+         'qp': {'dos': ['corps01', 'corps02', 'corps05', 'corps04'], 'marche': ['tradi05', 'appren04']},
+         'qv': {'silence': ['learnFirstSilence', 'tradi08']},
+         'qd': {'mal': ['corpsc03', 'corps05', '4minut05']}}
+MALUS = {'endors': ['corpsc03', 'corps05', 'corps02'], 'dehors': ['corpsc03']}
+FIN_IDS = {'calme': ['4minut01', 'corps04', 'lieux02'], 'clarte': ['tradi02', 'buddhi03', 'appren02'], 'energie': ['4minut10', 'chi01', 'lieux05'],
+           'douceur': ['cons06', 'tradi03', 'croiss03'], 'fierte': ['croiss09', '4minut03', 'croiss08']}
+ICONES = '/assets/outils/icones/q-'
+
+
+def _alts():
+    """Descriptions des icônes peintes des questions (alt et title, par langue) : icones_questions.json, à côté de ce module."""
+    import json as _j
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icones_questions.json'), encoding='utf-8') as f:
+        return _j.load(f)
+
+
+ICONES_ALT = _alts()
+
+
+def q_img(c, nom, px, paresseux=True):
+    """Balise d'une icône peinte : description de l'objet en alt et en title, dans la langue de la page."""
+    d = c.E(ICONES_ALT[nom][c.lang])
+    return (f'<img src="{ICONES}{nom}.webp" width="{px}" height="{px}" alt="{d}" title="{d}"'
+            + (' loading="lazy"' if paresseux else '') + ' decoding="async" data-nosm>')
 PHASES = [0.14, 0.28, 0.42, 0.56, 0.7, 0.85, 1.0]   # lune éclairée chaque jour, du croissant à la pleine lune
 DOSSIER = {'fr': 'outils', 'en': 'tools', 'es': 'herramientas'}
 PLAN = {'minuteur': ('minuteur-en-ligne', 'meditation-timer-online', 'temporizador-online'),
@@ -87,6 +138,7 @@ PLAN = {'minuteur': ('minuteur-en-ligne', 'meditation-timer-online', 'temporizad
         'defis': ('defi-30-jours', '30-day-challenge', 'reto-30-dias'),
         'humeur': ('meteo-des-emotions', 'mood-check-in', 'como-me-siento-hoy'),
         'jacobson': ('relaxation-musculaire-progressive', 'progressive-muscle-relaxation', 'relajacion-muscular-progresiva'),
+        'respiration': None,
         'bodyscan': ('body-scan-guide', 'guided-body-scan', 'body-scan-guiado')}
 
 # 11-12 (soir) : dessins peints dans le style de l'app (Edouard : « refais vraiment tous les dessins […] avec du bien plus joli,
@@ -151,14 +203,38 @@ CSS = """
 .pg-h{margin:2px 0 8px;font:600 clamp(26px,3.2vw,34px)/1.12 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:balance}
 .pg-p{margin:0 auto;max-width:520px;color:var(--ink);font-size:16px;line-height:1.5}
 .pg-dern{margin:14px 0 0;font-size:14.5px;color:var(--muted)}
-/* formulaire : cinq étapes numérotées */
-.pg-form{counter-reset:pgf}
-.pg-f{border:0;margin:26px 0 0;padding:0;min-width:0}
-.pg-f legend{display:flex;align-items:center;gap:10px;padding:0;margin:0 0 12px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;
- letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.pg-f legend::before{counter-increment:pgf;content:counter(pgf);display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;
- background:radial-gradient(circle at 36% 30%,#fff3d0,#e2bd78 48%,#9a6c30 100%);box-shadow:0 0 0 1px rgba(255,232,190,.35),0 2px 6px rgba(0,0,0,.55),0 0 12px -3px rgba(243,210,140,.7);
- font:700 12px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:0;color:#2a1c0c}
+/* formulaire : douze questions, une par écran (11-12 au soir) */
+.pg-nav{display:flex;align-items:center;gap:12px;margin:14px 0 0;min-height:42px}
+.pg-ret{flex:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;font-size:18px;line-height:1}
+.pg-ret:hover{border-color:var(--gold);color:var(--gold)}
+.pg-ret:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ot-card .pg .pg-ret[hidden]{display:inline-block!important;visibility:hidden}
+.pg-pas{display:flex;gap:3px;list-style:none;margin:0;padding:0;flex:1;min-width:0}
+.pg-pas li{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .3s}
+.pg-pas li.on{background:linear-gradient(90deg,#b8934f,#F3D9A4)}
+.pg-n{flex:none;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pg-f{border:0;margin:6px auto 0;padding:0;min-width:0;max-width:720px;animation:pg-entre .4s ease both}
+@keyframes pg-entre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pg-f legend{display:block;width:100%;padding:0;margin:0 0 6px;text-align:center;outline:none;
+ font:600 clamp(25px,3.1vw,32px)/1.14 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:balance}
+.pg-qi{display:flex;align-items:center;justify-content:center;width:108px;height:108px;margin:0 auto 2px;border-radius:50%;
+ background:radial-gradient(circle,rgba(226,194,133,.18),rgba(226,194,133,0) 70%)}
+.pg-qi img{display:block;width:72px;height:72px;max-width:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.pg-aide{margin:0 auto 18px;max-width:50ch;text-align:center;font-size:15px;line-height:1.5;color:var(--muted)}
+.pg-ch-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-ch-1{grid-template-columns:minmax(0,1fr);max-width:460px;margin:0 auto}
+.pg-ch-1 .pg-c{justify-content:center;text-align:center}
+.pg-c-t small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
+.pg-seg{max-width:520px;margin:0 auto}
+.pg-heure{justify-content:center}
+/* le plan : pourquoi ce plan, conseil du jour */
+.pg-pq{list-style:none;margin:18px auto 0;padding:12px 16px;max-width:600px;text-align:left;border-radius:16px;border:1px solid rgba(226,194,133,.28);background:rgba(226,194,133,.05)}
+.pg-pq-k{margin:0 0 6px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pg-pq li{position:relative;margin:5px 0 0;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.pg-pq li:not(.pg-pq-k)::before{content:"";position:absolute;left:0;top:4px;width:13px;height:13px;background:var(--pg-et) center/contain no-repeat}
+.pg-pq li.pg-pq-k{padding-left:0}
+.pg-tip{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.pg-tip b{margin-right:8px;font:600 10.5px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--acc-rgb))}
 .pg-ch{display:grid;gap:10px}
 .pg-ch-obj{grid-template-columns:repeat(auto-fill,minmax(176px,1fr))}
 .pg-ch-3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -168,10 +244,10 @@ CSS = """
  transition:border-color .15s,background .15s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .pg-c:hover{border-color:rgba(212,175,106,.5)}
 .pg-c input,.pg-seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.pg-c-i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+.pg-c-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
  background:radial-gradient(circle at 50% 42%,rgba(255,232,185,.18),rgba(var(--acc-rgb),.1) 55%,rgba(10,20,24,.35) 74%);box-shadow:0 0 0 1px rgba(var(--acc-rgb),.22);
  transition:box-shadow .3s,background .3s}
-.pg-c-i img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));transition:transform .3s}
+.pg-c-i img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));transition:transform .3s}
 .pg-c:hover .pg-c-i img,.pg-c.on .pg-c-i img{transform:scale(1.1)}
 .pg-c.on{border-color:rgba(212,175,106,.85);background:linear-gradient(135deg,rgba(212,175,106,.15),rgba(var(--acc-rgb),.07));
  box-shadow:0 0 0 1px rgba(212,175,106,.3) inset,0 12px 28px -18px rgba(212,175,106,.9)}
@@ -179,7 +255,7 @@ CSS = """
  box-shadow:0 0 0 1px rgba(226,194,133,.85),0 0 16px -2px rgba(255,210,140,.75)}
 .pg-c:has(input:focus-visible),.pg-seg label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
 .pg-seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.2)}
-.pg-seg-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px}
+.pg-seg.pg-seg-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px}
 .pg-seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:99px;cursor:pointer;color:var(--ink);
  font:500 14.5px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;transition:background .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .pg-seg label span{white-space:nowrap}
@@ -268,7 +344,9 @@ CSS = """
  .pg-ch-3{grid-template-columns:minmax(0,1fr)}
  .pg-ch-mom{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pg-c{gap:10px;padding:10px 11px;font-size:14.5px}
- .pg-c-i,.pg-c-i img{width:32px;height:32px}
+ .pg-c-i,.pg-c-i img{width:36px;height:36px}
+ .pg-ch-2{grid-template-columns:minmax(0,1fr)}
+ .pg-nav{margin-top:8px}
  .pg-seg label{font-size:13px}
  .pg-seg b{font-size:18px}
  .pg-go .ot-btn{width:100%}
@@ -279,17 +357,19 @@ CSS = """
  .pg-j-c{padding:12px 12px 14px;border-radius:18px}
  .pg-actions .ot-btn,.pg-actions .ot-btn2{width:100%}
 }
+@media (max-width:480px){.pg-qi{width:90px;height:90px}.pg-qi img{width:60px;height:60px}}
 @media (prefers-reduced-motion:reduce){.pg *{animation:none!important;transition:none!important}}
 """
 
 
 def _css_phares():
-    """Les sept lunes de l'accueil s'allument tour à tour, restent un moment pleines de lumière, puis s'éteignent ensemble."""
+    """Les sept lunes de l'accueil s'allument tour à tour, restent un moment pleines de lumière, puis s'éteignent ensemble.
+    Cycle de 7 s (11 s avant le 11-12 : Edouard voulait « un peu plus rapidement mais pas trop »)."""
     out = ''
     for i in range(7):
         a = 6 + i * 9
         out += (f'@keyframes pg-p{i}{{0%,{a}%{{opacity:.3}}{a + 5}%,80%{{opacity:1}}90%,100%{{opacity:.3}}}}'
-                f'.pg-ciel .pg-m{i + 1} .pg-l1{{animation:pg-p{i} 11s ease-in-out infinite}}\n')
+                f'.pg-ciel .pg-m{i + 1} .pg-l1{{animation:pg-p{i} 7s ease-in-out infinite}}\n')
     return out
 
 
@@ -336,6 +416,9 @@ def niveau(c, mid):
 def lien(c, k):
     if c.chemin(k): return c.chemin(k)
     s = PLAN.get(k)
+    if k == 'respiration':
+        return {'fr': '/fr/exercice-de-respiration-coherence-cardiaque.html', 'en': '/en/guided-breathing-exercises.html',
+                'es': '/es/ejercicios-de-respiracion-guiados.html'}.get(c.lang)
     return f'/{c.lang}/{DOSSIER[c.lang]}/{s[("fr", "en", "es").index(c.lang)]}.html' if s and c.lang in DOSSIER else None
 
 
@@ -378,22 +461,51 @@ def widget(c):
                    f'<span class="pg-c-i">{_ic(c, k, o["moments"][k])}</span><span class="pg-c-t">{E(o["moments"][k])}</span></label>' for k in MOMENTS)
     debs = ''.join(f'<label{" class=on" if n == 0 else ""}><input type="radio" name="pg-d-{L}" value="{n}"{" checked" if n == 0 else ""}>'
                    f'<span>{E(t)}</span></label>' for n, t in enumerate(o['debuts']))
+    def ecran(cle, corps, aide=None):
+        """Un écran du formulaire : icône de la question sur son halo, titre, ligne d'aide (ce que la réponse change), choix."""
+        q = o['q'][cle]
+        ico = Q_ICONE.get(cle) or next(x[1] for x in QUESTIONS if x[0] == cle)
+        return (f'<fieldset class="pg-f" data-pg-q="{cle}"{" data-pg-obj" if cle == "o" else ""} hidden>'
+                f'<legend tabindex="-1"><span class="pg-qi">{q_img(c, ico, 72)}</span>'
+                f'{E(q["q"])}</legend><p class="pg-aide">{E(q["aide"])}</p>{corps}</fieldset>')
+
+    def choix(cle, opts):
+        """Options d'une nouvelle question : cartes avec icône peinte (catégories) ou cartes simples (échelle)."""
+        q, peint = o['q'][cle], any(i for _, i in opts)
+        out = ''
+        for n, (val, ico) in enumerate(opts):
+            t = q['o'][val]
+            t = t if isinstance(t, list) else [t]
+            im = (f'<span class="pg-c-i">{q_img(c, ico, 40)}</span>'
+                  if ico else '')
+            out += (f'<label class="pg-c"><input type="radio" name="pg-{cle}-{L}" value="{n}">{im}<span class="pg-c-t">{E(t[0])}'
+                    + (f'<small>{E(t[1])}</small>' if len(t) > 1 and t[1] else '') + '</span></label>')
+        return f'<div class="pg-ch {"pg-ch-2" if peint else "pg-ch-1"}">{out}</div>'
+
+    corps = {
+        'o': f'<div class="pg-ch pg-ch-obj">{obj}</div>',
+        'm': f'<div class="pg-seg">{mins}</div>',
+        'n': f'<div class="pg-ch pg-ch-1">{nivs}</div>',
+        'mo': (f'<div class="pg-ch pg-ch-mom">{moms}</div><p class="pg-heure"><label for="pg-h-{L}">{E(o["f_heure"])}</label>'
+               f'<input type="time" id="pg-h-{L}" value="19:00" step="300" required></p>'),
+        'd': f'<div class="pg-seg pg-seg-2">{debs}</div>',
+    }
+    for cle, _, opts in QUESTIONS: corps[cle] = choix(cle, opts)
+    nq = len(ORDRE)
     form = (f'<form class="pg-form" data-pg-form novalidate>'
-            f'<div class="pg-intro">{ciel()}<p class="ot-k">{E(o["intro_k"])}</p><h3 class="pg-h">{E(o["intro_t"])}</h3>'
+            f'<div class="pg-intro" data-pg-intro>{ciel()}<p class="ot-k">{E(o["intro_k"])}</p><h3 class="pg-h">{E(o["intro_t"])}</h3>'
             f'<p class="pg-p">{E(o["intro_p"])}</p><p class="pg-dern" data-pg-dern hidden></p></div>'
-            f'<fieldset class="pg-f" data-pg-obj><legend>{E(o["f_obj"])}</legend><div class="pg-ch pg-ch-obj">{obj}</div></fieldset>'
-            f'<fieldset class="pg-f"><legend>{E(o["f_min"])}</legend><div class="pg-seg">{mins}</div></fieldset>'
-            f'<fieldset class="pg-f"><legend>{E(o["f_niv"])}</legend><div class="pg-ch pg-ch-3">{nivs}</div></fieldset>'
-            f'<fieldset class="pg-f"><legend>{E(o["f_mom"])}</legend><div class="pg-ch pg-ch-mom">{moms}</div>'
-            f'<p class="pg-heure"><label for="pg-h-{L}">{E(o["f_heure"])}</label><input type="time" id="pg-h-{L}" value="19:00" step="300" required></p></fieldset>'
-            f'<fieldset class="pg-f"><legend>{E(o["f_debut"])}</legend><div class="pg-seg pg-seg-2">{debs}</div></fieldset>'
-            f'<div class="pg-go"><button type="submit" class="ot-btn"><span aria-hidden="true">✦</span>{E(o["creer"])}</button>'
+            f'<div class="pg-nav"><button type="button" class="pg-ret" data-pg-ret aria-label="{E(o["retour"])}" hidden>←</button>'
+            f'<ol class="pg-pas" aria-hidden="true">{"<li></li>" * nq}</ol><span class="pg-n" data-pg-n aria-live="polite"></span></div>'
+            + ''.join(ecran(k, corps[k]) for k in ORDRE) +
+            f'<div class="pg-go"><button type="button" class="ot-btn" data-pg-suiv>{E(o["continuer"])}</button>'
+            f'<button type="submit" class="ot-btn" data-pg-creer hidden><span aria-hidden="true">✦</span>{E(o["creer"])}</button>'
             f'<p class="pg-msg" data-pg-msg role="alert" hidden>{E(o["choisis"])}</p></div></form>')
     lns = ''.join(f'<span class="pg-ln">{lune(f)}<i>{n + 1}</i></span>' for n, f in enumerate(PHASES))
     cal = peint(c, 'cloche-de-rappel', 24, 48, 24, 24, o['ics'])
     par = peint(c, 'theiere-de-partage', 24, 48, 24, 24, o['partager'])
     plan = (f'<div class="pg-plan" data-pg-plan tabindex="-1" hidden>'
-            f'<div class="pg-tete"><p class="ot-k">{E(o["plan_k"])}</p><h3 class="pg-titre" data-pg-titre></h3><p class="pg-sous" data-pg-sous></p>'
+            f'<div class="pg-tete"><p class="ot-k">{E(o["plan_k"])}</p><h3 class="pg-titre" data-pg-titre></h3><p class="pg-sous" data-pg-sous></p><ul class="pg-pq" data-pg-pq hidden></ul>'
             f'<div class="pg-lunes" data-pg-lunes>{lns}</div><p class="pg-prog" data-pg-prog aria-live="polite"></p></div>'
             f'<ol class="pg-jours" data-pg-jours></ol>'
             f'<div class="pg-fini" data-pg-fini hidden>{lune(1.0)}<b>{E(o["fini_t"])}</b><p>{E(o["fini_p"])} '
@@ -409,16 +521,19 @@ def widget(c):
 
 def donnees(c):
     o = c.o
-    ks = sorted(set(ARC) | {k for v in OVR.values() for k in v.values()})
+    ks = sorted(set(ARC) | {k for v in OVR.values() for k in v.values()} | {'respiration', 'chrono', 'jacobson', 'calcsommeil'})
     return {'pg': {'objectifs': OBJECTIFS, 'pools': POOLS, 'secours': SECOURS, 'debut': DEBUT, 'arc': ARC,
                    'ovr': {k: {str(d): v for d, v in x.items()} for k, x in OVR.items()}, 'minutes': MINUTES, 'heures': MOMENTS,
                    'noms': {k: o['objectifs'][k]['nom'] for k in OBJECTIFS}, 'moments': o['moments'], 'etapes': o['etapes'],
-                   'micro': {k: {'t': o['micro'][k], 'h': lien(c, k)} for k in ks}},
+                   'micro': {k: {'t': o['micro'][k], 'h': lien(c, k)} for k in ks},
+                   'ordre': ORDRE, 'q': {k: [v for v, _ in opts] for k, _, opts in QUESTIONS},
+                   'bonus': BONUS, 'malus': MALUS, 'fin': FIN_IDS,
+                   'tips': o['tips'], 'pq': o['pq'], 'micro_sons': o['micro_sons'], 'plus_sons': o['plus_sons']},
             't': {'pg_plan_t': o['plan_t'], 'pg_plan_s': o['plan_s'], 'pg_jour': o['jour'], 'pg_auj': o['auj'], 'pg_fait': o['fait'],
                   'pg_fait_ok': o['fait_ok'], 'pg_prog0': o['prog0'], 'pg_prog1': o['prog1'], 'pg_progN': o['progN'],
                   'pg_micro_k': o['micro_k'], 'pg_plus': o['plus'], 'pg_plus_nuit': o['plus_nuit'], 'pg_ics_fichier': o['ics_fichier'],
                   'pg_ics_titre': o['ics_titre'], 'pg_ics_micro': o['ics_micro'], 'pg_ics_plan': o['ics_plan'], 'pg_partage': o['partage'],
-                  'pg_dern': o['dern'], 'pg_reprendre': o['reprendre']}}
+                  'pg_dern': o['dern'], 'pg_reprendre': o['reprendre'], 'pg_etape': o['etape'], 'pg_tip_k': o['tip_k'], 'pg_pq_k': o['pq_k'], 'pg_ics_tip': o['ics_tip']}}
 
 
 def ld(c):

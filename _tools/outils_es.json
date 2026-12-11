@@ -43,9 +43,9 @@
    ]
   },
   "seo": "Ejercicios de respiración guiados online: 4-7-8 y cuadrada",
-  "desc": "Ejercicios de respiración guiados, gratis y en español: respiración 4-7-8, respiración cuadrada y coherencia cardíaca. Sigue el círculo, sin registro.",
+  "desc": "Ejercicios de respiración guiados, gratis y en español: respiración 4-7-8, respiración cuadrada y coherencia cardíaca. Sigue el dibujo, sin registro.",
   "h1": "Ejercicios de respiración online, guiados y en español",
-  "image_alt": "Círculo dorado sobre un fondo de noche: la guía de respiración online de MeditaDream",
+  "image_alt": "Mujer dibujada con lápices de colores que respira con los ojos cerrados, con una cinta azul de aliento ante ella",
   "fil": "Ejercicio de respiración",
   "court": "Respiración guiada",
   "carte": "Coherencia cardíaca, 4-7-8 o respiración cuadrada.",
@@ -53,6 +53,7 @@
   "outil": {
    "nom": "Ejercicios de respiración guiados MeditaDream",
    "aria": "Guía de respiración",
+   "femme_alt": "Mujer joven que respira con los ojos cerrados, dibujada con lápices de colores",
    "ordre": [
     "coherence",
     "478",
@@ -101,7 +102,7 @@
      "Siéntate con la espalda recta y los hombros sueltos.",
      "Elige un ejercicio y su duración.",
      "Pulsa Comenzar.",
-     "Inhala cuando el círculo crece y exhala cuando se encoge. Si se queda quieto, retén el aire."
+     "Respira con la mujer del dibujo. Inhala cuando su pecho se eleva, exhala cuando sale su aliento azul. Si se queda quieta, retén el aire."
     ],
     "p2": [
      "En el centro, una palabra te dice qué hacer y un número cuenta los segundos. Puedes pausar, reanudar o reiniciar cuando quieras.",
@@ -185,7 +186,7 @@
     "monde": "antiqueTemple",
     "monde_cap": "{monde}, uno de los {worlds} mundos inmersivos de la app.",
     "p": [
-     "Aquí, un círculo marca el ritmo. En la app MeditaDream te guía una voz en español: {meds} meditaciones guiadas, {cats} categorías y {worlds} mundos inmersivos."
+     "Aquí, un dibujo animado marca el ritmo. En la app MeditaDream te guía una voz en español: {meds} meditaciones guiadas, {cats} categorías y {worlds} mundos inmersivos."
     ],
     "ul": [
      {

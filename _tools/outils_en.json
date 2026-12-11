@@ -57,7 +57,7 @@
   "seo": "Guided Breathing Exercises: Free Online Box & 4-7-8 Timer",
   "desc": "Free guided breathing exercises online: box breathing, 4-7-8 breathing and coherent breathing, paced by a visual timer. No sign-up, no ads.",
   "h1": "Guided breathing exercises, right in your browser",
-  "image_alt": "Golden circle on a midnight-blue background: the MeditaDream online breathing guide",
+  "image_alt": "Woman drawn in colored pencil, breathing with her eyes closed, a blue ribbon of breath in front of her",
   "fil": "Breathing exercise",
   "court": "Guided breathing",
   "carte": "Coherent breathing, 4-7-8 or box breathing.",
@@ -65,6 +65,7 @@
   "outil": {
    "nom": "MeditaDream guided breathing exercises",
    "aria": "Breathing guide",
+   "femme_alt": "Young woman breathing with her eyes closed, drawn in colored pencil",
    "ordre": [
     "carree",
     "478",
@@ -113,7 +114,7 @@
      "Sit comfortably, with your back straight and your shoulders loose.",
      "Pick a technique, then a length.",
      "Press Start.",
-     "Breathe in as the circle grows and breathe out as it shrinks. When it stays still, hold your breath."
+     "Breathe along with the woman in the drawing. Breathe in as her chest rises, breathe out as her blue breath drifts away. When she stays still, hold your breath."
     ],
     "p2": [
      "The word in the middle tells you what to do, and the number counts down the seconds. You can pause, resume or restart at any time.",
@@ -213,7 +214,7 @@
     "monde": "antiqueTemple",
     "monde_cap": "{monde}, one of the {worlds} immersive worlds in the app.",
     "p": [
-     "Here, a circle paces your breath. In MeditaDream, a [free meditation app](/en/), a voice guides you: {meds} guided meditations, {cats} categories and {worlds} immersive worlds."
+     "Here, an animated drawing paces your breath. In MeditaDream, a [free meditation app](/en/), a voice guides you: {meds} guided meditations, {cats} categories and {worlds} immersive worlds."
     ],
     "ul": [
      {

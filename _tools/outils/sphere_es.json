@@ -1,7 +1,7 @@
 {
  "slug": "inhala-exhala",
  "mots": {
-  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « respiración consciente », « respiración cuadrada », « respiración 4 7 8 », « respiración abdominal » y « ejercicios de respiración para la ansiedad » pertenecen a artículos del blog: esta página les enlaza y busca la inmersión (una esfera que respira contigo).",
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « respiración consciente », « respiración cuadrada », « respiración 4 7 8 », « respiración abdominal » y « ejercicios de respiración para la ansiedad » pertenecen a artículos del blog: esta página les enlaza y busca la inmersión (una pompa de chicle que respira contigo).",
   "principal": {
    "mot": "inhala exhala",
    "volume": 2400
@@ -45,18 +45,18 @@
    }
   ]
  },
- "seo": "Inhala exhala: esfera de respiración profunda en español",
- "desc": "Inhala cuando la esfera crece y exhala cuando se vacía. Respiración profunda guiada por una voz en español, a pantalla completa. Gratis y sin registro.",
- "h1": "Inhala, exhala: la esfera que respira contigo",
+ "seo": "Inhala exhala: respiración profunda con una pompa de chicle",
+ "desc": "Exhala y la pompa de chicle crece, inhala y se desinfla. Respiración profunda guiada por una voz en español, a pantalla completa. Gratis y sin registro.",
+ "h1": "Inhala, exhala: la pompa que respira contigo",
  "image_sujet": "Inhala exhala",
  "legende": "Tu respiración sube como una espiral y luego baja muy despacio.",
  "fil": "Inhala exhala",
- "court": "Esfera de respiración",
- "carte": "Una esfera de luz que respira contigo, con voz en español.",
- "lead": "Inhala cuando la esfera crece y exhala cuando se vacía. Cierra los ojos si quieres: una voz en español te guía. Una **respiración profunda**, sin contar nada.",
+ "court": "Inhala, exhala",
+ "carte": "Una pompa de chicle respira contigo, con voz en español.",
+ "lead": "Exhala y la pompa de chicle crece. Inhala y se desinfla. Cierra los ojos si quieres: una voz en español te guía. Una **respiración profunda**, sin contar nada.",
  "outil": {
-  "aria": "Esfera de respiración",
-  "repos": "Inhala, exhala",
+  "aria": "Inhala, exhala con la pompa de chicle",
+  "repos": "Inhala, exhala", "pop": "¡Pop!", "femme_alt": "Mujer joven que hace una pompa de chicle rosa, dibujada con lápices de colores",
   "commencer": "Empezar",
   "reprendre": "Seguir",
   "pauser": "Pausa",
@@ -117,7 +117,7 @@
   "stats_ici": "Sesiones aquí: {n}",
   "fin_p": "Quédate un momento sin hacer nada. Deja que tu respiración recupere su propio ritmo.",
   "encore": "Respirar otra vez",
-  "partage": "Acabo de respirar con esta esfera de luz. Inhala, exhala: es gratis y sienta muy bien.",
+  "partage": "Acabo de respirar con una pompa de chicle. Inhala, exhala: es gratis y sienta muy bien.",
   "fin_seances": "Para seguir en la app",
   "pourquoi_fin": {
    "corps04": "Una respiración luminosa que recorre todo el cuerpo.",
@@ -142,12 +142,12 @@
    "def": "La **respiración profunda** es una forma de respirar lenta y amplia. Inhalas por la nariz y dejas que el vientre se infle. Luego exhalas sin forzar, un poco más largo.",
    "p": [
     "Inhala, exhala: el gesto es tan sencillo que lo olvidamos. Hacerlo más lento unos minutos suele ayudar a calmar la mente.",
-    "Esta esfera marca el ritmo. Crece cuando inhalas y se vacía cuando exhalas. Ya no tienes que contar."
+    "Aquí, una joven dibujada marca el ritmo. Su pompa de chicle crece cuando exhalas y se desinfla cuando inhalas. Ya no tienes que contar."
    ]
   },
   {
    "id": "como-usarla",
-   "h2": "Cómo inhalar y exhalar con la esfera",
+   "h2": "Cómo inhalar y exhalar con la pompa",
    "toc": "Cómo usarla",
    "howto": true,
    "steps": [
@@ -161,15 +161,15 @@
     ],
     [
      "Pulsa Empezar",
-     "Primero vacía los pulmones. Luego inhala cuando la esfera crece y exhala cuando se vacía."
+     "Primero vacía los pulmones. Luego inhala cuando la pompa se desinfla y exhala cuando crece."
     ],
     [
      "Pasa a pantalla completa",
-     "Toca el botón de abajo de la esfera. La pantalla sigue encendida en la mayoría de los móviles."
+     "Toca el botón de arriba del dibujo. La pantalla sigue encendida en la mayoría de los móviles."
     ]
    ],
    "p2": [
-    "El anillo alrededor de la esfera muestra todo el ciclo. Un punto de luz avanza por él para indicarte dónde estás.",
+    "El anillo que hay detrás de ella muestra todo el ciclo. Un punto de luz avanza por él para indicarte dónde estás. Al final la pompa estalla: quédate con la sonrisa.",
     "Tus ajustes se quedan en este navegador. La próxima vez, solo tienes que pulsar Empezar."
    ]
   },
@@ -235,7 +235,7 @@
     "Una respiración lenta también te ayuda a notar lo que sientes. Los pensamientos suelen girar un poco más despacio."
    ],
    "p2": [
-    "Esta esfera te ayuda a hacer una pausa y no sustituye un consejo médico. Si el estrés dura o te preocupa, habla con un médico."
+    "Esta pompa te ayuda a hacer una pausa y no sustituye un consejo médico. Si el estrés dura o te preocupa, habla con un médico."
    ],
    "essayer": "Respirar 3 minutos en 4-6",
    "essayer_v": "46"
@@ -258,11 +258,11 @@
    ]
   },
   {
-   "id": "esfera-o-ejercicio",
-   "h2": "¿Esfera o ejercicio guiado: qué elegir?",
-   "toc": "Esfera o ejercicio",
+   "id": "pompa-o-ejercicio",
+   "h2": "¿Pompa o ejercicio guiado: qué elegir?",
+   "toc": "Pompa o ejercicio",
    "p": [
-    "La esfera está hecha para dejarte llevar. La pantalla completa, la voz y los colores te ayudan a desconectar unos minutos.",
+    "La pompa está hecha para dejarte llevar. La pantalla completa, la voz y los colores te ayudan a desconectar unos minutos.",
     "¿Quieres aprender la coherencia cardíaca paso a paso? Nuestros [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html) explican cada técnica."
    ],
    "cards": [
@@ -280,7 +280,7 @@
     ]
    ],
    "p2": [
-    "Después de la esfera, prueba esta [meditación guiada con la respiración](/es/sesiones/meditacion-de-respiracion-consciente.html). Observas tu respiración sin dirigirla."
+    "Después de la pompa, prueba esta [meditación guiada con la respiración](/es/sesiones/meditacion-de-respiracion-consciente.html). Observas tu respiración sin dirigirla."
    ]
   }
  ],
@@ -337,7 +337,7 @@
    "No, no es obligatorio. Los ritmos Relajación, Calma y Equilibrio no tienen retención. En el ritmo libre, pon la retención en 0 si te molesta."
   ],
   [
-   "¿Sirve la esfera para dormir?",
+   "¿Sirve la pompa para dormir?",
    "Sí. Elige los colores Noche y el ritmo Sueño, y baja el brillo. También puedes cerrar los ojos y seguir solo la voz."
   ],
   [
@@ -345,7 +345,7 @@
    "Sí. Dice «Inspira», «Mantén» y «Exhala» con una voz tranquila en español. Si lo prefieres, elige una nota suave o el silencio."
   ],
   [
-   "¿La esfera es gratis?",
+   "¿La pompa es gratis?",
    "Sí, totalmente. Sin registro, sin publicidad y nada que instalar. Tus ajustes se quedan en este navegador."
   ]
  ]
