@@ -1,18 +1,17 @@
 /* MeditaDream · outil « mandala animé », dessiné à l'encre fine et colorié aux crayons de couleur.
    11-12-2026 (soir) : le mandala à l'encre et au crayon (le crayon n'accroche que les bosses du papier ; ce qui est devant
-   cache ce qui est derrière ; papier blanc, crème, ou noir avec contours au stylo blanc). Edouard : « parfait ».
-   11-12-2026 (nuit), demande d'Edouard : quatre styles au choix, en méditation comme en transe, chacun avec ses formes,
-   et « Au hasard ». Chaque visite et chaque « Nouveau mandala » tirent une variante neuve dans le style choisi.
-     Lotus : fleur à deux rangs, gouttes et cœurs ou éventails, grands pétales ornés, bordure de pétales (inchangé).
-     Étoile : étoiles à facettes, losanges ou triangles gigognes, damier, cadre carré à quatre portes ou étoile à huit
-       pointes, couronne de flammes.
-     Entrelacs : anneaux et rubans qui passent tour à tour dessus et dessous, chaîne d'anneaux, tresses, lacs.
-     Soleil : soleil à spirale, flammes ondulées, rayons fins, pales en tourbillon, couronne de dents ou d'aiguilles.
-   Le mode Dessin est fait de la même façon : encre, crayon de couleur, grain du papier (crème, blanc ou noir), six outils
-   (encre, crayon, forme, ruban, pétales, points) ; chaque trait se répète en symétrie, ce qui est devant cache le reste.
-   Vitesse ×0,5 à ×10 : au-delà de ×1,5 l'image passe à 60 i/s, et la spirale de la transe ne fait jamais passer plus de
-   deux bras par seconde au même endroit (aucun clignotement).
-   Lien #m=<graine>.<palette>[.<couleurs>]-<style> ; un lien sans style (avant le 11-12 au soir) montre un lotus.
+   cache ce qui est derrière). Edouard : « parfait ».
+   11-12-2026 (nuit), demande d'Edouard : plusieurs styles vraiment différents, et le dessin dans le même style.
+   12-12-2026 (deuxième tour) : chaque mode a ses formes et ses palettes, très différentes les unes des autres.
+     Méditation, sur papier clair : Lotus, Étoile, Entrelacs, Soleil ; palettes Marine et or, Arc-en-ciel, Jardin, Couchant.
+     Transe, sur papier noir avec sa lueur : Spirale, Tourbillon, Ondes, Cristal ; palettes Feu, Aurore boréale, Cosmos, Néon.
+     Chaque palette a sa famille de couleurs, son papier, sa lueur. « Au hasard » choisit parmi les formes du mode.
+   Le mode Dessin est fait de la même façon (encre, crayon, grain du papier) : neuf outils, dont Motifs (une forme posée en
+   symétrie), Couronne (tout un rang d'un toucher) et Colorier (le dessin à l'encre d'un mandala, zone par zone).
+   La couleur du dessin ne change jamais seule : elle reste celle qu'on a touchée.
+   Vitesse ×0,5 à ×20, toujours 60 images/s ; jamais plus de 3 éclairs par seconde (la spirale ne fait jamais passer
+   plus de deux bras par seconde au même endroit).
+   Lien #m=<graine>.<palette>[.<couleurs>]-<forme> ; la forme dit le mode ; les anciennes palettes mènent à la plus proche.
    Quatre couronnes dessinées une seule fois (canvas hors écran), puis tournées à chaque image : fluide sur téléphone. */
 (function () {
   'use strict';
@@ -23,18 +22,21 @@
   var el = {
     scene: $('.md-scene'), cv: $('.md-cv'), aide: $('.md-aide'), i1: $('.md-i1'), go: $('.md-go'), stop: $('.md-stop'),
     pe: $('.md-pe'), fin: $('.md-fin'), dire: $('.md-dire'), vol: $('.md-vol input'), volb: $('.md-vol'),
-    annuler: $('.md-annuler'), effacer: $('.md-effacer'), miroir: $('#md-miroir'), vit: $('.md-vitr'), vitv: $('.md-vit-v'),
+    annuler: $('.md-annuler'), effacer: $('.md-effacer'), miroir: $('#md-miroir'), csym: $('#md-csym'), vit: $('.md-vitr'), vitv: $('.md-vit-v'),
     cpt: $('.md-cpt'), cdire: $('.md-cdire'), nu: $('.md-nu'),
-    pcb: $('.md-pc'), pcg: $('.md-pcg'), pcn: $('.md-pcn'), pcl: $('.md-pcl'), pclock: $('.md-pclock'), pdire: $('.md-pdire')
+    pcb: $('.md-pc'), pcg: $('.md-pcg'), pcn: $('.md-pcn'), pcl: $('.md-pcl'), pdire: $('.md-pdire'), pk0: $('.md-pk0'), pk0c: $('.md-pk0 canvas')
   };
   var nuB = Array.prototype.slice.call(root.querySelectorAll('.md-co'));
   var g = el.cv.getContext && el.cv.getContext('2d'); if (!g || !C.palettes || !window.Path2D) return;
   var TAU = Math.PI * 2, U = 0.94, titre0 = document.title, VITS = C.vitesses || [1];
   var NU = C.nuancier || [], NK = NU.map(function (q) { return q.k; }), MAXC = C.max_couleurs || 10;
-  var FAMS = C.familles || ['lotus', 'etoile', 'entrelacs', 'soleil'], STYLES = FAMS.concat(['hasard']);
+  var FAMS = C.familles || { meditatif: ['lotus', 'etoile', 'entrelacs', 'soleil'], transe: ['spirale', 'tourbillon', 'ondes', 'cristal'] };
+  var PM = C.pal_modes || {}, ANC = C.anciennes || {}, CD = C.coul_defaut || {};
   var OUTILS = C.outils || ['encre', 'crayon', 'forme', 'ruban', 'petales', 'points'], PAPS = C.papiers || ['creme', 'blanc', 'noir'];
+  var MOTIFS = C.motifs || ['lotus'], COURS = C.couronnes || ['perles'], GABS = FAMS.meditatif.concat(FAMS.transe);
 
   // ───────────── réglages (gardés dans ce navigateur) ─────────────
+  // Chaque mode garde sa palette et ses couleurs ; méditation et transe gardent aussi leur forme et leur graine.
   var R0 = M.lit('mandala', {}) || {};
   function parmi(v, l, d) { return l.indexOf(v) >= 0 ? v : d; }
   function nettoie(l) {          // des couleurs connues, sans doublon, dans l'ordre du nuancier, 10 au plus
@@ -42,19 +44,27 @@
     return NK.filter(function (k) { return vu[k]; }).slice(0, MAXC);
   }
   function deLaPalette(k) { return nettoie(C.palettes[k].coul); }
-  var D0 = C.defaut || {};
+  var D0 = C.defaut || {}, DP = D0.pals || {};
+  function palDe(md, k) { k = ANC[k] || k; return (PM[md] || []).indexOf(k) >= 0 ? k : DP[md]; }   // une ancienne palette mène à la plus proche
+  function mt(md) { return md === 'transe' ? 'transe' : 'meditatif'; }
   var reg = {
-    mode: parmi(R0.mode, C.modes, D0.mode), pal: C.palettes[R0.pal] ? R0.pal : D0.pal,
+    mode: parmi(R0.mode, C.modes, D0.mode),
     duree: parmi(+R0.duree, C.durees, D0.duree), son: parmi(R0.son, C.sons, D0.son),
     vol: typeof R0.vol === 'number' ? Math.max(0, Math.min(1, R0.vol)) : 0.7,
     sym: parmi(+R0.sym, C.syms, D0.sym), miroir: R0.miroir !== false, trait: parmi(R0.trait, C.traits, D0.trait),
-    graine: 0, vit: parmi(+R0.vit, VITS, 1),
-    mat: parmi(R0.mat, OUTILS, D0.mat || 'petales'), style: parmi(R0.style, STYLES, D0.style || 'hasard'),
-    papier: parmi(R0.papier, PAPS, D0.papier || 'creme'), fam: parmi(R0.fam, FAMS, 'lotus'),
-    prochaine: typeof R0.prochaine === 'string' ? R0.prochaine : '', verrou: R0.verrou === true   // la couleur du prochain trait (dessin), gardée ou non
+    vit: parmi(+R0.vit, VITS, 1), mat: parmi(R0.mat, OUTILS, D0.mat), papier: parmi(R0.papier, PAPS, D0.papier),
+    motif: parmi(R0.motif, MOTIFS, D0.motif), couronne: parmi(R0.couronne, COURS, D0.couronne), gab: parmi(R0.gab, GABS, D0.gab),
+    csym: R0.csym !== false, pk: typeof R0.pk === 'string' ? R0.pk : '', m: {}
   };
-  reg.coul = nettoie(R0.coul);       // première visite : la sélection de départ (8 couleurs), sinon la palette gardée
-  if (!reg.coul.length) reg.coul = reg.pal === D0.pal && C.coul_defaut ? nettoie(C.coul_defaut) : deLaPalette(reg.pal);
+  ['meditatif', 'transe', 'dessin'].forEach(function (md) {
+    var q = (R0.m && R0.m[md]) || {}, o = { pal: palDe(md, q.pal) };
+    if (!R0.m && R0.pal) o.pal = palDe(md, R0.pal);                        // la version d'avant : une seule palette pour tout
+    o.coul = R0.m ? nettoie(q.coul) : R0.pal && o.pal === (ANC[R0.pal] || R0.pal) ? nettoie(R0.coul) : [];   // et ses couleurs
+    if (!o.coul.length) o.coul = CD[md] && CD[md].length ? nettoie(CD[md]) : deLaPalette(o.pal);   // première visite
+    if (md !== 'dessin') { o.style = parmi(q.style, FAMS[md].concat(['hasard']), 'hasard'); o.fam = parmi(q.fam, FAMS[md], FAMS[md][0]); o.graine = 0; }
+    reg.m[md] = o;
+  });
+  function cur() { return reg.m[reg.mode]; }               // la palette et les couleurs du mode en cours
   function masqueCoul(l) { var m = 0; l.forEach(function (k) { m += Math.pow(2, NK.indexOf(k)); }); return m.toString(36); }
   function demasque(s) { var m = parseInt(s, 36) || 0, l = []; for (var i = 0; i < NK.length && m > 0; i++) { if (m % 2) l.push(NK[i]); m = Math.floor(m / 2); } return nettoie(l); }
   function tire() {             // un nombre au hasard sur 32 bits
@@ -62,17 +72,22 @@
     if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a[0] = Math.floor(Math.random() * 4294967296);
     return a[0] >>> 0;
   }
-  function autreFam(sauf) { var l = FAMS.filter(function (f) { return f !== sauf; }); return l[tire() % l.length]; }
-  var h0 = (location.hash || '').match(/^#m=([0-9a-z]{1,8})(?:\.([a-z]+))?(?:\.([0-9a-z]{1,5}))?(?:-([a-z]+))?$/);
-  if (h0) {                      // un lien partagé : exactement le même mandala
-    reg.graine = parseInt(h0[1], 36) >>> 0; reg.fam = parmi(h0[4], FAMS, 'lotus');
-    if (h0[2] && C.palettes[h0[2]]) { reg.pal = h0[2]; reg.coul = deLaPalette(reg.pal); }
-    var hc = h0[3] ? demasque(h0[3]) : []; if (hc.length) reg.coul = hc;
-    if (reg.mode === 'dessin') reg.mode = 'meditatif';
-  } else {                       // chaque visite : une variante neuve du style choisi (au hasard : un autre style que la dernière fois)
-    reg.graine = tire(); reg.fam = reg.style === 'hasard' ? autreFam(reg.fam) : reg.style;
+  function autreFam(md, sauf) { var l = FAMS[md].filter(function (f) { return f !== sauf; }); return l[tire() % l.length]; }
+  var h0 = (location.hash || '').match(/^#m=([0-9a-z]{1,8})(?:\.([a-z]+))?(?:\.([0-9a-z]{1,12}))?(?:-([a-z]+))?$/);
+  ['meditatif', 'transe'].forEach(function (md) {          // chaque visite : une variante neuve de la forme choisie (au hasard : une autre forme du mode)
+    var o = reg.m[md]; o.graine = tire(); o.fam = o.style === 'hasard' ? autreFam(md, o.fam) : o.style;
+  });
+  if (h0) {                      // un lien partagé : exactement le même mandala ; sa palette (sinon sa forme) dit le mode
+    var fam0 = h0[4] || 'lotus', pk0 = h0[2] ? ANC[h0[2]] || h0[2] : '';
+    var aT = function (l, v) { return (l || []).indexOf(v) >= 0; };        // à la transe seule (palette, sinon forme)
+    var md0 = (aT(PM.transe, pk0) && !aT(PM.meditatif, pk0)) || (!aT(PM.meditatif, pk0) && !aT(FAMS.meditatif, fam0) && aT(FAMS.transe, fam0)) ? 'transe' : 'meditatif', o0 = reg.m[md0];
+    o0.graine = parseInt(h0[1], 36) >>> 0; o0.fam = parmi(fam0, FAMS[md0], FAMS[md0][0]);
+    if (h0[2]) { o0.pal = palDe(md0, h0[2]); o0.coul = deLaPalette(o0.pal); }
+    var hc = h0[3] ? demasque(h0[3]) : []; if (hc.length) o0.coul = hc;
+    reg.mode = md0;
   }
   function garde() { M.garde('mandala', reg); }
+
   // ───────────── outils ─────────────
   function alea(s) {
     return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
@@ -81,7 +96,7 @@
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a < 0 ? 0 : a > 1 ? 1 : a).toFixed(3) + ')'; }
   function mix(a, b, t) { return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)]; }
   function toile0(n) { var cv = document.createElement('canvas'); cv.width = cv.height = n; return cv; }
-  var NOIR = [0, 0, 0], BLANC = [255, 255, 255], BL = [252, 250, 244], OR = [[120, 80, 24], [212, 164, 74], [255, 234, 168]];
+  var NOIR = [0, 0, 0], BLANC = [255, 255, 255], OR = [[120, 80, 24], [212, 164, 74], [255, 234, 168]];
 
   // ───────────── les couleurs choisies (1 à 10) ─────────────
   function tsl(c) {
@@ -105,13 +120,14 @@
     return p;
   }
   function teinte(p, i) { var t = p.teintes, n = t.length; return t[(((Math.round(i) * p.pas) % n) + n) % n]; }
-  function balaie(p, f) { var o = p.ordre, n = o.length; f = ((f % 1) + 1) % 1; return o[Math.min(n - 1, Math.floor(f * n))]; }   // tout le tour du cercle, teinte après teinte
   var PALS = {};
-  function pal() {               // la palette en cours : fond, encre et lueur de la palette, et les couleurs choisies
-    var cle = reg.pal + '.' + reg.coul.join('.');
+  function pal(md) {             // la palette d'un mode (méditation ou transe) : son papier s'il en a un, sa lueur, et les couleurs choisies
+    md = mt(md || reg.mode);
+    var o = reg.m[md], cle = md + '.' + o.pal + '.' + o.coul.join('.');
     if (!PALS[cle]) {
-      var b = C.palettes[reg.pal];
-      PALS[cle] = prepare({ cle: cle, fond: b.fond, encre: b.encre, halo: b.halo, teintes: reg.coul.map(function (k) { return NU[NK.indexOf(k)].c; }) });
+      var b = C.palettes[o.pal];
+      PALS[cle] = prepare({ cle: cle, k: o.pal, encre: b.papier ? b.papier.encre : b.encre, halo: b.halo, lueur: b.lueur || OR, papier: b.papier ? 'pal-' + o.pal : null,
+                            teintes: o.coul.map(function (k) { return NU[NK.indexOf(k)].c; }) });
     }
     return PALS[cle];
   }
@@ -284,17 +300,17 @@
     var x = L.c, Z = CR.z, d = CR.P.dens, rt = o.rt || CR.rt, ang = (o.ang == null ? 0.7 : o.ang) + (rt() - 0.5) * 0.3, regle = o.regle || 'nonzero';
     if (o.cache) masque(L, ch, regle, o.cache === 2);
     x.save(); if (o.clip) x.clip(o.clip); x.clip(ch, regle);
-    x.fillStyle = motifR(x, tuileCrayon(o.c, d), Z, ang, rt); x.fill(ch, regle);
-    x.globalAlpha = 0.6; x.fillStyle = motifR(x, tuileCrayon(o.c, d), Z * 1.1, ang + 0.5, rt); x.fill(ch, regle); x.globalAlpha = 1;
+    x.fillStyle = motifR(x, tuileC(o.c, d), Z, ang, rt); x.fill(ch, regle);
+    x.globalAlpha = 0.6; x.fillStyle = motifR(x, tuileC(o.c, d), Z * 1.1, ang + 0.5, rt); x.fill(ch, regle); x.globalAlpha = 1;
     if (o.c2) {
       var cx = o.vers === 'pointe' ? o.b : o.a, L0 = Math.max(0.004, Math.abs(o.b - o.a));
-      x.fillStyle = motifR(x, tuileCrayon(o.c2, d), Z * 0.96, ang - 1.1, rt);
+      x.fillStyle = motifR(x, tuileC(o.c2, d), Z * 0.96, ang - 1.1, rt);
       [[0.36, 0.6], [0.52, 0.42], [0.7, 0.26]].forEach(function (q) { x.globalAlpha = q[1]; x.beginPath(); x.arc(cx, 0, L0 * q[0], 0, TAU); x.fill(); });
       x.globalAlpha = 1;
     }
     if (o.lw !== 0) {
       var lw = o.lw || 0.016;
-      x.strokeStyle = motifR(x, tuileCrayon(fonce(o.c), d), Z, ang + 1.25, rt);
+      x.strokeStyle = motifR(x, tuileC(fonce(o.c), d), Z, ang + 1.25, rt);
       x.globalAlpha = 0.45; x.lineWidth = lw * 2.4; x.stroke(ch);
       x.globalAlpha = 0.78; x.lineWidth = lw; x.stroke(ch);
       x.globalAlpha = 1;
@@ -312,7 +328,7 @@
     }
     x.restore();
     if (o.deborde !== 0) {               // un peu de couleur qui dépasse le trait, comme quand on colorie vite
-      x.save(); x.globalAlpha = 0.5; x.strokeStyle = motifR(x, tuileCrayon(o.c, d), Z, ang, rt); x.lineWidth = 3.4 * CR.px; x.stroke(ch); x.restore();
+      x.save(); x.globalAlpha = 0.5; x.strokeStyle = motifR(x, tuileC(o.c, d), Z, ang, rt); x.lineWidth = 3.4 * CR.px; x.stroke(ch); x.restore();
     }
   }
   function encre(L, ch, w, a) { var x = L.t; x.lineWidth = w * CR.px; x.strokeStyle = rgba(CR.P.encre, (a == null ? 1 : a) * CR.P.ea); x.stroke(ch); }
@@ -500,13 +516,20 @@
     return cv;
   }
 
-  // ───────────── les quatre styles : lotus (ci-dessus), étoile, entrelacs, soleil ─────────────
-  // Chacun a ses propres formes, toutes dessinées à l'encre et coloriées au crayon comme le lotus. Chaque graine tire le
-  // papier, le nombre de branches, la variante de chaque couronne et la façon de poser les couleurs.
+  // ───────────── les formes de la méditation : lotus (ci-dessus), étoile, entrelacs, soleil ─────────────
+  // Chacune a ses propres formes, toutes dessinées à l'encre et coloriées au crayon comme le lotus. Chaque graine tire le
+  // nombre de branches, la variante de chaque couronne et la façon de poser les couleurs ; le papier est celui de la palette.
   var B = null;                          // (le lotus le pose puis le retire ; il ne sert plus ailleurs)
   var TYPES = PAPIERS, BLANCGEL = [255, 252, 244];
+  Object.keys(C.palettes).forEach(function (k) {   // le papier d'une palette qui a le sien (transe : noir teinté à sa couleur)
+    if (!C.palettes[k].papier) return;
+    var q = C.palettes[k].papier, b = PAP[q.base] || PAP.creme, o = {};
+    for (var a in b) o[a] = b[a];
+    if (q.fond) o.fond = q.fond; if (q.encre) o.encre = q.encre; if (q.guide) o.guide = q.guide;
+    PAP['pal-' + k] = o;
+  });
   function rngFam(graine, fam) { return alea(fam === 'lotus' ? graine : (graine ^ hash(fam)) >>> 0); }
-  function typeDe(graine, fam) { return TYPES[Math.floor(rngFam(graine, fam)() * TYPES.length)]; }
+  function typeDe(graine, fam) { return TYPES[Math.floor(rngFam(graine, fam)() * TYPES.length)]; }   // le papier qu'aura ce mandala
   function debut(S, graine, fam) {      // le hasard du mandala, son papier, son échelle
     var r = rngFam(graine, fam), type = TYPES[Math.floor(r() * TYPES.length)], u = S / 2 * U, k = Math.max(0.6, S / 800), gs = Math.max(0.8, S / 1000);
     CR = { P: PAP[type], z: gs / u, px: gs / u, rt: alea(((graine ^ hash(fam + '~')) >>> 0) * 7 + 3) };
@@ -952,8 +975,15 @@
     return termine4(S, q, Ls, N, p, avecSpirale, unique, 'soleil', [0.07, 0.088, 0.232, 0.25, 0.272, 0.43, 0.495, 0.508, 0.772, 0.792, 0.948]);
   }
 
-  var FAB = { lotus: construitLotus, etoile: construitEtoile, entrelacs: construitEntrelacs, soleil: construitSoleil };
-  function construit(S, graine, fam, p, avecSpirale, unique) { return (FAB[fam] || FAB.lotus)(S, graine, p, avecSpirale, unique); }
+  var FAB = { lotus: construitLotus, etoile: construitEtoile, entrelacs: construitEntrelacs, soleil: construitSoleil,
+              spirale: construitSpirale, tourbillon: construitTourbillon, ondes: construitOndes, cristal: construitCristal };
+  function papiersDe(p) { return p.papier && PAP[p.papier] ? [p.papier] : PAPIERS; }   // sans papier à elle : blanc, noir ou crème selon la graine
+  function construit(S, graine, fam, p, avecSpirale, unique) {   // le papier (s'il est fixé) et la lueur sont ceux de la palette
+    TYPES = papiersDe(p);
+    var m = (FAB[fam] || FAB.lotus)(S, graine, p, avecSpirale, unique);
+    m.lu = p.lueur || OR; m.arc = C.palettes[p.k] && C.palettes[p.k].anneaux === 'teintes' ? p.ordre : null;
+    return m;
+  }
 
   // ───────────── la feuille de papier (gardée pour les trois derniers mandalas) ─────────────
   var fonds = {}, fondsCles = [];
@@ -965,14 +995,324 @@
     return cv;
   }
 
+  // ───────────── les quatre formes de la transe : spirale, tourbillon, ondes, cristal ─────────────
+  // Toujours sur le papier noir de la palette, à l'encre blanche et au crayon de couleur, avec sa lueur. Chaque couronne
+  // tourne dans son sens : la spirale s'enroule, le tourbillon aspire, les ondes glissent, le cristal scintille.
+  function lot(L) {                      // des formes de même couleur coloriées d'un seul geste : même rendu, bien moins d'appels
+    var gr = {}, ordre = [], ADDP = !!Path2D.prototype.addPath;
+    return {
+      add: function (cle, ch, o) {
+        if (!ADDP) { colorie(L, ch, o); return; }
+        var q = gr[cle]; if (!q) { q = gr[cle] = { ch: new Path2D(), o: o }; ordre.push(cle); }
+        q.ch.addPath(ch);
+      },
+      fin: function () { ordre.forEach(function (k) { colorie(L, gr[k].ch, gr[k].o); }); gr = {}; ordre = []; }
+    };
+  }
+  function polP(r, a) { return [r * Math.cos(a), r * Math.sin(a)]; }
+  function perles(L, pts, rr, coul, encreW) {   // des perles coloriées au crayon, cernées d'encre, avec leur reflet
+    var lt = lot(L), tout = new Path2D(), i;
+    for (i = 0; i < pts.length; i++) {
+      var c = new Path2D(); c.arc(pts[i][0], pts[i][1], rr, 0, TAU);
+      var cc = coul(i); lt.add(String(cc), c, { c: cc, lw: rr * 0.3, ang: 0.6, deborde: 0, cache: 1 }); tout.addPath ? tout.addPath(c) : 0;
+    }
+    lt.fin(); encre(L, tout, encreW || 1.1);
+    for (i = 0; i < pts.length; i++) gel(L, pts[i][0] - rr * 0.32, pts[i][1] - rr * 0.32, rr * 0.3, BLANCGEL, 0.8);
+  }
+  function cercleDe(r, n, dec) { var t = []; for (var i = 0; i < n; i++) t.push(polP(r, (i + (dec || 0)) * TAU / n)); return t; }
+
+  // ── la spirale : des bandes qui s'enroulent du cœur vers le bord ──
+  function bandeSp(K, j, r0, r1, tours, sens) {   // la j-ième de K bandes qui s'enroulent entre r0 et r1 (spirale d'Archimède)
+    var n = Math.max(28, Math.round(70 * tours + 24)), a0 = j * TAU / K, da = TAU / K, e = sens * tours * TAU;
+    var cote = function (b) { var q = []; for (var i = 0; i <= n; i++) { var t = i / n, rr = r0 + (r1 - r0) * t; q.push(polP(rr, b + sens * t * tours * TAU)); } return q; };
+    var arc = function (rr, b0, b1) { var q = []; for (var i = 1; i < 16; i++) q.push(polP(rr, b0 + (b1 - b0) * i / 16)); return q; };
+    var A = cote(a0), Bq = cote(a0 + da);
+    var tout = A.concat(arc(r1, a0 + e, a0 + da + e), Bq.slice().reverse(), r0 > 0.001 ? arc(r0, a0 + da, a0) : []);
+    return { ch: pPoly(tout), bord: chemin(A), mi: cote(a0 + da / 2) };
+  }
+  function construitSpirale(S, graine, p, avecSpirale, unique) {
+    var q = debut(S, graine, 'spirale'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
+    var N = pick([8, 10, 12, 12, 16]), K0 = pick([3, 4, 5, 6]), sens = r() < 0.5 ? 1 : -1, bord = pick(['volutes', 'volutes', 'gouttes']);
+    var Ls = quatre(q.u, q.k), L, i, j, b, ch, n1 = N <= 10 ? N : N / 2;
+
+    // ── le cœur : K0 larges bandes qui s'enroulent presque un tour, et un bouton au centre ──
+    L = Ls[0];
+    for (i = 0; i < K0; i++) {
+      b = bandeSp(K0, i, 0.052, 0.245, 0.9, sens);
+      colorie(L, b.ch, { c: Cc(i, K0, 0.1), lw: 0.012, ang: 0.4 + i * 0.7, deborde: 0, lum: polP(0.16, (i + 0.5) * TAU / K0 + sens * 0.55 * TAU).concat([0.05]) });
+      encre(L, b.bord, 2);
+      for (j = 2; j < b.mi.length - 2; j += 7) gel(L, b.mi[j][0], b.mi[j][1], 0.0042 + 0.006 * j / b.mi.length, BLANCGEL, 0.75);
+    }
+    ch = cercleP(0.056); colorie(L, ch, { c: Tn(2), lw: 0.01, ang: 0.3, cache: 2, lum: [-0.016, -0.018, 0.034] }); encre(L, ch, 2.2);
+    encre(L, spiraleP(0, 0, 0.042, 2.2, sens), 1.3);
+    gel(L, -0.008, -0.009, 0.0065, BLANCGEL, 0.9);
+    bandeRonde(L, 0.247, 0.26, Tn(5), 1.5);
+
+    // ── deuxième couronne : des bandes plus serrées, semées de perles sur leur milieu ──
+    L = Ls[1];
+    for (i = 0; i < n1; i++) {
+      b = bandeSp(n1, i, 0.275, 0.49, 0.34, sens);
+      colorie(L, b.ch, { c: Cc(i, n1, 0.35), lw: 0.01, ang: 1.1 + i * 0.5, deborde: 0 });
+      encre(L, b.bord, 1.8);
+      perles(L, [b.mi[Math.round(b.mi.length * 0.3)], b.mi[Math.round(b.mi.length * 0.62)]], 0.0105, function () { return Cc(i + 3, n1, 0.7); }, 1.1);
+    }
+    encre(L, cercleP(0.275), 1.6); encre(L, cercleP(0.49), 1.6);
+
+    // ── troisième couronne : N bandes fines, chacune avec sa ligne d'encre au milieu, puis un rang de perles ──
+    L = Ls[2];
+    for (i = 0; i < N; i++) {
+      b = bandeSp(N, i, 0.505, 0.765, 0.22, sens);
+      colorie(L, b.ch, { c: i % 2 ? Cc(i, N, 0.6) : Tn(Math.floor(i / 2) + 1), lw: 0.009, ang: 0.6 + i * 0.4, deborde: 0 });
+      encre(L, b.bord, 1.8); encre(L, chemin(b.mi.slice(3, b.mi.length - 3)), 0.8, 0.7);
+    }
+    encre(L, cercleP(0.505), 1.6); encre(L, cercleP(0.765), 1.6);
+    perles(L, cercleDe(0.5, Math.round(TAU * 0.5 / 0.03)), 0.0068, function (j) { return Cc(j, 24, 0.2); }, 1);
+
+    // ── le bord : un anneau sombre semé de points, puis des volutes (un rond, une spirale d'encre dedans) ou des gouttes enroulées ──
+    L = Ls[3];
+    bandeRonde(L, 0.785, 0.812, sombreDe(), 1.6);
+    perles(L, cercleDe(0.7985, Math.round(TAU * 0.8 / 0.028), 0.5), 0.0058, function (j) { return Cc(j, 30, 0.5); }, 0.9);
+    var n3 = 2 * N > 24 ? N + N / 2 : 2 * N, R3 = Math.min(0.068, 0.9 * Math.sin(Math.PI / n3) * 0.92);
+    for (i = 0; i < n3; i++) tourne(L, i * TAU / n3, function () {
+      if (bord === 'volutes') {
+        ch = new Path2D(); ch.arc(0.895, 0, R3, 0, TAU);
+        colorie(L, ch, { c: Cc(i, n3, 0.15), lw: 0.008, ang: 0.5, deborde: 0, cache: 2, lum: [0.895 - R3 * 0.3, -R3 * 0.3, R3 * 0.6] });
+        encre(L, ch, 1.8); encre(L, spiraleP(0.895, 0, R3 * 0.82, 2.1, sens), 1.1);
+      } else {
+        var vg = pVirgule(0.83, 0.985, R3 * 0.95, sens * 0.55);
+        colorie(L, vg, { c: Cc(i, n3, 0.15), lw: 0.008, ang: 0.7, deborde: 0, cache: 2, lum: [0.86, 0, R3 * 0.6] });
+        encre(L, vg, 1.8);
+        gel(L, 0.858, 0, R3 * 0.32, BLANCGEL, 0.85);
+      }
+    });
+    for (i = 0; i < n3; i++) tourne(L, (i + 0.5) * TAU / n3, function () { gel(L, 0.975, 0, 0.0062, Cc(i, n3, 0.6), 0.96); gel(L, 0.973, -0.002, 0.002, BLANCGEL, 0.85); });
+    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'spirale', [0.052, 0.245, 0.275, 0.49, 0.505, 0.765, 0.785, 0.812, 0.895, 0.975]);
+  }
+
+  // ── le tourbillon : des graines de tournesol au cœur, des virgules, des faucilles qui se chevauchent ──
+  function pVirgule(r0, r1, w, cb) {     // une virgule : une tête ronde près de r0, une queue qui s'enroule vers r1
+    var h = [], b = [], n = 30;
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, rr = r0 + (r1 - r0) * t, ph = cb * Math.pow(t, 1.5);
+      var f = t < 0.28 ? Math.sqrt(Math.max(0, 1 - Math.pow((0.28 - t) / 0.28, 2))) : Math.pow(1 - (t - 0.28) / 0.72, 1.25);
+      var e = Math.max(0.0008, w * f) / rr;
+      h.push(polP(rr, ph + e)); b.push(polP(rr, ph - e));
+    }
+    return pPoly(h.concat(b.reverse()));
+  }
+  function pFaucille(r0, r1, w, cb) {    // une faucille : pointue aux deux bouts, large au milieu, courbée
+    var h = [], b = [], m = [], n = 30;
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, rr = r0 + (r1 - r0) * t, ph = cb * t * t, e = Math.max(0.0006, w * Math.pow(Math.sin(Math.PI * t), 0.85)) / rr;
+      h.push(polP(rr, ph + e * 0.35)); b.push(polP(rr, ph - e * 1.65));
+      if (t > 0.12 && t < 0.88) m.push(polP(rr, ph - e * 0.6));
+    }
+    return { ch: pPoly(h.concat(b.reverse())), mi: chemin(m), bout: polP(r1, cb) };
+  }
+  function construitTourbillon(S, graine, p, avecSpirale, unique) {
+    var q = debut(S, graine, 'tourbillon'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
+    var N = pick([8, 10, 12, 12]), F = pick([8, 13, 13, 21]), sens = r() < 0.5 ? 1 : -1, v2 = pick(['faucilles', 'faucilles', 'double']);
+    var Ls = quatre(q.u, q.k), L, i, ch;
+
+    // ── le cœur : des graines de tournesol (angle d'or) ; leurs couleurs dessinent des spirales dans les deux sens ──
+    L = Ls[0];
+    var nS = 96, ga = Math.PI * (3 - Math.sqrt(5)), cR = 0.236 / Math.sqrt(nS + 0.6), pts = [], tailles = [];
+    for (i = 0; i < nS; i++) { var rr0 = cR * Math.sqrt(i + 0.6), a = sens * i * ga; pts.push(polP(rr0, a)); tailles.push(cR * (0.4 + 0.12 * Math.sqrt(i / nS))); }
+    var lt = lot(L), tout = new Path2D();
+    for (i = nS - 1; i >= 0; i--) {
+      ch = new Path2D(); ch.arc(pts[i][0], pts[i][1], tailles[i], 0, TAU);
+      var cc = Cc(i % F, F, 0.05); lt.add(String(cc), ch, { c: cc, lw: tailles[i] * 0.28, ang: 0.6, deborde: 0 });
+      if (tout.addPath) tout.addPath(ch);
+    }
+    lt.fin(); encre(L, tout, 1.1);
+    for (i = 0; i < nS; i++) gel(L, pts[i][0] - tailles[i] * 0.3, pts[i][1] - tailles[i] * 0.3, tailles[i] * 0.28, BLANCGEL, 0.8);
+    bandeRonde(L, 0.248, 0.26, Tn(3), 1.5);
+
+    // ── deuxième couronne : des virgules qui s'enroulent toutes dans le même sens ──
+    L = Ls[1];
+    var wv = largeur(0.33, N, 0.62);
+    for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+      ch = pVirgule(0.272, 0.492, wv, sens * 1.0);
+      colorie(L, ch, { c: Cc(i, N, 0.2), lw: 0.011, ang: 0.5, deborde: 0, cache: 2, lum: [0.3, 0, wv * 0.8] });
+      encre(L, ch, 2);
+      var dedans = pVirgule(0.29, 0.44, wv * 0.45, sens * 0.92);
+      colorie(L, dedans, { c: pale(Cc(i + 2, N, 0.6)), lw: 0.006, ang: 1.3, deborde: 0, cache: 1 }); encre(L, dedans, 1);
+      gel(L, 0.3, 0, 0.0085, Cc(i + 4, N, 0.4), 0.96); gel(L, 0.2975, -0.0025, 0.0026, BLANCGEL, 0.85);
+    });
+
+    // ── troisième couronne : des faucilles qui se chevauchent (celle de devant cache l'autre), comme l'eau qui tourne ──
+    L = Ls[2];
+    var n2 = v2 === 'double' ? 2 * N : N + N / 2, wf = largeur(0.64, n2, v2 === 'double' ? 1.1 : 0.95);
+    for (i = 0; i < n2; i++) tourne(L, i * TAU / n2, function () {
+      var f = pFaucille(0.508, 0.772, wf, sens * 1.05);
+      colorie(L, f.ch, { c: i % 2 ? Cc(i, n2, 0.5) : Tn(Math.floor(i / 2) + 2), lw: 0.012, ang: 0.4 + i * 0.3, deborde: 0, cache: 2, lum: [0.62, 0, wf * 0.7] });
+      encre(L, f.ch, 2); encre(L, f.mi, 0.8, 0.7);
+      gel(L, f.bout[0], f.bout[1], 0.0058, Cc(i, n2, 0.8), 0.96);
+    });
+    perles(L, cercleDe(0.505, Math.round(TAU * 0.505 / 0.028)), 0.0064, function (j) { return Cc(j, 20, 0.4); }, 1);
+
+    // ── le bord : une bande, puis un rang de petites virgules, comme une vague qui court tout autour ──
+    L = Ls[3];
+    bandeRonde(L, 0.786, 0.808, Tn(6), 1.6);
+    var n3 = 3 * N, w3 = largeur(0.86, n3, 0.62);
+    for (i = 0; i < n3; i++) tourne(L, i * TAU / n3, function () {
+      ch = pVirgule(0.83, 0.985, w3, sens * 0.62);
+      colorie(L, ch, { c: Cc(i, n3, 0.3), lw: 0.008, ang: 0.6, deborde: 0, cache: 2, lum: [0.85, 0, w3 * 0.7] });
+      encre(L, ch, 1.7); gel(L, 0.85, 0, w3 * 0.3, BLANCGEL, 0.85);
+    });
+    perles(L, cercleDe(0.797, n3, 0.5), 0.0055, function (j) { return Cc(j + 1, n3, 0.7); }, 0.9);
+    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'tourbillon', [0.06, 0.12, 0.18, 0.248, 0.272, 0.492, 0.508, 0.772, 0.797, 0.985]);
+  }
+
+  // ── les ondes : des anneaux qui ondulent, couleur après couleur, comme l'eau autour d'une pierre ──
+  function onde(R, A, k, ph) { return A ? ondePts(R, A, k, ph, Math.max(160, 24 * k)) : cerclePts(0, 0, R, 200); }
+  function entreOndes(c0, c1) { var ch = new Path2D(); boucle(ch, c0); boucle(ch, c1); return ch; }
+  function anneauxOndes(L, cs, coul) {   // les bandes entre des courbes fermées successives, puis l'encre de chaque courbe
+    for (var j = 0; j < cs.length - 1; j++) {
+      colorie(L, entreOndes(cs[j], cs[j + 1]), { c: coul(j), regle: 'evenodd', lw: 0.007, ang: 0.3 + j * 0.9, deborde: 0, cache: 1 });
+    }
+    for (j = 0; j < cs.length; j++) { var c = new Path2D(); boucle(c, cs[j]); encre(L, c, j === 0 || j === cs.length - 1 ? 1.7 : 1.4); }
+  }
+  function sommets(R, A, k, ph, dec) { var t = []; for (var i = 0; i < k; i++) { var th = (i + (dec || 0)) * TAU / k - ph / k + Math.PI / 2 / k; t.push(polP(R + A, th)); } return t; }
+  function construitOndes(S, graine, p, avecSpirale, unique) {
+    var q = debut(S, graine, 'ondes'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
+    var N = pick([6, 8, 8, 10, 12]), acc = pick(['meme', 'oppose', 'oppose']), k2 = pick([N / 2, N, N]) | 0, v3 = pick(['festons', 'perles']);
+    var Ls = quatre(q.u, q.k), L, ph1 = acc === 'meme' ? 0 : Math.PI, i;
+    var D = function (j) { return Tn(j); };
+
+    // ── le cœur : un disque, puis trois anneaux qui ondulent de plus en plus ──
+    L = Ls[0];
+    var n0 = Math.max(5, N - 2);
+    var c0 = [onde(0.062, 0), onde(0.115, 0.012, n0, 0), onde(0.172, 0.016, n0, ph1), onde(0.226, 0.012, 2 * n0, 0), onde(0.249, 0)];
+    anneauxOndes(L, c0, function (j) { return Cc(j, 4, 0.15); });
+    var dq = cercleP(0.062); colorie(L, dq, { c: Tn(4), lw: 0.01, ang: 0.8, cache: 2, lum: [-0.018, -0.02, 0.04] }); encre(L, dq, 2);
+    encre(L, cercleP(0.034), 1, 0.85); gel(L, 0, 0, 0.0085, Tn(1), 0.96); gel(L, -0.0026, -0.0026, 0.0026, BLANCGEL, 0.85);
+    perles(L, sommets(0.172, 0.016, n0, ph1), 0.0068, function (j) { return Cc(j + 2, n0, 0.7); }, 1);
+
+    // ── deuxième couronne : quatre ondes serrées, à N bosses ──
+    L = Ls[1];
+    var c1 = [onde(0.272, 0), onde(0.325, 0.02, N, 0), onde(0.382, 0.024, N, ph1), onde(0.44, 0.02, N, 0), onde(0.494, 0)];
+    anneauxOndes(L, c1, function (j) { return Cc(j + 1, 4, 0.45); });
+    perles(L, sommets(0.382, 0.024, N, ph1), 0.0075, function (j) { return Tn(j + 5); }, 1);
+
+    // ── troisième couronne : de grandes ondes ; en opposition, elles dessinent des chaînes de lentilles ──
+    L = Ls[2];
+    var c2 = [onde(0.506, 0), onde(0.585, 0.038, k2, 0), onde(0.668, 0.04, k2, ph1), onde(0.738, 0.03, k2, 0), onde(0.774, 0)];
+    anneauxOndes(L, c2, function (j) { return j % 2 ? Cc(j + 2, 4, 0.7) : D(j + 3); });
+    perles(L, sommets(0.627, 0, k2, 0, acc === 'meme' ? 0 : 0.5), 0.009, function (j) { return Cc(j, k2, 0.25); }, 1.1);
+
+    // ── le bord : deux ondes fines, puis des festons ou un rang de perles ──
+    L = Ls[3];
+    var n3 = 2 * N, c3 = [onde(0.786, 0), onde(0.84, 0.016, n3, 0), onde(0.895, 0.016, n3, Math.PI), onde(0.935, 0)];
+    anneauxOndes(L, c3, function (j) { return Cc(j + 3, 3, 0.85); });
+    if (v3 === 'festons') {
+      for (i = 0; i < n3; i++) tourne(L, (i + 0.5) * TAU / n3, function () {
+        var fe = pDemi(0.935, largeur(0.935, n3, 0.98));
+        colorie(L, fe, { c: Cc(i, n3, 0.4), lw: 0.006, ang: 0.4, deborde: 0, cache: 2, lum: [0.95, 0, 0.02] }); encre(L, fe, 1.6);
+        gel(L, 0.953, 0, 0.005, BLANCGEL, 0.85);
+      });
+    } else perles(L, cercleDe(0.958, Math.round(TAU * 0.958 / 0.04), 0.5), 0.0145, function (j) { return Cc(j, 24, 0.5); }, 1.3);
+    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'ondes', [0.062, 0.115, 0.172, 0.249, 0.272, 0.382, 0.494, 0.506, 0.627, 0.774, 0.786, 0.935]);
+  }
+
+  // ── le cristal : un kaléidoscope de facettes, une gemme taillée au cœur ──
+  function mosaique(L, radii, n, dec, couleur) {   // un anneau de facettes : chaque case coupée en deux triangles, en miroir d'une colonne à l'autre
+    var lt = lot(L), tout = new Path2D(), i, j;
+    for (j = 0; j < radii.length - 1; j++) for (i = 0; i < n; i++) {
+      var a0 = dec + i * TAU / n, a1 = dec + (i + 1) * TAU / n, r0 = radii[j], r1 = radii[j + 1];
+      var A = polP(r0, a0), B2 = polP(r0, a1), C2 = polP(r1, a1), D2 = polP(r1, a0), m = (i + j) % 2;
+      var t = m ? [[A, B2, C2], [A, C2, D2]] : [[A, B2, D2], [B2, C2, D2]];
+      for (var s = 0; s < 2; s++) {
+        var c = couleur(i, j, s), ch = pPoly(t[s]);
+        lt.add(c.join(','), ch, { c: c, lw: 0.004, ang: s ? 1.3 : 0.4, deborde: 0, cache: 1 });
+        if (tout.addPath) tout.addPath(ch);
+      }
+    }
+    lt.fin(); encre(L, tout, 1.3);
+  }
+  function construitCristal(S, graine, p, avecSpirale, unique) {
+    var q = debut(S, graine, 'cristal'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
+    var N = pick([8, 8, 12, 12]), n0 = pick([6, 8, 8]), v2 = pick(['eclats', 'prismes']), clair = function (c) { return mix(c, BLANC, 0.3); };
+    var Ls = quatre(q.u, q.k), L, i, ch, sombre = sombreDe(), dm = Math.PI / n0;
+
+    // ── le cœur : une gemme taillée vue de dessus (table, étoile, losanges, couronne de facettes) ──
+    L = Ls[0];
+    var rt = 0.08, rs = 0.158, rg = 0.244;
+    for (i = 0; i < n0; i++) {
+      var a = i * TAU / n0, Vi = polP(rt, a), Vj = polP(rt, a + 2 * dm), Si = polP(rs, a + dm), Sm = polP(rs, a - dm), Gi = polP(rg, a), Gh = polP(rg, a + dm), Gj = polP(rg, a + 2 * dm);
+      var c1 = Cc(i, n0, 0.1), c2 = Cc(i + 2, n0, 0.55);
+      colorie(L, pPoly([Vi, Si, Gi]), { c: clair(c2), lw: 0.005, ang: 0.3, deborde: 0, lum: [(Vi[0] + Si[0] + Gi[0]) / 3, (Vi[1] + Si[1] + Gi[1]) / 3, 0.03] });
+      colorie(L, pPoly([Vi, Gi, Sm]), { c: ombreDe(c2), lw: 0.005, ang: 1.4, deborde: 0 });
+      colorie(L, pPoly([Si, Gi, Gh]), { c: ombreDe(c1), lw: 0.005, ang: 1.1, deborde: 0 });
+      colorie(L, pPoly([Si, Gh, Gj]), { c: clair(c1), lw: 0.005, ang: 0.2, deborde: 0 });
+      colorie(L, pPoly([Vi, Vj, Si]), { c: Cc(i + 4, n0, 0.8), lw: 0.005, ang: 0.8, deborde: 0, cache: 1 });
+      encre(L, pPoly([Vi, Si, Gi, Sm]), 1.4); encre(L, pPoly([Si, Gi, Gh]), 1.2); encre(L, pPoly([Si, Gh, Gj]), 1.2); encre(L, pPoly([Vi, Vj, Si]), 1.4);
+    }
+    ch = polyReg(n0, rt, 0); colorie(L, ch, { c: Tn(1), lw: 0.008, ang: 0.5, cache: 1, lum: [-0.02, -0.025, 0.05] }); encre(L, ch, 2);
+    encre(L, polyReg(n0, rt * 0.55, dm), 1, 0.8);
+    encre(L, polyReg(2 * n0, rg, 0), 2);
+    gel(L, -0.014, -0.018, 0.009, BLANCGEL, 0.85); gel(L, 0.02, 0.012, 0.004, BLANCGEL, 0.7);
+    bandeRonde(L, 0.249, 0.261, sombre, 1.5);
+
+    // ── deuxième couronne : une mosaïque de triangles en miroir (losanges en chevrons) ──
+    L = Ls[1];
+    var n1 = 2 * N;
+    mosaique(L, [0.272, 0.345, 0.418, 0.492], n1, 0, function (ii, jj, s) {
+      var c = (Math.floor(ii / 2) + jj) % 2 ? Cc(ii, n1, 0.3) : Tn(jj + 2);
+      return s ? ombreDe(c) : clair(c);
+    });
+
+    // ── troisième couronne : de grands éclats taillés (quatre facettes) ou des prismes à trois faces, et des pointes derrière ──
+    L = Ls[2];
+    var w2 = largeur(0.64, N, 0.62);
+    for (i = 0; i < N; i++) tourne(L, (i + 0.5) * TAU / N, function () {
+      var c = Cc(i, N, 0.55), P0 = [0.53, 0], P1 = [0.69, w2 * 0.62], P2 = [0.735, 0], P3 = [0.69, -w2 * 0.62];
+      colorie(L, pPoly([P0, P1, P2]), { c: clair(c), lw: 0.005, ang: 0.3, deborde: 0 });
+      colorie(L, pPoly([P0, P2, P3]), { c: ombreDe(c), lw: 0.005, ang: 1.3, deborde: 0 });
+      encre(L, pPoly([P0, P1, P2, P3]), 1.6); trait(L, P0[0], 0, P2[0], 0, 0.9, 0.85);
+    });
+    for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+      var c = Cc(i, N), E0 = [0.505, 0], E1 = [0.56, w2], E2 = [0.7, w2 * 0.9], E3 = [0.775, 0], E4 = [0.7, -w2 * 0.9], E5 = [0.56, -w2], Mx = [0.62, 0];
+      masque(L, pPoly([E0, E1, E2, E3, E4, E5]), 'nonzero', true);
+      if (v2 === 'eclats') {
+        colorie(L, pPoly([E0, E1, Mx]), { c: clair(c), lw: 0.006, ang: 0.2, deborde: 0, lum: [0.56, w2 * 0.4, 0.03] });
+        colorie(L, pPoly([E1, E2, E3, Mx]), { c: c, lw: 0.006, ang: 0.9, deborde: 0 });
+        colorie(L, pPoly([E0, Mx, E5]), { c: ombreDe(c), lw: 0.006, ang: 1.5, deborde: 0 });
+        colorie(L, pPoly([Mx, E3, E4, E5]), { c: mix(ombreDe(c), sombre, 0.3), lw: 0.006, ang: 0.6, deborde: 0 });
+        encre(L, pPoly([E0, E1, E2, E3, E4, E5]), 2); encre(L, chemin([E1, Mx, E5]), 1.1); encre(L, chemin([E0, Mx, E3]), 1.1);
+      } else {
+        colorie(L, pPoly([E0, E1, E2, E3]), { c: clair(c), lw: 0.006, ang: 0.3, deborde: 0, lum: [0.6, w2 * 0.45, 0.035] });
+        colorie(L, pPoly([E0, E3, E4, E5]), { c: ombreDe(c), lw: 0.006, ang: 1.4, deborde: 0 });
+        var tb = pPoly([[0.58, 0], [0.66, w2 * 0.42], [0.72, 0], [0.66, -w2 * 0.42]]);
+        colorie(L, tb, { c: Cc(i + 3, N, 0.4), lw: 0.005, ang: 0.8, deborde: 0, cache: 1 });
+        encre(L, pPoly([E0, E1, E2, E3, E4, E5]), 2); trait(L, E0[0], 0, E3[0], 0, 1, 0.85); encre(L, tb, 1.2);
+      }
+      gel(L, 0.788, 0, 0.0068, Cc(i + 2, N, 0.3), 0.96); gel(L, 0.786, -0.002, 0.0021, BLANCGEL, 0.85);
+    });
+
+    // ── le bord : une mosaïque plus fine, puis des dents taillées ──
+    L = Ls[3];
+    var n3 = 4 * N;
+    mosaique(L, [0.8, 0.862, 0.922], n3, 0, function (ii, jj, s) {
+      var c = (ii + jj) % 4 < 2 ? Cc(ii, n3, 0.2) : Tn(jj + 5);
+      return s ? ombreDe(c) : clair(c);
+    });
+    for (i = 0; i < n3; i++) tourne(L, (i + 0.5) * TAU / n3, function () {
+      var hw = 0.922 * Math.sin(Math.PI / n3) * 0.98;
+      facettes(L, 0.922, 0.95, Math.atan2(hw * 0.6, 0.95), 0.99, Cc(i, n3, 0.6), ombreDe(Cc(i, n3, 0.6)), 1.3);
+    });
+    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'cristal', [rt, rs, rg, 0.272, 0.345, 0.418, 0.492, 0.505, 0.775, 0.8, 0.862, 0.922]);
+  }
+
   function flou(cv) {           // une copie très floue (réduite puis agrandie) : la lueur d'une couronne, faite une seule fois
     var a = toile0(Math.max(8, Math.round(cv.width / 4))); a.getContext('2d').drawImage(cv, 0, 0, a.width, a.width);
     var b = toile0(Math.max(4, Math.round(cv.width / 12))); b.getContext('2d').drawImage(a, 0, 0, b.width, b.width);
     return b;
   }
 
-  function spirale(m, p) {        // la spirale de la transe : des bras d'or fin, du cœur vers le bord
-    var S = m.S, u = S / 2 * U, k = Math.max(0.6, S / 800), cs = Math.ceil(2 * u + 24 * k), cv = toile0(cs);
+
+  function spirale(m, p) {        // la spirale de la transe : des bras fins, du cœur vers le bord, dans la lueur de la palette
+    var S = m.S, u = S / 2 * U, k = Math.max(0.6, S / 800), cs = Math.ceil(2 * u + 24 * k), cv = toile0(cs), L3 = p.lueur || OR;
     var x = cv.getContext('2d'); x.translate(cs / 2, cs / 2); x.scale(u, u); x.lineCap = 'round'; x.lineJoin = 'round';
     for (var i = 0; i < m.bras; i++) {
       var pts = [];
@@ -981,8 +1321,8 @@
         var c = new Path2D(), j0 = s * 12, w = (0.6 + s * 0.42) * k / u;
         c.moveTo(pts[j0][0], pts[j0][1]); for (j = j0 + 1; j <= j0 + 12; j++) c.lineTo(pts[j][0], pts[j][1]);
         x.lineWidth = w + 1.6 * k / u; x.strokeStyle = rgba(p.encre, 0.5); x.stroke(c);
-        x.lineWidth = w; x.strokeStyle = rgba(OR[1], 1); x.stroke(c);
-        x.lineWidth = w * 0.4; x.strokeStyle = rgba(OR[2], 0.9); x.stroke(c);
+        x.lineWidth = w; x.strokeStyle = rgba(L3[1], 1); x.stroke(c);
+        x.lineWidth = w * 0.4; x.strokeStyle = rgba(L3[2], 0.9); x.stroke(c);
       }
     }
     m.spi = cv; m.spiFl = flou(cv);
@@ -990,62 +1330,36 @@
 
   // ───────────── une image ─────────────
   function compose(x, S, t, m, an, aS, kt) {
-    var u = S / 2 * U, k = Math.max(0.6, S / 800), z = S / m.S, calme = M.reduit, i, w;
+    var u = S / 2 * U, k = Math.max(0.6, S / 800), z = S / m.S, calme = M.reduit, L3 = m.lu || OR, i, w;
     var amp = calme ? 0 : 0.011 + 0.01 * kt, per = 11 - 2 * kt;
     x.drawImage(m.fond, 0, 0, S, S);
     x.save(); x.translate(S / 2, S / 2);
-    if (kt > 0.01) {                             // en transe, une lumière chaude monte du fond
-      var lt = x.createRadialGradient(0, 0, 0, 0, 0, u); lt.addColorStop(0, rgba(OR[2], (m.clair ? 0.12 : 0.22) * kt)); lt.addColorStop(1, rgba(OR[1], 0));
+    if (kt > 0.01) {                             // en transe, la lumière de la palette monte du fond
+      var lt = x.createRadialGradient(0, 0, 0, 0, 0, u); lt.addColorStop(0, rgba(L3[2], (m.clair ? 0.12 : 0.22) * kt)); lt.addColorStop(1, rgba(L3[1], 0));
       x.fillStyle = lt; x.fillRect(-S / 2, -S / 2, S, S);
     }
     for (i = m.c.length - 1; i >= 0; i--) {    // de l'extérieur vers le cœur ; chaque couronne respire avec un léger retard
       var c = m.c[i], s = 1 + amp * Math.sin(TAU * t / per - i * 0.9);
-      var al = calme ? 0.7 : 0.7 + 0.3 * Math.sin(TAU * t / 13 + i * 1.7);
       w = c.cv.width * z * s; x.save(); x.rotate(an[i]);
       x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.drawImage(c.cv, -w / 2, -w / 2, w, w);
-      if (c.fl && m.lueur) { x.globalCompositeOperation = 'screen'; x.globalAlpha = m.lueur * al; x.drawImage(c.fl, -w / 2, -w / 2, w, w); }
       x.restore();
     }
     x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
-    if (kt > 0.01 && m.spi) {                    // la spirale d'or, puis sa lueur
+    if (kt > 0.01 && m.spi) {                    // la spirale, puis sa lueur
       x.save(); x.rotate(aS); w = m.spi.width * z;
       x.globalAlpha = 0.62 * kt; x.drawImage(m.spi, -w / 2, -w / 2, w, w);
       x.globalCompositeOperation = 'screen'; x.globalAlpha = 0.45 * kt; x.drawImage(m.spiFl, -w / 2, -w / 2, w, w); x.restore();
       x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
     }
-    if (kt > 0.01 && !calme) {                   // anneaux d'or qui s'éloignent très lentement du centre
+    if (kt > 0.01 && !calme) {                   // des anneaux de lumière qui s'éloignent lentement du centre (Néon : de toutes ses couleurs)
       for (i = 0; i < 5; i++) {
-        var f = (t / 16 + i / 5) % 1;
-        x.lineWidth = (1 + 1.6 * f) * k; x.strokeStyle = rgba(m.clair ? OR[1] : OR[2], 0.34 * kt * Math.sin(Math.PI * f));
+        var g0 = t / 16 + i / 5, f = g0 % 1, cl = m.arc ? m.arc[((Math.floor(g0) * 5 - i) % m.arc.length + m.arc.length) % m.arc.length] : (m.clair ? L3[1] : L3[2]);
+        x.lineWidth = (1 + 1.6 * f) * k; x.strokeStyle = rgba(cl, 0.34 * kt * Math.sin(Math.PI * f));
         x.beginPath(); x.arc(0, 0, (0.06 + 0.94 * Math.pow(f, 1.35)) * u, 0, TAU); x.stroke();
       }
     }
-    x.globalCompositeOperation = m.clair ? 'source-over' : 'lighter';
-    var sa = sprite0(OR[2]);
-    for (i = 0; i < m.e.length; i++) {          // les reflets s'allument et s'éteignent sur plusieurs secondes, comme sur l'or et la nacre
-      var e = m.e[i], al2 = calme ? 0.22 : Math.pow(Math.max(0, Math.sin(t * e.w * 0.9 + e.ph)), 3) * (m.clair ? 0.55 : 0.7);
-      if (al2 < 0.02) continue;
-      var aa = e.a + an[e.c], d = e.r * u, zz = e.z * 4.2 * k;
-      x.globalAlpha = al2; x.drawImage(sa, Math.cos(aa) * d - zz, Math.sin(aa) * d - zz, 2 * zz, 2 * zz);
-    }
-    x.globalAlpha = 1;
-    if (!m.clair && !m.crayon) {
-      x.globalCompositeOperation = 'screen';
-      var pul = calme ? 0.5 : 0.5 + 0.5 * Math.sin(TAU * t / per), rb = (0.05 + 0.014 * pul) * u, b = x.createRadialGradient(0, 0, 0, 0, 0, rb);
-      b.addColorStop(0, rgba(mix(OR[2], BLANC, 0.4), 0.5)); b.addColorStop(0.35, rgba(OR[2], 0.2 + 0.1 * pul)); b.addColorStop(1, rgba(OR[2], 0));
-      x.fillStyle = b; x.beginPath(); x.arc(0, 0, rb, 0, TAU); x.fill();
-    }
     x.restore(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
   }
-  var spr0 = {};
-  function sprite0(c) {          // un point de lumière flou, dessiné une seule fois par couleur
-    var key = String(c); if (spr0[key]) return spr0[key];
-    var cv = toile0(64), x = cv.getContext('2d'), q = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-    q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.14, rgba(c, 0.85)); q.addColorStop(0.4, rgba(c, 0.18)); q.addColorStop(1, rgba(c, 0));
-    x.fillStyle = q; x.fillRect(0, 0, 64, 64);
-    return (spr0[key] = cv);
-  }
-
 
   // ───────────── les couleurs, en ronds coloriés au crayon sur un bout de papier ─────────────
   var nTG = 0;
@@ -1085,15 +1399,21 @@
     });
   }
 
-  // ───────────── la couleur du prochain trait : visible avant de poser, choisie d'un toucher, gardée si on veut ─────────────
+  // ───────────── la couleur du dessin : elle reste celle qu'on a touchée, jusqu'à ce qu'on en touche une autre ─────────────
   var pkB = [];
   function nomCoul(k) { var q = NU[NK.indexOf(k)]; return q ? String(q.n) : String(k); }
   function rgbCoul(k) { var q = NU[NK.indexOf(k)]; return q ? q.c : [128, 128, 128]; }
-  function prochaineValide() { if (reg.coul.indexOf(reg.prochaine) < 0) reg.prochaine = reg.coul[0]; }
-  function construitProchaine() {        // un rond par couleur choisie ; toucher l'un en fait la couleur du prochain trait
+  function coulD() { return reg.m.dessin.coul; }
+  function pkValide() {                  // si la couleur touchée n'est plus parmi tes couleurs (autre palette), la plus proche d'elle
+    var l = coulD(); if (l.indexOf(reg.pk) >= 0) return;
+    var c0 = NK.indexOf(reg.pk) >= 0 ? rgbCoul(reg.pk) : null, best = l[0], bd = Infinity;
+    if (c0) l.forEach(function (k) { var c = rgbCoul(k), d = 0.3 * Math.pow(c[0] - c0[0], 2) + 0.59 * Math.pow(c[1] - c0[1], 2) + 0.11 * Math.pow(c[2] - c0[2], 2); if (d < bd) { bd = d; best = k; } });
+    reg.pk = best;
+  }
+  function construitBarre() {            // un rond par couleur choisie ; toucher l'un en fait la couleur du dessin
     if (!el.pcl) return;
-    prochaineValide(); el.pcl.textContent = '';
-    pkB = reg.coul.map(function (k) {
+    pkValide(); el.pcl.textContent = '';
+    pkB = coulD().map(function (k) {
       var b = document.createElement('button'), cv = document.createElement('canvas');
       b.type = 'button'; b.className = 'md-pk'; b.setAttribute('role', 'radio'); b.setAttribute('data-c', k);
       b.setAttribute('aria-label', nomCoul(k)); b.title = nomCoul(k);
@@ -1101,36 +1421,40 @@
       peintRond(cv, rgbCoul(k), papierDessin());
       return b;
     });
-    prochaineUI(false);
+    barreUI(false);
   }
-  function prochaineUI(dit) {
-    prochaineValide();
-    pkB.forEach(function (b) { var on = b.getAttribute('data-c') === reg.prochaine; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
-    if (el.pcn) ecrit(el.pcn, nomCoul(reg.prochaine));
-    if (el.pcg) peintRond(el.pcg, rgbCoul(reg.prochaine), PAP[reg.papier] || PAP.creme);
-    if (el.pclock) el.pclock.setAttribute('aria-pressed', reg.verrou ? 'true' : 'false');
+  function barreUI(dit) {
+    pkValide();
+    pkB.forEach(function (b) { var on = b.getAttribute('data-c') === reg.pk; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    var c = rgbCoul(reg.pk), P = papierDessin(), nom = nomCoul(reg.pk);
+    if (el.pcn) ecrit(el.pcn, nom);
+    if (el.pcg) peintRond(el.pcg, c, P);
+    if (el.pk0c) peintRond(el.pk0c, c, P);
+    if (el.pk0) { var l = M.t('pk_aria', { c: nom }); el.pk0.setAttribute('aria-label', l); el.pk0.title = l; }
     if (!dit) return;
-    if (el.pdire) { el.pdire.textContent = ''; setTimeout(function () { el.pdire.textContent = M.t(reg.verrou ? 'pc_garde' : 'pc_dire', { c: nomCoul(reg.prochaine) }); }, 60); }
+    if (el.pdire) { el.pdire.textContent = ''; setTimeout(function () { el.pdire.textContent = M.t('pc_dire', { c: nom }); }, 60); }
     if (el.pcb && !M.reduit) { el.pcb.classList.remove('md-pulse'); void el.pcb.offsetWidth; el.pcb.classList.add('md-pulse'); }
   }
-  function choisitProchaine(k) { if (reg.coul.indexOf(k) < 0) return; reg.prochaine = k; garde(); prochaineUI(true); }
-  function avance() {                    // après un trait : la couleur suivante parmi les tiennes, sauf si tu gardes la même
-    if (reg.verrou || reg.coul.length < 2) return;
-    var i = reg.coul.indexOf(reg.prochaine); reg.prochaine = reg.coul[(i + 1) % reg.coul.length]; garde(); prochaineUI(true);
+  function choisitCouleur(k) { if (coulD().indexOf(k) < 0) return; reg.pk = k; garde(); barreUI(true); }
+  function versBarre() {                 // le petit rond du coin mène à la barre des couleurs, la couleur en cours prête au clavier
+    if (!el.pcb) return;
+    var b = pkB.filter(function (q) { return q.getAttribute('aria-checked') === 'true'; })[0];
+    if (el.pcb.scrollIntoView) el.pcb.scrollIntoView({ block: 'nearest', behavior: M.reduit ? 'auto' : 'smooth' });
+    if (b) setTimeout(function () { try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }, M.reduit ? 0 : 320);
   }
   if (el.pcl) el.pcl.addEventListener('keydown', function (e) {   // les flèches passent d'une couleur à l'autre (boutons radio)
     var i = pkB.indexOf(document.activeElement); if (i < 0) return;
     var k = e.key, j = k === 'ArrowRight' || k === 'ArrowDown' ? i + 1 : k === 'ArrowLeft' || k === 'ArrowUp' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? pkB.length - 1 : null;
     if (j === null) return;
-    e.preventDefault(); j = (j + pkB.length) % pkB.length; choisitProchaine(pkB[j].getAttribute('data-c')); pkB[j].focus();
+    e.preventDefault(); j = (j + pkB.length) % pkB.length; choisitCouleur(pkB[j].getAttribute('data-c')); pkB[j].focus();
   });
 
   // ───────────── dessin : chaque trait se répète en symétrie, à l'encre et au crayon de couleur ─────────────
-  // Six outils : encre (un trait de plume qui s'affine aux deux bouts), crayon (un trait de crayon de couleur), forme (la
-  // boucle tracée, coloriée et cernée d'encre), ruban (une bande cernée d'encre), pétales (une guirlande de feuilles),
-  // points (des points qui diminuent par huit). Ce qui est posé cache ce qui est dessous ; le grain du papier reste visible.
-  // Toutes les copies d'un trait forment un seul chemin (deux avec l'effet miroir) : un remplissage par opération.
-  // Le trait en cours est dessiné par la même fonction que le trait fini : ce qu'on voit en traçant est ce qui reste.
+  // Six outils de trait : encre (un trait de plume qui s'affine aux deux bouts), crayon, forme (la boucle tracée, coloriée et
+  // cernée d'encre), ruban, pétales (une guirlande de feuilles), points (des points qui diminuent par huit). Et trois outils
+  // de plus : motifs, couronne, colorier (plus bas). Ce qui est posé cache ce qui est dessous ; le grain du papier reste visible.
+  // L'historique garde tout dans l'ordre (traits, motifs, couronnes, dessin à colorier, zones coloriées) : « Annuler » retire
+  // toujours le dernier geste.
   var traits = [], gardeEfface = null, enCours = null, couche = null, vif = null, vifSale = true, angD = 0, geste = 0, nTr = 0;
   var TAILLES = { encre: [2.4, 4.2, 6.6], crayon: [8, 13, 20], forme: [1.5, 2.2, 3.2], ruban: [9, 14, 21], petales: [12, 17, 24], points: [7, 11, 17] };
   var ADD = !!(window.DOMMatrix && Path2D.prototype.addPath), MATS = {}, REMPLIT = { gomme: 1, remplit: 1, plein: 1 };
@@ -1256,7 +1580,9 @@
     else { x.fillStyle = o.c === 'encre' ? rgba(P.encre, P.ea) : rgba(o.c, o.a == null ? 1 : o.a); x.fill(ch); }
   }
   function peintTrait(x, tr, u, k, P) {  // x est centré ; le trait est en unités du mandala
-    var mat = TAILLES[tr.mat] ? tr.mat : 'petales', iw = Math.max(0, C.traits.indexOf(tr.w)), d0 = TAILLES[mat][iw] * k / u, q = k / u;
+    if (tr.mat === 'motifs' || tr.mat === 'couronne') { peintPose(x, tr, u); return; }
+    if (!TAILLES[tr.mat]) return;        // le dessin à colorier et ses zones ne sont pas des traits (voir plus bas)
+    var mat = tr.mat, iw = Math.max(0, C.traits.indexOf(tr.w)), d0 = TAILLES[mat][iw] * k / u, q = k / u;
     if (!tr.geo || tr.geoN !== tr.p.length || tr.geoD !== d0) { tr.geo = geoTrait(tr, mat, d0, q); tr.geoN = tr.p.length; tr.geoD = d0; }
     var Z = Math.max(0.8, 2 * u / U / 1000) / u, base = hash('t' + tr.id), j, mi;
     x.save(); x.scale(u, u); x.lineJoin = 'round'; x.lineCap = 'round';
@@ -1282,9 +1608,9 @@
     if (!couche) return;
     var x = couche.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, couche.width, couche.height);
     traits.forEach(function (tr) { rendTrait(x, tr, couche.width); });
-    vifSale = true;
+    vifSale = true; gabSale = true;
   }
-  function refaitVif() {                 // le dessin et, par-dessus, le trait en cours
+  function refaitVif() {                 // le dessin et, par-dessus, le geste en cours
     if (!vif) vif = document.createElement('canvas');
     if (vif.width !== S) vif.width = vif.height = S;
     var x = vif.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, S, S);
@@ -1296,7 +1622,9 @@
     var u = S / 2 * U, k = Math.max(0.6, S / 800), P = papierDessin();
     x.drawImage(toileDeFond(S, null, reg.papier, unique, [], 'dessin', 0), 0, 0, S, S);
     x.save(); x.translate(S / 2, S / 2); x.rotate(angD);
-    if (avecReperes) {                     // les axes de symétrie, au crayon, à peine marqués
+    var gb = gabarit();                    // le dessin à colorier, sous tout le reste
+    if (gb) { var gw = gb.width * S / gb.S0; x.drawImage(gb, -gw / 2, -gw / 2, gw, gw); }
+    if (avecReperes && !gb) {              // les axes de symétrie, au crayon, à peine marqués
       var vide = !traits.length && !enCours;
       x.strokeStyle = rgba(P.guide, vide ? 0.36 : 0.14); x.lineWidth = k; x.setLineDash([2 * k, 7 * k]); x.beginPath(); x.arc(0, 0, u, 0, TAU);
       for (var i = 0; i < reg.sym; i++) { var a = i * TAU / reg.sym; x.moveTo(0, 0); x.lineTo(Math.cos(a) * u, Math.sin(a) * u); }
@@ -1310,16 +1638,21 @@
     var b = el.cv.getBoundingClientRect(), x = ((e.clientX - b.left) / b.width * 2 - 1) / U, y = ((e.clientY - b.top) / b.height * 2 - 1) / U;
     var c = Math.cos(-angD), s = Math.sin(-angD); return [x * c - y * s, x * s + y * c];
   }
+  function ajoute(tr) { traits.push(tr); gardeEfface = null; }
   el.cv.addEventListener('pointerdown', function (e) {
     if (reg.mode !== 'dessin' || e.button > 0) return;
     e.preventDefault(); try { el.cv.setPointerCapture(e.pointerId); } catch (er) {}
-    prochaineValide();
-    enCours = { id: ++nTr, p: [point(e)], s: reg.sym, m: reg.miroir, w: reg.trait, k: reg.prochaine, col: rgbCoul(reg.prochaine), mat: reg.mat };
-    geste = performance.now() / 1000; vifSale = true;
-    el.aide.hidden = true; demande();
+    pkValide(); geste = performance.now() / 1000;
+    var p = point(e), col = rgbCoul(reg.pk);
+    if (reg.mat === 'colorier') { colorieZone(p, e); return; }
+    if (reg.mat === 'motifs') enCours = { id: ++nTr, mat: 'motifs', motif: reg.motif, p: [p], s: reg.sym, m: reg.miroir, w: reg.trait, k: reg.pk, col: col };
+    else if (reg.mat === 'couronne') enCours = { id: ++nTr, mat: 'couronne', type: reg.couronne, p: [p], s: reg.sym, w: reg.trait, k: reg.pk, col: col };
+    else enCours = { id: ++nTr, p: [p], s: reg.sym, m: reg.miroir, w: reg.trait, k: reg.pk, col: col, mat: reg.mat };
+    vifSale = true; el.aide.hidden = true; demande();
   });
   el.cv.addEventListener('pointermove', function (e) {
     if (!enCours) return;
+    if (enCours.mat === 'motifs' || enCours.mat === 'couronne') { enCours.p = [point(e)]; vifSale = true; demande(); return; }   // le motif suit le doigt jusqu'au lâcher
     var lst = (e.getCoalescedEvents && e.getCoalescedEvents()) || []; if (!lst.length) lst = [e];
     for (var i = 0; i < lst.length; i++) {
       var q = point(lst[i]), l = enCours.p[enCours.p.length - 1];
@@ -1329,42 +1662,392 @@
   });
   function lache() {
     if (!enCours || !couche) { enCours = null; return; }
-    var tr = enCours; enCours = null; traits.push(tr); gardeEfface = null;
+    var tr = enCours; enCours = null; ajoute(tr);
     rendTrait(couche.getContext('2d'), tr, couche.width); vifSale = true;
-    geste = performance.now() / 1000; boutons(); avance(); demande();
+    geste = performance.now() / 1000; boutons(); demande();
   }
   el.cv.addEventListener('pointerup', lache); el.cv.addEventListener('pointercancel', lache);
-  function annule() { if (traits.length) traits.pop(); else if (gardeEfface) { traits = gardeEfface; gardeEfface = null; } refaitCouche(); boutons(); demande(); }
-  function efface() { if (!traits.length) return; gardeEfface = traits; traits = []; refaitCouche(); boutons(); M.bulle(M.t('efface_ok')); demande(); }
+  function annule() {
+    if (traits.length) traits.pop(); else if (gardeEfface) { traits = gardeEfface; gardeEfface = null; }
+    refaitCouche(); outilsUI(); boutons(); demande();
+  }
+  function efface() { if (!traits.length) return; gardeEfface = traits; traits = []; refaitCouche(); outilsUI(); boutons(); M.bulle(M.t('efface_ok')); demande(); }
   function boutons() {
     el.annuler.disabled = !traits.length && !gardeEfface; el.effacer.disabled = !traits.length;
-    el.aide.hidden = !(reg.mode === 'dessin' && !traits.length && !enCours);
+    var vide = !traits.length && !enCours;
+    el.aide.hidden = !(reg.mode === 'dessin' && vide && reg.mat !== 'colorier');
+    var a = (T.aides || {})[reg.mat === 'motifs' || reg.mat === 'couronne' ? reg.mat : 'trait']; if (a) ecrit(el.aide, a);
   }
 
+  // ───────────── motifs et couronnes : peints par le même crayon que les mandalas ─────────────
+  // Même fonction « colorie » que les mandalas de méditation et de transe : deux passages de crayon croisés, une deuxième
+  // nuance fondue depuis la base ou la pointe, un bord plus appuyé, un endroit plus clair, puis l'encre, les détails et les
+  // reflets. Sur le dessin, le crayon est déjà posé sur le grain du papier (aucun passage pixel par pixel à chaque toucher).
+  function tuileC(c, d) { return CR.tuile ? CR.tuile(c) : tuileCrayon(c, d); }
+  function crayonDessin(u) {             // le crayon du dessin : le papier choisi, et le crayon déjà posé sur son grain
+    var P = papierDessin(), gs = Math.max(0.8, u * 2 / U / 1000);
+    return { P: P, z: gs / u, px: gs / u, rt: alea(7), tuile: function (c) { return tuileGrain(c, P); } };
+  }
+  function teinteDe(c, t) { return t === 1 ? ombreDe(c) : t === 2 ? mix(c, BLANC, 0.3) : t === 3 ? mix(ombreDe(c), sombreDe(), 0.3) : c; }
+  function peintZone(L, z, c, rt, net) {   // une forme : ce qui est dessous s'efface, le crayon (si elle a sa couleur), l'encre, les détails
+    var o = z.o || {}, cache = o.cache == null ? 2 : o.cache, w = z.w || 1.8;
+    if (c && z.parts) {
+      if (cache) masque(L, z.ch, o.regle, cache === 2);
+      z.parts.forEach(function (q, i) { colorie(L, q.ch, { c: teinteDe(c, q.t), lw: o.lw == null ? 0.006 : o.lw, ang: (o.ang || 0.5) + i * 0.9, deborde: 0, rt: rt, lum: q.lum }); });
+    } else if (c) {
+      colorie(L, z.ch, { c: c, c2: o.c2 ? (o.c2 === 'f' ? ombreDe(c) : mix(c, BLANC, 0.38)) : null, a: o.a, b: o.b, vers: o.vers, lw: o.lw, ang: o.ang,
+                         lum: o.lum, regle: o.regle, cache: cache, deborde: net ? 0 : o.deborde, rt: rt });
+    } else if (cache) masque(L, z.ch, o.regle, cache === 2);
+    encre(L, z.ch, w);
+    (z.det || []).forEach(function (d) { encre(L, d, w * 0.55, 0.9); });
+    if (c) (z.pts || []).forEach(function (q) { gel(L, q[0], q[1], q[2], BLANCGEL, 0.85); });
+  }
+  function rotP(t, a) { var ca = Math.cos(a), sa = Math.sin(a); return t.map(function (q) { return [q[0] * ca - q[1] * sa, q[0] * sa + q[1] * ca]; }); }
+  function zoneFacette(r0, rm, dm, r1, a, w) {   // une pointe d'étoile à deux faces (claire, sombre) : une seule zone
+    var sx = rm * Math.cos(dm), sy = rm * Math.sin(dm), P = rotP([[r0, 0], [sx, sy], [r1, 0], [sx, -sy]], a || 0);
+    return { ch: pPoly(P), parts: [{ ch: pPoly([P[0], P[1], P[2]]), t: 2 }, { ch: pPoly([P[0], P[2], P[3]]), t: 1 }], o: { lw: 0.007, ang: 0.4 }, w: w || 1.9, det: [chemin([P[0], P[2]])] };
+  }
+  // les huit motifs, entre r0 et r1 le long de l'axe (la base vers le centre) ; wmax : la demi-largeur qui reste libre
+  function zonesMotif(nom, r0, r1, wmax) {
+    var L = r1 - r0, w, i, Z = [];
+    if (nom === 'lotus') {
+      w = Math.min(L * 0.38, wmax);
+      Z.push({ ch: pLotus(r0, r1, w, 0.9), o: { c2: 'f', a: r0, b: r1, vers: 'base', lw: 0.012, ang: 0.6, lum: [r0 + L * 0.42, -w * 0.35, w * 0.6] }, w: 2,
+               det: [pLotus(r0 + L * 0.14, r1 - L * 0.12, w * 0.46, 0.9), chemin([[r0 + L * 0.24, 0], [r1 - L * 0.3, 0]])], pts: [[r1 - L * 0.1, 0, Math.max(0.004, w * 0.1)]] });
+    } else if (nom === 'goutte') {
+      w = Math.min(L * 0.34, wmax);
+      Z.push({ ch: pGoutte(r0, r1, w), o: { c2: 'c', a: r0, b: r1, vers: 'pointe', lw: 0.012, ang: 0.8, lum: [r0 + w * 0.85, -w * 0.3, w * 0.75] }, w: 2,
+               det: [pGoutte(r0 + L * 0.13, r1 - L * 0.15, w * 0.5)], pts: [[r0 + w * 0.7, -w * 0.32, Math.max(0.004, w * 0.16)]] });
+    } else if (nom === 'feuille') {
+      w = Math.min(L * 0.3, wmax);
+      var fe = new Path2D(), nv = new Path2D(); feuilleP(fe, r0, 0, 0, L, w);
+      nv.moveTo(r0 + L * 0.05, 0); nv.lineTo(r1 - L * 0.1, 0);
+      for (i = 0; i < 3; i++) { var xn = r0 + L * (0.22 + 0.19 * i); nv.moveTo(xn, 0); nv.lineTo(xn + L * 0.13, w * 0.62); nv.moveTo(xn, 0); nv.lineTo(xn + L * 0.13, -w * 0.62); }
+      Z.push({ ch: fe, o: { c2: 'f', a: r0, b: r1, vers: 'base', lw: 0.01, ang: 0.5, lum: [r0 + L * 0.5, -w * 0.4, w * 0.6] }, w: 1.9, det: [nv] });
+    } else if (nom === 'pointe') {
+      w = Math.min(L * 0.3, wmax);
+      Z.push(zoneFacette(r0, r0 + L * 0.38, Math.atan2(w, r0 + L * 0.38), r1, 0, 1.9));
+      Z[0].pts = [[r0 + L * 0.42, w * 0.3, Math.max(0.004, w * 0.12)]];
+    } else if (nom === 'anneau') {
+      var R = Math.min(L / 2, wmax * 1.2), bw = R * 0.4, m = r0 + L / 2, an = new Path2D(), mi = new Path2D();
+      an.arc(m, 0, R, 0, TAU); an.moveTo(m + R - bw, 0); an.arc(m, 0, R - bw, 0, TAU, true);
+      mi.arc(m, 0, R - bw / 2, 0, TAU);
+      Z.push({ ch: an, o: { regle: 'evenodd', lw: 0.006, ang: 0.7, lum: [m - R * 0.55, -R * 0.55, bw * 0.9] }, w: 1.8, det: [mi], pts: [[m - R * 0.6, -R * 0.6, bw * 0.18]] });
+      var cq = new Path2D(); cq.arc(m, 0, Math.max(0.006, (R - bw) * 0.42), 0, TAU);
+      Z.push({ ch: cq, o: { lw: 0.004, ang: 1.2, cache: 1 }, w: 1.3, pts: [[m - R * 0.12, -R * 0.12, Math.max(0.003, R * 0.08)]] });
+    } else if (nom === 'rayon') {
+      w = Math.min(L * 0.17, wmax);
+      Z.push({ ch: pRayon(r0, r1, w), o: { c2: 'c', a: r0, b: r1, vers: 'pointe', lw: 0.008, ang: 0.3, lum: [r0 + L * 0.22, 0, w * 0.9] }, w: 1.8,
+               det: [chemin([[r0 + L * 0.08, 0], [r1 - L * 0.16, 0]])] });
+      var bo = new Path2D(); bo.arc(r1 + L * 0.06, 0, Math.max(0.006, w * 0.42), 0, TAU);
+      Z.push({ ch: bo, o: { lw: 0.004, ang: 0.6 }, w: 1.4, pts: [[r1 + L * 0.06 - w * 0.13, -w * 0.13, Math.max(0.003, w * 0.13)]] });
+    } else if (nom === 'vague') {
+      w = Math.min(L * 0.32, wmax);
+      var cb = Math.min(1.2, 0.7 * L / Math.max(0.12, r0 + L / 2));
+      Z.push({ ch: pVirgule(r0, r1, w, cb), o: { lw: 0.011, ang: 0.6, lum: [r0 + L * 0.15, 0, w * 0.8] }, w: 2,
+               det: [pVirgule(r0 + L * 0.06, r0 + L * 0.7, w * 0.42, cb * 0.62)], pts: [[r0 + L * 0.13, -w * 0.3, Math.max(0.004, w * 0.16)]] });
+    } else {                             // cristal : un prisme taillé, quatre faces
+      w = Math.min(L * 0.26, wmax);
+      var E0 = [r0, 0], E1 = [r0 + L * 0.26, w], E2 = [r1 - L * 0.22, w * 0.9], E3 = [r1, 0], E4 = [r1 - L * 0.22, -w * 0.9], E5 = [r0 + L * 0.26, -w], Mx = [r0 + L * 0.44, 0];
+      Z.push({ ch: pPoly([E0, E1, E2, E3, E4, E5]), parts: [{ ch: pPoly([E0, E1, Mx]), t: 2, lum: [r0 + L * 0.25, w * 0.4, w * 0.5] }, { ch: pPoly([E1, E2, E3, Mx]), t: 0 },
+               { ch: pPoly([E0, Mx, E5]), t: 1 }, { ch: pPoly([Mx, E3, E4, E5]), t: 3 }], o: { lw: 0.006, ang: 0.3 }, w: 2,
+               det: [chemin([E1, Mx, E5]), chemin([E0, Mx, E3])], pts: [[r0 + L * 0.3, w * 0.42, Math.max(0.004, w * 0.13)]] });
+    }
+    return Z;
+  }
+  var TRF = { fin: 0.78, moyen: 1, large: 1.3 };
+  function peintPose(x, tr, u) {         // un motif posé en symétrie, ou toute une couronne ; x est centré, en pixels
+    var sv = CR, Lp = { c: x, t: x }, p = tr.p[tr.p.length - 1], rho = Math.hypot(p[0], p[1]), th = Math.atan2(p[1], p[0]), f = TRF[tr.w] || 1, i, n;
+    CR = crayonDessin(u);
+    x.save(); x.scale(u, u); x.lineJoin = 'round'; x.lineCap = 'round';
+    if (tr.mat === 'motifs') {           // la taille suit la distance au centre (et le réglage Trait) ; pointé vers le bord
+      var Lm = Math.min(0.32, 0.08 + 0.17 * rho) * f, r0 = Math.max(0.025, Math.min(rho - Lm / 2, 1 - Lm)), r1 = r0 + Lm;
+      var wmax = Math.max(0.016, (r0 + Lm * 0.45) * Math.sin(Math.PI / tr.s) * 0.98), Z = zonesMotif(tr.motif, r0, r1, wmax), mm = tr.m ? 2 : 1;
+      for (i = 0; i < tr.s * mm; i++) {
+        x.save(); x.rotate(Math.floor(i / mm) * TAU / tr.s); if (i % mm) x.scale(1, -1); x.rotate(th);
+        var rt = alea(hash('m' + tr.id + '.' + i));
+        Z.forEach(function (z, zi) { peintZone(Lp, z, zi ? mix(tr.col, BLANC, 0.3) : tr.col, rt); });   // la petite pièce d'un motif : un ton plus clair
+        x.restore();
+      }
+    } else {                             // une couronne au rayon touché : perles, pétales ou anneaux entrelacés
+      var R = Math.max(0.07, Math.min(rho, 0.965)), c = tr.col, cl = mix(c, BLANC, 0.3);
+      if (tr.type === 'perles') {
+        var rb = Math.min(0.045, 0.016 + 0.024 * R) * f; n = Math.max(6, Math.round(TAU * R / (rb * 2.7)));
+        rb = Math.min(rb, R * Math.sin(Math.PI / n) * 0.9);
+        var tout = new Path2D(), pts = [];
+        for (i = 0; i < n; i++) { var a = th + i * TAU / n, px = R * Math.cos(a), py = R * Math.sin(a); tout.moveTo(px + rb, py); tout.arc(px, py, rb, 0, TAU); pts.push([px, py]); }
+        colorie(Lp, tout, { c: c, lw: rb * 0.3, ang: 0.6, cache: 2, deborde: 0, rt: alea(hash('c' + tr.id)) });
+        encre(Lp, tout, 1.5);
+        pts.forEach(function (q) { gel(Lp, q[0] - rb * 0.32, q[1] - rb * 0.32, rb * 0.3, BLANCGEL, 0.85); });
+      } else if (tr.type === 'petales') {
+        var Lq = Math.min(0.2, 0.07 + 0.1 * R) * f; n = tr.s * Math.max(1, Math.round(TAU * R / (Lq * 0.85) / tr.s));
+        var wq = Math.min(Lq * 0.4, R * Math.sin(Math.PI / n) * 1.05), q0 = Math.max(0.02, Math.min(R - Lq / 2, 1 - Lq)), Zq = zonesMotif('lotus', q0, q0 + Lq, wq);
+        for (i = 0; i < n; i++) {
+          x.save(); x.rotate(th + i * TAU / n); var rq = alea(hash('c' + tr.id + '.' + i));
+          Zq.forEach(function (z) { peintZone(Lp, z, i % 2 ? cl : c, rq); }); x.restore();
+        }
+      } else {
+        var w3 = Math.min(0.032, 0.012 + 0.018 * R) * f; n = Math.max(5, Math.round(TAU * R / (0.12 * f)));
+        var ro = R * Math.sin(Math.PI / n) / 0.78, rb3 = [];
+        for (i = 0; i < n; i++) { var b3 = th + i * TAU / n; rb3.push({ p: cerclePts(R * Math.cos(b3), R * Math.sin(b3), ro, 90), c: i % 2 ? cl : c }); }
+        tisse(Lp, rb3, w3, alea(hash('c' + tr.id)));
+      }
+    }
+    x.restore(); CR = sv;
+  }
+
+  // ───────────── colorier : le dessin à l'encre d'un des huit mandalas, zone par zone ─────────────
+  // Chaque dessin à colorier reprend les formes de son mandala (méditation ou transe), en plus grand : chaque zone se
+  // touche du doigt sur un téléphone. Toucher une zone la colorie au crayon, dans la couleur choisie ; en symétrie, toutes
+  // les zones pareilles du même rang se colorient ensemble. Le rendu passe par le même chemin que les mandalas animés
+  // (deux couches, encre et crayon, puis le grain du papier) : une fois colorié, il leur ressemble trait pour trait.
+  // L'état (quel dessin, quelles zones de quelle couleur) est rejoué depuis l'historique : « Annuler » défait pas à pas.
+  // Tant que rien n'est colorié, le dessin choisi s'affiche seulement (aperçu) ; la première zone touchée le pose.
+  var gabCv = null, gabCle = '', gabSale = true, GEO = {}, ETAT = { fam: null, rempli: {} }, CTX = null, GABMAX = 1400;
+  function etatGab() {
+    var e = { fam: null, rempli: {} };
+    traits.forEach(function (a) {
+      if (a.mat === 'gabarit') { e.fam = a.fam; e.rempli = {}; }
+      else if (a.mat === 'remplir') {
+        if (a.fam) { e.fam = a.fam; e.rempli = {}; }            // la première zone coloriée pose aussi le dessin
+        if (e.fam) a.cles.forEach(function (c) { e.rempli[c] = a.k; });
+      }
+    });
+    return e;
+  }
+  function famGab() { return ETAT.fam || (reg.mode === 'dessin' && reg.mat === 'colorier' ? reg.gab : null); }
+  function gabarit() {                   // le dessin à colorier, peint à la taille de l'écran (refait seulement s'il a changé)
+    if (gabSale) {
+      ETAT = etatGab(); gabSale = false;
+      var fam = famGab(), S2 = Math.min(S, GABMAX);
+      if (!fam || !S) { gabCv = null; gabCle = ''; }
+      else {
+        var r = ETAT.fam ? ETAT.rempli : {}, cle = fam + '|' + S2 + '|' + reg.papier + '|' + JSON.stringify(r);
+        if (cle !== gabCle) { gabCv = rendGabarit(fam, r, S2, false); gabCle = cle; }
+      }
+    }
+    return gabCv;
+  }
+  function rendGabarit(fam, rempli, S2, unique) {
+    var u = S2 / 2 * U, k = Math.max(0.6, S2 / 800), gs = Math.max(0.8, S2 / 1000), G = geoGab(fam), sv = CR;
+    CR = { P: papierDessin(), z: gs / u, px: gs / u, rt: alea(hash(fam)) };
+    var L = deuxCouches(1.02, u, k);
+    G.elems.forEach(function (it, e) {
+      if (it.rb) { tisseG(L, it, e, rempli, fam); return; }
+      for (var j = 0; j < it.n; j++) tourne(L, it.dec + j * TAU / it.n, function () {
+        it.z.forEach(function (z, zi) { var key = e + '.' + zi + '.' + j, kc = rempli[key]; peintZone(L, z, kc ? rgbCoul(kc) : null, alea(hash(fam + key)), true); });
+      });
+    });
+    (G.cercles || []).forEach(function (q) { encre(L, cercleP(q[0]), q[1] || 1.4); });
+    (G.points || []).forEach(function (q) { gel(L, q[0], q[1], q[2], CR.P.encre, 0.85); });
+    finitCrayon(L, gs);
+    var cv = L.cv; cv.S0 = S2; CR = sv;
+    return cv;
+  }
+  function prepareTisse(it, e, fam) {    // les croisements d'un tissage, calculés une fois (en unités)
+    var rb = it.rb, w = it.w;
+    it.X = croise(rb); alterne(rb, it.X);
+    rb.forEach(function (q, i) { q.b = bande(q.p, w); q.sd = hash(fam + '.' + e + '.' + i); q.ang = (i * 0.618 % 1) * Math.PI; });
+    it.X.forEach(function (x) { x.R = w / (2 * Math.sin(Math.max(0.35, x.al) / 2)) + 0.3 * w; });
+  }
+  function tisseG(L, it, e, rempli) {    // un tissage à colorier : chaque ruban est une zone ; dessus, dessous, comme les entrelacs
+    var rb = it.rb;
+    var peint = function (q, cache) {
+      var k = rempli[e + '.' + q.g + '.' + q.j], c = k ? rgbCoul(k) : null;
+      if (c) colorie(L, q.b.ch, { c: c, regle: 'evenodd', lw: 0.006, ang: q.ang, cache: cache ? 2 : 0, rt: alea(q.sd), deborde: 0 });
+      else if (cache) masque(L, q.b.ch, 'evenodd', true);
+      encre(L, q.b.ch, 1.8); encre(L, q.b.mi, 0.7, 0.5);
+    };
+    rb.forEach(function (q) { peint(q, true); });
+    it.X.forEach(function (x) {
+      var o = rb[x.dessus], autre = x.dessus === x.a ? x.b : x.a;
+      if (x.dessus > autre) return;                       // dessiné après l'autre : il est déjà dessus
+      var d = new Path2D(); d.arc(x.x, x.y, x.R, 0, TAU);
+      L.c.save(); L.t.save(); L.c.clip(d); L.t.clip(d);
+      gomme(L.c, o.b.ch, 0); gomme(L.t, o.b.ch, 1.8 * CR.px);
+      peint(o, false);
+      L.c.restore(); L.t.restore();
+    });
+  }
+  function dans(ch, x, y, regle) { if (!CTX) CTX = toile0(4).getContext('2d'); return CTX.isPointInPath(ch, x, y, regle || 'nonzero'); }
+  function zoneEn(fam, p) {              // la zone sous le doigt : celle de devant d'abord
+    var G = geoGab(fam), rho = Math.hypot(p[0], p[1]), th = Math.atan2(p[1], p[0]), e, zi, j, i;
+    if (rho > 1.03) return null;
+    for (e = G.elems.length - 1; e >= 0; e--) {
+      var it = G.elems[e];
+      if (it.rb) {
+        for (i = 0; i < it.X.length; i++) { var x = it.X[i]; if (Math.hypot(p[0] - x.x, p[1] - x.y) < x.R && dans(it.rb[x.dessus].b.ch, p[0], p[1], 'evenodd')) return { e: e, q: it.rb[x.dessus] }; }
+        for (i = it.rb.length - 1; i >= 0; i--) if (dans(it.rb[i].b.ch, p[0], p[1], 'evenodd')) return { e: e, q: it.rb[i] };
+        continue;
+      }
+      for (zi = it.z.length - 1; zi >= 0; zi--) for (j = 0; j < it.n; j++) {
+        var a = th - (it.dec + j * TAU / it.n);
+        if (dans(it.z[zi].ch, rho * Math.cos(a), rho * Math.sin(a), it.z[zi].o && it.z[zi].o.regle)) return { e: e, zi: zi, j: j, n: it.n };
+      }
+    }
+    return null;
+  }
+  function zoneProche(fam, p, tol) {     // un peu de tolérance autour du doigt (un toucher sur un trait d'encre compte)
+    var z = zoneEn(fam, p); if (z) return z;
+    for (var s = 1; s <= 2; s++) for (var i = 0; i < 8; i++) {
+      var a = i * TAU / 8; z = zoneEn(fam, [p[0] + Math.cos(a) * tol * s / 2, p[1] + Math.sin(a) * tol * s / 2]); if (z) return z;
+    }
+    return null;
+  }
+  function placeGab(fam) {               // un autre dessin à colorier remplace celui qui est posé (un geste de l'historique)
+    if (etatGab().fam === fam) return false;
+    ajoute({ id: ++nTr, mat: 'gabarit', fam: fam }); gabSale = true; boutons(); demande();
+    return true;
+  }
+  function colorieZone(p) {
+    var e = etatGab(), fam = e.fam || reg.gab, b = el.cv.getBoundingClientRect(), tol = 12 / Math.max(40, b.width / 2 * U), z = zoneProche(fam, p, tol), cles = [], G = geoGab(fam);
+    if (!z) return;
+    if (z.q) G.elems[z.e].rb.forEach(function (q) { if (q.g === z.q.g && (reg.csym || q.j === z.q.j)) cles.push(z.e + '.' + q.g + '.' + q.j); });
+    else if (reg.csym) for (var j = 0; j < z.n; j++) cles.push(z.e + '.' + z.zi + '.' + j);
+    else cles.push(z.e + '.' + z.zi + '.' + z.j);
+    if (e.fam && cles.every(function (c) { return e.rempli[c] === reg.pk; })) return;
+    ajoute({ id: ++nTr, mat: 'remplir', fam: e.fam ? null : fam, cles: cles, k: reg.pk }); gabSale = true; boutons(); demande();
+  }
+
+  // ── les huit dessins à colorier (en unités : le cercle a un rayon de 1) ──
+  function zn(ch, o, w, det, pts) { return { ch: ch, o: o || {}, w: w, det: det, pts: pts }; }
+  function geoGab(fam) {
+    if (GEO[fam]) return GEO[fam];
+    var G = (GABS_GEO[fam] || GABS_GEO.lotus)();
+    G.elems.forEach(function (it, e) { if (it.rb) prepareTisse(it, e, fam); });
+    return (GEO[fam] = G);
+  }
+  var GABS_GEO = {
+    lotus: function () {
+      var w1 = largeur(0.21, 8, 0.98), w3 = largeur(0.45, 12, 0.6), w5 = largeur(0.74, 8, 0.86), w7 = largeur(0.935, 16, 0.86);
+      return { elems: [
+        { n: 8, dec: TAU / 16, z: [zn(pLotus(0.09, 0.335, w1 * 0.9, 0.9), { c2: 'f', a: 0.09, b: 0.335, vers: 'base', lw: 0.012, ang: 0.5 }, 1.9, [pLotus(0.13, 0.3, w1 * 0.4, 0.9)])] },
+        { n: 8, dec: 0, z: [zn(pRond(0.085, 0.3, w1), { c2: 'f', a: 0.085, b: 0.3, vers: 'base', lw: 0.013, ang: 0.6, lum: [0.2, -w1 * 0.3, w1 * 0.5] }, 2.1, [pRond(0.115, 0.262, w1 * 0.42)], [[0.272, 0, 0.007]])] },
+        { n: 1, dec: 0, z: [zn(cercleP(0.1), { c2: 'f', a: 0, b: 0.1, vers: 'base', lw: 0.01, ang: 0.3, lum: [-0.03, -0.035, 0.05] }, 2.2, [cercleP(0.05)], [[-0.022, -0.026, 0.009]])] },
+        { n: 12, dec: 0, z: [zn(pGoutte(0.35, 0.56, w3), { c2: 'c', a: 0.35, b: 0.56, vers: 'pointe', lw: 0.012, ang: 0.8, lum: [0.39, -w3 * 0.3, w3 * 0.7] }, 2, [pGoutte(0.38, 0.52, w3 * 0.5)], [[0.387, -w3 * 0.32, 0.008]])] },
+        { n: 8, dec: TAU / 16, z: [zn(pLotus(0.6, 0.875, w5, 0.95), { c2: 'c', a: 0.6, b: 0.875, vers: 'pointe', lw: 0.014, ang: 0.5 }, 2, [pLotus(0.635, 0.84, w5 * 0.55, 0.95)])] },
+        { n: 8, dec: 0, z: [
+          zn(pLotus(0.6, 0.855, w5 * 0.92, 0.92), { c2: 'f', a: 0.6, b: 0.855, vers: 'base', lw: 0.016, ang: 0.65, lum: [0.7, -w5 * 0.4, w5 * 0.6] }, 2.3),
+          zn(pLotus(0.655, 0.815, w5 * 0.44, 0.92), { lw: 0.008, ang: 1.1, cache: 1 }, 1.3, [chemin([[0.68, 0], [0.785, 0]])], [[0.8, 0, 0.006]])] },
+        { n: 16, dec: TAU / 32, z: [zn(pLotus(0.872, 0.995, w7, 0.85), { c2: 'c', a: 0.872, b: 0.995, vers: 'pointe', lw: 0.009, ang: 0.7 }, 1.9, [chemin([[0.89, 0], [0.96, 0]])])] }
+      ], cercles: [[0.573, 1.6], [0.59, 1.1]], points: cercleDe(0.5815, 56).map(function (q) { return [q[0], q[1], 0.0042]; }) };
+    },
+    etoile: function () {
+      var hw = largeur(0.5, 8, 0.9), P = [[0.4, 0], [0.5, hw], [0.6, 0], [0.5, -hw]];
+      return { elems: [
+        { n: 8, dec: TAU / 16, z: [zoneFacette(0.09, 0.16, Math.PI / 8 * 0.6, 0.3, 0, 1.7)] },
+        { n: 8, dec: 0, z: [zoneFacette(0.07, 0.165, Math.PI / 8 * 0.62, 0.37, 0, 2)] },
+        { n: 1, dec: 0, z: [zn(polyReg(8, 0.105, Math.PI / 8), { c2: 'f', a: 0, b: 0.1, vers: 'base', lw: 0.009, ang: 0.3, lum: [-0.03, -0.03, 0.05] }, 2, [cercleP(0.055)], [[-0.022, -0.026, 0.009]])] },
+        { n: 8, dec: TAU / 16, z: [zoneFacette(0.44, 0.5, Math.PI / 8 * 0.5, 0.585, 0, 1.6)] },
+        { n: 8, dec: 0, z: [{ ch: pPoly(P), parts: [{ ch: pPoly([P[0], P[1], [0.5, 0]]), t: 2, lum: [0.46, hw * 0.35, 0.05] }, { ch: pPoly([[0.5, 0], P[1], P[2]]), t: 1 },
+                                                    { ch: pPoly([[0.5, 0], P[2], P[3]]), t: 0 }, { ch: pPoly([P[0], [0.5, 0], P[3]]), t: 1 }],
+                              o: { lw: 0.006, ang: 0.3 }, w: 2, det: [chemin([P[0], P[2]]), chemin([P[1], P[3]])], pts: [[0.5, 0, 0.008]] }] },
+        { n: 8, dec: 0, z: [zoneFacette(0.62, 0.71, Math.PI / 8 * 0.78, 0.86, Math.PI / 8, 2), zoneFacette(0.62, 0.7, Math.PI / 8 * 0.6, 0.78, 0, 1.8)] },
+        { n: 16, dec: 0, z: [zn(pFlamme(0.885, 0.995, largeur(0.94, 16, 0.95), 1), { c2: 'f', a: 0.885, b: 0.995, vers: 'base', lw: 0.007, ang: 0.5 }, 1.6)] }
+      ], cercles: [[0.385, 1.6], [0.61, 1.6], [0.875, 1.7]] };
+    },
+    entrelacs: function () {
+      var rb1 = [], rb3 = [], i, g1 = anneauxEnRond(0.2, 6, 0.75, 0.07, 0.37);
+      for (i = 0; i < 6; i++) { var a = i * TAU / 6; rb1.push({ p: cerclePts(g1.R * Math.cos(a), g1.R * Math.sin(a), g1.ro, 120), g: 0, j: i }); }
+      var rb2 = [0, 1].map(function (j) { return { p: ondePts(0.47, 0.055, 6, j * Math.PI, 360), g: j, j: 0 }; });
+      rb3.push({ p: cerclePts(0, 0, 0.62, 300), g: 0, j: 0 }, { p: cerclePts(0, 0, 0.79, 360), g: 1, j: 0 });
+      for (i = 0; i < 8; i++) { var b = (i + 0.5) * TAU / 8; rb3.push({ p: ellipsePts(0.705 * Math.cos(b), 0.705 * Math.sin(b), 0.14, 0.085, b, 110), g: 2, j: i }); }
+      var rb4 = [0, 1].map(function (j) { return { p: ondePts(0.905, 0.045, 12, j * Math.PI, 480), g: j, j: 0 }; });
+      return { elems: [
+        { n: 1, dec: 0, z: [zn(cercleP(0.09), { c2: 'f', a: 0, b: 0.09, vers: 'base', lw: 0.01, ang: 0.4, lum: [-0.025, -0.03, 0.045] }, 2.1, [cercleP(0.045)], [[-0.02, -0.024, 0.008]])] },
+        { rb: rb1, w: 0.068 }, { rb: rb2, w: 0.075 }, { rb: rb3, w: 0.07 }, { rb: rb4, w: 0.062 }
+      ] };
+    },
+    soleil: function () {
+      var wr = largeur(0.36, 12, 0.62), A = [[0.36, wr], [0.62, 0], [0.36, -wr]], B = rotP([[0.36, wr * 0.82], [0.52, 0], [0.36, -wr * 0.82]], Math.PI / 12), wt = 0.885 * Math.sin(Math.PI / 16);
+      var lame = pLame(0.63, 0.865, largeur(0.74, 8, 1.0), 0.62);
+      return { elems: [
+        { n: 8, dec: 0, z: [zn(pFlamme(0.085, 0.335, largeur(0.2, 8, 0.95), 1), { c2: 'c', a: 0.085, b: 0.335, vers: 'pointe', lw: 0.01, ang: 0.6 }, 2, [pFlamme(0.115, 0.29, largeur(0.2, 8, 0.4), 1)])] },
+        { n: 1, dec: 0, z: [zn(cercleP(0.11), { c2: 'f', a: 0, b: 0.11, vers: 'base', lw: 0.01, ang: 0.4, lum: [-0.03, -0.035, 0.05] }, 2.2, [spiraleP(0, 0, 0.075, 2.4, 1)], [[-0.03, -0.034, 0.009]])] },
+        { n: 12, dec: 0, z: [zn(pPoly(A), { c2: 'c', a: 0.36, b: 0.62, vers: 'pointe', lw: 0.008, ang: 0.3, lum: [0.42, 0, wr * 0.8] }, 1.9, [chemin([[0.38, 0], [0.57, 0]])]),
+                             zn(pPoly(B), { c2: 'c', a: 0.36, b: 0.52, vers: 'pointe', lw: 0.008, ang: 0.4 }, 1.7)] },
+        { n: 8, dec: 0, z: [zn(lame.ch, { c2: 'f', a: 0.63, b: 0.865, vers: 'base', lw: 0.012, ang: 0.7, lum: [0.69, 0, 0.05] }, 2.1, [lame.mi])] },
+        { n: 16, dec: TAU / 32, z: [zn(pPoly([[0.885, -wt], [0.995, 0], [0.885, wt]]), { c2: 'c', a: 0.885, b: 0.995, vers: 'pointe', lw: 0.007, ang: 0.6, lum: [0.92, 0, 0.04] }, 1.9,
+                                     [pPoly([[0.9, -wt * 0.45], [0.96, 0], [0.9, wt * 0.45]])])] }
+      ], cercles: [[0.345, 1.6], [0.62, 1.6], [0.875, 1.7]] };
+    },
+    spirale: function () {
+      var b1 = bandeSp(4, 0, 0.078, 0.31, 0.85, 1), b2 = bandeSp(8, 0, 0.33, 0.56, 0.3, 1), b3 = bandeSp(12, 0, 0.58, 0.8, 0.2, 1), vo = new Path2D(); vo.arc(0.9, 0, 0.074, 0, TAU);
+      return { elems: [
+        { n: 4, dec: 0, z: [zn(b1.ch, { lw: 0.012, ang: 0.5 }, 2)] },
+        { n: 1, dec: 0, z: [zn(cercleP(0.078), { c2: 'f', a: 0, b: 0.078, vers: 'base', lw: 0.01, ang: 0.3, lum: [-0.022, -0.026, 0.04] }, 2.2, [spiraleP(0, 0, 0.055, 2.2, 1)], [[-0.02, -0.024, 0.008]])] },
+        { n: 8, dec: 0, z: [zn(b2.ch, { lw: 0.01, ang: 1.1 }, 1.9)] },
+        { n: 12, dec: 0, z: [zn(b3.ch, { lw: 0.009, ang: 0.6 }, 1.9, [chemin(b3.mi.slice(3, b3.mi.length - 3))])] },
+        { n: 12, dec: 0, z: [zn(vo, { lw: 0.008, ang: 0.5, lum: [0.875, -0.022, 0.045] }, 1.9, [spiraleP(0.9, 0, 0.06, 2.1, 1)], [[0.876, -0.024, 0.008]])] }
+      ], cercles: [[0.32, 1.6], [0.57, 1.6], [0.81, 1.6]] };
+    },
+    tourbillon: function () {
+      var f2 = pFaucille(0.36, 0.62, largeur(0.49, 12, 1.0), 1.0);
+      return { elems: [
+        { n: 1, dec: 0, z: [zn(cercleP(0.1), { c2: 'f', a: 0, b: 0.1, vers: 'base', lw: 0.01, ang: 0.4, lum: [-0.028, -0.032, 0.05] }, 2.2, [cercleP(0.05)], [[-0.024, -0.028, 0.009]])] },
+        { n: 8, dec: 0, z: [zn(pVirgule(0.1, 0.345, largeur(0.22, 8, 0.85), 1.0), { lw: 0.011, ang: 0.5, lum: [0.15, 0, 0.05] }, 2, [pVirgule(0.12, 0.29, largeur(0.22, 8, 0.36), 0.9)], [[0.14, -0.02, 0.008]])] },
+        { n: 12, dec: 0, z: [zn(f2.ch, { lw: 0.012, ang: 0.4, lum: [0.47, 0, 0.05] }, 2, [f2.mi])] },
+        { n: 16, dec: 0, z: [zn(pVirgule(0.64, 0.845, largeur(0.7, 16, 0.7), 0.8), { lw: 0.01, ang: 0.6, lum: [0.68, 0, 0.04] }, 1.9, null, [[0.675, -0.02, 0.007]])] },
+        { n: 24, dec: 0, z: [zn(pVirgule(0.862, 0.995, largeur(0.9, 24, 0.72), 0.6), { lw: 0.008, ang: 0.6 }, 1.7, null, [[0.89, -0.016, 0.006]])] }
+      ], cercles: [[0.352, 1.5], [0.632, 1.5], [0.855, 1.6]] };
+    },
+    ondes: function () {
+      var cs = [onde(0.1, 0), onde(0.205, 0.02, 6, 0), onde(0.325, 0.022, 6, Math.PI / 2), onde(0.45, 0.025, 8, 0), onde(0.575, 0.025, 8, Math.PI), onde(0.7, 0.03, 8, 0), onde(0.8, 0.022, 16, 0), onde(0.875, 0)];
+      var el0 = [{ n: 1, dec: 0, z: [zn(cercleP(0.1), { c2: 'f', a: 0, b: 0.1, vers: 'base', lw: 0.01, ang: 0.4, lum: [-0.028, -0.032, 0.05] }, 2.2, [cercleP(0.05)], [[-0.024, -0.028, 0.009]])] }];
+      for (var j = 0; j < cs.length - 1; j++) el0.push({ n: 1, dec: 0, z: [zn(entreOndes(cs[j], cs[j + 1]), { regle: 'evenodd', lw: 0.007, ang: 0.3 + j * 0.9, cache: 1 }, 1.6)] });
+      el0.push({ n: 16, dec: TAU / 32, z: [zn(pDemi(0.875, 0.112), { c2: 'f', a: 0.875, b: 0.987, vers: 'base', lw: 0.007, ang: 0.4, lum: [0.92, 0, 0.04] }, 1.8, [pDemi(0.875, 0.055)], [[0.93, -0.03, 0.007]])] });
+      return { elems: el0 };
+    },
+    cristal: function () {
+      var n0 = 6, dm = Math.PI / n0, rt = 0.12, rs = 0.232, rg = 0.34;
+      var V = polP(rt, 0), Vj = polP(rt, 2 * dm), Si = polP(rs, dm), Sm = polP(rs, -dm), Gi = polP(rg, 0), Gh = polP(rg, dm), Gj = polP(rg, 2 * dm);
+      var mos = [], rr = [0.36, 0.48, 0.6], n1 = 12, i, j, s;
+      for (j = 0; j < 2; j++) for (i = 0; i < 2; i++) {
+        var a0 = i * TAU / n1, a1 = (i + 1) * TAU / n1, A = polP(rr[j], a0), B = polP(rr[j], a1), Cq = polP(rr[j + 1], a1), D = polP(rr[j + 1], a0), m = (i + j) % 2;
+        var tt = m ? [[A, B, Cq], [A, Cq, D]] : [[A, B, D], [B, Cq, D]];
+        for (s = 0; s < 2; s++) mos.push({ ch: pPoly(tt[s]), parts: [{ ch: pPoly(tt[s]), t: s ? 1 : 2 }], o: { lw: 0.005, ang: s ? 1.3 : 0.4, cache: 1 }, w: 1.5 });
+      }
+      var w2 = largeur(0.74, 8, 0.6), E = [[0.62, 0], [0.68, w2], [0.8, w2 * 0.9], [0.88, 0], [0.8, -w2 * 0.9], [0.68, -w2]], Mx = [0.725, 0];
+      return { elems: [
+        { n: n0, dec: 0, z: [
+          { ch: pPoly([V, Sm, Gi, Si]), parts: [{ ch: pPoly([V, Gi, Si]), t: 2, lum: [0.2, 0.05, 0.04] }, { ch: pPoly([V, Sm, Gi]), t: 1 }], o: { lw: 0.006, ang: 0.4 }, w: 1.6, det: [chemin([V, Gi])] },
+          { ch: pPoly([Si, Gi, Gh]), parts: [{ ch: pPoly([Si, Gi, Gh]), t: 1 }], o: { lw: 0.005, ang: 1.1 }, w: 1.4 },
+          { ch: pPoly([Si, Gh, Gj]), parts: [{ ch: pPoly([Si, Gh, Gj]), t: 2 }], o: { lw: 0.005, ang: 0.2 }, w: 1.4 },
+          { ch: pPoly([V, Vj, Si]), parts: [{ ch: pPoly([V, Vj, Si]), t: 0 }], o: { lw: 0.005, ang: 0.8, cache: 1 }, w: 1.6 }] },
+        { n: 1, dec: 0, z: [zn(polyReg(n0, rt, 0), { c2: 'f', a: 0, b: rt, vers: 'base', lw: 0.008, ang: 0.5, cache: 1, lum: [-0.03, -0.035, 0.055] }, 2, [polyReg(n0, rt * 0.55, dm)], [[-0.03, -0.034, 0.01]])] },
+        { n: n1 / 2, dec: 0, z: mos },
+        { n: 8, dec: TAU / 16, z: [zoneFacette(0.63, 0.7, Math.PI / 8 * 0.55, 0.82, 0, 1.6)] },
+        { n: 8, dec: 0, z: [{ ch: pPoly(E), parts: [{ ch: pPoly([E[0], E[1], Mx]), t: 2, lum: [0.67, w2 * 0.4, 0.04] }, { ch: pPoly([E[1], E[2], E[3], Mx]), t: 0 },
+                                                    { ch: pPoly([E[0], Mx, E[5]]), t: 1 }, { ch: pPoly([Mx, E[3], E[4], E[5]]), t: 3 }],
+                              o: { lw: 0.006, ang: 0.3 }, w: 2, det: [chemin([E[1], Mx, E[5]]), chemin([E[0], Mx, E[3]])], pts: [[0.68, w2 * 0.42, 0.008]] }] },
+        { n: 24, dec: TAU / 48, z: [zoneFacette(0.9, 0.93, Math.atan2(0.9 * Math.sin(Math.PI / 24) * 0.9, 0.93), 0.995, 0, 1.5)] }
+      ], cercles: [[rg, 1.8], [0.6, 1.6], [0.895, 1.6]] };
+    }
+  };
+
   // ───────────── boucle d'animation ─────────────
-  // Au repos et lentement : ~30 images/s. Au-delà de ×1,5, en séance ou en plein écran : 60 images/s (pas d'à-coups).
-  // La spirale de la transe ne fait jamais passer plus de deux bras par seconde au même endroit, même à ×10.
-  var mand = null, angs = [0, 0, 0, 0], angS = 0, tb = 0, kT = reg.mode === 'transe' ? 1 : 0, raf = 0, last = 0, visible = true, S = 0, ancien = null, fondu0 = 0, tRe = 0, aRefaire = false;
+  // Toujours 60 images/s (jamais d'à-coups, même au plus vite). La spirale de la transe ne fait jamais passer plus de
+  // deux bras par seconde au même endroit, même à ×20. Méditation et transe ont chacune leur mandala (gardé tout prêt).
+  var mands = {}, mand = null, angs = [0, 0, 0, 0], angS = 0, tb = 0, kT = reg.mode === 'transe' ? 1 : 0, raf = 0, last = 0, visible = true, S = 0, ancien = null, fondu0 = 0, tRe = 0;
   function image(now) {
     raf = 0;
     var t = now / 1000, dt = last ? Math.min(0.1, t - last) : 0.016;
-    if (last && dt < 0.028 && etat !== 'cours' && reg.mode !== 'dessin' && reg.vit <= 1.5 && !ancien && !root.classList.contains('md-fs')) { raf = requestAnimationFrame(image); return; }
     last = t;
     var cible = reg.mode === 'transe' ? 1 : 0;
     kT = M.reduit ? cible : kT + (cible - kT) * (1 - Math.exp(-dt / 1.6));
-    if (kT > 0.01 && mand && !mand.spi) spirale(mand, pal());
+    if (kT > 0.01 && mand && !mand.spi && reg.mode === 'transe') spirale(mand, pal('transe'));
     if (!M.reduit) {
       var vit = reg.vit, v = TAU / 240 * (1 + 1.3 * kT) * vit;
       for (var i = 0; i < 4; i++) angs[i] += mand ? mand.c[i].v * v * dt : 0;
       angS += TAU / 40 * dt * Math.min(vit, 80 / Math.max(8, mand ? mand.bras : 8));
       tb += dt * Math.sqrt(vit);                // la respiration suit la vitesse, plus doucement
-      if (reg.mode === 'dessin' && traits.length && !enCours && t - geste > 1.2) angD += TAU / 150 * dt * vit;
+      if (reg.mode === 'dessin' && traits.length && !enCours && reg.mat !== 'colorier' && t - geste > 1.2) angD += TAU / 150 * dt * vit;
     }
     dessine();
     if (actif()) raf = requestAnimationFrame(image);
   }
   function dessine() {
-    if (!S || !mand) return;
+    if (!S || (reg.mode !== 'dessin' && !mand)) return;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, S, S);
     if (reg.mode === 'dessin') composeDessin(g, S, true); else compose(g, S, tb, mand, angs, angS, kT);
     if (ancien) {
@@ -1379,6 +2062,13 @@
     var c = document.createElement('canvas'); c.width = c.height = S; c.getContext('2d').drawImage(el.cv, 0, 0);
     ancien = c; fondu0 = performance.now();
   }
+  function mandDe(md) {          // le mandala d'un mode, refait seulement si sa forme, sa graine, sa palette ou la taille ont changé
+    md = mt(md);
+    var o = reg.m[md], p = pal(md), cle = S + '|' + o.fam + '|' + o.graine + '|' + p.cle, m = mands[md];
+    if (!m || m.cle !== cle) { m = construit(S, o.graine, o.fam, p, md === 'transe'); m.cle = cle; mands[md] = m; }
+    return m;
+  }
+  function regenere() { if (!S) return; if (reg.mode !== 'dessin') mand = mandDe(reg.mode); aria(); }
   function taille() {
     var w = el.scene.clientWidth; if (!w) return;
     var s = Math.min(1800, Math.round(w * Math.min(window.devicePixelRatio || 1, 2)));
@@ -1386,13 +2076,12 @@
     var premier = !S; S = s; el.cv.width = el.cv.height = S; ancien = null;
     clearTimeout(tRe);
     var refait = function () {
-      mand = construit(S, reg.graine, reg.fam, pal(), kT > 0.01 || reg.mode === 'transe'); aRefaire = false;
+      mands = {}; mand = null; regenere();
       if (!couche) couche = document.createElement('canvas');
       couche.width = couche.height = S; refaitCouche(); aria(); dessine(); demande();
     };
-    if (premier || !mand) refait(); else { dessine(); tRe = setTimeout(refait, 160); }
+    if (premier || (!mand && reg.mode !== 'dessin')) refait(); else { dessine(); tRe = setTimeout(refait, 160); }
   }
-  function regenere() { if (!S) return; mand = construit(S, reg.graine, reg.fam, pal(), kT > 0.01 || reg.mode === 'transe'); aRefaire = false; aria(); }
 
   // ───────────── séance : minuterie, son, fin ─────────────
   var etat = 'repos', t0 = 0, pauseA = 0, minut = 0, loop = null;
@@ -1410,19 +2099,24 @@
     var h = M.horloge(Math.max(0, Math.ceil(tot - e)));
     ecrit(el.i1, M.t('reste', { t: h })); var tt = h + ' · ' + titre0; if (document.title !== tt) document.title = tt;
   }
+  function consigne() {          // la consigne sous le cercle ; en coloriage : « touche une zone »
+    if (etat !== 'repos' && etat !== 'fin') return;
+    ecrit(el.i1, reg.mode === 'dessin' && reg.mat === 'colorier' ? ((T.aides || {}).colorier || '') : (T.consignes || {})[reg.mode] || '');
+  }
   function etatUI(e) {
     etat = e; root.setAttribute('data-etat', e);
     el.go.textContent = M.t(e === 'cours' ? 'pauser' : e === 'pause' ? 'reprendre' : 'commencer');
     el.stop.hidden = !(e === 'cours' || e === 'pause');
-    if (e === 'repos' || e === 'fin') { ecrit(el.i1, (T.consignes || {})[reg.mode] || ''); document.title = titre0; }
+    if (e === 'repos' || e === 'fin') { consigne(); document.title = titre0; }
     if (e === 'pause') ecrit(el.i1, M.t('en_pause'));
     if (e !== 'fin') el.fin.hidden = true;
     calmeFs(); ajusteFs();
   }
+  function famEnCours() { return reg.mode === 'dessin' ? 'dessin' : cur().fam; }
   function demarre() {
     M.debloque(); t0 = performance.now(); etatUI('cours'); son(true); M.eveil(true); M.prepare([M.base + 'gongs/bol.mp3']);
     clearInterval(minut); minut = setInterval(tic, 500); tic(); dire(M.t('dire_debut')); demande();
-    M.mesure('debut', { mode: reg.mode, son: reg.son, duree: reg.duree, style: reg.fam });
+    M.mesure('debut', { mode: reg.mode, son: reg.son, duree: reg.duree, style: famEnCours() });
   }
   function pause() { pauseA = performance.now(); etatUI('pause'); son(false); M.eveil(false); clearInterval(minut); minut = 0; dire(M.t('dire_pause')); }
   function reprend() { t0 += performance.now() - pauseA; etatUI('cours'); son(true); M.eveil(true); minut = setInterval(tic, 500); tic(); }
@@ -1483,20 +2177,31 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('md-fs')) pleinEcran(false); });
 
   // ───────────── réglages ─────────────
+  var palIn = Array.prototype.slice.call(root.querySelectorAll('input[name=md-pal]'));
   function coche(nom, v) { var x = root.querySelector('input[name=md-' + nom + '][value="' + v + '"]'); if (x) x.checked = true; }
-  function nomsCouleurs() { return reg.coul.map(function (k) { return String(NU[NK.indexOf(k)].n).toLocaleLowerCase(); }).join(', '); }
+  function nomsCouleurs() { return cur().coul.map(function (k) { return nomCoul(k).toLocaleLowerCase(); }).join(', '); }
   function nomStyle(f) { return String((T.styles || {})[f] || f).toLocaleLowerCase(); }   // dans une phrase : « style étoile »
   function aria() {
+    if (reg.mode === 'dessin') { el.cv.setAttribute('aria-label', M.t('aria_d', { n: reg.sym })); return; }
     if (!mand) return;
-    el.cv.setAttribute('aria-label', reg.mode === 'dessin' ? M.t('aria_d', { n: reg.sym }) : M.t('aria_m', { n: mand.n, p: nomsCouleurs(), f: nomStyle(mand.fam || 'lotus') }));
+    el.cv.setAttribute('aria-label', M.t('aria_m', { n: mand.n, p: nomsCouleurs(), f: nomStyle(mand.fam || 'lotus') }));
   }
-  function couleurs() { root.style.setProperty('--md-h', (C.palettes[reg.pal].halo || OR[1]).join(',')); }
+  function couleurs() { var b = C.palettes[cur().pal] || {}; root.style.setProperty('--md-h', (b.halo || OR[1]).join(',')); }
   function papierUI() { root.setAttribute('data-pap', papierDessin().clair ? 'clair' : 'noir'); }
+  function palUI() {             // chaque mode montre ses palettes (le dessin : toutes) ; celle du mode est cochée
+    var l = PM[reg.mode] || [];
+    palIn.forEach(function (x) { var on = l.indexOf(x.value) >= 0, lb = x.nextElementSibling; x.hidden = !on; x.disabled = !on; if (lb) lb.hidden = !on; });
+    coche('pal', cur().pal);
+  }
+  function outilsUI() {          // l'outil du dessin : ses réglages à lui ; le dessin à colorier affiché est celui de l'historique
+    root.setAttribute('data-mat', reg.mat); gabSale = true; vifSale = true;
+    var e = etatGab(); if (e.fam && e.fam !== reg.gab) { reg.gab = e.fam; coche('gab', reg.gab); garde(); }
+    consigne();
+  }
   function modeUI() {
-    root.setAttribute('data-mode', reg.mode); boutons(); aria(); calmeFs();
-    if (reg.mode === 'dessin' && !pkB.length) construitProchaine();
-    ajusteFs();
-    if (etat === 'repos' || etat === 'fin') ecrit(el.i1, (T.consignes || {})[reg.mode] || '');
+    root.setAttribute('data-mode', reg.mode); palUI(); nuUI(false); couleurs(); boutons(); aria(); calmeFs();
+    if (reg.mode === 'dessin') { if (!pkB.length) construitBarre(); else barreUI(false); outilsUI(); }
+    ajusteFs(); consigne();
   }
   function volUI() { el.volb.hidden = reg.son === 'aucun'; el.vol.value = Math.round(reg.vol * 100); el.vol.style.setProperty('--v', Math.round(reg.vol * 100) + '%'); }
   function vitUI() {
@@ -1506,17 +2211,17 @@
     el.vit.setAttribute('aria-valuetext', (C.vit_dire || [])[i] || String(reg.vit));
     if (el.vitv) ecrit(el.vitv, (C.vit_txt || [])[i] || '×' + reg.vit);
   }
-  function ancre() {            // #m=<graine>.<palette>[.<couleurs si ce ne sont pas celles de la palette>]-<style>
-    var l = deLaPalette(reg.pal);
-    return '#m=' + reg.graine.toString(36) + '.' + reg.pal + (l.join() === reg.coul.join() ? '' : '.' + masqueCoul(reg.coul)) + '-' + reg.fam;
+  function ancre() {            // #m=<graine>.<palette>[.<couleurs si ce ne sont pas celles de la palette>]-<forme>
+    var o = reg.m[mt(reg.mode)], l = deLaPalette(o.pal);
+    return '#m=' + o.graine.toString(36) + '.' + o.pal + (l.join() === o.coul.join() ? '' : '.' + masqueCoul(o.coul)) + '-' + o.fam;
   }
-  function lien() { try { history.replaceState(null, '', location.pathname + location.search + ancre()); } catch (e) {} }
-  // les couleurs choisies : pastilles pressées ou non, compteur, grisées à 10 ; le mandala se refait juste après
+  function lien() { if (reg.mode === 'dessin') return; try { history.replaceState(null, '', location.pathname + location.search + ancre()); } catch (e) {} }
+  // les couleurs choisies du mode : pastilles pressées ou non, compteur, grisées à 10 ; le mandala se refait juste après
   var tCoul = 0;
   function nuUI(dit) {
-    var n = reg.coul.length, plein = n >= MAXC;
+    var l = cur().coul, n = l.length, plein = n >= MAXC;
     nuB.forEach(function (b) {
-      var on = reg.coul.indexOf(b.getAttribute('data-c')) >= 0;
+      var on = l.indexOf(b.getAttribute('data-c')) >= 0;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       if (!on && plein) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
     });
@@ -1525,15 +2230,14 @@
   }
   function couleursChangent() {
     nuUI(true); garde(); if (/^#m=/.test(location.hash)) lien(); aria();
-    if (pkB.length || reg.mode === 'dessin') construitProchaine();
     clearTimeout(tCoul);
-    if (reg.mode === 'dessin') { aRefaire = true; return; }      // le mandala des styles se refera en quittant le dessin
+    if (reg.mode === 'dessin') { construitBarre(); return; }   // le dessin : la barre des couleurs suit tout de suite
     tCoul = setTimeout(function () { instantane(); regenere(); demande(); }, 140);
   }
   function basculeCouleur(k) {
-    var i = reg.coul.indexOf(k);
-    if (i >= 0) { if (reg.coul.length <= 1) { M.bulle(M.t('coul_min')); return; } reg.coul = reg.coul.filter(function (q) { return q !== k; }); }
-    else { if (reg.coul.length >= MAXC) { M.bulle(M.t('coul_max')); return; } reg.coul = nettoie(reg.coul.concat([k])); }
+    var o = cur(), i = o.coul.indexOf(k);
+    if (i >= 0) { if (o.coul.length <= 1) { M.bulle(M.t('coul_min')); return; } o.coul = o.coul.filter(function (q) { return q !== k; }); }
+    else { if (o.coul.length >= MAXC) { M.bulle(M.t('coul_max')); return; } o.coul = nettoie(o.coul.concat([k])); }
     couleursChangent();
   }
   function focusCouleur(j) { nuB.forEach(function (b, i) { b.tabIndex = i === j ? 0 : -1; }); if (nuB[j]) nuB[j].focus(); }
@@ -1544,63 +2248,84 @@
     e.preventDefault(); focusCouleur((j + nuB.length) % nuB.length);
   });
   function change(nom, v) {
-    if (nom === 'mode') { if (v === reg.mode) return; instantane(); reg.mode = v; if (aRefaire && v !== 'dessin') regenere(); modeUI(); }
-    else if (nom === 'pal') { reg.pal = v; reg.coul = deLaPalette(v); couleurs(); couleursChangent(); return; }
+    var o;
+    if (nom === 'mode') {
+      if (v === reg.mode) return;
+      instantane(); reg.mode = v; kT = v === 'transe' ? 1 : 0;   // le fondu enchaîné fait la transition d'un mandala à l'autre
+      regenere(); modeUI(); if (/^#m=/.test(location.hash)) lien();
+    }
+    else if (nom === 'pal') { o = cur(); if (o.pal === v) return; o.pal = v; o.coul = deLaPalette(v); couleurs(); couleursChangent(); return; }
     else if (nom === 'duree') { reg.duree = +v; tic(); }
     else if (nom === 'son') { reg.son = v; volUI(); if (etat === 'cours') son(true); }
     else if (nom === 'sym') { reg.sym = +v; aria(); }
     else if (nom === 'trait') reg.trait = v;
-    else if (nom === 'mat') reg.mat = v;
-    else if (nom === 'style') { reg.style = v; garde(); if (v !== reg.fam) nouveau(); return; }   // un style déjà à l'écran reste tel quel
-    else if (nom === 'papier') { reg.papier = v; papierUI(); refaitCouche(); if (pkB.length) construitProchaine(); }
+    else if (nom === 'mat') { reg.mat = v; outilsUI(); boutons(); }
+    else if (nom === 'motif') reg.motif = v;
+    else if (nom === 'couronne') reg.couronne = v;
+    else if (nom === 'gab') {                // un autre dessin à colorier : il remplace celui qui est là (« Annuler » le fait revenir)
+      reg.gab = v; gabSale = true; if (etatGab().fam && etatGab().fam !== v) placeGab(v);
+      dire(M.t('gab_dire', { f: nomStyle(v) }));
+    }
+    else if (nom === 'style' || nom === 'styleT') {   // un style déjà à l'écran reste tel quel
+      var md = nom === 'style' ? 'meditatif' : 'transe'; o = reg.m[md]; o.style = v; garde();
+      if (md === reg.mode && v !== o.fam) nouveau();
+      return;
+    }
+    else if (nom === 'papier') { reg.papier = v; papierUI(); refaitCouche(); if (pkB.length) construitBarre(); }
     else return;
     garde(); demande();
   }
   root.addEventListener('change', function (e) {
     var t = e.target;
     if (t === el.miroir) { reg.miroir = t.checked; garde(); return; }
+    if (t === el.csym) { reg.csym = t.checked; garde(); return; }
     if (t.name && t.name.indexOf('md-') === 0) change(t.name.slice(3), t.value);
   });
   root.addEventListener('click', function (e) {   // toucher la palette déjà choisie remet toutes ses couleurs
-    var t = e.target;
-    if (t && t.name === 'md-pal' && t.value === reg.pal && deLaPalette(reg.pal).join() !== reg.coul.join()) { reg.coul = deLaPalette(reg.pal); couleursChangent(); }
+    var t = e.target, o = cur();
+    if (t && t.name === 'md-pal' && t.value === o.pal && deLaPalette(o.pal).join() !== o.coul.join()) { o.coul = deLaPalette(o.pal); couleursChangent(); }
   });
   el.vol.addEventListener('input', function () { reg.vol = el.vol.value / 100; el.vol.style.setProperty('--v', el.vol.value + '%'); if (loop) loop.volume(reg.vol * 0.9); garde(); });
   if (el.vit) el.vit.addEventListener('input', function () { reg.vit = VITS[+el.vit.value] || 1; vitUI(); garde(); demande(); });
-  function nouveau() {          // une variante neuve du style choisi (au hasard : un autre style) ; dans le même style, un autre papier aussi
+  function nouveau() {          // une variante neuve de la forme choisie (au hasard : une autre forme du même mode)
+    if (reg.mode === 'dessin') return;
     instantane();
-    var fam = reg.style === 'hasard' ? autreFam(reg.fam) : reg.style, t0 = fam === reg.fam ? typeDe(reg.graine, fam) : null, s = tire(), essai = 0;
+    var md = mt(reg.mode), o = reg.m[md], fam = o.style === 'hasard' ? autreFam(md, o.fam) : o.style, s = tire(), essai = 0;
+    TYPES = papiersDe(pal(md));                // dans le même style, la variante neuve prend aussi un autre papier (s'il y a le choix)
+    var t0 = fam === o.fam && TYPES.length > 1 ? typeDe(o.graine, fam) : null;
     while (t0 && typeDe(s, fam) === t0 && ++essai < 12) s = tire();
-    reg.graine = s; reg.fam = fam; garde(); regenere(); lien(); demande();
-    dire(M.t('dire_style', { f: nomStyle(fam) }));
-    M.mesure('nouveau', { style: fam });
+    o.fam = fam; o.graine = s;
+    garde(); regenere(); lien(); demande();
+    dire(M.t('dire_style', { f: nomStyle(o.fam) }));
+    M.mesure('nouveau', { style: o.fam });
   }
-  function enregistre() {       // une image PNG de 2048 px, créée seulement maintenant, à la demande
+  function enregistre() {       // une image JPEG de 2048 px (qualité 0,92), créée seulement maintenant, à la demande
     if (reg.mode === 'dessin' && !traits.length) { M.bulle(M.t('rien')); return; }
-    var Z = 2048, cv = document.createElement('canvas'); cv.width = cv.height = Z;
-    var x = cv.getContext('2d');
+    var Z = 2048, cv = toile0(Z), x = cv.getContext('2d');
     x.fillStyle = '#08070f'; x.fillRect(0, 0, Z, Z);
     if (reg.mode === 'dessin') {
       x.drawImage(toileDeFond(Z, null, reg.papier, true, [], 'dessin', 0), 0, 0); x.save(); x.translate(Z / 2, Z / 2); x.rotate(angD);
+      var e = etatGab(); if (e.fam) { var gb = rendGabarit(e.fam, e.rempli, Z, true); x.drawImage(gb, -gb.width / 2, -gb.width / 2); }
       var P = papierDessin(); traits.forEach(function (tr) { peintTrait(x, tr, Z / 2 * U, Z / 800, P); }); x.restore();
-    } else compose(x, Z, tb, construit(Z, reg.graine, reg.fam, pal(), kT > 0.01, true), angs, angS, kT);
-    var nom = (reg.mode === 'dessin' ? 'kaleidoscope' : 'mandala-' + reg.fam + '-' + reg.graine.toString(36)) + '-meditadream.png';
+    } else { var o = reg.m[mt(reg.mode)]; compose(x, Z, tb, construit(Z, o.graine, o.fam, pal(), kT > 0.01, true), angs, angS, kT); }
+    var nom = (reg.mode === 'dessin' ? 'kaleidoscope' : 'mandala-' + cur().fam + '-' + cur().graine.toString(36)) + '-meditadream.jpg';
     cv.toBlob(function (b) {
+      cv.width = cv.height = 1;
       if (!b) return;
       var url = URL.createObjectURL(b), a = document.createElement('a'); a.href = url; a.download = nom;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 8000);
       M.bulle(M.t('image_ok'));
-    }, 'image/png');
-    M.mesure('image', { mode: reg.mode, style: reg.fam });
+    }, 'image/jpeg', 0.92);
+    M.mesure('image', { mode: reg.mode, style: famEnCours() });
   }
   root.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b || !root.contains(b)) return;
     if (b === el.go) { if (etat === 'cours') pause(); else if (etat === 'pause') reprend(); else demarre(); }
     else if (b === el.stop) arrete();
     else if (b === el.pe) pleinEcran(!root.classList.contains('md-fs'));
+    else if (b === el.pk0) versBarre();
     else if (b.classList.contains('md-co')) { nuB.forEach(function (q) { q.tabIndex = q === b ? 0 : -1; }); basculeCouleur(b.getAttribute('data-c')); }
-    else if (b.classList.contains('md-pk')) choisitProchaine(b.getAttribute('data-c'));
-    else if (b === el.pclock) { reg.verrou = !reg.verrou; garde(); prochaineUI(true); }
+    else if (b.classList.contains('md-pk')) choisitCouleur(b.getAttribute('data-c'));
     else if (b.classList.contains('md-nouveau')) nouveau();
     else if (b.classList.contains('md-enr')) enregistre();
     else if (b.classList.contains('md-part')) M.partage({ titre: document.title, texte: M.t('partage_m'), url: location.origin + location.pathname + ancre() });
@@ -1612,7 +2337,8 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-ot]'); if (!a) return;
     var v = a.getAttribute('data-ot');
-    if (C.modes.indexOf(v) >= 0) { coche('mode', v); change('mode', v); } else if (v === 'nouveau') nouveau();
+    if (C.modes.indexOf(v) >= 0) { coche('mode', v); change('mode', v); }
+    else if (v === 'nouveau') { if (reg.mode === 'dessin') { coche('mode', 'meditatif'); change('mode', 'meditatif'); } nouveau(); }
   });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { last = 0; demande(); if (etat === 'cours') { tic(); M.eveil(true); } } });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { last = 0; demande(); } }).observe(el.scene);
@@ -1620,10 +2346,12 @@
   else window.addEventListener('resize', taille);
 
   // ───────────── départ ─────────────
-  ['mode', 'pal', 'duree', 'son', 'sym', 'trait', 'mat', 'style', 'papier'].forEach(function (n) { coche(n, reg[n]); });
-  el.miroir.checked = reg.miroir;
-  couleurs(); volUI(); vitUI(); nuUI(false); papierUI(); root.setAttribute('data-mode', reg.mode); etatUI('repos'); boutons();
-  if (reg.mode === 'dessin') construitProchaine();
+  ['mode', 'duree', 'son', 'sym', 'trait', 'mat', 'papier', 'motif', 'couronne', 'gab'].forEach(function (n) { coche(n, reg[n]); });
+  coche('style', reg.m.meditatif.style); coche('styleT', reg.m.transe.style);
+  el.miroir.checked = reg.miroir; if (el.csym) el.csym.checked = reg.csym;
+  root.setAttribute('data-mode', reg.mode); root.setAttribute('data-mat', reg.mat);
+  palUI(); couleurs(); volUI(); vitUI(); nuUI(false); papierUI(); etatUI('repos'); boutons();
+  if (reg.mode === 'dessin') construitBarre();
   taille(); demande();
   setTimeout(peintPastilles, 40);        // les pastilles coloriées viennent juste après le premier mandala
 })();
