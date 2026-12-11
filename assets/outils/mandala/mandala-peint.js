@@ -1,4 +1,8 @@
-/* MeditaDream · outil « mandala animé », version en vraies matières (11-12-2026). Remplace assets/outils/mandala.js (gardé tel quel).
+/* MeditaDream · outil « mandala animé », dessiné à l'encre et colorié aux crayons de couleur (11-12-2026, soir).
+   Remplace assets/outils/mandala.js (gardé tel quel). La version en matières de l'après-midi reste dans ce fichier
+   (construitMatieres et ses familles : ardoise, papier, velours, sable, toile) ; elle n'est plus tirée.
+   Chaque graine tire maintenant un papier (blanc, crème, ou noir avec contours au stylo blanc) et un dessin à l'encre
+   colorié au crayon : le crayon n'accroche que les bosses du papier, ce qui est devant cache ce qui est derrière.
    Mêmes fonctions qu'avant : modes méditatif, transe et dessin, nouveau mandala, lien #m=<graine>.<palette>[.<couleurs>],
    image PNG sur demande, minuterie et sons, plein écran, vitesse ×0,5 à ×4, mouvement réduit (image fixe).
    Chaque graine tire un mandala fait de matières dessinées par ce code (rien n'est téléchargé) : points de peinture en
@@ -470,14 +474,351 @@
     return c;
   }
 
+  // ───────────── le mandala dessiné à l'encre et colorié aux crayons de couleur ─────────────
+  // Comme un mandala fait à la main : le dessin à l'encre fine (au stylo blanc sur papier noir), puis chaque forme
+  // coloriée au crayon de couleur. Le crayon n'accroche que les bosses du papier : appuyé, il couvre presque tout ;
+  // léger, il laisse voir le blanc du papier entre les traits. Chaque forme a ses traits dans son propre sens, une
+  // deuxième couleur fondue depuis la base ou la pointe, un bord plus appuyé, un endroit plus clair, un peu de couleur
+  // qui dépasse. Ce qui est devant cache ce qui est derrière. Les traits de construction (cercles au compas, rayons)
+  // restent visibles sur la feuille. Motifs des mandalas dessinés à la main : pétales en plusieurs couches, gouttes,
+  // cœurs, éventails, triangles à bandes, rangs de points, bande sombre semée de points, spirales.
+  var PAPIERS = ['blanc', 'noir', 'creme'];
+  var PAP = {
+    blanc: { fond: [250, 247, 240], encre: [30, 24, 30], ea: 0.95, dens: 1.3, k: 1.24, clair: true, guide: [90, 86, 96] },
+    creme: { fond: [240, 225, 196], encre: [56, 34, 24], ea: 0.94, dens: 1.35, k: 1.24, clair: true, guide: [120, 92, 66] },
+    noir: { fond: [24, 22, 27], encre: [246, 240, 226], ea: 0.93, dens: 1.75, k: 1.6, clair: false, guide: [236, 232, 220] }
+  };
+  var CR = null;
+  function treillis(p, r) { var g = new Float32Array(p * p); for (var i = 0; i < g.length; i++) g[i] = r(); return { p: p, g: g }; }
+  function vn(t, x, y) {        // bruit de valeurs périodique
+    var p = t.p, x0 = Math.floor(x), y0 = Math.floor(y), tx = x - x0, ty = y - y0, g = t.g;
+    tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+    x0 = ((x0 % p) + p) % p; y0 = ((y0 % p) + p) % p;
+    var x1 = (x0 + 1) % p, y1 = (y0 + 1) % p, a = g[y0 * p + x0], b = g[y0 * p + x1], c = g[y1 * p + x0], d = g[y1 * p + x1];
+    return a + (b - a) * tx + (c - a) * ty + (a - b - c + d) * tx * ty;
+  }
+  function lisse(a, b, v) { var t = (v - a) / (b - a); t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+  function egalise(a) {         // chaque valeur remplacée par la part des valeurs plus petites (0 à 1)
+    var n = a.length, nb = 512, h = new Float32Array(nb), c = new Float32Array(nb + 1), mn = Infinity, mx = -Infinity, i, f, b;
+    for (i = 0; i < n; i++) { if (a[i] < mn) mn = a[i]; if (a[i] > mx) mx = a[i]; }
+    var s = nb / (mx - mn || 1);
+    for (i = 0; i < n; i++) h[Math.min(nb - 1, Math.floor((a[i] - mn) * s))]++;
+    for (i = 0; i < nb; i++) c[i + 1] = c[i] + h[i] / n;
+    for (i = 0; i < n; i++) { f = Math.min(nb - 1e-6, (a[i] - mn) * s); b = Math.floor(f); a[i] = c[b] + (c[b + 1] - c[b]) * (f - b); }
+    return a;
+  }
+  var DENT = null;
+  function dents() {            // la hauteur du grain du papier, pixel par pixel (256 × 256, répétée), une seule fois
+    if (DENT) return DENT;
+    var n = 256, r = alea(9157), A = treillis(128, r), B2 = treillis(64, r), C2 = treillis(32, r), v = new Float32Array(n * n), x, y, i;
+    for (y = 0; y < n; y++) for (x = 0; x < n; x++) v[y * n + x] = 0.4 * vn(A, x / 2, y / 2) + 0.3 * vn(B2, x / 4, y / 4) + 0.14 * vn(C2, x / 8, y / 8) + 0.16 * r();
+    egalise(v); DENT = new Uint8Array(n * n);
+    for (i = 0; i < n * n; i++) DENT[i] = Math.min(255, Math.round(v[i] * 255));
+    return DENT;
+  }
+  var LUTS = {};
+  function lutCrayon(k1) {      // pression du crayon × hauteur du grain → ce qui reste de couleur
+    if (LUTS[k1]) return LUTS[k1];
+    var L = new Uint8Array(65536), a, g, pa, t, f;
+    for (a = 0; a < 256; a++) {
+      pa = a / 255; t = 1 - pa * k1; f = Math.min(1, 0.5 + pa * 0.7);
+      for (g = 0; g < 256; g++) L[(a << 8) | g] = Math.round(255 * f * lisse(t - 0.08, t + 0.08, g / 255));
+    }
+    return (LUTS[k1] = L);
+  }
+  function crayonne(cv, k1, gs) {   // le crayon n'accroche que les bosses du papier : plus on appuie, plus il descend dans les creux
+    var w = cv.width, h = cv.height; if (w < 2) return;
+    var x = cv.getContext('2d'), im = x.getImageData(0, 0, w, h), d = im.data, G = dents(), Lt = lutCrayon(k1), inv = 1 / Math.max(0.5, gs);
+    var gx = new Int32Array(w), X, Y, p, a, row;
+    for (X = 0; X < w; X++) gx[X] = (X * inv | 0) & 255;
+    for (Y = 0; Y < h; Y++) {
+      row = ((Y * inv | 0) & 255) << 8; p = Y * w * 4 + 3;
+      for (X = 0; X < w; X++, p += 4) { a = d[p]; if (a) d[p] = Lt[(a << 8) | G[row | gx[X]]]; }
+    }
+    x.putImageData(im, 0, 0);
+  }
+  function tuileDents(clair) {   // le grain du papier lui-même, posé en « produit » (papier clair) ou en « écran » (papier noir)
+    return tuile('dt' + (clair ? 1 : 0), 256, function (x, n) {
+      var G = dents(), im = x.createImageData(n, n), d = im.data;
+      for (var i = 0; i < n * n; i++) { var q = clair ? 255 - Math.round(24 * (1 - G[i] / 255)) : Math.round(18 * G[i] / 255); d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = q; d[i * 4 + 3] = 255; }
+      x.putImageData(im, 0, 0);
+    });
+  }
+  var nTUI = 0;
+  function tuileCrayon(c, dens) {   // la pression du crayon : un voile léger, puis des traits presque parallèles qui s'effilent
+    var cle = 'cr' + c + '|' + dens;
+    if (!TUI[cle] && ++nTUI > 260) { for (var q in TUI) if (q.charAt(0) === 'c' && q.charAt(1) === 'r') delete TUI[q]; nTUI = 1; }
+    return tuile(cle, 128, function (x, n, r) {
+      var i, dx, dy;
+      x.fillStyle = rgba(c, Math.min(0.9, 0.15 * dens)); x.fillRect(0, 0, n, n);
+      x.lineCap = 'round';
+      for (i = 0; i < 125; i++) {
+        var an = (r() - 0.5) * 0.24, L = 24 + r() * 62, px = r() * n, py = r() * n, w = 1.5 + r() * 2.1;
+        var al = Math.min(1, (0.16 + r() * 0.34) * dens), ca = Math.cos(an), sa = Math.sin(an), bend = (r() - 0.5) * 6;
+        for (dx = -1; dx <= 1; dx++) for (dy = -1; dy <= 1; dy++) {
+          var x0 = px + dx * n - ca * L / 2, y0 = py + dy * n - sa * L / 2, x1 = px + dx * n + ca * L / 2, y1 = py + dy * n + sa * L / 2;
+          if (Math.max(x0, x1) < -4 || Math.min(x0, x1) > n + 4 || Math.max(y0, y1) < -4 || Math.min(y0, y1) > n + 4) continue;
+          var g = x.createLinearGradient(x0, y0, x1, y1);
+          g.addColorStop(0, rgba(c, 0)); g.addColorStop(0.16, rgba(c, al)); g.addColorStop(0.74, rgba(c, al)); g.addColorStop(1, rgba(c, 0));
+          x.strokeStyle = g; x.lineWidth = w;
+          x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo((x0 + x1) / 2 - sa * bend, (y0 + y1) / 2 + ca * bend, x1, y1); x.stroke();
+        }
+      }
+    });
+  }
+  function motifR(x, t, sc, an) {        // la texture du crayon, à l'échelle des pixels, tournée de an et décalée au hasard
+    var p = x.createPattern(t, 'repeat'), n = t.width * sc;
+    if (p && p.setTransform && window.DOMMatrix) { try { p.setTransform(new DOMMatrix().rotate(an * 180 / Math.PI).translate(CR.rt() * n, CR.rt() * n).scale(sc)); } catch (e) {} }
+    return p;
+  }
+  function degrade(p, f) {               // tout le tour du cercle : les couleurs choisies, fondues de l'une à la suivante
+    var o = p.ordre, n = o.length; if (n === 1) return o[0];
+    f = (((f % 1) + 1) % 1) * n; var i = Math.floor(f), t = f - i; t = Math.round(t * t * (3 - 2 * t) * 3) / 3;
+    return mix(o[i % n], o[(i + 1) % n], t);
+  }
+  function fonce(c) {                     // la couleur qui appuie le bord : brun-orangé pour les couleurs claires, prune pour les autres
+    var q = tsl(c); return q[2] > 0.62 ? mix(c, [168, 74, 34], 0.42) : mix(c, [36, 20, 44], 0.38);
+  }
+  function deuxCouches(rmax, u, k) {     // le dessin à l'encre (cv) et, dessous, le coloriage (co), dans le même repère
+    var cs = Math.ceil(2 * rmax * u + 34 * k), a = toile0(cs), b = toile0(cs), t = a.getContext('2d'), c = b.getContext('2d');
+    [t, c].forEach(function (x) { x.translate(cs / 2, cs / 2); x.scale(u, u); x.lineJoin = 'round'; x.lineCap = 'round'; });
+    return { cv: a, co: b, t: t, c: c };
+  }
+  function tourne(L, a, f) { L.t.save(); L.c.save(); L.t.rotate(a); L.c.rotate(a); f(); L.t.restore(); L.c.restore(); }
+  function masque(L, ch, regle, encreAussi) {   // ce qui est devant cache ce qui est derrière (le coloriage, et l'encre si demandé)
+    (encreAussi ? [L.c, L.t] : [L.c]).forEach(function (x) { x.save(); x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; x.fill(ch, regle || 'nonzero'); x.restore(); });
+  }
+  // colorier une forme : o.c couleur, o.c2 deuxième couleur fondue depuis o.a (base) ou o.b (pointe), o.ang sens des traits,
+  // o.lw largeur du bord appuyé (unités), o.lum [x, y, rayon] l'endroit laissé plus clair, o.clip une forme qui limite,
+  // o.cache 1 : efface d'abord le coloriage dessous, 2 : le coloriage et l'encre
+  function colorie(L, ch, o) {
+    var x = L.c, Z = CR.z, d = CR.P.dens, ang = (o.ang == null ? 0.7 : o.ang) + (CR.rt() - 0.5) * 0.3, regle = o.regle || 'nonzero';
+    if (o.cache) masque(L, ch, regle, o.cache === 2);
+    x.save(); if (o.clip) x.clip(o.clip); x.clip(ch, regle);
+    x.fillStyle = motifR(x, tuileCrayon(o.c, d), Z, ang); x.fill(ch, regle);
+    x.globalAlpha = 0.6; x.fillStyle = motifR(x, tuileCrayon(o.c, d), Z * 1.1, ang + 0.5); x.fill(ch, regle); x.globalAlpha = 1;
+    if (o.c2) {
+      var cx = o.vers === 'pointe' ? o.b : o.a, L0 = Math.max(0.004, Math.abs(o.b - o.a));
+      x.fillStyle = motifR(x, tuileCrayon(o.c2, d), Z * 0.96, ang - 1.1);
+      [[0.36, 0.6], [0.52, 0.42], [0.7, 0.26]].forEach(function (q) { x.globalAlpha = q[1]; x.beginPath(); x.arc(cx, 0, L0 * q[0], 0, TAU); x.fill(); });
+      x.globalAlpha = 1;
+    }
+    if (o.lw !== 0) {
+      var lw = o.lw || 0.016;
+      x.strokeStyle = motifR(x, tuileCrayon(fonce(o.c), d), Z, ang + 1.25);
+      x.globalAlpha = 0.45; x.lineWidth = lw * 2.4; x.stroke(ch);
+      x.globalAlpha = 0.78; x.lineWidth = lw; x.stroke(ch);
+      x.globalAlpha = 1;
+    }
+    if (o.lum) {
+      var q = o.lum, gr = x.createRadialGradient(q[0], q[1], 0, q[0], q[1], q[2]);
+      if (CR.P.clair) {                   // sur papier clair : moins appuyer, le papier se montre
+        gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(0.55, 'rgba(0,0,0,.24)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        x.globalCompositeOperation = 'destination-out';
+      } else {                            // sur papier noir : la couleur éclaircie au crayon blanc
+        var cl = mix(o.c, BLANC, 0.5); gr.addColorStop(0, rgba(cl, 0.6)); gr.addColorStop(0.55, rgba(cl, 0.28)); gr.addColorStop(1, rgba(cl, 0));
+      }
+      x.fillStyle = gr; x.fillRect(q[0] - q[2], q[1] - q[2], 2 * q[2], 2 * q[2]);
+      x.globalCompositeOperation = 'source-over';
+    }
+    x.restore();
+    if (o.deborde !== 0) {               // un peu de couleur qui dépasse le trait, comme quand on colorie vite
+      x.save(); x.globalAlpha = 0.5; x.strokeStyle = motifR(x, tuileCrayon(o.c, d), Z, ang); x.lineWidth = 3.4 * CR.px; x.stroke(ch); x.restore();
+    }
+  }
+  function encre(L, ch, w, a) { var x = L.t; x.lineWidth = w * CR.px; x.strokeStyle = rgba(CR.P.encre, (a == null ? 1 : a) * CR.P.ea); x.stroke(ch); }
+  function gel(L, cx, cy, rr, c, a) { L.t.fillStyle = rgba(c, a == null ? 0.95 : a); L.t.beginPath(); L.t.arc(cx, cy, rr, 0, TAU); L.t.fill(); }
+  function trait(L, x0, y0, x1, y1, w, a) { var x = L.t; x.lineWidth = w * CR.px; x.strokeStyle = rgba(CR.P.encre, (a == null ? 1 : a) * CR.P.ea); x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); }
+  function pGoutte(r0, r1, w) {          // une goutte : ronde vers r0, pointue en r1
+    var R = Math.min(w, (r1 - r0) * 0.42), cx = r0 + R, c = new Path2D();
+    c.moveTo(r1, 0);
+    c.bezierCurveTo(r1 - (r1 - cx) * 0.5, R * 0.42, cx + R * 0.75, R, cx, R);
+    c.arc(cx, 0, R, Math.PI / 2, 3 * Math.PI / 2);
+    c.bezierCurveTo(cx + R * 0.75, -R, r1 - (r1 - cx) * 0.5, -R * 0.42, r1, 0);
+    c.closePath(); return c;
+  }
+  function pCoeur(cx, s) {               // un petit cœur centré en (cx, 0), la pointe vers l'extérieur
+    var c = new Path2D(), P = function (a, b) { return [cx + b * s, a * s]; };
+    var t = P(0, 0.9), a1 = P(-1.12, 0.05), a2 = P(-0.62, -0.8), m0 = P(0, -0.28), b1 = P(0.62, -0.8), b2 = P(1.12, 0.05);
+    c.moveTo(t[0], t[1]); c.bezierCurveTo(a1[0], a1[1], a2[0], a2[1], m0[0], m0[1]); c.bezierCurveTo(b1[0], b1[1], b2[0], b2[1], t[0], t[1]); c.closePath(); return c;
+  }
+  function pDemi(cx, R) { var c = new Path2D(); c.moveTo(cx, -R); c.arc(cx, 0, R, -Math.PI / 2, Math.PI / 2); c.closePath(); return c; }
+  function spiraleP(cx, cy, R, tours, sens) {
+    var c = new Path2D(), n = 40;
+    for (var i = 0; i <= n; i++) { var t = i / n, a = sens * t * tours * TAU, rr = R * (1 - t * 0.85); if (i) c.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); else c.moveTo(cx + rr, cy); }
+    return c;
+  }
+
+  function construitCrayon(S, graine, p, avecSpirale, unique) {
+    var r = alea(graine), type = TYPES[Math.floor(r() * TYPES.length)], u = S / 2 * U, k = Math.max(0.6, S / 800), gs = Math.max(0.8, S / 1000);
+    var pick = function (a) { return a[Math.floor(r() * a.length)]; };
+    B = { p: p, u: u, k: k, px: 1 / u, r: r, gr: Math.max(1, S / 560), eclats: [], ci: 0 };
+    CR = { P: PAP[type], z: gs / u, px: gs / u, rt: alea(graine * 7 + 3) };
+    var dec = Math.floor(r() * p.teintes.length), s0 = r(), N = pick([8, 10, 12, 12, 16]), i, j;
+    var arc = r() < 0.55;                // les couleurs : en arc-en-ciel tout autour, ou alternées
+    var Tn = function (i) { return teinte(p, i + dec); }, Sw = function (f) { return degrade(p, f + s0); };
+    var Cc = function (i, n, dd) { return arc ? Sw(i / n + (dd || 0)) : Tn(i + Math.round((dd || 0) * 7)); };
+    var Ls = [deuxCouches(0.27, u, k), deuxCouches(0.5, u, k), deuxCouches(0.78, u, k), deuxCouches(1.02, u, k)];
+    var L, a0, ch, cc;
+    var blancGel = [255, 252, 244], sombre = CR.P.clair ? [34, 28, 38] : [10, 8, 12];
+
+    // ── le cœur : une fleur à deux rangs de pétales, un bouton au centre ──
+    L = Ls[0];
+    var nR = N <= 10 ? N : N / 2, wR = largeur(0.11, nR, 1.1);
+    for (i = 0; i < nR; i++) tourne(L, (i + 0.5) * TAU / nR, function () {
+      ch = pLotus(0.05, 0.212, wR * 0.8, 0.9); colorie(L, ch, { c: Cc(i, nR, 0.5), a: 0.05, b: 0.212, lw: 0.012, ang: 0.5 }); encre(L, ch, 1.9);
+    });
+    for (i = 0; i < nR; i++) tourne(L, i * TAU / nR, function () {
+      ch = pRond(0.045, 0.165, wR); cc = Cc(i, nR);
+      colorie(L, ch, { c: cc, c2: Cc(i + 1, nR, 0.25), a: 0.045, b: 0.165, vers: 'base', lw: 0.013, ang: 0.6, cache: 2, lum: [0.118, -wR * 0.28, wR * 0.5] });
+      encre(L, ch, 2.1); encre(L, pRond(0.062, 0.14, wR * 0.5), 1.1);
+      gel(L, 0.15, 0, 0.0055, blancGel, 0.9);
+    });
+    ch = cercleP(0.056); colorie(L, ch, { c: Tn(2), c2: Tn(5), a: 0, b: 0.056, vers: 'base', lw: 0.01, ang: 0.3, cache: 2, lum: [-0.015, -0.018, 0.03] }); encre(L, ch, 2.2);
+    ch = cercleP(0.026); colorie(L, ch, { c: Tn(4), lw: 0.007, ang: 1.2, cache: 1 }); encre(L, ch, 1.6);
+    gel(L, -0.008, -0.009, 0.0065, blancGel, 0.92);
+    for (i = 0; i < 2 * nR; i++) { a0 = (i + 0.5) * TAU / (2 * nR); L.t.save(); L.t.rotate(a0); gel(L, 0.205, 0, 0.0075, Cc(i, 2 * nR, 0.3), 0.95); L.t.restore(); }
+    ch = anneauP(0.228, 0.243); colorie(L, ch, { c: Tn(6), lw: 0, ang: 0.2, regle: 'evenodd', deborde: 0, cache: 1 });
+    encre(L, cercleP(0.228), 1.6); encre(L, cercleP(0.243), 1.1);
+
+    // ── la deuxième couronne : gouttes et cœurs, ou éventails ──
+    L = Ls[1];
+    var styleB = r() < 0.5 ? 'gouttes' : 'eventails', n1 = 2 * N > 20 ? N : 2 * N;
+    if (styleB === 'gouttes') {
+      var wg = largeur(0.36, n1, 0.62);
+      for (i = 0; i < n1; i++) tourne(L, i * TAU / n1, function () {
+        ch = pGoutte(0.265, 0.445, wg); cc = Cc(i, n1, 0.1);
+        colorie(L, ch, { c: cc, c2: Cc(i + 3, n1, 0.45), a: 0.265, b: 0.445, vers: 'pointe', lw: 0.012, ang: 0.8, lum: [0.3, -wg * 0.3, wg * 0.75] });
+        encre(L, ch, 2); encre(L, pGoutte(0.29, 0.415, wg * 0.55), 1);
+        gel(L, 0.3, -wg * 0.25, 0.0045, blancGel, 0.92);
+      });
+      for (i = 0; i < n1; i++) tourne(L, (i + 0.5) * TAU / n1, function () {
+        ch = pCoeur(0.405, 0.022); colorie(L, ch, { c: Cc(i, n1, 0.6), lw: 0.006, ang: 0.4 }); encre(L, ch, 1.4);
+        gel(L, 0.355, 0, 0.0055, Cc(i, n1, 0.85), 0.95);
+      });
+    } else {
+      var we = largeur(0.4, n1, 0.98);
+      for (i = 0; i < n1; i++) tourne(L, i * TAU / n1, function () {
+        ch = pRond(0.255, 0.455, we); cc = Cc(i, n1, 0.15);
+        var dedans = pRond(0.255, 0.415, we * 0.8), bande = new Path2D(); bande.addPath(ch); bande.addPath(dedans);
+        colorie(L, dedans, { c: mix(cc, BLANC, 0.2), a: 0.255, b: 0.415, lw: 0.008, ang: 0.6, deborde: 0 });
+        colorie(L, bande, { c: cc, c2: Cc(i + 2, n1, 0.5), a: 0.255, b: 0.455, vers: 'pointe', lw: 0.008, ang: 1.1, regle: 'evenodd' });
+        encre(L, ch, 2); encre(L, dedans, 1.2);
+        L.t.save(); L.t.clip(pRond(0.255, 0.41, we * 0.78));
+        for (j = 0; j < 9; j++) { var aj = (j / 8 - 0.5) * 1.9; trait(L, 0.262, 0, 0.262 + 0.2 * Math.cos(aj), 0.2 * Math.sin(aj), 0.8, 0.85); }
+        L.t.restore();
+        gel(L, 0.435, 0, 0.0055, blancGel, 0.9);
+      });
+    }
+    // la bande sombre semée de points de couleur
+    ch = anneauP(0.462, 0.497);
+    colorie(L, ch, { c: sombre, lw: 0, ang: 0.3, regle: 'evenodd', deborde: 0 });
+    colorie(L, ch, { c: sombre, lw: 0, ang: 1.6, regle: 'evenodd', deborde: 0 });
+    encre(L, cercleP(0.462), 1.6); encre(L, cercleP(0.497), 1.6);
+    var nd = Math.round(TAU * 0.48 / 0.03);
+    for (i = 0; i < nd; i++) { a0 = i * TAU / nd; L.t.save(); L.t.rotate(a0); gel(L, 0.4795, 0, 0.0088, Sw(i / nd), 0.97); gel(L, 0.4795 - 0.0025, -0.0025, 0.0024, blancGel, 0.8); L.t.restore(); }
+
+    // ── la troisième couronne : grands pétales ornés, et derrière eux des triangles à bandes ou d'autres pétales ──
+    L = Ls[2];
+    var wP = largeur(0.64, N, 0.88), derriere = r() < 0.5 ? 'triangles' : 'petales';
+    for (i = 0; i < N; i++) tourne(L, (i + 0.5) * TAU / N, function () {
+      if (derriere === 'triangles') {
+        var tri = pPoly([[0.505, -wP * 0.62], [0.76, 0], [0.505, wP * 0.62]]), nb = 6, Lt = 0.255;
+        for (j = 0; j < nb; j++) {
+          var bd = rectP(0.505 + Lt * j / nb, -wP, 0.505 + Lt * (j + 1) / nb + 0.001, wP);
+          colorie(L, bd, { c: j % 2 ? Cc(i + 4, N, 0.7) : Cc(i + 2, N, 0.35), clip: tri, lw: 0.006, ang: j % 2 ? 0.3 : 1.2, deborde: 0 });
+        }
+        L.t.save(); L.t.clip(tri); for (j = 1; j < nb; j++) trait(L, 0.505 + Lt * j / nb, -wP, 0.505 + Lt * j / nb, wP, 1); L.t.restore();
+        encre(L, tri, 2);
+        gel(L, 0.785, 0, 0.0075, Cc(i, N, 0.55), 0.95);
+      } else {
+        ch = pLotus(0.5, 0.785, wP * 1.05, 0.95);
+        colorie(L, ch, { c: Cc(i + 3, N, 0.65), c2: Cc(i + 5, N, 0.2), a: 0.5, b: 0.785, vers: 'pointe', lw: 0.014, ang: 0.5 });
+        encre(L, ch, 2); encre(L, pLotus(0.52, 0.755, wP * 0.66, 0.95), 1); encre(L, pLotus(0.54, 0.72, wP * 0.34, 0.95), 0.9);
+      }
+    });
+    for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+      ch = pLotus(0.5, 0.765, wP, 0.92); cc = Cc(i, N);
+      colorie(L, ch, { c: cc, c2: Cc(i + 1, N, 0.3), a: 0.5, b: 0.765, vers: 'base', lw: 0.016, ang: 0.65, cache: 2, lum: [0.6, -wP * 0.4, wP * 0.62] });
+      encre(L, ch, 2.3);
+      var inn = pLotus(0.56, 0.735, wP * 0.46, 0.92);
+      colorie(L, inn, { c: Cc(i + 2, N, 0.55), lw: 0.008, ang: 1.1, cache: 1 }); encre(L, inn, 1.3);
+      trait(L, 0.6, 0, 0.71, 0, 0.9, 0.9);
+      var sol = pDemi(0.502, 0.036); colorie(L, sol, { c: sombre, lw: 0, ang: 0.2, deborde: 0, cache: 1 }); encre(L, sol, 1.4);
+      gel(L, 0.515, 0, 0.0085, Cc(i, N, 0.5), 0.97); gel(L, 0.512, -0.003, 0.0026, blancGel, 0.85);
+      for (j = 0; j < 7; j++) { var ar = (j / 6 - 0.5) * 2.4; trait(L, 0.502 + 0.045 * Math.cos(ar), 0.045 * Math.sin(ar), 0.502 + 0.062 * Math.cos(ar), 0.062 * Math.sin(ar), 1); }
+      gel(L, 0.745, 0, 0.0045, blancGel, 0.9);
+    });
+
+    // ── la couronne du bord : bande de points, pétales, spirales, points au bout ──
+    L = Ls[3];
+    var n3 = N * 3, wD = largeur(0.9, n3, 0.92);
+    ch = anneauP(0.79, 0.83); colorie(L, ch, { c: Tn(7), c2: Tn(1), a: 0.79, b: 0.83, lw: 0, ang: 0.4, regle: 'evenodd', deborde: 0 });
+    var n4 = Math.round(TAU * 0.81 / 0.026);
+    for (i = 0; i < n4; i++) {
+      a0 = (i + 0.5) * TAU / n4; ch = cercleP(0.0085);
+      L.t.save(); L.c.save(); L.t.rotate(a0); L.c.rotate(a0); L.t.translate(0.81, 0); L.c.translate(0.81, 0);
+      colorie(L, ch, { c: Sw(i / n4 + 0.5), lw: 0.003, ang: 0.6, deborde: 0, cache: 1 }); encre(L, ch, 1.1);
+      L.t.restore(); L.c.restore();
+    }
+    encre(L, cercleP(0.79), 1.8); encre(L, cercleP(0.83), 1.8);
+    for (i = 0; i < n3; i++) tourne(L, (i + 0.5) * TAU / n3, function () {
+      ch = pLotus(0.845, 0.965, wD, 0.85); cc = Cc(i, n3, 0.05);
+      colorie(L, ch, { c: cc, c2: Cc(i + 1, n3, 0.4), a: 0.845, b: 0.965, vers: 'pointe', lw: 0.009, ang: 0.7, lum: [0.885, -wD * 0.3, wD * 0.7] });
+      encre(L, ch, 1.9); trait(L, 0.86, 0, 0.93, 0, 0.8, 0.85);
+      gel(L, 0.988, 0, 0.0062, Cc(i, n3, 0.5), 0.97); gel(L, 0.9865, -0.0018, 0.0018, blancGel, 0.85);
+    });
+    for (i = 0; i < n3; i++) tourne(L, i * TAU / n3, function () {
+      encre(L, spiraleP(0.858, 0, 0.012, 1.6, i % 2 ? 1 : -1), 1);
+      if (CR.P.clair) gel(L, 0.94, 0, 0.0042, CR.P.encre, 0.9); else gel(L, 0.94, 0, 0.0042, blancGel, 0.85);
+    });
+
+    for (i = 0; i < 4; i++) finitCrayon(Ls[i], gs);
+    var res = {
+      S: S, n: N, type: type, e: [], spi: null, bras: N, clair: CR.P.clair, lueur: 0, crayon: true,
+      c: Ls.map(function (q, i) { return { cv: q.cv, v: [0.55, -0.8, 0.62, -0.42][i] }; }), fond: toileDeFond(S, p, type, unique)
+    };
+    B = null; CR = null;
+    if (avecSpirale) spirale(res, p);
+    return res;
+  }
+  function finitCrayon(L, gs) {          // le grain du papier dans le crayon (et un peu dans l'encre), puis le coloriage glissé sous l'encre
+    crayonne(L.co, CR.P.k, gs);
+    crayonne(L.cv, 1.7, gs);
+    var t = L.t; t.save(); t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = 'destination-over'; t.drawImage(L.co, 0, 0); t.restore();
+    L.co.width = L.co.height = 1;
+  }
+  function papierFond(S, f) {            // la feuille : papier à dessin blanc, crème ou noir, son grain, la lumière, les traits de construction
+    var P = PAP[f] || PAP.blanc, cv = toile0(S), x = cv.getContext('2d'), m = S / 2, k = Math.max(0.6, S / 800), u = m * U, gs = Math.max(0.8, S / 1000), j;
+    x.save(); x.beginPath(); x.arc(m, m, m, 0, TAU); x.clip();
+    var c0 = P.fond, cL = P.clair ? mix(c0, BLANC, 0.4) : mix(c0, BLANC, 0.05), cD = P.clair ? mix(c0, [150, 128, 104], 0.18) : mix(c0, NOIR, 0.4);
+    x.fillStyle = rad(x, m * 0.8, m * 0.68, 0, m * 1.45, [[0, rgba(cL, 1)], [0.5, rgba(c0, 1)], [1, rgba(cD, 1)]]); x.fillRect(0, 0, S, S);
+    x.globalCompositeOperation = P.clair ? 'multiply' : 'screen';
+    x.fillStyle = motif(x, tuileDents(P.clair), gs); x.fillRect(0, 0, S, S);
+    x.globalCompositeOperation = 'source-over';
+    var rr = alea(77 + hash(f));
+    x.lineWidth = 0.9 * k;                   // les traits de construction, au crayon, à peine visibles
+    [0.056, 0.165, 0.243, 0.462, 0.497, 0.5, 0.765, 0.79, 0.83, 0.965].forEach(function (q) {
+      x.strokeStyle = rgba(P.guide, (P.clair ? 0.1 : 0.11) + rr() * 0.05); x.beginPath(); x.arc(m, m, q * u, 0, TAU); x.stroke();
+    });
+    for (j = 0; j < 16; j++) {
+      var ab = j * TAU / 16 + 0.0001; x.strokeStyle = rgba(P.guide, (P.clair ? 0.08 : 0.09) + rr() * 0.05);
+      x.beginPath(); x.moveTo(m + 0.03 * u * Math.cos(ab), m + 0.03 * u * Math.sin(ab)); x.lineTo(m + u * 1.03 * Math.cos(ab), m + u * 1.03 * Math.sin(ab)); x.stroke();
+    }
+    x.restore();
+    x.fillStyle = rad(x, m, m, m * 0.84, m, [[0, 'rgba(0,0,0,0)'], [1, P.clair ? 'rgba(80,60,40,.16)' : 'rgba(0,0,0,.4)']]); x.beginPath(); x.arc(m, m, m, 0, TAU); x.fill();
+    return cv;
+  }
+
   // ───────────── les familles : chaque anneau a sa matière, chaque mandala en mêle plusieurs ─────────────
   // ardoise : points de peinture en relief et gouttes tirées sur ardoise noire, perles, fil d'or ; papier : aquarelle et
   // encre, perles, perles d'or ; velours : pierres en cabochon serties d'or, perles, feuille d'or ; sable : poudres des
   // mandalas de sable, palais à quatre portes, fil d'or, une pierre au cœur ; toile : acrylique, points, pierres, perles.
-  var TYPES = ['ardoise', 'papier', 'velours', 'sable', 'toile'];
+  var TYPES = PAPIERS;
   var FONDS = { ardoise: 'ardoise', papier: 'papier', velours: 'velours', sable: 'planche', toile: 'toile' };
   function typeDe(graine) { return TYPES[Math.floor(alea(graine)() * TYPES.length)]; }
-  function construit(S, graine, p, avecSpirale, unique) {
+  function construit(S, graine, p, avecSpirale, unique) { return construitCrayon(S, graine, p, avecSpirale, unique); }
+  function construitMatieres(S, graine, p, avecSpirale, unique) {
     var r = alea(graine), type = TYPES[Math.floor(r() * TYPES.length)], u = S / 2 * U, k = Math.max(0.6, S / 800);
     var pick = function (a) { return a[Math.floor(r() * a.length)]; }, ent = function (a, b) { return a + (b - a) * r(); };
     B = { p: p, u: u, k: k, px: 1 / u, r: r, gr: Math.max(1, S / 560), eclats: [], ci: 0 };
@@ -720,8 +1061,13 @@
   var fonds = {}, fondsCles = [];
   function taches(x, S, r, n, cs) { for (var i = 0; i < n; i++) { var px = r() * S, py = r() * S, rr = (0.08 + r() * 0.22) * S, cl = cs[i % cs.length]; x.fillStyle = rad(x, px, py, 0, rr, [[0, cl], [1, 'rgba(0,0,0,0)']]); x.fillRect(0, 0, S, S); } }
   function toileDeFond(S, p, f, unique) {
-    var key = S + '|' + f + (f === 'dessin' || f === 'ardoise' ? '' : '|' + p.cle);
+    var key = S + '|' + f + (f === 'dessin' || f === 'ardoise' || PAP[f] ? '' : '|' + p.cle);
     if (fonds[key]) return fonds[key];
+    if (PAP[f]) {
+      var cv0 = papierFond(S, f);
+      if (!unique) { fonds[key] = cv0; fondsCles.push(key); while (fondsCles.length > 3) delete fonds[fondsCles.shift()]; }
+      return cv0;
+    }
     var cv = toile0(S), x = cv.getContext('2d'), m = S / 2, r = alea(7 + S + hash(f)), k = Math.max(0.6, S / 800), u = m * U, i, j;
     function rond() { x.save(); x.beginPath(); x.arc(m, m, m, 0, TAU); x.clip(); }
     rond();
@@ -823,7 +1169,7 @@
       x.globalAlpha = al2; x.drawImage(sa, Math.cos(aa) * d - zz, Math.sin(aa) * d - zz, 2 * zz, 2 * zz);
     }
     x.globalAlpha = 1;
-    if (!m.clair) {
+    if (!m.clair && !m.crayon) {
       x.globalCompositeOperation = 'screen';
       var pul = calme ? 0.5 : 0.5 + 0.5 * Math.sin(TAU * t / per), rb = (0.05 + 0.014 * pul) * u, b = x.createRadialGradient(0, 0, 0, 0, 0, rb);
       b.addColorStop(0, rgba(mix(OR[2], BLANC, 0.4), 0.5)); b.addColorStop(0.35, rgba(OR[2], 0.2 + 0.1 * pul)); b.addColorStop(1, rgba(OR[2], 0));

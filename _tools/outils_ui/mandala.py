@@ -1,7 +1,14 @@
 # -*- coding: utf-8 -*-
 """Mandala animé (11-12-2026) : « mandala animé » (fr), « mandala meditation » (en), « mandala animado » (es).
-Un mandala génératif (canvas 2D) fait de vraies matières, toutes peintes par le code (aucune image téléchargée).
-Chaque graine tire une famille, chacune avec son fond et ses matières, anneau par anneau :
+Depuis le 11-12 au soir (demande d'Edouard, « comme si dessin avait été fait au crayon de couleur ») : le mandala est
+dessiné à l'encre fine et colorié aux crayons de couleur, tout entier par le code (aucune image téléchargée).
+Chaque graine tire un papier (blanc, crème, ou noir avec contours au stylo blanc) et un dessin : fleur à deux rangs au
+cœur, gouttes et cœurs ou éventails, grands pétales ornés devant des triangles à bandes ou d'autres pétales, bande
+sombre semée de points, bordure de pétales, spirales et points. Le crayon n'accroche que les bosses du papier (grain
+visible) ; chaque forme a ses traits, une deuxième couleur fondue, un bord plus appuyé ; ce qui est devant cache ce
+qui est derrière. Atelier : ~/Documents/outils-meditadream-0812/travail/mandala-ancien (module-crayon.js, assemble.py).
+Avant (11-12 après-midi, gardé dans le script mais plus tiré) : une famille par graine, chacune avec son fond et ses
+matières, anneau par anneau :
 points en relief sur ardoise (gouttes tirées, plumes de points qui diminuent, perles nacrées, fil d'or),
 aquarelle sur papier (lotus en couches lavées, traits d'encre, perles d'or), pierres et or sur velours marine
 (cabochons polis turquoise, lapis, corail, jade, améthyste, cornaline, feuille d'or, perles de nacre),
