@@ -19,12 +19,26 @@ poitrine et les épaules suivent le souffle. À la fin de la séance la bulle lu
 petits traits), puis de la gomme rose collée sur le nez, les joues et le menton, et elle sourit sur l'écran de fin.
 Script : assets/outils/sphere.js (même moteur de rythme, de sons et de réglages qu'avant) + assets/outils/respiration/femme.js
 (animation WebGL du dessin, commune avec l'exercice de respiration). Images : assets/outils/sphere/femme-bulle-de-chewing-gum-
-{680,880}.webp (la femme sans sa bulle, visage reconstruit) et bulle-et-gomme.webp (atlas : bulle, gomme, sourire)."""
+{680,880}.webp (la femme sans sa bulle, visage reconstruit) et bulle-et-gomme.webp (atlas : bulle, gomme, sourire).
 
-JS = ['commun', 'respiration/femme', 'sphere']           # 11-12 au soir : la femme à la bulle de chewing-gum (avant : 'sphere/bulle-de-verre')
+11-12-2026, 23 h (demande d'Edouard : « la femme animée est légèrement trop grande, fais-la légèrement plus petite mais
+augmente un peu la taille de la bulle de chewing-gum ») : la fenêtre du dessin montrée dans la toile (VUE, passée à
+femme.js) est 1/0,91 fois plus grande, autour d'un point de sa poitrine : la femme paraît 9 % plus petite et son visage
+descend un peu vers le centre de l'anneau. La bulle grossit jusqu'à 1,25 fois sa taille dessinée (avant : 1), soit
++14 % à l'écran à son plus gros ; à son plus petit elle garde sa taille d'avant. Elle reste aux lèvres et ne touche
+jamais l'anneau, même quand elle enfle avant d'éclater. Les consignes passent par assets/outils/respiration/voix.js,
+commun avec l'exercice de respiration : chaque mot part pile au début de sa phase et s'arrête avant la suivante."""
+
+JS = ['commun', 'respiration/femme', 'respiration/voix', 'sphere']   # 11-12 au soir : la femme à la bulle de chewing-gum (avant : 'sphere/bulle-de-verre') ; 23 h : consignes par voix.js
 FEMME = ('femme-bulle-de-chewing-gum', [(680, 754), (880, 975)])   # image de la femme, deux tailles (téléphone, Retina)
 ATLAS = 'bulle-et-gomme.webp'                            # bulle, gomme éclatée et sourire, dans une seule image
 GEO = {"img": [1191, 1320], "atlas": [526, 230], "bulle": {"b": [693, 170, 880, 365], "a": [3, 3, 187, 195]}, "gomme": {"b": [590, 168, 790, 392], "a": [193, 3, 200, 224]}, "sourire": {"b": [653, 221, 780, 298], "a": [396, 3, 127, 77]}}   # boîtes des calques dans le dessin d'origine (1191 × 1320) et dans l'atlas ; écrit par travail/femmes/exporte.py
+# fenêtre du dessin montrée dans la toile (pixels du dessin d'origine) : celle de femme.js, agrandie de 1/ECHELLE autour
+# de ANCRE (fractions de la fenêtre : un point de la poitrine). Même rapport largeur/hauteur : la scène garde son format.
+VUE0, ECHELLE, ANCRE = [-20, -28, 1231, 1348], 0.91, (0.5, 0.77)
+VUE = [round(VUE0[0] + ANCRE[0] * VUE0[2] * (1 - 1 / ECHELLE), 2), round(VUE0[1] + ANCRE[1] * VUE0[3] * (1 - 1 / ECHELLE), 2),
+       round(VUE0[2] / ECHELLE, 2), round(VUE0[3] / ECHELLE, 2)]
+FEMME_PLACE = (-VUE[0] / VUE[2] * 100, -VUE[1] / VUE[3] * 100, GEO['img'][0] / VUE[2] * 100)   # image fixe : gauche, haut, largeur (%)
 # rythmes prêts : clé → secondes [inspire, retiens, expire, pause] ; la clé « code » sert aux liens du texte (#46…)
 RYTHMES = [('detente', [4, 0, 4, 0]), ('apaisement', [4, 0, 6, 0]), ('equilibre', [5, 0, 5, 0]),
            ('sommeil', [4, 7, 8, 0]), ('carre', [4, 4, 4, 4])]
@@ -71,7 +85,7 @@ CSS = """
 .sp-scene{position:relative;width:min(100%,410px);aspect-ratio:1231/1348;touch-action:manipulation}
 .sp-cv,.sp-gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .sp-gl{opacity:0}.sp-ok .sp-gl{opacity:1}
-.sp-femme{position:absolute;left:1.625%;top:2.077%;width:96.75%;max-width:none;height:auto;display:block;margin:0;border:0;border-radius:0;background:none;box-shadow:none;pointer-events:none;-webkit-user-select:none;user-select:none}
+.sp-femme{position:absolute;@FEMME_PLACE@;max-width:none;height:auto;display:block;margin:0;border:0;border-radius:0;background:none;box-shadow:none;pointer-events:none;-webkit-user-select:none;user-select:none}
 .sp-ok .sp-femme{visibility:hidden}
 .sp-centre{position:absolute;left:0;right:0;bottom:-3%;display:flex;align-items:baseline;justify-content:center;gap:12px;min-height:54px;text-align:center;pointer-events:none}
 .sp-mot{font:600 clamp(30px,3.6vw,40px)/1.05 'Cormorant Garamond',Georgia,serif;color:#fff9ee;text-shadow:0 0 16px #0b0a18,0 0 7px #0b0a18,0 1px 2px rgba(8,8,24,.8);text-wrap:balance}
@@ -162,6 +176,7 @@ html.sp-fs-on .ot-card.ot-sphere{z-index:150}
 @media(max-width:380px){.sp-rythmes label{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.sp.sp-fs .sp-cmd,.sp.sp-fs .sp-info,.sp.sp-fs .sp-pe{transition:none}}
 """
+CSS = CSS.replace('@FEMME_PLACE@', 'left:%.3f%%;top:%.3f%%;width:%.3f%%' % FEMME_PLACE)   # la même fenêtre que la toile WebGL
 
 def _coins(cls, d):
     """Coins dorés du bouton plein écran : métal (dégradé), arête claire, ombre portée par le CSS."""
@@ -193,7 +208,7 @@ def femme(c):
     b = f'/assets/outils/sphere/{nom}'
     v = lambda w: ver_(c, f'{nom}-{w}.webp')
     return (f'<img class="sp-femme" src="{b}-{tailles[0][0]}.webp{v(tailles[0][0])}" srcset="' + ', '.join(f'{b}-{w}.webp{v(w)} {w}w' for w, _ in tailles)
-            + f'" sizes="(max-width:820px) min(86vw,340px), 410px" width="{tailles[0][0]}" height="{tailles[0][1]}" alt="{c.E(c.o["femme_alt"])}" decoding="async" fetchpriority="high">'
+            + f'" sizes="(max-width:820px) min({86 * FEMME_PLACE[2] / 100:.0f}vw,{340 * FEMME_PLACE[2] / 100:.0f}px), {410 * FEMME_PLACE[2] / 100:.0f}px" width="{tailles[0][0]}" height="{tailles[0][1]}" alt="{c.E(c.o["femme_alt"])}" decoding="async" fetchpriority="high">'
             + f'<link rel="preload" as="image" href="/assets/outils/sphere/{ATLAS}{ver_(c, ATLAS)}">')
 
 
@@ -271,7 +286,7 @@ def donnees(c):
     o = c.o
     return {'sphere': {'rythmes': {k: s for k, s in RYTHMES}, 'libre': LIBRE, 'bornes': BORNES, 'temps': TEMPS, 'durees': DUREES,
                        'guides': GUIDES, 'themes': THEMES, 'defaut': DEFAUT, 'intention': INTENTION,
-                       'femme': {'atlas': f'/assets/outils/sphere/{ATLAS}{ver_(c, ATLAS)}', 'geo': GEO},
+                       'femme': {'atlas': f'/assets/outils/sphere/{ATLAS}{ver_(c, ATLAS)}', 'geo': GEO, 'vue': VUE},
                        'codes': {code(s).replace('-', ''): k for k, s in RYTHMES}},
             't': dict({k: o[k] for k in ('repos', 'commencer', 'reprendre', 'pauser', 'en_pause', 'reste', 'ecoule', 'resp1', 'respn',
                                           'fin_t1', 'fin_tn', 'stats_min', 'stats_ici', 'stats_rythme', 'plein', 'quitter', 'secondes',

@@ -1,11 +1,13 @@
 /* MeditaDream · « inspirer expirer » (08-12-2026 ; femme à la bulle de chewing-gum du 11-12-2026 au soir). Dépend de commun.js
-   (window.MDO) et de respiration/femme.js (window.MDFemme). Même moteur que assets/outils/sphere/bulle-de-verre.js (rythmes,
+   (window.MDO), de respiration/femme.js (window.MDFemme) et de respiration/voix.js (window.MDVoix). Même moteur que assets/outils/sphere/bulle-de-verre.js (rythmes,
    durées, consignes vocales, note douce, bol de fin, pause, plein écran, mémoire des réglages) : seul le dessin change.
    La jeune femme dessinée par Edouard tient une bulle de chewing-gum rose aux lèvres. La bulle gonfle quand on expire et
    dégonfle quand on inspire, sans jamais quitter les lèvres ; la poitrine, les épaules et la cape suivent le souffle
    (WebGL, femme.js). Derrière elle, un halo qui respire et l'anneau du cycle (trait : inspire et expire ; perles :
    rétentions ; losange doré au début de chaque temps), où une petite comète avance. Les mots du souffle et le décompte
    sont écrits sous elle, jamais sur son visage.
+   11-12, 23 h (demande d'Edouard) : la femme est montrée 9 % plus petite (fenêtre C.femme.vue, écrite par sphere.py) et sa
+   bulle grossit jusqu'à 1,25 fois sa taille dessinée (KMAX) ; l'onde part du vrai centre de la bulle (bulle()).
    Fin de séance : la bulle enfle une dernière fois puis lui éclate dans la figure (« pop » : morceaux de la bulle, petits
    traits, un petit bruit si le son est choisi) ; la gomme reste collée sur le nez, les joues et le menton, elle sourit,
    et le bloc de fin arrive une seconde et demie plus tard.
@@ -13,9 +15,11 @@
    Minutage : tout se déduit de l'horloge (performance.now), jamais d'un compteur : un onglet ralenti retrouve la bonne
    phase. Une expiration de 3 s ouvre la séance (vider les poumons), puis les cycles s'enchaînent ; une durée en minutes
    est arrondie au cycle entier (on ne s'arrête jamais au milieu d'un souffle).
-   Son : consignes de la voix de l'app (inspire, retiens, expire, « puis relâche » après une rétention) ou note douce,
-   programmées sur l'horloge audio 2,2 s à l'avance (70 s quand l'onglet est caché : ses minuteries ralentissent),
-   annulées à la pause. Fin : un bol chantant.
+   Son : consignes de la voix de l'app (inspire, retiens, expire, « puis relâche » après une rétention, « maintiens »
+   aussi poumons vides depuis le 11-12) ou note douce, programmées sur l'horloge audio 2,2 s à l'avance (70 s quand
+   l'onglet est caché : ses minuteries ralentissent), annulées à la pause. Fin : un bol chantant. Les consignes passent
+   par respiration/voix.js (11-12, 23 h) : le mot part pile au début de sa phase (silence du fichier sauté, latence de
+   sortie comptée), il s'éteint avant la phase suivante, et les fichiers sont décodés dès que la page est au calme.
    Mouvement réduit (MDO.reduit) : image fixe (la femme et sa bulle ne bougent plus), les consignes sont écrites et dites,
    l'anneau avance par paliers d'une seconde ; à la fin, la gomme apparaît sans éclats.
    Réglages gardés dans ce navigateur (mdo_sphere) ; un lien #46 (ou #478…) règle le rythme.
@@ -82,12 +86,12 @@
   function pluriel(n) { return M.lang === 'fr' ? n > 1 : n !== 1; }
 
   // ───────────── son : consignes et note douce, sur l'horloge audio ─────────────
-  var prevus = [], prochain = -1, bolPrevu = false;
-  function voixUrl(n) { return M.base + 'voix/' + M.lang + '/' + n + '.mp3'; }
-  function consigne(k) {     // la consigne d'une phase (null : rien à dire)
+  var prevus = [], prochain = -1, bolPrevu = false, apercu = null;
+  var V = window.MDVoix ? window.MDVoix(M.lang) : null;   // les consignes, communes avec l'exercice de respiration
+  function consigne(k) {     // la consigne d'une phase : « puis relâche » après une rétention, « maintiens » poumons vides
     if (k < 0) return 'expire';
     var i = k % phases.length, n = phases[i].n;
-    if (n === 'pause') return null;
+    if (n === 'pause') return 'retiens';
     if (n === 'expire' && i > 0 && phases[i - 1].n === 'retiens') return 'relache';
     return n;
   }
@@ -104,40 +108,59 @@
     });
     return { stop: function () { os.forEach(function (o) { try { o.stop(); } catch (e) {} }); } };
   }
-  function joue(nom, quand) {
-    if (reg.guide === 'voix') prevus.push({ t: quand, p: M.son(voixUrl(nom), { gain: 1, quand: quand }) });
-    else if (reg.guide === 'note') prevus.push({ t: quand, n: note(nom, quand) });
+  function joue(nom, quand, fin) {   // quand, fin : heures audio du début de la phase et du début de la suivante
+    if (reg.guide === 'voix' && V && V.etat(nom) !== 'echec') {
+      var h = V.dit(M.ac(), nom, quand, fin, 1);
+      if (h) { prevus.push({ t: quand, h: h }); return; }
+    }
+    if (reg.guide !== 'aucun') prevus.push({ t: quand, n: note(nom, quand) });   // la note, ou si la voix manque
   }
   function annule(tout) {    // retire les sons programmés (tout : aussi celui qui joue)
     var c = M.ac(), m = c ? c.currentTime : 0, garde = [];
     prevus.forEach(function (x) {
-      if (!tout && x.t <= m + 0.02) { if (x.t > m - 30) garde.push(x); return; }
+      var attend = x.h && !x.h.src;   // une consigne qui attend encore son fichier ne partira plus
+      if (!tout && !attend && x.t <= m + 0.02) { if (x.t > m - 30) garde.push(x); return; }
+      if (x.h) x.h.stop();
       if (x.p) x.p.then(function (s) { if (s && s.source) { try { s.source.stop(); } catch (e) {} } });
       if (x.n) x.n.stop();
     });
     prevus = garde;
   }
+  function tais() { if (apercu) { apercu.stop(); apercu = null; } }   // l'essai du guide sonore (au repos)
+  function precharge() { if (reg.guide === 'voix' && V) V.charge(); }  // les consignes, décodées sans rien jouer
   function programme(now) {
     if (etat !== 'cours' || reg.guide === 'aucun') return;
     var c = M.ac(); if (!c) return;
+    var ot = null; try { ot = c.getOutputTimestamp ? c.getOutputTimestamp() : null; } catch (er) { ot = null; }
+    // le son de l'appareil démarre encore (40 ms environ) : son horloge n'est pas encore calée sur celle de la page
+    if (!c.currentTime || (c.currentTime < 0.3 && ot && !(ot.contextTime > 0 && ot.performanceTime > 0))) return;
     var e = ecoule(now), avance = document.hidden ? 70 : 2.2, n = 0;
+    var heure = function (x) {   // heure audio où un son s'entend à l'instant x de la séance (latence de sortie comptée)
+      return V ? V.heure(c, now + (x - e) * 1000) : c.currentTime + Math.max(0, x - e);
+    };
     while (n++ < 400) {
       var t = debutK(prochain);
       if (t >= total - 0.01 || t > e + avance) break;
       var nom = consigne(prochain);
-      if (nom && t >= e - 0.25) joue(nom, c.currentTime + Math.max(0, t - e));
+      if (nom && t >= e - 0.25) joue(nom, heure(t), heure(Math.min(debutK(prochain + 1), total)));
       prochain++;
     }
     if (!bolPrevu && isFinite(total) && total - e <= avance) {
       bolPrevu = true;
-      prevus.push({ t: c.currentTime + Math.max(0, total - e), p: M.son(M.base + 'gongs/bol.mp3', { gain: 0.5, quand: c.currentTime + Math.max(0, total - e) }) });
+      var hb = Math.max(heure(total), c.currentTime);
+      prevus.push({ t: hb, p: M.son(M.base + 'gongs/bol.mp3', { gain: 0.5, quand: hb }) });
     }
   }
 
   // ───────────── dessin : la femme à la bulle de chewing-gum ─────────────
   // Deux toiles : derrière, le halo et l'anneau du cycle (canvas 2D) ; devant, la femme, sa bulle, les éclats et la gomme
   // (WebGL, respiration/femme.js). Tant que la seconde n'est pas prête, l'image fixe de la page reste visible.
-  var spr = {}, BLANC = [255, 255, 255], KMIN = 0.44, KMAX = 1, ENFLE = 0.45;
+  var spr = {}, BLANC = [255, 255, 255], KMIN = 0.48, KMAX = 1.25, ENFLE = 0.45;   // 11-12, 23 h : avant 0,44 et 1
+  var VU = (C.femme && C.femme.vue) || [-20, -28, 1231, 1348], GB = (C.femme && C.femme.geo && C.femme.geo.bulle) ? C.femme.geo.bulle.b : [693, 170, 880, 365];
+  function bulle(k) {            // la bulle à la taille k (fractions de la largeur de la toile) : centre et rayon
+    var ax = GB[0] + 4, ay = (GB[1] + GB[3]) / 2;   // son attache aux lèvres (comme dans femme.js)
+    return { x: (ax + k * ((GB[0] + GB[2]) / 2 - ax) - VU[0]) / VU[2], y: (ay - VU[1]) / VU[2], r: k * (GB[2] - GB[0] + GB[3] - GB[1]) / 4 / VU[2] };
+  }
   var F = null, popA = 0, popDit = false, tVie = 0, Hh = 0;
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a < 0 ? 0 : a > 1 ? 1 : a).toFixed(3) + ')'; }
   function mix(a, b, f) { return [Math.round(a[0] + (b[0] - a[0]) * f), Math.round(a[1] + (b[1] - a[1]) * f), Math.round(a[2] + (b[2] - a[2]) * f)]; }
@@ -223,10 +246,10 @@
     q.addColorStop(0, rgba(mix(H, A, 0.35), 0.3 * lum)); q.addColorStop(0.4, rgba(H, 0.17 * lum)); q.addColorStop(0.75, rgba(mix(H, D, 0.5), 0.07 * lum)); q.addColorStop(1, rgba(D, 0));
     g.fillStyle = q; g.fillRect(0, 0, s, Hh);
     anneau(cx, cy, s * 0.445, A, B, O);
-    // l'onde part de la bulle (à droite du visage)
-    onde(s * 0.62, s * 0.235, s * 0.03 + s * 0.05 * (1 - L), s * 0.4, A, H);
+    // l'onde part de la bulle (à droite du visage), de son bord
+    var p = pop(t), k = KMIN + (KMAX - KMIN) * (calme ? 0.55 : 1 - L), bb = bulle(k);
+    onde(s * bb.x, s * bb.y, s * bb.r, s * 0.4, A, H);
     if (!F || !F.ok) return;
-    var p = pop(t), k = KMIN + (KMAX - KMIN) * (calme ? 0.55 : 1 - L);
     if (etat === 'fin' && popA) {                       // la bulle enfle une dernière fois, puis éclate
       var e = Math.min(1, Math.max(0, (t - (popA - ENFLE)) / ENFLE)); k = kFin * (1 + 0.17 * e * e);
       if (p >= 0 && !popDit) { popDit = true; ecrit('mot', el.mot, M.t('pop')); }
@@ -306,8 +329,8 @@
     lance();
   }
   function demarre() {
-    M.debloque();
-    if (reg.guide === 'voix') M.prepare(['inspire', 'retiens', 'expire', 'relache'].map(voixUrl));
+    M.debloque(); tais();
+    if (reg.guide === 'voix' && V) V.prepare(M.ac());
     if (reg.guide !== 'aucun') M.prepare([M.base + 'gongs/bol.mp3']);
     construit();
     total = reg.duree ? Math.ceil(reg.duree * 60 / cycle) * cycle : Infinity;
@@ -318,6 +341,12 @@
     M.mesure('debut', { rythme: code(), minutes: reg.duree });
     mode('cours'); dire(M.t('dire_debut'));
     tic(performance.now());
+    attendSon(0);
+  }
+  function attendSon(n) {       // la première consigne (dans 150 ms) est programmée dès que l'horloge audio tourne
+    if (etat !== 'cours' || prochain > -1 || reg.guide === 'aucun' || n > 20) return;
+    programme(performance.now());
+    if (prochain === -1) setTimeout(function () { attendSon(n + 1); }, 15);
   }
   function pause() { pauseA = performance.now(); annule(false); bolPrevu = false; mode('pause'); dire(M.t('dire_pause')); }
   function reprend() {
@@ -415,9 +444,14 @@
     else if (x.name === 'sp-duree') { reg.duree = +x.value; garde(); }
     else if (x.name === 'sp-guide') {
       reg.guide = x.value; garde();
+      tais();
       if (etat === 'cours') { annule(false); M.debloque(); prochain = position(ecoule(performance.now())).k + 1; bolPrevu = false; programme(performance.now()); }
-      else if (x.value === 'voix') { M.debloque(); M.voix('inspire', 0.9); }
-      else if (x.value === 'note') { M.debloque(); note('inspire', 0); }
+      else if (x.value === 'voix') {     // au repos : on l'entend une fois (« Inspire »)
+        M.debloque(); var c = M.ac();
+        if (V && c) { V.prepare(c); apercu = V.dit(c, 'inspire', V.heure(c, performance.now()), c.currentTime + 6, 0.9, null, 3); }
+        else M.voix('inspire', 0.9);
+      }
+      else if (x.value === 'note') { M.debloque(); apercu = note('inspire', 0); }
     }
     else if (x.name === 'sp-theme') { reg.theme = x.value; garde(); theme(); dessine(performance.now() / 1000); }
   });
@@ -448,10 +482,22 @@
     var v = a.getAttribute('data-ot'), k = v === 'libre' ? 'libre' : C.codes[v];
     if (k && (etat === 'repos' || etat === 'fin')) { if (etat === 'fin') { el.fin.hidden = true; mode('repos'); } rythme(k); }
   });
-  // le son des consignes se prépare au premier geste dans l'outil (rien n'est chargé avant)
-  root.addEventListener('pointerdown', function () { if (reg.guide === 'voix' && M.ac()) M.prepare(['inspire', 'retiens', 'expire', 'relache'].map(voixUrl)); }, { once: true });
+  // les consignes (60 à 80 Ko) sont chargées quand la page est au calme, ou au premier geste dans l'outil : la première
+  // part à l'heure dès le clic sur Commencer
+  root.addEventListener('pointerdown', precharge, { passive: true });
+  var auCalme = function () { if ('requestIdleCallback' in window) requestIdleCallback(precharge, { timeout: 4000 }); else setTimeout(precharge, 1500); };
+  if (document.readyState === 'complete') auCalme(); else window.addEventListener('load', auCalme);
+  // retour au premier plan : les sons à venir sont reprogrammés (l'iPhone met en sommeil l'horloge audio d'un téléphone
+  // verrouillé, elle a pu prendre du retard)
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) { if (etat === 'cours') { tic(performance.now()); M.eveil(true); } lance(); }
+    if (!document.hidden) {
+      if (etat === 'cours') {
+        var now = performance.now();
+        if (reg.guide !== 'aucun' && M.ac()) { annule(false); var e = ecoule(now); prochain = e < 0 ? 0 : position(e).k + 1; bolPrevu = false; }
+        tic(now); M.eveil(true);
+      }
+      lance();
+    }
     else if (etat === 'cours') programme(performance.now());
   });
   if ('IntersectionObserver' in window) {
@@ -461,7 +507,7 @@
   else window.addEventListener('resize', taille);
   if (window.MDFemme && C.femme) {
     try {
-      F = window.MDFemme({ cv: el.gl, img: el.femme, atlas: C.femme.atlas, geo: C.femme.geo,
+      F = window.MDFemme({ cv: el.gl, img: el.femme, atlas: C.femme.atlas, geo: C.femme.geo, vue: C.femme.vue,
         pret: function () { root.classList.add('sp-ok'); dessine(performance.now() / 1000); lance(); },
         perdu: function () { root.classList.remove('sp-ok'); } });
     } catch (e) { F = null; }

@@ -86,6 +86,11 @@
    "recommencer": "Recommencer",
    "en_pause": "En pause",
    "son": "Son",
+   "sons": {
+    "voix": "Voix",
+    "note": "Note douce",
+    "aucun": "Silence"
+   },
    "restant": "Temps restant",
    "cycle": "Cycle {i} sur {n}",
    "fin_t": "Séance terminée",
@@ -110,7 +115,7 @@
     ],
     "p2": [
      "Au centre, un mot te dit quoi faire et un chiffre compte les secondes. Tu peux mettre en pause, reprendre ou recommencer quand tu veux.",
-     "Le bouton Son ajoute une note très douce à chaque changement : pratique pour fermer les yeux. Sur la plupart des appareils, l’écran reste allumé pendant l’exercice."
+     "Une voix douce te dit quand inspirer, retenir et expirer : tu peux fermer les yeux. Tu préfères une note douce ou le silence ? Le choix est en bas de l’outil. Sur la plupart des appareils, l’écran reste allumé pendant l’exercice."
     ]
    },
    {
@@ -191,7 +196,7 @@
     "monde": "antiqueTemple",
     "monde_cap": "{monde}, l’un des {worlds} mondes immersifs de l’app.",
     "p": [
-     "Ici, un dessin animé guide ton souffle. Dans l’app MeditaDream, une voix t’accompagne : {meds} méditations guidées, {cats} catégories et {worlds} mondes immersifs."
+     "Ici, un dessin et une voix guident ton souffle. L’app MeditaDream va plus loin : {meds} méditations guidées, {cats} catégories et {worlds} mondes immersifs."
     ],
     "ul": [
      {
@@ -218,7 +223,7 @@
    ],
    [
     "Peut-on faire la cohérence cardiaque les yeux fermés ?",
-    "Oui. Active le bouton Son : une note douce marque chaque changement. Elle est plus aiguë pour l’inspiration, plus grave pour l’expiration. Sur iPhone, le son suit le mode silencieux : pense à désactiver ce mode."
+    "Oui. Une voix douce te dit « Inspire » puis « Expire » à chaque changement. Tu préfères un son sans paroles ? Choisis la note douce, plus aiguë pour l’inspiration et plus grave pour l’expiration. Sur iPhone, si tu n’entends rien, vérifie le volume et le mode silencieux."
    ],
    [
     "Faut-il respirer par le nez ou par la bouche ?",

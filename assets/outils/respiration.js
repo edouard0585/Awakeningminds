@@ -1,4 +1,4 @@
-/* Exercice de respiration guidé de meditadream.com (27-11-2026). Aucune dépendance, aucun fichier audio.
+/* Exercice de respiration guidé de meditadream.com (27-11-2026). Aucune dépendance.
    La page fournit le balisage (#outil) et les réglages (#resp-donnees, JSON : techniques, ordre, libellés), tous deux
    écrits par _tools/outils.py. Ce script s'occupe du minutage, du dessin, du son et de l'accessibilité.
 
@@ -11,11 +11,19 @@
      Rétention : elle reste immobile, une lueur douce derrière elle. Expiration : son ruban de souffle bleu sort du nez
      puis se dissout. Avec « mouvement réduit » (prefers-reduced-motion), l'image reste fixe : restent le mot, le
      décompte et une barre qui avance par paliers d'une seconde.
-   Son (facultatif, coupé au départ) : une note très douce à chaque changement de phase, fabriquée par WebAudio et
-     programmée sur l'horloge audio. Plus aiguë pour inspirer, plus grave pour expirer.
+   Son (11-12, demande d'Edouard : « la voix breathe in breathe out pour chaque outil de respiration ») : trois choix,
+     la voix par défaut. Voix : les consignes de l'app (« Inspire. », « Maintiens… », « Expire. », « Puis relâche. » après
+     une rétention, « Maintiens… » aussi poumons vides dans la respiration carrée), module respiration/voix.js. Note douce :
+     une note fabriquée par WebAudio, plus aiguë pour inspirer, plus grave pour expirer. Silence. Chaque son part au début
+     de sa phase, programmé sur l'horloge audio jusqu'à 1,5 s d'avance (70 s quand l'onglet est caché) ; une consigne ne
+     déborde jamais sur la phase suivante. Le son s'ouvre dans le clic sur Démarrer (iPhone) ; les quatre fichiers de voix
+     (60 à 80 Ko) sont téléchargés quand la page est au calme, pour que la première consigne parte à l'heure.
+     Pause : plus rien n'est programmé, le mot en cours finit. Reprise : la consigne de la phase en cours, si elle a le
+     temps d'être dite. Quand la voix guide, la zone lue par les lecteurs d'écran ne répète pas chaque temps.
    Écran : gardé allumé pendant l'exercice quand navigator.wakeLock existe (sinon rien, sans erreur).
    Mesure : gtag('event', 'outil_respiration', {technique, etape: 'debut' | 'fin', duree}) au départ et à la fin. Rien d'autre.
-   Mémoire : la dernière technique choisie (localStorage, clé md_resp_technique). Ni cookie ni autre stockage. */
+   Mémoire : la dernière technique choisie (localStorage, clé md_resp_technique) et le son choisi (md_resp_son).
+   Ni cookie ni autre stockage. */
 (function () {
   'use strict';
   var racine = document.getElementById('outil'), brut = document.getElementById('resp-donnees');
@@ -41,7 +49,10 @@
   var phases = [], cycleMs = 0, totalMs = 0, nCycles = 0;
   var vu = {};                                 // dernier texte écrit, pour ne toucher à la page que quand il change
   var image = 0, reveil = 0;                   // requestAnimationFrame et minuterie de secours en attente
-  var son = false, audio = null, sortie = null, notes = [], sonPrevu = -1;
+  var MODES = ['voix', 'note', 'aucun'], CLE_SON = 'md_resp_son', mode = 'voix';   // son : voix (par défaut), note douce, silence
+  try { var m0 = localStorage.getItem(CLE_SON); if (MODES.indexOf(m0) >= 0) mode = m0; } catch (e) {}
+  var V = window.MDVoix ? window.MDVoix((document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)) : null;
+  var audio = null, sortie = null, prevus = [], prochain = 0;   // contexte audio ; sons programmés ; rang de la prochaine phase à sonner
   var verrou = null, verrouDemande = false;
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var calme = function () { return !!(mq && mq.matches); };
@@ -98,10 +109,10 @@
     if (etat === 'cours' && e >= totalMs) { finir(); return; }
     var p = position(e), ph = phases[p.i], sec = Math.ceil((ph.ms - p.dans) / 1000);
     var actif = etat === 'cours' || etat === 'pause';
-    // le mot et le décompte
+    // le mot et le décompte (quand la voix guide, la zone des lecteurs d'écran ne répète pas chaque temps)
     if (etat === 'cours') {
       ecrire('mot', el.mot, T.phases[ph.nom]);
-      dire(T.phases[ph.nom]);
+      if (!voix()) dire(T.phases[ph.nom]);
     } else if (etat === 'pause') ecrire('mot', el.mot, T.en_pause);
     else ecrire('mot', el.mot, etat === 'fin' ? '✦' : T.pret);
     ecrire('compte', el.compte, actif ? String(sec) : '');
@@ -112,7 +123,7 @@
     ecrire('restant', el.restant, horloge(reste));
     ecrire('cycle', el.cycle, T.cycle.replace('{i}', String(p.c + 1)).replace('{n}', String(nCycles)));
     style('total', el.total, 'width', (etat === 'fin' ? 100 : Math.floor(e / 1000) * 1000 / totalMs * 100).toFixed(2) + '%');
-    if (etat === 'cours') programmerSon(p, ph);
+    if (etat === 'cours') planifier();
   }
   function boutons() {
     racine.setAttribute('data-etat', etat);
@@ -193,15 +204,15 @@
     } catch (e) {}
   }
   function demarrer() {
-    arreter(); taire();
+    arreter(); taire(true);
     preparer();
     vu = {};
-    acquis = 0; caler(); etat = 'cours'; sonPrevu = 0;
+    acquis = 0; caler(); etat = 'cours'; prochain = 0;
     boutons();
     mesurer('debut');
-    if (son) { reveillerSon(); note(NOTES[phases[0].nom], 0); }
+    if (mode !== 'aucun') debloquer();     // dans le clic : l'iPhone n'ouvre le son qu'ainsi
     verrouiller();
-    afficher();
+    afficher();                            // programme aussitôt le son de la première phase
     lancer();
     montrer();
   }
@@ -209,7 +220,7 @@
     if (etat !== 'cours') return;
     ecoule();
     etat = 'pause';
-    arreter(); taire(); liberer();
+    arreter(); taire(false); liberer();
     boutons(); afficher();
     dire(T.dire_pause);
   }
@@ -217,8 +228,8 @@
     if (etat !== 'pause') return;
     caler(); etat = 'cours';
     var p = position(acquis);
-    sonPrevu = p.c * phases.length + p.i;
-    if (son) { reveillerSon(); note(NOTES[phases[p.i].nom], 0); }
+    prochain = p.c * phases.length + p.i + 1;
+    if (mode !== 'aucun' && debloquer()) { taire(true); maintenant(p.i, phases[p.i].ms - p.dans); }   // on sait tout de suite où l'on en est
     boutons();
     verrouiller();
     afficher();
@@ -239,7 +250,7 @@
     } catch (e) {}
   }
   function repos() {
-    arreter(); taire(); liberer();
+    arreter(); taire(true); liberer();
     etat = 'repos'; acquis = 0;
     preparer();
     vu = {};
@@ -286,11 +297,13 @@
     if (retenir) { try { localStorage.setItem(CLE, nom); } catch (e) {} }
   }
 
-  /* ---------- le son ---------- */
+  /* ---------- le son : voix (par défaut), note douce ou silence ---------- */
+  function voix() { return mode === 'voix' && !!V; }
   function reveillerSon() {
     if (!audio) {
       var A = window.AudioContext || window.webkitAudioContext;
       if (!A) return null;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // iPhone : le son passe même en mode silencieux
       try {
         audio = new A();
         sortie = audio.createGain();
@@ -298,15 +311,26 @@
         sortie.connect(audio.destination);
       } catch (e) { audio = null; return null; }
     }
-    try { if (audio.state === 'suspended') audio.resume(); } catch (e) {}
+    try { if (audio.state !== 'running') audio.resume(); } catch (e) {}
     return audio;
   }
-  /* Une note de bol, très douce : une sinusoïde et son octave, attaque de 40 ms, extinction lente. « dans » en ms. */
-  function note(hz, dans, force, duree) {
+  /* À appeler dans un geste (clic) : ouvre le son (un instant de silence joué, comme le veut l'iPhone) et décode la voix. */
+  function debloquer() {
     var a = reveillerSon();
+    if (!a) return null;
+    try { var b = a.createBuffer(1, 1, 22050), s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(0); } catch (e) {}
+    if (voix()) V.prepare(a);
+    return a;
+  }
+  function precharger() { if (voix()) V.charge(); }      // les quatre consignes, décodées sans rien jouer (page au calme, premier geste)
+  /* Heure de l'horloge audio où un son s'entend dans « dans » ms (latence de sortie comprise quand le navigateur la donne). */
+  function heure(dans) { return V ? V.heure(audio, tic() + dans) : audio.currentTime + Math.max(0, dans) / 1000; }
+  /* Une note de bol, très douce : une sinusoïde et son octave, attaque de 40 ms, extinction lente. « quand » : heure audio. */
+  function note(hz, quand, force, duree) {
+    var a = audio;
     if (!a) return;
     try {
-      var t = a.currentTime + Math.max(0, dans) / 1000 + 0.02, d = duree || 1.7, f = force || 0.075;
+      var t = Math.max(quand, a.currentTime + 0.005), d = duree || 1.7, f = force || 0.075;
       var g = a.createGain();
       g.gain.setValueAtTime(0.0001, t);
       g.gain.linearRampToValueAtTime(f, t + 0.04);
@@ -319,30 +343,81 @@
         o.start(t); o.stop(t + d + 0.05);
         return o;
       });
-      var n = {t: t, fin: t + d + 0.05, g: g, sources: sources};
-      notes.push(n);
-      notes = notes.filter(function (x) { return x.fin > a.currentTime; });
+      prevus.push({t: t, fin: t + d + 0.05, stop: function () { try { g.disconnect(); sources.forEach(function (o) { o.stop(); }); } catch (e) {} }});
     } catch (e) {}
   }
-  /* Les notes programmées mais pas encore jouées sont retirées (pause, arrêt, son coupé) ; une note en cours s'éteint seule. */
-  function taire() {
-    if (!audio) return;
-    var m = audio.currentTime;
-    notes.forEach(function (n) {
-      if (n.t > m) { try { n.g.disconnect(); n.sources.forEach(function (o) { o.stop(); }); } catch (e) {} }
-    });
-    notes = notes.filter(function (n) { return n.t <= m && n.fin > m; });
+  /* La consigne d'une phase : « Puis relâche » après une rétention ; poumons vides (respiration carrée), « Maintiens ». */
+  function consigne(i) {
+    var nom = phases[i].nom;
+    if (nom === 'pause') return 'retiens';
+    if (nom === 'expire' && phases.length > 1 && phases[(i + phases.length - 1) % phases.length].nom === 'retiens') return 'relache';
+    return nom;
   }
-  /* La note du prochain changement est programmée jusqu'à 1,5 s d'avance sur l'horloge audio : elle tombe juste même si
-     l'affichage ralentit (onglet à l'arrière-plan : les minuteries n'y passent plus qu'une fois par seconde). */
-  function programmerSon(p, ph) {
-    if (!son) return;
-    var numero = p.c * phases.length + p.i + 1, dans = ph.ms - p.dans;
-    if (numero === sonPrevu || dans > 1500) return;
-    sonPrevu = numero;
-    if (p.c === nCycles - 1 && p.i === phases.length - 1) {          // la fin : un accord qui s'éteint lentement
-      note(329.63, dans, 0.05, 3); note(440, dans, 0.05, 3); note(659.25, dans + 180, 0.035, 3);
-    } else note(NOTES[phases[(p.i + 1) % phases.length].nom], dans);
+  /* Le son d'une phase qui commence dans « dans » ms et dure « duree » ms : sa consigne (bornée à la phase) ou sa note.
+     Une consigne introuvable (fichier qui ne se charge pas) laisse la place à la note. */
+  function sonner(i, dans, duree) {
+    if (voix() && V.etat(consigne(i)) !== 'echec') {
+      var h = V.dit(audio, consigne(i), heure(dans), heure(dans + duree), 1);
+      if (h) { prevus.push(h); return; }
+    }
+    note(NOTES[phases[i].nom], heure(dans));
+  }
+  /* Tout de suite (reprise, son changé en cours d'exercice) : la phase en cours, s'il lui reste assez de temps. */
+  function maintenant(i, reste) {
+    if (voix()) { var h = V.dit(audio, consigne(i), heure(0), heure(reste), 1); if (h) prevus.push(h); }
+    else note(NOTES[phases[i].nom], heure(0));
+  }
+  /* Les sons des phases qui commencent dans les 1,5 s (70 s quand l'onglet est caché : ses minuteries ralentissent) sont
+     programmés sur l'horloge audio : chacun part pile au début de sa phase, même si l'affichage prend du retard. */
+  function planifier() {
+    if (etat !== 'cours' || mode === 'aucun' || !audio) return;
+    var e = ecoule(), n = phases.length, total = nCycles * n, avance = document.hidden ? 70000 : 1500, garde = 0;
+    while (prochain <= total && garde++ < 800) {
+      var debut = prochain < total ? Math.floor(prochain / n) * cycleMs + phases[prochain % n].debut : totalMs;
+      if (debut > e + avance) break;
+      var dans = debut - e;
+      if (prochain === total) {                       // la fin : un accord qui s'éteint lentement
+        var q = heure(dans);
+        note(329.63, q, 0.05, 3); note(440, q, 0.05, 3); note(659.25, q + 0.18, 0.035, 3);
+      } else if (dans > -250) sonner(prochain % n, dans, phases[prochain % n].ms);
+      prochain++;
+    }
+  }
+  /* Les sons programmés mais pas encore partis sont retirés (pause, arrêt, son changé), comme une consigne qui attend
+     encore son fichier. Ceux qui jouent finissent seuls, sauf avec « coupe » (départ, reprise, technique ou son changé) :
+     une voix en cours s'éteint alors en 40 ms. */
+  function taire(coupe) {
+    if (!audio) { prevus = []; return; }
+    var m = audio.currentTime;
+    prevus = prevus.filter(function (x) {
+      if (x.t > m + 0.01 || (x.nom && (coupe || !x.src))) { x.stop(); return false; }
+      return x.fin > m;
+    });
+  }
+  /* Le choix du son (voix, note douce, silence), gardé pour la prochaine visite. En cours d'exercice, le nouveau son
+     prend la phase en cours ; au repos, on l'entend une fois (« Inspire » ou sa note) pour savoir à quoi s'attendre. */
+  function changerSon(m) {
+    if (MODES.indexOf(m) < 0 || m === mode) return;
+    mode = m;
+    try { localStorage.setItem(CLE_SON, m); } catch (e) {}
+    taire(true);
+    vu.dire = null;
+    if (m === 'aucun') return;
+    var a = debloquer();
+    if (!a) return;
+    if (etat === 'cours') {
+      var p = position(ecoule());
+      prochain = p.c * phases.length + p.i + 1;
+      maintenant(p.i, phases[p.i].ms - p.dans);
+      planifier();
+    } else if (etat !== 'fin') {
+      if (voix()) { var h = V.dit(a, 'inspire', heure(0), a.currentTime + 6, 1, null, 3); if (h) prevus.push(h); }
+      else note(NOTES.inspire, heure(0));
+    }
+  }
+  function cocherSon() {
+    var r = document.getElementById('resp-s-' + mode);
+    if (r) r.checked = true;
   }
 
   /* ---------- l'écran reste allumé ---------- */
@@ -369,15 +444,24 @@
     if (etat === 'cours') pause(); else if (etat === 'pause') reprendre(); else demarrer();
   });
   el.re.addEventListener('click', function () { demarrer(); });
-  el.son.addEventListener('click', function () {
-    son = !son;
-    el.son.setAttribute('aria-checked', son ? 'true' : 'false');
-    if (!son) { taire(); return; }
-    reveillerSon();
-    var p = position(ecoule());
-    sonPrevu = p.c * phases.length + p.i;
-    note(NOTES[etat === 'cours' ? phases[p.i].nom : 'inspire'], 0);   // la note s'entend tout de suite : on sait à quoi s'attendre
+  /* Le choix du son : le clic ouvre le son (iPhone : seulement dans un geste), le changement fait le reste. */
+  el.son.addEventListener('click', function (ev) {
+    if (ev.target && ev.target.name === 'resp-son' && ev.target.value !== 'aucun') reveillerSon();
   });
+  el.son.addEventListener('change', function (ev) {
+    if (ev.target && ev.target.name === 'resp-son') changerSon(ev.target.value);
+  });
+  /* Les consignes sont prêtes avant le premier clic : chargées quand la page est au calme, ou dès que l'on touche l'outil.
+     À la souris, le son s'ouvre dès que le bouton s'enfonce : l'appareil audio a démarré au moment du clic, la première
+     consigne part à l'heure (sinon elle a 40 à 50 ms de retard, le temps qu'il démarre). Au doigt, le son ne peut
+     s'ouvrir qu'au clic. */
+  racine.addEventListener('pointerdown', function (ev) {
+    precharger();
+    if (ev.pointerType === 'mouse' && mode !== 'aucun' && etat !== 'fin') reveillerSon();
+  }, {passive: true});
+  racine.addEventListener('keydown', precharger);
+  var auCalme = function () { if ('requestIdleCallback' in window) requestIdleCallback(precharger, {timeout: 4000}); else setTimeout(precharger, 1500); };
+  if (document.readyState === 'complete') auCalme(); else window.addEventListener('load', auCalme);
   el.tech.addEventListener('change', function (ev) {
     if (ev.target && ev.target.name === 'resp-tech') choisir(ev.target.value, true);
   });
@@ -399,13 +483,21 @@
     try { racine.scrollIntoView({behavior: calme() ? 'auto' : 'smooth', block: 'start'}); } catch (e) { racine.scrollIntoView(); }
     try { el.go.focus({preventScroll: true}); } catch (e) {}
   });
-  /* Retour au premier plan : l'affichage rattrape l'horloge d'un coup, l'écran est de nouveau gardé allumé. */
+  /* Retour au premier plan : l'affichage rattrape l'horloge d'un coup, l'écran est de nouveau gardé allumé. Les sons à
+     venir sont reprogrammés : l'iPhone met en sommeil l'horloge audio d'un téléphone verrouillé, elle a pu prendre du
+     retard. À l'arrière-plan, le prochain passage programme d'un coup les 70 s suivantes. */
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) animer();
-    if (document.hidden || etat !== 'cours') return;
+    if (etat !== 'cours') return;
+    if (document.hidden) { planifier(); return; }
     afficher();
     if (etat !== 'cours') return;
-    if (son) reveillerSon();
+    if (audio && mode !== 'aucun') {
+      reveillerSon(); taire(false);
+      var p = position(ecoule());
+      prochain = p.c * phases.length + p.i + 1;
+      planifier();
+    }
     verrouiller();
     lancer();
   });
@@ -420,6 +512,7 @@
   var ha = (location.hash || '').slice(1);
   if (TECH[ha]) tech = ha;
   choisir(tech, false);
+  cocherSon();
   window.addEventListener('hashchange', function () {
     var x = (location.hash || '').slice(1);
     if (TECH[x] && (x !== tech || etat === 'fin')) { choisir(x, true); try { racine.scrollIntoView({block: 'start'}); } catch (e) {} }

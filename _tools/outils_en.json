@@ -94,6 +94,11 @@
    "recommencer": "Restart",
    "en_pause": "Paused",
    "son": "Sound",
+   "sons": {
+    "voix": "Voice",
+    "note": "Soft tone",
+    "aucun": "Silence"
+   },
    "restant": "Time left",
    "cycle": "Cycle {i} of {n}",
    "fin_t": "Session complete",
@@ -118,7 +123,7 @@
     ],
     "p2": [
      "The word in the middle tells you what to do, and the number counts down the seconds. You can pause, resume or restart at any time.",
-     "Turn on Sound for a very soft note at each change, handy if you like to close your eyes. On most devices, the screen stays on while you breathe."
+     "A calm voice tells you when to breathe in, hold and breathe out. You can keep your eyes closed. Prefer a soft tone or silence? Switch at the bottom of the tool. On most devices, the screen stays on while you breathe."
     ]
    },
    {
@@ -214,7 +219,7 @@
     "monde": "antiqueTemple",
     "monde_cap": "{monde}, one of the {worlds} immersive worlds in the app.",
     "p": [
-     "Here, an animated drawing paces your breath. In MeditaDream, a [free meditation app](/en/), a voice guides you: {meds} guided meditations, {cats} categories and {worlds} immersive worlds."
+     "Here, a drawing and a calm voice pace your breath. The [free meditation app](/en/) MeditaDream goes further: {meds} guided meditations, {cats} categories and {worlds} immersive worlds."
     ],
     "ul": [
      {
@@ -237,7 +242,7 @@
    ],
    [
     "Is this the same as the Google breathing exercise?",
-    "No, but it works in a similar way. For some searches, Google shows a one-minute breathing exercise in its results. This page adds three techniques, longer sessions and an optional sound."
+    "No, but it works in a similar way. For some searches, Google shows a one-minute breathing exercise in its results. This page adds three techniques, longer sessions and a calm voice to guide you."
    ],
    [
     "Should I breathe through my nose or my mouth?",
@@ -249,7 +254,7 @@
    ],
    [
     "Can I follow the timer with my eyes closed?",
-    "Yes. Turn on Sound: a soft note marks each change. It is higher for the in-breath and lower for the out-breath. On iPhone, silent mode mutes the sound, so turn it off first."
+    "Yes. A calm voice says “Breathe in”, “Hold” and “Breathe out” at each change. Prefer a sound without words? Pick the soft tone, higher for the in-breath and lower for the out-breath. On iPhone, if you hear nothing, check the volume and silent mode."
    ],
    [
     "Does the breathing timer work offline?",

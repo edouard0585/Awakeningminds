@@ -34,6 +34,8 @@ SCRIPT = 'assets/outils/respiration.js'
 # image de la femme (680 px : 340 px à l'écran en Retina), atlas du ruban de souffle (ruban + carte de son trajet) et
 # géométrie des calques dans le dessin d'origine (1191 × 1320 ; écrite par travail/femmes/exporte.py).
 FEMME_JS = 'assets/outils/respiration/femme.js'
+VOIX_JS = 'assets/outils/respiration/voix.js'     # 11-12 : consignes dites par la voix de l'app (module commun avec « inspirer expirer »)
+SONS = ('voix', 'note', 'aucun')                  # choix du son du guide, la voix par défaut (demande d'Edouard du 11-12)
 FEMME_IMG = ('assets/outils/respiration/femme-qui-respire-680.webp', 680, 754)
 FEMME_ATLAS = 'assets/outils/respiration/souffle.webp'
 FEMME_GEO = {"img": [1191, 1320], "atlas": [656, 161], "ruban": {"b": [763, 163, 1089, 324], "a": [0, 0, 326, 161], "s": [330, 0, 326, 161]}}
@@ -110,12 +112,11 @@ main.wrap:has(.ol-page){padding-top:24px}
 .resp-go{flex:1 1 0;min-width:0;min-height:50px;padding:0 12px;border:0;border-radius:99px;background:linear-gradient(135deg,#E2C285,#b8934f);color:#161122;
  font-size:16.5px;font-weight:600;box-shadow:0 10px 28px -10px rgba(212,175,106,.7)}
 .resp-re{flex:1 1 0;min-width:0;min-height:50px;padding:0 12px;border:1px solid rgba(212,175,106,.6);border-radius:99px;background:transparent;color:var(--ink);font-size:15px}
-.resp-son{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:8px auto 0;padding:0 8px;border:0;background:none;color:var(--muted);font-size:14.5px}
-.resp-son i{position:relative;flex:none;width:42px;height:24px;border:1px solid rgba(255,255,255,.4);border-radius:99px;background:rgba(255,255,255,.1);transition:background .15s}
-.resp-son i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#F5E6C8;transition:transform .15s}
-.resp-son[aria-checked=true]{color:#fff7e8}
-.resp-son[aria-checked=true] i{border-color:#D4AF6A;background:#b8934f}
-.resp-son[aria-checked=true] i::after{transform:translateX(18px)}
+.resp-son{display:flex;align-items:center;gap:8px;max-width:340px;margin:12px auto 0}
+.resp-son-i{flex:none;width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--dim)}
+.resp-sons{display:flex;flex:1 1 auto;min-width:0;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.16);border-radius:99px}
+.resp-sons label{display:flex;flex:1 1 auto;align-items:center;justify-content:center;min-height:38px;padding:0 8px;border:1px solid transparent;border-radius:99px;
+ color:var(--muted);font-size:14px;line-height:1.15;text-align:center;white-space:nowrap}
 .resp-fin{max-width:440px;margin:0 auto;padding:6px 10px 12px;border-radius:16px;text-align:center}
 .resp-fin strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:27px;font-weight:600;line-height:1.15;color:#fff7e8}
 .resp-fin>span{display:block;margin:8px 0 16px;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:balance}
@@ -135,7 +136,7 @@ html:not(.js) .resp-sansjs{display:block}
 .ol-essayer{display:inline-block;margin:4px 0 6px;padding:11px 20px;border:1px solid rgba(212,175,106,.6);border-radius:99px;
  text-decoration:none;font-family:'Avenir Next','Segoe UI',system-ui,sans-serif;font-size:14.5px;font-weight:600;line-height:1.5;color:var(--gold)}
 .ol-essayer:hover{background:rgba(212,175,106,.12)}
-@media(max-width:349px){.resp{padding:12px 10px}.resp-tech{grid-template-columns:1fr}
+@media(max-width:349px){.resp{padding:12px 10px}.resp-tech{grid-template-columns:1fr}.resp-son-i{display:none}.resp-sons label{padding:0 5px}
  .resp-tech label{flex-direction:row;justify-content:space-between;min-height:46px;padding:6px 14px;text-align:left}}
 @media(min-width:641px){.ol-page .ap-shot{width:min(32%,190px)}}
 @media(min-width:760px){
@@ -147,7 +148,7 @@ html:not(.js) .resp-sansjs{display:block}
  .resp-b{grid-area:b;margin-top:22px}
  .resp-fin{grid-area:fin;margin:16px 0 0 -10px;text-align:left}
  .resp-cmd{grid-area:cmd;justify-content:flex-start;max-width:none;margin:18px 0 0}
- .resp-son{grid-area:son;justify-self:start;margin:6px 0 0 -8px}
+ .resp-son{grid-area:son;width:100%;max-width:360px;margin:16px 0 0}
  .resp-scene{grid-area:scene;max-width:340px;margin:0}
  .resp-go{flex:0 1 176px;min-width:120px;padding:0 20px}
  .resp-re{flex:0 1 auto;padding:0 22px}
@@ -160,7 +161,6 @@ html:not(.js) .resp-sansjs{display:block}
  .resp-gl .resp-femme{visibility:visible}
  .resp-phase{display:block}
  .resp[data-etat=repos] .resp-phase,.resp[data-etat=fin] .resp-phase{visibility:hidden}
- .resp-son i,.resp-son i::after{transition:none}
 }
 """
 
@@ -314,7 +314,12 @@ def outil_html(o):
         f'<div class="resp-etat"><span>{E(o["restant"])} <b class="resp-restant">{horloge(total)}</b></span>'
         f'<span class="resp-cycle">{E(o["cycle"].replace("{i}", "1").replace("{n}", str(c0["c"])))}</span></div>'
         '<div class="resp-total" aria-hidden="true"><i></i></div></div>'
-        f'<button type="button" class="resp-son" role="switch" aria-checked="false"><i aria-hidden="true"></i>{E(o["son"])}</button>'
+        f'<div class="resp-son" role="radiogroup" aria-label="{E(o["son"])}">'
+        '<svg class="resp-son-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/>'
+        '<path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.6 7.6 0 0 1 0 10.8" fill="none"/></svg><span class="resp-sons">'
+        + ''.join(f'<input type="radio" name="resp-son" id="resp-s-{k}" value="{k}"' + (' checked' if k == SONS[0] else '')
+                  + f'><label for="resp-s-{k}">{E(o["sons"][k])}</label>' for k in SONS)
+        + '</span></div>'
         f'<div class="resp-fin" tabindex="-1" hidden><strong>{E(o["fin_t"])}</strong><span>{E(o["fin_p"])}</span>'
         f'<a class="resp-app" href="/app/" title="{E(o["fin_b"])}"><span aria-hidden="true">✦</span>{E(o["fin_b"])}</a></div>'   # 29-11 : lien lisible même quand le bloc de fin est masqué
         '<span class="resp-sr resp-dire" role="status" aria-live="polite" aria-atomic="true"></span></div>'
@@ -322,6 +327,7 @@ def outil_html(o):
         + '<script type="application/json" id="resp-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
         + f'<link rel="preload" as="image" href="/{FEMME_ATLAS}?v={version(FEMME_ATLAS)}">'
         + f'<script src="/{FEMME_JS}?v={version(FEMME_JS)}" defer></script>'
+        + f'<script src="/{VOIX_JS}?v={version(VOIX_JS)}" defer></script>'
         + f'<script src="/{SCRIPT}?v={version()}" defer onerror="document.documentElement.classList.remove(\'js\')"></script></section>')
 
 

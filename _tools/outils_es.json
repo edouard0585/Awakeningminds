@@ -82,6 +82,11 @@
    "recommencer": "Reiniciar",
    "en_pause": "En pausa",
    "son": "Sonido",
+   "sons": {
+    "voix": "Voz",
+    "note": "Nota suave",
+    "aucun": "Silencio"
+   },
    "restant": "Tiempo restante",
    "cycle": "Ciclo {i} de {n}",
    "fin_t": "Sesión terminada",
@@ -106,7 +111,7 @@
     ],
     "p2": [
      "En el centro, una palabra te dice qué hacer y un número cuenta los segundos. Puedes pausar, reanudar o reiniciar cuando quieras.",
-     "El botón Sonido añade una nota muy suave en cada cambio, útil si prefieres cerrar los ojos. En la mayoría de los dispositivos, la pantalla sigue encendida durante el ejercicio."
+     "Una voz tranquila te dice cuándo inhalar, retener y exhalar. Puedes cerrar los ojos. ¿Prefieres una nota suave o el silencio? Cámbialo en la parte de abajo de la herramienta. En la mayoría de los dispositivos, la pantalla sigue encendida durante el ejercicio."
     ]
    },
    {
@@ -186,7 +191,7 @@
     "monde": "antiqueTemple",
     "monde_cap": "{monde}, uno de los {worlds} mundos inmersivos de la app.",
     "p": [
-     "Aquí, un dibujo animado marca el ritmo. En la app MeditaDream te guía una voz en español: {meds} meditaciones guiadas, {cats} categorías y {worlds} mundos inmersivos."
+     "Aquí, un dibujo y una voz en español marcan el ritmo. La app MeditaDream va más allá: {meds} meditaciones guiadas, {cats} categorías y {worlds} mundos inmersivos."
     ],
     "ul": [
      {
@@ -205,7 +210,7 @@
   "faq": [
    [
     "¿Es como los ejercicios de respiración de Google?",
-    "Se parece, pero no es lo mismo. En algunas búsquedas, Google muestra un ejercicio de respiración de un minuto. Esta página ofrece tres técnicas, sesiones más largas y un sonido opcional."
+    "Se parece, pero no es lo mismo. En algunas búsquedas, Google muestra un ejercicio de respiración de un minuto. Esta página ofrece tres técnicas, sesiones más largas y una voz que te guía."
    ],
    [
     "¿Estos ejercicios de respiración son gratis?",
@@ -221,7 +226,7 @@
    ],
    [
     "¿Puedo hacerlo con los ojos cerrados?",
-    "Sí. Activa el botón Sonido: una nota suave marca cada cambio. Es más aguda al inhalar y más grave al exhalar. En iPhone, el sonido respeta el modo silencio: desactívalo antes."
+    "Sí. Una voz tranquila en español dice «Inspira», «Mantén» y «Exhala» en cada cambio. ¿Prefieres un sonido sin palabras? Elige la nota suave, más aguda al inhalar y más grave al exhalar. En iPhone, si no oyes nada, revisa el volumen y el modo silencio."
    ],
    [
     "¿Funciona sin conexión?",

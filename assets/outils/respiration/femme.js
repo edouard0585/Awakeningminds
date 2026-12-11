@@ -9,7 +9,9 @@
      collé (bout du nez, tour de la bouche, menton, joues, fils qui pendent), et la femme sourit.
    Sans WebGL : la même scène, sans déformation, sur un canvas 2D. Aucune dépendance.
 
-   var f = MDFemme({cv: <canvas>, img: <img déjà dans la page>, atlas: url, geo: {...}, pret: function () {}});
+   var f = MDFemme({cv: <canvas>, img: <img déjà dans la page>, atlas: url, geo: {...}, vue: [x, y, l, h] (facultatif), pret: function () {}});
+   « vue » : la fenêtre du dessin montrée dans la toile, en pixels du dessin (par défaut VUE ; « inspirer expirer » en
+   prend une plus grande depuis le 11-12 : la femme y paraît plus petite et sa bulle a la place de grossir).
    f.dessine({L: 0..1 (poumons), t: secondes, ruban: null | {sens: 1 expire | -1 inspire, f: 0..1},
               bulle: null | taille 0..1, pop: secondes depuis l'éclatement (< 0 : pas encore), gomme: 0..1, sourire: 0..1});
    f.taille() après un changement de taille ; f.ok (prête à dessiner) ; f.gl (vrai avec WebGL). */
@@ -57,7 +59,7 @@
   function lisse(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
 
   window.MDFemme = function (o) {
-    var cv = o.cv, G = o.geo, IW = G.img[0], IH = G.img[1], api = { ok: false, gl: false, vue: VUE };
+    var cv = o.cv, G = o.geo, IW = G.img[0], IH = G.img[1], V = o.vue && o.vue.length === 4 ? o.vue : VUE, api = { ok: false, gl: false, vue: V };
     var gl = null, prog, U = {}, A = {}, texF = null, texA = null, tampons = {}, dyn = null, imgA = null, g2 = null, dernier = null;
     var morceaux = null;
 
@@ -208,7 +210,7 @@
     // ───── une image ─────
     function dessineGL(s) {
       gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(U.uI, IW, IH); gl.uniform4f(U.uV, VUE[0], VUE[1], VUE[2], VUE[3]);
+      gl.uniform2f(U.uI, IW, IH); gl.uniform4f(U.uV, V[0], V[1], V[2], V[3]);
       gl.uniform1f(U.uL, (s.L == null ? 0.4 : s.L) - 0.4); gl.uniform1f(U.uT, s.t || 0);
       var pop = s.pop == null ? -1 : s.pop;
       var choc = (pop - 0.15) / 0.16;                 // la gomme arrive sur le visage : toute petite secousse de la tête (150 ms)
@@ -235,8 +237,8 @@
       if (tampons.bulle && pop >= 0 && pop < 1.1) eclats(pop, s.bulle || 1);
     }
     function dessine2D(s) {               // secours sans WebGL : la même scène, sans déformation
-      var W = cv.width, H = cv.height, k = W / VUE[2], pop = s.pop == null ? -1 : s.pop;
-      g2.setTransform(1, 0, 0, 1, 0, 0); g2.clearRect(0, 0, W, H); g2.setTransform(k, 0, 0, k, -VUE[0] * k, -VUE[1] * k);
+      var W = cv.width, H = cv.height, k = W / V[2], pop = s.pop == null ? -1 : s.pop;
+      g2.setTransform(1, 0, 0, 1, 0, 0); g2.clearRect(0, 0, W, H); g2.setTransform(k, 0, 0, k, -V[0] * k, -V[1] * k);
       g2.globalAlpha = 1; g2.drawImage(o.img, 0, 0, IW, IH);
       if (!imgA) return;
       var cal = function (n, al, z, an) {
@@ -256,7 +258,7 @@
     };
     api.taille = function () {
       var w = cv.clientWidth; if (!w) return;
-      var d = Math.min(window.devicePixelRatio || 1, 2.5), px = Math.round(w * d), py = Math.round(px * VUE[3] / VUE[2]);
+      var d = Math.min(window.devicePixelRatio || 1, 2.5), px = Math.round(w * d), py = Math.round(px * V[3] / V[2]);
       if (cv.width !== px || cv.height !== py) { cv.width = px; cv.height = py; }
       if (dernier) api.dessine(dernier);
     };
