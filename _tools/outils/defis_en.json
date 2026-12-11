@@ -6,7 +6,6 @@
     "second": {"mot": "wellness challenge", "volume": 480},
     "autres": [
       {"mot": "challenge ideas", "volume": 720},
-      {"mot": "7 day challenge", "volume": 320},
       {"mot": "self improvement challenge", "volume": 210},
       {"mot": "self care challenge", "volume": 170},
       {"mot": "30 day self care challenge", "volume": 170},
@@ -338,7 +337,7 @@
         "Here, your streak counts days in a row, but your grid keeps every day you did. One missed day never erases anything."
       ],
       "p2": [
-        "To build one specific habit in three weeks, try the [21 day challenge](/en/tools/21-day-challenge.html), with a review each week.",
+        "To discover meditation in one week, try the [7 day challenge](/en/tools/7-day-challenge.html). To make it a habit over two weeks, move on to the [14 day challenge](/en/tools/14-day-challenge.html).", "To build one specific habit in three weeks, try the [21 day challenge](/en/tools/21-day-challenge.html), with a review each week.",
         "Want it to last? Read how to make a [daily meditation](/en/blog/daily-meditation-habit.html) habit stick. New to all this? This [meditation for beginners](/en/meditations/meditation-for-beginners.html) walks you through it step by step."
       ]
     },
@@ -380,6 +379,8 @@
     "/en/tools/meditation-timer-online.html",
     "/en/tools/mood-check-in.html",
     "/en/gratitude-journal.html",
+    "/en/tools/7-day-challenge.html",
+    "/en/tools/14-day-challenge.html",
     "/en/tools/21-day-challenge.html"
   ],
   "faq": [

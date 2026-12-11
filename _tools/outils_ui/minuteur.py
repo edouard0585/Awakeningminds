@@ -14,8 +14,15 @@ dessin ; au départ, les aiguilles reviennent à midi et la minuterie compte com
 avance d'une minute par minute, le secteur doré translucide montre le temps qui reste jusqu'au repère doré de fin.
 Le temps restant est gravé sur une plaque d'émail crème posée dans le couvercle ouvert, là où aucune aiguille ne passe.
 Animation et sons : assets/outils/minuteur/montre.js. Travail, essais et captures : ~/Documents/outils-meditadream-0812/
-travail/minuteur-montre/ (scripts/fabriquer.py refait l'image)."""
+travail/minuteur-montre/ (scripts/fabriquer.py refait l'image).
+
+12-12-2026 : crédits des sons, obligation de la licence CC BY 4.0 des boucles « océan » (Luftrum) et « forêt »
+(klankbeeld). Ils sont posés tout en bas des sections de l'article (section « credits », comme sur la page des sons
+relaxants), à partir de la même liste (sons.CREDITS) : l'écran du minuteur ne change pas. Le gong et le gong grave
+sont faits pour l'app (aucun son extérieur) ; le bol chantant vient de Monkay (Freesound 48325, CC0)."""
 import math
+
+from sons import CREDITS, CC_BY, CC_0   # une seule liste des sources des boucles (_tools/outils_ui/sons.py)
 
 JS = ['commun', 'minuteur', 'minuteur/montre']
 DUREES = [5, 10, 15, 20, 30, 45, 60]
@@ -231,6 +238,11 @@ def scene(c):
 
 
 CSS = """
+.pl-art .mi-cred{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.pl-art .mi-cred li{margin:0;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.pl-art .mi-cred li::before{display:none}
+.pl-art .mi-cred b{color:#fff7e8;font-weight:600}
+.pl-art .mi-cred a{color:var(--gold)}
 .mi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px 40px;align-items:center}
 .mi-g{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
 .mi-scene{position:relative;width:min(100%,440px);aspect-ratio:1196/1240;isolation:isolate;margin:-6px 0 -2px;transition:width .9s ease}
@@ -326,8 +338,32 @@ def _img(c, nom, t, alt, titre, cls=''):
             f'width="{t}" height="{t}" alt="{E(alt)}" title="{E(titre)}" loading="lazy" decoding="async" data-nosm>')
 
 
+BOL = ('SingingBowl.wav', 'Monkay', 'Monkay/sounds/48325')   # gongs/bol.mp3 (CC0) ; gong et gong grave : faits pour l'app
+
+
+def credits_html(c):
+    """Crédits des sons (liens externes) pour la section « credits » de l'article. Océan et forêt : titre, auteur,
+    source, licence et modification, comme le demande la licence CC BY 4.0."""
+    o, E, L = c.o, c.E, c.lang
+    lien = lambda h, t: f'<a href="{h}" rel="nofollow noopener" target="_blank">{E(t)}</a>'
+    fs = lambda x: 'https://freesound.org/people/' + x + '/'
+    dp = '\u00a0:' if L == 'fr' else ':'   # deux-points (insécable en français : ce texte ne passe pas par typo)
+    lis = []
+    for k in ('ocean', 'foret'):
+        t, a, src, _ = CREDITS[k]
+        lis.append(f'<li><b>{E(o["fonds"][k])}</b>{dp} {E(o["cred_ti"].format(t=t))} {E(o["cred_par"])} {E(a)}, '
+                   f'{lien(fs(src), "Freesound")}, {lien(CC_BY[L], o["cred_by"])}. {E(o["cred_modif"])}</li>')
+    zero = ', '.join(f'{E(o["fonds"][k])} ({lien(fs(CREDITS[k][2]), CREDITS[k][1])})' for k in ('pluie', 'feu', 'bols'))
+    lis.append(f'<li><b>{E(o["cred_cc0_t"])}</b>{dp} {zero}, {lien(CC_0[L], o["cred_cc0"])}.</li>')
+    lis.append(f'<li><b>{E(o["cred_cl_t"])}</b>{dp} {E(o["gongs"]["bol"])} ({lien(fs(BOL[2]), BOL[1])}, CC0). {E(o["cred_cl"])}</li>')
+    return f'<p>{E(o["cred_p"])}</p><ul class="mi-cred">{"".join(lis)}</ul>'
+
+
 def widget(c):
     o, E, lg = c.o, c.E, c.lang
+    for x in c.d.get('sections', []):   # crédits des sons, en bas de l'article (voir l'en-tête du module)
+        if x.get('id') == 'credits':
+            x['_avant'] = credits_html(c)
     radios = lambda nom, vals, lab, sel, txt: ''.join(
         f'<input type="radio" name="mi-{nom}" id="mi-{nom}-{v}" value="{v}"' + (' checked' if v == sel else '')
         + f'><label for="mi-{nom}-{v}">{txt(v)}</label>' for v in vals)

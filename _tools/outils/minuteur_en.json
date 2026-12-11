@@ -32,7 +32,10 @@
   "partage": "I just meditated with this free online meditation timer. It ends with a soft gong.",
   "fin_app": "In the MeditaDream app, the timer rings even when your screen is locked. You also get {meds} guided meditations and dozens of ambient sounds. No ads, no account, no subscription.",
   "stats_seances": "Sessions here: {n}", "stats_minutes": "Minutes meditated: {n}",
-  "dire_debut": "The session has started.", "dire_fin": "The session is over.", "dire_pause": "Session paused."
+  "dire_debut": "The session has started.", "dire_fin": "The session is over.", "dire_pause": "Session paused.",
+  "cred_p": "The background sounds and the singing bowl come from Freesound, shared by their authors under free licenses. Thank you to them.",
+  "cred_ti": "“{t}”", "cred_par": "by", "cred_by": "CC BY 4.0 license", "cred_modif": "Excerpt looped, level matched.",
+  "cred_cc0_t": "Public domain (CC0)", "cred_cc0": "CC0 1.0 license", "cred_cl_t": "Gongs and bowl", "cred_cl": "The gong and the deep gong were made for MeditaDream."
  },
  "sections": [
   {"id": "what-is-it", "h2": "What is a meditation timer?", "toc": "Definition",
@@ -72,7 +75,8 @@
    "ul": ["**Week 1**: 5 minutes a day, at the same time.", "**Week 2**: 10 minutes, if it feels good.", "**After that**: 15 to 20 minutes, once or twice a day."],
    "p2": ["If a session feels too long, go back to the previous length. Showing up matters more than minutes.",
           "Our guide to [daily meditation](/en/blog/daily-meditation-habit.html) shows how to make the habit stick."],
-   "essayer": "Start with 5 minutes", "essayer_v": "5"}
+   "essayer": "Start with 5 minutes", "essayer_v": "5"},
+  {"id": "credits", "h2": "Sound credits", "toc": "Credits"}
  ],
  "app": {
   "h2": "In the app: a timer that rings even when your screen is locked", "toc": "In the app",

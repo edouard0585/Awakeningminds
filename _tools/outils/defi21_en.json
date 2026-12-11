@@ -60,7 +60,7 @@
       "p": [
         "Here, each day has its own card: a concrete step, why it works and the skill it trains. You choose a theme and your daily time, from 3 to 15 minutes.",
         "The three weeks follow three stages. You discover, then you deepen, and finally you anchor the habit in your life.",
-        "Pick calm for a 21 day meditation challenge, or gratitude for a 21 day gratitude challenge. If you pick calm, a free stopwatch can add up your [mindful minutes](/en/tools/online-stopwatch.html) in a private log."
+        "Pick calm for a 21 day meditation challenge, or gratitude for a 21 day gratitude challenge. If you pick calm, a free stopwatch can add up your [mindful minutes](/en/tools/online-stopwatch.html) in a private log.", "Never meditated before? The [7 day challenge](/en/tools/7-day-challenge.html) and then the [14 day challenge](/en/tools/14-day-challenge.html) prepare the ground gently."
       ]
     },
     {
@@ -160,6 +160,8 @@
     }
   },
   "liens": [
+    "/en/tools/7-day-challenge.html",
+    "/en/tools/14-day-challenge.html",
     "/en/tools/30-day-challenge.html",
     "/en/tools/meditation-program.html",
     "/en/blog/daily-meditation-habit.html",

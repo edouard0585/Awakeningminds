@@ -6,7 +6,6 @@
     "second": {"mot": "retos personales", "volume": 260},
     "autres": [
       {"mot": "reto de 30 días", "volume": 170},
-      {"mot": "reto 7 días", "volume": 30},
       {"mot": "reto de autocuidado", "volume": 10},
       {"mot": "reto de bienestar", "volume": 0},
       {"mot": "desafío 30 días", "volume": 0}
@@ -337,7 +336,7 @@
         "Aquí, tu racha cuenta los días seguidos, pero tu cuadrícula guarda todos los días hechos. Un día perdido no borra nada."
       ],
       "p2": [
-        "Para afianzar un hábito concreto en tres semanas, prueba el [reto 21 días](/es/herramientas/reto-21-dias.html), con un balance cada semana.",
+        "Para descubrir la meditación en una semana, prueba el [reto 7 días](/es/herramientas/reto-7-dias.html). Para instalarla en dos semanas, pasa al [reto 14 días](/es/herramientas/reto-14-dias.html).", "Para afianzar un hábito concreto en tres semanas, prueba el [reto 21 días](/es/herramientas/reto-21-dias.html), con un balance cada semana.",
         "Para ir más allá, descubre cómo crear tu [rutina de meditación](/es/blog/rutina-de-meditacion.html) paso a paso. ¿Empiezas de cero? Prueba esta [meditación para principiantes](/es/meditaciones/meditacion-para-principiantes.html)."
       ]
     },
@@ -379,6 +378,8 @@
     "/es/blog/como-empezar-a-meditar-guia-principiantes.html",
     "/es/herramientas/temporizador-online.html",
     "/es/herramientas/como-me-siento-hoy.html",
+    "/es/herramientas/reto-7-dias.html",
+    "/es/herramientas/reto-14-dias.html",
     "/es/herramientas/reto-21-dias.html"
   ],
   "faq": [

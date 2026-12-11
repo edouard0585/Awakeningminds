@@ -58,7 +58,7 @@
       "def": "Le **défi 21 jours** consiste à répéter un petit geste chaque jour pendant trois semaines. Le but : lancer une habitude, pas la rendre parfaite.",
       "p": [
         "Ici, chaque jour a sa carte : un geste concret, la raison pour laquelle il marche et la compétence qu’il entraîne. Tu choisis un thème et ton temps par jour, de 3 à 15 minutes.",
-        "Les trois semaines suivent trois étapes. Tu découvres, puis tu approfondis, enfin tu ancres le geste dans ta vie. On parle aussi de challenge 21 jours."
+        "Les trois semaines suivent trois étapes. Tu découvres, puis tu approfondis, enfin tu ancres le geste dans ta vie. On parle aussi de challenge 21 jours.", "Tu n’as jamais médité ? Le [défi 7 jours](/fr/outils/defi-7-jours.html) puis le [défi 14 jours](/fr/outils/defi-14-jours.html) préparent le terrain en douceur."
       ]
     },
     {
@@ -158,6 +158,8 @@
     }
   },
   "liens": [
+    "/fr/outils/defi-7-jours.html",
+    "/fr/outils/defi-14-jours.html",
     "/fr/outils/defi-30-jours.html",
     "/fr/outils/programme-de-meditation.html",
     "/fr/blog/mediter-tous-les-jours.html",

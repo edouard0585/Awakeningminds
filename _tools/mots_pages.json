@@ -2539,5 +2539,29 @@
  "/es/herramientas/reto-21-dias.html": {
   "p": "reto 21 días",
   "s": "21 días para crear un hábito"
+ },
+ "/fr/outils/defi-7-jours.html": {
+  "p": "défi 7 jours",
+  "s": "7 jours de méditation"
+ },
+ "/en/tools/7-day-challenge.html": {
+  "p": "7 day challenge",
+  "s": "7 day meditation challenge"
+ },
+ "/es/herramientas/reto-7-dias.html": {
+  "p": "reto 7 días",
+  "s": "reto de meditación"
+ },
+ "/fr/outils/defi-14-jours.html": {
+  "p": "défi 14 jours",
+  "s": "14 jours de méditation"
+ },
+ "/en/tools/14-day-challenge.html": {
+  "p": "14 day challenge",
+  "s": "14 day meditation challenge"
+ },
+ "/es/herramientas/reto-14-dias.html": {
+  "p": "reto 14 días",
+  "s": "14 días de meditación"
  }
 }

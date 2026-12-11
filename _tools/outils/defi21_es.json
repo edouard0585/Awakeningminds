@@ -59,7 +59,7 @@
       "p": [
         "Aquí, cada día tiene su tarjeta: un gesto concreto, por qué funciona y la habilidad que entrena. Eliges un tema y tu tiempo diario, de 3 a 15 minutos.",
         "Las tres semanas siguen tres etapas. Descubres, luego profundizas y por fin afianzas el gesto en tu vida.",
-        "Elige la calma para vivir 21 días de meditación, o la gratitud para dar las gracias cada día. Para poner nombre a tu [estado de ánimo](/es/herramientas/como-me-siento-hoy.html) cada día, un termómetro de emociones empieza con un cielo."
+        "Elige la calma para vivir 21 días de meditación, o la gratitud para dar las gracias cada día. Para poner nombre a tu [estado de ánimo](/es/herramientas/como-me-siento-hoy.html) cada día, un termómetro de emociones empieza con un cielo.", "¿Nunca has meditado? El [reto 7 días](/es/herramientas/reto-7-dias.html) y luego el [reto 14 días](/es/herramientas/reto-14-dias.html) preparan el terreno con suavidad."
       ]
     },
     {
@@ -159,6 +159,8 @@
     }
   },
   "liens": [
+    "/es/herramientas/reto-7-dias.html",
+    "/es/herramientas/reto-14-dias.html",
     "/es/herramientas/reto-30-dias.html",
     "/es/herramientas/programa-de-meditacion.html",
     "/es/blog/rutina-de-meditacion.html",

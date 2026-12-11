@@ -1,0 +1,533 @@
+{
+ "slug": "reto-14-dias",
+ "mots": {
+  "_note": "11-12 — «reto 14 días» y «14 días de meditación» no medidos en Keyword Planner: elegidos por la intención exacta y en paralelo con «reto 21 días» (480 al mes). «rutina de meditación» pertenece a /es/blog/rutina-de-meditacion.html: esta página la enlaza sin buscarla.",
+  "principal": {
+   "mot": "reto 14 días",
+   "volume": null
+  },
+  "second": {
+   "mot": "14 días de meditación",
+   "volume": null
+  },
+  "autres": [
+   {
+    "mot": "reto de 14 días",
+    "volume": null
+   },
+   {
+    "mot": "reto de dos semanas",
+    "volume": null
+   }
+  ]
+ },
+ "seo": "Reto 14 días gratis: 14 días de meditación, paso a paso",
+ "desc": "Empieza el reto 14 días: dos semanas para instalar la meditación, de 5 a 12 minutos al día. Un mapa para subir a la cima, en español y sin registro.",
+ "h1": "Reto 14 días: dos semanas para instalar la meditación",
+ "image_sujet": "Reto 14 días",
+ "legende": "Cada día de práctica te acerca un poco más a la cima.",
+ "fil": "Reto 14 días",
+ "court": "Reto 14 días",
+ "carte": "Dos semanas para instalar la meditación, etapa a etapa.",
+ "lead": "¿Ya has probado a meditar y quieres que esta vez dure? Este reto te propone **14 días de meditación**, de 5 a 12 minutos al día. Cada día te hace subir una etapa hacia la cima.",
+ "outil": {
+  "jour_n": "Día {j}",
+  "debut_l": "Empiezo el",
+  "sous_encours": "Empezado el {d} · día {j} de {n}",
+  "sous_avant": "Tu reto empieza el {d}. Mientras tanto, lee el primer día.",
+  "pc": "{f} de {n} días hechos",
+  "serie_0": "todavía sin racha",
+  "serie_1": "día seguido",
+  "serie_n": "días seguidos",
+  "semn": "{f}/{n}",
+  "jour_k": "Día {j} · {m} min",
+  "auj": "Hoy",
+  "etapes_t": "Cómo hacerlo",
+  "pq_t": "Por qué funciona",
+  "aide_t": "Para ayudarte",
+  "aide_outil": "Herramienta gratis",
+  "aide_page": "Para leer",
+  "aide_app": "En la app MeditaDream",
+  "lance": "Iniciar temporizador · {m} min",
+  "relance": "Repetir la práctica · {m} min",
+  "pause": "Pausa",
+  "reprendre": "Seguir",
+  "arreter": "Parar",
+  "son_l": "Cuenco tibetano al principio y al final",
+  "fini_min": "¡Bien hecho: {m} minutos de meditación!",
+  "c_fait": "Hecho",
+  "c_defait": "Hecho · deshacer",
+  "fs_auj": "Marca tu día cuando hayas hecho la práctica.",
+  "fs_passe": "Todavía sin hacer: puedes recuperarlo.",
+  "cell": "Día {j}: {t}, {etat}",
+  "etat_ok": "hecho",
+  "etat_auj": "hoy",
+  "etat_passe": "todavía sin hacer",
+  "etat_futur": "próximamente",
+  "dire_defait": "Día {j} desmarcado.",
+  "dire_cree": "¡Adelante! Tu reto empieza el {d}.",
+  "dire_jour": "Día {j}: {t}",
+  "dire_lance": "Temporizador iniciado para {m} minutos.",
+  "dire_fin": "Se acabó el tiempo. Día {j} marcado.",
+  "note_l": "Lo que he notado",
+  "note_f": "opcional",
+  "note_ph": "Una sensación, un pensamiento o un pequeño cambio",
+  "note_ok": "Nota guardada",
+  "note_jour": "Día {j}",
+  "final_jours": "días hechos",
+  "final_min": "minutos de meditación",
+  "final_record": "mejor racha",
+  "final_notes": "Tus notas",
+  "suite_t": "¿Y ahora qué?",
+  "suite_app_t": "Seguir en la app",
+  "suite_app_d": "{meds} meditaciones guiadas, tu dragón y tu Pasaporte Zen. Gratis, sin anuncios ni cuenta.",
+  "partager": "Compartir mi reto",
+  "carte_b": "Descargar mi tarjeta",
+  "changer": "Empezar de nuevo",
+  "changer_ok": "Sí, borrarlo todo",
+  "rappel_t": "Un recordatorio al día en tu calendario",
+  "heure_l": "Hora",
+  "ics_b": "Descargar los recordatorios",
+  "ics_ok": "Recordatorios listos: abre el archivo para añadirlos a tu calendario.",
+  "carte_l1": "{f} de {n} días",
+  "carte_l2": "{m} minutos de meditación · mejor racha: {s}",
+  "carte_ok": "Tarjeta descargada",
+  "app_fin": "Sigue en la app: cada minuto hace crecer a tu dragón compañero. Gratis y sin cuenta.",
+  "aria": "Reto 14 días",
+  "intro_k": "Reto 14 días",
+  "intro_h": "Dos semanas, catorce etapas, una cima",
+  "intro_p": "Cada día, una práctica guiada te hace subir una etapa. El día 7 descansas en el campamento base. El día 14 llegas a la cima.",
+  "prog_t": "Tu plan de 14 días",
+  "semaines": [
+   {
+    "t": "Semana 1 · Los cimientos",
+    "d": "Tu rincón, tu respiración y tu cuerpo: pones las bases, de 5 a 8 minutos."
+   },
+   {
+    "t": "Semana 2 · La subida",
+    "d": "Emociones, bondad y vida diaria: subes hasta 12 minutos."
+   }
+  ],
+  "creer": "Empezar mi reto 14 días",
+  "titre": "Tu subida de 14 días",
+  "sous_fini": "Subida terminada: {f} de {n} días",
+  "bande_t": "Tus 14 etapas",
+  "fs_ok": "Bien hecho, etapa {j} superada. ¡Hasta mañana!",
+  "fs_fin": "¡Bien hecho, última etapa superada! Tu balance te espera justo debajo.",
+  "avenir": "Esta etapa se abre el {d}.",
+  "dire_fait": "Día {j} marcado: tu caminante sube una etapa. {f} de {n}.",
+  "fete_fin": "¡Has llegado a la cima!",
+  "note_aide": "140 caracteres como máximo. Tu nota se queda en este navegador y vuelve en tus balances.",
+  "mi_k": "Campamento base · día 7",
+  "mi_h": "Estás en el campamento base",
+  "mi_p": "Ya llevas la mitad del camino. Repasa tu semana antes de seguir hacia la cima.",
+  "mi_q": "El test del día 7 te ayuda a elegir tu práctica para la semana que viene.",
+  "mi_futur": "El campamento base se abre el {d}.",
+  "final_k": "Balance de tu subida",
+  "final_h": "Has llegado a la cima",
+  "final_h0": "Tu subida ha terminado: {f} de {n} días",
+  "final_p": "Dos semanas de práctica son un camino de verdad. Quédate con tu práctica favorita y repítela cada día.",
+  "final_sans_note": "Ninguna nota durante tu subida. La próxima vez, basta una frase al día.",
+  "final_futur": "Tu balance se abrirá el {d}, en la cima.",
+  "suite_defi21_t": "El reto 21 días",
+  "suite_defi21_d": "Tres semanas para afianzar tu nuevo hábito.",
+  "suite_defis_t": "El reto 30 días",
+  "suite_defis_d": "Crea tu propio reto, con el tema que elijas.",
+  "rappel_aide": "Elige la hora y abre el archivo descargado. Tu calendario añade un recordatorio para cada uno de los 14 días.",
+  "ics_nom": "reto 14 dias",
+  "ics_titre": "Reto 14 días · día {j}: {t} ({m} min)",
+  "partage_txt": "Me apunto a un reto 14 días de meditación, de 5 a 12 minutos al día. ¿Subes conmigo?",
+  "partage_fin": "He llegado a la cima: 14 días de meditación, {m} minutos en total. ¿Y tú, te animas?",
+  "carte_k": "Mi reto 14 días",
+  "carte_k_ok": "Reto 14 días superado",
+  "img_alt": "Mapa a tinta y lápices de colores: un camino en zigzag sube del lago al monasterio de la cima",
+  "img_titre": "Tu mapa: cada día hecho te acerca a la cima",
+  "img_leg": "Día 1 junto al lago, día 7 en el campamento base, día 14 en el monasterio de la cima.",
+  "jours": [
+   {
+    "court": "Tu rincón",
+    "t": "Tu rincón, tu hora",
+    "c": "Hoy eliges un lugar y un momento para meditar. Si son los mismos cada día, todo es más fácil.",
+    "f": [
+     "Elige un rincón tranquilo y una hora que te vaya bien.",
+     "Siéntate con la espalda recta y las manos sobre los muslos.",
+     "Respira con naturalidad y siente tu cuerpo apoyado."
+    ],
+    "pq": "Un lugar y una hora fijos se convierten en una señal. Tu mente entiende pronto que es el momento de frenar.",
+    "lien_t": "Un cuenco tibetano para tus 5 minutos"
+   },
+   {
+    "court": "La respiración",
+    "t": "La respiración como ancla",
+    "c": "Hoy tu respiración se convierte en tu ancla. Cada vez que te distraes, vuelves a ella.",
+    "f": [
+     "Siente el aire que entra y sale por la nariz.",
+     "Cuando tu mente se escape, date cuenta.",
+     "Luego vuelve con suavidad a la siguiente respiración."
+    ],
+    "pq": "Volver a la respiración una y otra vez entrena tu atención. Es el gesto básico de la meditación.",
+    "lien_t": "La burbuja respira contigo"
+   },
+   {
+    "court": "El cuerpo",
+    "t": "Habitar tu cuerpo",
+    "c": "Hoy recorres tu cuerpo de los pies a la cabeza. Sientes sin cambiar nada.",
+    "f": [
+     "Lleva la atención a los pies y sube despacio.",
+     "Detente en cada zona durante dos respiraciones.",
+     "Termina sintiendo cómo respira todo tu cuerpo."
+    ],
+    "pq": "Sentir el cuerpo devuelve la mente al momento presente. También notas tensiones que ya no sentías.",
+    "lien_t": "El body scan guiado por una voz"
+   },
+   {
+    "court": "Los sonidos",
+    "t": "Escuchar sin elegir",
+    "c": "Hoy los sonidos son tu ancla. Los agradables y también los demás.",
+    "f": [
+     "Cierra los ojos y escucha los sonidos a tu alrededor.",
+     "Fíjate en cómo empieza, dura y termina cada uno.",
+     "Acoge cada sonido sin juzgarlo."
+    ],
+    "pq": "Los sonidos llegan solos y se van solos. Escucharlos te enseña a dejar pasar lo que viene.",
+    "lien_t": "Lluvia, bosque o ruido blanco de fondo"
+   },
+   {
+    "court": "Volver",
+    "t": "Volver, sin juzgarte",
+    "c": "Tu mente se va a distraer, y es normal. Hoy practicas volver con suavidad.",
+    "f": [
+     "Lleva la atención a tu respiración.",
+     "Cuando te distraigas, dite «vuelvo», sin reproches.",
+     "Cuenta tus vueltas: cada una es un logro."
+    ],
+    "pq": "Cada vuelta refuerza tu atención, como una repetición en el gimnasio. Juzgarte solo añade distracción.",
+    "lien_t": "Un gong suave marca el final"
+   },
+   {
+    "court": "La calma",
+    "t": "La respiración que calma",
+    "c": "Hoy ralentizas la respiración para calmar el cuerpo. Cinco segundos para inhalar y cinco para exhalar.",
+    "f": [
+     "Inhala por la nariz contando hasta cinco.",
+     "Exhala despacio contando hasta cinco.",
+     "Mantén este ritmo hasta el cuenco final."
+    ],
+    "pq": "Seis respiraciones por minuto es el ritmo de la coherencia cardíaca. Esta respiración lenta ayuda a tu cuerpo a relajarse.",
+    "lien_t": "Una guía visual para seguir el ritmo"
+   },
+   {
+    "court": "El campamento",
+    "t": "Campamento base",
+    "c": "Ya llevas la mitad del camino. Hoy repites tu práctica favorita y haces balance.",
+    "f": [
+     "Elige la práctica de la semana que mejor te sentó.",
+     "Practícala durante 8 minutos.",
+     "Después haz el test para descubrir tu tipo de meditación."
+    ],
+    "pq": "Hacer balance te ayuda a quedarte con lo que te funciona. Sigues con una práctica elegida, no impuesta.",
+    "lien_t": "Descubre la meditación que te va"
+   },
+   {
+    "court": "La emoción",
+    "t": "Acoger una emoción",
+    "c": "Hoy observas lo que sientes. Una emoción se mira como el tiempo que hace.",
+    "f": [
+     "Pregúntate qué sientes ahora mismo.",
+     "Ponle un nombre sencillo: alegría, cansancio o enfado.",
+     "Respira con ella sin intentar echarla."
+    ],
+    "pq": "Poner nombre a una emoción la hace menos intensa. Lo observaron investigadores de la Universidad de California en 2007.",
+    "lien_t": "Cómo te sientes hoy, en un minuto"
+   },
+   {
+    "court": "La bondad",
+    "t": "Un poco de bondad",
+    "c": "Hoy cultivas la bondad. Primero hacia ti y luego hacia alguien a quien quieres.",
+    "f": [
+     "Repite en silencio: «Que yo esté en paz».",
+     "Piensa en una persona querida y deséale lo mismo.",
+     "Después amplía ese deseo a todo el mundo."
+    ],
+    "pq": "En 2008, el equipo de Barbara Fredrickson midió más emociones positivas en quienes practicaban la bondad amorosa.",
+    "lien_t": "Todo sobre la meditación metta"
+   },
+   {
+    "court": "La marcha",
+    "t": "Caminar con atención",
+    "c": "Hoy meditas caminando. En la calle o en casa, bastan unos pasos.",
+    "f": [
+     "Camina el doble de despacio que de costumbre.",
+     "Siente cómo cada pie se apoya y se levanta.",
+     "Cuando tu mente se vaya, vuelve a tus pasos."
+    ],
+    "pq": "Meditar en movimiento te ayuda a estar presente en todas partes, no solo sobre un cojín. Tus pasos se vuelven un ancla, como la respiración.",
+    "lien_t": "Meditar caminando, sin sentarte"
+   },
+   {
+    "court": "Los pensamientos",
+    "t": "Ver pasar tus pensamientos",
+    "c": "Hoy observas tus pensamientos sin seguirlos. Como nubes que cruzan el cielo.",
+    "f": [
+     "Lleva la atención a tu respiración.",
+     "Cuando llegue un pensamiento, ponle nombre: «recuerdo», «plan» o «preocupación».",
+     "Luego déjalo pasar y vuelve a la respiración."
+    ],
+    "pq": "Nombrar un pensamiento crea un poco de espacio entre él y tú. Lo ves pasar sin que te arrastre.",
+    "lien_t": "Qué hacer con tus pensamientos al meditar"
+   },
+   {
+    "court": "La comida",
+    "t": "Meditar comiendo",
+    "c": "Hoy meditas durante una comida. Un solo bocado puede convertirse en una meditación.",
+    "f": [
+     "Mira un alimento como si fuera la primera vez.",
+     "Huélelo y luego mastica muy despacio.",
+     "Fíjate en cada sabor hasta el último bocado."
+    ],
+    "pq": "Este ejercicio viene del programa MBSR de Jon Kabat-Zinn. Te enseña a meditar en mitad de tu día.",
+    "lien_t": "Meditar en el día a día, sin cojín"
+   },
+   {
+    "court": "La apertura",
+    "t": "La conciencia abierta",
+    "c": "Hoy ya no tienes una sola ancla. Acoges todo lo que aparece.",
+    "f": [
+     "Empieza con unos minutos en tu respiración.",
+     "Después abre tu atención a los sonidos, las sensaciones y los pensamientos.",
+     "Deja pasar todo sin retener nada, hasta el cuenco."
+    ],
+    "pq": "Después de doce días, tu atención es más estable. Puedes abrirla a todo sin perderte.",
+    "lien_t": "Un cuenco tibetano para tus 12 minutos"
+   },
+   {
+    "court": "La cima",
+    "t": "La cima",
+    "c": "Ya estás arriba. Hoy eliges tú la práctica para celebrar estas dos semanas.",
+    "f": [
+     "Elige la práctica que mejor te ha sentado.",
+     "Practícala durante 12 minutos.",
+     "Termina dando las gracias por el camino recorrido."
+    ],
+    "pq": "Elegir tu práctica alimenta tu motivación. Es lo que muestran los trabajos de Deci y Ryan sobre la autonomía.",
+    "lien_t": ""
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "definicion",
+   "h2": "¿Qué es el reto 14 días?",
+   "toc": "El reto 14 días",
+   "def": "El **reto 14 días** es un plan de dos semanas para instalar la meditación en tu vida. Cada día, una práctica guiada de 5 a 12 minutos.",
+   "p": [
+    "La primera semana pone las bases: tu rincón, tu respiración y tu cuerpo. La segunda te lleva hacia las emociones y la vida diaria.",
+    "También se le llama reto de dos semanas. Aquí, cada día marcado te sube una etapa en el mapa, hasta la cima.",
+    "¿Nunca has meditado? Empieza mejor por el [reto 7 días](/es/herramientas/reto-7-dias.html), una semana para descubrir."
+   ]
+  },
+  {
+   "id": "plan",
+   "h2": "14 días de meditación, semana a semana",
+   "toc": "El plan",
+   "p": [
+    "Las duraciones suben poco a poco, de 5 a 12 minutos. El día 7, el campamento base te ayuda a hacer balance."
+   ],
+   "table": {
+    "head": [
+     "Día",
+     "Práctica",
+     "Duración"
+    ],
+    "rows": [
+     [
+      "Día 1",
+      "Tu rincón, tu hora: un lugar y un momento fijos",
+      "5 min"
+     ],
+     [
+      "Día 2",
+      "La respiración como ancla",
+      "5 min"
+     ],
+     [
+      "Día 3",
+      "Habitar tu cuerpo: un body scan corto",
+      "6 min"
+     ],
+     [
+      "Día 4",
+      "Escuchar los sonidos sin elegir",
+      "6 min"
+     ],
+     [
+      "Día 5",
+      "Volver a la respiración, sin juzgarte",
+      "7 min"
+     ],
+     [
+      "Día 6",
+      "La respiración que calma: seis por minuto",
+      "7 min"
+     ],
+     [
+      "Día 7",
+      "Campamento base: tu práctica favorita y un test",
+      "8 min"
+     ],
+     [
+      "Día 8",
+      "Acoger una emoción",
+      "8 min"
+     ],
+     [
+      "Día 9",
+      "Un poco de bondad",
+      "9 min"
+     ],
+     [
+      "Día 10",
+      "Caminar con atención",
+      "10 min"
+     ],
+     [
+      "Día 11",
+      "Ver pasar tus pensamientos",
+      "10 min"
+     ],
+     [
+      "Día 12",
+      "Meditar comiendo",
+      "10 min"
+     ],
+     [
+      "Día 13",
+      "La conciencia abierta",
+      "12 min"
+     ],
+     [
+      "Día 14",
+      "La cima: tu práctica, tu elección",
+      "12 min"
+     ]
+    ]
+   },
+   "p2": [
+    "Cada día te propone una [herramienta gratis](/es/herramientas/) o un artículo del sitio. También encuentras una sesión guiada de la app MeditaDream."
+   ]
+  },
+  {
+   "id": "como-funciona",
+   "h2": "¿Cómo funciona este reto de dos semanas?",
+   "toc": "Cómo funciona",
+   "howto": true,
+   "steps": [
+    [
+     "Elige el día de inicio",
+     "Hoy u otro día. Tu plan se ajusta a esa fecha, sin cuenta ni registro."
+    ],
+    [
+     "Haz la práctica del día",
+     "Lee los tres pasos y pon en marcha el temporizador. Un cuenco tibetano suena al principio y al final."
+    ],
+    [
+     "Marca tu día",
+     "Tu caminante sube una etapa en el mapa. Tu progreso se queda en este navegador."
+    ],
+    [
+     "Haz balance en el campamento base",
+     "El día 7, tu balance repasa tu semana y tus notas. Un test te ayuda a elegir tu práctica."
+    ],
+    [
+     "Llega a la cima",
+     "El día 14 te espera tu balance completo, con una tarjeta para compartir."
+    ]
+   ],
+   "p2": [
+    "También puedes descargar recordatorios para tu calendario, uno al día y a la hora que elijas. El archivo se crea en tu dispositivo."
+   ]
+  },
+  {
+   "id": "por-que-14-dias",
+   "h2": "¿Por qué dos semanas para instalar la meditación?",
+   "toc": "Por qué 14 días",
+   "p": [
+    "Dos semanas te dan tiempo para repetir cada gesto varias veces. Tu práctica se vuelve familiar y luego más fácil de empezar.",
+    "En 2010, un equipo del University College de Londres siguió a personas que adoptaban un hábito nuevo. La mediana fue de 66 días hasta que se volvió automático."
+   ],
+   "p2": [
+    "Dos semanas no bastan para afianzarlo todo. Te dan un impulso de verdad, y un día perdido no rompe nada."
+   ]
+  },
+  {
+   "id": "despues-de-14-dias",
+   "h2": "Después del reto 14 días: mantener el impulso",
+   "toc": "¿Y después?",
+   "p": [
+    "En la cima, elige la práctica que mejor te sienta. Mantenla cada día, a la misma hora."
+   ],
+   "p2": [
+    "Para ir más lejos, el [reto 21 días](/es/herramientas/reto-21-dias.html) te ayuda a afianzar el hábito.",
+    "El [reto 30 días](/es/herramientas/reto-30-dias.html) te deja crear tu propio reto, con el tema que elijas."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "En la app: seguir subiendo después del reto 14 días",
+  "toc": "En la app",
+  "t": "Sigue subiendo en la app",
+  "bandeau": "{meds} meditaciones guiadas en español, un temporizador y un dragón que crece contigo. Gratis, sin anuncios ni cuenta.",
+  "p": [
+   "Cada día del reto te propone una sesión guiada de la app MeditaDream. Tu dragón compañero nace tras 10 minutos de meditación y crece con cada sesión.",
+   "Aquí tienes cinco sesiones para alargar tus dos semanas."
+  ],
+  "seances": [
+   "appren02",
+   "tradi02",
+   "croiss01",
+   "cons06",
+   "lieux03"
+  ],
+  "pourquoi": {
+   "appren02": "Hacer de la respiración un hilo al que volver.",
+   "tradi02": "La calma mental tibetana, estable y clara.",
+   "croiss01": "Dejar estar una emoción difícil, sin luchar.",
+   "cons06": "Deseos de paz para ti y luego para los demás.",
+   "lieux03": "Un santuario en las montañas, por encima de las nubes."
+  }
+ },
+ "liens": [
+  "/es/herramientas/reto-7-dias.html",
+  "/es/herramientas/reto-21-dias.html",
+  "/es/herramientas/reto-30-dias.html",
+  "/es/herramientas/programa-de-meditacion.html",
+  "/es/blog/programa-de-meditacion-para-principiantes-4-semanas.html",
+  "/es/blog/meditacion-en-el-dia-a-dia.html"
+ ],
+ "faq": [
+  [
+   "¿El reto 14 días sirve para empezar?",
+   "Sí. La primera semana repasa lo básico, de 5 a 8 minutos. Si nunca has meditado, el reto 7 días es una entrada más suave."
+  ],
+  [
+   "¿Cuánto tiempo meditar cada día?",
+   "De 5 a 12 minutos. Las duraciones suben despacio para que tu atención se acostumbre sin esfuerzo."
+  ],
+  [
+   "¿Qué pasa si me salto un día?",
+   "Recupéralo al día siguiente o sigue con el próximo. Tu caminante te espera: un día perdido no borra nada."
+  ],
+  [
+   "¿Por qué hay un campamento base el día 7?",
+   "Es un momento para hacer balance. Relees tus notas y descubres el tipo de meditación que te va."
+  ],
+  [
+   "¿Qué hacer después de 14 días de meditación?",
+   "Mantén tu práctica favorita cada día. Para afianzar el hábito, el reto 21 días toma el relevo."
+  ],
+  [
+   "¿El reto 14 días es gratis?",
+   "Sí. Es gratis, sin cuenta ni registro. Tu progreso se queda en este navegador, en tu dispositivo."
+  ]
+ ]
+}

@@ -32,7 +32,10 @@
   "partage": "Je viens de méditer avec ce minuteur en ligne gratuit. Il finit sur un gong tout doux.",
   "fin_app": "Dans l’app MeditaDream, le minuteur sonne même écran verrouillé. Tu y trouves aussi {meds} méditations guidées et des dizaines de sons d’ambiance. Gratuite, sans publicité ni compte.",
   "stats_seances": "Séances faites ici : {n}", "stats_minutes": "Minutes méditées : {n}",
-  "dire_debut": "La séance commence.", "dire_fin": "La séance est terminée.", "dire_pause": "Séance en pause."
+  "dire_debut": "La séance commence.", "dire_fin": "La séance est terminée.", "dire_pause": "Séance en pause.",
+  "cred_p": "Les fonds sonores et le bol chantant viennent de Freesound, partagés par leurs auteurs sous licence libre. Merci à eux.",
+  "cred_ti": "« {t} »", "cred_par": "par", "cred_by": "licence CC BY 4.0", "cred_modif": "Extrait mis en boucle, niveau harmonisé.",
+  "cred_cc0_t": "Domaine public (CC0)", "cred_cc0": "licence CC0 1.0", "cred_cl_t": "Gongs et bol", "cred_cl": "Le gong et le gong grave sont créés pour MeditaDream."
  },
  "sections": [
   {"id": "definition", "h2": "Un minuteur méditation, c’est quoi ?", "toc": "Définition",
@@ -72,7 +75,8 @@
    "ul": ["**Semaine 1** : 5 minutes par jour, à la même heure.", "**Semaine 2** : 10 minutes, si tu te sens bien.", "**Ensuite** : 15 à 20 minutes, une ou deux fois par jour."],
    "p2": ["Si une séance te paraît longue, reviens à la durée d’avant. La régularité compte plus que la durée.",
           "Tu as très peu de temps ? Nos [méditations rapides](/fr/meditations/meditation-courte-4-minutes.html) durent 5 minutes ou moins."],
-   "essayer": "Commencer par 5 minutes", "essayer_v": "5"}
+   "essayer": "Commencer par 5 minutes", "essayer_v": "5"},
+  {"id": "credits", "h2": "Crédits des sons", "toc": "Crédits"}
  ],
  "app": {
   "h2": "Dans l’app : un minuteur qui sonne même écran verrouillé", "toc": "Dans l’app",

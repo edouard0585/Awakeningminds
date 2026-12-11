@@ -232,7 +232,7 @@ def credits_html(c):
     for k in ('pluie', 'riviere', 'oiseaux', 'nuit', 'feu', 'bols', 'carillons', 'monocorde', 'aum'):
         t, a, fs, _ = CREDITS[k]
         zero.append(f'{E(noms[k])} ({lien("https://freesound.org/people/" + fs + "/", a)})')
-    lis.append(f'<li><b>{E(o["cred_cc0_t"])}</b>{dp} {", ".join(zero)}. {lien(CC_0[L], o["cred_cc0"])}.</li>')
+    lis.append(f'<li><b>{E(o["cred_cc0_t"])}</b>{dp} {", ".join(zero)}, {lien(CC_0[L], o["cred_cc0"])}.</li>')   # 12-12 : « …, licence CC0 1.0. » (et non « . licence »)
     lis.append(f'<li><b>{E(o["cred_ed_t"])}</b>{dp} {E(o["cred_ed"])}</li>')
     lis.append(f'<li><b>{E(o["cred_br_t"])}</b>{dp} {E(o["cred_br"])}</li>')
     return f'<p>{E(o["cred_p"])}</p><ul class="so-cred">{"".join(lis)}</ul>'

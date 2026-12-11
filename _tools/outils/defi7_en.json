@@ -1,0 +1,413 @@
+{
+ "slug": "7-day-challenge",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/kp.json): “7 day challenge” 320 a month and “7 day meditation challenge” 20, low competition. “7 day meditation” belongs to the meditation program page and “how to start meditating” to /en/blog/how-to-start-meditating-beginners-guide.html: this page links to them without targeting them. “7 day challenge” is still listed among the other keywords of defis_en.json (30 day challenge): the coordinator decides.",
+  "principal": {
+   "mot": "7 day challenge",
+   "volume": 320
+  },
+  "second": {
+   "mot": "7 day meditation challenge",
+   "volume": 20
+  },
+  "autres": [
+   {
+    "mot": "one week meditation challenge",
+    "volume": null
+   },
+   {
+    "mot": "meditation challenge for beginners",
+    "volume": null
+   }
+  ]
+ },
+ "seo": "7 day challenge: a 7 day meditation challenge for beginners",
+ "desc": "Take the free 7 day challenge: one week to discover meditation, 3 to 7 minutes a day. Color in a rainbow as you go. No sign-up and no ads.",
+ "h1": "7 day challenge: one week to discover meditation",
+ "image_sujet": "7 day challenge",
+ "legende": "A few quiet minutes are enough to take the first step.",
+ "fil": "7 day challenge",
+ "court": "7 day challenge",
+ "carte": "One week to discover meditation, one color a day.",
+ "lead": "Curious about meditation but not sure where to begin? This **7 day meditation challenge** gives you one short practice a day, from 3 to 7 minutes. Each day opens a new door and colors one band of your rainbow.",
+ "outil": {
+  "jour_n": "Day {j}",
+  "debut_l": "I start on",
+  "sous_encours": "Started on {d} · day {j} of {n}",
+  "sous_avant": "Your challenge starts on {d}. Read day 1 while you wait.",
+  "pc": "{f} of {n} days done",
+  "serie_0": "no streak yet",
+  "serie_1": "day in a row",
+  "serie_n": "days in a row",
+  "semn": "{f}/{n}",
+  "jour_k": "Day {j} · {m} min",
+  "auj": "Today",
+  "etapes_t": "How to do it",
+  "pq_t": "Why it works",
+  "aide_t": "To help you",
+  "aide_outil": "Free tool",
+  "aide_page": "Read",
+  "aide_app": "In the MeditaDream app",
+  "lance": "Start the timer · {m} min",
+  "relance": "Practice again · {m} min",
+  "pause": "Pause",
+  "reprendre": "Resume",
+  "arreter": "Stop",
+  "son_l": "Singing bowl at the start and the end",
+  "fini_min": "Well done: {m} minutes of meditation!",
+  "c_fait": "Done",
+  "c_defait": "Done · undo",
+  "fs_auj": "Tick off your day once you have practiced.",
+  "fs_passe": "Not done yet: you can still catch up.",
+  "cell": "Day {j}: {t}, {etat}",
+  "etat_ok": "done",
+  "etat_auj": "today",
+  "etat_passe": "not done yet",
+  "etat_futur": "coming up",
+  "dire_defait": "Day {j} unticked.",
+  "dire_cree": "Here we go: your challenge starts on {d}.",
+  "dire_jour": "Day {j}: {t}",
+  "dire_lance": "Timer started for {m} minutes.",
+  "dire_fin": "Time is up. Day {j} ticked off.",
+  "note_l": "What I noticed",
+  "note_f": "optional",
+  "note_ph": "A sensation, a thought or a small change",
+  "note_ok": "Note saved",
+  "note_jour": "Day {j}",
+  "final_jours": "days done",
+  "final_min": "minutes of meditation",
+  "final_record": "best streak",
+  "final_notes": "Your notes",
+  "suite_t": "What’s next?",
+  "suite_app_t": "Keep going in the app",
+  "suite_app_d": "{meds} guided meditations, your dragon and your Zen Passport. Free, no ads, no account.",
+  "partager": "Share my challenge",
+  "carte_b": "Download my card",
+  "changer": "Restart the challenge",
+  "changer_ok": "Yes, erase everything",
+  "rappel_t": "A daily reminder in your calendar",
+  "heure_l": "Time",
+  "ics_b": "Download the reminders",
+  "ics_ok": "Reminders ready: open the file to add them to your calendar.",
+  "carte_l1": "{f} of {n} days",
+  "carte_l2": "{m} minutes of meditation · best streak: {s}",
+  "carte_ok": "Card downloaded",
+  "app_fin": "Keep going in the app: every minute helps your companion dragon grow. Free, no account.",
+  "aria": "7 day challenge",
+  "intro_k": "7 day challenge",
+  "intro_h": "One week, seven doors, one rainbow",
+  "intro_p": "Each day, a short practice opens a new door to meditation. Tick off your day and one band of the rainbow fills with color.",
+  "prog_t": "Your 7 day plan",
+  "creer": "Start my 7 day challenge",
+  "titre": "Your rainbow week",
+  "sous_fini": "Week complete: {f} of {n} days",
+  "bande_t": "Your 7 days",
+  "fs_ok": "Well done, day {j} complete. See you tomorrow!",
+  "fs_fin": "Well done, last day complete! Your review is waiting just below.",
+  "avenir": "This day opens on {d}.",
+  "dire_fait": "Day {j} ticked off: the {c} band fills with color. {f} of {n}.",
+  "couleurs": [
+   "red",
+   "orange",
+   "yellow",
+   "green",
+   "blue",
+   "indigo",
+   "violet"
+  ],
+  "fete_fin": "Your rainbow is complete!",
+  "note_aide": "140 characters max. Your note stays in this browser and comes back in your review.",
+  "final_k": "Your week in review",
+  "final_h": "Your rainbow is complete",
+  "final_h0": "Your week is over: {f} of {n} days",
+  "final_p": "Every door you opened counts. Keep the one that feels good and do it again tomorrow.",
+  "final_sans_note": "No notes this week. Next time, one sentence is enough to keep a trace.",
+  "final_futur": "Your review opens on {d}, the last day.",
+  "porte_t": "Your favorite door",
+  "porte_p": "Which practice feels best to you? Pick it: that is the one you keep.",
+  "porte_ok": "Your door: {t}. Do it every day for {m} minutes, at the same time.",
+  "porte_lien": "Open the tool that helps",
+  "suite_defi14_t": "The 14 day challenge",
+  "suite_defi14_d": "Two weeks to make meditation part of your life, 5 to 12 minutes a day.",
+  "suite_defi21_t": "The 21 day challenge",
+  "suite_defi21_d": "Three weeks to start a habit, with a theme of your choice.",
+  "rappel_aide": "Pick a time, then open the downloaded file. Your calendar adds a reminder for each of the 7 days.",
+  "ics_nom": "7 day challenge",
+  "ics_titre": "7 day challenge · day {j}: {t} ({m} min)",
+  "partage_txt": "I’m taking a 7 day challenge to discover meditation, 3 to 7 minutes a day. Want to join me?",
+  "partage_fin": "I colored in my rainbow: 7 days of meditation, {m} minutes in all. Your turn?",
+  "carte_k": "My 7 day challenge",
+  "carte_k_ok": "7 day challenge complete",
+  "img_alt": "Seven-band rainbow drawn in ink and colored pencil above a lake and a pavilion",
+  "img_titre": "Your rainbow: one band fills with color for each day you complete",
+  "img_leg": "Day 1 is the red band on the outside. Day 7 is the violet band at the heart of the arc.",
+  "jours": [
+   {
+    "court": "Breath",
+    "t": "Three minutes to breathe",
+    "c": "Today you get to know your breath. Nothing to achieve: you simply notice.",
+    "f": [
+     "Sit up straight with your shoulders relaxed.",
+     "Feel the air flowing in and out of your nose.",
+     "Count ten breaths, then start again at one."
+    ],
+    "pq": "Watching your breath gives your attention a simple anchor. It sits at the heart of almost every meditation.",
+    "lien_t": "A bubble that breathes with you"
+   },
+   {
+    "court": "Body",
+    "t": "A tour of your body",
+    "c": "Your body always lives in the present. Today you scan it from your feet to your head.",
+    "f": [
+     "Bring your attention to your feet, then your legs.",
+     "Move slowly up to your belly, shoulders and face.",
+     "Wherever you feel tension, breathe out gently."
+    ],
+    "pq": "Feeling your body brings your mind back to the moment. This quick tour is a short version of a body scan.",
+    "lien_t": "The longer version, guided by a voice"
+   },
+   {
+    "court": "Sounds",
+    "t": "Listening to the world",
+    "c": "Today sounds become your focus. Even traffic noise will do.",
+    "f": [
+     "Close your eyes and listen to the sounds nearby.",
+     "Widen your listening to the distant sounds.",
+     "Let each sound come and go without naming or judging it."
+    ],
+    "pq": "Sounds arrive on their own, with no effort from you. Listening to them teaches you to welcome what comes without holding on.",
+    "lien_t": "Rain, forest or white noise in the background"
+   },
+   {
+    "court": "Gratitude",
+    "t": "Three precise thank-yous",
+    "c": "Today you train your eye to spot what is going well. Three small things are enough.",
+    "f": [
+     "Think of three pleasant moments from the last few days.",
+     "For each one, recall a precise detail: a taste, a face or a light.",
+     "Stay with the feeling it leaves for a few breaths."
+    ],
+    "pq": "A precise detail brings a memory back better than a general idea. Your gratitude becomes a feeling, not a list.",
+    "lien_t": "Write your thank-yous in your gratitude journal"
+   },
+   {
+    "court": "Thoughts",
+    "t": "Watching thoughts go by",
+    "c": "Thoughts will come, and that’s normal. Today you learn to watch them drift past like clouds.",
+    "f": [
+     "Rest your attention on your breath.",
+     "When a thought shows up, simply say to yourself “thinking”.",
+     "Then come back to your breath, without judging yourself."
+    ],
+    "pq": "Noticing a thought and coming back is the core of meditation. Each return strengthens your attention.",
+    "lien_t": "A soft gong marks the end"
+   },
+   {
+    "court": "Calm",
+    "t": "Breathing to settle down",
+    "c": "Today you slow your breath to calm your body. Five seconds in, five seconds out.",
+    "f": [
+     "Breathe in through your nose for a count of five.",
+     "Breathe out gently for a count of five.",
+     "Keep this rhythm until the final bowl."
+    ],
+    "pq": "Six breaths a minute is the rhythm of coherent breathing. This slow pace helps your body relax.",
+    "lien_t": "A visual guide to keep the rhythm"
+   },
+   {
+    "court": "Silence",
+    "t": "Seven minutes of silence",
+    "c": "Last day: you return to your favorite door, then let silence do the rest.",
+    "f": [
+     "Begin with your favorite practice of the week.",
+     "After a few minutes, let go of any technique.",
+     "Stay still until the bowl, listening to the quiet."
+    ],
+    "pq": "Without instructions, your attention settles by itself. You discover everything you have learned in six days.",
+    "lien_t": "Gong or singing bowl, your choice"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "definition",
+   "h2": "What is the 7 day challenge?",
+   "toc": "The 7 day challenge",
+   "def": "The **7 day challenge** is one week to discover meditation, with a short practice each day. You start with 3 minutes and finish with 7.",
+   "p": [
+    "Each day opens a different door, from the breath to silence. You try each one without pressure, then keep what feels good.",
+    "There is no score here. Every day counts, even a short one."
+   ]
+  },
+  {
+   "id": "plan",
+   "h2": "Your 7 day meditation challenge, day by day",
+   "toc": "The plan",
+   "p": [
+    "The sessions grow gently longer. Your mind gets used to sitting still, one minute at a time."
+   ],
+   "table": {
+    "head": [
+     "Day",
+     "Practice",
+     "Length"
+    ],
+    "rows": [
+     [
+      "Day 1",
+      "Breath: count ten breaths",
+      "3 min"
+     ],
+     [
+      "Day 2",
+      "Body: a tour from your feet to your head",
+      "4 min"
+     ],
+     [
+      "Day 3",
+      "Sounds: listen without judging",
+      "5 min"
+     ],
+     [
+      "Day 4",
+      "Gratitude: three precise thank-yous",
+      "5 min"
+     ],
+     [
+      "Day 5",
+      "Thoughts: watch them go by",
+      "6 min"
+     ],
+     [
+      "Day 6",
+      "Calm: six breaths a minute",
+      "6 min"
+     ],
+     [
+      "Day 7",
+      "Silence: your favorite door, then quiet",
+      "7 min"
+     ]
+    ]
+   },
+   "p2": [
+    "Each day also suggests a [free tool](/en/tools/) and a guided session from the app. On day 6, the [guided breathing exercise](/en/guided-breathing-exercises.html) helps you keep the rhythm."
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "h2": "How does this one week challenge work?",
+   "toc": "How it works",
+   "howto": true,
+   "steps": [
+    [
+     "Pick your start date",
+     "Today or another day. Your plan follows that date, with no account and no sign-up."
+    ],
+    [
+     "Do the day’s practice",
+     "Read the three steps, then start the built-in timer. A singing bowl rings at the start and the end."
+    ],
+    [
+     "Tick off your day",
+     "One band of your rainbow fills with color. Your progress stays in this browser."
+    ],
+    [
+     "Note what you noticed",
+     "One sentence is enough, 140 characters max. Your notes come back in your review."
+    ],
+    [
+     "Keep your favorite door",
+     "On day 7, your review helps you choose the practice you want to keep."
+    ]
+   ],
+   "p2": [
+    "You can also download calendar reminders, one a day at the time you choose. The file is created on your device."
+   ]
+  },
+  {
+   "id": "why-7-days",
+   "h2": "Why start with one week?",
+   "toc": "Why 7 days",
+   "p": [
+    "Seven days is short enough to stick with and long enough to feel a difference. It also gives you time to try several ways to meditate.",
+    "In 2019, a team at New York University followed people new to meditation for 13 minutes a day. The benefits for attention and mood showed up after eight weeks, not four."
+   ],
+   "p2": [
+    "So one week won’t change everything. It mostly shows you which doors suit you. After that, regular practice does the rest."
+   ]
+  },
+  {
+   "id": "after-7-days",
+   "h2": "After the 7 day challenge: keep going at your own pace",
+   "toc": "What’s next",
+   "p": [
+    "On day 7, keep your favorite door and repeat it every day. A few minutes are enough to keep the thread."
+   ],
+   "p2": [
+    "Ready for more? The [14 day challenge](/en/tools/14-day-challenge.html) helps you settle into meditation over two weeks.",
+    "After that, the [21 day challenge](/en/tools/21-day-challenge.html) and the [30 day challenge](/en/tools/30-day-challenge.html) take over.",
+    "Prefer a guided session each day? The [meditation program](/en/tools/meditation-program.html) suggests one from the app."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "In the app: keep going after your 7 day challenge",
+  "toc": "In the app",
+  "t": "Keep meditating in the app",
+  "bandeau": "{meds} guided meditations, a timer and a dragon that grows with you. Free, no ads, no account.",
+  "p": [
+   "Each day of the challenge suggests a guided session from the MeditaDream app. Your companion dragon hatches after 10 minutes of meditation and grows with every session.",
+   "Here are five short sessions to extend your week."
+  ],
+  "seances": [
+   "learnFirstSilence",
+   "appren08",
+   "4minut01",
+   "4minut03",
+   "tradi01"
+  ],
+  "pourquoi": {
+   "learnFirstSilence": "Five minutes of guided silence, gently.",
+   "appren08": "Your first meditation, explained step by step.",
+   "4minut01": "A four-minute refuge, anywhere and anytime.",
+   "4minut03": "Three minutes of precise gratitude.",
+   "tradi01": "A short introduction to Vipassana."
+  }
+ },
+ "liens": [
+  "/en/tools/14-day-challenge.html",
+  "/en/tools/21-day-challenge.html",
+  "/en/tools/30-day-challenge.html",
+  "/en/tools/meditation-program.html",
+  "/en/blog/how-to-start-meditating-beginners-guide.html",
+  "/en/blog/daily-meditation-habit.html",
+  "/en/meditations/meditation-for-beginners.html"
+ ],
+ "faq": [
+  [
+   "Do I need experience for the 7 day challenge?",
+   "No. This challenge is made for beginners. Each practice has three steps and lasts 3 to 7 minutes."
+  ],
+  [
+   "How long should a beginner meditate each day?",
+   "A few minutes is plenty. This challenge goes from 3 to 7 minutes. A little every day beats a lot once in a while."
+  ],
+  [
+   "What if I miss a day?",
+   "Catch up the next day, or simply move on to the next one. A missed day breaks nothing: every practice counts."
+  ],
+  [
+   "What is the best time of day to meditate?",
+   "The best time is the one you can keep. Many people like the morning. A calendar reminder helps you remember."
+  ],
+  [
+   "What should I do after 7 days of meditation?",
+   "Keep your favorite door and repeat it every day. To go further, the 14 day challenge helps you build the habit."
+  ],
+  [
+   "Is the 7 day challenge free?",
+   "Yes. It’s free, with no account and no sign-up. Your progress stays in this browser, on your device."
+  ]
+ ]
+}

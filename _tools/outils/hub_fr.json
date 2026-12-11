@@ -21,7 +21,7 @@
   "respirer": {"id": "respirer", "h2": "Respirer et te détendre : exercices de relaxation", "court": "Respirer et se détendre", "p": "Suis un cercle qui respire avec toi. Relâche tes muscles un par un ou parcours ton corps en entier."},
   "dormir": {"id": "dormir", "h2": "Mieux dormir", "court": "Dormir", "p": "Calcule ton heure de coucher selon tes cycles de sommeil. Puis fais le point sur tes habitudes du soir."},
   "connaitre": {"id": "te-connaitre", "h2": "Tests et quiz pour mieux te connaître", "court": "Te connaître", "p": "Quelle méditation te correspond ? Où en est ton stress ? Réponds à quelques questions et reçois des conseils simples."},
-  "pratiquer": {"id": "pratiquer", "h2": "Programmes et défis", "court": "Pratiquer", "p": "Un programme de 7 jours ou un défi de 30 jours, construits pour toi avec les séances de l’app."}
+  "pratiquer": {"id": "pratiquer", "h2": "Programmes et défis", "court": "Pratiquer", "p": "Un programme de 7 jours ou un défi de 7 à 30 jours, construits pour toi avec les séances de l’app."}
  },
  "app": {"t": "Tous ces outils, et bien plus, dans l’app MeditaDream", "p": "{meds} méditations guidées, un minuteur qui sonne écran verrouillé et ton journal. Gratuite, sans publicité ni compte."},
  "sections": [

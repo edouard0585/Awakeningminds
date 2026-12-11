@@ -1,0 +1,533 @@
+{
+ "slug": "14-day-challenge",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/kp-21-jours-1112.md and kp.json): “14 day challenge” 140 a month and “14 day meditation challenge” 10, low competition. “two week challenge” not measured.",
+  "principal": {
+   "mot": "14 day challenge",
+   "volume": 140
+  },
+  "second": {
+   "mot": "14 day meditation challenge",
+   "volume": 10
+  },
+  "autres": [
+   {
+    "mot": "two week challenge",
+    "volume": null
+   },
+   {
+    "mot": "two week meditation challenge",
+    "volume": null
+   }
+  ]
+ },
+ "seo": "14 day challenge: two weeks to build a meditation habit",
+ "desc": "Take the free 14 day challenge: two weeks to make meditation a habit, 5 to 12 minutes a day. Climb a hand-drawn map, no sign-up needed.",
+ "h1": "14 day challenge: two weeks to make meditation a habit",
+ "image_sujet": "14 day challenge",
+ "legende": "Each day of practice brings you a little closer to the top.",
+ "fil": "14 day challenge",
+ "court": "14 day challenge",
+ "carte": "Two weeks to make meditation part of your life, step by step.",
+ "lead": "Tried meditating before and want it to stick this time? This **14 day meditation challenge** gives you one guided practice a day, from 5 to 12 minutes. Each day takes you one step closer to the summit.",
+ "outil": {
+  "jour_n": "Day {j}",
+  "debut_l": "I start on",
+  "sous_encours": "Started on {d} · day {j} of {n}",
+  "sous_avant": "Your challenge starts on {d}. Read day 1 while you wait.",
+  "pc": "{f} of {n} days done",
+  "serie_0": "no streak yet",
+  "serie_1": "day in a row",
+  "serie_n": "days in a row",
+  "semn": "{f}/{n}",
+  "jour_k": "Day {j} · {m} min",
+  "auj": "Today",
+  "etapes_t": "How to do it",
+  "pq_t": "Why it works",
+  "aide_t": "To help you",
+  "aide_outil": "Free tool",
+  "aide_page": "Read",
+  "aide_app": "In the MeditaDream app",
+  "lance": "Start the timer · {m} min",
+  "relance": "Practice again · {m} min",
+  "pause": "Pause",
+  "reprendre": "Resume",
+  "arreter": "Stop",
+  "son_l": "Singing bowl at the start and the end",
+  "fini_min": "Well done: {m} minutes of meditation!",
+  "c_fait": "Done",
+  "c_defait": "Done · undo",
+  "fs_auj": "Tick off your day once you have practiced.",
+  "fs_passe": "Not done yet: you can still catch up.",
+  "cell": "Day {j}: {t}, {etat}",
+  "etat_ok": "done",
+  "etat_auj": "today",
+  "etat_passe": "not done yet",
+  "etat_futur": "coming up",
+  "dire_defait": "Day {j} unticked.",
+  "dire_cree": "Here we go: your challenge starts on {d}.",
+  "dire_jour": "Day {j}: {t}",
+  "dire_lance": "Timer started for {m} minutes.",
+  "dire_fin": "Time is up. Day {j} ticked off.",
+  "note_l": "What I noticed",
+  "note_f": "optional",
+  "note_ph": "A sensation, a thought or a small change",
+  "note_ok": "Note saved",
+  "note_jour": "Day {j}",
+  "final_jours": "days done",
+  "final_min": "minutes of meditation",
+  "final_record": "best streak",
+  "final_notes": "Your notes",
+  "suite_t": "What’s next?",
+  "suite_app_t": "Keep going in the app",
+  "suite_app_d": "{meds} guided meditations, your dragon and your Zen Passport. Free, no ads, no account.",
+  "partager": "Share my challenge",
+  "carte_b": "Download my card",
+  "changer": "Restart the challenge",
+  "changer_ok": "Yes, erase everything",
+  "rappel_t": "A daily reminder in your calendar",
+  "heure_l": "Time",
+  "ics_b": "Download the reminders",
+  "ics_ok": "Reminders ready: open the file to add them to your calendar.",
+  "carte_l1": "{f} of {n} days",
+  "carte_l2": "{m} minutes of meditation · best streak: {s}",
+  "carte_ok": "Card downloaded",
+  "app_fin": "Keep going in the app: every minute helps your companion dragon grow. Free, no account.",
+  "aria": "14 day challenge",
+  "intro_k": "14 day challenge",
+  "intro_h": "Two weeks, fourteen steps, one summit",
+  "intro_p": "Each day, a guided practice takes you one step higher. On day 7 you rest at base camp. On day 14 you reach the summit.",
+  "prog_t": "Your 14 day plan",
+  "semaines": [
+   {
+    "t": "Week 1 · The foundations",
+    "d": "Your spot, your breath and your body: you lay the groundwork, 5 to 8 minutes."
+   },
+   {
+    "t": "Week 2 · The climb",
+    "d": "Emotions, kindness and everyday life: you build up to 12 minutes."
+   }
+  ],
+  "creer": "Start my 14 day challenge",
+  "titre": "Your 14 day climb",
+  "sous_fini": "Climb complete: {f} of {n} days",
+  "bande_t": "Your 14 steps",
+  "fs_ok": "Well done, step {j} complete. See you tomorrow!",
+  "fs_fin": "Well done, final step complete! Your review is waiting just below.",
+  "avenir": "This step opens on {d}.",
+  "dire_fait": "Day {j} ticked off: your walker climbs one step. {f} of {n}.",
+  "fete_fin": "You reached the summit!",
+  "note_aide": "140 characters max. Your note stays in this browser and comes back in your reviews.",
+  "mi_k": "Base camp · day 7",
+  "mi_h": "You’ve reached base camp",
+  "mi_p": "You’re halfway there. Look back over your week before heading for the summit.",
+  "mi_q": "The day 7 quiz helps you choose your practice for the week ahead.",
+  "mi_futur": "Base camp opens on {d}.",
+  "final_k": "Your climb in review",
+  "final_h": "You reached the summit",
+  "final_h0": "Your climb is over: {f} of {n} days",
+  "final_p": "Two weeks of practice is a real journey. Keep your favorite practice and do it every day.",
+  "final_sans_note": "No notes during your climb. Next time, one sentence a day is enough.",
+  "final_futur": "Your review opens on {d}, at the summit.",
+  "suite_defi21_t": "The 21 day challenge",
+  "suite_defi21_d": "Three weeks to anchor your new habit.",
+  "suite_defis_t": "The 30 day challenge",
+  "suite_defis_d": "Build your own challenge on the theme you choose.",
+  "rappel_aide": "Pick a time, then open the downloaded file. Your calendar adds a reminder for each of the 14 days.",
+  "ics_nom": "14 day challenge",
+  "ics_titre": "14 day challenge · day {j}: {t} ({m} min)",
+  "partage_txt": "I’m taking a 14 day meditation challenge, 5 to 12 minutes a day. Want to climb with me?",
+  "partage_fin": "I reached the summit: 14 days of meditation, {m} minutes in all. Your turn?",
+  "carte_k": "My 14 day challenge",
+  "carte_k_ok": "14 day challenge complete",
+  "img_alt": "Map in ink and colored pencil: a winding path climbs from a lake to a monastery on a mountain top",
+  "img_titre": "Your map: each day you complete brings you closer to the summit",
+  "img_leg": "Day 1 by the lake, day 7 at base camp, day 14 at the monastery on the summit.",
+  "jours": [
+   {
+    "court": "Your spot",
+    "t": "Your spot, your time",
+    "c": "Today you choose a place and a time to meditate. Keeping them the same each day makes it easier.",
+    "f": [
+     "Pick a quiet spot and a time that suits you.",
+     "Sit up straight with your hands resting on your thighs.",
+     "Breathe naturally and feel your body settle."
+    ],
+    "pq": "A fixed place and time become a cue. Your mind quickly learns that it’s time to slow down.",
+    "lien_t": "A singing bowl for your 5 minutes"
+   },
+   {
+    "court": "Breath",
+    "t": "The breath as an anchor",
+    "c": "Today your breath becomes your anchor. Each time you drift away, you come back to it.",
+    "f": [
+     "Feel the air flowing in and out of your nose.",
+     "When your mind wanders, notice it.",
+     "Then gently return to the next breath."
+    ],
+    "pq": "Coming back to the breath again and again trains your attention. It’s the basic move of meditation.",
+    "lien_t": "A bubble that breathes with you"
+   },
+   {
+    "court": "Body",
+    "t": "Living in your body",
+    "c": "Today you scan your body from your feet to your head. You feel without changing anything.",
+    "f": [
+     "Bring your attention to your feet, then move slowly up.",
+     "Pause on each area for two breaths.",
+     "Finish by feeling your whole body breathe."
+    ],
+    "pq": "Feeling your body brings your mind back to the moment. You also notice tension you had stopped feeling.",
+    "lien_t": "The body scan, guided by a voice"
+   },
+   {
+    "court": "Sounds",
+    "t": "Listening without choosing",
+    "c": "Today sounds become your anchor. The pleasant ones and all the others.",
+    "f": [
+     "Close your eyes and listen to the sounds around you.",
+     "Notice how each one starts, lasts and fades.",
+     "Welcome every sound without judging it."
+    ],
+    "pq": "Sounds come and go on their own. Listening to them teaches you to let things pass.",
+    "lien_t": "Rain, forest or white noise in the background"
+   },
+   {
+    "court": "Return",
+    "t": "Coming back, without judging",
+    "c": "Your mind will wander, and that’s normal. Today you practice coming back gently.",
+    "f": [
+     "Rest your attention on your breath.",
+     "When you drift off, tell yourself “back again”, with no blame.",
+     "Count your returns: each one is a success."
+    ],
+    "pq": "Each return strengthens your attention, like a rep at the gym. Judging yourself only adds distraction.",
+    "lien_t": "A soft gong marks the end"
+   },
+   {
+    "court": "Calm",
+    "t": "The calming breath",
+    "c": "Today you slow your breath to calm your body. Five seconds in, five seconds out.",
+    "f": [
+     "Breathe in through your nose for a count of five.",
+     "Breathe out slowly for a count of five.",
+     "Keep this rhythm until the final bowl."
+    ],
+    "pq": "Six breaths a minute is the rhythm of coherent breathing. This slow pace helps your body relax.",
+    "lien_t": "A visual guide to keep the rhythm"
+   },
+   {
+    "court": "Camp",
+    "t": "Base camp",
+    "c": "You’re halfway there. Today you repeat your favorite practice, then take stock.",
+    "f": [
+     "Choose the practice from this week that felt best.",
+     "Do it for 8 minutes.",
+     "Then take the quiz to find your meditation style."
+    ],
+    "pq": "Taking stock helps you keep what works for you. You set off again with a practice you chose yourself.",
+    "lien_t": "Find the meditation that suits you"
+   },
+   {
+    "court": "Emotion",
+    "t": "Welcoming an emotion",
+    "c": "Today you look at what you’re feeling. An emotion can be watched like the weather.",
+    "f": [
+     "Ask yourself what you are feeling right now.",
+     "Give it a simple name: joy, tiredness or anger.",
+     "Breathe with it without trying to push it away."
+    ],
+    "pq": "Putting a feeling into words makes it less intense. Researchers at the University of California observed this in 2007.",
+    "lien_t": "Check in with your mood"
+   },
+   {
+    "court": "Kindness",
+    "t": "A little kindness",
+    "c": "Today you grow kindness. First toward yourself, then toward someone you love.",
+    "f": [
+     "Repeat silently: “May I be at peace.”",
+     "Think of someone dear to you and wish them the same.",
+     "Then widen this wish to everyone."
+    ],
+    "pq": "In 2008, Barbara Fredrickson’s team found more positive emotions in people who practiced loving-kindness.",
+    "lien_t": "All about loving-kindness meditation"
+   },
+   {
+    "court": "Walking",
+    "t": "Mindful walking",
+    "c": "Today you meditate while walking. Outdoors or at home, a few steps are enough.",
+    "f": [
+     "Walk twice as slowly as usual.",
+     "Feel each foot land, then lift.",
+     "When your mind wanders, come back to your steps."
+    ],
+    "pq": "Meditating in motion helps you stay present everywhere, not only on a cushion. Your steps become an anchor, like your breath.",
+    "lien_t": "How to practice walking meditation"
+   },
+   {
+    "court": "Thoughts",
+    "t": "Watching your thoughts go by",
+    "c": "Today you watch your thoughts without following them. Like clouds crossing the sky.",
+    "f": [
+     "Rest your attention on your breath.",
+     "When a thought arrives, label it: “memory”, “plan” or “worry”.",
+     "Then let it pass and return to your breath."
+    ],
+    "pq": "Labeling a thought creates a little space between it and you. You watch it pass without getting carried away.",
+    "lien_t": "What to do with your thoughts while meditating"
+   },
+   {
+    "court": "Meal",
+    "t": "Mindful eating",
+    "c": "Today you meditate during a meal. A single bite can become a meditation.",
+    "f": [
+     "Look at a piece of food as if for the first time.",
+     "Smell it, then chew very slowly.",
+     "Notice every flavor down to the last bite."
+    ],
+    "pq": "This exercise comes from Jon Kabat-Zinn’s MBSR program. It teaches you to meditate in the middle of your day.",
+    "lien_t": "Meditation in daily life, no cushion needed"
+   },
+   {
+    "court": "Openness",
+    "t": "Open awareness",
+    "c": "Today you no longer use a single anchor. You welcome whatever shows up.",
+    "f": [
+     "Start with a few minutes on your breath.",
+     "Then open your attention to sounds, sensations and thoughts.",
+     "Let everything pass without holding on, until the bowl."
+    ],
+    "pq": "After twelve days, your attention is steadier. You can open it to everything without getting lost.",
+    "lien_t": "A singing bowl for your 12 minutes"
+   },
+   {
+    "court": "Summit",
+    "t": "The summit",
+    "c": "You made it. Today you choose your own practice to celebrate these two weeks.",
+    "f": [
+     "Choose the practice that felt best to you.",
+     "Do it for 12 minutes.",
+     "End with a thank-you for the path you’ve traveled."
+    ],
+    "pq": "Choosing your practice feeds your motivation. That’s what Deci and Ryan’s work on autonomy shows.",
+    "lien_t": ""
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "definition",
+   "h2": "What is the 14 day challenge?",
+   "toc": "The 14 day challenge",
+   "def": "The **14 day challenge** is a two-week plan to make meditation part of your life. Each day brings a guided practice of 5 to 12 minutes.",
+   "p": [
+    "The first week lays the foundations: your spot, your breath and your body. The second takes you toward emotions and everyday life.",
+    "Some call it a two week challenge. Here, each day you tick off moves you one step up the map, all the way to the summit.",
+    "Never meditated before? Start with the [7 day challenge](/en/tools/7-day-challenge.html), a week of discovery."
+   ]
+  },
+  {
+   "id": "plan",
+   "h2": "Your 14 day meditation challenge, week by week",
+   "toc": "The plan",
+   "p": [
+    "Sessions grow gently from 5 to 12 minutes. On day 7, base camp helps you take stock."
+   ],
+   "table": {
+    "head": [
+     "Day",
+     "Practice",
+     "Length"
+    ],
+    "rows": [
+     [
+      "Day 1",
+      "Your spot, your time: a fixed place and moment",
+      "5 min"
+     ],
+     [
+      "Day 2",
+      "The breath as an anchor",
+      "5 min"
+     ],
+     [
+      "Day 3",
+      "Living in your body: a short body scan",
+      "6 min"
+     ],
+     [
+      "Day 4",
+      "Listening to sounds without choosing",
+      "6 min"
+     ],
+     [
+      "Day 5",
+      "Coming back to the breath, without judging",
+      "7 min"
+     ],
+     [
+      "Day 6",
+      "The calming breath: six breaths a minute",
+      "7 min"
+     ],
+     [
+      "Day 7",
+      "Base camp: your favorite practice and a quiz",
+      "8 min"
+     ],
+     [
+      "Day 8",
+      "Welcoming an emotion",
+      "8 min"
+     ],
+     [
+      "Day 9",
+      "A little kindness",
+      "9 min"
+     ],
+     [
+      "Day 10",
+      "Mindful walking",
+      "10 min"
+     ],
+     [
+      "Day 11",
+      "Watching your thoughts go by",
+      "10 min"
+     ],
+     [
+      "Day 12",
+      "Mindful eating",
+      "10 min"
+     ],
+     [
+      "Day 13",
+      "Open awareness",
+      "12 min"
+     ],
+     [
+      "Day 14",
+      "The summit: your practice, your choice",
+      "12 min"
+     ]
+    ]
+   },
+   "p2": [
+    "Each day suggests a [free tool](/en/tools/) or an article from the site. You also get a guided session from the MeditaDream app."
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "h2": "How does this two week challenge work?",
+   "toc": "How it works",
+   "howto": true,
+   "steps": [
+    [
+     "Pick your start date",
+     "Today or another day. Your plan follows that date, with no account and no sign-up."
+    ],
+    [
+     "Do the day’s practice",
+     "Read the three steps, then start the built-in timer. A singing bowl rings at the start and the end."
+    ],
+    [
+     "Tick off your day",
+     "Your walker climbs one step on the map. Your progress stays in this browser."
+    ],
+    [
+     "Take stock at base camp",
+     "On day 7, your review covers your week and your notes. A quiz helps you choose your practice."
+    ],
+    [
+     "Reach the summit",
+     "On day 14, your full review is waiting, with a card to share."
+    ]
+   ],
+   "p2": [
+    "You can also download calendar reminders, one a day at the time you choose. The file is created on your device."
+   ]
+  },
+  {
+   "id": "why-14-days",
+   "h2": "Why two weeks to build a meditation habit?",
+   "toc": "Why 14 days",
+   "p": [
+    "Two weeks give you time to repeat each move several times. Your practice starts to feel familiar, then easier to begin.",
+    "In 2010, a team at University College London followed people taking up a new habit. It took a median of 66 days for it to become automatic."
+   ],
+   "p2": [
+    "So two weeks won’t anchor everything. They give you real momentum, and a missed day breaks nothing."
+   ]
+  },
+  {
+   "id": "after-14-days",
+   "h2": "After the 14 day challenge: keep your momentum",
+   "toc": "What’s next",
+   "p": [
+    "At the summit, pick the practice that feels best. Keep it every day, at the same time."
+   ],
+   "p2": [
+    "To go further, the [21 day challenge](/en/tools/21-day-challenge.html) helps you anchor the habit.",
+    "The [30 day challenge](/en/tools/30-day-challenge.html) lets you build your own challenge, on the theme you choose."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "In the app: keep climbing after your 14 day challenge",
+  "toc": "In the app",
+  "t": "Keep climbing in the app",
+  "bandeau": "{meds} guided meditations, a timer and a dragon that grows with you. Free, no ads, no account.",
+  "p": [
+   "Each day of the challenge suggests a guided session from the MeditaDream app. Your companion dragon hatches after 10 minutes of meditation and grows with every session.",
+   "Here are five sessions to extend your two weeks."
+  ],
+  "seances": [
+   "appren02",
+   "tradi02",
+   "croiss01",
+   "cons06",
+   "lieux03"
+  ],
+  "pourquoi": {
+   "appren02": "Make your breath a thread to come back to.",
+   "tradi02": "Tibetan-style calm, steady and clear.",
+   "croiss01": "Let a difficult emotion be there, without a fight.",
+   "cons06": "Wishes of peace for yourself, then for others.",
+   "lieux03": "A sanctuary in the mountains, above the clouds."
+  }
+ },
+ "liens": [
+  "/en/tools/7-day-challenge.html",
+  "/en/tools/21-day-challenge.html",
+  "/en/tools/30-day-challenge.html",
+  "/en/tools/meditation-program.html",
+  "/en/blog/4-week-beginner-meditation-program.html",
+  "/en/blog/daily-meditation-habit.html"
+ ],
+ "faq": [
+  [
+   "Is the 14 day challenge good for beginners?",
+   "Yes. The first week covers the basics, from 5 to 8 minutes. If you’ve never meditated, the 7 day challenge is a gentler start."
+  ],
+  [
+   "How long should I meditate each day?",
+   "From 5 to 12 minutes. The sessions grow slowly so your attention can adjust without strain."
+  ],
+  [
+   "What if I skip a day?",
+   "Catch up the next day or simply pick up with the next one. Your walker waits for you: a missed day erases nothing."
+  ],
+  [
+   "Why is there a base camp on day 7?",
+   "It’s a moment to take stock. You read back your notes and find the meditation style that suits you."
+  ],
+  [
+   "What should I do after 14 days of meditation?",
+   "Keep your favorite practice every day. To anchor the habit, the 21 day challenge takes over."
+  ],
+  [
+   "Is the 14 day challenge free?",
+   "Yes. It’s free, with no account and no sign-up. Your progress stays in this browser, on your device."
+  ]
+ ]
+}

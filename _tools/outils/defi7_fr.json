@@ -1,0 +1,413 @@
+{
+ "slug": "defi-7-jours",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/kp.json) : « défi 7 jours » 0 et « méditation 7 jours » 0 (mesurés, intention exacte). Second non mesuré : « 7 jours de méditation ». « défi méditation » appartient à /fr/blog/defi-meditation-30-jours.html, « programme méditation 7 jours » au programme de méditation, « commencer la méditation » à /fr/blog/pratique-de-la-meditation.html : la page les relie sans les viser.",
+  "principal": {
+   "mot": "défi 7 jours",
+   "volume": 0
+  },
+  "second": {
+   "mot": "7 jours de méditation",
+   "volume": null
+  },
+  "autres": [
+   {
+    "mot": "challenge 7 jours",
+    "volume": null
+   },
+   {
+    "mot": "une semaine de méditation",
+    "volume": null
+   }
+  ]
+ },
+ "seo": "Défi 7 jours gratuit : 7 jours de méditation pour débuter",
+ "desc": "Relève le défi 7 jours : une semaine pour découvrir la méditation, de 3 à 7 minutes par jour. Un arc-en-ciel à colorier, sans compte ni inscription.",
+ "h1": "Défi 7 jours : une semaine pour découvrir la méditation",
+ "image_sujet": "Défi 7 jours",
+ "legende": "Quelques minutes au calme suffisent pour faire le premier pas.",
+ "fil": "Défi 7 jours",
+ "court": "Défi 7 jours",
+ "carte": "Une semaine pour découvrir la méditation, en couleurs.",
+ "lead": "Tu as envie de méditer mais tu ne sais pas par où commencer ? Ce défi t’offre **7 jours de méditation**, de 3 à 7 minutes par jour. Chaque jour ouvre une porte et colore une bande de ton arc-en-ciel.",
+ "outil": {
+  "aria": "Défi 7 jours",
+  "intro_k": "Défi 7 jours",
+  "intro_h": "Une semaine, sept portes, un arc-en-ciel",
+  "intro_p": "Chaque jour, une courte pratique t’ouvre une porte de la méditation. Quand tu coches ta journée, une bande de l’arc-en-ciel se colore.",
+  "prog_t": "Ton programme de 7 jours",
+  "jour_n": "Jour {j}",
+  "debut_l": "Je commence le",
+  "creer": "Commencer mon défi 7 jours",
+  "titre": "Ta semaine arc-en-ciel",
+  "sous_encours": "Commencé le {d} · jour {j} sur {n}",
+  "sous_avant": "Ton défi commence le {d}. Lis le premier jour en attendant.",
+  "sous_fini": "Semaine terminée : {f} jours sur {n}",
+  "pc": "{f} sur {n} jours faits",
+  "serie_0": "pas encore de série",
+  "serie_1": "jour de suite",
+  "serie_n": "jours de suite",
+  "bande_t": "Tes 7 jours",
+  "jour_k": "Jour {j} · {m} min",
+  "auj": "Aujourd’hui",
+  "etapes_t": "Comment faire",
+  "pq_t": "Pourquoi ça marche",
+  "aide_t": "Pour t’aider",
+  "aide_outil": "Outil gratuit",
+  "aide_page": "À lire",
+  "aide_app": "Dans l’app MeditaDream",
+  "lance": "Lancer le minuteur · {m} min",
+  "relance": "Refaire la pratique · {m} min",
+  "pause": "Pause",
+  "reprendre": "Reprendre",
+  "arreter": "Arrêter",
+  "son_l": "Bol tibétain au début et à la fin",
+  "fini_min": "Bravo : {m} minutes de méditation !",
+  "c_fait": "C’est fait",
+  "c_defait": "Fait · annuler",
+  "fs_ok": "Bravo, jour {j} fait. À demain !",
+  "fs_fin": "Bravo, dernier jour fait ! Ton bilan t’attend juste en dessous.",
+  "fs_auj": "Coche ta journée une fois la pratique faite.",
+  "fs_passe": "Pas encore fait : tu peux le rattraper.",
+  "avenir": "Ce jour s’ouvre le {d}.",
+  "cell": "Jour {j} : {t}, {etat}",
+  "etat_ok": "fait",
+  "etat_auj": "aujourd’hui",
+  "etat_passe": "pas encore fait",
+  "etat_futur": "à venir",
+  "dire_fait": "Jour {j} coché : la bande {c} se colore. {f} sur {n}.",
+  "dire_defait": "Jour {j} décoché.",
+  "dire_cree": "C’est parti : ton défi commence le {d}.",
+  "dire_jour": "Jour {j} : {t}",
+  "dire_lance": "Minuteur lancé pour {m} minutes.",
+  "dire_fin": "Temps écoulé. Jour {j} coché.",
+  "couleurs": [
+   "rouge",
+   "orange",
+   "jaune",
+   "verte",
+   "bleue",
+   "indigo",
+   "violette"
+  ],
+  "fete_fin": "Ton arc-en-ciel est complet !",
+  "note_l": "Ce que j’ai remarqué",
+  "note_f": "facultatif",
+  "note_ph": "Une sensation, une pensée ou un petit changement",
+  "note_aide": "140 signes au plus. Ta note reste dans ce navigateur et revient dans ton bilan.",
+  "note_ok": "Note gardée",
+  "note_jour": "Jour {j}",
+  "final_k": "Bilan de ta semaine",
+  "final_h": "Ton arc-en-ciel est complet",
+  "final_h0": "Ta semaine est finie : {f} jours sur {n}",
+  "final_p": "Chaque porte ouverte compte. Garde celle qui te fait du bien et refais-la demain.",
+  "final_jours": "jours faits",
+  "final_min": "minutes de méditation",
+  "final_record": "meilleure série",
+  "final_notes": "Tes notes",
+  "final_sans_note": "Pas de note cette semaine. La prochaine fois, une phrase suffit pour garder une trace.",
+  "final_futur": "Ton bilan s’ouvrira le {d}, le dernier jour.",
+  "porte_t": "Ta porte préférée",
+  "porte_p": "Quelle pratique te fait le plus de bien ? Choisis-la : c’est elle que tu gardes.",
+  "porte_ok": "Ta porte : {t}. Refais-la chaque jour pendant {m} minutes, à la même heure.",
+  "porte_lien": "Ouvrir l’outil qui t’aide",
+  "suite_t": "Et maintenant ?",
+  "suite_defi14_t": "Le défi 14 jours",
+  "suite_defi14_d": "Deux semaines pour installer la méditation, de 5 à 12 minutes.",
+  "suite_defi21_t": "Le défi 21 jours",
+  "suite_defi21_d": "Trois semaines pour lancer une habitude, avec un thème au choix.",
+  "suite_app_t": "Continuer dans l’app",
+  "suite_app_d": "{meds} méditations guidées, ton dragon et ton Passeport Zen. Gratuite, sans publicité ni compte.",
+  "partager": "Partager mon défi",
+  "carte_b": "Télécharger ma carte",
+  "changer": "Recommencer le défi",
+  "changer_ok": "Oui, tout effacer",
+  "rappel_t": "Un rappel par jour dans ton agenda",
+  "rappel_aide": "Choisis l’heure, puis ouvre le fichier téléchargé. Ton agenda ajoute un rappel pour chacun des 7 jours.",
+  "heure_l": "Heure",
+  "ics_b": "Télécharger les rappels",
+  "ics_ok": "Rappels prêts : ouvre le fichier pour les ajouter à ton agenda.",
+  "ics_nom": "defi 7 jours",
+  "ics_titre": "Défi 7 jours · jour {j} : {t} ({m} min)",
+  "partage_txt": "Je me lance dans un défi 7 jours pour découvrir la méditation, de 3 à 7 minutes par jour. Tu viens ?",
+  "partage_fin": "J’ai colorié mon arc-en-ciel : 7 jours de méditation, {m} minutes en tout. Et toi, tu te lances ?",
+  "carte_k": "Mon défi 7 jours",
+  "carte_k_ok": "Défi 7 jours réussi",
+  "carte_l1": "{f} jours sur {n}",
+  "carte_l2": "{m} minutes de méditation · meilleure série : {s}",
+  "carte_ok": "Carte téléchargée",
+  "app_fin": "Continue dans l’app : chaque minute fait grandir ton dragon compagnon. Gratuite, sans compte.",
+  "img_alt": "Arc-en-ciel à sept bandes dessiné à l’encre et aux crayons de couleur, au-dessus d’un lac et d’un pavillon",
+  "img_titre": "Ton arc-en-ciel : une bande colorée par jour fait",
+  "img_leg": "Jour 1 : la bande rouge, à l’extérieur. Jour 7 : la bande violette, au cœur de l’arc.",
+  "semn": "{f}/{n}",
+  "jours": [
+   {
+    "court": "Le souffle",
+    "t": "Trois minutes pour respirer",
+    "c": "Aujourd’hui, tu fais connaissance avec ton souffle. Rien à réussir : tu observes, c’est tout.",
+    "f": [
+     "Assieds-toi le dos droit, les épaules relâchées.",
+     "Sens l’air entrer et sortir par ton nez.",
+     "Compte dix souffles, puis recommence à un."
+    ],
+    "pq": "Observer ton souffle donne à ton attention un point d’appui simple. C’est la base de presque toutes les méditations.",
+    "lien_t": "La bulle respire avec toi"
+   },
+   {
+    "court": "Le corps",
+    "t": "Un tour de ton corps",
+    "c": "Ton corps vit toujours au présent. Aujourd’hui, tu le parcours des pieds à la tête.",
+    "f": [
+     "Pose ton attention sur tes pieds, puis sur tes jambes.",
+     "Remonte lentement vers le ventre, les épaules et le visage.",
+     "Là où tu sens une tension, expire doucement."
+    ],
+    "pq": "Sentir ton corps ramène ton esprit dans l’instant. Ce tour rapide est une version courte du body scan.",
+    "lien_t": "La version longue, guidée par une voix"
+   },
+   {
+    "court": "Les sons",
+    "t": "Écouter le monde",
+    "c": "Aujourd’hui, les sons deviennent ton point d’attention. Même le bruit de la rue fait l’affaire.",
+    "f": [
+     "Ferme les yeux et écoute les sons proches.",
+     "Élargis ton écoute aux sons lointains.",
+     "Accueille chaque son sans le nommer ni le juger."
+    ],
+    "pq": "Les sons arrivent seuls, sans effort de ta part. Les écouter t’apprend à accueillir ce qui vient sans t’y accrocher.",
+    "lien_t": "Pluie, forêt ou bruit blanc en fond"
+   },
+   {
+    "court": "La gratitude",
+    "t": "Trois mercis précis",
+    "c": "Aujourd’hui, tu entraînes ton regard à voir ce qui va bien. Trois petites choses suffisent.",
+    "f": [
+     "Pense à trois moments agréables de ces derniers jours.",
+     "Pour chacun, revois un détail précis : un goût, un visage ou une lumière.",
+     "Reste quelques souffles avec la sensation qu’il laisse."
+    ],
+    "pq": "Un détail précis réveille mieux le souvenir qu’une idée générale. Ta gratitude devient une sensation, pas une liste.",
+    "lien_t": "Note tes mercis dans ton journal de gratitude"
+   },
+   {
+    "court": "Les pensées",
+    "t": "Regarder passer les pensées",
+    "c": "Les pensées vont venir, c’est normal. Aujourd’hui, tu apprends à les voir passer comme des nuages.",
+    "f": [
+     "Pose ton attention sur ton souffle.",
+     "Quand une pensée arrive, dis-toi simplement « pensée ».",
+     "Puis reviens au souffle, sans te juger."
+    ],
+    "pq": "Remarquer une pensée puis revenir, c’est le cœur de la méditation. Chaque retour renforce ton attention.",
+    "lien_t": "Un gong doux sonne la fin"
+   },
+   {
+    "court": "Le calme",
+    "t": "Respirer pour t’apaiser",
+    "c": "Aujourd’hui, tu ralentis ton souffle pour calmer ton corps. Cinq secondes pour inspirer, cinq pour expirer.",
+    "f": [
+     "Inspire par le nez en comptant jusqu’à cinq.",
+     "Expire doucement en comptant jusqu’à cinq.",
+     "Garde ce rythme jusqu’au bol final."
+    ],
+    "pq": "Six souffles par minute, c’est le rythme de la cohérence cardiaque. Ce souffle lent aide ton corps à se détendre.",
+    "lien_t": "Un guide visuel pour tenir le rythme"
+   },
+   {
+    "court": "Le silence",
+    "t": "Sept minutes de silence",
+    "c": "Dernier jour : tu reprends ta porte préférée, puis tu laisses le silence faire le reste.",
+    "f": [
+     "Commence par ta pratique préférée de la semaine.",
+     "Après quelques minutes, lâche toute technique.",
+     "Reste sans bouger jusqu’au bol, en écoutant le calme."
+    ],
+    "pq": "Sans consigne, ton attention se pose d’elle-même. Tu découvres tout ce que tu as appris en six jours.",
+    "lien_t": "Gong ou bol tibétain, à toi de choisir"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "definition",
+   "h2": "C’est quoi, le défi 7 jours ?",
+   "toc": "Le défi 7 jours",
+   "def": "Le **défi 7 jours** est une semaine pour découvrir la méditation, avec une courte pratique par jour. Tu commences par 3 minutes et tu finis par 7.",
+   "p": [
+    "Chaque jour ouvre une porte différente, du souffle au silence. Tu essaies sans pression, puis tu gardes ce qui te fait du bien.",
+    "On parle aussi de challenge 7 jours. Ici, pas de score : chaque jour compte, même s’il est court."
+   ]
+  },
+  {
+   "id": "programme",
+   "h2": "7 jours de méditation, jour par jour",
+   "toc": "Le programme",
+   "p": [
+    "Les durées montent doucement. Ton esprit s’habitue sans effort, une minute après l’autre."
+   ],
+   "table": {
+    "head": [
+     "Jour",
+     "Pratique",
+     "Durée"
+    ],
+    "rows": [
+     [
+      "Jour 1",
+      "Le souffle : compter dix respirations",
+      "3 min"
+     ],
+     [
+      "Jour 2",
+      "Le corps : un tour des pieds à la tête",
+      "4 min"
+     ],
+     [
+      "Jour 3",
+      "Les sons : écouter sans juger",
+      "5 min"
+     ],
+     [
+      "Jour 4",
+      "La gratitude : trois mercis précis",
+      "5 min"
+     ],
+     [
+      "Jour 5",
+      "Les pensées : les regarder passer",
+      "6 min"
+     ],
+     [
+      "Jour 6",
+      "Le calme : six souffles par minute",
+      "6 min"
+     ],
+     [
+      "Jour 7",
+      "Le silence : ta porte préférée, puis le calme",
+      "7 min"
+     ]
+    ]
+   },
+   "p2": [
+    "Chaque jour te propose aussi un [outil gratuit](/fr/outils/) du site et une séance guidée de l’app. Le jour 6, la [respiration guidée](/fr/exercice-de-respiration-coherence-cardiaque.html) t’aide à tenir le rythme."
+   ]
+  },
+  {
+   "id": "mode-d-emploi",
+   "h2": "Comment fonctionne ce défi de 7 jours ?",
+   "toc": "Mode d’emploi",
+   "howto": true,
+   "steps": [
+    [
+     "Choisis ton jour de départ",
+     "Aujourd’hui ou un autre jour. Ton programme se cale sur cette date, sans compte ni inscription."
+    ],
+    [
+     "Fais la pratique du jour",
+     "Lis les trois étapes, puis lance le minuteur intégré. Un bol tibétain sonne au début et à la fin."
+    ],
+    [
+     "Coche ta journée",
+     "Ta bande de l’arc-en-ciel se colore. Ta progression reste dans ce navigateur."
+    ],
+    [
+     "Note ce que tu remarques",
+     "Une phrase suffit, 140 signes au plus. Tes notes reviennent dans ton bilan."
+    ],
+    [
+     "Garde ta porte préférée",
+     "Le jour 7, ton bilan t’aide à choisir la pratique que tu veux garder."
+    ]
+   ],
+   "p2": [
+    "Des rappels d’agenda t’attendent aussi, un par jour, à l’heure de ton choix. Le fichier se crée sur ton appareil."
+   ]
+  },
+  {
+   "id": "pourquoi-7-jours",
+   "h2": "Pourquoi une semaine pour commencer ?",
+   "toc": "Pourquoi 7 jours",
+   "p": [
+    "Sept jours, c’est assez court pour tenir et assez long pour sentir une différence. C’est aussi le temps d’essayer plusieurs façons de méditer.",
+    "En 2019, l’université de New York a suivi des personnes qui découvraient la méditation, 13 minutes par jour. Les effets sur l’attention et l’humeur sont apparus au bout de huit semaines, pas de quatre."
+   ],
+   "p2": [
+    "Une semaine ne change donc pas tout. Elle te montre surtout quelles portes te vont. Ensuite, la régularité fait le reste."
+   ]
+  },
+  {
+   "id": "apres-7-jours",
+   "h2": "Après le défi 7 jours : continuer à ton rythme",
+   "toc": "Et après ?",
+   "p": [
+    "Le jour 7, garde ta porte préférée et refais-la chaque jour. Quelques minutes suffisent pour garder le fil."
+   ],
+   "p2": [
+    "Envie d’aller plus loin ? Le [défi 14 jours](/fr/outils/defi-14-jours.html) t’aide à installer la méditation en deux semaines.",
+    "Ensuite, le [défi 21 jours](/fr/outils/defi-21-jours.html) et le [défi 30 jours](/fr/outils/defi-30-jours.html) prennent le relais.",
+    "Tu préfères une séance guidée chaque jour ? Le [programme de méditation](/fr/outils/programme-de-meditation.html) t’en propose une dans l’app."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "Dans l’app : continuer après le défi 7 jours",
+  "toc": "Dans l’app",
+  "t": "Continue ta méditation dans l’app",
+  "bandeau": "{meds} méditations guidées en français, un minuteur et un dragon qui grandit avec toi. Gratuite, sans publicité ni compte.",
+  "p": [
+   "Chaque jour du défi te propose une séance guidée de l’app MeditaDream. Ton dragon compagnon éclot après 10 minutes de méditation et grandit avec chaque séance.",
+   "Voici cinq séances courtes pour prolonger ta semaine."
+  ],
+  "seances": [
+   "learnFirstSilence",
+   "appren08",
+   "4minut01",
+   "4minut03",
+   "tradi01"
+  ],
+  "pourquoi": {
+   "learnFirstSilence": "Cinq minutes de silence guidé, en douceur.",
+   "appren08": "Ta première méditation, expliquée pas à pas.",
+   "4minut01": "Un refuge de quatre minutes, partout et à toute heure.",
+   "4minut03": "Trois minutes pour une gratitude précise.",
+   "tradi01": "Une initiation courte à Vipassana."
+  }
+ },
+ "liens": [
+  "/fr/outils/defi-14-jours.html",
+  "/fr/outils/defi-21-jours.html",
+  "/fr/outils/defi-30-jours.html",
+  "/fr/outils/programme-de-meditation.html",
+  "/fr/blog/apprendre-a-mediter-guide-debutant.html",
+  "/fr/blog/mediter-tous-les-jours.html",
+  "/fr/meditations/meditation-guidee-debutant.html"
+ ],
+ "faq": [
+  [
+   "Faut-il de l’expérience pour faire le défi 7 jours ?",
+   "Non. Ce défi est pensé pour qui débute. Chaque pratique tient en trois étapes et dure de 3 à 7 minutes."
+  ],
+  [
+   "Combien de temps méditer par jour quand on débute ?",
+   "Quelques minutes suffisent. Ce défi monte de 3 à 7 minutes. Mieux vaut un peu chaque jour que beaucoup une seule fois."
+  ],
+  [
+   "Que faire si je rate un jour ?",
+   "Rattrape-le le lendemain, ou passe simplement au jour suivant. Un jour manqué ne casse rien : chaque pratique compte."
+  ],
+  [
+   "À quel moment de la journée méditer ?",
+   "Le meilleur moment est celui que tu peux garder. Beaucoup de gens aiment le matin. Un rappel d’agenda t’aide à ne pas oublier."
+  ],
+  [
+   "Que faire après 7 jours de méditation ?",
+   "Garde ta porte préférée et refais-la chaque jour. Pour aller plus loin, le défi 14 jours t’aide à installer l’habitude."
+  ],
+  [
+   "Le défi 7 jours est-il gratuit ?",
+   "Oui. Il est gratuit, sans compte ni inscription. Ta progression reste dans ce navigateur, sur ton appareil."
+  ]
+ ]
+}

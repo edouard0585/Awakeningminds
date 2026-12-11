@@ -21,7 +21,7 @@
   "respirer": {"id": "breathe-and-relax", "h2": "Breathing and relaxation exercises", "court": "Breathe and relax", "p": "Follow a circle that breathes with you. Release your muscles one by one, or scan your whole body."},
   "dormir": {"id": "sleep", "h2": "Sleep better", "court": "Sleep", "p": "Work out your bedtime from your sleep cycles. Then check in on your evening habits."},
   "connaitre": {"id": "know-yourself", "h2": "Quizzes and check-ins", "court": "Know yourself", "p": "Which meditation suits you? How stressed are you? Answer a few questions and get simple ideas."},
-  "pratiquer": {"id": "practice", "h2": "Programs and challenges", "court": "Practice", "p": "A 7-day program or a 30-day challenge, built for you from the app’s sessions."}
+  "pratiquer": {"id": "practice", "h2": "Programs and challenges", "court": "Practice", "p": "A 7-day program or a 7 to 30 day challenge, built for you from the app’s sessions."}
  },
  "app": {"t": "All these tools, and much more, in the MeditaDream app", "p": "{meds} guided meditations, a timer that rings with the screen locked and your own journal. No ads, no account, no subscription."},
  "sections": [

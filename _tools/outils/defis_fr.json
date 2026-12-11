@@ -8,8 +8,6 @@
       {"mot": "challenge 30 jours", "volume": 90},
       {"mot": "défi personnel", "volume": 50},
       {"mot": "défi développement personnel", "volume": 50},
-      {"mot": "défi 14 jours", "volume": 10},
-      {"mot": "défi 7 jours", "volume": 0},
       {"mot": "challenge bien être", "volume": 0}
     ]
   },
@@ -338,7 +336,7 @@
         "Ici, ta série compte les jours d’affilée, mais ta grille garde tous les jours faits. Un jour manqué ne remet rien à zéro. Pour suivre aussi tes minutes, le chronomètre du site tient un [journal de méditation](/fr/outils/chronometre-en-ligne.html) privé."
       ],
       "p2": [
-        "Pour lancer une habitude précise en trois semaines, essaie le [défi 21 jours](/fr/outils/defi-21-jours.html), avec un bilan chaque semaine.",
+        "Pour découvrir la méditation en une semaine, essaie le [défi 7 jours](/fr/outils/defi-7-jours.html). Pour l’installer en deux semaines, passe au [défi 14 jours](/fr/outils/defi-14-jours.html).", "Pour lancer une habitude précise en trois semaines, essaie le [défi 21 jours](/fr/outils/defi-21-jours.html), avec un bilan chaque semaine.",
         "Pour aller plus loin, découvre comment [méditer tous les jours](/fr/blog/mediter-tous-les-jours.html) sans te forcer. Tu débutes ? Ce [programme de 4 semaines](/fr/blog/programme-meditation-debutant-4-semaines.html) t’accompagne pas à pas."
       ]
     },
@@ -380,6 +378,8 @@
     "/fr/meditations/meditation-guidee-debutant.html",
     "/fr/outils/minuteur-en-ligne.html",
     "/fr/outils/meteo-des-emotions.html",
+    "/fr/outils/defi-7-jours.html",
+    "/fr/outils/defi-14-jours.html",
     "/fr/outils/defi-21-jours.html"
   ],
   "faq": [

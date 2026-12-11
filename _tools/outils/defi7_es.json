@@ -1,0 +1,413 @@
+{
+ "slug": "reto-7-dias",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/kp.json): «reto 7 días» 30 al mes y «reto de meditación» 20, competencia baja. «reto de meditación de 30 días» pertenece a /es/blog/beneficios-de-meditar-todos-los-dias.html (sale el 2027-05-19) y «cómo empezar a meditar» a /es/blog/como-empezar-a-meditar-guia-principiantes.html: esta página los enlaza sin buscarlos. «reto 7 días» sigue entre las otras palabras de defis_es.json (reto 30 días): decide el coordinador.",
+  "principal": {
+   "mot": "reto 7 días",
+   "volume": 30
+  },
+  "second": {
+   "mot": "reto de meditación",
+   "volume": 20
+  },
+  "autres": [
+   {
+    "mot": "reto de 7 días",
+    "volume": null
+   },
+   {
+    "mot": "7 días de meditación",
+    "volume": null
+   }
+  ]
+ },
+ "seo": "Reto 7 días gratis: un reto de meditación para empezar",
+ "desc": "Empieza el reto 7 días: una semana para descubrir la meditación, de 3 a 7 minutos al día. Un arcoíris para colorear, en español y sin registro.",
+ "h1": "Reto 7 días: una semana para descubrir la meditación",
+ "image_sujet": "Reto 7 días",
+ "legende": "Unos minutos de calma bastan para dar el primer paso.",
+ "fil": "Reto 7 días",
+ "court": "Reto 7 días",
+ "carte": "Una semana para descubrir la meditación, un color cada día.",
+ "lead": "¿Te apetece meditar pero no sabes por dónde empezar? Este **reto de meditación** te propone una práctica corta al día, de 3 a 7 minutos. Cada día abre una puerta y colorea una franja de tu arcoíris.",
+ "outil": {
+  "jour_n": "Día {j}",
+  "debut_l": "Empiezo el",
+  "sous_encours": "Empezado el {d} · día {j} de {n}",
+  "sous_avant": "Tu reto empieza el {d}. Mientras tanto, lee el primer día.",
+  "pc": "{f} de {n} días hechos",
+  "serie_0": "todavía sin racha",
+  "serie_1": "día seguido",
+  "serie_n": "días seguidos",
+  "semn": "{f}/{n}",
+  "jour_k": "Día {j} · {m} min",
+  "auj": "Hoy",
+  "etapes_t": "Cómo hacerlo",
+  "pq_t": "Por qué funciona",
+  "aide_t": "Para ayudarte",
+  "aide_outil": "Herramienta gratis",
+  "aide_page": "Para leer",
+  "aide_app": "En la app MeditaDream",
+  "lance": "Iniciar temporizador · {m} min",
+  "relance": "Repetir la práctica · {m} min",
+  "pause": "Pausa",
+  "reprendre": "Seguir",
+  "arreter": "Parar",
+  "son_l": "Cuenco tibetano al principio y al final",
+  "fini_min": "¡Bien hecho: {m} minutos de meditación!",
+  "c_fait": "Hecho",
+  "c_defait": "Hecho · deshacer",
+  "fs_auj": "Marca tu día cuando hayas hecho la práctica.",
+  "fs_passe": "Todavía sin hacer: puedes recuperarlo.",
+  "cell": "Día {j}: {t}, {etat}",
+  "etat_ok": "hecho",
+  "etat_auj": "hoy",
+  "etat_passe": "todavía sin hacer",
+  "etat_futur": "próximamente",
+  "dire_defait": "Día {j} desmarcado.",
+  "dire_cree": "¡Adelante! Tu reto empieza el {d}.",
+  "dire_jour": "Día {j}: {t}",
+  "dire_lance": "Temporizador iniciado para {m} minutos.",
+  "dire_fin": "Se acabó el tiempo. Día {j} marcado.",
+  "note_l": "Lo que he notado",
+  "note_f": "opcional",
+  "note_ph": "Una sensación, un pensamiento o un pequeño cambio",
+  "note_ok": "Nota guardada",
+  "note_jour": "Día {j}",
+  "final_jours": "días hechos",
+  "final_min": "minutos de meditación",
+  "final_record": "mejor racha",
+  "final_notes": "Tus notas",
+  "suite_t": "¿Y ahora qué?",
+  "suite_app_t": "Seguir en la app",
+  "suite_app_d": "{meds} meditaciones guiadas, tu dragón y tu Pasaporte Zen. Gratis, sin anuncios ni cuenta.",
+  "partager": "Compartir mi reto",
+  "carte_b": "Descargar mi tarjeta",
+  "changer": "Empezar de nuevo",
+  "changer_ok": "Sí, borrarlo todo",
+  "rappel_t": "Un recordatorio al día en tu calendario",
+  "heure_l": "Hora",
+  "ics_b": "Descargar los recordatorios",
+  "ics_ok": "Recordatorios listos: abre el archivo para añadirlos a tu calendario.",
+  "carte_l1": "{f} de {n} días",
+  "carte_l2": "{m} minutos de meditación · mejor racha: {s}",
+  "carte_ok": "Tarjeta descargada",
+  "app_fin": "Sigue en la app: cada minuto hace crecer a tu dragón compañero. Gratis y sin cuenta.",
+  "aria": "Reto 7 días",
+  "intro_k": "Reto 7 días",
+  "intro_h": "Una semana, siete puertas, un arcoíris",
+  "intro_p": "Cada día, una práctica corta te abre una puerta de la meditación. Cuando marcas tu día, una franja del arcoíris se llena de color.",
+  "prog_t": "Tu plan de 7 días",
+  "creer": "Empezar mi reto 7 días",
+  "titre": "Tu semana arcoíris",
+  "sous_fini": "Semana terminada: {f} de {n} días",
+  "bande_t": "Tus 7 días",
+  "fs_ok": "Bien hecho, día {j} completado. ¡Hasta mañana!",
+  "fs_fin": "¡Bien hecho, último día completado! Tu balance te espera justo debajo.",
+  "avenir": "Este día se abre el {d}.",
+  "dire_fait": "Día {j} marcado: la franja {c} se llena de color. {f} de {n}.",
+  "couleurs": [
+   "roja",
+   "naranja",
+   "amarilla",
+   "verde",
+   "azul",
+   "añil",
+   "violeta"
+  ],
+  "fete_fin": "¡Tu arcoíris está completo!",
+  "note_aide": "140 caracteres como máximo. Tu nota se queda en este navegador y vuelve en tu balance.",
+  "final_k": "Balance de tu semana",
+  "final_h": "Tu arcoíris está completo",
+  "final_h0": "Tu semana ha terminado: {f} de {n} días",
+  "final_p": "Cada puerta abierta cuenta. Quédate con la que te sienta bien y repítela mañana.",
+  "final_sans_note": "Ninguna nota esta semana. La próxima vez, basta una frase para dejar huella.",
+  "final_futur": "Tu balance se abrirá el {d}, el último día.",
+  "porte_t": "Tu puerta favorita",
+  "porte_p": "¿Qué práctica te sienta mejor? Elígela: es la que te quedas.",
+  "porte_ok": "Tu puerta: {t}. Repítela cada día durante {m} minutos, a la misma hora.",
+  "porte_lien": "Abrir la herramienta que te ayuda",
+  "suite_defi14_t": "El reto 14 días",
+  "suite_defi14_d": "Dos semanas para hacer de la meditación un hábito, de 5 a 12 minutos al día.",
+  "suite_defi21_t": "El reto 21 días",
+  "suite_defi21_d": "Tres semanas para empezar un hábito, con el tema que elijas.",
+  "rappel_aide": "Elige la hora y abre el archivo descargado. Tu calendario añade un recordatorio para cada uno de los 7 días.",
+  "ics_nom": "reto 7 dias",
+  "ics_titre": "Reto 7 días · día {j}: {t} ({m} min)",
+  "partage_txt": "Me apunto a un reto 7 días para descubrir la meditación, de 3 a 7 minutos al día. ¿Te vienes?",
+  "partage_fin": "He coloreado mi arcoíris: 7 días de meditación, {m} minutos en total. ¿Y tú, te animas?",
+  "carte_k": "Mi reto 7 días",
+  "carte_k_ok": "Reto 7 días superado",
+  "img_alt": "Arcoíris de siete franjas dibujado con tinta y lápices de colores sobre un lago y un pabellón",
+  "img_titre": "Tu arcoíris: una franja se colorea por cada día hecho",
+  "img_leg": "Día 1: la franja roja, por fuera. Día 7: la franja violeta, en el centro del arco.",
+  "jours": [
+   {
+    "court": "La respiración",
+    "t": "Tres minutos para respirar",
+    "c": "Hoy conoces tu respiración. No hay nada que conseguir: solo observas.",
+    "f": [
+     "Siéntate con la espalda recta y los hombros sueltos.",
+     "Siente el aire que entra y sale por la nariz.",
+     "Cuenta diez respiraciones y vuelve a empezar desde uno."
+    ],
+    "pq": "Observar la respiración da a tu atención un punto de apoyo sencillo. Es la base de casi todas las meditaciones.",
+    "lien_t": "La burbuja respira contigo"
+   },
+   {
+    "court": "El cuerpo",
+    "t": "Un paseo por tu cuerpo",
+    "c": "Tu cuerpo vive siempre en el presente. Hoy lo recorres de los pies a la cabeza.",
+    "f": [
+     "Lleva la atención a los pies y luego a las piernas.",
+     "Sube despacio hacia el vientre, los hombros y la cara.",
+     "Donde notes tensión, suelta el aire con suavidad."
+    ],
+    "pq": "Sentir el cuerpo devuelve la mente al momento presente. Este paseo rápido es una versión corta del body scan.",
+    "lien_t": "La versión larga, guiada por una voz"
+   },
+   {
+    "court": "Los sonidos",
+    "t": "Escuchar el mundo",
+    "c": "Hoy los sonidos son tu punto de atención. Hasta el ruido de la calle sirve.",
+    "f": [
+     "Cierra los ojos y escucha los sonidos cercanos.",
+     "Amplía la escucha a los sonidos lejanos.",
+     "Acoge cada sonido sin ponerle nombre ni juzgarlo."
+    ],
+    "pq": "Los sonidos llegan solos, sin esfuerzo por tu parte. Escucharlos te enseña a acoger lo que viene sin aferrarte.",
+    "lien_t": "Lluvia, bosque o ruido blanco de fondo"
+   },
+   {
+    "court": "La gratitud",
+    "t": "Tres gracias concretas",
+    "c": "Hoy entrenas la mirada para ver lo que va bien. Bastan tres cosas pequeñas.",
+    "f": [
+     "Piensa en tres momentos agradables de los últimos días.",
+     "De cada uno, recuerda un detalle concreto: un sabor, una cara o una luz.",
+     "Quédate unas respiraciones con la sensación que te deja."
+    ],
+    "pq": "Un detalle concreto despierta el recuerdo mejor que una idea general. Tu gratitud se vuelve una sensación, no una lista.",
+    "lien_t": "Apunta tus gracias en tu diario de gratitud"
+   },
+   {
+    "court": "Los pensamientos",
+    "t": "Ver pasar los pensamientos",
+    "c": "Los pensamientos van a llegar, y es normal. Hoy aprendes a verlos pasar como nubes.",
+    "f": [
+     "Lleva la atención a tu respiración.",
+     "Cuando llegue un pensamiento, dite simplemente «pensamiento».",
+     "Luego vuelve a la respiración, sin juzgarte."
+    ],
+    "pq": "Darte cuenta de un pensamiento y volver es el corazón de la meditación. Cada vuelta refuerza tu atención.",
+    "lien_t": "Un gong suave marca el final"
+   },
+   {
+    "court": "La calma",
+    "t": "Respirar para calmarte",
+    "c": "Hoy ralentizas la respiración para calmar el cuerpo. Cinco segundos para inhalar y cinco para exhalar.",
+    "f": [
+     "Inhala por la nariz contando hasta cinco.",
+     "Exhala con suavidad contando hasta cinco.",
+     "Mantén este ritmo hasta el cuenco final."
+    ],
+    "pq": "Seis respiraciones por minuto es el ritmo de la coherencia cardíaca. Esta respiración lenta ayuda a tu cuerpo a relajarse.",
+    "lien_t": "Una guía visual para seguir el ritmo"
+   },
+   {
+    "court": "El silencio",
+    "t": "Siete minutos de silencio",
+    "c": "Último día: vuelves a tu puerta favorita y luego dejas que el silencio haga el resto.",
+    "f": [
+     "Empieza con tu práctica favorita de la semana.",
+     "Después de unos minutos, suelta cualquier técnica.",
+     "Quédate sin moverte hasta el cuenco, escuchando la calma."
+    ],
+    "pq": "Sin consignas, tu atención se posa sola. Descubres todo lo que has aprendido en seis días.",
+    "lien_t": "Gong o cuenco tibetano, tú eliges"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "definicion",
+   "h2": "¿Qué es el reto 7 días?",
+   "toc": "El reto 7 días",
+   "def": "El **reto 7 días** es una semana para descubrir la meditación, con una práctica corta cada día. Empiezas con 3 minutos y terminas con 7.",
+   "p": [
+    "Cada día abre una puerta distinta, de la respiración al silencio. Pruebas sin presión y te quedas con lo que te sienta bien.",
+    "Aquí no hay puntuación. Cada día cuenta, aunque sea corto."
+   ]
+  },
+  {
+   "id": "plan",
+   "h2": "Un reto de meditación de 7 días, día a día",
+   "toc": "El plan",
+   "p": [
+    "Las duraciones suben poco a poco. Tu mente se acostumbra sin esfuerzo, minuto a minuto."
+   ],
+   "table": {
+    "head": [
+     "Día",
+     "Práctica",
+     "Duración"
+    ],
+    "rows": [
+     [
+      "Día 1",
+      "La respiración: contar diez respiraciones",
+      "3 min"
+     ],
+     [
+      "Día 2",
+      "El cuerpo: un paseo de los pies a la cabeza",
+      "4 min"
+     ],
+     [
+      "Día 3",
+      "Los sonidos: escuchar sin juzgar",
+      "5 min"
+     ],
+     [
+      "Día 4",
+      "La gratitud: tres gracias concretas",
+      "5 min"
+     ],
+     [
+      "Día 5",
+      "Los pensamientos: verlos pasar",
+      "6 min"
+     ],
+     [
+      "Día 6",
+      "La calma: seis respiraciones por minuto",
+      "6 min"
+     ],
+     [
+      "Día 7",
+      "El silencio: tu puerta favorita y luego la calma",
+      "7 min"
+     ]
+    ]
+   },
+   "p2": [
+    "Cada día te propone también una [herramienta gratis](/es/herramientas/) del sitio y una sesión guiada de la app. El día 6, los [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html) te ayudan a seguir el ritmo."
+   ]
+  },
+  {
+   "id": "como-funciona",
+   "h2": "¿Cómo funciona este reto de una semana?",
+   "toc": "Cómo funciona",
+   "howto": true,
+   "steps": [
+    [
+     "Elige el día de inicio",
+     "Hoy u otro día. Tu plan se ajusta a esa fecha, sin cuenta ni registro."
+    ],
+    [
+     "Haz la práctica del día",
+     "Lee los tres pasos y pon en marcha el temporizador. Un cuenco tibetano suena al principio y al final."
+    ],
+    [
+     "Marca tu día",
+     "Una franja de tu arcoíris se llena de color. Tu progreso se queda en este navegador."
+    ],
+    [
+     "Apunta lo que notas",
+     "Basta una frase, 140 caracteres como máximo. Tus notas vuelven en tu balance."
+    ],
+    [
+     "Quédate con tu puerta favorita",
+     "El día 7, tu balance te ayuda a elegir la práctica que quieres conservar."
+    ]
+   ],
+   "p2": [
+    "También puedes descargar recordatorios para tu calendario, uno al día y a la hora que elijas. El archivo se crea en tu dispositivo."
+   ]
+  },
+  {
+   "id": "por-que-7-dias",
+   "h2": "¿Por qué empezar con una semana?",
+   "toc": "Por qué 7 días",
+   "p": [
+    "Siete días es lo bastante corto para cumplirlo y lo bastante largo para notar algo. También te da tiempo para probar varias formas de meditar.",
+    "En 2019, la Universidad de Nueva York siguió a personas que descubrían la meditación, 13 minutos al día. Los efectos en la atención y el ánimo aparecieron a las ocho semanas, no a las cuatro."
+   ],
+   "p2": [
+    "Una semana no lo cambia todo. Sobre todo te muestra qué puertas te van bien. Después, la constancia hace el resto."
+   ]
+  },
+  {
+   "id": "despues-de-7-dias",
+   "h2": "Después del reto 7 días: seguir a tu ritmo",
+   "toc": "¿Y después?",
+   "p": [
+    "El día 7, quédate con tu puerta favorita y repítela cada día. Unos minutos bastan para no perder el hilo."
+   ],
+   "p2": [
+    "¿Quieres ir más lejos? El [reto 14 días](/es/herramientas/reto-14-dias.html) te ayuda a instalar la meditación en dos semanas.",
+    "Luego, el [reto 21 días](/es/herramientas/reto-21-dias.html) y el [reto 30 días](/es/herramientas/reto-30-dias.html) toman el relevo.",
+    "¿Prefieres una sesión guiada cada día? El [programa de meditación](/es/herramientas/programa-de-meditacion.html) te propone una de la app."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "En la app: seguir después del reto 7 días",
+  "toc": "En la app",
+  "t": "Sigue meditando en la app",
+  "bandeau": "{meds} meditaciones guiadas en español, un temporizador y un dragón que crece contigo. Gratis, sin anuncios ni cuenta.",
+  "p": [
+   "Cada día del reto te propone una sesión guiada de la app MeditaDream. Tu dragón compañero nace tras 10 minutos de meditación y crece con cada sesión.",
+   "Aquí tienes cinco sesiones cortas para alargar tu semana."
+  ],
+  "seances": [
+   "learnFirstSilence",
+   "appren08",
+   "4minut01",
+   "4minut03",
+   "tradi01"
+  ],
+  "pourquoi": {
+   "learnFirstSilence": "Cinco minutos de silencio guiado, con suavidad.",
+   "appren08": "Tu primera meditación, explicada paso a paso.",
+   "4minut01": "Un refugio de cuatro minutos, en cualquier lugar y momento.",
+   "4minut03": "Tres minutos para una gratitud concreta.",
+   "tradi01": "Una introducción corta a Vipassana."
+  }
+ },
+ "liens": [
+  "/es/herramientas/reto-14-dias.html",
+  "/es/herramientas/reto-21-dias.html",
+  "/es/herramientas/reto-30-dias.html",
+  "/es/herramientas/programa-de-meditacion.html",
+  "/es/blog/como-empezar-a-meditar-guia-principiantes.html",
+  "/es/blog/rutina-de-meditacion.html",
+  "/es/meditaciones/meditacion-para-principiantes.html"
+ ],
+ "faq": [
+  [
+   "¿Hace falta experiencia para hacer el reto 7 días?",
+   "No. Este reto está pensado para empezar desde cero. Cada práctica tiene tres pasos y dura de 3 a 7 minutos."
+  ],
+  [
+   "¿Cuánto tiempo meditar al día al empezar?",
+   "Bastan unos minutos. Este reto va de 3 a 7 minutos. Es mejor un poco cada día que mucho una sola vez."
+  ],
+  [
+   "¿Qué pasa si me salto un día?",
+   "Recupéralo al día siguiente o pasa sin más al siguiente. Un día perdido no rompe nada: cada práctica cuenta."
+  ],
+  [
+   "¿A qué hora del día es mejor meditar?",
+   "La mejor hora es la que puedes mantener. A mucha gente le gusta la mañana. Un recordatorio en tu calendario te ayuda a no olvidarlo."
+  ],
+  [
+   "¿Qué hacer después de 7 días de meditación?",
+   "Quédate con tu puerta favorita y repítela cada día. Para ir más lejos, el reto 14 días te ayuda a crear el hábito."
+  ],
+  [
+   "¿El reto 7 días es gratis?",
+   "Sí. Es gratis, sin cuenta ni registro. Tu progreso se queda en este navegador, en tu dispositivo."
+  ]
+ ]
+}

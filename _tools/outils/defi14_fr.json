@@ -1,0 +1,534 @@
+{
+ "slug": "defi-14-jours",
+ "mots": {
+  "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/kp.json) : « défi 14 jours » 10 par mois, concurrence faible (mesuré). Second non mesuré : « 14 jours de méditation ». « défi 14 jours » figure encore dans les autres mots de defis_fr.json (défi 30 jours) : à retirer là-bas, décision du coordinateur. « méditer tous les jours » appartient à /fr/blog/mediter-tous-les-jours.html : la page le relie sans le viser.",
+  "principal": {
+   "mot": "défi 14 jours",
+   "volume": 10
+  },
+  "second": {
+   "mot": "14 jours de méditation",
+   "volume": null
+  },
+  "autres": [
+   {
+    "mot": "challenge 14 jours",
+    "volume": null
+   },
+   {
+    "mot": "deux semaines de méditation",
+    "volume": null
+   }
+  ]
+ },
+ "seo": "Défi 14 jours gratuit : 14 jours de méditation, pas à pas",
+ "desc": "Relève le défi 14 jours : deux semaines pour installer la méditation, de 5 à 12 minutes par jour. Une montée sur une carte, sans compte ni inscription.",
+ "h1": "Défi 14 jours : deux semaines pour installer la méditation",
+ "image_sujet": "Défi 14 jours",
+ "legende": "Chaque jour de pratique te rapproche un peu plus du sommet.",
+ "fil": "Défi 14 jours",
+ "court": "Défi 14 jours",
+ "carte": "Deux semaines pour installer la méditation, étape par étape.",
+ "lead": "Tu as déjà essayé de méditer et tu veux que ça tienne ? Ce défi te propose **14 jours de méditation**, de 5 à 12 minutes par jour. Chaque jour te fait monter d’une étape vers le sommet.",
+ "outil": {
+  "aria": "Défi 14 jours",
+  "intro_k": "Défi 14 jours",
+  "intro_h": "Deux semaines, quatorze étapes, un sommet",
+  "intro_p": "Chaque jour, une pratique guidée te fait monter d’une étape. Au jour 7, tu fais une pause au camp de base. Au jour 14, tu atteins le sommet.",
+  "prog_t": "Ton programme de 14 jours",
+  "semaines": [
+   {
+    "t": "Semaine 1 · Les fondations",
+    "d": "Ton coin, ton souffle et ton corps : tu poses les bases, de 5 à 8 minutes."
+   },
+   {
+    "t": "Semaine 2 · L’ascension",
+    "d": "Émotions, bienveillance et vie de tous les jours : tu montes jusqu’à 12 minutes."
+   }
+  ],
+  "jour_n": "Jour {j}",
+  "debut_l": "Je commence le",
+  "creer": "Commencer mon défi 14 jours",
+  "titre": "Ta montée de 14 jours",
+  "sous_encours": "Commencé le {d} · jour {j} sur {n}",
+  "sous_avant": "Ton défi commence le {d}. Lis le premier jour en attendant.",
+  "sous_fini": "Montée terminée : {f} jours sur {n}",
+  "pc": "{f} sur {n} jours faits",
+  "serie_0": "pas encore de série",
+  "serie_1": "jour de suite",
+  "serie_n": "jours de suite",
+  "bande_t": "Tes 14 étapes",
+  "semn": "{f}/{n}",
+  "jour_k": "Jour {j} · {m} min",
+  "auj": "Aujourd’hui",
+  "etapes_t": "Comment faire",
+  "pq_t": "Pourquoi ça marche",
+  "aide_t": "Pour t’aider",
+  "aide_outil": "Outil gratuit",
+  "aide_page": "À lire",
+  "aide_app": "Dans l’app MeditaDream",
+  "lance": "Lancer le minuteur · {m} min",
+  "relance": "Refaire la pratique · {m} min",
+  "pause": "Pause",
+  "reprendre": "Reprendre",
+  "arreter": "Arrêter",
+  "son_l": "Bol tibétain au début et à la fin",
+  "fini_min": "Bravo : {m} minutes de méditation !",
+  "c_fait": "C’est fait",
+  "c_defait": "Fait · annuler",
+  "fs_ok": "Bravo, étape {j} franchie. À demain !",
+  "fs_fin": "Bravo, dernière étape franchie ! Ton bilan t’attend juste en dessous.",
+  "fs_auj": "Coche ta journée une fois la pratique faite.",
+  "fs_passe": "Pas encore fait : tu peux le rattraper.",
+  "avenir": "Cette étape s’ouvre le {d}.",
+  "cell": "Jour {j} : {t}, {etat}",
+  "etat_ok": "fait",
+  "etat_auj": "aujourd’hui",
+  "etat_passe": "pas encore fait",
+  "etat_futur": "à venir",
+  "dire_fait": "Jour {j} coché : ton marcheur avance d’une étape. {f} sur {n}.",
+  "dire_defait": "Jour {j} décoché.",
+  "dire_cree": "C’est parti : ton défi commence le {d}.",
+  "dire_jour": "Jour {j} : {t}",
+  "dire_lance": "Minuteur lancé pour {m} minutes.",
+  "dire_fin": "Temps écoulé. Jour {j} coché.",
+  "fete_fin": "Tu as atteint le sommet !",
+  "note_l": "Ce que j’ai remarqué",
+  "note_f": "facultatif",
+  "note_ph": "Une sensation, une pensée ou un petit changement",
+  "note_aide": "140 signes au plus. Ta note reste dans ce navigateur et revient dans tes bilans.",
+  "note_ok": "Note gardée",
+  "note_jour": "Jour {j}",
+  "mi_k": "Camp de base · jour 7",
+  "mi_h": "Tu es au camp de base",
+  "mi_p": "La moitié du chemin est faite. Relis ta semaine avant de repartir vers le sommet.",
+  "mi_q": "Le test du jour 7 t’aide à choisir ta pratique pour la semaine qui vient.",
+  "mi_futur": "Le camp de base s’ouvre le {d}.",
+  "final_k": "Bilan de ta montée",
+  "final_h": "Tu as atteint le sommet",
+  "final_h0": "Ta montée est finie : {f} jours sur {n}",
+  "final_p": "Deux semaines de pratique, c’est un vrai chemin. Garde ta pratique préférée et refais-la chaque jour.",
+  "final_jours": "jours faits",
+  "final_min": "minutes de méditation",
+  "final_record": "meilleure série",
+  "final_notes": "Tes notes",
+  "final_sans_note": "Pas de note pendant ta montée. La prochaine fois, une phrase par jour suffit.",
+  "final_futur": "Ton bilan s’ouvrira le {d}, au sommet.",
+  "suite_t": "Et maintenant ?",
+  "suite_defi21_t": "Le défi 21 jours",
+  "suite_defi21_d": "Trois semaines pour ancrer ta nouvelle habitude.",
+  "suite_defis_t": "Le défi 30 jours",
+  "suite_defis_d": "Crée ton propre défi, sur le thème de ton choix.",
+  "suite_app_t": "Continuer dans l’app",
+  "suite_app_d": "{meds} méditations guidées, ton dragon et ton Passeport Zen. Gratuite, sans publicité ni compte.",
+  "partager": "Partager mon défi",
+  "carte_b": "Télécharger ma carte",
+  "changer": "Recommencer le défi",
+  "changer_ok": "Oui, tout effacer",
+  "rappel_t": "Un rappel par jour dans ton agenda",
+  "rappel_aide": "Choisis l’heure, puis ouvre le fichier téléchargé. Ton agenda ajoute un rappel pour chacun des 14 jours.",
+  "heure_l": "Heure",
+  "ics_b": "Télécharger les rappels",
+  "ics_ok": "Rappels prêts : ouvre le fichier pour les ajouter à ton agenda.",
+  "ics_nom": "defi 14 jours",
+  "ics_titre": "Défi 14 jours · jour {j} : {t} ({m} min)",
+  "partage_txt": "Je me lance dans un défi 14 jours de méditation, de 5 à 12 minutes par jour. Tu montes avec moi ?",
+  "partage_fin": "J’ai atteint le sommet : 14 jours de méditation, {m} minutes en tout. Et toi, tu te lances ?",
+  "carte_k": "Mon défi 14 jours",
+  "carte_k_ok": "Défi 14 jours réussi",
+  "carte_l1": "{f} jours sur {n}",
+  "carte_l2": "{m} minutes de méditation · meilleure série : {s}",
+  "carte_ok": "Carte téléchargée",
+  "app_fin": "Continue dans l’app : chaque minute fait grandir ton dragon compagnon. Gratuite, sans compte.",
+  "img_alt": "Carte à l’encre et aux crayons de couleur : un chemin en lacets monte d’un lac à un monastère au sommet",
+  "img_titre": "Ta carte : chaque jour fait te rapproche du sommet",
+  "img_leg": "Jour 1 au bord du lac, jour 7 au camp de base, jour 14 au monastère du sommet.",
+  "jours": [
+   {
+    "court": "Ton coin",
+    "t": "Ton coin, ton heure",
+    "c": "Aujourd’hui, tu choisis un endroit et un moment pour méditer. Les mêmes chaque jour, c’est plus facile.",
+    "f": [
+     "Choisis un coin calme et une heure qui te conviennent.",
+     "Assieds-toi le dos droit, les mains posées sur les cuisses.",
+     "Respire simplement en sentant ton corps posé."
+    ],
+    "pq": "Un lieu et une heure fixes deviennent un signal. Ton esprit comprend vite que c’est le moment de ralentir.",
+    "lien_t": "Un bol tibétain pour tes 5 minutes"
+   },
+   {
+    "court": "Le souffle",
+    "t": "Le souffle comme ancre",
+    "c": "Aujourd’hui, ton souffle devient ton point d’ancrage. Chaque fois que tu t’égares, tu y reviens.",
+    "f": [
+     "Sens l’air entrer et sortir par ton nez.",
+     "Quand ton esprit s’échappe, remarque-le.",
+     "Puis reviens doucement au souffle suivant."
+    ],
+    "pq": "Revenir au souffle, encore et encore, entraîne ton attention. C’est le geste de base de la méditation.",
+    "lien_t": "La bulle respire avec toi"
+   },
+   {
+    "court": "Le corps",
+    "t": "Habiter ton corps",
+    "c": "Aujourd’hui, tu parcours ton corps des pieds à la tête. Tu sens, sans rien changer.",
+    "f": [
+     "Pose ton attention sur tes pieds, puis remonte lentement.",
+     "Arrête-toi sur chaque zone le temps de deux souffles.",
+     "Termine en sentant ton corps entier respirer."
+    ],
+    "pq": "Sentir ton corps ramène ton esprit dans l’instant. Tu remarques aussi des tensions que tu ne sentais plus.",
+    "lien_t": "Le body scan guidé par une voix"
+   },
+   {
+    "court": "Les sons",
+    "t": "Écouter sans choisir",
+    "c": "Aujourd’hui, les sons deviennent ton ancre. Les agréables comme les autres.",
+    "f": [
+     "Ferme les yeux et écoute les sons autour de toi.",
+     "Remarque leur début, leur durée et leur fin.",
+     "Accueille chaque son sans le juger."
+    ],
+    "pq": "Les sons arrivent seuls et repartent seuls. Les écouter t’apprend à laisser passer ce qui vient.",
+    "lien_t": "Pluie, forêt ou bruit blanc en fond"
+   },
+   {
+    "court": "Revenir",
+    "t": "Revenir, sans te juger",
+    "c": "Ton esprit va s’égarer, c’est normal. Aujourd’hui, tu t’entraînes à revenir avec douceur.",
+    "f": [
+     "Pose ton attention sur ton souffle.",
+     "Quand tu t’égares, dis-toi « je reviens », sans reproche.",
+     "Compte tes retours : chacun est une réussite."
+    ],
+    "pq": "Chaque retour renforce ton attention, comme une répétition au sport. Le jugement, lui, ne fait que distraire.",
+    "lien_t": "Un gong doux sonne la fin"
+   },
+   {
+    "court": "Le calme",
+    "t": "Le souffle qui apaise",
+    "c": "Aujourd’hui, tu ralentis ton souffle pour calmer ton corps. Cinq secondes pour inspirer, cinq pour expirer.",
+    "f": [
+     "Inspire par le nez en comptant jusqu’à cinq.",
+     "Expire lentement en comptant jusqu’à cinq.",
+     "Garde ce rythme jusqu’au bol final."
+    ],
+    "pq": "Six souffles par minute, c’est le rythme de la cohérence cardiaque. Ce souffle lent aide ton corps à se détendre.",
+    "lien_t": "Un guide visuel pour tenir le rythme"
+   },
+   {
+    "court": "Le camp",
+    "t": "Camp de base",
+    "c": "La moitié du chemin est faite. Aujourd’hui, tu refais ta pratique préférée, puis tu fais le point.",
+    "f": [
+     "Choisis la pratique de la semaine qui t’a fait le plus de bien.",
+     "Pratique-la pendant 8 minutes.",
+     "Puis fais le test pour découvrir ton type de méditation."
+    ],
+    "pq": "Faire le point t’aide à garder ce qui marche pour toi. Tu repars avec une pratique choisie, pas imposée.",
+    "lien_t": "Découvre la méditation qui te va"
+   },
+   {
+    "court": "L’émotion",
+    "t": "Accueillir une émotion",
+    "c": "Aujourd’hui, tu observes ce que tu ressens. Une émotion se regarde comme la météo.",
+    "f": [
+     "Demande-toi ce que tu ressens, là, maintenant.",
+     "Pose un mot simple dessus : joie, fatigue ou colère.",
+     "Respire avec elle sans chercher à la chasser."
+    ],
+    "pq": "Mettre un mot sur une émotion la rend moins intense. Des chercheurs de l’université de Californie l’ont observé en 2007.",
+    "lien_t": "Note la météo de tes émotions"
+   },
+   {
+    "court": "La bienveillance",
+    "t": "Un peu de bienveillance",
+    "c": "Aujourd’hui, tu cultives la bienveillance. D’abord pour toi, puis pour une personne que tu aimes.",
+    "f": [
+     "Répète en silence : « Que je sois en paix. »",
+     "Pense à une personne chère et souhaite-lui la même chose.",
+     "Élargis ensuite ce souhait à tout le monde."
+    ],
+    "pq": "En 2008, l’équipe de Barbara Fredrickson a mesuré plus d’émotions positives chez les personnes qui pratiquaient la bienveillance.",
+    "lien_t": "Tout sur la méditation metta"
+   },
+   {
+    "court": "La marche",
+    "t": "Marcher en conscience",
+    "c": "Aujourd’hui, tu médites en marchant. Dehors ou chez toi, quelques pas suffisent.",
+    "f": [
+     "Marche deux fois plus lentement que d’habitude.",
+     "Sens chaque pied se poser puis se lever.",
+     "Quand ton esprit part, reviens à tes pas."
+    ],
+    "pq": "Méditer en bougeant t’aide à garder ta présence partout, pas seulement sur un coussin. Tes pas deviennent une ancre, comme ton souffle.",
+    "lien_t": "La méditation en marchant, pas à pas"
+   },
+   {
+    "court": "Les pensées",
+    "t": "Regarder passer tes pensées",
+    "c": "Aujourd’hui, tu observes tes pensées sans les suivre. Comme des nuages qui traversent le ciel.",
+    "f": [
+     "Pose ton attention sur ton souffle.",
+     "Quand une pensée arrive, nomme-la : « souvenir », « projet » ou « souci ».",
+     "Puis laisse-la passer et reviens au souffle."
+    ],
+    "pq": "Nommer une pensée crée un peu d’espace entre elle et toi. Tu la vois passer sans te laisser emporter.",
+    "lien_t": "Que faire de tes pensées pendant la méditation"
+   },
+   {
+    "court": "Le repas",
+    "t": "Méditer en mangeant",
+    "c": "Aujourd’hui, tu médites pendant un repas. Une seule bouchée peut devenir une méditation.",
+    "f": [
+     "Regarde un aliment comme si c’était la première fois.",
+     "Sens son odeur, puis mâche très lentement.",
+     "Remarque chaque goût jusqu’à la dernière bouchée."
+    ],
+    "pq": "Cet exercice vient du programme MBSR de Jon Kabat-Zinn. Il t’apprend à méditer au milieu de ta journée.",
+    "lien_t": "Méditer au quotidien, sans coussin"
+   },
+   {
+    "court": "L’ouverture",
+    "t": "La conscience ouverte",
+    "c": "Aujourd’hui, tu n’as plus une seule ancre. Tu accueilles tout ce qui se présente.",
+    "f": [
+     "Commence par quelques minutes sur ton souffle.",
+     "Puis ouvre ton attention aux sons, aux sensations et aux pensées.",
+     "Laisse tout passer sans rien retenir, jusqu’au bol."
+    ],
+    "pq": "Après douze jours, ton attention est plus stable. Tu peux l’ouvrir à tout sans te perdre.",
+    "lien_t": "Un bol tibétain pour tes 12 minutes"
+   },
+   {
+    "court": "Le sommet",
+    "t": "Le sommet",
+    "c": "Tu y es. Aujourd’hui, tu choisis toi-même ta pratique pour célébrer ces deux semaines.",
+    "f": [
+     "Choisis la pratique qui t’a fait le plus de bien.",
+     "Pratique-la pendant 12 minutes.",
+     "Finis par un merci pour le chemin parcouru."
+    ],
+    "pq": "Choisir ta pratique nourrit ta motivation. C’est ce que montrent les travaux de Deci et Ryan sur l’autonomie.",
+    "lien_t": ""
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "definition",
+   "h2": "C’est quoi, le défi 14 jours ?",
+   "toc": "Le défi 14 jours",
+   "def": "Le **défi 14 jours** est un programme de deux semaines pour installer la méditation dans ta vie. Chaque jour, une pratique guidée de 5 à 12 minutes.",
+   "p": [
+    "La première semaine pose les bases : ton coin, ton souffle et ton corps. La seconde t’emmène vers les émotions et la vie de tous les jours.",
+    "On parle aussi de challenge 14 jours. Ici, chaque journée cochée te fait monter d’une étape sur la carte, jusqu’au sommet.",
+    "Tu n’as jamais médité ? Commence plutôt par le [défi 7 jours](/fr/outils/defi-7-jours.html), une semaine de découverte."
+   ]
+  },
+  {
+   "id": "programme",
+   "h2": "14 jours de méditation, semaine par semaine",
+   "toc": "Le programme",
+   "p": [
+    "Les durées montent doucement, de 5 à 12 minutes. Au jour 7, le camp de base t’aide à faire le point."
+   ],
+   "table": {
+    "head": [
+     "Jour",
+     "Pratique",
+     "Durée"
+    ],
+    "rows": [
+     [
+      "Jour 1",
+      "Ton coin, ton heure : un lieu et un moment fixes",
+      "5 min"
+     ],
+     [
+      "Jour 2",
+      "Le souffle comme ancre",
+      "5 min"
+     ],
+     [
+      "Jour 3",
+      "Habiter ton corps : un body scan court",
+      "6 min"
+     ],
+     [
+      "Jour 4",
+      "Écouter les sons sans choisir",
+      "6 min"
+     ],
+     [
+      "Jour 5",
+      "Revenir au souffle, sans te juger",
+      "7 min"
+     ],
+     [
+      "Jour 6",
+      "Le souffle qui apaise : six souffles par minute",
+      "7 min"
+     ],
+     [
+      "Jour 7",
+      "Camp de base : ta pratique préférée et un test",
+      "8 min"
+     ],
+     [
+      "Jour 8",
+      "Accueillir une émotion",
+      "8 min"
+     ],
+     [
+      "Jour 9",
+      "Un peu de bienveillance",
+      "9 min"
+     ],
+     [
+      "Jour 10",
+      "Marcher en conscience",
+      "10 min"
+     ],
+     [
+      "Jour 11",
+      "Regarder passer tes pensées",
+      "10 min"
+     ],
+     [
+      "Jour 12",
+      "Méditer en mangeant",
+      "10 min"
+     ],
+     [
+      "Jour 13",
+      "La conscience ouverte",
+      "12 min"
+     ],
+     [
+      "Jour 14",
+      "Le sommet : ta pratique, ton choix",
+      "12 min"
+     ]
+    ]
+   },
+   "p2": [
+    "Chaque jour te propose un [outil gratuit](/fr/outils/) ou un article du site. Tu y trouves aussi une séance guidée de l’app MeditaDream."
+   ]
+  },
+  {
+   "id": "mode-d-emploi",
+   "h2": "Comment fonctionne ce défi de deux semaines ?",
+   "toc": "Mode d’emploi",
+   "howto": true,
+   "steps": [
+    [
+     "Choisis ton jour de départ",
+     "Aujourd’hui ou un autre jour. Ton programme se cale sur cette date, sans compte ni inscription."
+    ],
+    [
+     "Fais la pratique du jour",
+     "Lis les trois étapes, puis lance le minuteur intégré. Un bol tibétain sonne au début et à la fin."
+    ],
+    [
+     "Coche ta journée",
+     "Ton marcheur avance d’une étape sur la carte. Ta progression reste dans ce navigateur."
+    ],
+    [
+     "Fais le point au camp de base",
+     "Le jour 7, ton bilan reprend ta semaine et tes notes. Un test t’aide à choisir ta pratique."
+    ],
+    [
+     "Atteins le sommet",
+     "Le jour 14, ton bilan complet t’attend, avec une carte à partager."
+    ]
+   ],
+   "p2": [
+    "Des rappels d’agenda t’attendent aussi, un par jour, à l’heure de ton choix. Le fichier se crée sur ton appareil."
+   ]
+  },
+  {
+   "id": "pourquoi-14-jours",
+   "h2": "Pourquoi deux semaines pour installer la méditation ?",
+   "toc": "Pourquoi 14 jours",
+   "p": [
+    "Deux semaines, c’est le temps de répéter chaque geste plusieurs fois. Ta pratique devient familière, puis plus facile à lancer.",
+    "En 2010, une équipe de l’University College de Londres a suivi des personnes qui prenaient une nouvelle habitude. Il a fallu 66 jours en médiane pour qu’elle devienne automatique."
+   ],
+   "p2": [
+    "Deux semaines ne suffisent donc pas à tout ancrer. Elles te donnent un vrai élan, et un jour manqué ne casse rien."
+   ]
+  },
+  {
+   "id": "apres-14-jours",
+   "h2": "Après le défi 14 jours : garder l’élan",
+   "toc": "Et après ?",
+   "p": [
+    "Au sommet, choisis la pratique qui te fait le plus de bien. Garde-la chaque jour, à la même heure."
+   ],
+   "p2": [
+    "Pour aller plus loin, le [défi 21 jours](/fr/outils/defi-21-jours.html) t’aide à ancrer l’habitude.",
+    "Le [défi 30 jours](/fr/outils/defi-30-jours.html) te laisse créer ton propre défi, sur le thème de ton choix."
+   ]
+  }
+ ],
+ "app": {
+  "h2": "Dans l’app : continuer après le défi 14 jours",
+  "toc": "Dans l’app",
+  "t": "Continue ta montée dans l’app",
+  "bandeau": "{meds} méditations guidées en français, un minuteur et un dragon qui grandit avec toi. Gratuite, sans publicité ni compte.",
+  "p": [
+   "Chaque jour du défi te propose une séance guidée de l’app MeditaDream. Ton dragon compagnon éclot après 10 minutes de méditation et grandit avec chaque séance.",
+   "Voici cinq séances pour prolonger tes deux semaines."
+  ],
+  "seances": [
+   "appren02",
+   "tradi02",
+   "croiss01",
+   "cons06",
+   "lieux03"
+  ],
+  "pourquoi": {
+   "appren02": "Faire du souffle un fil auquel revenir.",
+   "tradi02": "Le calme mental à la tibétaine, stable et clair.",
+   "croiss01": "Laisser une émotion difficile être là, sans lutter.",
+   "cons06": "Des souhaits de paix pour toi, puis pour les autres.",
+   "lieux03": "Un sanctuaire dans les montagnes, au-dessus des nuages."
+  }
+ },
+ "liens": [
+  "/fr/outils/defi-7-jours.html",
+  "/fr/outils/defi-21-jours.html",
+  "/fr/outils/defi-30-jours.html",
+  "/fr/outils/programme-de-meditation.html",
+  "/fr/blog/programme-meditation-debutant-4-semaines.html",
+  "/fr/blog/mediter-tous-les-jours.html",
+  "/fr/blog/meditation-au-quotidien.html"
+ ],
+ "faq": [
+  [
+   "Le défi 14 jours convient-il pour débuter ?",
+   "Oui. La première semaine reprend les bases, de 5 à 8 minutes. Si tu n’as jamais médité, le défi 7 jours est une entrée plus douce."
+  ],
+  [
+   "Combien de temps méditer chaque jour ?",
+   "De 5 à 12 minutes. Les durées montent doucement pour que ton attention s’habitue sans effort."
+  ],
+  [
+   "Que faire si je saute un jour ?",
+   "Rattrape-le le lendemain ou reprends au jour suivant. Ton marcheur t’attend : un jour manqué n’efface rien."
+  ],
+  [
+   "Pourquoi un camp de base au jour 7 ?",
+   "C’est un moment pour faire le point. Tu relis tes notes et tu découvres le type de méditation qui te va."
+  ],
+  [
+   "Que faire après 14 jours de méditation ?",
+   "Garde ta pratique préférée chaque jour. Pour ancrer l’habitude, le défi 21 jours prend le relais."
+  ],
+  [
+   "Le défi 14 jours est-il gratuit ?",
+   "Oui. Il est gratuit, sans compte ni inscription. Ta progression reste dans ce navigateur, sur ton appareil."
+  ]
+ ]
+}

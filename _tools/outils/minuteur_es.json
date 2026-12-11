@@ -32,7 +32,10 @@
   "partage": "Acabo de meditar con este temporizador online gratis. Termina con un gong muy suave.",
   "fin_app": "En la app MeditaDream, el temporizador suena incluso con la pantalla bloqueada. También tienes {meds} meditaciones guiadas en español y decenas de sonidos de ambiente. Gratis, sin anuncios ni cuenta.",
   "stats_seances": "Sesiones aquí: {n}", "stats_minutes": "Minutos meditados: {n}",
-  "dire_debut": "La sesión ha empezado.", "dire_fin": "La sesión ha terminado.", "dire_pause": "Sesión en pausa."
+  "dire_debut": "La sesión ha empezado.", "dire_fin": "La sesión ha terminado.", "dire_pause": "Sesión en pausa.",
+  "cred_p": "Los sonidos de fondo y el cuenco vienen de Freesound, compartidos por sus autores con licencia libre. Gracias a ellos.",
+  "cred_ti": "«{t}»", "cred_par": "de", "cred_by": "licencia CC BY 4.0", "cred_modif": "Fragmento en bucle, nivel igualado.",
+  "cred_cc0_t": "Dominio público (CC0)", "cred_cc0": "licencia CC0 1.0", "cred_cl_t": "Gongs y cuenco", "cred_cl": "El gong y el gong grave se crearon para MeditaDream."
  },
  "sections": [
   {"id": "que-es", "h2": "¿Qué es un temporizador para meditar?", "toc": "Qué es",
@@ -72,7 +75,8 @@
    "ul": ["**Semana 1**: 5 minutos al día, a la misma hora.", "**Semana 2**: 10 minutos, si te sientes bien.", "**Después**: de 15 a 20 minutos, una o dos veces al día."],
    "p2": ["Si una sesión se te hace larga, vuelve a la duración anterior. La constancia cuenta más que los minutos.",
           "¿Dudas sobre el momento del día? Descubre [cuál es la mejor hora para meditar](/es/blog/mejor-hora-para-meditar.html)."],
-   "essayer": "Empezar con 5 minutos", "essayer_v": "5"}
+   "essayer": "Empezar con 5 minutos", "essayer_v": "5"},
+  {"id": "credits", "h2": "Créditos de los sonidos", "toc": "Créditos"}
  ],
  "app": {
   "h2": "En la app: un temporizador que suena con la pantalla bloqueada", "toc": "En la app",
