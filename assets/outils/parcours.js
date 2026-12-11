@@ -48,15 +48,36 @@
    section « Ce que tu as appris » reprend les notions vues (dans [data-appris], sinon juste avant Recommencer / Partager) ;
    en quiz, le corrigé complet en tient lieu (ta réponse, la bonne, l'explication, le savais-tu). Une liste longue se replie.
    Bonne et mauvaise réponse enfin lisibles (la mauvaise restait aux couleurs du choix) avec ✓ et ✕. Les styles du moteur
-   sont posés une fois dans la page par ce script (aucun fichier de plus). */
+   sont posés une fois dans la page par ce script (aucun fichier de plus).
+   11-12 soir (icônes peintes, réponses qui parlent dans le bilan) :
+   « ic » sur une question ou une option : une icône peinte, nom de fichier sans extension dans /assets/outils/icones/
+   (q-<nom-parlant>.webp, 144 × 144, WebP qualité 80) ou chemin complet. PRÉSENTATION COMMUNE à tous les questionnaires du
+   site (et aux outils qui l'imitent sans ce moteur) :
+     icône de question : 72 px (60 px sous 480 px de large), centrée au-dessus du titre, sur un halo doré doux
+       (radial-gradient de rgba(226,194,133,.18) vers transparent), sans bordure, dans un bloc aria-hidden,
+       width/height posés, loading="lazy" sauf la première ; l'icône de la question suivante est chargée d'avance ;
+     icône d'option : 40 px (36 px sur téléphone), à gauche du texte, juste après la pastille de choix, aria-hidden ;
+       seulement quand l'option nomme une chose (moment, lieu, objectif, élément, symbole), jamais sur une échelle de
+       fréquence ou d'accord ;
+     une même icône ne sert qu'une fois par questionnaire (sauf raison claire), et jamais une icône qui souffle la réponse
+       d'un quiz.
+   « qc » sur une question : son libellé court, repris dans les pastilles de réponse du bilan (sinon « Ta réponse »).
+   data-echo="N" dans un résultat : pose en tête de l'élément (ou dans son [data-echo-ici]) les réponses qui l'ont décidé,
+   N au plus (2 par défaut). Sur un élément data-si : les réponses de sa propre condition ; sur un autre élément : celles
+   de ses descendants data-si restés. Pastille = icône de l'option, sinon de la question + « qc » ou « Ta réponse » + la
+   réponse entre guillemets. Seuls comptent les atomes qui nomment une réponse (tag:, o:, v:, rang: sur l'id d'une
+   question), jamais « !… » ni « o:ID!= ». Corrigé du quiz : l'icône de chaque question, à droite.
+   « icones » dans la configuration : { ic: description } dans la langue de la page (courte description de l'objet
+   peint, outil.icones du JSON). Règle des images du site : chaque icône dessinée ici porte cette description en alt et
+   en title ; aria-hidden la garde hors de la lecture vocale (elle double le titre ou la réponse). */
 (function () {
   'use strict';
   var parti = false;
   // libellés propres au moteur, absents des libellés communs (une page peut les remplacer dans sa clé « t »)
   var LIB = {
-    fr: { appris_plus: 'Voir les {n} notions', appris_moins: 'Réduire la liste' },
-    en: { appris_plus: 'See all {n} ideas', appris_moins: 'Show fewer' },
-    es: { appris_plus: 'Ver las {n} ideas', appris_moins: 'Ver menos' }
+    fr: { appris_plus: 'Voir les {n} notions', appris_moins: 'Réduire la liste', eco: 'Ta réponse' },
+    en: { appris_plus: 'See all {n} ideas', appris_moins: 'Show fewer', eco: 'Your answer' },
+    es: { appris_plus: 'Ver las {n} ideas', appris_moins: 'Ver menos', eco: 'Tu respuesta' }
   };
   var CSS = [
     /* bonne et mauvaise réponse : plus fortes que l'état « coché » */
@@ -117,7 +138,27 @@
     '.ot-pc-plus:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}',
     '.ot-pc-plus::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}',
     '.ot-pc-plus[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}',
-    '@media(prefers-reduced-motion:reduce){.ot-pc-plus::after{transition:none}}'
+    '@media(prefers-reduced-motion:reduce){.ot-pc-plus::after{transition:none}}',
+    /* icône peinte de la question : centrée au-dessus du titre, sur un halo doré doux */
+    '.ot-pc-ic{position:relative;display:flex;justify-content:center;margin:18px 0 -4px;pointer-events:none}',
+    '.ot-pc-ic[hidden]{display:none}',
+    '.ot-pc-ic::before{content:"";position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;',
+    ' background:radial-gradient(circle closest-side,rgba(226,194,133,.18),rgba(226,194,133,0))}',
+    '.ot-pc-ic img{position:relative;display:block;width:72px;height:72px;margin:0;border:0;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}',
+    '@media(max-width:479.98px){.ot-pc-ic{margin-top:14px}.ot-pc-ic::before{width:108px;height:108px;margin:-54px 0 0 -54px}.ot-pc-ic img{width:60px;height:60px}}',
+    /* icône d'option : après la pastille de choix, à gauche du texte */
+    '.ot-pc-opts .ot-pc-oi{flex:none;display:block;width:40px;height:40px;margin:-4px 0;border:0;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}',
+    '@media(max-width:479.98px){.ot-pc-opts .ot-pc-oi{width:36px;height:36px}}',
+    /* pastilles de réponse dans le bilan (data-echo) */
+    '.ot-pc-ecos{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 9px;padding:0;text-indent:0}',
+    '.ot-pc-eco{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:34px;box-sizing:border-box;padding:3px 14px 3px 4px;border-radius:20px;',
+    ' border:1px solid rgba(212,175,106,.34);background:rgba(212,175,106,.075);font:500 13.5px/1.35 "Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}',
+    '.ot-pc-eco.sans{padding-left:14px}',
+    '.ot-pc-eco img{flex:none;display:block;width:28px;height:28px;margin:0;border:0;object-fit:contain}',
+    '.ot-pc-eco i{font-style:normal;font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 7px 0 0}',
+    /* corrigé du quiz : l'icône de la question, à droite */
+    '.ot-pc .ot-recap li.ic{padding-right:60px;min-height:58px;box-sizing:border-box}',
+    '.ot-pc .ot-recap .ot-pc-rc-i{position:absolute;right:11px;top:9px;width:38px;height:38px;margin:0;border:0;object-fit:contain}'
   ].join('\n');
   function styles() {
     if (document.getElementById('ot-pc-css')) return;
@@ -156,6 +197,22 @@
       if (!H[nom]) return undefined;
       try { return H[nom].apply(H, args); } catch (e) { if (window.console) console.error('MDO_PC.' + nom, e); return undefined; }
     };
+    // icônes peintes (« ic ») : nom court → /assets/outils/icones/<nom>.webp ; un chemin complet reste tel quel
+    var src = function (s) { s = String(s || ''); return !s ? '' : s.indexOf('/') >= 0 ? s : '/assets/outils/icones/' + s + (/\.[a-z0-9]+$/i.test(s) ? '' : '.webp'); };
+    var guillemets = function (s) { return LANG === 'en' ? '“' + s + '”' : LANG === 'es' ? '«' + s + '»' : '« ' + s + ' »'; };
+    // description de l'objet peint (cfg.icones, dans la langue de la page) : en alt et en title, règle des images du site
+    var DSC = cfg.icones || {};
+    var decrit = function (s) { var d = E(DSC[s] || ''); return ' alt="' + d + '"' + (d ? ' title="' + d + '"' : ''); };
+    var icq = document.createElement('div');   // l'icône de la question, au-dessus du titre
+    icq.className = 'ot-pc-ic'; icq.setAttribute('aria-hidden', 'true'); icq.hidden = true;
+    if (el.champ && el.champ.parentNode) el.champ.parentNode.insertBefore(icq, el.champ);
+    function precharge(q) {   // les icônes d'une question à venir, chargées d'avance (le changement de question reste net)
+      if (!q) return;
+      [q.ic].concat((q.options || []).map(function (o) { return o && o.ic; })).forEach(function (s) {
+        if (!s) return;
+        var im = new Image(); im.decoding = 'async'; im.src = src(s);
+      });
+    }
 
     function semaine() {   // numéro de semaine ISO : même tirage pour tout le monde du lundi au dimanche
       var d = new Date(), j = (d.getDay() + 6) % 7; d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - j + 3);
@@ -247,15 +304,27 @@
       el.n.textContent = i + 1; if (el.tot) el.tot.textContent = Q.length;
       el.barre.style.width = (i / Q.length * 100) + '%';
       el.quest.textContent = q.q;
+      if (q.ic) {
+        icq.innerHTML = '<img src="' + E(src(q.ic)) + '"' + decrit(q.ic) + ' width="72" height="72" decoding="async"' + (i ? ' loading="lazy"' : '') + '>';
+        icq.hidden = false;
+        if (!reduit && icq.firstChild.animate) {
+          try { icq.firstChild.animate([{ opacity: 0, transform: 'scale(.84)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.3,1)' }); } catch (e) {}
+        }
+      } else { icq.innerHTML = ''; icq.hidden = true; }
+      precharge(Q[i + 1]);
       if (el.aide) { el.aide.textContent = q.aide || ''; el.aide.hidden = !q.aide; }
       if (el.ret) el.ret.hidden = i === 0;
       el.expl.hidden = true; el.expl.innerHTML = '';
+      var avecIc = q.options.some(function (o) { return o.ic; });
       el.opts.innerHTML = q.options.map(function (o, j) {
         var id = nom + '-' + j, coche = deja.indexOf(j) >= 0 ? ' checked' : '';
         return '<input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + nom + '" id="' + id + '" value="' + j + '"' + coche + '>'
-          + '<label for="' + id + '"><span class="ot-pc-c" aria-hidden="true"></span><span>' + E(o.t) + '</span></label>';
+          + '<label for="' + id + '"><span class="ot-pc-c" aria-hidden="true"></span>'
+          + (o.ic ? '<img class="ot-pc-oi" src="' + E(src(o.ic)) + '"' + decrit(o.ic) + ' aria-hidden="true" width="40" height="40" decoding="async">' : '')
+          + '<span>' + E(o.t) + '</span></label>';
       }).join('');
-      el.opts.className = 'ot-pc-opts' + (q.options.length > 4 && !q.options.some(function (o) { return String(o.t).length > 34; }) ? ' deux' : '');
+      // deux colonnes quand les réponses sont courtes (un peu plus courtes quand elles portent une icône)
+      el.opts.className = 'ot-pc-opts' + (avecIc ? ' ic' : '') + (q.options.length > 4 && !q.options.some(function (o) { return String(o.t).length > (avecIc ? 30 : 34); }) ? ' deux' : '');
       if (cfg.mode === 'quiz' && !multi && deja.length && valides[i]) corrige(deja[0], true);   // déjà corrigée : elle reste verrouillée
       else {
         if (aCarte(q) && vus[i] && deja.length) carte(q, null, false);   // carte déjà lue : elle revient telle quelle
@@ -405,13 +474,15 @@
     function compare(x, op, y) {
       return op === '>=' ? x >= y : op === '<=' ? x <= y : op === '>' ? x > y : op === '<' ? x < y : op === '!=' ? x !== y : x === y;
     }
+    var MOTIF = /^([a-z]+)(?::([^\s<>=!]+))?\s*(>=|<=|!=|=|>|<)?\s*([^\s<>=!]*)$/i;
+    function indexQ(id, QQ) { for (var n = 0; n < QQ.length; n++) if (QQ[n] && String(QQ[n].id) === id) return n; return -1; }
     function atome(a, r, R, QQ) {
       if (!a) return true;
       if (a.charAt(0) === '!') return !atome(a.slice(1).trim(), r, R, QQ);
-      var m = /^([a-z]+)(?::([^\s<>=!]+))?\s*(>=|<=|!=|=|>|<)?\s*([^\s<>=!]*)$/i.exec(a);
+      var m = MOTIF.exec(a);
       if (!m) { if (window.console) console.warn('MDO parcours : condition illisible « ' + a + ' »'); return false; }
       var t = m[1].toLowerCase(), k = m[2] || '', op = m[3] || '', val = m[4], nb = +val;
-      var cherche = function (id) { for (var n = 0; n < QQ.length; n++) if (QQ[n] && String(QQ[n].id) === id) return n; return -1; };
+      var cherche = function (id) { return indexQ(id, QQ); };
       if (t === 'tag') {
         return QQ.some(function (q, n) { return (R[n] || []).some(function (j) { var o = q.options[j]; return !!(o && o.tags && o.tags.indexOf(k) >= 0); }); });
       }
@@ -448,6 +519,52 @@
         Array.prototype.slice.call(x.children).forEach(function (y) { if (++k > n) x.removeChild(y); });
       });
       chaque(res.querySelectorAll('[data-si-bloc]'), function (x) { if (x.parentNode && !x.querySelector('[data-si],[data-sinon]')) x.parentNode.removeChild(x); });
+      chaque(res.querySelectorAll('[data-echo]'), function (x) { echo(x, r, R, QQ); });
+    }
+    // ───── les réponses qui ont décidé d'un contenu du bilan (data-echo) ─────
+    function traces(expr, r, R, QQ) {   // [[question, option], …] du premier groupe « | » qui est vrai
+      var gs = String(expr).split('|');
+      for (var g = 0; g < gs.length; g++) {
+        var as = gs[g].split('&').map(function (a) { return a.trim(); });
+        if (!as.every(function (a) { return atome(a, r, R, QQ); })) continue;
+        var out = [];
+        as.forEach(function (a) {
+          if (!a || a.charAt(0) === '!') return;   // une réponse absente ne se montre pas
+          var m = MOTIF.exec(a); if (!m) return;
+          var t = m[1].toLowerCase(), k = m[2] || '', op = m[3] || '';
+          if (t === 'tag') {
+            QQ.forEach(function (q, n) { (R[n] || []).forEach(function (j) { var o = q.options[j]; if (o && o.tags && o.tags.indexOf(k) >= 0) out.push([n, j]); }); });
+            return;
+          }
+          if (t !== 'o' && t !== 'v' && t !== 'rang') return;
+          // rang:X ne nomme une réponse que si X est une question, et pas aussi un axe ou un profil (même nom possible)
+          if (t === 'rang' && ((cfg.axes && cfg.axes[k]) || (cfg.profils && cfg.profils[k]))) return;
+          var n = indexQ(k, QQ); if (n < 0 || (t === 'o' && op === '!=')) return;
+          var vs = t === 'o' ? String(m[4]).split(',').map(Number) : null;
+          (R[n] || []).forEach(function (j) { if (!vs || vs.indexOf(j) >= 0) out.push([n, j]); });
+        });
+        return out;
+      }
+      return [];
+    }
+    function pastille(q, j) {   // icône (de l'option, sinon de la question) + libellé court + la réponse entre guillemets
+      var o = (q && q.options[j]) || {}, ic = o.ic || q.ic;
+      return '<span class="ot-pc-eco' + (ic ? '' : ' sans') + '">'
+        + (ic ? '<img src="' + E(src(ic)) + '"' + decrit(ic) + ' aria-hidden="true" width="28" height="28" loading="lazy" decoding="async">' : '')
+        + '<span><i>' + E(q.qc || lib('eco')) + '</i><wbr>' + E(guillemets(o.t || '')) + '</span></span>';   // <wbr> : sans lui, « Tu respuesta«Ningún » ne se coupe qu'entre « Tu » et « respuesta »
+    }
+    function echo(x, r, R, QQ) {
+      var n = Math.max(1, parseInt(x.getAttribute('data-echo'), 10) || 2), vu = {}, pr = [];
+      var ys = x.hasAttribute('data-si') ? [x] : Array.prototype.slice.call(x.querySelectorAll('[data-si]'));
+      ys.forEach(function (y) {
+        traces(y.getAttribute('data-si'), r, R, QQ).forEach(function (t) {
+          var k = t[0] + ':' + t[1];
+          if (!vu[k] && QQ[t[0]]) { vu[k] = 1; pr.push(t); }
+        });
+      });
+      if (!pr.length) return;
+      var h = '<span class="ot-pc-ecos">' + pr.slice(0, n).map(function (t) { return pastille(QQ[t[0]], t[1]); }).join('') + '</span>';
+      (x.querySelector('[data-echo-ici]') || x).insertAdjacentHTML('afterbegin', h);
     }
     function barres(cl, lignes) {   // barres du classement et des axes (même dessin), qui se remplissent une à une
       cl.innerHTML = '<ol class="ot-cl">' + lignes.map(function (c) {
@@ -483,7 +600,9 @@
     function recapHtml(R, QQ) {   // quiz : le corrigé complet, qui tient lieu de « Ce que tu as appris »
       return QQ.map(function (q, n) {
         var bon = q.options.filter(function (o) { return o.ok; })[0] || {}, mien = q.options[(R[n] || [])[0]] || {}, ok = !!mien.ok;
-        return '<li class="' + (ok ? 'bon' : 'faux') + '" data-n="' + n + '"><b>' + E(q.q) + '</b>'
+        return '<li class="' + (ok ? 'bon' : 'faux') + (q.ic ? ' ic' : '') + '" data-n="' + n + '">'
+          + (q.ic ? '<img class="ot-pc-rc-i" src="' + E(src(q.ic)) + '"' + decrit(q.ic) + ' aria-hidden="true" width="38" height="38" loading="lazy" decoding="async">' : '')
+          + '<b>' + E(q.q) + '</b>'
           + (ok || !mien.t ? '' : '<span class="ot-pc-rc-m">' + E(T.ta_rep ? M.t('ta_rep', { r: mien.t }) : mien.t) + '</span>')
           + '<span class="ot-pc-rc-b">' + E(T.bonne_rep ? M.t('bonne_rep', { r: bon.t || '' }) : (bon.t || '')) + '</span>'
           + (q.expl ? '<span class="ot-pc-rc-x">' + riche(q.expl) + '</span>' : '')
@@ -622,6 +741,7 @@
       }
       rap.hidden = false;
     }
+    setTimeout(function () { precharge(Q[0]); }, 1200);   // la première question s'ouvre avec son icône
     root.classList.add('pret');
   }
   if (document.readyState === 'complete') init();

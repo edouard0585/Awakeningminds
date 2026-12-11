@@ -1,5 +1,7 @@
 /* MeditaDream · minuteur en ligne avec gong (08-12-2026). Dépend de commun.js (window.MDO).
    États : repos → prepare (10 s pour s'installer, si choisi) → cours ⇄ pause → fin.
+   11-12 : le cadran est une montre à gousset ; ses aiguilles et son secteur doré sont animés par minuteur/montre.js,
+   qui lit l'état exposé ici dans MDO.minuteur (etat, total, ecoule, duree). La montre reste visible à la fin.
    Les gongs sont programmés sur l'horloge audio (justes à la milliseconde, même si l'onglet ralentit) et annulés à la pause.
    Réglages gardés dans ce navigateur (mdo_minuteur) ; #10 dans l'adresse règle 10 minutes.
    Mesure : MDO.mesure('debut' | 'fin' | 'stop', {minutes}). */
@@ -10,7 +12,7 @@
   var C = M.D.minuteur || {};
   var $ = function (s) { return root.querySelector(s); };
   var el = {
-    temps: $('.mi-temps'), etat: $('.mi-etat'), arc: $('.mi-arc'), go: $('.mi-go'), stop: $('.mi-stop'), dire: $('.mi-dire'),
+    temps: $('.mi-temps'), etat: $('.mi-etat'), go: $('.mi-go'), stop: $('.mi-stop'), dire: $('.mi-dire'),
     val: $('.mi-val'), moins: $('.mi-moins'), plus: $('.mi-plus'), vol: $('.mi-vol'), volr: $('.mi-volr'),
     debut: $('.mi-debut'), prep: $('.mi-prep'), fin: $('.mi-fin'), encore: $('.mi-encore'), s1: $('.mi-s1'), s2: $('.mi-s2'),
     f: root.querySelectorAll('.mi-r fieldset:not(.mi-f-fond)')
@@ -30,12 +32,11 @@
   function garde() { M.garde('minuteur', reg); }
   function coche(nom, v) { var x = root.querySelector('input[name=mi-' + nom + '][value="' + v + '"]'); if (x) x.checked = true; }
   function affiche(s) { el.temps.textContent = M.horloge(Math.ceil(s)); }
-  function arc(frac) { el.arc.style.strokeDashoffset = String(Math.round(1000 * (1 - Math.max(0, Math.min(1, frac))))); }
   function minutes(v) {
     reg.min = Math.max(1, Math.min(180, v));
     el.val.textContent = reg.min + ' ' + M.t('min');
     Array.prototype.forEach.call(root.querySelectorAll('input[name=mi-duree]'), function (x) { x.checked = +x.value === reg.min; });
-    if (etat === 'repos') { affiche(reg.min * 60); arc(1); }
+    if (etat === 'repos') affiche(reg.min * 60);
     garde();
   }
   function bascule(b, v) { b.setAttribute('aria-checked', v ? 'true' : 'false'); }
@@ -75,7 +76,7 @@
       if (r <= 0) lance();
     } else if (etat === 'cours') {
       restant = Math.max(0, total - (maintenant - t0) / 1000);
-      affiche(restant); arc(restant / total);
+      affiche(restant);
       document.title = M.horloge(Math.ceil(restant)) + ' · ' + titre0;
       if (restant <= 0) termine();
     }
@@ -88,7 +89,7 @@
     etat = e; root.setAttribute('data-etat', e);
     el.go.textContent = e === 'cours' || e === 'prepare' ? M.t('pauser') : e === 'pause' ? M.t('reprendre') : M.t('demarrer');
     el.stop.hidden = e === 'repos' || e === 'fin';
-    el.etat.textContent = e === 'prepare' ? M.t('prepare') : e === 'cours' ? M.t('medite') : e === 'pause' ? M.t('pause') : M.t('pret');
+    el.etat.textContent = e === 'prepare' ? M.t('prepare') : e === 'cours' ? M.t('medite') : e === 'pause' ? M.t('pause') : e === 'fin' ? M.t('fin_etat') : M.t('pret');
     regle(e !== 'repos');
   }
 
@@ -99,7 +100,7 @@
     M.eveil(true);
     M.mesure('debut', { minutes: reg.min });
     if (reg.prep && C.prep) {
-      mode('prepare'); prepFin = performance.now() + C.prep * 1000; arc(1); fond(true);
+      mode('prepare'); prepFin = performance.now() + C.prep * 1000; fond(true);
       dire(M.t('prepare')); demarreBoucle();
     } else lance();
   }
@@ -123,11 +124,11 @@
   function stop(mesure) {
     arreteBoucle(); annule(); fond(false); M.eveil(false);
     if (mesure) M.mesure('stop', { minutes: Math.round((total - restant) / 60) });
-    document.title = titre0; mode('repos'); restant = 0; affiche(reg.min * 60); arc(1);
+    document.title = titre0; mode('repos'); restant = 0; affiche(reg.min * 60);
   }
   function termine() {
     arreteBoucle(); prevus = []; fond('fin'); M.eveil(false);
-    document.title = titre0; arc(0); affiche(0);
+    document.title = titre0; restant = 0; affiche(0);
     var S = M.lit('minuteur_stats', { n: 0, m: 0 }) || { n: 0, m: 0 };
     S.n += 1; S.m += reg.min; M.garde('minuteur_stats', S);
     el.s1.textContent = M.t('stats_seances', { n: S.n });
@@ -138,6 +139,18 @@
     M.mesure('fin', { minutes: reg.min });
   }
 
+  // état lu par la montre (minuteur/montre.js) : secondes écoulées de la séance, durée prévue
+  M.minuteur = {
+    etat: function () { return etat; },
+    total: function () { return total; },
+    duree: function () { return reg.min * 60; },
+    ecoule: function () {
+      if (etat === 'cours') return Math.max(0, Math.min(total, (performance.now() - t0) / 1000));
+      if (etat === 'pause') return Math.max(0, total - restant);
+      return etat === 'fin' ? total : 0;
+    }
+  };
+
   el.go.addEventListener('click', function () {
     if (etat === 'repos') depart();
     else if (etat === 'cours' || etat === 'prepare') { if (etat === 'prepare') { restant = total; } pause(); }
@@ -145,7 +158,7 @@
   });
   el.stop.addEventListener('click', function () { stop(true); });
   el.encore.addEventListener('click', function () {
-    el.fin.hidden = true; mode('repos'); affiche(reg.min * 60); arc(1);
+    el.fin.hidden = true; mode('repos'); affiche(reg.min * 60);
     try { el.go.focus({ preventScroll: true }); } catch (e) {}
   });
   el.moins.addEventListener('click', function () { minutes(reg.min - 1); });

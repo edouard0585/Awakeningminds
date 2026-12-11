@@ -262,8 +262,8 @@
         "La cohérence cardiaque en 5 minutes"
       ],
       "sphere": [
-        "Sphère de respiration",
-        "Une sphère de lumière qui respire avec toi"
+        "Inspirer, expirer",
+        "Une bulle de chewing-gum respire avec toi, voix comprise"
       ],
       "jacobson": [
         "Relaxation Jacobson",
@@ -331,7 +331,51 @@
     "pt": "point",
     "pts": "points",
     "voir_resultat": "Voir mon résultat",
-    "revoir": "Le revoir"
+    "revoir": "Le revoir",
+    "qc": {
+      "corps": "Corps crispé",
+      "pensees": "Pensées en boucle",
+      "charge": "Trop de choses à gérer",
+      "sommeil": "Soucis au coucher",
+      "irritabilite": "Agacement",
+      "souffle": "Souffle court",
+      "inquietude": "Peur du pire",
+      "pause": "Un moment pour toi",
+      "reveils": "Réveils la nuit",
+      "alerte": "Sursauts",
+      "coeur": "Cœur qui s’emballe",
+      "attention": "Attention dispersée",
+      "energie": "Manque d’énergie",
+      "recup": "Fatigue au réveil",
+      "larmes": "Larmes faciles",
+      "detente": "Détente difficile",
+      "liste": "Liste dans la tête",
+      "temps": "Course contre le temps",
+      "soirees": "Mal à décrocher le soir",
+      "soutien": "Te confier"
+    },
+    "icones": {
+      "q-braises": "Braises rougeoyantes dans un brasero de pierre",
+      "q-chat-endormi": "Chat endormi sur un coussin rouge",
+      "q-coffre-parchemins": "Coffre de bois rempli de parchemins roulés",
+      "q-corps-allonge": "Personne au repos, à plat dos sur un tapis",
+      "q-escargot": "Escargot sur une feuille couverte de rosée",
+      "q-feuille-goutte": "Goutte d’eau sur une feuille verte",
+      "q-gong": "Gong de bronze sur son cadre de bois",
+      "q-grues-en-coeur": "Deux grues dont les cous dessinent un cœur",
+      "q-hibou": "Hibou de bois sculpté sur une branche",
+      "q-labyrinthe": "Labyrinthe de pierre avec un lotus au centre",
+      "q-lanterne-allumee": "Lanterne de métal à la flamme allumée",
+      "q-libellule": "Libellule posée sur une tige de bambou",
+      "q-livre-et-plume": "Carnet ouvert et plume d’écriture",
+      "q-main-sur-ventre": "Personne en tailleur, une main sur le ventre",
+      "q-masque-de-nuit": "Masque de nuit bleu orné d’un croissant de lune",
+      "q-sablier": "Sablier de bois au sable doré",
+      "q-souffle-profil": "Personne de profil qui expire un souffle doré",
+      "q-tambour-taiko": "Tambour taiko japonais sur son support",
+      "q-theiere": "Théière turquoise fleurie et sa tasse de thé",
+      "q-vague-rocher": "Vague qui se brise sur un rocher"
+    }
   },
   "sections": [
     {
@@ -460,7 +504,7 @@
       "toc": "Charge mentale",
       "p": [
         "La **charge mentale**, c’est la liste invisible que ta tête porte en permanence. Rendez-vous, courses, messages à rappeler : elle ne s’arrête jamais vraiment.",
-        "Plus cette liste est longue, plus il devient difficile de décrocher. C’est souvent elle qui garde le stress allumé le soir. Le soir venu, ralentis ton [rythme respiratoire](/fr/outils/inspirer-expirer.html) en suivant une sphère qui grandit puis se vide."
+        "Plus cette liste est longue, plus il devient difficile de décrocher. C’est souvent elle qui garde le stress allumé le soir. Avant de dormir, ralentis ton [rythme respiratoire](/fr/outils/inspirer-expirer.html) avec une bulle de chewing-gum qui gonfle puis se dégonfle."
       ],
       "ul": [
         "Écris tout ce qui te passe par la tête, sans trier.",

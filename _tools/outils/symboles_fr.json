@@ -561,8 +561,8 @@
     "Ton heure idéale pour dormir"
    ],
    "sphere": [
-    "Sphère de respiration",
-    "Une sphère qui respire avec toi"
+    "Inspirer, expirer",
+    "Une bulle de chewing-gum respire avec toi, voix comprise"
    ]
   },
   "conseils_pratique": [
@@ -587,6 +587,33 @@
    "chi04": "Le qi gong en mouvement : méditer debout, lentement.",
    "corpsc02": "Laisser venir les idées et les formes, sans les juger.",
    "learnFirstSilence": "Une toute première séance, avec de vrais silences."
+  },
+  "icones": {
+   "q-arbre-de-conscience": "Grand arbre lumineux au bord de l’eau",
+   "q-aurore-boreale": "Aurore boréale sur une montagne enneigée",
+   "q-cascade": "Cascade entre des rochers couverts de fougères",
+   "q-chemin-de-pierre": "Chemin de pierres qui monte dans la mousse",
+   "q-cle-lotus": "Clé dorée surmontée d’un lotus",
+   "q-colombe": "Colombe blanche en vol, un rameau dans le bec",
+   "q-cristal": "Pointes de cristal de roche",
+   "q-cygne": "Cygne blanc sur un étang de lotus",
+   "q-feu-de-pierre": "Feu allumé dans une vasque de pierre",
+   "q-jardin-zen": "Petit jardin zen de sable ratissé avec un bonsaï",
+   "q-libellule": "Libellule posée sur une tige de bambou",
+   "q-mains-jointes": "Mains jointes, un mala au poignet",
+   "q-meditant": "Personne qui médite en tailleur",
+   "q-monastere-himalaya": "Monastère de l’Himalaya et ses drapeaux de prière",
+   "q-mousse-pousse": "Jeunes pousses sur un tertre de mousse",
+   "q-oasis-desert": "Oasis aux palmiers au milieu du désert",
+   "q-pagode-doree": "Pagode blanche à la flèche dorée",
+   "q-pavillon-lotus": "Pavillon de bois au-dessus d’un étang de lotus",
+   "q-pinceau-encre": "Pinceau de calligraphie posé sur une pierre à encre",
+   "q-planete-anneaux": "Planète aux anneaux colorés",
+   "q-plume-blanche": "Plume blanche posée sur un galet",
+   "q-pont-lanternes": "Pont de pierre éclairé de lanternes au-dessus des nuages",
+   "q-trois-cartes": "Trois cartes ornées de fleurs de lotus",
+   "q-vague-rocher": "Vague qui se brise sur un rocher",
+   "q-yin-yang": "Symbole du yin et du yang en relief"
   }
  },
  "sections": [
@@ -624,7 +651,7 @@
   },
   {
    "id": "bibliotheque",
-   "h2": "La bibliothèque des 12 symboles",
+   "h2": "Symbole bouddhiste, celte ou d'ailleurs : la bibliothèque des 12 symboles",
    "toc": "Les 12 symboles",
    "bib_intro": "Voici les douze symboles du test, avec leur sens et leur origine. Chaque image s'éclaire quand tu arrives dessus."
   },

@@ -2,7 +2,8 @@
    Douze questions (moteur parcours.js, mode « profil ») → ton symbole parmi 12, peint comme dans l'app.
    - MDO_PC.resultat : somme des points ; à égalité, l'image choisie (question « image »), puis la forme, puis le besoin
      (le moteur départagerait par l'ordre de la liste, toujours au profit du lotus).
-   - MDO_PC.etape : les options « image » et « forme » montrent leur symbole peint, « couleur » une perle de sa couleur ;
+   - MDO_PC.etape : les options « couleur » montrent une perle de leur couleur (« image » et « forme » : leur symbole peint
+     vient du champ « ic » des options, posé par le moteur depuis le 11-12 au soir ; ce script ne le pose qu'à défaut) ;
      derrière les questions, en filigrane, le symbole qui se dessine avec tes réponses.
    - MDO_PC.apres : ton symbole apparaît (anneau d'or tracé, reflet de lumière, halo qui tourne), Recommencer / Partager
      remontent sous la fiche, deux symboles proches (et une phrase quand le deuxième est tout près du premier).
@@ -69,15 +70,15 @@
     if (!q || (q.id !== 'image' && q.id !== 'forme' && q.id !== 'couleur')) return;
     var opts = document.querySelector('.sy .ot-pc-opts'); if (!opts) return;
     chaque(opts.querySelectorAll('label'), function (lab, j) {
-      if (lab.querySelector('.sy-oi')) return;
       var o = q.options[j], h = '';
+      if (lab.querySelector('.sy-oi') || (o && o.ic)) return;   // « ic » : le moteur pose déjà l'image (présentation commune)
       if (q.id === 'couleur') {
         var c = PERLES[j];
         if (c === 'encre') h = '<i class="sy-perle encre"></i>';
         else if (c) h = '<i class="sy-perle" style="--c:' + E(c) + ';--d:' + E(fonce(c)) + '"></i>';
       } else {
         var k = principal(o);
-        if (k && IMG[k]) h = '<img src="' + E(src(k, true)) + '" width="40" height="40" alt="" decoding="async">';
+        if (k && IMG[k]) h = '<img src="' + E(src(k, true)) + '" width="40" height="40" alt="' + E(ALT[k] || '') + '" title="' + E(ALT[k] || '') + '" decoding="async">';
       }
       if (!h) return;
       var s = document.createElement('span'); s.className = 'sy-oi'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = h;
@@ -92,7 +93,7 @@
     if (!fili) {
       var ecran = document.querySelector('.sy [data-ecran=q]'); if (!ecran) return;
       fili = document.createElement('img');
-      fili.className = 'sy-fili vide'; fili.alt = ''; fili.width = 220; fili.height = 220;
+      fili.className = 'sy-fili vide'; fili.alt = ''; fili.title = ''; fili.width = 220; fili.height = 220;   // alt et title : pose()
       fili.setAttribute('aria-hidden', 'true'); fili.setAttribute('decoding', 'async'); fili.setAttribute('sizes', '230px');
       ecran.insertBefore(fili, ecran.firstChild);
     }
@@ -126,7 +127,8 @@
       var autres = (r.classement || []).slice(1), pts = r.points || {}, k2 = (r.ordre || [])[1];
       if (ul && autres.length) {
         ul.innerHTML = autres.map(function (c) {
-          return '<li><a href="#sy-' + E(c.cle) + '"><img src="' + E(src(c.cle, true)) + '" width="36" height="36" alt="" decoding="async">'
+          return '<li><a href="#sy-' + E(c.cle) + '"><img src="' + E(src(c.cle, true)) + '" width="36" height="36" alt="' + E(ALT[c.cle] || '')
+            + '" title="' + E(ALT[c.cle] || '') + '" aria-hidden="true" decoding="async">'
             + '<span>' + E(TIT[c.cle] || c.nom) + '</span></a></li>';
         }).join('');
         if (k2 && PROCHE[k2] && pts[r.cle] > 0 && pts[k2] >= SEUIL * pts[r.cle]) {

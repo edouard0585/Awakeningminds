@@ -5,7 +5,8 @@
      (une liste reçoit les éléments communs avant ses replis). Le moteur choisit ensuite le contenu (data-si).
    - resultat : total, sous-scores des cinq zones, leur rang (rang:zone=1 = la zone qui pèse le plus ; à égalité, l'ordre
      des zones départage) et le palier, calculé sur 60 points : un ancien passage à 10 questions (sur 30) reste juste.
-   - etape : la zone de la question affichée (icône peinte au-dessus des réponses).
+   - etape : la zone de la question affichée (son libellé s'éclaire quand la zone change ; depuis le 11-12 au soir,
+     l'icône peinte de chaque question est posée par le moteur au-dessus du titre).
    - apres : la jauge peinte s'allume jusqu'au score, la perle roule, le chiffre monte ; rappel du résultat précédent
      gardé dans ce navigateur (mdo_stress_dernier), muet quand on « revoit » ce même résultat ou si le test a changé.
    Rien n'est envoyé ailleurs. Animations coupées avec « réduire les animations ». */

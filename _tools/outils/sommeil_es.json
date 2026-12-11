@@ -61,7 +61,7 @@
         "options": ["Casi nunca", "A veces", "A menudo", "Casi cada noche"],
         "court": "Despertares nocturnos",
         "fort": "Tus noches siguen de un tirón, o casi.",
-        "piste": "Si te despiertas de noche, deja la luz apagada y respira despacio, sin intentar dormirte. Entrena esa respiración lenta de día con la [esfera de respiración](/es/herramientas/inhala-exhala.html).",
+        "piste": "Si te despiertas de noche, deja la luz apagada y respira despacio, sin intentar dormirte. Para aprender esa respiración lenta, [inhala y exhala](/es/herramientas/inhala-exhala.html) de día con una pompa de chicle.",
         "soir": "Esta noche, prepara tu respuesta a los despertares: luz apagada, respiración lenta y nada que conseguir.",
         "savais": "Antes de la luz eléctrica, muchos textos europeos hablan de un «primer sueño» y un «segundo sueño». Entre ambos, la gente solía velar una hora o más."
       },
@@ -299,7 +299,7 @@
     "note_forte": "Tus respuestas hablan de noches difíciles. Si esto dura desde hace varias semanas, habla con un médico o con otro profesional de la salud. Este test te da una referencia, no un consejo médico.",
     "outils_t": "Herramientas gratis para tus noches",
     "outils": {
-      "sphere": ["Esfera de respiración", "Una respiración lenta para deslizarte hacia el sueño"],
+      "sphere": ["Inhala, exhala", "Una respiración lenta para deslizarte hacia el sueño"],
       "jacobson": ["Relajación muscular", "Suelta tus músculos uno a uno"],
       "sons": ["Sonidos relajantes", "Lluvia, olas o ruido blanco"],
       "calcsommeil": ["Calculadora de sueño", "Tu hora de acostarte según tus ciclos"],

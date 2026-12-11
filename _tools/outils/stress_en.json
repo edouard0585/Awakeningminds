@@ -259,7 +259,7 @@
       ],
       "sphere": [
         "Breathing bubble",
-        "A glowing bubble that breathes with you"
+        "A bubble of gum that breathes with you, voice included"
       ],
       "jacobson": [
         "Muscle relaxation",
@@ -327,7 +327,51 @@
     "pt": "point",
     "pts": "points",
     "voir_resultat": "See my result",
-    "revoir": "See it again"
+    "revoir": "See it again",
+    "qc": {
+      "corps": "Tense body",
+      "pensees": "Thoughts on a loop",
+      "charge": "Too much at once",
+      "sommeil": "Worries at bedtime",
+      "irritabilite": "Irritation",
+      "souffle": "Short breath",
+      "inquietude": "Fearing the worst",
+      "pause": "Time for yourself",
+      "reveils": "Waking at night",
+      "alerte": "Easily startled",
+      "coeur": "Racing heart",
+      "attention": "Scattered focus",
+      "energie": "Low energy",
+      "recup": "Waking up unrested",
+      "larmes": "Close to tears",
+      "detente": "Hard to unwind",
+      "liste": "A list in your head",
+      "temps": "Racing the clock",
+      "soirees": "Hard to switch off at night",
+      "soutien": "Opening up"
+    },
+    "icones": {
+      "q-braises": "Glowing embers in a stone brazier",
+      "q-chat-endormi": "Cat asleep on a red cushion",
+      "q-coffre-parchemins": "Wooden chest full of rolled scrolls",
+      "q-corps-allonge": "Person lying on their back on a mat",
+      "q-escargot": "Snail on a dewy green leaf",
+      "q-feuille-goutte": "Water drop on a green leaf",
+      "q-gong": "Bronze gong on its wooden stand",
+      "q-grues-en-coeur": "Two cranes whose necks form a heart",
+      "q-hibou": "Carved wooden owl on a branch",
+      "q-labyrinthe": "Stone labyrinth with a lotus at its center",
+      "q-lanterne-allumee": "Metal lantern with a lit flame",
+      "q-libellule": "Dragonfly resting on a bamboo stem",
+      "q-livre-et-plume": "Open notebook with a writing quill",
+      "q-main-sur-ventre": "Person sitting cross-legged with a hand on the belly",
+      "q-masque-de-nuit": "Blue sleep mask with a crescent moon",
+      "q-sablier": "Wooden hourglass with golden sand",
+      "q-souffle-profil": "Person in profile breathing out a golden breath",
+      "q-tambour-taiko": "Japanese taiko drum on its stand",
+      "q-theiere": "Flowered teal teapot with a cup of tea",
+      "q-vague-rocher": "Wave breaking over a rock"
+    }
   },
   "sections": [
     {
@@ -368,7 +412,7 @@
     },
     {
       "id": "levels",
-      "h2": "Four stress levels, gently named",
+      "h2": "Am I stressed? Four levels, gently named",
       "toc": "The four levels",
       "p": [
         "Each answer counts from 0 to 3 points. The total runs from 0 to 60 and places you on one of four levels."
@@ -429,7 +473,7 @@
         ]
       ],
       "p2": [
-        "These signs are messages, not faults. Spotting them early helps you slow down before the load grows. To slow down on the spot, try a minute of [relaxing breathing](/en/tools/breathing-bubble.html) with a glowing bubble.",
+        "These signs are messages, not faults. Spotting them early helps you slow down before the load grows. To slow down on the spot, try a minute of [relaxing breathing](/en/tools/breathing-bubble.html) with a gum bubble.",
         "Is it mostly your nights that suffer? Try our [sleep quiz](/en/tools/sleep-quiz.html) too."
       ]
     },

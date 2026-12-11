@@ -26,7 +26,7 @@
   "volume": "Background volume", "gong_debut": "Gong at the start", "preparation": "10 s to settle in",
   "pret": "Ready", "prepare": "Settle in", "medite": "Meditating", "pause": "Paused",
   "demarrer": "Start", "reprendre": "Resume", "pauser": "Pause", "arreter": "Stop",
-  "fin_k": "Session complete", "fin_t": "Well done. You gave yourself this time.",
+  "fin_k": "Session complete", "fin_etat": "Complete", "fin_t": "Well done. You gave yourself this time.",
   "fin_p": "Keep your eyes closed a moment longer. Notice how you feel, without judging it.",
   "encore": "Another session",
   "partage": "I just meditated with this free online meditation timer. It ends with a soft gong.",

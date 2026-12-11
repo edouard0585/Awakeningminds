@@ -250,8 +250,8 @@
         "Respira despacio en 5 minutos"
       ],
       "sphere": [
-        "Esfera de respiración",
-        "Una esfera de luz que respira contigo"
+        "Inhala, exhala",
+        "Una pompa de chicle respira contigo, con voz en español"
       ],
       "jacobson": [
         "Relajación muscular",
@@ -319,7 +319,51 @@
     "pt": "punto",
     "pts": "puntos",
     "voir_resultat": "Ver mi resultado",
-    "revoir": "Volver a verlo"
+    "revoir": "Volver a verlo",
+    "qc": {
+      "corps": "Cuerpo en tensión",
+      "pensees": "Pensamientos en bucle",
+      "charge": "Demasiadas cosas a la vez",
+      "sommeil": "Preocupaciones al acostarte",
+      "irritabilite": "Irritación",
+      "souffle": "Respiración corta",
+      "inquietude": "Temer lo peor",
+      "pause": "Un rato para ti",
+      "reveils": "Despertares nocturnos",
+      "alerte": "Sobresaltos",
+      "coeur": "Corazón acelerado",
+      "attention": "Atención dispersa",
+      "energie": "Falta de energía",
+      "recup": "Cansancio al despertar",
+      "larmes": "Lágrimas fáciles",
+      "detente": "Te cuesta relajarte",
+      "liste": "Mil cosas en la cabeza",
+      "temps": "Carrera contra el reloj",
+      "soirees": "Noches sin desconectar",
+      "soutien": "Contarlo a alguien"
+    },
+    "icones": {
+      "q-braises": "Brasas encendidas en un brasero de piedra",
+      "q-chat-endormi": "Gato dormido sobre un cojín rojo",
+      "q-coffre-parchemins": "Cofre de madera lleno de pergaminos enrollados",
+      "q-corps-allonge": "Persona boca arriba sobre una esterilla",
+      "q-escargot": "Caracol sobre una hoja cubierta de rocío",
+      "q-feuille-goutte": "Gota de agua sobre una hoja verde",
+      "q-gong": "Gong de bronce en su soporte de madera",
+      "q-grues-en-coeur": "Dos grullas cuyos cuellos forman un corazón",
+      "q-hibou": "Búho tallado en madera sobre una rama",
+      "q-labyrinthe": "Laberinto de piedra con un loto en el centro",
+      "q-lanterne-allumee": "Farol de metal con la llama encendida",
+      "q-libellule": "Libélula posada en un tallo de bambú",
+      "q-livre-et-plume": "Cuaderno abierto con una pluma de escribir",
+      "q-main-sur-ventre": "Persona con las piernas cruzadas y una mano en el vientre",
+      "q-masque-de-nuit": "Antifaz azul con una luna creciente",
+      "q-sablier": "Reloj de arena de madera con arena dorada",
+      "q-souffle-profil": "Persona de perfil que exhala un aliento dorado",
+      "q-tambour-taiko": "Tambor taiko japonés en su soporte",
+      "q-theiere": "Tetera turquesa con flores y su taza de té",
+      "q-vague-rocher": "Ola que rompe contra una roca"
+    }
   },
   "sections": [
     {
@@ -427,7 +471,7 @@
     },
     {
       "id": "aliviar",
-      "h2": "Pequeños gestos para aliviar el estrés cada día",
+      "h2": "Pequeños gestos para bajar tu nivel de estrés cada día",
       "toc": "Aliviar el estrés",
       "p": [
         "No hace falta cambiarlo todo. Unos pocos gestos repetidos cada día aflojan el estrés poco a poco. ¿Y la famosa [regla de los 21 días](/es/herramientas/reto-21-dias.html)? Pruébala con un reto en línea, un gesto distinto cada día."

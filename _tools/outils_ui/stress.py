@@ -28,6 +28,14 @@ AXE_DE = {q: a for a, qs in AXES.items() for q in qs}
 QUESTIONS = ['corps', 'pensees', 'charge', 'sommeil', 'irritabilite', 'souffle', 'inquietude', 'pause', 'reveils', 'alerte',
              'coeur', 'attention', 'energie', 'recup', 'larmes', 'detente', 'liste', 'temps', 'soirees', 'soutien']
 INVERSES = {'pause', 'soutien'}
+# Icônes peintes (11-12 soir, assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question,
+# au-dessus du titre (elles remplacent l'icône de zone qui précédait le libellé de la zone) ; aucune ne reprend une icône
+# de zone du bilan. Libellés courts (outil.qc du JSON) : repris dans les pastilles de réponse des conseils.
+ICONES = {'corps': 'q-main-sur-ventre', 'pensees': 'q-labyrinthe', 'charge': 'q-coffre-parchemins', 'sommeil': 'q-masque-de-nuit',
+          'irritabilite': 'q-braises', 'souffle': 'q-souffle-profil', 'inquietude': 'q-vague-rocher', 'pause': 'q-theiere',
+          'reveils': 'q-hibou', 'alerte': 'q-gong', 'coeur': 'q-tambour-taiko', 'attention': 'q-libellule', 'energie': 'q-escargot',
+          'recup': 'q-chat-endormi', 'larmes': 'q-feuille-goutte', 'detente': 'q-corps-allonge', 'liste': 'q-livre-et-plume',
+          'temps': 'q-sablier', 'soirees': 'q-lanterne-allumee', 'soutien': 'q-grues-en-coeur'}
 MAXI = 3 * len(QUESTIONS)
 assert sorted(QUESTIONS) == sorted(AXE_DE) and len(set(QUESTIONS)) == len(QUESTIONS)
 # Paliers : (score minimal, maximal, clé) sur 60 ; chaque palier occupe un quart de la jauge
@@ -99,7 +107,7 @@ def _set(f, n):
 
 
 def _css():
-    ax = ''.join(f'.st .ot-pc-q[data-axe={a}] .ot-pc-aide::before,.st .ot-cl li[data-axe={a}]::before{{{_set(IMG[a][0], IMG[a][1])}}}\n'
+    ax = ''.join(f'.st .ot-cl li[data-axe={a}]::before{{{_set(IMG[a][0], IMG[a][1])}}}\n'
                  f'.st .ot-cl li[data-axe={a}]{{--ax:{COULEUR_AXE[a]}}}\n' for a in ORDRE_AXES)
     sp = 'galets-frequence-quatre-piles'
     d = DECO
@@ -130,9 +138,8 @@ _CSS = """
 /*DECO*//* questions : l'icône peinte de la zone, puis quatre tuiles où la pile de galets monte avec la fréquence */
 .st .ot-pc-aide:not([hidden]){display:flex}
 .st .ot-pc-aide{align-items:center;gap:10px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.st .ot-pc-q[data-axe] .ot-pc-aide::before{content:"";flex:none;width:44px;height:44px;background:center/contain no-repeat;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
-.st .ot-pc-q.st-zone .ot-pc-aide::before{animation:st-zone .7s cubic-bezier(.3,1.3,.5,1)}
-@keyframes st-zone{0%{opacity:0;transform:scale(.6) rotate(-12deg)}100%{opacity:1;transform:none}}
+.st .ot-pc-q.st-zone .ot-pc-aide{animation:st-zone .5s ease-out}
+@keyframes st-zone{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
 .st .ot-pc-opts{grid-template-columns:repeat(4,minmax(0,1fr))}
 .st .ot-pc-opts label{flex-direction:column;justify-content:flex-end;gap:9px;min-height:128px;padding:12px 8px 14px;text-align:center;font-size:15.5px}
 .st .ot-pc-opts .ot-pc-c{display:none}
@@ -208,7 +215,7 @@ _CSS = """
  .st .ot-cl li{grid-template-columns:30px minmax(0,1fr) 64px 42px;gap:8px}.st .ot-cl li::before{width:30px;height:30px}
  .st-por img{width:54px;height:54px}.st-pas img{width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){.st-halo,.st-orb img{animation:none}.st-g-vif,.st-pt{transition:none}
- .st .ot-pc-opts label::after{transition:none}.st .ot-pc-opts input:checked+label::after,.st .ot-pc-q.st-zone .ot-pc-aide::before{animation:none}}
+ .st .ot-pc-opts label::after{transition:none}.st .ot-pc-opts input:checked+label::after,.st .ot-pc-q.st-zone .ot-pc-aide{animation:none}}
 """
 
 
@@ -259,7 +266,7 @@ def conseils_lis(c, rang):
     for a in ORDRE_AXES:
         for n in (3, 2):
             for q in AXES[a]:
-                out += f'<li{si(c, f"rang:{a}={rang} & v:{q}" + (">=3" if n == 3 else "=2"))}>{c.R(o["conseils_q"][q])}</li>'
+                out += f'<li{si(c, f"rang:{a}={rang} & v:{q}" + (">=3" if n == 3 else "=2"))} data-echo="1">{c.R(o["conseils_q"][q])}</li>'
         out += f'<li{si(c, f"rang:{a}={rang} & axe:{a}>={SEUIL}")}>{c.R(o["conseils_axe"][a])}</li>'
     return out
 
@@ -348,13 +355,29 @@ def widget(c):
     return '<div class="st">' + html + commun_html(c) + '</div>'
 
 
+
+def descriptions_icones(c, qs, extra=None):
+    """alt et title des icônes peintes de la page (parcours.js les lit dans « icones ») : outil.icones du JSON de la
+    langue, une courte description de l'objet peint. Une icône sans description arrête la construction."""
+    D = c.o.get('icones') or {}
+    noms = sorted({q['ic'] for q in qs if q.get('ic')} | {o['ic'] for q in qs for o in q['options'] if o.get('ic')})
+    out = {**(extra or {})}
+    for n in noms:
+        if n in out: continue
+        if not D.get(n): raise ValueError(f'icône sans description ({c.lang}) : {n}')
+        out[n] = D[n]
+    return out
+
+
 def donnees(c):
     o = c.o
     ops, sv, ct, ax = o['options'], o.get('savais') or {}, o.get('courts') or {}, o['axes']
-    qs = [{'id': q, 'q': o['questions'][q], 'aide': f'{ax[AXE_DE[q]]} · {o["aide"]}', 'axe': AXE_DE[q],
+    qs = [{'id': q, 'q': o['questions'][q], 'ic': ICONES[q], **({'qc': o['qc'][q]} if (o.get('qc') or {}).get(q) else {}),
+           'aide': f'{ax[AXE_DE[q]]} · {o["aide"]}', 'axe': AXE_DE[q],
            **({'court': ct[q]} if ct.get(q) else {}), **({'savais': sv[q]} if sv.get(q) else {}),
            'options': [{'t': t, 'v': (3 - i) if q in INVERSES else i} for i, t in enumerate(ops)]} for q in QUESTIONS]
     return {'parcours': {'mode': 'score', 'questions': qs, 'partage': o['partage'], 'axes': {a: {'nom': ax[a]} for a in ORDRE_AXES},
+                         'icones': descriptions_icones(c, qs),
                          'paliers': [{'max': hi, 'cle': k, 'nom': o['paliers'][k]['nom']} for _, hi, k in PALIERS]},
             'stress': {'zones': [[lo, hi] for lo, hi, _ in PALIERS], 'max': MAXI},
             't': {**{k: o[k] for k in ('avant', 'auj', 'hier', 'jours', 'baisse', 'hausse', 'egal', 'pt', 'pts', 'voir_resultat', 'revoir')},

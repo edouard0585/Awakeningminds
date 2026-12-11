@@ -55,6 +55,17 @@ QUESTIONS = [
     ('phrase', [{'hamsa': 2.5}, {'lune': 1.5, 'triskele': 0.5}, {'roue': 2.5, 'unalome': 0.5}, {'noeud': 2.5, 'fleur': 1},
                 {'lotus': 2}, {'om': 1.5, 'mandala': 1.5}, {'unalome': 2.5}, {'enso': 2}]),
 ]
+# Icônes peintes (11-12 soir, assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question, et
+# une par réponse quand elle nomme une chose (lieu, élément) ; « image » et « forme » montrent le symbole peint lui-même
+# (son image en 96 px). Aucune ne reprend l'image d'un des douze symboles ailleurs que dans ces deux questions.
+ICONES = {'besoin': 'q-mains-jointes', 'moment': 'q-chemin-de-pierre', 'quete': 'q-cle-lotus', 'apaise': 'q-cygne',
+          'lieu': 'q-pont-lanternes', 'image': 'q-trois-cartes', 'forme': 'q-pinceau-encre', 'couleur': 'q-cristal',
+          'element': 'q-yin-yang', 'pratique': 'q-meditant', 'obstacle': 'q-libellule', 'phrase': 'q-colombe'}
+ICONES_OPTIONS = {
+    'lieu': ['q-pavillon-lotus', 'q-arbre-de-conscience', 'q-vague-rocher', 'q-monastere-himalaya', 'q-jardin-zen',
+             'q-aurore-boreale', 'q-oasis-desert', 'q-pagode-doree'],
+    'element': ['q-mousse-pousse', 'q-cascade', 'q-feu-de-pierre', 'q-plume-blanche', 'q-planete-anneaux'],
+}
 # Conseil « façon de méditer » déjà donné par le conseil du symbole (rang d'option de « pratique ») : on ne le répète pas.
 DOUBLONS = {'triskele': 3, 'enso': 4, 'om': 2, 'mandala': 0, 'fleur': 0, 'roue': 1}
 PROCHE = 0.9   # « tout près de toi » : le 2ᵉ du classement a au moins 90 % des points du 1er (3 bilans sur 10) (phrase outil.symboles[k].proche)
@@ -206,15 +217,15 @@ def pourquoi_html(c, k):
     grp = ''.join('<span data-garde="1">' + ''.join(f'<span data-si="{E(si)}">{c.R(T[cle])} </span>' for g, cle, si in lignes if g == n)
                   + '</span>' for n in (0, 1))
     rp = repli([si for _, _, si in lignes])
-    return (f'<p class="ot-r-p sy-pq"><b>{E(o["pq_t"])}</b> {grp}'
+    return (f'<p class="ot-r-p sy-pq" data-echo="2"><b>{E(o["pq_t"])}</b><span data-echo-ici></span> {grp}'
             + (f'<span data-si="{E(rp)}">{c.R(o["pq_repli"])}</span>' if rp else '') + '</p>')
 
 
 def conseils_html(c, k):
     o = c.o
     lis = f'<li>{c.R(o["symboles"][k]["conseil"])}</li>'
-    lis += ''.join(f'<li data-si="o:pratique={j}">{c.R(t)}</li>' for j, t in enumerate(o['conseils_pratique']) if DOUBLONS.get(k) != j)
-    lis += ''.join(f'<li data-si="o:obstacle={j}">{c.R(t)}</li>' for j, t in enumerate(o['conseils_obstacle']))
+    lis += ''.join(f'<li data-si="o:pratique={j}" data-echo="1">{c.R(t)}</li>' for j, t in enumerate(o['conseils_pratique']) if DOUBLONS.get(k) != j)
+    lis += ''.join(f'<li data-si="o:obstacle={j}" data-echo="1">{c.R(t)}</li>' for j, t in enumerate(o['conseils_obstacle']))
     return f'<ul class="ot-r-l" data-garde="3">{lis}</ul>'
 
 
@@ -290,14 +301,35 @@ def widget(c):
     return f'<div class="sy">{pc}</div>'
 
 
+
+def descriptions_icones(c, qs, extra=None):
+    """alt et title des icônes peintes de la page (parcours.js les lit dans « icones ») : outil.icones du JSON de la
+    langue, une courte description de l'objet peint. Une icône sans description arrête la construction."""
+    D = c.o.get('icones') or {}
+    noms = sorted({q['ic'] for q in qs if q.get('ic')} | {o['ic'] for q in qs for o in q['options'] if o.get('ic')})
+    out = {**(extra or {})}
+    for n in noms:
+        if n in out: continue
+        if not D.get(n): raise ValueError(f'icône sans description ({c.lang}) : {n}')
+        out[n] = D[n]
+    return out
+
+
 def donnees(c):
     o = c.o
     qs = []
     for (qid, pts), x in zip(QUESTIONS, o['questions']):
-        qs.append({'id': qid, 'q': x['q'], **({'aide': x['aide']} if x.get('aide') else {}), **({'savais': x['savais']} if x.get('savais') else {}),
-                   **({'court': x['court']} if x.get('court') else {}), 'options': [{'t': t, 'p': p} for t, p in zip(x['o'], pts)]})
+        ops = [{'t': t, 'p': p} for t, p in zip(x['o'], pts)]
+        for j, op in enumerate(ops):
+            if qid in ICONES_OPTIONS: op['ic'] = ICONES_OPTIONS[qid][j]
+            elif qid in ('image', 'forme'): op['ic'] = BASE + IMAGES[max(op['p'], key=op['p'].get)] + '-96.webp'
+        qs.append({'id': qid, 'q': x['q'], 'ic': ICONES[qid], **({'aide': x['aide']} if x.get('aide') else {}), **({'savais': x['savais']} if x.get('savais') else {}),
+                   **({'court': x['court']} if x.get('court') else {}), 'options': ops})
     S = o['symboles']
+    # images des douze symboles (réponses « image » et « forme ») : leur description de la bibliothèque
+    sy = {BASE + IMAGES[k] + '-96.webp': S[k]['alt'] for k in ORDRE}
     return {'parcours': {'mode': 'profil', 'questions': qs, 'profils': {k: {'nom': S[k]['nom']} for k in ORDRE},
+                         'icones': descriptions_icones(c, qs, sy),
                          'partage': o['partage'], 'n_classement': 3},
             'symboles': {'ordre': ORDRE, 'titres': {k: S[k]['titre'] for k in ORDRE}, 'images': {k: BASE + IMAGES[k] for k in ORDRE}, 'alts': {k: S[k]['alt'] for k in ORDRE},
                          'proche': {k: S[k]['proche'] for k in ORDRE if S[k].get('proche')}, 'seuil': PROCHE, 'perles': PERLES},

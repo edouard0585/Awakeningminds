@@ -38,7 +38,7 @@ SEANCES = [('corpsc03', ''), ('appren05', 'v:pensees<=1 | v:horloge<=1'), ('4min
            ('tradi10', 'rang:endormissement=1'), ('corps01', 'rang:continuite=1 | v:reveils<=1'),
            ('visual04', 'v:bruit<=1 | rang:continuite<=2'), ('visual07', 'rang:rythme<=2'), ('appren01', 'rang:jour<=2'),
            ('corps05', 'rang:jour=1 | v:chaleur<=1'), ('reves02', '')]
-# Outils du site : un par axe (s'endormir : Jacobson si le corps est tendu, sinon la sphère) ; les 3 axes les plus bas
+# Outils du site : un par axe (s'endormir : Jacobson si le corps est tendu, sinon la bulle d'« Inspirer, expirer ») ; les 3 axes les plus bas
 OUTILS = [('jacobson', 'endormissement', 'v:tension<=1'), ('sphere', 'endormissement', '!v:tension<=1'),
           ('sons', 'continuite', ''), ('calcsommeil', 'rythme', ''), ('bodyscan', 'jour', '')]
 PLAN = {'bodyscan': {'fr': '/fr/outils/body-scan-guide.html', 'en': '/en/tools/guided-body-scan.html', 'es': '/es/herramientas/body-scan-guiado.html'},
@@ -185,6 +185,7 @@ CSS = """
 .sm-bloc ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .sm-bloc li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;color:var(--muted)}
 .sm-bloc li b{display:block;color:#fff7e8;font-weight:600}
+.sm-bloc li .ot-pc-ecos{margin:5px 0 7px}
 .sm-bloc .sm-vide{font-size:14.5px;line-height:1.5;color:var(--dim)}
 .sm-hi{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;
  background:radial-gradient(circle at 50% 36%,rgba(255,236,200,.18),rgba(16,18,44,.9) 72%);box-shadow:0 0 0 1px rgba(226,194,133,.4)}
@@ -291,7 +292,9 @@ def carte_html(c):
 def fp_html(c):
     """Points forts (sommeil.js) et conseils : chaque conseil ne reste que s'il fait partie des trois premiers du classement."""
     o, E, H = c.o, c.E, c.o['habitudes']
-    cs = ''.join(f'<li data-h="{h}"{si(c, f"rang:{h}<=7")}><span><b>{E(H[h]["court"])}</b>{c.R(H[h]["piste"])}</span></li>' for h in QUESTIONS)
+    # pastille (parcours.js, data-echo) : sous le nom de l'habitude, la réponse donnée à sa question
+    cs = ''.join(f'<li data-h="{h}"{si(c, f"rang:{h}<=7")} data-echo="1"><span><b>{E(H[h]["court"])}</b><span data-echo-ici></span>{c.R(H[h]["piste"])}</span></li>'
+                 for h in QUESTIONS)
     return (f'<div class="sm-fp"><div class="sm-bloc sm-f"><p class="ot-r-t">{E(o["forts_t"])}</p><ul data-forts></ul></div>'
             f'<div class="sm-bloc sm-p"><p class="ot-r-t">{E(o["pistes_t"])}</p><ul data-conseils>{cs}'
             f'<li class="sm-vide" data-sinon>{E(o["vide_pistes"])}</li></ul></div></div>')

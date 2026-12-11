@@ -50,6 +50,28 @@ BANQUE = [
     ('k2', 'tradition-5', None, 'yoga'), ('h1', 'tradition-5', None, 'histoire'), ('h4', 'tradition-5', None, 'histoire'),
     ('s5', 'tradition-6', None, 'histoire'), ('id1', 'tradition-6', None, 'yoga'), ('h5', 'tradition-6', None, 'histoire'),
 ]
+# Icônes peintes des questions (11-12 soir, assets/outils/icones/, présentation commune décrite dans parcours.js) :
+# jamais une qui souffle la réponse (aucune couleur, aucun symbole de chakra), toutes différentes dans chacune des six
+# séries de la semaine (famille de 6 questions → semaine mod 6, de 3 → semaine mod 3).
+ICONES = {
+    's4': 'q-pinceau-encre', 'l5': 'q-personne-debout', 'y4': 'q-pierre-spirale', 'e1': 'q-yin-yang', 'c4': 'q-cristal', 'qu0': 'q-medaillon-bouddha',
+    'm1': 'q-cloche-bronze', 'pe0': 'q-mandala-tibetain', 'n1': 'q-parchemin', 'an0': 'q-livre-ouvert-paysage', 'se0': 'q-buste-serein', 'pr0': 'q-etirement',
+    'an1': 'q-livre-ouvert-paysage', 'c1': 'q-cristal', 'qu1': 'q-feuille-bodhi-doree', 'mt1': 'q-moulin-a-prieres', 'n5': 'q-etui-parchemin', 'e2': 'q-noeud-sans-fin',
+    'l3': 'q-meditant', 'sn1': 'q-carnet-cuir', 'y5': 'q-livre-et-plume', 'o4': 'q-escalier-lanternes', 'se1': 'q-meditant-halo', 'pt1': 'q-mandala-tibetain',
+    'or2': 'q-escalier-lanternes', 'y3': 'q-pierre-spirale', 'nm2': 'q-plume-encrier', 'se2': 'q-buste-serein', 'pt2': 'q-mandala-tibetain', 's2': 'q-pinceau-encre',
+    'e3': 'q-yin-yang', 'qu2': 'q-medaillon-bouddha', 'm3': 'q-cloche-bronze', 'l1': 'q-personne-debout', 'c5': 'q-drapeaux-de-priere', 'an2': 'q-livre-ouvert-paysage',
+    'y1': 'q-mandala-tibetain', 's3': 'q-coffre-parchemins', 'c2': 'q-drapeaux-de-priere', 'm2': 'q-conque', 'qu3': 'q-mains-sur-coeur', 'li3': 'q-meditant',
+    'se3': 'q-buste-serein', 'e4': 'q-noeud-sans-fin', 'an3': 'q-livre-ouvert-paysage', 'n2': 'q-etui-parchemin', 'o1': 'q-chemin-de-pierre', 'fo3': 'q-pierre-spirale',
+    'e5': 'q-noeud-sans-fin', 'se4': 'q-buste-serein', 'uj4': 'q-souffle-profil', 'fo4': 'q-livre-et-plume', 'qu4': 'q-feuille-bodhi-doree', 'm4': 'q-cloche-bronze',
+    'n3': 'q-parchemin', 'pr4': 'q-etirement', 'o3': 'q-escalier-lanternes', 'sn4': 'q-pinceau-encre', 'pt4': 'q-sceau-lotus-jade', 'co4': 'q-drapeaux-de-priere',
+    'y2': 'q-sceau-lotus-jade', 'sh5': 'q-oeil-amulette', 'n4': 'q-etui-parchemin', 'qu5': 'q-medaillon-bouddha', 'or5': 'q-escalier-lanternes', 'c3': 'q-cristal',
+    'sn5': 'q-etui-parchemin', 'm5': 'q-moulin-a-prieres', 'bi5': 'q-oeil-amulette', 're5': 'q-meditant-halo', 'el5': 'q-yin-yang', 'l2': 'q-personne-debout',
+    'br6': 'q-meditant-halo', 'sm6': 'q-lotus-dore', 'l4': 'q-meditant', 'qu6': 'q-feuille-bodhi-doree', 'un6': 'q-mains-lumiere', 's1': 'q-etui-parchemin',
+    'co6': 'q-drapeaux-de-priere', 'or6': 'q-chemin-de-pierre', 'el6': 'q-noeud-sans-fin', 'lr6': 'q-carnet-cuir', 'nm6': 'q-parchemin', 'si6': 'q-bol-chantant',
+    'o2': 'q-coffre-parchemins', 'su1': 'q-pile-de-livres', 'dc1': 'q-carnet-cuir', 'k4': 'q-boussole', 'nd1': 'q-ruisseau', 'kt1': 'q-tourbillon-eau',
+    'k1': 'q-mains-lumiere', 'yo1': 'q-pinceau-encre', 'k3': 'q-plume-blanche', 'le1': 'q-plume-encrier', 'h3': 'q-livre-et-plume', 'h2': 'q-coffre-parchemins',
+    'k2': 'q-ruisseau', 'h1': 'q-plume-encrier', 'h4': 'q-trois-cartes', 's5': 'q-pile-de-livres', 'id1': 'q-carpes-koi', 'h5': 'q-village-montagne',
+}
 # couleurs des chakras de la page pilier, de la racine à la couronne
 COULEURS = ['#E0524F', '#F08A3C', '#F2C94C', '#5DBB7A', '#4FA3E0', '#5B5FD6', '#A66BE0']
 OR = '#E2C285'
@@ -343,7 +365,21 @@ def questions(c):
         opts = [{'t': x['ok'], 'ok': True}] + [{'t': f} for f in x['faux']]
         random.Random('qc-' + qid).shuffle(opts)
         out.append({'id': qid, 'slot': fam, 'ch': ch, 'g': g, 'axe': CHAKRAS[ch] if ch is not None else 'tradition',
-                    'q': x['q'], 'options': opts, 'expl': x['expl'], **({'savais': x['savais']} if x.get('savais') else {})})
+                    'q': x['q'], 'ic': ICONES[qid], 'options': opts, 'expl': x['expl'], **({'savais': x['savais']} if x.get('savais') else {})})
+    return out
+
+
+
+def descriptions_icones(c, qs, extra=None):
+    """alt et title des icônes peintes de la page (parcours.js les lit dans « icones ») : outil.icones du JSON de la
+    langue, une courte description de l'objet peint. Une icône sans description arrête la construction."""
+    D = c.o.get('icones') or {}
+    noms = sorted({q['ic'] for q in qs if q.get('ic')} | {o['ic'] for q in qs for o in q['options'] if o.get('ic')})
+    out = {**(extra or {})}
+    for n in noms:
+        if n in out: continue
+        if not D.get(n): raise ValueError(f'icône sans description ({c.lang}) : {n}')
+        out[n] = D[n]
     return out
 
 
@@ -351,7 +387,9 @@ def donnees(c):
     o = c.o
     axes = {k: {'nom': o['fiche']['chakras'][i]['nom']} for i, k in enumerate(CHAKRAS)}
     axes['tradition'] = {'nom': o['axe_tradition']}
-    return {'parcours': {'mode': 'quiz', 'questions': questions(c), 'tirage': {'n': 20, 'graine': 'semaine'}, 'axes': axes,
+    qs = questions(c)
+    return {'parcours': {'mode': 'quiz', 'questions': qs, 'tirage': {'n': 20, 'graine': 'semaine'}, 'axes': axes,
+                         'icones': descriptions_icones(c, qs),
                          'paliers': [{'max': m, 'cle': k, 'nom': o['rangs'][k]['nom']} for k, m in RANGS], 'partage': o['partage']},
             'quizchakras': {'familles': FAMILLES, 'epoque': EPOQUE, 'couleurs': COULEURS, 'chakras': CHAKRAS, 'notions': NOTIONS,
                             'total': len(BANQUE), 'sur': o.get('sur', '/'), 'prog': o.get('prog', {})},

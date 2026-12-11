@@ -61,6 +61,21 @@ QUESTIONS = [
     ('niveau', [{}, {}, {}, {}]),              # jamais, quelques fois, de temps en temps, presque chaque jour
 ]
 
+# Icônes peintes (11-12 soir, assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question, et
+# une par réponse quand elle nomme une chose (objectif, lieu, son) ; aucune ne reprend un médaillon de la constellation.
+ICONES = {'dimanche': 'q-soleil-dore', 'attente': 'q-boussole', 'avant': 'q-tourbillon-eau', 'lieu': 'q-ile-pagode',
+          'voix': 'q-mains-bol-chantant', 'ancre': 'q-empreintes-bouddha', 'yeux': 'q-buste-serein', 'son': 'q-carillon',
+          'emotion': 'q-mains-sur-coeur', 'plage': 'q-coquillage-nacre', 'developper': 'q-bonsai', 'obstacle': 'q-pousse-sur-rocher',
+          'figure': 'q-meditant-halo', 'immobile': 'q-tortue', 'repetition': 'q-moulin-a-prieres', 'parole': 'q-pinceau-encre',
+          'explorer': 'q-montgolfiere-lotus', 'sacre': 'q-pagode-doree', 'rythme': 'q-roue-du-dharma', 'temps': 'q-sablier',
+          'endroit': 'q-porte-de-lune', 'niveau': 'q-escalier-lanternes'}
+ICONES_OPTIONS = {
+    'attente': ['q-galets', 'q-lune-sur-nuage', 'q-grues-en-coeur', 'q-etoile-sur-lotus', 'q-bougie-etoilee', 'q-cle-lotus'],
+    'lieu': ['q-pavillon', 'q-cerf', 'q-temple-montagne', 'q-globe-mer-couchant', 'q-feu-de-pierre', 'q-chat-endormi'],
+    'son': ['q-moineau-cerisier', 'q-conque', 'q-boite-a-musique', 'q-tambour-chamane', 'q-enso', 'q-vague-rocher'],
+    'endroit': ['q-masque-de-nuit', 'q-coussin-zafu', 'q-sac-de-voyage', 'q-ruisseau', 'q-marcheur'],
+}
+
 # ───── bilan sur mesure (conditions du moteur ; les textes sont dans le JSON, même ordre) ─────
 # Ce que disent tes réponses : les réponses les plus parlantes pour chaque style, de la plus forte à la moins forte
 # (outil.styles[k].echos ; le bilan en garde deux, sinon outil.styles[k].repli). Une phrase vaut pour toutes les
@@ -374,12 +389,12 @@ def resultat(c, k):
     # ce que disent tes réponses : deux phrases au plus, sinon le repli
     ech = ''.join(f'<span{_si(c, cond)}>{R(t)}</span> ' for cond, t in zip(ECHOS[k], s['echos'])) + f'<span data-sinon>{R(s["repli"])}</span>'
     pq = (f'<div class="ty-pq">{medaillon(c, k, 54)}<div><p class="ty-pq-k">{E(o["pq_t"])}</p>'
-          f'<p class="ty-pq-p" data-garde="2">{ech}</p></div></div>')
+          f'<p class="ty-pq-p" data-garde="2" data-echo="2">{ech}</p></div></div>')
     # style complémentaire : seul celui qui est 2e reste (rang), et types.js le retire s'il ne talonne pas le premier
     duo = ''.join(f'<p class="ty-duo"{_si(c, "rang:" + y + "=2")} data-ty-duo>{R(o["styles"][y]["duo"])}</p>' for y in STYLES if y != k)
     # trois conseils, les traditions, ce soir
     cs = ([f'<li>{R(s["astuce"])}</li>']
-          + [f'<li{_si(c, cond)}>{R(o["conseils"][cid])}</li>' for cid, cond in CONSEILS if cid not in EXCLUS.get(k, ())]
+          + [f'<li{_si(c, cond)} data-echo="1">{R(o["conseils"][cid])}</li>' for cid, cond in CONSEILS if cid not in EXCLUS.get(k, ())]
           + [f'<li data-sinon>{R(o["conseils"][x])}</li>' for x in REPLI_CONSEILS] + [f'<li>{R(o["conseils"][TOUJOURS])}</li>'])
     trio = (f'<div class="ty-trio"><section><h3>{petite(c, "conseils")}<span>{E(o["conseils_t"])}</span></h3><ul data-garde="3">{"".join(cs)}</ul></section>'
             f'<section><h3>{petite(c, "traditions")}<span>{E(o["trad_t"])}</span></h3><ul>' + ''.join(f'<li>{R(x)}</li>' for x in s['traditions']) + '</ul></section>'
@@ -405,6 +420,20 @@ def widget(c):
     return f'<div class="ty" data-etat="intro">{ciel}{html}</div>'
 
 
+
+def descriptions_icones(c, qs, extra=None):
+    """alt et title des icônes peintes de la page (parcours.js les lit dans « icones ») : outil.icones du JSON de la
+    langue, une courte description de l'objet peint. Une icône sans description arrête la construction."""
+    D = c.o.get('icones') or {}
+    noms = sorted({q['ic'] for q in qs if q.get('ic')} | {o['ic'] for q in qs for o in q['options'] if o.get('ic')})
+    out = {**(extra or {})}
+    for n in noms:
+        if n in out: continue
+        if not D.get(n): raise ValueError(f'icône sans description ({c.lang}) : {n}')
+        out[n] = D[n]
+    return out
+
+
 def donnees(c):
     o = c.o
     if len(o['questions']) != len(QUESTIONS):
@@ -413,13 +442,17 @@ def donnees(c):
     for n, (qid, pts) in enumerate(QUESTIONS):
         q = o['questions'][n]
         if len(q['options']) != len(pts): raise ValueError(f'types : question {qid} ({c.lang}) : {len(q["options"])} réponses, {len(pts)} ici')
-        x = {'id': qid, 'q': q['q'], 'options': [{'t': t, 'p': p} for t, p in zip(q['options'], pts)]}
+        ops = [{'t': t, 'p': p} for t, p in zip(q['options'], pts)]
+        for j, op in enumerate(ops):
+            if qid in ICONES_OPTIONS: op['ic'] = ICONES_OPTIONS[qid][j]
+        x = {'id': qid, 'q': q['q'], 'ic': ICONES[qid], 'options': ops}
         for cle in ('aide', 'savais', 'court'):
             if q.get(cle): x[cle] = q[cle]
         qs.append(x)
     cap = o['cap']
     ic = {k: [f'{IMG}{MEDAILLONS[k]}-48.webp', f'{IMG}{MEDAILLONS[k]}-96.webp', o['images'][k][0], o['images'][k][1]] for k in STYLES}
     return {'parcours': {'mode': 'profil', 'pourcent': 'accord', 'n_classement': 3, 'questions': qs, 'partage': o['partage'],
+                         'icones': descriptions_icones(c, qs),
                          'profils': {k: {'nom': o['styles'][k]['nom']} for k in STYLES}},
             'ty': {'styles': STYLES, 'couleurs': COUL, 'repos': REPOS, 'geo': [C0, R0, R1], 'icones': ic, 'proche': PROCHE},
             't': {'voir_resultat': o['voir_resultat'], 'revoir': o['revoir'], 'ty_k1': cap[2], 'ty_n1': cap[3], 'ty_kq': cap[4],

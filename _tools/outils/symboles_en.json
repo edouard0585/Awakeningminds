@@ -562,7 +562,7 @@
    ],
    "sphere": [
     "Breathing bubble",
-    "A bubble of light that breathes with you"
+    "A bubble of gum that breathes with you, voice included"
    ]
   },
   "conseils_pratique": [
@@ -587,6 +587,33 @@
    "chi04": "Qigong in motion: meditating on your feet, slowly.",
    "corpsc02": "Letting ideas and shapes come, without judging them.",
    "learnFirstSilence": "A very first session, with real silences."
+  },
+  "icones": {
+   "q-arbre-de-conscience": "Great glowing tree beside the water",
+   "q-aurore-boreale": "Northern lights over a snowy mountain",
+   "q-cascade": "Waterfall between fern-covered rocks",
+   "q-chemin-de-pierre": "Stone path climbing through moss",
+   "q-cle-lotus": "Golden key topped with a lotus",
+   "q-colombe": "White dove in flight with a sprig in its beak",
+   "q-cristal": "Clear quartz crystal points",
+   "q-cygne": "White swan on a lotus pond",
+   "q-feu-de-pierre": "Fire burning in a stone bowl",
+   "q-jardin-zen": "Small Zen garden of raked sand with a bonsai",
+   "q-libellule": "Dragonfly resting on a bamboo stem",
+   "q-mains-jointes": "Hands pressed together with prayer beads",
+   "q-meditant": "Person meditating, sitting cross-legged",
+   "q-monastere-himalaya": "Himalayan monastery with prayer flags",
+   "q-mousse-pousse": "Young sprouts on a mound of moss",
+   "q-oasis-desert": "Palm-fringed oasis in the desert",
+   "q-pagode-doree": "White pagoda with a golden spire",
+   "q-pavillon-lotus": "Wooden pavilion above a lotus pond",
+   "q-pinceau-encre": "Calligraphy brush resting on an inkstone",
+   "q-planete-anneaux": "Planet with colorful rings",
+   "q-plume-blanche": "White feather resting on a pebble",
+   "q-pont-lanternes": "Lantern-lit stone bridge above the clouds",
+   "q-trois-cartes": "Three cards decorated with lotus flowers",
+   "q-vague-rocher": "Wave breaking over a rock",
+   "q-yin-yang": "Yin-yang symbol in relief"
   }
  },
  "sections": [

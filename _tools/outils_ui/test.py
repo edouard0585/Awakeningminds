@@ -75,6 +75,17 @@ QUESTIONS = [
                {'voyage': 2, 'images': 1}, {}]),
     ('apres', [{'corps': 3}, {'attention': 3}, {'coeur': 3}, {'souffle': 2, 'corps': 1}, {'images': 3}, {'voyage': 3}]),
 ]
+# Icônes peintes (11-12 soir, assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question,
+# et une par option quand l'option nomme une chose (objectif, moment) ; jamais deux fois la même dans le test.
+ICONES = {'but': 'q-porte-ouverte', 'niveau': 'q-meditant', 'temps': 'q-sablier', 'moment': 'q-clochette', 'posture': 'q-coussin-zafu',
+          'esprit': 'q-buste-serein', 'ressenti': 'q-etirement', 'respiration': 'q-souffle-profil', 'emotions': 'q-mains-sur-coeur',
+          'imagination': 'q-globe-mer-couchant', 'aide': 'q-mains-feuille-envol', 'curiosite': 'q-livre-escalier-nuit',
+          'frein': 'q-pousse-sur-rocher', 'apres': 'q-lotus-cristal-lumineux'}
+ICONES_OPTIONS = {
+    'but': ['q-galets', 'q-lune-sur-nuage', 'q-bougie-etoilee', 'q-lotus-coupe-eau', 'q-montgolfiere-lotus', 'q-etoile-sur-lotus'],
+    'moment': ['q-soleil-dore', 'q-theiere', 'q-lanterne-allumee', 'q-masque-de-nuit', 'q-vague-rocher'],
+}
+
 # Étiquettes des réponses (une liste par option, même ordre) : conditions « tag:… » et choix des séances dans test.js
 # (une séance qui partage une étiquette remonte ; « sans-souffle » fait descendre les séances centrées sur le souffle,
 # « sommeil » celles qui réveillent, étiquetées « eveil » dans ETIQ).
@@ -474,7 +485,8 @@ def conseils_html(c, k):
     T, ordre = c.o['conseils'], []
     for x in URGENTS + DEBUT + PREMIERS[k] + ORDRE:
         if x not in ordre and x in CONSEILS: ordre.append(x)
-    lis = ''.join(f'<li data-si="{c.E(CONSEILS[x])}">{c.R(lie(c, T[x]))}</li>' for x in ordre if T.get(x))
+    # data-echo : chaque conseil montre en tête la réponse qui l'a appelé (pastille du moteur)
+    lis = ''.join(f'<li data-si="{c.E(CONSEILS[x])}" data-echo="2">{c.R(lie(c, T[x]))}</li>' for x in ordre if T.get(x))
     return (f'<p class="ot-r-t">{c.E(c.o["conseils_t"])}</p><ul class="ot-r-l te-cs" data-garde="3">{lis}'
             f'<li data-sinon>{c.R(lie(c, c.o["familles"][k]["conseil"]))}</li></ul>')
 
@@ -514,6 +526,20 @@ def widget(c):
     return f'<div class="te" data-etat="intro">{bo}{html}</div>'
 
 
+
+def descriptions_icones(c, qs, extra=None):
+    """alt et title des icônes peintes de la page (parcours.js les lit dans « icones ») : outil.icones du JSON de la
+    langue, une courte description de l'objet peint. Une icône sans description arrête la construction."""
+    D = c.o.get('icones') or {}
+    noms = sorted({q['ic'] for q in qs if q.get('ic')} | {o['ic'] for q in qs for o in q['options'] if o.get('ic')})
+    out = {**(extra or {})}
+    for n in noms:
+        if n in out: continue
+        if not D.get(n): raise ValueError(f'icône sans description ({c.lang}) : {n}')
+        out[n] = D[n]
+    return out
+
+
 def donnees(c):
     o = c.o
     qs = []
@@ -523,16 +549,18 @@ def donnees(c):
         if len(q['options']) != len(pts) or len(TAGS[qid]) != len(pts):
             print(f'  ! outil test : question {qid} ({c.lang}) : {len(q["options"])} options, {len(pts)} points, {len(TAGS[qid])} étiquettes')
         ops = []
-        for t, p, tg in zip(q['options'], pts, TAGS[qid]):
+        for j, (t, p, tg) in enumerate(zip(q['options'], pts, TAGS[qid])):
             x = {'t': t, 'p': p}
             if tg: x['tags'] = tg
+            if qid in ICONES_OPTIONS: x['ic'] = ICONES_OPTIONS[qid][j]
             ops.append(x)
-        x = {'id': qid, 'q': q['q'], 'options': ops}
+        x = {'id': qid, 'q': q['q'], 'ic': ICONES[qid], 'options': ops}
         for cle in ('aide', 'savais', 'court'):
             if q.get(cle): x[cle] = q[cle]
         qs.append(x)
     cap = o['cap']
     return {'parcours': {'mode': 'profil', 'pourcent': 'accord', 'n_classement': 3, 'questions': qs, 'partage': o['partage'],
+                         'icones': descriptions_icones(c, qs),
                          'profils': {k: {'nom': o['familles'][k]['nom']} for k in FAMILLES}},
             'te': {'familles': FAMILLES, 'couleurs': COUL, 'temps': TEMPS, 'niveaux': NIVEAUX, 'but': o['but_frag'], 'aide': o['aide_frag'],
                    'temps_f': o['temps_frag'], 'moment_f': o['moment_frag'], 'niveau_f': o['niveau_frag']},

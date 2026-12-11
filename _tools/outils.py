@@ -559,7 +559,7 @@ ICONES_APP = {
     'respiration': ('souffle-expire', {'fr': 'Homme qui expire lentement, les yeux fermés', 'en': 'Man breathing out slowly with eyes closed', 'es': 'Hombre que exhala despacio con los ojos cerrados'}),
     'sons': ('bol-chantant-coussin', {'fr': 'Bol chantant tibétain sur un coussin rouge', 'en': 'Tibetan singing bowl on a red cushion', 'es': 'Cuenco tibetano sobre un cojín rojo'}),
     'calcsommeil': ('lune-sur-nuage', {'fr': 'Croissant de lune posé sur un nuage', 'en': 'Crescent moon resting on a cloud', 'es': 'Luna creciente sobre una nube'}),
-    'sphere': ('sphere-cristal-mer', {'fr': 'Sphère de cristal avec la mer au soleil levant', 'en': 'Crystal sphere holding a sunrise sea', 'es': 'Esfera de cristal con el mar al amanecer'}),
+    'sphere': ('femme-bulle-rose', {'fr': 'Jeune femme qui souffle une bulle de chewing-gum rose', 'en': 'Young woman blowing a pink bubblegum bubble', 'es': 'Joven que sopla una pompa de chicle rosa'}),   # 11-12 : la sphère de cristal laisse la place à la femme à la bulle
     'bodyscan': ('corps-allonge-tapis', {'fr': 'Personne allongée sur un tapis de détente', 'en': 'Person lying on a relaxation mat', 'es': 'Persona tumbada sobre una esterilla'}),
     'jacobson': ('etirement-en-tailleur', {'fr': 'Femme qui s’étire, assise en tailleur', 'en': 'Woman stretching while sitting cross-legged', 'es': 'Mujer que se estira sentada con las piernas cruzadas'}),
     'stress': ('galets-empiles', {'fr': 'Galets empilés et feuilles vertes', 'en': 'Stacked zen stones and green leaves', 'es': 'Piedras zen apiladas y hojas verdes'}),
