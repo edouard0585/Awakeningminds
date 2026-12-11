@@ -242,6 +242,9 @@
   "cred_ed_t": "Mantos de 432 Hz y 528 Hz",
   "cred_ed": "Creados por Edouard Richemond para MeditaDream.",
   "cred_br_t": "Ruido blanco, rosa y marrón",
-  "cred_br": "Generados en directo por tu navegador, sin grabación."
+  "cred_br": "Generados en directo por tu navegador, sin grabación.",
+  "nuit": "Modo noche", "nuit_t": "Toca la pantalla para volver a ver los botones", "nuit_s": "Mueve el ratón para volver a ver los botones", "nuit_x": "Salir del modo noche",
+  "garder": "Guardar", "garder_a": "Guardar esta mezcla", "garde_ok": "Mezcla guardada: {m}", "mes_t": "Tus mezclas", "retirer": "Quitar {m}", "retire_ok": "Mezcla quitada",
+  "nom2": "{a} y {b}", "nom3": "{a}, {b} y {c}", "nom4": "{a}, {b} y {n} más"
  }
 }

@@ -243,6 +243,9 @@
   "cred_ed_t": "Nappes 432 Hz et 528 Hz",
   "cred_ed": "Créées par Edouard Richemond pour MeditaDream.",
   "cred_br_t": "Bruits blanc, rose et brun",
-  "cred_br": "Fabriqués en direct par ton navigateur, sans enregistrement."
+  "cred_br": "Fabriqués en direct par ton navigateur, sans enregistrement.",
+  "nuit": "Écran de nuit", "nuit_t": "Touche l’écran pour revoir les boutons", "nuit_s": "Bouge la souris pour revoir les boutons", "nuit_x": "Quitter l’écran de nuit",
+  "garder": "Garder", "garder_a": "Garder cette ambiance", "garde_ok": "Ambiance gardée : {m}", "mes_t": "Tes ambiances", "retirer": "Retirer {m}", "retire_ok": "Ambiance retirée",
+  "nom2": "{a} et {b}", "nom3": "{a}, {b} et {c}", "nom4": "{a}, {b} et {n} autres"
  }
 }

@@ -20,7 +20,12 @@ seulement, à fond). Les bruits sont calibrés dans le script (même cible ; le 
 Crédits : les boucles « océan » et « forêt » sont sous licence CC BY 4.0 (titre, auteur, source et licence obligatoires) ;
 les autres sont CC0, « f432 » et « f528 » sont d'Edouard. La liste (avec ses liens) est posée dans la section « credits » de
 l'article : le texte riche des sections n'accepte que des liens internes, d'où le champ « _avant » (HTML tel quel, placé
-par section_outil() juste après le titre), rempli ici avant que la page ne dessine ses sections."""
+par section_outil() juste après le titre), rempli ici avant que la page ne dessine ses sections.
+
+12-12-2026 : « Écran de nuit » (écran noir qui garde le téléphone éveillé pour que le son et la minuterie continuent,
+plein écran quand le navigateur le permet ; un toucher fait revenir l'état, le volume, la pause et la sortie, puis tout
+s'éteint de nouveau). « Tes ambiances » : jusqu'à 6 mélanges gardés dans le navigateur (mdo_sons_favoris), en tête des
+ambiances toutes prêtes. Sur petit écran (420 px et moins), les icônes des cartes d'ambiance passent au-dessus du nom."""
 JS = ['commun', 'sons', 'sons/animation-sons']
 BRUITS = ['blanc', 'rose', 'brun']
 NATURE = ['pluie', 'ocean', 'riviere', 'foret', 'oiseaux', 'nuit', 'feu']
@@ -166,6 +171,28 @@ CSS = """
  .so-reg .ot-seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
  .so-reg .ot-seg label{min-height:40px;padding:0 3px;font-size:13px;white-space:nowrap}
  .so-act{width:100%;display:grid;grid-template-columns:1fr 1fr}.so-act .ot-btn2{justify-content:center;padding:0 10px}}
+/* 12-12 : tes ambiances (mélanges gardés), écran de nuit */
+.so-mes li{position:relative}
+.so-mes .so-m{padding-right:40px}
+.so-x{position:absolute;top:50%;right:5px;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:var(--dim);font:400 21px/1 system-ui,sans-serif;cursor:pointer}
+.so-x:hover,.so-x:focus-visible{color:#fff7e8;background:rgba(255,255,255,.08)}
+.so-nuit{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:#000;color:rgba(243,217,164,.9);cursor:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-family:'Avenir Next','Segoe UI',system-ui,sans-serif}
+.so-nuit[hidden]{display:none}
+.so-nuit:focus{outline:none}
+.so-nuit.vu{cursor:auto}
+.so-nuit-c{display:grid;justify-items:center;gap:20px;width:min(340px,100%);opacity:0;pointer-events:none;transition:opacity 1.4s}
+.so-nuit.vu .so-nuit-c{opacity:.6;pointer-events:auto;transition-duration:.35s}
+.so-nuit.eveil .so-nuit-c{pointer-events:none}
+.so-nuit-st{margin:0;font-size:16px;line-height:1.45;text-align:center;font-variant-numeric:tabular-nums}
+.so-nuit-v{display:grid;gap:4px;width:100%;font-size:13.5px}
+.so-nuit-cmd{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.so-nuit .ot-btn2{min-height:46px;padding:0 20px;color:rgba(243,217,164,.95);border-color:rgba(212,175,106,.45);background:none;font-size:15px}
+.so-nuit-t{position:absolute;left:16px;right:16px;bottom:max(24px,env(safe-area-inset-bottom));margin:0;text-align:center;font-size:13.5px;line-height:1.4;color:rgba(243,217,164,.42);opacity:0;transition:opacity 1.4s}
+.so-nuit.aide .so-nuit-t{opacity:1}
+.so-nuit.vu .so-nuit-t{opacity:0;transition-duration:.35s}
+html.so-nuit-ouvert,html.so-nuit-ouvert body{overflow:hidden}
+@media(max-width:420px){.so-m{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:9px 11px}.so-mes .so-m{padding-right:11px}.so-x{top:4px;right:4px;transform:none}.so-act .ot-btn2{font-size:13.5px;padding:0 8px;gap:6px}.so-act svg{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.so-nuit-c,.so-nuit-t{transition:none}}
 @media(prefers-reduced-motion:reduce){.so .so-ic i,.so .so-ic img,.so[data-attend="1"] .so-play::after{animation:none!important}.so-vis,.so-cv{display:none}}
 """
 
@@ -187,6 +214,17 @@ I_RAZ = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><l
          '<path d="M12 8.4v1.8" stroke="#3a2a1a" stroke-width="1.1" stroke-linecap="round"/>'
          '<rect x="9" y="10" width="6" height="8.6" rx="1.3" fill="url(#so-cire)"/><ellipse cx="12" cy="10.2" rx="3" ry=".95" fill="#fffbf2"/>'
          '<path d="M6.4 18.9h11.2l-1.4 2.4H7.8z" fill="url(#so-bronze)"/><ellipse cx="12" cy="18.9" rx="5.6" ry="1.15" fill="#f3d9a4"/></svg>')
+
+# Écran de nuit : un croissant de lune doré et une étoile ; Garder : un signet doré gravé d'une étoile
+I_NUIT = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="so-lune" cx="34%" cy="30%" r="78%">'
+          '<stop offset="0" stop-color="#fffaf0"/><stop offset=".42" stop-color="#f1d08f"/><stop offset="1" stop-color="#8a6428"/></radialGradient>'
+          '<mask id="so-croiss"><rect width="24" height="24" fill="#fff"/><circle cx="15.8" cy="8.2" r="6.9" fill="#000"/></mask></defs>'
+          '<circle cx="10.6" cy="13.1" r="8.2" fill="url(#so-lune)" mask="url(#so-croiss)"/>'
+          '<path d="M18.9 2.6l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#f6e2b0"/></svg>')
+I_GARDE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="so-ruban" x1="0" y1="0" x2="1" y2="0">'
+           '<stop offset="0" stop-color="#a87a35"/><stop offset=".5" stop-color="#f6e2b0"/><stop offset="1" stop-color="#8a6428"/></linearGradient></defs>'
+           '<path d="M7 3h10a1 1 0 0 1 1 1v16.8l-6-4.2-6 4.2V4a1 1 0 0 1 1-1z" fill="url(#so-ruban)"/>'
+           '<path d="M12 6.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1.05-2 1.05.4-2.2-1.6-1.5 2.2-.3z" fill="#6e4c1c"/></svg>')
 
 # ───────── icônes des trois bruits : boule de cristal de l'app, repeinte (voir l'en-tête) ─────────
 BRUIT_IMG = {'blanc': 'boule-neige-bruit-blanc', 'rose': 'boule-brume-bruit-rose', 'brun': 'boule-ambre-bruit-brun'}
@@ -268,17 +306,26 @@ def widget(c):
         f'<div class="so-etat"><p class="ot-k">{E(o["console_k"])}</p><p class="so-st">{E(o["st_vide"])}</p><p class="so-min" hidden></p></div>'
         f'<label class="so-maitre"><span>{E(o["maitre"])}</span><input class="ot-range so-mv" type="range" min="0" max="100" step="1" value="{MAITRE}" style="--v:{MAITRE}%"></label></div>'
         f'<div class="so-reg"><fieldset><legend class="ot-k">{E(o["minuterie"])}</legend><div class="ot-seg" role="radiogroup">{minut}</div></fieldset>'
-        f'<div class="so-act"><button type="button" class="ot-btn2 so-part" disabled>{I_PART}{E(o["partager"])}</button>'
+        f'<div class="so-act"><button type="button" class="ot-btn2 so-nuitb" disabled>{I_NUIT}{E(o["nuit"])}</button>'
+        f'<button type="button" class="ot-btn2 so-gard" aria-label="{E(o["garder_a"])}" title="{E(o["garder_a"])}" disabled>{I_GARDE}{E(o["garder"])}</button>'
+        f'<button type="button" class="ot-btn2 so-part" disabled>{I_PART}{E(o["partager"])}</button>'
         f'<button type="button" class="ot-btn2 so-raz" disabled>{I_RAZ}{E(o["raz"])}</button></div></div>'
         f'<div class="so-fin" tabindex="-1" hidden><p class="ot-k so-fin-k"></p><p class="ot-h so-fin-t"></p><p class="ot-p so-fin-p"></p>'
         f'<div class="so-fin-cmd"><button type="button" class="ot-btn so-relance">{E(o["relancer"])}</button>'
         f'<button type="button" class="ot-btn2 so-fermer">{E(o["fermer"])}</button></div>'
         f'<p class="ot-r-t">{E(o["fin_seances"])}</p>{c.seances(SEANCES_FIN, o.get("fin_pq"))}'
         + c.bloc_app(o['fin_app'], 'fin') + '</div>'
+        f'<div class="so-bloc so-mel so-mes" hidden><p class="ot-k">{E(o["mes_t"])}</p><ul></ul></div>'
         f'<div class="so-bloc so-mel"><p class="ot-k">{E(o["melanges_t"])}</p><ul>{mel}</ul></div>'
         f'{tuiles}'
         f'<p class="so-pied"><span class="so-clav"><kbd>{E(o["k_espace"])}</kbd> {E(o["k_play"])}</span>'
         f'<span>{E(o["prive"])} <a href="#credits">{E(o["credits_l"])}</a></span></p>'
+        f'<div class="so-nuit" role="dialog" aria-modal="true" aria-label="{E(o["nuit"])}" tabindex="-1" hidden><div class="so-nuit-c">'
+        f'<p class="so-nuit-st" aria-live="polite"></p><label class="so-nuit-v"><span>{E(o["maitre"])}</span>'
+        f'<input class="ot-range so-nuit-r" type="range" min="0" max="100" step="1" value="{MAITRE}" style="--v:{MAITRE}%"></label>'
+        f'<div class="so-nuit-cmd"><button type="button" class="ot-btn2 so-nuit-p">{E(o["pauser"])}</button>'
+        f'<button type="button" class="ot-btn2 so-nuit-x">{E(o["nuit_x"])}</button></div></div>'
+        f'<p class="so-nuit-t">{E(o["nuit_t"])}</p></div>'
         '<span class="ot-sr so-dire" role="status" aria-live="polite" aria-atomic="true"></span></div>')
 
 
@@ -288,7 +335,8 @@ def donnees(c):
                      'melanges': dict(MELANGES)},
             't': dict({k: o[k] for k in ('ecouter', 'pauser', 'st_vide', 'st_pret', 'st_pret1', 'st_joue', 'st_joue1', 'st_pause',
                                          'st_partage', 'arret_dans', 'fondu', 'allume', 'eteint', 'erreur', 'partage_t', 'fin_k',
-                                         'fin_t', 'pause_k', 'pause_t', 'ecoute_de', 'dire_melange', 'duree_m', 'duree_h', 'duree_hm')},
+                                         'fin_t', 'pause_k', 'pause_t', 'ecoute_de', 'dire_melange', 'duree_m', 'duree_h', 'duree_hm',
+                                         'nuit_s', 'garde_ok', 'retirer', 'retire_ok', 'nom2', 'nom3', 'nom4')},
                       noms=o['noms'], melanges=o['melanges'])}
 
 

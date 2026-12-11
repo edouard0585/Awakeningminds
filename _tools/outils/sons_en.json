@@ -243,6 +243,9 @@
   "cred_ed_t": "432 Hz and 528 Hz pads",
   "cred_ed": "Created by Edouard Richemond for MeditaDream.",
   "cred_br_t": "White, pink and brown noise",
-  "cred_br": "Generated live by your browser, with no recording."
+  "cred_br": "Generated live by your browser, with no recording.",
+  "nuit": "Night screen", "nuit_t": "Tap the screen to see the buttons again", "nuit_s": "Move the mouse to see the buttons again", "nuit_x": "Leave the night screen",
+  "garder": "Save", "garder_a": "Save this mix", "garde_ok": "Mix saved: {m}", "mes_t": "Your mixes", "retirer": "Remove {m}", "retire_ok": "Mix removed",
+  "nom2": "{a} and {b}", "nom3": "{a}, {b} and {c}", "nom4": "{a}, {b} and {n} more"
  }
 }

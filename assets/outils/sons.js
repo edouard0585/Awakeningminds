@@ -5,7 +5,10 @@
    Niveaux : chaque son vaut -18 LUFS à plein volume (corrections mesurées dans sons.py), le curseur suit une courbe v^1,5
    et un mélange très chargé est ramené à la puissance de deux sons à fond (pas de saturation).
    Mélange partageable par l'adresse (#pluie=60,feu=40), dernier mélange gardé (mdo_sons), minuterie d'arrêt qui finit
-   par un fondu de 30 s. Mesure : MDO.mesure('debut' | 'melange' | 'fin', …). */
+   par un fondu de 30 s. Mesure : MDO.mesure('debut' | 'melange' | 'fin', …).
+   12-12-2026 : écran de nuit (noir, l'écran reste allumé pour que le son et la minuterie continuent ; un toucher montre
+   l'état, le volume, la pause et la sortie) et « tes ambiances » (6 mélanges au plus, gardés dans mdo_sons_favoris).
+   Aucune mesure nouvelle. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -18,7 +21,8 @@
   var el = {
     play: $('.so-play'), st: $('.so-st'), min: $('.so-min'), mv: $('.so-mv'), part: $('.so-part'), raz: $('.so-raz'),
     fin: $('.so-fin'), finK: $('.so-fin-k'), finT: $('.so-fin-t'), finP: $('.so-fin-p'), relance: $('.so-relance'),
-    fermer: $('.so-fermer'), dire: $('.so-dire')
+    fermer: $('.so-fermer'), dire: $('.so-dire'),
+    nuitb: $('.so-nuitb'), gard: $('.so-gard'), mes: $('.so-mes'), mesUl: $('.so-mes ul')
   };
   var tu = {};
   Array.prototype.forEach.call(root.querySelectorAll('.so-t'), function (t) {
@@ -152,6 +156,7 @@
     for (var id in sel) lance(id);
     applique(); cache(); rendu(); horloge();
     clearInterval(tic); tic = setInterval(horloge, 250);
+    if (nuitOn) M.eveil(true);
     if (!mesure) { mesure = true; M.mesure('debut', { sons: liste().length }); }
   }
   function pauseTout(f) {
@@ -166,12 +171,14 @@
     var r = fin - Date.now();
     el.min.hidden = false;
     el.min.textContent = r > FONDU * 1000 ? M.t('arret_dans', { t: M.horloge(Math.ceil(r / 1000)) }) : M.t('fondu');
+    nuitMaj();
     if (r <= FONDU * 1000) { fondu = Math.pow(Math.max(0, r / (FONDU * 1000)), 1.6); applique(); }
     if (r <= 0) termine();
   }
   function termine() {
     var m = Math.max(1, Math.round((ecoute + Date.now() - debut) / 60000));
     pauseTout(0.3); reste = 0;
+    if (nuitOn) M.eveil(false);   // minuterie finie : le téléphone peut s'endormir, l'écran de nuit reste noir
     montre(M.t('fin_k'), M.t('fin_t'), m);
     M.mesure('fin', { minutes: m, via: 'minuterie' });
   }
@@ -214,7 +221,14 @@
       : partage ? M.t('st_partage')
       : debut ? M.t('st_pause')
       : M.t(n === 1 ? 'st_pret1' : 'st_pret', { n: n });
-    el.part.disabled = !n; el.raz.disabled = !n;
+    el.part.disabled = !n; el.raz.disabled = !n; el.nuitb.disabled = !n;
+    var cur = n ? cleMel(actuel()) : '';
+    Array.prototype.forEach.call(el.mesUl.querySelectorAll('.so-m'), function (b) {
+      var fv = favs[+b.getAttribute('data-f')];
+      b.setAttribute('aria-pressed', fv && cleMel(fv.v) === cur ? 'true' : 'false');
+    });
+    el.gard.disabled = !n || favs.some(function (fv) { return cleMel(fv.v) === cur; });
+    nuitMaj();
     Array.prototype.forEach.call(mels, function (b) {
       var mx = MEL[b.getAttribute('data-m')] || {};
       var s = Object.keys(mx).filter(function (id) { return est(id); });
@@ -237,8 +251,7 @@
     }
     rendu(); garde();
   }
-  function choisit(mid) {
-    var mx = MEL[mid]; if (!mx) return;
+  function choisitV(mx, titre) {
     M.debloque(); oublieAdresse();
     var nouv = {};
     for (var id in mx) if (est(id)) { nouv[id] = true; vol[id] = borne(mx[id]); }
@@ -246,9 +259,136 @@
     sel = nouv;
     if (joue) { for (var y in sel) lance(y); applique(); } else joueTout();
     rendu(); garde();
-    dire(M.t('dire_melange', { m: (T.melanges || {})[mid] || mid }));
+    dire(M.t('dire_melange', { m: titre }));
+  }
+  function choisit(mid) {
+    var mx = MEL[mid]; if (!mx) return;
+    choisitV(mx, (T.melanges || {})[mid] || mid);
     M.mesure('melange', { nom: mid });
   }
+
+  // ───── tes ambiances : jusqu'à 6 mélanges gardés dans le navigateur ─────
+  var FAV_MAX = 6;
+  var favs = (M.lit('sons_favoris', []) || []).filter(function (fv) { return fv && fv.v && Object.keys(fv.v).some(est); }).slice(0, FAV_MAX);
+  function cleMel(v) { return Object.keys(v).filter(est).sort().map(function (id) { return id + '=' + borne(v[id]); }).join(','); }
+  function actuel() { var v = {}; liste().forEach(function (id) { v[id] = vol[id]; }); return v; }
+  function ordre(v) { return Object.keys(v).filter(est).sort(function (a, b) { return v[b] - v[a]; }); }   // le plus fort d'abord
+  function nomMel(v) {
+    var n = ordre(v).map(nom);
+    return n.length === 1 ? n[0] : n.length === 2 ? M.t('nom2', { a: n[0], b: n[1] })
+      : n.length === 3 ? M.t('nom3', { a: n[0], b: n[1], c: n[2] }) : M.t('nom4', { a: n[0], b: n[1], n: n.length - 2 });
+  }
+  function icone(id) {
+    var i = tu[id] && tu[id].el.querySelector('.so-ic img'); if (!i) return null;
+    var c = i.cloneNode(true);
+    c.removeAttribute('loading'); c.removeAttribute('title'); c.setAttribute('alt', ''); c.width = 32; c.height = 32;
+    return c;
+  }
+  function rendMes() {
+    el.mesUl.textContent = '';
+    favs.forEach(function (fv, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'so-m';
+      b.setAttribute('data-f', i); b.setAttribute('aria-pressed', 'false');
+      var ic = document.createElement('span'); ic.className = 'so-mi';
+      ordre(fv.v).slice(0, 3).forEach(function (id) { var im = icone(id); if (im) ic.appendChild(im); });
+      var t = document.createElement('span'); t.textContent = nomMel(fv.v);
+      b.appendChild(ic); b.appendChild(t);
+      b.addEventListener('click', function () { choisitV(fv.v, nomMel(fv.v)); });
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'so-x';
+      x.setAttribute('aria-label', M.t('retirer', { m: nomMel(fv.v) })); x.setAttribute('title', M.t('retirer', { m: nomMel(fv.v) }));
+      x.textContent = '\u00d7';
+      x.addEventListener('click', function () {
+        favs.splice(favs.indexOf(fv), 1); M.garde('sons_favoris', favs); rendMes(); rendu(); dire(M.t('retire_ok'));
+        try { (el.mesUl.querySelector('.so-m') || el.gard).focus({ preventScroll: true }); } catch (e) {}
+      });
+      li.appendChild(b); li.appendChild(x); el.mesUl.appendChild(li);
+    });
+    el.mes.hidden = !favs.length;
+  }
+  el.gard.addEventListener('click', function () {
+    var v = actuel(); if (!Object.keys(v).length) return;
+    var k = cleMel(v);
+    favs = favs.filter(function (fv) { return cleMel(fv.v) !== k; });
+    favs.unshift({ v: v }); favs = favs.slice(0, FAV_MAX);
+    M.garde('sons_favoris', favs); rendMes(); rendu();
+    dire(M.t('garde_ok', { m: nomMel(v) }));
+    try { el.mesUl.querySelector('.so-m').focus({ preventScroll: true }); } catch (e) {}   // le bouton Garder devient inactif
+  });
+
+  // ───── écran de nuit : noir, le son continue, un toucher montre les commandes ─────
+  var nuit = { el: root.querySelector('.so-nuit') };
+  nuit.st = nuit.el.querySelector('.so-nuit-st'); nuit.r = nuit.el.querySelector('.so-nuit-r');
+  nuit.p = nuit.el.querySelector('.so-nuit-p'); nuit.x = nuit.el.querySelector('.so-nuit-x'); nuit.t = nuit.el.querySelector('.so-nuit-t');
+  var nuitOn = false, nuitPlein = false, nuitT = 0, aideT = 0, eveilT = 0;
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) nuit.t.textContent = M.t('nuit_s');
+  function nuitMaj() {
+    if (!nuitOn) return;
+    nuit.st.textContent = el.st.textContent + (el.min.hidden || !el.min.textContent ? '' : ' \u00b7 ' + el.min.textContent);
+    nuit.p.textContent = joue ? M.t('pauser') : M.t('ecouter');
+    nuit.p.disabled = !liste().length;
+    if (+nuit.r.value !== maitre) nuit.r.value = maitre;
+    nuit.r.style.setProperty('--v', maitre + '%'); nuit.r.setAttribute('aria-valuetext', maitre + ' %');
+  }
+  function nuitVoit(oui) {
+    clearTimeout(nuitT);
+    if (!oui) { nuit.el.classList.remove('vu'); return; }
+    if (!nuit.el.classList.contains('vu')) {   // ce toucher ne fait que réveiller : rien ne se déclenche dessous
+      nuit.el.classList.add('vu', 'eveil');
+      clearTimeout(eveilT); eveilT = setTimeout(function () { nuit.el.classList.remove('eveil'); }, 450);
+    }
+    nuitMaj();
+    nuitT = setTimeout(function () { nuitVoit(false); }, 7000);
+  }
+  function entreNuit() {
+    if (nuitOn || !liste().length) return;
+    nuitOn = true;
+    if (nuit.el.parentNode !== document.body) document.body.appendChild(nuit.el);   // hors de la page : rien ne le recouvre
+    nuit.el.hidden = false; document.documentElement.classList.add('so-nuit-ouvert');
+    if (!joue) joueTout(); else M.eveil(true);
+    var rq = nuit.el.requestFullscreen || nuit.el.webkitRequestFullscreen;
+    nuitPlein = false;
+    if (rq) {
+      try {
+        var pr = rq.call(nuit.el); nuitPlein = true;
+        if (pr && pr.catch) pr.catch(function () { nuitPlein = false; });
+      } catch (e) { nuitPlein = false; }
+    }
+    nuit.el.classList.add('aide'); clearTimeout(aideT);
+    aideT = setTimeout(function () { nuit.el.classList.remove('aide'); }, 5000);
+    nuitVoit(false); nuitMaj();
+    try { nuit.el.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function sortNuit() {
+    if (!nuitOn) return;
+    nuitOn = false; clearTimeout(nuitT); clearTimeout(aideT);
+    nuit.el.hidden = true; nuit.el.classList.remove('vu', 'aide', 'eveil');
+    document.documentElement.classList.remove('so-nuit-ouvert');
+    M.eveil(false);
+    var fe = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fe === nuit.el) { var ex = document.exitFullscreen || document.webkitExitFullscreen; try { ex.call(document); } catch (e) {} }
+    nuitPlein = false;
+    // le focus revient au bouton une fois le plein écran refermé (sinon il retombe sur la page)
+    setTimeout(function () { try { el.nuitb.focus({ preventScroll: true }); } catch (e) {} }, 120);
+  }
+  el.nuitb.addEventListener('click', entreNuit);
+  nuit.x.addEventListener('click', sortNuit);
+  nuit.p.addEventListener('click', function () { el.play.click(); nuitVoit(true); });
+  nuit.r.addEventListener('input', function () { el.mv.value = nuit.r.value; el.mv.dispatchEvent(new Event('input')); nuitVoit(true); });
+  nuit.r.addEventListener('change', garde);
+  nuit.el.addEventListener('pointerdown', function () { nuitVoit(true); }, true);
+  nuit.el.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'touch' && Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0) > 4) nuitVoit(true);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!nuitOn) return;
+    if (e.key === 'Escape') { e.preventDefault(); sortNuit(); return; }
+    nuitVoit(true);
+    if (e.code === 'Space' && !(e.target && e.target.closest && e.target.closest('button,input'))) { e.preventDefault(); e.stopPropagation(); el.play.click(); nuitMaj(); }
+  }, true);
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (nuitOn && nuitPlein && !(document.fullscreenElement || document.webkitFullscreenElement)) sortNuit(); });
+  });
 
   function seul(id) {   // « Écouter le bruit brun » dans l'article : ce son seul
     M.debloque(); oublieAdresse();
@@ -312,7 +452,7 @@
     root.addEventListener(ev, function () { if (!ouvert) { ouvert = true; M.debloque(); } }, { passive: true });
   });
   document.addEventListener('keydown', function (e) {
-    if (e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (nuitOn || e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey) return;   // écran de nuit : sa propre touche Espace
     var x = e.target; if (x && x.closest && x.closest('input,button,a,textarea,select,label,summary')) return;
     var r = root.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
     if (!liste().length) return;
@@ -326,5 +466,6 @@
   if (lireAdresse()) partage = true;
   el.mv.value = maitre; el.mv.style.setProperty('--v', maitre + '%');
   var r0 = root.querySelector('input[name=so-min][value="' + minuterie + '"]'); if (r0) r0.checked = true;
+  rendMes();
   rendu();
 })();
