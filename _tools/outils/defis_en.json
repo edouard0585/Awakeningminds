@@ -28,7 +28,7 @@
     "aide_compo": "Three choices and your challenge is ready. The same choices always give the same challenge.",
     "q_duree": "How many days?",
     "jours": "days",
-    "durees": {"7": "one week", "14": "two weeks", "30": "one month"},
+    "durees": {"7": "one week", "14": "two weeks", "21": "three weeks", "30": "one month"},
     "q_theme": "Which theme?",
     "q_min": "How much time per day?",
     "min": "min",
@@ -56,7 +56,7 @@
     "badges_p": "In the app, your Zen Passport also earns a badge at 3, 7 and 30 days in a row.",
     "stades": {"egg": "Egg", "hatchling": "Hatchling", "young": "Young dragon", "explorer": "Explorer"},
     "app_fin": "Do your challenge in the app: every minute helps your dragon companion grow. Free, no account.",
-    "titre_defi": "{n} day challenge · {theme}",
+    "titre_defi": "{n} day challenge · {theme}",
     "sous": "{m} min a day · {d1} to {d2}",
     "jour_x": "Day {n} of {t}",
     "jour_k": "Day {n} of {t}",
@@ -91,129 +91,182 @@
     "min_jour": "{m} min",
     "commence": "Starts on {d}",
     "termine": "Challenge complete",
+    "k_habitude": "habit",
+    "leg_bilan": "review day",
+    "etape_k": "Stage {n} · {nom}",
+    "semaine": "Week {n}",
+    "etapes": ["Discover", "Deepen", "Anchor"],
+    "questions": ["Which step this week spoke to you most, and why?", "At what time of day does your practice go best?", "What small obstacle have you learned to get around?", "What would help you keep going after this challenge?"],
+    "pq_t": "Why it works",
+    "aq_t": "What you train",
+    "note_l": "What I noticed",
+    "note_f": "optional",
+    "note_ph": "A sensation, a thought or a small change",
+    "note_aide": "140 characters max. Your note stays in this browser and comes back in your reviews.",
+    "note_ok": "Note saved",
+    "note_jour": "Day {n}",
+    "acq_t": "What you have trained",
+    "acq_0": "Tick a day: the skill it trains will show up here.",
+    "acq_1": "1 skill",
+    "acq_n": "{n} skills",
+    "bilan_k": "Review · week {n}",
+    "bilan_h": "What you trained this week",
+    "bilan_jours": "Days done: {f} of {t}",
+    "bilan_notes": "Your notes",
+    "bilan_sans_note": "No notes this week. One sentence is enough to keep track of what you experience.",
+    "bilan_q": "Looking ahead",
+    "bilan_futur": "Your week {n} review opens on {d}.",
+    "bilan_rattraper": "not done yet",
+    "final_k": "Final review",
+    "final_h": "Your {n} day journey",
+    "final_futur": "Your final review opens on {d}.",
+    "final_faits": "Days done",
+    "final_record": "Best streak",
+    "final_notes": "Notes",
+    "final_acq": "Skills",
+    "final_toutes": "All your skills",
+    "final_notes_t": "Your journey in two notes",
+    "final_honnete": "A habit often takes longer to settle than a challenge lasts. In Phillippa Lally’s study, the median was 66 days. Keep your simplest step and carry on.",
+    "suite_t": "What next?",
+    "carte_k_ok": "Challenge complete",
+    "carte_acq": "What I trained",
+    "carte_plus": "+{n}",
+    "carte_ok": "Card downloaded",
+    "partage_fin": "I finished my {n} day challenge: {theme}, {m} min a day. Want to try it too?",
+    "cell_bilan": ", review day",
+    "dire_bilan": "Your weekly review appears below the card.",
+    "dire_final": "Challenge complete, well done. Your final review appears below the card.",
+    "ics_pq": "Why it works: {t}",
+    "suite_defi21_t": "The 21 day challenge",
+    "suite_defi21_d": "Three weeks to build a habit, with a review each week.",
+    "suite_programme_t": "The 7 day program",
+    "suite_programme_d": "One guided session a day to get started with meditation.",
+    "suite_app_t": "Keep going in the app",
+    "suite_app_d": "{meds} guided meditations, your dragon and your Zen Passport. Free, no ads, no account.",
     "banque": {
+      "app": [["A guiding voice saves you from wondering what to do. Your attention stays free for what matters.", "Let yourself be guided"], ["Trying other practices shows you what suits you best. Variety also keeps your curiosity awake.", "Explore new practices"], ["A session at a set time makes the habit more automatic. The time and place end up giving the signal.", "Keep an appointment"]],
       "themes": {
         "calme": {
           "nom": "Calm", "aide": "Let the pressure come down",
-          "intro": ["Set your intention", "Sit down and breathe calmly. Then say in one sentence why you want more calm. Write it down somewhere."],
-          "fin": ["Look back at the path", "Read your sentence from day one again. Breathe in silence, then note what has changed, even a little."],
+          "intro": ["Set your intention", "Sit down and breathe calmly. Then say in one sentence why you want more calm. Write it down somewhere.", "Writing your intention makes it concrete. On low days, reading it again reminds you why you started.", "Clarify your intention"],
+          "fin": ["Look back at the path", "Read your sentence from day one again. Breathe in silence, then note what has changed, even a little.", "Comparing with day one makes slow progress visible. Without that look back, it is easy to forget.", "Notice your progress"],
           "cartes": [
-            ["Count ten breaths", "Count your out-breaths from one to ten, then start again. If you lose count, go back to one without judging."],
-            ["The long out-breath", "Breathe in for four counts and out for six. Let your shoulders drop a little more with each out-breath."],
-            ["Feel your support", "Feel your feet on the floor and your back against the chair. Come back to them whenever your mind wanders."],
-            ["Name it and let it pass", "When a thought shows up, silently label it “thinking.” Then gently come back to your breath."],
-            ["The quick body scan", "Move your attention from your forehead down to your feet. Wherever you feel tension, breathe out and soften."],
-            ["The farthest sound", "Close your eyes and listen for the farthest sound you can hear. Then the closest one, then the silence in between."],
-            ["Your quiet place", "Picture a place where you feel at peace. Add one detail with each breath: a color, a sound or a scent."],
-            ["Three pauses a day", "Do your practice as usual. Add three pauses of three breaths: on waking, at noon and in the evening."],
-            ["Calm in motion", "Walk slowly, outdoors or at home. Feel each foot land, then lift."],
-            ["Your anchor phrase", "Choose a short phrase, such as “I breathe, I am here.” Repeat it softly with each out-breath."]
+            ["Count ten breaths", "Count your out-breaths from one to ten, then start again. If you lose count, go back to one without judging.", "Counting breaths is a classic Zen exercise. Each return to one trains your attention to come back.", "Bring attention back"],
+            ["The long out-breath", "Breathe in for four counts and out for six. Let your shoulders drop a little more with each out-breath.", "Your heart slows slightly each time you breathe out. A longer out-breath stretches out that moment of rest.", "Slow your breathing"],
+            ["Feel your support", "Feel your feet on the floor and your back against the chair. Come back to them whenever your mind wanders.", "Body sensations always happen in the present. Resting on them pulls you out of the stream of thoughts.", "Come back to now"],
+            ["Name it and let it pass", "When a thought shows up, silently label it “thinking.” Then gently come back to your breath.", "This noting practice comes from vipassana meditation. Naming a thought helps you see it without getting caught.", "Observe your thoughts"],
+            ["The quick body scan", "Move your attention from your forehead down to your feet. Wherever you feel tension, breathe out and soften.", "The body scan is at the heart of MBSR, the program Jon Kabat-Zinn created in 1979. It teaches you to spot tension early.", "Spot tension early"],
+            ["The farthest sound", "Close your eyes and listen for the farthest sound you can hear. Then the closest one, then the silence in between.", "Listening without choosing widens your attention. Sounds come and go on their own, just like thoughts.", "Widen your attention"],
+            ["Your quiet place", "Picture a place where you feel at peace. Add one detail with each breath: a color, a sound or a scent.", "Mental imagery partly activates the same brain areas as real perception. The more precise the details, the more vivid the scene.", "Build an inner refuge"],
+            ["Three pauses a day", "Do your practice as usual. Add three pauses of three breaths: on waking, at noon and in the evening.", "The MBSR program adds informal practices to the sessions. They carry mindfulness into everyday life.", "Practice in daily life"],
+            ["Calm in motion", "Walk slowly, outdoors or at home. Feel each foot land, then lift.", "Walking meditation, called kinhin in Zen, is practiced between periods of still meditation. It keeps attention awake in motion.", "Meditate while walking"],
+            ["Your anchor phrase", "Choose a short phrase, such as “I breathe, I am here.” Repeat it softly with each out-breath.", "Repeating a phrase keeps the chattering mind busy. This is the idea behind mantras, found in many traditions.", "Anchor your mind"]
           ]
         },
         "sommeil": {
           "nom": "Sleep", "aide": "Prepare for gentler nights",
-          "intro": ["Your evening ritual", "Do your practice in the evening, ideally before bed. Switch off screens a little earlier, then breathe slowly."],
-          "fin": ["What your evenings taught you", "Think back on the evenings of this challenge. Keep the step that helped you most and make it your ritual."],
+          "intro": ["Your evening ritual", "Do your practice in the evening, ideally before bed. Switch off screens a little earlier, then breathe slowly.", "A ritual repeated each evening becomes a signal for your body. Little by little, it links these steps with bedtime.", "Create a ritual"],
+          "fin": ["What your evenings taught you", "Think back on the evenings of this challenge. Keep the step that helped you most and make it your ritual.", "Keeping your favorite step makes what comes next easy. A simple ritual gets repeated more readily than a long one.", "Choose your ritual"],
           "cartes": [
-            ["The slowing breath", "Lie down or find a comfortable seat. Breathe in for four counts, out for six, and let your body grow heavy."],
-            ["Close the day", "Before bed, write down three things you finished today. Everything else can wait until tomorrow."],
-            ["Sinking into the bed", "Feel the weight of your body on the bed, from your heels to your head. Each out-breath lets you sink a little deeper."],
-            ["Release from head to toe", "Gently tense each area, then let go: your face, your shoulders and your hands. Carry on down to your feet."],
-            ["Count backward", "Count down from one hundred to zero, one breath per number. If you lose track, pick up wherever you like."],
-            ["The dark room", "Dim the lights and look into the darkness with your eyes open. Then close your eyes and let the dark come in."],
-            ["The sound of rain", "Play a gentle sound, like rain. Rest your attention on it until your thoughts drift away."],
-            ["Phone out of the bedroom", "Tonight, leave your phone in another room. Use that time for your practice and a few pages of a book."],
-            ["Thoughts on paper", "If thoughts keep spinning, write them on a sheet of paper by the bed. They will still be there tomorrow."],
-            ["A gentle wake-up", "When you wake up, stay in bed for three more breaths. Notice how you feel, without changing anything."]
+            ["The slowing breath", "Lie down or find a comfortable seat. Breathe in for four counts, out for six, and let your body grow heavy.", "Slow breathing with a longer out-breath helps the body shift into rest. It is the basis of many relaxation methods.", "Slow down at night"],
+            ["Close the day", "Before bed, write down three things you finished today. Everything else can wait until tomorrow.", "Evening thoughts often turn to what is left to do. Writing what you finished reminds you the day moved forward.", "Close your day"],
+            ["Sinking into the bed", "Feel the weight of your body on the bed, from your heels to your head. Each out-breath lets you sink a little deeper.", "Feeling heavy is the first exercise of autogenic training, a relaxation method published by Johannes Schultz in 1932.", "Release your body"],
+            ["Release from head to toe", "Gently tense each area, then let go: your face, your shoulders and your hands. Carry on down to your feet.", "This is Edmund Jacobson’s progressive relaxation, developed in the 1920s. Tensing first makes the release easier to feel.", "Feel the release"],
+            ["Count backward", "Count down from one hundred to zero, one breath per number. If you lose track, pick up wherever you like.", "Counting backward keeps the mind busy without exciting it. There is less room left for circling worries.", "Quiet your thoughts"],
+            ["The dark room", "Dim the lights and look into the darkness with your eyes open. Then close your eyes and let the dark come in.", "Darkness helps the body release melatonin, the hormone that prepares you for sleep.", "Prepare your night"],
+            ["The sound of rain", "Play a gentle sound, like rain. Rest your attention on it until your thoughts drift away.", "A soft, steady sound covers sudden noises. Your attention gets a calm place to rest.", "Rest your attention"],
+            ["Phone out of the bedroom", "Tonight, leave your phone in another room. Use that time for your practice and a few pages of a book.", "Screen light delays the release of melatonin. The content also keeps the mind alert.", "Protect your sleep"],
+            ["Thoughts on paper", "If thoughts keep spinning, write them on a sheet of paper by the bed. They will still be there tomorrow.", "A 2018 Baylor University study found that writing a to-do list before bed helped people fall asleep faster.", "Empty your mind"],
+            ["A gentle wake-up", "When you wake up, stay in bed for three more breaths. Notice how you feel, without changing anything.", "On waking, the brain stays a little foggy for a few minutes. This is called sleep inertia.", "Start the day gently"]
           ]
         },
         "gratitude": {
           "nom": "Gratitude", "aide": "Notice what is going well",
-          "intro": ["Your first thank-you", "Think of one simple thing that did you good today. Savor it for a few breaths."],
-          "fin": ["Read your thank-yous", "Read everything you noted during this challenge. Pick one moment and thank the person who was part of it."],
+          "intro": ["Your first thank-you", "Think of one simple thing that did you good today. Savor it for a few breaths.", "Savoring a good moment makes the positive feeling last longer. Researchers call this savoring.", "Savor the moment"],
+          "fin": ["Read your thank-yous", "Read everything you noted during this challenge. Pick one moment and thank the person who was part of it.", "Rereading your notes lets you relive each good moment. Sharing a thank-you also strengthens the bond with the other person.", "Share your gratitude"],
           "cartes": [
-            ["Three good things", "Write down three things that went well today. Even small ones count."],
-            ["A precise thank-you", "Instead of “thanks for my family,” note one exact moment. A laugh, a gesture or a sentence."],
-            ["Thank your body", "Thank one part of your body for what it does for you. Your feet, your breath or your hands."],
-            ["Savor for twenty seconds", "Think back to a good moment from today. Stay with it for twenty seconds, like a candy melting slowly."],
-            ["What we forget", "Give thanks for something easy to forget: hot water, light or a bed. Imagine your day without it for a moment."],
-            ["Someone behind the scenes", "Think of someone who helps without being noticed. Send them a kind thought as you breathe."],
-            ["Gratitude on hard days", "Find one useful thing in a difficult day. What it taught you counts too."],
-            ["A thank-you message", "Write a short thank-you message to someone. You can send it or keep it for yourself."],
-            ["A thank-you walk", "On a walk, give thanks for what you come across. A tree, a ray of sun or a smile."],
-            ["The thank-you jar", "Write today’s thank-yous on small slips of paper. Drop them in a jar and watch it fill up."]
+            ["Three good things", "Write down three things that went well today. Even small ones count.", "This is the “three good things” exercise that Martin Seligman’s team tested in 2005. It trains you to see what goes well.", "See what goes well"],
+            ["A precise thank-you", "Instead of “thanks for my family,” note one exact moment. A laugh, a gesture or a sentence.", "Robert Emmons, a leading gratitude researcher, advises depth over breadth. Details bring the moment back to life.", "Be specific"],
+            ["Thank your body", "Thank one part of your body for what it does for you. Your feet, your breath or your hands.", "We mostly notice the body when it bothers us. Thanking it turns attention to everything that works.", "Appreciate your body"],
+            ["Savor for twenty seconds", "Think back to a good moment from today. Stay with it for twenty seconds, like a candy melting slowly.", "The brain holds on to negative events more easily. This is the negativity bias, and savoring rebalances it.", "Savor the good"],
+            ["What we forget", "Give thanks for something easy to forget: hot water, light or a bed. Imagine your day without it for a moment.", "We quickly get used to what is always there, a process called hedonic adaptation. Imagining its absence brings it back into view.", "Notice the ordinary"],
+            ["Someone behind the scenes", "Think of someone who helps without being noticed. Send them a kind thought as you breathe.", "Sending a kind thought comes from metta, or loving-kindness meditation, practiced for centuries.", "Grow kindness"],
+            ["Gratitude on hard days", "Find one useful thing in a difficult day. What it taught you counts too.", "Looking for what a difficulty teaches you changes how you see it. Psychologists call this reframing.", "Reframe a difficulty"],
+            ["A thank-you message", "Write a short thank-you message to someone. You can send it or keep it for yourself.", "In Seligman’s 2005 study, the gratitude letter gave the strongest effect in the short term.", "Express gratitude"],
+            ["A thank-you walk", "On a walk, give thanks for what you come across. A tree, a ray of sun or a smile.", "A 2020 study in California tested weekly awe walks. The people who took them felt more positive emotions over the weeks.", "Find wonder outdoors"],
+            ["The thank-you jar", "Write today’s thank-yous on small slips of paper. Drop them in a jar and watch it fill up.", "A large 2016 review found that tracking progress helps people reach their goals. The jar makes your progress visible.", "See your progress"]
           ]
         },
         "concentration": {
           "nom": "Focus", "aide": "Train your attention",
-          "intro": ["Your starting point", "Rest your attention on your breath and count how often your mind wanders. This number is not a grade."],
-          "fin": ["Back to day one", "Repeat the day-one exercise and compare, without judging. Attention grows stronger like a muscle."],
+          "intro": ["Your starting point", "Rest your attention on your breath and count how often your mind wanders. This number is not a grade.", "A 2010 Harvard study measured it: the mind wanders almost half of the time. Noticing it is already training.", "Measure your attention"],
+          "fin": ["Back to day one", "Repeat the day-one exercise and compare, without judging. Attention grows stronger like a muscle.", "Repeating the same test makes progress measurable. Studies show that regular meditation improves attention.", "Measure your progress"],
           "cartes": [
-            ["The tip of the nose", "Feel the cool air coming in through your nose and the warm air going out. Stay with that small spot."],
-            ["One object", "Place an object in front of you and look at it, doing nothing else. Notice a new detail every minute."],
-            ["Count to five", "Count five breaths, then start over. If you go past five, your mind has wandered: start again at one."],
-            ["One thing at a time", "Choose a simple task, like washing a mug. Do the whole thing without doing anything else at the same time."],
-            ["The fading sound", "Listen to a sound that fades, like a gong or a bowl. Follow it all the way into silence."],
-            ["A resting gaze", "Rest your gaze on a fixed point, slightly below eye level. Breathe without letting it go."],
-            ["Note the distractions", "Each time your mind wanders, note in one word where it went: “work,” “noise” or “memory.”"],
-            ["Phone at a distance", "For one hour of work, leave your phone in another room. Notice the urge to go and check it."],
-            ["Listen to the end", "In a conversation, listen until the other person finishes speaking. Don’t prepare your answer while they talk."],
-            ["A pause between tasks", "Between two tasks, take three breaths before starting the next one. Your attention starts fresh."]
+            ["The tip of the nose", "Feel the cool air coming in through your nose and the warm air going out. Stay with that small spot.", "Feeling the air at the nostrils comes from anapanasati, the mindfulness of breathing taught by the Buddha.", "Refine your attention"],
+            ["One object", "Place an object in front of you and look at it, doing nothing else. Notice a new detail every minute.", "Gazing at one object is an old method, like trataka in yoga. Looking for a new detail keeps attention alive.", "Sustain your attention"],
+            ["Count to five", "Count five breaths, then start over. If you go past five, your mind has wandered: start again at one.", "A short count shows right away when the mind drifts. You learn to notice it sooner.", "Spot distraction"],
+            ["One thing at a time", "Choose a simple task, like washing a mug. Do the whole thing without doing anything else at the same time.", "Switching tasks has a cost. A 2001 study measured it: each switch loses time.", "Stay on one task"],
+            ["The fading sound", "Listen to a sound that fades, like a gong or a bowl. Follow it all the way into silence.", "Following a sound until silence asks for finer and finer attention. The mind has no time to wander.", "Listen with precision"],
+            ["A resting gaze", "Rest your gaze on a fixed point, slightly below eye level. Breathe without letting it go.", "In zazen, the gaze rests on the floor about one meter ahead. A still gaze helps the mind settle.", "Steady your gaze"],
+            ["Note the distractions", "Each time your mind wanders, note in one word where it went: “work,” “noise” or “memory.”", "Naming where the mind went reveals your favorite distractions. Knowing them helps you see them coming.", "Know your distractions"],
+            ["Phone at a distance", "For one hour of work, leave your phone in another room. Notice the urge to go and check it.", "According to a 2017 Texas study, a phone in view reduces available attention, even when it is off.", "Protect your attention"],
+            ["Listen to the end", "In a conversation, listen until the other person finishes speaking. Don’t prepare your answer while they talk.", "Preparing your answer splits your attention. Listening to the end trains full attention, turned toward the other person.", "Truly listen"],
+            ["A pause between tasks", "Between two tasks, take three breaths before starting the next one. Your attention starts fresh.", "Researcher Sophie Leroy calls it “attention residue”: part of the mind stays on the previous task. A pause helps you turn the page.", "Turn the page"]
           ]
         },
         "confiance": {
           "nom": "Confidence", "aide": "Grow your self-confidence",
-          "intro": ["Your reason to believe", "Write down one thing you have already achieved, even a small one. Breathe while keeping it in mind."],
-          "fin": ["Your list of proof", "Read everything you noted during the challenge. It is your best answer on days of doubt."],
+          "intro": ["Your reason to believe", "Write down one thing you have already achieved, even a small one. Breathe while keeping it in mind.", "For psychologist Albert Bandura, confidence grows first from successes you have lived. Even a small one counts.", "Recall your successes"],
+          "fin": ["Your list of proof", "Read everything you noted during the challenge. It is your best answer on days of doubt.", "Written facts hold up better against doubt than vague memories. You can reread them anytime.", "Lean on facts"],
           "cartes": [
-            ["Sit up tall", "Straighten your back and open your shoulders. Breathe calmly and feel the space you take up."],
-            ["One proof a day", "Tonight, note one thing you did today. A phone call, a “no” or a step forward."],
-            ["The kind voice", "Notice one criticism you make of yourself. Say it again the way someone who loves you would."],
-            ["Breathe before acting", "Before a moment that feels daunting, take three slow breaths. Plant your feet flat on the floor."],
-            ["Your strengths", "Write three strengths that someone close to you sees in you. Pick one and breathe with it."],
-            ["A little discomfort", "Do one small thing that takes you slightly outside your habits. Then notice how you feel."],
-            ["A proud moment", "Think back to a moment that made you proud. Relive it in detail: the place, the sounds and how you felt."],
-            ["Speak your mind", "Today, share your opinion once, simply and calmly. Notice that things go well, or nearly."],
-            ["Eyes in the mirror", "Look yourself in the eye for a few breaths. Say one kind sentence to yourself, even if it feels strange at first."],
-            ["Celebrate small steps", "Choose a way to celebrate your progress. A good cup of tea, a walk or a message to someone close."]
+            ["Sit up tall", "Straighten your back and open your shoulders. Breathe calmly and feel the space you take up.", "Several studies find that an upright posture gives a greater sense of confidence.", "Own your posture"],
+            ["One proof a day", "Tonight, note one thing you did today. A phone call, a “no” or a step forward.", "Writing one action a day makes your progress visible. A large 2016 review found that tracking progress helps people reach goals.", "See your progress"],
+            ["The kind voice", "Notice one criticism you make of yourself. Say it again the way someone who loves you would.", "Psychologist Kristin Neff studies self-compassion. Speaking to yourself kindly helps you bounce back after a mistake.", "Speak to yourself kindly"],
+            ["Breathe before acting", "Before a moment that feels daunting, take three slow breaths. Plant your feet flat on the floor.", "A few slow breaths calm a racing heart before an intense moment. Feet flat on the floor give you a stable base.", "Keep your calm"],
+            ["Your strengths", "Write three strengths that someone close to you sees in you. Pick one and breathe with it.", "Thinking about your strengths is called self-affirmation, studied since 1988. It helps you take criticism more calmly.", "Recognize your strengths"],
+            ["A little discomfort", "Do one small thing that takes you slightly outside your habits. Then notice how you feel.", "Facing a small discomfort shows you it is bearable. Confidence grows with each small step you take.", "Dare a small step"],
+            ["A proud moment", "Think back to a moment that made you proud. Relive it in detail: the place, the sounds and how you felt.", "Reliving a memory in detail brings back the feelings of that moment. You find some of that strength again.", "Find your strength again"],
+            ["Speak your mind", "Today, share your opinion once, simply and calmly. Notice that things go well, or nearly.", "Confidence often comes from acting, not before it. Each time you speak up calmly, the next time gets easier.", "Speak up calmly"],
+            ["Eyes in the mirror", "Look yourself in the eye for a few breaths. Say one kind sentence to yourself, even if it feels strange at first.", "Talking to yourself as “you” helps you step back, according to research by psychologist Ethan Kross.", "Look at yourself kindly"],
+            ["Celebrate small steps", "Choose a way to celebrate your progress. A good cup of tea, a walk or a message to someone close.", "For BJ Fogg, a Stanford researcher, celebrating a small win helps a behavior take root. Positive emotion wires in the habit.", "Celebrate progress"]
           ]
         },
         "energie": {
           "nom": "Energy", "aide": "Wake up your body and your drive",
-          "intro": ["Your energy level", "Rate your energy from 1 to 10, on waking and in the evening. Little by little, you will see what lifts it."],
-          "fin": ["Your energy boosters", "Read your notes from the challenge. Keep the two steps that gave you the most momentum."],
+          "intro": ["Your energy level", "Rate your energy from 1 to 10, on waking and in the evening. Little by little, you will see what lifts it.", "Rating your energy twice a day reveals what makes it change. What you measure, you notice more.", "Listen to your energy"],
+          "fin": ["Your energy boosters", "Read your notes from the challenge. Keep the two steps that gave you the most momentum.", "Keeping two steps makes what comes next simple and realistic. These are the ones you tested yourself.", "Keep your best steps"],
           "cartes": [
-            ["The energizing breath", "Breathe in through your nose for three counts, out for three. Keep your back nice and straight."],
-            ["Warm hands", "Rub your hands together, then place them on your face. Feel the warmth spread."],
-            ["A mindful stretch", "Stretch slowly with your arms toward the sky. Breathe in as you rise, breathe out as you let go."],
-            ["Daylight", "Step out into daylight for a few minutes, in the morning if you can. Breathe while looking at the sky."],
-            ["Tap your body", "Gently tap your arms, shoulders and legs with your fingertips. Your body wakes up."],
-            ["The still tree", "Stand with soft knees and imagine roots under your feet. Breathe calmly in this posture."],
-            ["A brisk walk", "Walk at a brisk pace and breathe in time with your steps. Two steps to breathe in, two to breathe out."],
-            ["A big glass of water", "Drink a big glass of water slowly, feeling every sip. Then take three deep breaths."],
-            ["A screen-free break", "Swap one screen break for a movement break. A few stretches wake you up more than a news feed."],
-            ["The inner smile", "Smile slightly, even for no reason. Feel that smile move down into your chest, then your belly."]
+            ["The energizing breath", "Breathe in through your nose for three counts, out for three. Keep your back nice and straight.", "The rhythm of your breath affects alertness. A brisker rhythm wakes you up. A slower one calms you down.", "Wake up your breath"],
+            ["Warm hands", "Rub your hands together, then place them on your face. Feel the warmth spread.", "Rubbing your hands comes from qigong self-massage. The warmth draws attention to body sensations.", "Awaken your senses"],
+            ["A mindful stretch", "Stretch slowly with your arms toward the sky. Breathe in as you rise, breathe out as you let go.", "Stretching on waking is a natural reflex that many animals share. It wakes the muscles up gently.", "Stretch your body"],
+            ["Daylight", "Step out into daylight for a few minutes, in the morning if you can. Breathe while looking at the sky.", "Morning light helps set your internal clock. It makes you more alert during the day.", "Set your body clock"],
+            ["Tap your body", "Gently tap your arms, shoulders and legs with your fingertips. Your body wakes up.", "Tapping is a waking-up gesture from qigong. It stimulates the skin and brings attention back to the body.", "Wake up your body"],
+            ["The still tree", "Stand with soft knees and imagine roots under your feet. Breathe calmly in this posture.", "This posture comes from qigong, where it is called zhan zhuang. Standing still asks for calm, steady energy.", "Find your stability"],
+            ["A brisk walk", "Walk at a brisk pace and breathe in time with your steps. Two steps to breathe in, two to breathe out.", "In a 1987 study by Robert Thayer, a ten-minute brisk walk gave more energy than a candy bar.", "Regain momentum"],
+            ["A big glass of water", "Drink a big glass of water slowly, feeling every sip. Then take three deep breaths.", "Several studies link even mild dehydration to lower energy and focus.", "Hydrate your body"],
+            ["A screen-free break", "Swap one screen break for a movement break. A few stretches wake you up more than a news feed.", "Moving for a few minutes breaks up stillness and restarts attention. A news feed keeps the body still.", "Choose your breaks"],
+            ["The inner smile", "Smile slightly, even for no reason. Feel that smile move down into your chest, then your belly.", "The inner smile is an old Taoist practice. According to several studies, smiling has a small effect on mood.", "Cultivate lightness"]
           ]
         }
       },
       "commun": [
-        ["5-4-3-2-1", "Name five things you can see, then four you can hear. Continue with three sensations, two smells and one taste."],
-        ["The mindful cup", "Drink something hot, slowly. Feel the warmth, the smell and the taste of each sip."],
-        ["Real silence", "Sit and do nothing, with no phone and no music. Just you and your breathing."],
-        ["The very slow walk", "Walk ten times slower than usual. Feel your heel, then your sole, then your toes."],
-        ["Hand on heart", "Place one hand on your chest and feel it rise. Breathe gently under your palm."],
-        ["Sky through the window", "Look at the sky through a window. Follow a cloud or the light, and let your thoughts drift by the same way."],
-        ["Three lines for you", "Write three lines about how you feel, without rereading. Then breathe calmly."],
-        ["The slow gesture", "Pick an everyday gesture, like brushing your teeth. Do it twice as slowly, with your full attention."]
+        ["5-4-3-2-1", "Name five things you can see, then four you can hear. Continue with three sensations, two smells and one taste.", "Going through the five senses brings attention back to the present. It is a widely used grounding exercise.", "Return to your senses"],
+        ["The mindful cup", "Drink something hot, slowly. Feel the warmth, the smell and the taste of each sip.", "Drinking mindfully draws on the Japanese tea ceremony. An ordinary gesture becomes a moment of presence.", "Savor a gesture"],
+        ["Real silence", "Sit and do nothing, with no phone and no music. Just you and your breathing.", "A 2014 study showed that fifteen minutes alone with your thoughts is hard for many people. It can be learned.", "Befriend silence"],
+        ["The very slow walk", "Walk ten times slower than usual. Feel your heel, then your sole, then your toes.", "Slowing down to the extreme reveals sensations you never notice. Thich Nhat Hanh taught this kind of walk.", "Slow your steps"],
+        ["Hand on heart", "Place one hand on your chest and feel it rise. Breathe gently under your palm.", "Kristin Neff includes this gesture in self-compassion exercises. Gentle touch helps the body feel safe.", "Soothe through touch"],
+        ["Sky through the window", "Look at the sky through a window. Follow a cloud or the light, and let your thoughts drift by the same way.", "Looking into the distance rests eyes used to close screens. Following a cloud trains you to let thoughts pass.", "Let things pass"],
+        ["Three lines for you", "Write three lines about how you feel, without rereading. Then breathe calmly.", "Psychologist James Pennebaker has studied expressive writing since 1986. Putting feelings into words helps you see more clearly.", "Put it into words"],
+        ["The slow gesture", "Pick an everyday gesture, like brushing your teeth. Do it twice as slowly, with your full attention.", "According to psychologist Wendy Wood, about 43% of daily actions are habits. Slowing a routine gesture brings attention back into it.", "Leave autopilot"]
       ],
       "outils": {
-        "respiration": ["The breathing circle", "Open the site’s breathing exercise. Follow the circle as it grows and shrinks, at your own pace."],
-        "sphere": ["The breathing sphere", "Open the breathing sphere. Breathe in as it grows, breathe out as it empties."],
-        "minuteur": ["Silence until the gong", "The timer is set to today’s time. Close your eyes and stay with your breath until the gong."],
-        "sons": ["A soothing soundscape", "Open the relaxing sounds and pick one or two. Listen with your eyes closed."],
-        "bodyscan": ["The guided body scan", "Start the site’s guided body scan. Let the voice guide you through each part of your body."],
-        "jacobson": ["Release your muscles", "Follow the site’s progressive muscle relaxation. Tense, then release, one area after another."],
-        "humeur": ["Your inner weather", "Do a mood check in on the site. Pick your sky, then follow the short program it suggests."]
+        "respiration": ["The breathing circle", "Open the site’s breathing exercise. Follow the circle as it grows and shrinks, at your own pace.", "A visual guide sets your breathing without counting. At about six breaths a minute, the heart rhythm becomes more regular.", "Pace your breathing"],
+        "sphere": ["The breathing sphere", "Open the breathing sphere. Breathe in as it grows, breathe out as it empties.", "A visual guide frees your mind from counting. You follow the movement and your breath finds its rhythm.", "Follow a rhythm"],
+        "minuteur": ["Silence until the gong", "The timer is set to today’s time. Close your eyes and stay with your breath until the gong.", "A timer removes the worry about time. Your attention can stay with the breath until the end.", "Hold your session"],
+        "sons": ["A soothing soundscape", "Open the relaxing sounds and pick one or two. Listen with your eyes closed.", "Several studies find nature sounds restful. They also cover distracting noise.", "Create your soundscape"],
+        "bodyscan": ["The guided body scan", "Start the site’s guided body scan. Let the voice guide you through each part of your body.", "The body scan comes from Jon Kabat-Zinn’s MBSR program. A guiding voice helps you skip no area.", "Listen to your body"],
+        "jacobson": ["Release your muscles", "Follow the site’s progressive muscle relaxation. Tense, then release, one area after another.", "Alternating tension and release, area by area, creates a clear contrast. It teaches you to recognize relaxation.", "Release tension"],
+        "humeur": ["Your inner weather", "Do a mood check in on the site. Pick your sky, then follow the short program it suggests.", "A 2007 UCLA study found that naming an emotion helps calm it. Researchers call this affect labeling.", "Name your emotions"]
       }
     }
   },
@@ -224,7 +277,7 @@
       "toc": "Definition",
       "def": "A **30 day challenge** means taking one small step every day for a month. Here, each day has its own card with a short, concrete practice.",
       "p": [
-        "Thirty days leave room to try, miss a day and pick up again. To ease in, you can also choose 7 or 14 days.",
+        "Thirty days leave room to try, miss a day and pick up again. To ease in, you can also choose 7, 14 or 21 days. Brand new to meditation? A [meditation plan for beginners](/en/tools/meditation-program.html) builds seven days of guided sessions around your intention.",
         "Your challenge is built from your three choices. The same choices always give the same challenge, so you can redo it or share it."
       ]
     },
@@ -234,10 +287,10 @@
       "toc": "How it works",
       "howto": true,
       "steps": [
-        ["Choose the length", "7, 14 or 30 days. One week to try it, one month to make it stick."],
+        ["Choose the length", "7, 14, 21 or 30 days. One week to try it, one month to make it stick."],
         ["Choose a theme", "Six themes, from calm to energy. Each one has its own bank of small daily steps."],
         ["Set your daily time", "From 3 to 15 minutes a day. The first days are a little shorter, so you can start gently."],
-        ["Tick each day", "Your streak grows day by day. Your grid stays in this browser, no account needed."]
+        ["Tick each day", "Your streak grows day by day. Your grid stays in this browser, no account needed."], ["Review each week", "Each card explains why the step works and what it trains. A weekly review gathers your skills and notes."]
       ],
       "p2": [
         "You can also add a daily reminder to your calendar. The file is created right here on your device, and you open it in one tap."
@@ -264,7 +317,7 @@
       "h2": "A gentle progression in three stages",
       "toc": "Progression",
       "p": [
-        "Your challenge moves through three phases. The start helps you discover, the middle goes deeper and the end anchors the habit in your life."
+        "Your challenge moves through three phases. The start helps you discover, the middle goes deeper and the end anchors the habit in your life.", "Each card explains in one sentence why the step works. It also names the skill you are training, so you can feel what you are learning."
       ],
       "ul": [
         "**Discover**: simple steps, a little shorter than your chosen time.",
@@ -285,6 +338,7 @@
         "Here, your streak counts days in a row, but your grid keeps every day you did. One missed day never erases anything."
       ],
       "p2": [
+        "To build one specific habit in three weeks, try the [21 day challenge](/en/tools/21-day-challenge.html), with a review each week.",
         "Want it to last? Read how to make a [daily meditation](/en/blog/daily-meditation-habit.html) habit stick. New to all this? This [meditation for beginners](/en/meditations/meditation-for-beginners.html) walks you through it step by step."
       ]
     },
@@ -325,7 +379,8 @@
     "/en/blog/meditation-practice.html",
     "/en/tools/meditation-timer-online.html",
     "/en/tools/mood-check-in.html",
-    "/en/gratitude-journal.html"
+    "/en/gratitude-journal.html",
+    "/en/tools/21-day-challenge.html"
   ],
   "faq": [
     ["How does a 30 day challenge work?", "You take one small step every day for 30 days. Here, each day has its own card and you tick your grid as you go."],

@@ -1,65 +1,41 @@
-/* Symboles spirituels (09-12-2026) — MeditaDream.
-   Six questions sur ce que tu ressens (moteur parcours.js, mode « profil ») → ton symbole parmi 12, dessiné au trait doré.
+/* Symboles spirituels (09-12-2026, revu le 11-12) — MeditaDream.
+   Douze questions (moteur parcours.js, mode « profil ») → ton symbole parmi 12, peint comme dans l'app.
    - MDO_PC.resultat : somme des points ; à égalité, l'image choisie (question « image »), puis la forme, puis le besoin
      (le moteur départagerait par l'ordre de la liste, toujours au profit du lotus).
-   - MDO_PC.apres : le dessin se trace sous tes yeux, Recommencer / Partager remontent sous la fiche, deux symboles proches.
-   - MDO_PC.etape : derrière les questions, en filigrane, le symbole qui prend forme avec tes réponses.
-   - Accueil : la ronde des 12 symboles ; au centre, chacun se dessine à son tour (seulement quand on le voit).
-   - Bibliothèque de l'article : chaque dessin se trace quand il arrive à l'écran.
-   « Réduire les animations » : tous les dessins sont immobiles et complets. Données : MDO.D.symboles {ordre, titres}. */
+   - MDO_PC.etape : les options « image » et « forme » montrent leur symbole peint, « couleur » une perle de sa couleur ;
+     derrière les questions, en filigrane, le symbole qui se dessine avec tes réponses.
+   - MDO_PC.apres : ton symbole apparaît (anneau d'or tracé, reflet de lumière, halo qui tourne), Recommencer / Partager
+     remontent sous la fiche, deux symboles proches (et une phrase quand le deuxième est tout près du premier).
+   - Accueil : la ronde des 12 symboles ; au centre, chacun apparaît à son tour (seulement quand on le voit).
+   - Bibliothèque de l'article : chaque image s'éclaire quand elle arrive à l'écran.
+   « Réduire les animations » : tout reste immobile et visible. Données : MDO.D.symboles {ordre, titres, images, alts,
+   proche, seuil, perles}. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
-  var D = M.D.symboles || {}, ORDRE = D.ordre || [], TIT = D.titres || {};
+  var D = M.D.symboles || {}, ORDRE = D.ordre || [], TIT = D.titres || {}, IMG = D.images || {}, ALT = D.alts || {};
+  var PROCHE = D.proche || {}, SEUIL = +D.seuil || 0.9, PERLES = D.perles || [];
   var reduit = !!M.reduit || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var NS = 'http://www.w3.org/2000/svg', IO = 'IntersectionObserver' in window;
+  var IO = 'IntersectionObserver' in window;
   var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var chaque = function (xs, f) { Array.prototype.forEach.call(xs, f); };
 
-  // ───── dessin au trait ─────
-  function statique(svg, cle) {   // l'image complète, immobile
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#sy-s-' + cle); svg.appendChild(u);
-    svg.setAttribute('data-sy', cle);
+  // ───── images peintes : <nom>.webp (220 px) et <nom>-96.webp ─────
+  function src(k, petit) { return IMG[k] ? IMG[k] + (petit ? '-96' : '') + '.webp' : ''; }
+  function jeu(k) { return IMG[k] + '-96.webp 96w, ' + IMG[k] + '.webp 220w'; }
+  function pose(img, k) {   // change le symbole d'une image (taille d'affichage « sizes » inchangée)
+    if (!IMG[k]) return;
+    img.srcset = jeu(k); img.src = src(k);
+    img.alt = ALT[k] || ''; if (img.getAttribute('title') !== null) img.title = TIT[k] || '';
+    img.setAttribute('data-sy', k);
   }
-  function prepare(svg, cle) {   // copie les tracés du symbole dans l'image, invisibles, prêts à se dessiner
-    var s = document.getElementById('sy-s-' + cle); if (!s) return null;
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    chaque(s.childNodes, function (n) { svg.appendChild(n.cloneNode(true)); });
-    svg.setAttribute('data-sy', cle);
-    var x = { traits: [], points: [], total: 0 };
-    chaque(svg.querySelectorAll('path'), function (p) {
-      p.style.transition = 'none';
-      if (p.getAttribute('stroke') === 'none') { p.style.opacity = '0'; x.points.push(p); return; }
-      var L = 0; try { L = p.getTotalLength(); } catch (e) {}
-      if (!(L > 0)) return;
-      p.style.strokeDasharray = L.toFixed(2) + 'px ' + (L + 8).toFixed(2) + 'px';
-      p.style.strokeDashoffset = (L + 4).toFixed(2) + 'px';
-      x.traits.push({ p: p, L: L }); x.total += L;
-    });
-    if (!x.total) x.total = 1;
-    return x;
+  function relance(el, cls) {   // rejoue une animation CSS
+    el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls);
   }
-  function trace(x, T, fini) {   // les traits l'un après l'autre (chacun selon sa longueur), puis les points
-    var acc = 0;
-    x.traits.forEach(function (t) {
-      var debut = acc / x.total * T * 0.8, duree = Math.max(0.3, t.L / x.total * T * 1.3);
-      acc += t.L;
-      t.p.style.transition = 'stroke-dashoffset ' + duree.toFixed(2) + 's cubic-bezier(.42,.05,.3,1) ' + debut.toFixed(2) + 's';
-      t.p.style.strokeDashoffset = '0px';
-    });
-    x.points.forEach(function (p, n) {
-      p.style.transition = 'opacity .6s ease ' + (T * 0.78 + n * 0.05).toFixed(2) + 's';
-      p.style.opacity = '1';
-    });
-    if (fini) setTimeout(fini, (T + 0.6) * 1000);
-  }
-  function dessine(svg, cle, T, fini) {
-    if (reduit) { statique(svg, cle); if (fini) fini(); return; }
-    var x = prepare(svg, cle);
-    if (!x) { statique(svg, cle); return; }
-    svg.getBoundingClientRect();   // l'état « invisible » est posé avant le départ
-    requestAnimationFrame(function () { requestAnimationFrame(function () { trace(x, T, fini); }); });
+  function eclat(span, img) {   // reflet de lumière qui traverse le symbole (masque = l'image elle-même)
+    if (reduit || !span || !img) return;
+    span.style.setProperty('--m', 'url("' + String(img.currentSrc || img.src).replace(/"/g, '%22') + '")');
+    relance(span, 'go');
   }
 
   // ───── calcul : points des réponses ; à égalité, l'image, puis la forme, puis le besoin ─────
@@ -82,20 +58,52 @@
     return { cle: ks[0], ks: ks, pts: pts, total: total };
   }
 
+  // ───── options illustrées : symbole peint (image, forme) ou perle de couleur (couleur) ─────
+  function principal(o) { var p = (o && o.p) || {}, h = null; for (var k in p) if (h === null || +p[k] > +p[h]) h = k; return h; }
+  function fonce(hex) {   // teinte de l'ombre de la perle
+    var n = parseInt(String(hex).slice(1), 16); if (isNaN(n)) return '#000';
+    var f = function (x) { return ('0' + Math.round(x * 0.45).toString(16)).slice(-2); };
+    return '#' + f((n >> 16) & 255) + f((n >> 8) & 255) + f(n & 255);
+  }
+  function icones(q) {
+    if (!q || (q.id !== 'image' && q.id !== 'forme' && q.id !== 'couleur')) return;
+    var opts = document.querySelector('.sy .ot-pc-opts'); if (!opts) return;
+    chaque(opts.querySelectorAll('label'), function (lab, j) {
+      if (lab.querySelector('.sy-oi')) return;
+      var o = q.options[j], h = '';
+      if (q.id === 'couleur') {
+        var c = PERLES[j];
+        if (c === 'encre') h = '<i class="sy-perle encre"></i>';
+        else if (c) h = '<i class="sy-perle" style="--c:' + E(c) + ';--d:' + E(fonce(c)) + '"></i>';
+      } else {
+        var k = principal(o);
+        if (k && IMG[k]) h = '<img src="' + E(src(k, true)) + '" width="40" height="40" alt="" decoding="async">';
+      }
+      if (!h) return;
+      var s = document.createElement('span'); s.className = 'sy-oi'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = h;
+      var rond = lab.querySelector('.ot-pc-c');
+      lab.insertBefore(s, rond ? rond.nextSibling : lab.firstChild);
+    });
+  }
+
   // ───── en filigrane derrière les questions : le symbole qui prend forme ─────
-  var fili = null, filiCle = null;
+  var fili = null, filiCle = null, filiT = 0;
   function filigrane(i, R, QQ) {
     if (!fili) {
       var ecran = document.querySelector('.sy [data-ecran=q]'); if (!ecran) return;
-      fili = document.createElementNS(NS, 'svg');
-      fili.setAttribute('viewBox', '0 0 100 100'); fili.setAttribute('class', 'sy-i sy-fili vide');
-      fili.setAttribute('aria-hidden', 'true'); fili.setAttribute('focusable', 'false');
-      ecran.appendChild(fili);
+      fili = document.createElement('img');
+      fili.className = 'sy-fili vide'; fili.alt = ''; fili.width = 220; fili.height = 220;
+      fili.setAttribute('aria-hidden', 'true'); fili.setAttribute('decoding', 'async'); fili.setAttribute('sizes', '230px');
+      ecran.insertBefore(fili, ecran.firstChild);
     }
     var x = i > 0 ? calcul(R.slice(0, i), QQ.slice(0, i)) : null;
+    clearTimeout(filiT);
     if (!x) { fili.classList.add('vide'); filiCle = null; return; }
-    fili.classList.remove('vide');
-    if (x.cle !== filiCle) { filiCle = x.cle; dessine(fili, x.cle, 1.6); }
+    if (x.cle === filiCle) { fili.classList.remove('vide'); return; }
+    var cle = x.cle, deja = !!filiCle; filiCle = cle;
+    if (reduit || !deja) { pose(fili, cle); fili.classList.remove('vide'); return; }
+    fili.classList.add('vide');   // l'ancien s'efface, le nouveau apparaît
+    filiT = setTimeout(function () { if (filiCle === cle) { pose(fili, cle); fili.classList.remove('vide'); } }, 420);
   }
 
   window.MDO_PC = {
@@ -103,74 +111,99 @@
       var x = calcul(R, QQ); if (!x) return null;
       var prof = cfg.profils || {}, nom = function (k) { return (prof[k] || {}).nom || k; };
       return {
-        cle: x.cle, resultat: nom(x.cle), score: x.pts[x.cle], max: x.total, points: x.pts,
+        cle: x.cle, resultat: nom(x.cle), score: x.pts[x.cle], max: x.total, points: x.pts, ordre: x.ks,   // ordre : classement complet (conditions « rang: »)
         classement: x.ks.slice(0, 3).filter(function (k, n) { return n === 0 || x.pts[k] > 0; })
           .map(function (k) { return { cle: k, nom: nom(k), pc: Math.round(x.pts[k] / x.total * 100) }; })
       };
     },
-    etape: function (i, R, QQ) { filigrane(i, R, QQ); },
+    etape: function (i, R, QQ) { icones(QQ[i]); filigrane(i, R, QQ); },
     apres: function (el, r) {
       var fiche = el.querySelector('.sy-r'); if (!fiche) return;
       var fin = el.querySelector('.ot-pc-fin'), dl = fiche.querySelector('.sy-fiche');
       if (fin && dl) dl.parentNode.insertBefore(fin, dl.nextSibling);
+      // proches : les 2ᵉ et 3ᵉ du classement ; une phrase quand le 2ᵉ a au moins « seuil » des points du 1er
       var pr = fiche.querySelector('[data-proches]'), ul = pr && pr.querySelector('ul');
-      var autres = (r.classement || []).slice(1);
+      var autres = (r.classement || []).slice(1), pts = r.points || {}, k2 = (r.ordre || [])[1];
       if (ul && autres.length) {
         ul.innerHTML = autres.map(function (c) {
-          return '<li><a href="#sy-' + E(c.cle) + '"><svg class="sy-i" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#sy-s-'
-            + E(c.cle) + '"/></svg><span>' + E(TIT[c.cle] || c.nom) + '</span></a></li>';
+          return '<li><a href="#sy-' + E(c.cle) + '"><img src="' + E(src(c.cle, true)) + '" width="36" height="36" alt="" decoding="async">'
+            + '<span>' + E(TIT[c.cle] || c.nom) + '</span></a></li>';
         }).join('');
+        if (k2 && PROCHE[k2] && pts[r.cle] > 0 && pts[k2] >= SEUIL * pts[r.cle]) {
+          var p = document.createElement('p'); p.className = 'ot-r-p sy-proche-p'; p.textContent = PROCHE[k2];
+          ul.parentNode.insertBefore(p, ul);
+        }
         pr.hidden = false;
       }
-      if (fili) { fili.classList.add('vide'); filiCle = null; }
-      var img = fiche.querySelector('.sy-grand');
-      if (img) requestAnimationFrame(function () { dessine(img, r.cle, 3.4); });   // l'écran du résultat est alors visible
+      if (fili) { clearTimeout(filiT); fili.classList.add('vide'); filiCle = null; }
+      // ton symbole apparaît : l'image se pose, l'anneau d'or se trace, un reflet la traverse, puis elle flotte
+      var boite = fiche.querySelector('.sy-r-img'), img = boite && boite.querySelector('img.sy-grand');
+      if (!img || reduit) return;
+      var an = boite.querySelector('.sy-anneau'), pos = boite.querySelector('.sy-pose');
+      relance(img, 'entre');
+      if (an) relance(an, 'trace');
+      if (pos) {
+        pos.classList.add('vit');
+        var ec = document.createElement('span'); ec.className = 'sy-eclat'; ec.setAttribute('aria-hidden', 'true'); pos.appendChild(ec);
+        setTimeout(function () { eclat(ec, img); }, 650);
+      }
     }
   };
 
-  // ───── accueil : la ronde des 12 ; au centre, chacun se dessine à son tour ─────
+  // ───── accueil : la ronde des 12 ; au centre, chacun apparaît à son tour ─────
   function accueil() {
     var scene = document.querySelector('.sy-scene'), coeur = scene && scene.querySelector('.sy-coeur');
-    if (!coeur || reduit || !ORDRE.length) return;
-    var lis = scene.querySelectorAll('.sy-ronde li'), n = 0, vu = !IO, tourne = false, minuterie = 0;
+    var a = coeur && coeur.querySelector('img');
+    if (!a || reduit || !ORDRE.length) return;
+    var b = a.cloneNode(false);
+    b.removeAttribute('fetchpriority'); b.classList.add('cache'); b.setAttribute('loading', 'lazy');
+    coeur.insertBefore(b, a.nextSibling);
+    var anneau = coeur.querySelector('.sy-anneau'), ec = coeur.querySelector('.sy-eclat');
+    var lis = scene.querySelectorAll('.sy-ronde li'), vis = a, cache = b, n = 0, vu = !IO, tourne = false, minuterie = 0;
     var allume = function (k) { chaque(lis, function (li, j) { li.classList.toggle('on', j === k); }); };
     var actif = function () { return vu && !document.hidden && !!scene.offsetParent; };
-    function cycle(attente) {   // le symbole reste « attente » ms, s'efface, et le suivant se dessine
-      clearTimeout(minuterie);
-      minuterie = setTimeout(function () {
+    function suivant() {
+      var m = (n + 1) % ORDRE.length, cle = ORDRE[m], fait = false;
+      var pre = new Image(); pre.sizes = a.getAttribute('sizes') || '170px'; pre.srcset = jeu(cle); pre.src = src(cle);
+      var go = function () {
+        if (fait) return; fait = true;
         if (!actif()) { tourne = false; return; }
-        coeur.style.transition = 'opacity .7s ease'; coeur.style.opacity = '0';
-        minuterie = setTimeout(function () {
-          n = (n + 1) % ORDRE.length; allume(n);
-          coeur.style.transition = 'none'; coeur.style.opacity = '1';
-          dessine(coeur, ORDRE[n], 2.6);
-          cycle(5600);
-        }, 760);
-      }, attente);
+        n = m; allume(n);
+        pose(cache, cle); cache.classList.remove('cache'); vis.classList.add('cache');
+        var t = vis; vis = cache; cache = t;
+        if (anneau) relance(anneau, 'trace');
+        setTimeout(function () { eclat(ec, vis); }, 500);
+        cycle(5600);
+      };
+      if (pre.decode) pre.decode().then(go, go); else { pre.onload = go; pre.onerror = go; }
+      setTimeout(go, 4000);   // réseau lent : on n'attend pas plus
     }
-    function relance() { if (!tourne && actif()) { tourne = true; cycle(2600); } }
+    function cycle(attente) {
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () { if (!actif()) { tourne = false; return; } suivant(); }, attente);
+    }
+    function relancer() { if (!tourne && actif()) { tourne = true; cycle(3200); } }
     allume(0);
-    if (IO) new IntersectionObserver(function (es) { vu = es[0].isIntersecting; relance(); }, { threshold: 0.35 }).observe(scene);
-    document.addEventListener('visibilitychange', relance);
-    relance();
+    if (IO) new IntersectionObserver(function (es) { vu = es[0].isIntersecting; relancer(); }, { threshold: 0.35 }).observe(scene);
+    document.addEventListener('visibilitychange', relancer);
+    relancer();
   }
 
-  // ───── bibliothèque : chaque dessin se trace quand il arrive à l'écran ─────
+  // ───── bibliothèque : chaque image s'éclaire quand elle arrive à l'écran ─────
   function bibliotheque() {
-    var imgs = document.querySelectorAll('.sy-bib svg[data-sy]');
-    if (!imgs.length || reduit || !IO) return;
+    var vs = document.querySelectorAll('.sy-bib .sy-vign');
+    if (!vs.length || reduit || !IO) return;
     var obs = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (!e.isIntersecting || !e.target._sy) return;
+        if (!e.isIntersecting) return;
         obs.unobserve(e.target);
-        trace(e.target._sy, 2.2); e.target._sy = null;
+        e.target.classList.remove('attend'); e.target.classList.add('vu');
       });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.35 });
-    chaque(imgs, function (svg) {
-      var b = svg.getBoundingClientRect();
-      if (b.top < window.innerHeight && b.bottom > 0) return;   // déjà à l'écran : il reste tel quel
-      svg._sy = prepare(svg, svg.getAttribute('data-sy'));
-      if (svg._sy) obs.observe(svg);
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.3 });
+    chaque(vs, function (v) {
+      var b = v.getBoundingClientRect();
+      if (b.top < window.innerHeight && b.bottom > 0) return;   // déjà à l'écran : elle reste telle quelle
+      v.classList.add('attend'); obs.observe(v);
     });
   }
 

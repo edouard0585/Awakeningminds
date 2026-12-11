@@ -1,172 +1,337 @@
 # -*- coding: utf-8 -*-
-"""Test sommeil (11-12-2026) : dix questions sur les habitudes autour de la nuit (horaires, écrans, caféine, rituel, chambre…),
-chaque réponse vaut de 0 à 3 points, quatre profils nommés avec douceur. Le résultat dessine une « carte du sommeil » : une lune
-par habitude (nouvelle lune → pleine lune), trois points forts et trois pistes, puis des outils du site et des séances de l'app.
+"""Test sommeil (11-12-2026, refait le même jour : 10 → 20 questions). Vingt questions sur la nuit et ce qui la prépare,
+chaque réponse vaut de 0 à 3 points, quatre profils nommés avec douceur. Quatre « temps » (axes) situent l'endroit où la nuit
+coince : s'endormir, dormir d'une traite, rythme et réveil, journée et soirée.
+Le bilan : une lune-jauge peinte qui s'éclaire selon le score, le frein principal (l'axe le plus bas) et ses causes, les
+quatre barres des axes, la carte du sommeil (une lune peinte par habitude, rangées par axe), trois points forts, trois
+conseils choisis selon les réponses, le premier pas du soir, une note (plus appuyée si les nuits sont très difficiles),
+« Ce que tu as appris », trois outils du site et des séances de l'app.
 NON MÉDICAL : questions écrites pour le site (aucune échelle clinique reprise), rien n'est envoyé, seul le dernier résultat
-reste dans le navigateur. Moteur : assets/outils/parcours.js (mode « score ») ; carte, forts et pistes, icône de chaque
-question : assets/outils/sommeil.js (MDO_PC). Textes : _tools/outils/sommeil_<langue>.json (clé « outil »)."""
+reste dans le navigateur. Moteur : assets/outils/parcours.js (mode « score », bilan sur mesure data-si) ; calcul, jauge,
+carte, forts et ordre des conseils : assets/outils/sommeil.js (MDO_PC). Textes : _tools/outils/sommeil_<langue>.json.
+Images peintes (tirées des illustrations de l'app) : assets/outils/sommeil/ (1x et 2x), refaites par
+~/Documents/outils-meditadream-0812/travail/quiz-sommeil/images.py.
+Classement envoyé par sommeil.js (r.ordre) : les 4 axes du plus faible au plus fort (rang 1 = le frein), puis les
+habitudes à travailler (réponse ≤ 2), de la plus basse à la moins basse → rang 5 = le premier pas, rangs 5 à 7 = les
+trois conseils. Un ancien passage à 10 questions (max 30) garde son profil : le total est ramené au barème de 60."""
 import re
 
 JS = ['commun', 'sommeil', 'parcours']
 # Habitudes dans l'ordre du quiz ; dans chaque question, les quatre réponses vont de la plus favorable (3) à la moins (0)
-QUESTIONS = ['horaires', 'duree', 'ecrans', 'cafeine', 'rituel', 'chambre', 'pensees', 'siestes', 'lumiere', 'mouvement']
-# Profils : (score maximal, clé)
-PALIERS = [(11, 'chouchouter'), (19, 'consolider'), (25, 'bonnes'), (30, 'belles')]
-# Séances de l'app conseillées à chaque profil (catalogue ~/Documents/outils-meditadream-0812/catalogue.txt)
-SEANCES = {'chouchouter': ['corpsc03', 'appren01', 'corps05', '4minut05'], 'consolider': ['reves02', 'corps01', 'tradi10', 'corpsc03'],
-           'bonnes': ['reves02', 'visual07', 'tradi10', 'corpsc03'], 'belles': ['visual04', 'visual07', 'reves02', 'tradi10']}
-# Outils du site proposés dans le résultat (adresse du plan tant que la page n'est pas construite) et leur couleur
-OUTILS = ['bodyscan', 'sons', 'calcsommeil']
+QUESTIONS = ['horaires', 'duree', 'endormir', 'reveils', 'matin_tot', 'forme', 'lumiere', 'mouvement', 'siestes', 'cafeine',
+             'repas', 'lumiere_soir', 'ecrans', 'rituel', 'tension', 'pensees', 'horloge', 'chambre', 'bruit', 'chaleur']
+# Les quatre temps de la nuit (ordre des barres et de la carte) et leurs habitudes
+AXES = {'endormissement': ['endormir', 'rituel', 'tension', 'pensees', 'horloge'],
+        'continuite': ['reveils', 'matin_tot', 'chambre', 'bruit', 'chaleur'],
+        'rythme': ['horaires', 'duree', 'forme', 'lumiere', 'siestes'],
+        'jour': ['mouvement', 'cafeine', 'repas', 'lumiere_soir', 'ecrans']}
+AXE = {h: a for a, hs in AXES.items() for h in hs}
+# À réponse égale, les conseils les plus faciles à suivre passent devant (les ressentis de la nuit en dernier)
+PRIORITE = ['horaires', 'ecrans', 'cafeine', 'pensees', 'lumiere', 'rituel', 'horloge', 'chambre', 'lumiere_soir', 'duree',
+            'tension', 'repas', 'bruit', 'chaleur', 'siestes', 'mouvement', 'endormir', 'reveils', 'matin_tot', 'forme']
+# Profils : (score maximal sur 60, clé)
+PALIERS = [(22, 'chouchouter'), (38, 'consolider'), (50, 'bonnes'), (60, 'belles')]
+# Nuits très difficiles (une réponse au plus bas sur un ressenti de la nuit) : note plus appuyée, invitation à consulter
+DIFFICILE = 'v:endormir=0 | v:reveils=0 | v:matin_tot=0 | v:forme=0'
+# Séances de l'app, dans l'ordre de priorité, avec leur condition (vide : toujours) ; les 4 premières restantes s'affichent
+SEANCES = [('corpsc03', ''), ('appren05', 'v:pensees<=1 | v:horloge<=1'), ('4minut05', 'v:tension<=1'),
+           ('tradi10', 'rang:endormissement=1'), ('corps01', 'rang:continuite=1 | v:reveils<=1'),
+           ('visual04', 'v:bruit<=1 | rang:continuite<=2'), ('visual07', 'rang:rythme<=2'), ('appren01', 'rang:jour<=2'),
+           ('corps05', 'rang:jour=1 | v:chaleur<=1'), ('reves02', '')]
+# Outils du site : un par axe (s'endormir : Jacobson si le corps est tendu, sinon la sphère) ; les 3 axes les plus bas
+OUTILS = [('jacobson', 'endormissement', 'v:tension<=1'), ('sphere', 'endormissement', '!v:tension<=1'),
+          ('sons', 'continuite', ''), ('calcsommeil', 'rythme', ''), ('bodyscan', 'jour', '')]
 PLAN = {'bodyscan': {'fr': '/fr/outils/body-scan-guide.html', 'en': '/en/tools/guided-body-scan.html', 'es': '/es/herramientas/body-scan-guiado.html'},
         'sons': {'fr': '/fr/outils/bruit-blanc-sons-relaxants.html', 'en': '/en/tools/white-noise-nature-sounds.html',
                  'es': '/es/herramientas/ruido-blanco-sonidos-relajantes.html'},
         'calcsommeil': {'fr': '/fr/outils/calculateur-de-sommeil.html', 'en': '/en/tools/sleep-calculator.html',
-                        'es': '/es/herramientas/calculadora-de-sueno.html'}}
-ACC = {'bodyscan': '160,140,255', 'sons': '110,200,230', 'calcsommeil': '142,167,255'}
-# Phase de lune de chaque valeur (part éclairée)
-PHASES = [0, .3, .7, 1]
-# Icône au trait de chaque habitude (viewBox 32)
-ICO = {
-    'horaires': '<circle cx="16" cy="16" r="11"/><path d="M16 9.5V16l4.2 2.6"/>',
-    'duree': '<path d="M9 4.5h14M9 27.5h14M10.5 4.5c0 6.2 5.5 7.4 5.5 11.5s-5.5 5.3-5.5 11.5M21.5 4.5c0 6.2-5.5 7.4-5.5 11.5s5.5 5.3 5.5 11.5"/><path d="M13.2 24.5h5.6"/>',
-    'ecrans': '<rect x="10" y="4" width="12" height="24" rx="2.6"/><path d="M14.5 24.4h3"/><path d="M22.5 9.5l4.5-3M22.5 13.5h5"/>',
-    'cafeine': '<path d="M6 13h16v6a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M22 15h1.6a3 3 0 0 1 0 6H22"/><path d="M11 4.5c-1.1 1.4 1.1 2.6 0 4.2M16 4.5c-1.1 1.4 1.1 2.6 0 4.2"/><path d="M5 28h18"/>',
-    'rituel': '<path d="M12.5 14h7v13h-7z"/><path d="M16 14v-2.2"/><path d="M16 4.5c2.3 2.5 2.3 4.7 0 6.1-2.3-1.4-2.3-3.6 0-6.1z"/><path d="M8.5 27.5h15"/>',
-    'chambre': '<path d="M4 25V10M4 20h24v5M28 20v-3.2a4 4 0 0 0-4-4H14.5V20"/><circle cx="9.3" cy="15.6" r="2.4"/><path d="M21 4.8a3.6 3.6 0 1 0 4.4 4.6 3 3 0 0 1-4.4-4.6z"/>',
-    'pensees': '<path d="M10 21.5a5 5 0 0 1-.7-9.9 7 7 0 0 1 13.4-.8 5.4 5.4 0 0 1 .3 10.7z"/><circle cx="11.5" cy="25.6" r="1.3"/><circle cx="8" cy="28.4" r=".9"/>',
-    'siestes': '<path d="M7 10h6.5L7 18h6.5M16.5 15.5h4.6l-4.6 5.5h4.6M22.5 6h3.8l-3.8 4.4h3.8"/>',
-    'lumiere': '<path d="M4 22.5h24M9.2 22.5a6.8 6.8 0 0 1 13.6 0"/><path d="M16 9v3M8.4 12.4l2 2M23.6 12.4l-2 2M5.4 17.8h2.2M24.4 17.8h2.2"/><path d="M9 27h14"/>',
-    'mouvement': '<circle cx="18" cy="5.8" r="2.4"/><path d="M17 10.2l-3.2 7 4.2 3.4 1.6 7.4M13.8 17.2l-3.6 10.3M16.6 11.6l4.4 3.6 3.6-.9M16.2 11.4l-4.7 2.3-1.6 3.8"/>',
-}
+                        'es': '/es/herramientas/calculadora-de-sueno.html'},
+        'sphere': {'fr': '/fr/outils/inspirer-expirer.html', 'en': '/en/tools/breathing-bubble.html', 'es': '/es/herramientas/inhala-exhala.html'},
+        'jacobson': {'fr': '/fr/outils/relaxation-musculaire-progressive.html', 'en': '/en/tools/progressive-muscle-relaxation.html',
+                     'es': '/es/herramientas/relajacion-muscular-progresiva.html'}}
+ACC = {'bodyscan': '160,140,255', 'sons': '110,200,230', 'calcsommeil': '142,167,255', 'sphere': '120,190,235', 'jacobson': '232,168,130'}
+# Couleur de chaque temps (barres, carte, encadré du frein) et son illustration
+COULEUR = {'endormissement': '183,162,255', 'continuite': '127,208,240', 'rythme': '243,217,164', 'jour': '255,172,140'}
+ICONE_AXE = {'endormissement': 'endormir', 'continuite': 'reveils', 'rythme': 'horaires', 'jour': 'lumiere'}
+# Images peintes (assets/outils/sommeil/<nom>-<taille>.webp)
+DOSSIER = '/assets/outils/sommeil/'
+FICHIER = {'horaires': 'yin-yang-jour-et-nuit', 'duree': 'croissant-de-lune-argente', 'endormir': 'enfant-dore-sur-un-nuage',
+           'reveils': 'hibou-sur-une-branche', 'matin_tot': 'moineau-sur-un-cerisier', 'forme': 'papillon-sur-un-lotus',
+           'lumiere': 'soleil-du-matin-dore', 'mouvement': 'marcheur-sur-un-sentier', 'siestes': 'chat-qui-dort-sur-un-coussin',
+           'cafeine': 'theiere-et-tasse-de-the', 'repas': 'coupe-de-fruits-doree', 'lumiere_soir': 'lanterne-de-bronze-allumee',
+           'ecrans': 'tableau-de-lune-sur-le-lac', 'rituel': 'bougie-bleue-etoilee', 'tension': 'plume-sur-un-galet',
+           'pensees': 'tourbillon-d-eau-bleue', 'horloge': 'sablier-de-bois-et-laiton', 'chambre': 'fenetre-ronde-sur-la-nuit',
+           'bruit': 'cloche-de-bronze-ciselee', 'chaleur': 'flamme-sur-un-lotus-dore', 'note': 'lanterne-et-lune-doree'}
+# Lune de chaque valeur : 0 nouvelle lune (lumière cendrée) → 3 pleine lune
+LUNES = ['lune-nouvelle-cendree', 'premier-croissant-dore', 'lune-doree-gibbeuse', 'pleine-lune-doree']
+# Accueil : sept phases peintes sur un arc (x %, y px, taille px, phase, décroissante) et des étincelles (x %, y px, taille px)
+ARC = [(8, 104, 26, 0, False), (22, 80, 32, 1, False), (36, 64, 40, 2, False), (50, 58, 64, 3, False),
+       (64, 64, 40, 2, True), (78, 80, 32, 1, True), (92, 104, 26, 0, True)]
+ETINCELLES = [(15, 30, 13), (29, 16, 9), (42, 26, 7), (60, 14, 11), (71, 34, 8), (85, 26, 13), (94, 56, 9), (6, 62, 10), (57, 112, 7)]
 
+U = lambda n: f'url({DOSSIER}{n}.webp)'
 CSS = """
 .sm{position:relative}
 .sm .ot-pc-intro{padding-top:0}
-/* accueil : un cycle de lune sur un arc, des étoiles qui scintillent */
-.sm-deco{position:relative;width:min(100%,360px);margin:0 auto 6px}
-.sm-deco svg{display:block;width:100%;height:auto;overflow:visible}
-.sm-ld{fill:rgba(16,18,44,.92);stroke:rgba(214,222,255,.28);stroke-width:1}
-.sm-ll{fill:#f5e6bd}
-.sm-deco .sm-pl .sm-ll,.sm-lu .v3 .sm-ll{filter:drop-shadow(0 0 6px rgba(255,236,190,.75))}
-.sm-et{fill:#f3e9cf;animation:sm-scint 4.8s ease-in-out infinite;animation-delay:var(--d,0s)}
-@keyframes sm-scint{0%,100%{opacity:.15}50%{opacity:.9}}
-.sm-deco .sm-lune{animation:sm-flotte 7s ease-in-out infinite;animation-delay:var(--d,0s)}
-@keyframes sm-flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-/* questions : l'habitude du moment, dans un disque de nuit */
-.sm-qd{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
-.sm-qdisc{position:relative;flex:none;width:50px;height:50px;border-radius:50%;color:#f5e6bd;
- background:radial-gradient(circle at 50% 32%,rgba(var(--acc-rgb),.32),rgba(20,22,52,.95) 72%);border:1px solid rgba(var(--acc-rgb),.45);
- box-shadow:0 0 22px rgba(var(--acc-rgb),.22)}
-.sm-qi{position:absolute;left:13px;top:13px;width:24px;height:24px;opacity:0;transform:scale(.8);transition:opacity .45s ease,transform .45s ease}
+/* accueil : un ciel peint (lunes, nuages de rêve et étincelles de l'app), une étoile filante de temps en temps */
+.sm-deco{position:relative;width:min(100%,440px);height:150px;margin:0 auto 4px;overflow:hidden;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.sm-deco i{position:absolute;display:block;background:center/contain no-repeat}
+.sm-halo{left:50%;top:58px;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,224,160,.34),rgba(255,224,160,.12) 36%,rgba(255,224,160,0) 68%)!important;animation:sm-respire 6s ease-in-out infinite}
+.sm-l{left:var(--x);top:var(--y);width:var(--t);height:var(--t);margin:calc(var(--t) / -2) 0 0 calc(var(--t) / -2);
+ animation:sm-flotte 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+.sm-l.sm-m{scale:-1 1}
+.sm-p0{background-image:""" + U('lune-nouvelle-cendree-88') + """!important;opacity:.85}
+.sm-p1{background-image:""" + U('premier-croissant-dore-88') + """!important;filter:drop-shadow(0 0 6px rgba(255,222,150,.3))}
+.sm-p2{background-image:""" + U('lune-doree-gibbeuse-88') + """!important;filter:drop-shadow(0 0 8px rgba(255,222,150,.4))}
+.sm-p3{background-image:""" + U('pleine-lune-doree-176') + """!important;filter:drop-shadow(0 0 16px rgba(255,222,150,.6))}
+.sm-e{left:var(--x);top:var(--y);width:var(--t);height:var(--t);margin:calc(var(--t) / -2) 0 0 calc(var(--t) / -2);
+ background-image:""" + U('etincelle-doree-48') + """!important;animation:sm-scint 4.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.sm-n1{left:1%;bottom:-2px;width:150px;height:85px;background-image:""" + U('nuage-de-reve-etoile-240') + """!important;
+ animation:sm-derive 17s ease-in-out infinite alternate}
+.sm-n2{right:1%;bottom:6px;width:124px;height:60px;background-image:""" + U('nuage-de-reve-dore-220') + """!important;
+ animation:sm-derive 21s ease-in-out infinite alternate-reverse}
+.sm-fil{right:2%;top:4px;width:90px;height:47px;background-image:""" + U('etoile-filante-doree-180') + """!important;opacity:0;
+ animation:sm-file 11s ease-in 2.5s infinite}
+@keyframes sm-flotte{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes sm-respire{0%,100%{opacity:.7;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes sm-derive{from{translate:-6px 0}to{translate:12px 0}}
+@keyframes sm-scint{0%,100%{opacity:.12;scale:.65}50%{opacity:1;scale:1.08}}
+@keyframes sm-file{0%{opacity:0;translate:50px -26px}3%{opacity:1}10%{opacity:0;translate:-190px 98px}100%{opacity:0;translate:-190px 98px}}
+/* questions : l'illustration de l'habitude dans un médaillon de ciel peint, cerclé d'or ; une lune au bout de la barre */
+.sm-qd{--qc:var(--acc-rgb);display:flex;align-items:center;gap:14px;margin:2px 0 14px}
+.sm-qdisc{position:relative;flex:none;width:64px;height:64px;border-radius:50%;transition:box-shadow .5s ease;
+ background:radial-gradient(circle at 50% 30%,rgba(var(--qc),.4),rgba(var(--qc),0) 64%),""" + U('ciel-de-nuit-peint-720') + """ center/cover,#141838;
+ box-shadow:0 0 0 1.5px rgba(226,194,133,.75),0 0 0 5px rgba(226,194,133,.1),0 6px 20px rgba(0,0,0,.35),0 0 30px rgba(var(--qc),.34)}
+.sm-qi{position:absolute;left:8px;top:8px;width:48px;height:48px;opacity:0;transform:scale(.82) translateY(3px);
+ transition:opacity .45s ease,transform .45s ease;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
 .sm-qi.on{opacity:1;transform:none}
 .sm-ql{font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sm .ot-pc-barre{height:6px;overflow:visible;background:rgba(255,255,255,.1)}
+.sm .ot-pc-barre i{position:relative;background:linear-gradient(90deg,#6c5fd3,#a993f5 50%,#ecd093);box-shadow:0 0 10px rgba(236,208,147,.45)}
+.sm .ot-pc-barre i::after{content:'';position:absolute;right:-9px;top:50%;width:18px;height:18px;margin-top:-9px;
+ background:""" + U('croissant-de-lune-dore-48') + """ center/contain no-repeat;filter:drop-shadow(0 0 5px rgba(255,226,160,.85))}
 @media(min-width:620px){.sm .ot-pc-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.sm .ot-pc-opts label{min-height:64px}}
-/* résultat : la carte du sommeil */
-.sm-carte{position:relative;margin:6px 0 20px;padding:18px 16px 16px;border-radius:22px;border:1px solid rgba(var(--acc-rgb),.28);overflow:hidden;
- background:radial-gradient(120% 70% at 50% 0%,rgba(var(--acc-rgb),.2),rgba(var(--acc-rgb),0) 60%),
- radial-gradient(circle at 2.6% 18%,rgba(255,244,214,.5) 0 1px,transparent 1.6px),radial-gradient(circle at 97.4% 34%,rgba(255,244,214,.45) 0 1px,transparent 1.6px),
- radial-gradient(circle at 2.6% 63%,rgba(255,244,214,.35) 0 1px,transparent 1.6px),radial-gradient(circle at 97.4% 80%,rgba(255,244,214,.3) 0 1px,transparent 1.6px),
- linear-gradient(180deg,#141838,#0d1029)}
+/* résultat : la lune-jauge, qui s'éclaire selon le score */
+.sm-jauge{display:flex;align-items:center;gap:18px;margin:6px 0 18px;padding:16px 20px;border-radius:22px;border:1px solid rgba(226,194,133,.3);
+ background:radial-gradient(80% 150% at 0% 50%,rgba(255,222,150,.15),rgba(255,222,150,0) 60%),linear-gradient(160deg,#1b1a3d,#101028)}
+.sm-jl{--k:1;position:relative;flex:none;width:88px;height:88px}
+.sm-jl img{display:block;width:88px;height:88px;filter:drop-shadow(0 0 calc(4px + 14px * var(--k)) rgba(255,222,150,.55))}
+.sm-jl svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.sm-jt{margin:0;min-width:0}
+.sm-jk,.sm-fk,.sm-soir-t{font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sm-jk,.sm-fk{display:block}
+.sm-jn{display:block;margin:2px 0 0;font:500 15px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--dim)}
+.sm-jn b{margin-right:3px;font:500 44px/1 'Cormorant Garamond',Georgia,serif;color:#fff7e8;font-variant-numeric:lining-nums}
+.sm-avant{display:block;margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--dim)}
+.sm-avant[hidden]{display:none}
+/* le frein principal, aux couleurs de son temps */
+.sm-frein{margin:0 0 18px}
+.sm-fr{--c:226,194,133;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:20px;border:1px solid rgba(var(--c),.45);
+ background:radial-gradient(120% 130% at 0% 0%,rgba(var(--c),.17),rgba(var(--c),0) 62%),rgba(14,16,40,.55)}
+.sm-fi{flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;
+ background:radial-gradient(circle at 50% 38%,rgba(var(--c),.32),rgba(16,18,44,.92) 72%);box-shadow:0 0 0 1px rgba(var(--c),.55),0 0 22px rgba(var(--c),.22)}
+.sm-fi img{width:48px;height:48px}
+.sm-fr p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.sm-fr b{display:block;margin:3px 0 4px;font:600 23px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+/* les quatre temps : des barres colorées qui se remplissent, chacune avec son illustration */
+.sm-axes{margin:0 0 20px}
+.sm-axes .ot-cl{gap:12px;margin:4px 0 0}
+.sm-axes .ot-cl li{--c:226,194,133;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 48px}
+.sm-axes .ot-cl span{display:flex;align-items:center;gap:10px;min-width:0}
+.sm-axes .ot-cl span::before{content:'';flex:none;width:36px;height:36px;border-radius:50%;
+ background:var(--ic) center/30px no-repeat,radial-gradient(circle at 50% 38%,rgba(var(--c),.32),rgba(16,18,44,.92) 72%);box-shadow:0 0 0 1px rgba(var(--c),.5)}
+.sm-axes .ot-cl i{height:10px;overflow:visible;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+.sm-axes .ot-cl b{position:relative;background:linear-gradient(90deg,rgba(var(--c),.4),rgb(var(--c)));box-shadow:0 0 12px rgba(var(--c),.45)}
+.sm-axes .ot-cl b::after{content:'';position:absolute;right:-6px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;
+ background:radial-gradient(circle,#fff 0,rgba(255,255,255,.75) 30%,rgba(255,255,255,0) 72%)}
+.sm-axes .ot-cl em{color:#fff7e8;font-weight:600}
+/* la carte du sommeil : une lune peinte par habitude, rangées par temps, sur un ciel peint */
+.sm-carte{position:relative;margin:0 0 20px;padding:18px 16px 16px;border-radius:22px;border:1px solid rgba(var(--acc-rgb),.3);overflow:hidden;
+ background:radial-gradient(120% 70% at 50% 0%,rgba(var(--acc-rgb),.2),rgba(var(--acc-rgb),0) 60%),""" + U('ciel-de-nuit-peint-720') + """ center/cover,#0f1230}
+.sm-carte::before,.sm-carte::after{content:'';position:absolute;pointer-events:none}
+.sm-carte::before{inset:0;opacity:.75;background:""" + U('etincelle-doree-48') + """ 3% 9%/14px no-repeat,""" + U('etincelle-doree-48') + """ 96% 6%/11px no-repeat,
+ """ + U('etincelle-doree-48') + """ 90% 44%/8px no-repeat,""" + U('etincelle-doree-48') + """ 6% 58%/9px no-repeat}
+.sm-carte::after{right:-34px;bottom:-14px;width:170px;height:83px;opacity:.32;background:""" + U('nuage-de-reve-dore-220') + """ center/contain no-repeat}
+.sm-carte>*{position:relative;z-index:1}
 .sm-carte .ot-r-t{margin:0 0 14px;text-align:center}
-.sm-lunes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 8px}
-.sm-lunes li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;opacity:0;transform:translateY(6px);
- animation:sm-apparait .6s ease forwards;animation-delay:calc(var(--i,0) * 70ms + .15s)}
+.sm-groupes{display:grid;gap:16px}
+.sm-g{--c:226,194,133}
+.sm-gt{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;
+ text-transform:uppercase;color:rgb(var(--c))}
+.sm-gt::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 10px rgba(var(--c),.9)}
+.sm-gt::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--c),.45),rgba(var(--c),0))}
+.sm-lunes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px}
+.sm-lunes li{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;opacity:0;transform:translateY(6px);
+ animation:sm-apparait .6s ease forwards;animation-delay:calc(var(--i,0) * 55ms + .15s)}
 @keyframes sm-apparait{to{opacity:1;transform:none}}
-.sm-lu{display:block;flex:none}
-.sm-lu svg{display:block;width:100%;height:100%;overflow:visible}
-.sm-lunes .sm-lu{width:46px;height:46px}
+.sm-lunes img{order:-1;display:block;flex:none;width:44px;height:44px}
+.sm-lunes .v2 img{filter:drop-shadow(0 0 5px rgba(255,222,150,.35))}
+.sm-lunes .v3 img{filter:drop-shadow(0 0 10px rgba(255,222,150,.65))}
 .sm-c{font:500 12.5px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--ink)}
-.sm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.sm-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;list-style:none;padding:14px 0 0;margin:16px 0 0;border-top:1px solid rgba(255,255,255,.08)}
+.sm-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;list-style:none;padding:14px 0 0;margin:16px 0 0;border-top:1px solid rgba(255,255,255,.1)}
 .sm-leg li{display:inline-flex;align-items:center;gap:7px;font:500 12.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--dim)}
-.sm-leg .sm-lu{width:16px;height:16px}
-.sm-sc{display:flex;justify-content:center;margin:0 0 14px}
-.sm-sc span{display:inline-flex;align-items:baseline;gap:7px;padding:7px 16px;border-radius:99px;border:1px solid rgba(245,230,189,.24);
- background:rgba(245,230,189,.05);font:600 11.5px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.sm-sc b{font:500 25px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:0;color:#fff7e8;font-variant-numeric:lining-nums}
-.sm-avant{margin:0 0 16px;text-align:center;font-size:14px;line-height:1.5;color:var(--dim)}
+.sm-leg img{flex:none;width:20px;height:20px}
+/* couleurs des quatre temps */
+""" + ''.join(f".sm-fr[data-axe={a}],.sm-axes li[data-axe={a}],.sm-g[data-axe={a}]{{--c:{COULEUR[a]}}}.sm-qd[data-axe={a}]{{--qc:{COULEUR[a]}}}\n" for a in AXES) + ''.join(
+    f".sm-axes li[data-axe={a}]{{--ic:{U(FICHIER[ICONE_AXE[a]] + '-96')}}}\n" for a in AXES) + """
+/* points forts et conseils */
 .sm-fp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
-.sm-bloc{padding:4px 16px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025)}
-.sm-bloc.sm-f{border-color:rgba(245,230,189,.22);background:linear-gradient(180deg,rgba(245,230,189,.06),rgba(245,230,189,0))}
-.sm-bloc.sm-p{border-color:rgba(var(--acc-rgb),.3);background:linear-gradient(180deg,rgba(var(--acc-rgb),.09),rgba(var(--acc-rgb),0))}
-.sm-bloc .ot-r-t{margin:14px 0 10px}
-.sm-bloc ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.sm-bloc li{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--muted)}
-.sm-bloc li .sm-lu{width:22px;height:22px;margin-top:1px}
+.sm-bloc{padding:4px 16px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025)}
+.sm-bloc.sm-f{border-color:rgba(245,230,189,.25);background:linear-gradient(180deg,rgba(245,230,189,.07),rgba(245,230,189,0))}
+.sm-bloc.sm-p{border-color:rgba(var(--acc-rgb),.32);background:linear-gradient(180deg,rgba(var(--acc-rgb),.1),rgba(var(--acc-rgb),0))}
+.sm-bloc .ot-r-t{margin:14px 0 12px}
+.sm-bloc ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.sm-bloc li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;color:var(--muted)}
 .sm-bloc li b{display:block;color:#fff7e8;font-weight:600}
 .sm-bloc .sm-vide{font-size:14.5px;line-height:1.5;color:var(--dim)}
-.sm-note{display:flex;gap:12px;align-items:flex-start;margin:4px 0 20px;padding:13px 16px;border-radius:16px;border:1px solid rgba(var(--acc-rgb),.35);
+.sm-hi{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;
+ background:radial-gradient(circle at 50% 36%,rgba(255,236,200,.18),rgba(16,18,44,.9) 72%);box-shadow:0 0 0 1px rgba(226,194,133,.4)}
+.sm-hi img{width:38px;height:38px}
+/* le premier pas du soir */
+.sm-soir{margin:0 0 18px;padding:16px 18px 18px;border-radius:20px;border:1px solid rgba(226,194,133,.4);
+ background:radial-gradient(110% 130% at 100% 0%,rgba(255,214,140,.17),rgba(255,214,140,0) 55%),linear-gradient(160deg,#1d1b40,#111029)}
+.sm-soir-t{display:flex;align-items:center;gap:9px;margin:0 0 10px}
+.sm-soir-t img{flex:none;width:24px;height:24px;filter:drop-shadow(0 0 6px rgba(255,222,150,.75))}
+.sm-soir [data-soir] p{display:flex;gap:14px;align-items:center;margin:0;font:500 20px/1.4 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.sm-soir .sm-hi{width:54px;height:54px}.sm-soir .sm-hi img{width:46px;height:46px}
+/* la note : une lanterne peinte ; plus appuyée quand les nuits sont très difficiles */
+.sm-note{display:flex;gap:12px;align-items:center;margin:0 0 20px;padding:13px 16px;border-radius:16px;border:1px solid rgba(var(--acc-rgb),.35);
  background:rgba(var(--acc-rgb),.07);font-size:14.5px;line-height:1.55;color:var(--ink)}
-.sm-note svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--accc)}
+.sm-note img{flex:none;width:40px;height:40px;filter:drop-shadow(0 0 8px rgba(255,222,150,.45))}
+.sm-note.sm-forte{border-color:rgba(255,186,150,.55);background:linear-gradient(135deg,rgba(255,170,130,.13),rgba(255,170,130,.03))}
+/* outils du site */
 .sm-outils{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sm-outils a{display:flex;align-items:center;gap:11px;height:100%;box-sizing:border-box;padding:11px 12px;border-radius:16px;text-decoration:none;
  border:1px solid rgba(var(--acc-rgb),.32);background:linear-gradient(180deg,rgba(var(--acc-rgb),.08),rgba(255,255,255,.01));transition:border-color .15s,background .15s}
 .sm-outils a:hover{border-color:rgba(var(--acc-rgb),.75);background:rgba(var(--acc-rgb),.12)}
-.sm-oi{flex:0 0 40px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:rgb(var(--acc-rgb));
+.sm-oi{flex:0 0 44px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;
  border:1px solid rgba(var(--acc-rgb),.45);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.24),rgba(var(--acc-rgb),.03) 70%)}
-.sm-oi svg{width:22px;height:22px}
+.sm-oi img.ot-ic{width:38px;height:38px}
 .sm-outils b{display:block;font:600 17.5px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .sm-outils em{display:block;margin-top:2px;font:normal 12.5px/1.35 'Avenir Next',sans-serif;color:var(--muted)}
 @media(max-width:760px){.sm-outils,.sm-fp{grid-template-columns:1fr}}
 @media(max-width:560px){
- .sm-lunes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
- .sm-lunes li{flex-direction:row;text-align:left;gap:10px}
- .sm-lunes .sm-lu{width:34px;height:34px}}
-@media(prefers-reduced-motion:reduce){.sm-et,.sm-deco .sm-lune{animation:none}.sm-et{opacity:.6}
+ .sm-deco{height:136px}
+ .sm-jauge{gap:14px;padding:14px 16px}.sm-jl,.sm-jl img{width:76px;height:76px}.sm-jn b{font-size:38px}
+ .sm-fr{padding:14px 15px;gap:12px}.sm-fi{width:50px;height:50px}.sm-fi img{width:42px;height:42px}
+ .sm-axes .ot-cl li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "b b";row-gap:8px}
+ .sm-axes .ot-cl span{grid-area:n}.sm-axes .ot-cl i{grid-area:b}.sm-axes .ot-cl em{grid-area:p}
+ .sm-lunes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .sm-carte{padding:16px 12px 14px}
+ .sm-lunes li{flex-direction:row;text-align:left;gap:9px;min-width:0}
+ .sm-lunes img{width:32px;height:32px}
+ .sm-soir [data-soir] p{font-size:18.5px;gap:12px}}
+@media(prefers-reduced-motion:reduce){.sm-deco i{animation:none!important}.sm-fil{display:none!important}
  .sm-lunes li{animation:none;opacity:1;transform:none}.sm-qi{transition:none}}
 """
 
 
-def lune(k, cx, cy, r, gauche=False):
-    """Une lune : disque de nuit, part éclairée k (0 nouvelle lune → 1 pleine lune), croissante éclairée à droite."""
-    f = lambda x: f'{x:.2f}'.rstrip('0').rstrip('.')
-    out = f'<circle class="sm-ld" cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}"/>'
-    if k >= .999:
-        return out + f'<circle class="sm-ll" cx="{f(cx)}" cy="{f(cy)}" r="{f(r - .6)}"/>'
-    if k <= .001:
-        return out
-    r2 = r - .6
-    rx = abs(1 - 2 * k) * r2
-    d = (f'M{f(cx)} {f(cy - r2)}A{f(r2)} {f(r2)} 0 0 1 {f(cx)} {f(cy + r2)}'
-         f'A{f(rx)} {f(r2)} 0 0 {0 if k < .5 else 1} {f(cx)} {f(cy - r2)}Z')
-    tr = f' transform="matrix(-1 0 0 1 {f(2 * cx)} 0)"' if gauche else ''
-    return out + f'<path class="sm-ll" d="{d}"{tr}/>'
+def img(c, nom, t, t2, taille, alt, titre, cls='', attrs=''):
+    """Image peinte de assets/outils/sommeil : fichier 1x (nom-t) et 2x (nom-t2), décrite dans la langue de la page."""
+    E = c.E
+    return (f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="{DOSSIER}{nom}-{t}.webp" srcset="{DOSSIER}{nom}-{t2}.webp 2x" '
+            f'width="{taille}" height="{taille}" alt="{E(alt)}" title="{E(titre)}" loading="lazy" decoding="async" data-nosm{attrs}>')
 
 
-def lune_svg(v):
-    """Lune seule (carte, légende, forts et pistes) pour une valeur de 0 à 3."""
-    return (f'<svg viewBox="0 0 40 40" class="v{v}" aria-hidden="true" focusable="false">{lune(PHASES[v], 20, 20, 17)}</svg>')
+def icone(c, h, taille, cls='', attrs='', titre=None):
+    """Illustration peinte d'une habitude (ou de la note)."""
+    o = c.o
+    return img(c, FICHIER[h], 48, 96, taille, o['images'][h], titre or o['habitudes'].get(h, {}).get('court') or o['images'][h], cls, attrs)
 
 
-def deco_svg():
-    """Accueil : sept phases de lune sur un arc (croissante → pleine → décroissante) et quelques étoiles."""
-    ks = [(.18, False), (.5, False), (.8, False), (1, False), (.8, True), (.5, True), (.18, True)]
+def lune(c, v, taille, alt=None):
+    """Lune peinte d'une valeur de 0 à 3 (nouvelle lune → pleine lune)."""
+    o = c.o
+    return img(c, LUNES[v], 44, 88, taille, alt or o['images']['lunes'][v], o['etats'][v])
+
+
+def deco_html():
+    """Accueil : lunes peintes sur un arc (croissante → pleine → décroissante), halo, étincelles, nuages, étoile filante."""
+    e = ''.join(f'<i class="sm-e" style="--x:{x}%;--y:{y}px;--t:{t}px;--d:{-i * .7:.1f}s"></i>' for i, (x, y, t) in enumerate(ETINCELLES))
+    m = ''.join(f'<i class="sm-l sm-p{p}{" sm-m" if dec else ""}" style="--x:{x}%;--y:{y}px;--t:{t}px;--d:{-i * .9:.1f}s"></i>'
+                for i, (x, y, t, p, dec) in enumerate(ARC))
+    return f'<div class="sm-deco" aria-hidden="true"><i class="sm-halo"></i><i class="sm-n1"></i><i class="sm-n2"></i>{e}{m}<i class="sm-fil"></i></div>'
+
+
+def si(c, cond):
+    return f' data-si="{c.E(cond)}"' if cond else ''
+
+
+def jauge_html(c):
+    o, E = c.o, c.E
+    im = img(c, 'pleine-lune-doree', 88, 176, 88, o['images']['jauge'], o['jauge_k'])
+    return (f'<div class="sm-jauge"><span class="sm-jl">{im}<svg class="sm-jo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg></span>'
+            f'<p class="sm-jt"><span class="sm-jk">{E(o["jauge_k"])}</span><span class="sm-jn"><b>{{score}}</b> {E(c.cm["sur"])} {{max}}</span>'
+            f'<span class="sm-avant" hidden></span></p></div>')
+
+
+def frein_html(c):
+    """Le temps le plus bas (rang 1, sous 75 %) et jusqu'à deux causes tirées des réponses ; sinon « rien ne se détache »."""
+    o, E = c.o, c.E
     out = ''
-    for i, (k, g) in enumerate(ks):
-        x = 32 + i * 42.7
-        y = 30 + 26 * ((i - 3) / 3) ** 2
-        r = 17 if i == 3 else 12.5
-        cls = 'sm-lune sm-pl' if i == 3 else 'sm-lune'
-        out += f'<g class="{cls}" style="--d:{-i * .9:.1f}s">{lune(k, x, y, r, g)}</g>'
-    et = [(14, 12, 1.1), (70, 8, .9), (118, 70, 1), (160, 6, 1.2), (205, 70, .9), (252, 9, 1), (306, 13, 1.1), (290, 74, .8), (40, 76, .8), (182, 86, .7)]
-    st = ''.join(f'<circle class="sm-et" cx="{x}" cy="{y}" r="{r}" style="--d:{-i * .7:.1f}s"/>' for i, (x, y, r) in enumerate(et))
-    return f'<svg viewBox="0 0 320 96" aria-hidden="true" focusable="false">{st}{out}</svg>'
+    for a in AXES:
+        x = o['axes'][a]
+        causes = ' '.join(f'<span{si(c, f"v:{h}<=1")}>{E(t)}</span>' for h, t in x['causes'].items())
+        out += (f'<div class="sm-fr" data-axe="{a}"{si(c, f"rang:{a}=1 & axe:{a}<75")}><span class="sm-fi">{icone(c, ICONE_AXE[a], 48, titre=x["nom"])}</span>'
+                f'<p><span class="sm-fk">{E(o["frein_k"])}</span><b>{E(x["frein"])}</b><span data-garde="2">{causes} <span data-sinon>{E(x["sinon"])}</span></span></p></div>')
+    out += (f'<div class="sm-fr" data-sinon><span class="sm-fi">{lune(c, 3, 48)}</span>'
+            f'<p><span class="sm-fk">{E(o["frein_k"])}</span><b>{E(o["aucun_t"])}</b><span>{E(o["aucun_p"])}</span></p></div>')
+    return f'<div class="sm-frein">{out}</div>'
+
+
+def carte_html(c):
+    o, E = c.o, c.E
+    leg = ''.join(f'<li>{lune(c, v, 20)}{E(o["etats"][v])}</li>' for v in (3, 2, 1, 0))
+    return (f'<div class="sm-carte"><p class="ot-r-t">{E(o["carte_t"])}</p><div class="sm-groupes" data-carte></div>'
+            f'<ul class="sm-leg" aria-hidden="true">{leg}</ul></div>')
+
+
+def fp_html(c):
+    """Points forts (sommeil.js) et conseils : chaque conseil ne reste que s'il fait partie des trois premiers du classement."""
+    o, E, H = c.o, c.E, c.o['habitudes']
+    cs = ''.join(f'<li data-h="{h}"{si(c, f"rang:{h}<=7")}><span><b>{E(H[h]["court"])}</b>{c.R(H[h]["piste"])}</span></li>' for h in QUESTIONS)
+    return (f'<div class="sm-fp"><div class="sm-bloc sm-f"><p class="ot-r-t">{E(o["forts_t"])}</p><ul data-forts></ul></div>'
+            f'<div class="sm-bloc sm-p"><p class="ot-r-t">{E(o["pistes_t"])}</p><ul data-conseils>{cs}'
+            f'<li class="sm-vide" data-sinon>{E(o["vide_pistes"])}</li></ul></div></div>')
+
+
+def soir_html(c):
+    """Le premier pas du soir : celui du premier conseil (rang 5)."""
+    o, E, H = c.o, c.E, c.o['habitudes']
+    ps = ''.join(f'<p data-h="{h}"{si(c, f"rang:{h}=5")}><span>{E(H[h]["soir"])}</span></p>' for h in QUESTIONS)
+    titre = img(c, 'croissant-de-lune-dore', 24, 48, 24, o['images']['croissant'], o['soir_t'])
+    return (f'<div class="sm-soir"><p class="sm-soir-t">{titre}<span>{E(o["soir_t"])}</span></p><div data-soir>{ps}'
+            f'<p data-sinon><span class="sm-hi">{icone(c, "rituel", 46)}</span><span>{E(o["soir_vide"])}</span></p></div></div>')
 
 
 def note_html(c):
-    return ('<p class="sm-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">'
-            '<circle cx="12" cy="12" r="9.5"/><path d="M12 10.8v6M12 7.4v.2"/></svg><span>' + c.E(c.o['note']) + '</span></p>')
+    o, E = c.o, c.E
+    ic = icone(c, 'note', 40)
+    return (f'<div class="sm-notes"><p class="sm-note sm-forte"{si(c, DIFFICILE)}>{ic}<span>{E(o["note_forte"])}</span></p>'
+            f'<p class="sm-note" data-sinon>{ic}<span>{E(o["note"])}</span></p></div>')
 
 
 def outils_html(c):
+    """Un outil par temps, pour les trois temps les plus bas (sommeil.js les range du plus bas au plus haut)."""
     o = c.o; out = ''
-    for k in OUTILS:
+    for k, a, cond in OUTILS:
         h = c.chemin(k) or PLAN.get(k, {}).get(c.lang)
         if not h: continue
         nom, ligne = o['outils'][k]
-        out += (f'<li><a href="{h}" style="--acc-rgb:{ACC[k]}"><span class="sm-oi">{c.icone(k)}</span>'
-                f'<span><b>{c.E(nom)}</b><em>{c.E(ligne)}</em></span></a></li>')
-    return f'<p class="ot-r-t">{c.E(o["outils_t"])}</p><ul class="sm-outils">{out}</ul>' if out else ''
+        out += (f'<li data-axe="{a}"{si(c, f"rang:{a}<=3" + (f" & {cond}" if cond else ""))}><a href="{h}" style="--acc-rgb:{ACC[k]}">'
+                f'<span class="sm-oi">{c.icone(k, taille=38, lang=c.lang)}</span><span><b>{c.E(nom)}</b><em>{c.E(ligne)}</em></span></a></li>')
+    return f'<p class="ot-r-t">{c.E(o["outils_t"])}</p><ul class="sm-outils" data-outils>{out}</ul>' if out else ''
+
+
+def seances_html(c):
+    """Séances de l'app : chacune avec sa condition, les quatre premières restantes s'affichent."""
+    lis = ''
+    for mid, cond in SEANCES:
+        m = re.search(r'<li>(.*)</li>', c.seances([mid], c.o.get('pourquoi')), re.S)
+        if m: lis += f'<li{si(c, cond)}>{m.group(1)}</li>'
+    return f'<p class="ot-r-t">{c.E(c.o["seances_t"])}</p><ul class="ot-med" data-garde="4">{lis}</ul>' if lis else ''
 
 
 def titre_html(c, t):
@@ -176,37 +341,40 @@ def titre_html(c, t):
 def resultat(c, k):
     o, E = c.o, c.E
     P = o['profils'][k]
-    leg = ''.join(f'<li><span class="sm-lu">{lune_svg(v)}</span>{E(o["etats"][v])}</li>' for v in (3, 2, 1, 0))
-    carte = (f'<div class="sm-carte"><p class="ot-r-t">{E(o["carte_t"])}</p><ol class="sm-lunes" data-carte></ol>'
-             f'<ul class="sm-leg" aria-hidden="true">{leg}</ul></div>')
-    sc = f'<p class="sm-sc"><span><b>{{score}}</b> {E(c.cm["sur"])} {{max}}</span></p><p class="sm-avant" hidden></p>'
-    fp = (f'<div class="sm-fp"><div class="sm-bloc sm-f"><p class="ot-r-t">{E(o["forts_t"])}</p><ul data-forts></ul></div>'
-          f'<div class="sm-bloc sm-p"><p class="ot-r-t">{E(o["pistes_t"])}</p><ul data-pistes></ul></div></div>')
-    extra = f'<p class="ot-r-p">{c.R(P["texte"])}</p>' + carte + sc + fp + note_html(c) + outils_html(c)
-    return c.resultat(titre_html(c, P['titre']), '', (), SEANCES[k], o.get('pourquoi'), app_texte=o['app'], extra=extra, seances_t=o['seances_t'])
+    axes = f'<div class="sm-axes"><p class="ot-r-t">{E(o["axes_t"])}</p><div data-axes hidden></div></div>'
+    extra = (f'<p class="ot-r-p">{c.R(P["texte"])}</p>' + jauge_html(c) + frein_html(c) + axes + carte_html(c) + fp_html(c) + soir_html(c)
+             + note_html(c) + '<div data-appris hidden></div>' + outils_html(c) + seances_html(c))
+    return c.resultat(titre_html(c, P['titre']), '', (), (), None, app_texte=o['app'], extra=extra)
 
 
 def widget(c):
     o = c.o
     html = c.parcours(o['intro_t'], o['intro_p'], o['commencer'], {k: resultat(c, k) for _, k in PALIERS}, o['meta'])
-    deco = f'<div class="sm-deco" aria-hidden="true">{deco_svg()}</div>'
-    ico = ''.join(f'<svg class="sm-qi" data-h="{k}" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
-                  f'stroke-linejoin="round" aria-hidden="true" focusable="false">{ICO[k]}</svg>' for k in QUESTIONS)
+    ico = ''.join(icone(c, h, 48, cls='sm-qi', attrs=f' data-h="{h}"') for h in QUESTIONS)
     qd = f'<div class="sm-qd" aria-hidden="true"><span class="sm-qdisc">{ico}</span><span class="sm-ql"></span></div>'
-    html = html.replace('data-ecran="intro">', 'data-ecran="intro">' + deco, 1).replace('<fieldset>', qd + '<fieldset>', 1)
+    html = html.replace('data-ecran="intro">', 'data-ecran="intro">' + deco_html(), 1).replace('<fieldset>', qd + '<fieldset>', 1)
     return '<div class="sm">' + html + '</div>'
 
 
 def donnees(c):
     o = c.o
     H = o['habitudes']
-    qs = [{'id': q, 'q': H[q]['q'], 'options': [{'t': t, 'v': 3 - i} for i, t in enumerate(H[q]['options'])]} for q in QUESTIONS]
+    qs = [{'id': q, 'q': H[q]['q'], 'court': H[q]['court'], 'axe': AXE[q], **({'savais': H[q]['savais']} if H[q].get('savais') else {}),
+           'options': [{'t': t, 'v': 3 - i} for i, t in enumerate(H[q]['options'])]} for q in QUESTIONS]
     return {'parcours': {'mode': 'score', 'questions': qs, 'partage': o['partage'],
+                         'axes': {a: {'nom': o['axes'][a]['nom']} for a in AXES},
                          'paliers': [{'max': hi, 'cle': k, 'nom': o['profils'][k]['nom']} for hi, k in PALIERS]},
-            'sommeil': {'habitudes': {q: {k: H[q][k] for k in ('court', 'fort', 'piste')} for q in QUESTIONS},
-                        'lunes': [lune_svg(v) for v in range(4)], 'etats': o['etats'], 'vide_forts': o['vide_forts'], 'vide_pistes': o['vide_pistes'],
-                        'dp': ' : ' if c.lang == 'fr' else ': '},
-            't': {k: o[k] for k in ('avant', 'auj', 'hier', 'jours', 'baisse', 'hausse', 'egal', 'pt', 'pts', 'voir_resultat', 'revoir')}}
+            'sommeil': {'habitudes': {q: {k: H[q][k] for k in ('court', 'fort')} for q in QUESTIONS},
+                        'icones': {q: icone(c, q, 38) for q in QUESTIONS},
+                        'lunes': [lune(c, v, 44, alt=o['etats'][v]) for v in range(4)],
+                        'vide_forts': o['vide_forts'], 'priorite': PRIORITE},
+            't': {**{k: o[k] for k in ('avant', 'auj', 'hier', 'jours', 'baisse', 'hausse', 'egal', 'pt', 'pts', 'voir_resultat', 'revoir')},
+                  **libelles_savais(o)}}
+
+
+def libelles_savais(o):
+    """« Le savais-tu ? » et « Ce que tu as appris » : le JSON de l'outil peut remplacer les libellés communs (COMMUN)."""
+    return {k: o[k] for k in ('savais_t', 'appris_t', 'appris_p') if o.get(k)}
 
 
 def ld(c):

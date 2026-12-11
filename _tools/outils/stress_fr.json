@@ -49,24 +49,24 @@
       }
     ]
   },
-  "seo": "Test de stress gratuit : fais le point en 10 questions",
-  "desc": "Test de stress gratuit et non médical. Dix questions sur tes deux dernières semaines, une échelle de stress en 4 paliers et des conseils pour souffler.",
+  "seo": "Test de stress gratuit : fais le point en 20 questions",
+  "desc": "Test de stress gratuit et non médical. Vingt questions pour voir où ton stress pèse le plus, une échelle de stress en 4 paliers et trois conseils.",
   "h1": "Test de stress : où en es-tu en ce moment ?",
   "image_sujet": "Test de stress",
   "legende": "Le stress se desserre mieux quand on le voit venir.",
   "fil": "Test de stress",
   "court": "Test de stress",
-  "carte": "Dix questions pour faire le point sur ton stress.",
-  "eye": "Test gratuit · non médical · 2 minutes",
-  "lead": "Dix questions simples sur tes deux dernières semaines. Cette **échelle de stress** en quatre paliers te donne un repère, trois conseils et des séances pour souffler. Ce test n’est pas médical.",
+  "carte": "Vingt questions pour voir où ton stress pèse le plus.",
+  "eye": "Test gratuit · non médical · 4 minutes",
+  "lead": "Vingt questions simples sur tes deux dernières semaines. Cette **échelle de stress** en quatre paliers montre aussi où ton stress pèse le plus. Tu repars avec trois conseils ciblés et des séances pour souffler. Ce test n’est pas médical.",
   "outil": {
     "aria": "Test de stress",
     "intro_t": "Où en est ton stress ?",
     "intro_p": "Réponds selon ce que tu as vécu ces deux dernières semaines. Il n’y a ni bonne ni mauvaise réponse.",
     "commencer": "Commencer le test",
     "meta": [
-      "10 questions",
-      "2 minutes",
+      "20 questions",
+      "4 minutes",
       "Non médical"
     ],
     "aide": "Ces deux dernières semaines",
@@ -76,17 +76,78 @@
       "Souvent",
       "Très souvent"
     ],
+    "axes": {
+      "corps": "Ton corps",
+      "pensees": "Tes pensées",
+      "emotions": "Tes émotions",
+      "repos": "Ton repos",
+      "rythme": "Ton rythme"
+    },
     "questions": {
       "corps": "As-tu senti ton corps se crisper : épaules, mâchoire ou ventre ?",
       "pensees": "Tes pensées ont-elles tourné en boucle, même dans les moments calmes ?",
       "charge": "As-tu eu trop de choses à gérer en même temps ?",
       "sommeil": "Tes soucis ont-ils retardé ton sommeil ou écourté tes nuits ?",
       "irritabilite": "Un petit rien a-t-il suffi à t’agacer ?",
+      "souffle": "As-tu remarqué que tu respirais court, ou que tu retenais ton souffle ?",
+      "inquietude": "As-tu imaginé le pire pour des choses qui ne sont pas encore arrivées ?",
       "pause": "As-tu pris un moment rien que pour toi dans la journée ?",
-      "energie": "As-tu manqué d’énergie bien avant la fin de la journée ?",
+      "reveils": "Ta nuit a-t-elle été coupée par des réveils, avec du mal à te rendormir ?",
+      "alerte": "Un bruit ou un message inattendu t’a-t-il fait sursauter ?",
+      "coeur": "Ton cœur s’est-il emballé alors que tu ne faisais aucun effort ?",
       "attention": "As-tu eu du mal à garder ton attention sur une tâche ?",
+      "energie": "As-tu manqué d’énergie bien avant la fin de la journée ?",
+      "recup": "Au réveil, as-tu eu l’impression de ne pas avoir récupéré ?",
+      "larmes": "As-tu eu les larmes aux yeux plus facilement que d’habitude ?",
       "detente": "As-tu eu du mal à te détendre, même pendant ton temps libre ?",
-      "temps": "As-tu eu l’impression de courir après le temps ?"
+      "liste": "As-tu gardé en tête une longue liste de choses à ne pas oublier ?",
+      "temps": "As-tu eu l’impression de courir après le temps ?",
+      "soirees": "Le soir, as-tu eu du mal à décrocher du travail ou des écrans ?",
+      "soutien": "As-tu pu confier ce que tu vis à une personne proche ?"
+    },
+    "savais": {
+      "corps": "Le mot « stress » remonte au latin **stringere**, « serrer ». En français, « étreindre » et « étroit » partagent cette racine.",
+      "pensees": "« Ruminer », c’est d’abord ce que font les vaches : remâcher l’herbe déjà avalée. Le mot a ensuite glissé vers les pensées qui reviennent sans fin.",
+      "charge": "Ton cerveau ne mène pas deux tâches exigeantes de front : il bascule de l’une à l’autre. Chaque bascule lui coûte un peu de temps et de précision.",
+      "sommeil": "Le **cortisol**, qu’on surnomme l’hormone du stress, suit ton horloge interne. Au plus bas en début de nuit, il culmine peu après le réveil.",
+      "irritabilite": "Quand un rien agace, l’alerte vient souvent de l’**amygdale**, une petite zone du cerveau. Son nom veut dire « amande » en grec, pour sa forme.",
+      "souffle": "Sans y penser, tu soupires environ douze fois par heure. Ces grandes inspirations aident à regonfler les minuscules alvéoles de tes poumons.",
+      "inquietude": "« Inquiet » vient du latin **inquietus**, « qui n’est pas en repos ». L’inquiétude, c’est d’abord un esprit qui ne trouve pas le calme.",
+      "pause": "Les Romains appelaient **otium** le temps libre, pour se reposer ou réfléchir. Les affaires, c’était le negotium : le « non-loisir », d’où vient le mot « négoce ».",
+      "reveils": "Avant l’éclairage électrique, beaucoup d’Européens dormaient en deux temps. L’historien Roger Ekirch a retrouvé leurs mots : « **premier sommeil** » et « second sommeil ».",
+      "alerte": "« Être sur le qui-vive » vient d’un cri de sentinelle. « Qui vive ? » demandait-on pour savoir de quel camp venait la personne qui approchait.",
+      "coeur": "Ton cœur ne bat pas comme un métronome. Il accélère un peu quand tu inspires et ralentit quand tu expires.",
+      "attention": "Une étude de Harvard, parue en 2010, montre que l’esprit vagabonde près de la moitié de nos heures d’éveil. Le remarquer, c’est déjà revenir.",
+      "energie": "Environ 2 % du poids de ton corps : c’est tout ce que pèse ton cerveau. Pourtant, il consomme près de 20 % de ton énergie au repos.",
+      "recup": "Au réveil, une lourdeur passagère brouille souvent l’esprit : c’est l’**inertie du sommeil**. Elle dure en général de quelques minutes à une demi-heure.",
+      "larmes": "Tes yeux fabriquent **trois sortes de larmes**. Les premières les humidifient sans cesse, d’autres chassent une poussière et les dernières viennent avec l’émotion.",
+      "detente": "En 1929, l’Américain Edmund Jacobson a publié sa méthode de relaxation : contracter un muscle, puis le relâcher. Le contraste aide à sentir la détente.",
+      "liste": "En 1927, la psychologue Bluma Zeigarnik a montré qu’une tâche interrompue reste mieux en mémoire qu’une tâche finie. On parle depuis d’effet Zeigarnik.",
+      "temps": "Pour dire le temps, les Grecs anciens avaient deux mots. Le **chronos** est le temps qui s’écoule, le **kairos** le bon moment à saisir.",
+      "soirees": "Le **couvre-feu** était d’abord une cloche du soir. Elle invitait à couvrir les braises du foyer pour la nuit.",
+      "soutien": "En 2006, une étude américaine a montré que tenir la main d’un proche calme le cerveau face à une menace."
+    },
+    "courts": {
+      "corps": "Le mot stress",
+      "pensees": "Le mot ruminer",
+      "charge": "Une tâche à la fois",
+      "sommeil": "L’hormone du stress",
+      "irritabilite": "Le rôle de l’amygdale",
+      "souffle": "Douze soupirs par heure",
+      "inquietude": "Le mot inquiet",
+      "pause": "Otium et negotium",
+      "reveils": "Le premier sommeil",
+      "alerte": "Sur le qui-vive",
+      "coeur": "Le cœur et le souffle",
+      "attention": "L’esprit vagabond",
+      "energie": "Un cerveau gourmand",
+      "recup": "L’inertie du sommeil",
+      "larmes": "Trois sortes de larmes",
+      "detente": "Contracter, puis relâcher",
+      "liste": "L’effet Zeigarnik",
+      "temps": "Chronos et kairos",
+      "soirees": "Le couvre-feu",
+      "soutien": "Une main qui apaise"
     },
     "zones": {
       "calme": "Calme",
@@ -111,14 +172,14 @@
         "texte": "Rien d’inhabituel : la vie apporte son lot de pressions. C’est le bon moment pour installer de petits gestes, avant que la charge ne monte.",
         "conseils": [
           "Trois fois par jour, prends trois respirations lentes, l’expiration plus longue que l’inspiration.",
-          "Ce soir, écris les trois choses qui te pèsent. Puis choisis-en une seule pour demain.",
+          "Ce soir, écris les trois choses qui te pèsent. Puis choisis-en une pour demain.",
           "Garde chaque jour un moment rien qu’à toi, même dix minutes."
         ]
       },
       "charge": {
         "nom": "Une période chargée",
         "titre": "Ta période est **chargée**",
-        "texte": "Ton corps et ta tête portent beaucoup en ce moment. Ce n’est pas un échec : c’est un signal pour ralentir et prendre soin de toi.",
+        "texte": "Ces derniers temps te demandent beaucoup. Ce n’est pas un échec : c’est un signal pour ralentir et prendre soin de toi.",
         "conseils": [
           "Allège ta liste : trois priorités par jour, pas plus.",
           "Toutes les deux heures, offre-toi deux minutes pour respirer lentement.",
@@ -130,14 +191,70 @@
         "titre": "Ta période est **très chargée**",
         "texte": "Tu portes beaucoup, peut-être depuis un moment. Ce test n’est qu’un repère, mais ce repère mérite ton attention. Accorde-toi de la douceur cette semaine.",
         "conseils": [
-          "Parles-en à un médecin ou à une personne de confiance, dès cette semaine.",
           "Garde chaque jour dix minutes d’arrêt complet, sans écran.",
-          "Quand tout monte d’un coup, pose tes pieds au sol et souffle lentement."
+          "Quand tout monte d’un coup, pose tes pieds au sol et souffle lentement.",
+          "Confie ce que tu vis à une personne de confiance, dès cette semaine."
         ]
       }
     },
-    "conseils_t": "Trois idées pour cette semaine",
+    "axes_t": "Où ton stress pèse le plus",
+    "portraits": {
+      "corps": "C’est **ton corps** qui encaisse le plus. Face à la pression, les muscles se tendent et le souffle se raccourcit, comme pour se préparer à agir.",
+      "pensees": "Ce sont surtout **tes pensées** qui portent la charge. Ta tête cherche des solutions même au repos, alors elle tourne et s’éparpille.",
+      "emotions": "Ton stress passe surtout par **tes émotions**. Quand les réserves baissent, la patience s’use et tout touche plus fort.",
+      "repos": "C’est **ton repos** qui en pâtit le plus. Le stress de la journée s’invite le soir et grignote la recharge de la nuit.",
+      "rythme": "C’est surtout **ton rythme** qui pèse. Tes journées vont plus vite que toi et laissent peu de place pour souffler.",
+      "diffus": "Aucune zone ne ressort vraiment. Ton stress se répartit un peu partout, sans pic marqué.",
+      "leger": "Aucune zone ne pèse vraiment en ce moment. Le stress passe sans s’installer."
+    },
+    "appuis": {
+      "deux": "Ce qui t’aide déjà : du temps pour toi et une personne à qui te confier. Garde ces deux appuis bien vivants.",
+      "pause": "Ce qui t’aide déjà : tu prends du temps pour toi. Garde ce rendez-vous, même les jours chargés.",
+      "soutien": "Ce qui t’aide déjà : une personne à qui te confier. Ce lien compte, continue de le nourrir."
+    },
+    "conseils_t": "Trois conseils pour toi",
+    "conseils_q": {
+      "corps": "Toutes les deux heures, monte les épaules vers les oreilles, puis laisse-les tomber en expirant. Desserre aussi la mâchoire.",
+      "pensees": "Quand une pensée tourne en boucle, écris-la en une phrase. Posée sur le papier, elle prend moins de place.",
+      "charge": "Chaque matin, choisis trois priorités, pas plus. Ce qui reste pour demain n’est pas un échec.",
+      "sommeil": "Une heure avant de dormir, note ce qui te préoccupe et ce que tu feras demain. Ta tête n’a plus à le garder.",
+      "irritabilite": "Quand l’agacement monte, souffle lentement trois fois avant de répondre. Ces quelques secondes changent souvent la suite.",
+      "souffle": "Trois fois par jour, inspire sur quatre temps et expire sur six. Une expiration longue aide le corps à ralentir.",
+      "inquietude": "Face à une inquiétude, demande-toi ce que tu peux faire aujourd’hui. Fais ce petit pas et laisse le reste à demain.",
+      "pause": "Note dans ton agenda dix minutes rien qu’à toi, chaque jour. Traite-les comme un vrai rendez-vous.",
+      "reveils": "Si tu te réveilles la nuit, ne regarde pas l’heure. Respire lentement, sans chercher à dormir à tout prix.",
+      "alerte": "Quand tu te sens sur le qui-vive, pose bien les pieds au sol. Nomme ensuite cinq choses que tu vois autour de toi.",
+      "coeur": "Quand ton cœur s’emballe, pose une main sur ta poitrine. Puis allonge doucement chaque expiration, cinq fois de suite.",
+      "attention": "Travaille par blocs de vingt-cinq minutes, une tâche à la fois, le téléphone hors de vue.",
+      "energie": "Repère le creux d’énergie de ta journée et places-y une vraie pause, loin des écrans.",
+      "recup": "Garde une heure de lever régulière, même le week-end. Ton horloge interne aime la régularité.",
+      "larmes": "Si les larmes viennent, laisse-les couler sans te juger. Puis offre-toi un moment doux, comme une boisson chaude.",
+      "detente": "Le soir, serre les poings cinq secondes, puis relâche. Ce contraste aide ton corps à retrouver la détente.",
+      "liste": "Vide ta tête sur un papier, puis entoure trois priorités. Le reste peut attendre sur la feuille.",
+      "temps": "Garde dix minutes de marge entre deux rendez-vous. Ce petit vide t’évite de courir.",
+      "soirees": "Fixe une heure de fin pour le travail et les écrans. Puis marque la fin de ta journée par un petit rituel.",
+      "soutien": "Choisis une personne de confiance et raconte-lui ta semaine. Quelques mots suffisent pour commencer."
+    },
+    "conseils_axe": {
+      "corps": "Bouge un peu chaque jour : dix minutes de marche aident à relâcher la tension du corps.",
+      "pensees": "Offre à ta tête un vrai répit : deux minutes à suivre ton souffle, sans rien résoudre.",
+      "emotions": "Chaque soir, mets un mot sur l’émotion la plus présente de ta journée. La nommer aide à prendre du recul.",
+      "repos": "Prépare tes soirées comme une descente douce, avec une lumière tamisée et des gestes plus lents.",
+      "rythme": "Cette semaine, dis non à une demande ou confie une tâche à quelqu’un."
+    },
+    "premier_t": "Ton premier pas, aujourd’hui",
+    "premier": {
+      "corps": "Ce soir, allonge-toi trois minutes. À chaque expiration, laisse tes épaules descendre un peu plus.",
+      "pensees": "Prends cinq minutes pour écrire tout ce qui tourne dans ta tête. Puis ferme le carnet.",
+      "emotions": "Mets un mot sur ce que tu ressens, maintenant. Puis dis-le à quelqu’un ou écris-le.",
+      "repos": "Ce soir, éteins les écrans trente minutes avant de dormir. Note ce qui te préoccupe, puis pose le carnet.",
+      "rythme": "Retire une chose de ta liste du jour. Offre-toi dix minutes sans rien prévoir.",
+      "diffus": "Prends trois respirations lentes, maintenant. Puis remarque une chose qui va bien aujourd’hui."
+    },
     "note": "Ce test donne un repère, pas un avis médical. Si tu souffres ou si ce poids dure depuis longtemps, parles-en à un médecin.",
+    "note_t": "Ce test reste un repère",
+    "note_forte": "Ce test reste un repère, pas un avis médical. Ton score est élevé, et ce poids mérite d’être partagé. Parles-en à un médecin ou à un professionnel de santé, dès cette semaine si tu le peux.",
+    "note_coeur": "Si ton cœur s’emballe souvent sans effort, parles-en aussi à un médecin.",
     "outils_t": "Des outils gratuits pour souffler",
     "outils": {
       "respiration": [
@@ -145,12 +262,40 @@
         "La cohérence cardiaque en 5 minutes"
       ],
       "sphere": [
-        "Inspirer, expirer",
-        "Une sphère qui respire avec toi"
+        "Sphère de respiration",
+        "Une sphère de lumière qui respire avec toi"
       ],
       "jacobson": [
-        "Relaxation musculaire",
-        "Relâche tes muscles un à un"
+        "Relaxation Jacobson",
+        "Contracte, puis relâche chaque zone du corps"
+      ],
+      "bodyscan": [
+        "Body scan guidé",
+        "Parcours ton corps, guidé par la voix"
+      ],
+      "mandala": [
+        "Mandala animé",
+        "Un mandala de lumière pour poser ta tête"
+      ],
+      "minuteur": [
+        "Minuteur",
+        "Une pause méditée, avec gong ou bol tibétain"
+      ],
+      "humeur": [
+        "Météo des émotions",
+        "Ton ciel intérieur du jour, puis trois gestes"
+      ],
+      "sons": [
+        "Sons relaxants",
+        "Pluie, feu de bois ou bruit blanc, à ton goût"
+      ],
+      "sommeil": [
+        "Test sommeil",
+        "Fais le point sur tes nuits"
+      ],
+      "calcsommeil": [
+        "Calculateur de sommeil",
+        "Ton heure de coucher, cycle après cycle"
       ]
     },
     "seances_t": "Des séances de l’app pour souffler",
@@ -168,10 +313,14 @@
       "cons06": "De la bienveillance pour toi, puis pour les autres.",
       "lieux02": "Une pagode au milieu des lotus, sous une pluie douce.",
       "appren05": "Regarder passer les pensées comme des trains, sans monter dedans.",
-      "appren01": "Parcourir le corps région par région, pour sentir où ça serre."
+      "appren01": "Parcourir le corps région par région, pour sentir où ça serre.",
+      "corpsc03": "Relâcher peu à peu tout effort et laisser venir le sommeil.",
+      "tradi02": "Poser l’esprit sur un point unique, à la manière tibétaine.",
+      "4minut06": "Desserrer ce qui s’est crispé après une dispute.",
+      "tradi10": "Revoir ta journée sans te juger, puis préparer demain."
     },
-    "app": "Dans l’app MeditaDream, l’Oracle te demande comment tu te sens et te propose des séances pour souffler. {meds} méditations guidées, gratuites, sans publicité ni compte.",
-    "partage": "J’ai fait le point sur mon stress avec ce test gratuit et non médical. Deux minutes, dix questions.",
+    "app": "Dans l’app MeditaDream, l’Oracle te demande comment tu te sens et te propose des séances pour souffler. Elle offre {meds} méditations guidées, gratuites, sans publicité ni compte.",
+    "partage": "J’ai fait le point sur mon stress avec ce test gratuit et non médical. Quatre minutes, vingt questions.",
     "avant": "La fois précédente ({quand}) : {s} sur {m}.",
     "auj": "aujourd’hui",
     "hier": "hier",
@@ -189,7 +338,7 @@
       "id": "definition",
       "h2": "Un test de stress, c’est quoi ?",
       "toc": "Définition",
-      "def": "Un **test de stress** est une courte série de questions sur ton vécu récent. Il te donne un repère sur ta charge du moment. Ce n’est ni une mesure médicale ni un diagnostic.",
+      "def": "Un **test de stress** est une courte série de questions sur ton vécu récent. Il te donne un repère sur ta charge du moment. Ce n’est ni une mesure médicale ni un avis de médecin.",
       "p": [
         "Celui-ci a été écrit par l’équipe MeditaDream, avec des mots de tous les jours. Il est gratuit, sans inscription et en français."
       ]
@@ -205,16 +354,16 @@
           "Pas seulement à ta pire journée ni à ta meilleure. Garde en tête toute la période."
         ],
         [
-          "Réponds aux dix questions",
+          "Réponds aux vingt questions",
           "Jamais, parfois, souvent ou très souvent. Ta première réponse est souvent la plus juste."
         ],
         [
           "Découvre ton palier",
-          "La jauge te place sur une échelle de stress en quatre paliers, du calme à la forte charge."
+          "La jauge te place sur une échelle de stress en quatre paliers. Des barres montrent où ton stress pèse le plus."
         ],
         [
           "Choisis un premier geste",
-          "Trois conseils, des outils gratuits et des séances guidées t’attendent sous ton résultat."
+          "Trois conseils ciblés, des outils gratuits et des séances guidées t’attendent sous ton résultat."
         ]
       ],
       "p2": [
@@ -226,7 +375,7 @@
       "h2": "Une échelle de stress en quatre paliers",
       "toc": "Les quatre paliers",
       "p": [
-        "Chaque réponse compte de 0 à 3 points. Le total va de 0 à 30 et te place sur l’un des quatre paliers."
+        "Chaque réponse compte de 0 à 3 points. Le total va de 0 à 60 et te place sur l’un des quatre paliers."
       ],
       "table": {
         "head": [
@@ -237,28 +386,29 @@
         "rows": [
           [
             "Plutôt calme",
-            "0 à 7",
+            "0 à 14",
             "La tension reste légère. Tes appuis fonctionnent bien."
           ],
           [
             "Quelques tensions",
-            "8 à 14",
+            "15 à 29",
             "La pression monte par moments. De petits gestes suffisent souvent."
           ],
           [
             "Une période chargée",
-            "15 à 22",
+            "30 à 44",
             "Ton corps et ta tête portent beaucoup. Il est temps de ralentir."
           ],
           [
             "Une période très chargée",
-            "23 à 30",
+            "45 à 60",
             "Le poids est lourd. Parles-en à un médecin ou à une personne de confiance."
           ]
         ]
       },
       "p2": [
-        "Le score n’est pas une note. Il change avec les périodes de ta vie, et c’est normal."
+        "Le score n’est pas une note. Il change avec les périodes de ta vie, et c’est normal.",
+        "Ton résultat détaille aussi cinq zones, de ton corps au rythme de tes journées."
       ]
     },
     {
@@ -283,8 +433,8 @@
         ]
       ],
       "p2": [
-        "Ces signes sont des messages, pas des fautes. Les repérer tôt aide à ralentir avant que la charge ne monte.",
-        "Ce sont surtout tes nuits qui en pâtissent ? Fais aussi notre [test sommeil](/fr/outils/test-sommeil.html) en deux minutes."
+        "Ces signes sont des messages, pas des fautes. Les repérer tôt aide à ralentir avant que la charge ne monte. Si ton corps reste noué, essaie la [technique de relaxation](/fr/outils/relaxation-musculaire-progressive.html) de Jacobson : sept zones en 4 min 20 s.",
+        "Ce sont surtout tes nuits qui en pâtissent ? Fais aussi notre [test sommeil](/fr/outils/test-sommeil.html)."
       ]
     },
     {
@@ -296,7 +446,7 @@
       ],
       "ul": [
         "**Respirer lentement** : quelques minutes de [cohérence cardiaque](/fr/exercice-de-respiration-coherence-cardiaque.html) apaisent le souffle, et le corps suit.",
-        "**Poser ce qui pèse** : le soir, écris tes soucis puis choisis-en un seul pour demain.",
+        "**Poser ce qui pèse** : le soir, écris tes soucis puis choisis-en un pour demain.",
         "**Faire une vraie pause** : une [méditation rapide](/fr/meditations/meditation-courte-4-minutes.html) de 4 minutes suffit à couper la course."
       ],
       "p2": [
@@ -310,7 +460,7 @@
       "toc": "Charge mentale",
       "p": [
         "La **charge mentale**, c’est la liste invisible que ta tête porte en permanence. Rendez-vous, courses, messages à rappeler : elle ne s’arrête jamais vraiment.",
-        "Plus cette liste est longue, plus il devient difficile de décrocher. C’est souvent elle qui garde le stress allumé le soir."
+        "Plus cette liste est longue, plus il devient difficile de décrocher. C’est souvent elle qui garde le stress allumé le soir. Le soir venu, ralentis ton [rythme respiratoire](/fr/outils/inspirer-expirer.html) en suivant une sphère qui grandit puis se vide."
       ],
       "ul": [
         "Écris tout ce qui te passe par la tête, sans trier.",
@@ -344,7 +494,7 @@
     "t": "Souffle un peu avec l’app MeditaDream",
     "bandeau": "L’Oracle te demande comment tu te sens et te propose des séances. {meds} méditations guidées, gratuites, sans publicité ni compte.",
     "p": [
-      "Dans l’app MeditaDream, l’Oracle commence par une question simple : « Comment te sens-tu ? » Il te propose ensuite des conseils et des séances adaptées.",
+      "Dans l’app MeditaDream, l’Oracle commence par une question simple. « Comment te sens-tu ? » Il te propose ensuite des conseils et des séances adaptées.",
       "Les jours chargés, les séances de 4 minutes se glissent partout. Les plus longues t’aident à relâcher le corps en profondeur."
     ],
     "seances": [
@@ -377,8 +527,8 @@
       "C’est un repère simple, pas une mesure médicale. Il t’aide à faire le point et à suivre ton niveau de stress dans le temps."
     ],
     [
-      "Ce test pose-t-il un diagnostic ?",
-      "Non. Il ne pose aucun diagnostic et ne remplace pas un médecin. Si tu souffres, parles-en à un médecin."
+      "Ce test remplace-t-il un avis médical ?",
+      "Non. Il donne un repère et ne remplace pas un médecin. Si tu souffres, parles-en à un médecin."
     ],
     [
       "Est-ce un test de burn-out ?",
@@ -386,11 +536,11 @@
     ],
     [
       "Combien de temps dure le test ?",
-      "Deux minutes environ. Dix questions, une seule réponse à chaque fois."
+      "Quatre minutes environ. Vingt questions, une réponse à chaque fois."
     ],
     [
       "Mes réponses sont-elles enregistrées ?",
-      "Non. Rien n’est envoyé. Seul ton dernier passage reste dans ce navigateur, pour te le rappeler la prochaine fois."
+      "Non. Rien n’est envoyé. Ton dernier passage reste juste dans ce navigateur, pour te le rappeler la prochaine fois."
     ],
     [
       "Tous les combien refaire ce test ?",
@@ -398,7 +548,7 @@
     ],
     [
       "Que faire si mon score est élevé ?",
-      "Commence par un seul geste, comme trois respirations lentes plusieurs fois par jour. Et si ce poids dure, parles-en à un médecin."
+      "Commence par un geste simple, comme trois respirations lentes plusieurs fois par jour. Et si ce poids dure, parles-en à un médecin."
     ]
   ]
 }

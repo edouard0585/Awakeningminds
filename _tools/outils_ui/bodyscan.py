@@ -8,10 +8,18 @@ Ce module contient aussi le LECTEUR GUIDÉ COMMUN (silhouette, gabarit HTML, sty
 Scripts : assets/outils/guide-audio.js (commun) puis assets/outils/bodyscan.js (lampe, vague, nom de la zone).
 Narration (CDN, lue par <audio>) : <AUDIO>/<langue>/bodyscan.mp3 ; découpage ligne par ligne copié de
 ~/audit-audio/meditadream/outils-site-0812/sortie/narration/<langue>/bodyscan.json dans assets/outils/bodyscan/carte-<langue>.json.
-Textes : _tools/outils/bodyscan_<langue>.json (clé « outil »)."""
+Textes : _tools/outils/bodyscan_<langue>.json (clé « outil »).
+
+11-12-2026 (« bien plus joli, coloré, réaliste », dans le style peint de l'app) : le corps est peint
+(assets/outils/bodyscan/corps-de-lumiere.webp, tiré de ce contour par ~/Documents/outils-meditadream-0812/travail/bodyscan/
+peindre_corps.py : verre nocturne éclairé d'en haut à gauche, nébuleuse, poussière d'étoiles, liseré doré) ; aura et ciel étoilé
+derrière lui ; la lampe est une lumière chaude qui balaie la zone ; les zones parcourues se couvrent d'étoiles ; frontières en
+pointillés d'étoiles ; boutons dorés en relief ; chapitres (les étapes) et « Silence » illustrés par les images de l'app
+(assets/outils/bodyscan/<nom>-30|60.webp, reprises de ~/MindExplorerOffline/assets/icones) ; animations en pause quand le
+lecteur est hors de l'écran ou l'onglet caché (assets/outils/bodyscan/veille.js)."""
 import json, os, re
 
-JS = ['commun', 'guide-audio', 'bodyscan']
+JS = ['commun', 'guide-audio', 'bodyscan', 'bodyscan/veille']
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
 SONS = ['pluie', 'riviere', 'bols', 'f432']          # boucles CC0 (et 432 Hz d'Edouard) : aucun crédit obligatoire
@@ -88,64 +96,162 @@ DETAILS = [   # frontières de la « carte » du corps, en pointillés très dis
 ]
 DOS = 'M70 104C92 95 148 95 170 104L166 200C150 214 90 214 74 200Z'   # lueur derrière le dos (halo autour du torse)
 TOUT = BASE
-
-
-def silhouette(defs='', dessous='', dedans='', dessus=''):
-    """La silhouette : halo, corps, zones (teinte + lueur) découpées par le contour, frontières pointillées, trait doré."""
-    B = contour()
-    zt = ''.join(f'<path class="ga-zt" data-z="{k}" d="{d}"/>' for k, d in ZONES.items())
-    gs = ''.join((f'<g transform="rotate({a} {cx} {cy})">' if a else '') + f'<ellipse class="ga-g" data-g="{k}" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>'
-                 + ('</g>' if a else '') for k, (cx, cy, rx, ry, a) in LUEURS.items())
-    return ('<svg class="ga-svg" viewBox="0 0 240 500" width="240" height="500" aria-hidden="true" focusable="false"><defs>'
-            f'<clipPath id="ga-clip"><path d="{B}"/></clipPath>'
-            '<linearGradient id="ga-or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E3B5"/><stop offset=".55" stop-color="#E2C285"/><stop offset="1" stop-color="#b8934f"/></linearGradient>'
-            '<linearGradient id="ga-chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27244b"/><stop offset=".6" stop-color="#1d1b3a"/><stop offset="1" stop-color="#16142c"/></linearGradient>'
-            '<radialGradient id="ga-lum"><stop offset="0" stop-color="#FFF6DF" stop-opacity=".95"/><stop offset=".45" stop-color="#F3D9A4" stop-opacity=".5"/><stop offset="1" stop-color="#E2C285" stop-opacity="0"/></radialGradient>'
-            '<radialGradient id="ga-sol-g"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".9"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient>'
-            '<filter id="ga-flou" x="-40%" y="-20%" width="180%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>'
-            f'{defs}</defs>'
-            '<ellipse class="ga-sol" cx="120" cy="488" rx="74" ry="7"/>'
-            f'<path class="ga-dos" d="{DOS}" filter="url(#ga-flou)"/><path class="ga-halo" d="{B}" filter="url(#ga-flou)"/>{dessous}'
-            f'<path class="ga-corps" d="{B}"/><g clip-path="url(#ga-clip)"><g class="ga-zs">{zt}</g>{dedans}<g class="ga-gs">{gs}</g></g>'
-            f'<g class="ga-det">{"".join(f"<path d={chr(34)}{d}{chr(34)}/>" for d in DETAILS)}</g><path class="ga-trait" d="{B}"/>{dessus}</svg>')
-
-
-# ───────────────────────────── icônes des commandes (24 × 24, couleur du texte) ─────────────────────────────
-ICO = {
-    'prec': '<path d="M6 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 5.8v12.4a.8.8 0 0 1-1.2.7L9 12.7a.8.8 0 0 1 0-1.4l8.8-6.2a.8.8 0 0 1 1.2.7z" fill="currentColor"/>',
-    'suiv': '<path d="M18 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 5.8v12.4a.8.8 0 0 0 1.2.7l8.8-6.2a.8.8 0 0 0 0-1.4L6.2 5.1A.8.8 0 0 0 5 5.8z" fill="currentColor"/>',
-    'rec': '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.2 2.8v4.4h4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="currentColor" font-family="Avenir Next,Segoe UI,sans-serif">15</text>',
-    'av': '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.8 2.8v4.4h-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="currentColor" font-family="Avenir Next,Segoe UI,sans-serif">15</text>',
-    'lire': '<path class="l" d="M8 5.6v12.8a1 1 0 0 0 1.5.9l10-6.4a1 1 0 0 0 0-1.7l-10-6.4A1 1 0 0 0 8 5.6z" fill="currentColor"/>'
-            '<g class="p" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g>',
+CORPS = ('/assets/outils/bodyscan/corps-de-lumiere.webp', 30, 2, 180, 494)   # le corps peint et sa place dans le viewBox (x, y, l, h)
+# zones déjà parcourues : un voile chaud semé d'étoiles (motif de 47 × 53, continu d'une zone à l'autre)
+ETOILES_VU = [(4, 6, .75, '#FFF3D6', .85), (17, 3, .5, '#FFF3D6', .6), (29, 11, .95, '#FFE2A8', .8), (41, 5, .55, '#E8DCFF', .65),
+              (10, 21, .5, '#E8DCFF', .55), (23, 27, .8, '#FFF3D6', .75), (37, 24, .45, '#FFF3D6', .5), (6, 38, .9, '#FFE2A8', .7),
+              (19, 45, .55, '#FFF3D6', .6), (33, 40, .7, '#E8DCFF', .6), (44, 48, .5, '#FFE2A8', .55)]
+# illustrations de l'app (assets/outils/<outil>/<nom>-30.webp et -60.webp) : texte alternatif par langue
+ALTS = {
+    'allonge-sur-tapis': {'fr': 'Personne allongée sur un tapis, au repos', 'en': 'Person lying at rest on a mat',
+                          'es': 'Persona tumbada en reposo sobre una esterilla'},
+    'main-sur-la-mousse': {'fr': 'Main posée sur une pierre couverte de mousse', 'en': 'Hand resting on a mossy stone',
+                           'es': 'Mano apoyada en una piedra cubierta de musgo'},
+    'visage-serein': {'fr': 'Visage serein aux yeux fermés', 'en': 'Serene face with closed eyes', 'es': 'Rostro sereno con los ojos cerrados'},
+    'etirement-du-cote': {'fr': 'Femme assise qui étire un bras au-dessus de la tête', 'en': 'Seated woman stretching one arm overhead',
+                          'es': 'Mujer sentada que estira un brazo por encima de la cabeza'},
+    'mains-au-repos': {'fr': 'Mains ouvertes posées l’une dans l’autre', 'en': 'Open hands resting one in the other',
+                       'es': 'Manos abiertas apoyadas una sobre la otra'},
+    'mains-sur-le-coeur': {'fr': 'Femme souriante, les mains sur le cœur', 'en': 'Smiling woman with her hands on her heart',
+                           'es': 'Mujer sonriente con las manos sobre el corazón'},
+    'main-sur-le-ventre': {'fr': 'Homme assis, une main posée sur le ventre', 'en': 'Seated man with one hand on his belly',
+                           'es': 'Hombre sentado con una mano sobre el vientre'},
+    'empreintes-de-pas': {'fr': 'Empreintes de pieds gravées dans la pierre', 'en': 'Footprints carved into stone',
+                          'es': 'Huellas de pies grabadas en la piedra'},
+    'meditant-aureole': {'fr': 'Silhouette en méditation dans un halo doré', 'en': 'Meditating figure inside a golden halo',
+                         'es': 'Figura en meditación dentro de un halo dorado'},
+    'soleil-dore': {'fr': 'Soleil doré aux rayons ciselés', 'en': 'Golden sun with finely carved rays', 'es': 'Sol dorado de rayos cincelados'},
+    'meditant-assis': {'fr': 'Homme assis en tailleur, les yeux fermés', 'en': 'Man sitting cross-legged with his eyes closed',
+                       'es': 'Hombre sentado con las piernas cruzadas y los ojos cerrados'},
+    'souffle-expire': {'fr': 'Homme qui expire lentement, les yeux fermés', 'en': 'Man breathing out slowly with his eyes closed',
+                       'es': 'Hombre que exhala despacio con los ojos cerrados'},
+    'homme-qui-marche': {'fr': 'Homme qui marche pieds nus dans l’herbe', 'en': 'Man walking barefoot through the grass',
+                         'es': 'Hombre que camina descalzo sobre la hierba'},
+    'front-pose-au-sol': {'fr': 'Posture de l’enfant, le front posé sur le tapis', 'en': 'Child’s pose with the forehead resting on the mat',
+                          'es': 'Postura del niño con la frente apoyada en la esterilla'},
+    'plume-sur-galet': {'fr': 'Plume blanche posée sur un galet', 'en': 'White feather resting on a pebble', 'es': 'Pluma blanca sobre un guijarro'},
 }
 
 
-def ico(k):
-    return f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICO[k]}</svg>'
+def _lueur(k, cx, cy, rx, ry):
+    return f'<ellipse class="ga-g" data-g="{k}" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>'
+
+
+def silhouette(defs='', dessous='', dedans='', dessus='', lueur=None):
+    """La silhouette : sol, halo, corps peint (image) posé sur un fond uni de secours, zones (teinte + lueur) découpées par le
+    contour, frontières en pointillés d'étoiles, trait doré. lueur(k, cx, cy, rx, ry) : balisage de la lueur d'une zone."""
+    B = contour()
+    src, x0, y0, wu, hu = CORPS
+    zt = ''.join(f'<path class="ga-zt" data-z="{k}" d="{d}"/>' for k, d in ZONES.items())
+    gs = ''.join((f'<g transform="rotate({a} {cx} {cy})">' if a else '') + (lueur or _lueur)(k, cx, cy, rx, ry) + ('</g>' if a else '')
+                 for k, (cx, cy, rx, ry, a) in LUEURS.items())
+    vu = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" fill-opacity="{o}"/>' for x, y, r, c, o in ETOILES_VU)
+    return ('<svg class="ga-svg" viewBox="0 0 240 500" width="240" height="500" aria-hidden="true" focusable="false"><defs>'
+            f'<clipPath id="ga-clip"><path d="{B}"/></clipPath>'
+            '<linearGradient id="ga-or" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#FFF3D4"/><stop offset=".4" stop-color="#EBCB8C"/><stop offset="1" stop-color="#A9844A"/></linearGradient>'
+            '<linearGradient id="ga-chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2556"/><stop offset=".6" stop-color="#1f1d48"/><stop offset="1" stop-color="#171840"/></linearGradient>'
+            '<radialGradient id="ga-lum"><stop offset="0" stop-color="#FFF8E6" stop-opacity=".95"/><stop offset=".35" stop-color="#FFE0A6" stop-opacity=".6"/>'
+            '<stop offset=".7" stop-color="#F0A97E" stop-opacity=".18"/><stop offset="1" stop-color="#C9A0FF" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="ga-sol-g"><stop offset="0" stop-color="#FFF1CF" stop-opacity=".95"/><stop offset=".32" stop-color="#F3D9A4" stop-opacity=".55"/>'
+            '<stop offset=".68" stop-color="#A88CFF" stop-opacity=".16"/><stop offset="1" stop-color="#A88CFF" stop-opacity="0"/></radialGradient>'
+            '<filter id="ga-flou" x="-40%" y="-20%" width="180%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>'
+            f'<pattern id="ga-vu" width="47" height="53" patternUnits="userSpaceOnUse"><rect width="47" height="53" fill="#FFE2AE" fill-opacity=".07"/>{vu}</pattern>'
+            f'{defs}</defs>'
+            '<ellipse class="ga-sol" cx="120" cy="488" rx="80" ry="8"/>'
+            f'<path class="ga-dos" d="{DOS}" filter="url(#ga-flou)"/><path class="ga-halo" d="{B}" filter="url(#ga-flou)"/>{dessous}'
+            f'<path class="ga-corps" d="{B}"/><image class="ga-peint" href="{src}" x="{x0}" y="{y0}" width="{wu}" height="{hu}" preserveAspectRatio="none"/>'
+            f'<g clip-path="url(#ga-clip)"><g class="ga-zs">{zt}</g>{dedans}<g class="ga-gs">{gs}</g></g>'
+            f'<g class="ga-det">{"".join(f"<path d={chr(34)}{d}{chr(34)}/>" for d in DETAILS)}</g><path class="ga-trait" d="{B}"/>{dessus}</svg>')
+
+
+# ───────────────────────────── icônes des commandes (24 × 24) ─────────────────────────────
+# Glyphes d'or en relief sur les boutons sombres (ombre portée + dégradé), glyphe gravé dans l'or sur les boutons dorés.
+FORMES = {
+    'prec': ('<g stroke="none"><rect x="5" y="5" width="2.4" height="14" rx="1.2"/>'
+             '<path d="M19 5.8v12.4a.8.8 0 0 1-1.2.7L9 12.7a.8.8 0 0 1 0-1.4l8.8-6.2a.8.8 0 0 1 1.2.7z"/></g>'),
+    'suiv': ('<g stroke="none"><rect x="16.6" y="5" width="2.4" height="14" rx="1.2"/>'
+             '<path d="M5 5.8v12.4a.8.8 0 0 0 1.2.7l8.8-6.2a.8.8 0 0 0 0-1.4L6.2 5.1A.8.8 0 0 0 5 5.8z"/></g>'),
+    'rec': ('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke-width="1.9" stroke-linecap="round"/>'
+            '<path d="M6.2 2.8v4.4h4.4" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<text x="12" y="15.5" text-anchor="middle" font-size="7.8" font-weight="700" stroke="none" font-family="Avenir Next,Segoe UI,sans-serif">15</text>'),
+    'av': ('<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke-width="1.9" stroke-linecap="round"/>'
+           '<path d="M17.8 2.8v4.4h-4.4" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+           '<text x="12" y="15.5" text-anchor="middle" font-size="7.8" font-weight="700" stroke="none" font-family="Avenir Next,Segoe UI,sans-serif">15</text>'),
+}
+LECTURE = 'M8 5.6v12.8a1 1 0 0 0 1.5.9l10-6.4a1 1 0 0 0 0-1.7l-10-6.4A1 1 0 0 0 8 5.6z'
+PAUSE = '<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>'
+
+
+def _deg(i, stops):
+    return (f'<linearGradient id="{i}" x1="0" y1="0" x2=".35" y2="1">'
+            + ''.join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in stops) + '</linearGradient>')
+
+
+def ico(k, sfx=''):
+    """Icône d'une commande ; sfx rend les identifiants uniques quand la même icône paraît deux fois."""
+    i = f'ga-i-{k}{sfx}'
+    if k == 'lire':   # gravé : creux sombre, arête claire en dessous
+        tri, bar = f'<path d="{LECTURE}"/>', PAUSE
+        return (f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs>{_deg(i, [(0, "#4a3214"), (1, "#1f1507")])}</defs>'
+                f'<g class="l"><g fill="#FFF6DC" fill-opacity=".6" transform="translate(0 .8)">{tri}</g><g fill="url(#{i})">{tri}</g></g>'
+                f'<g class="p"><g fill="#FFF6DC" fill-opacity=".6" transform="translate(0 .8)">{bar}</g><g fill="url(#{i})">{bar}</g></g></svg>')
+    f = FORMES[k]
+    return (f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs>{_deg(i, [(0, "#FFF6DE"), (.45, "#EFD39A"), (1, "#B3843F")])}</defs>'
+            f'<g fill="#000" stroke="#000" opacity=".55" transform="translate(0 .9)">{f}</g>'
+            f'<g fill="url(#{i})" stroke="url(#{i})">{f}</g></svg>')
 
 
 # ───────────────────────────── styles communs du lecteur (.ga-) ─────────────────────────────
 GA_CSS = """
 .ga{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:22px 44px;align-items:center}
 .ga-scene{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;height:clamp(440px,66vh,610px);isolation:isolate;-webkit-tap-highlight-color:transparent}
-.ga-scene::before{content:"";position:absolute;left:50%;top:50%;width:min(112%,470px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.94);z-index:-1;border-radius:50%;
- background:radial-gradient(closest-side,rgba(var(--acc-rgb),.24),rgba(var(--acc-rgb),.07) 52%,rgba(10,10,20,0));opacity:.75;transition:opacity 1.6s,transform 2.4s ease}
-.ga[data-etat=lecture] .ga-scene::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.ga-scene::before{content:"";position:absolute;left:50%;top:50%;width:min(118%,500px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.96);z-index:-1;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(255,214,150,.2),rgba(255,214,150,.06) 46%,rgba(255,214,150,0) 72%),
+ radial-gradient(closest-side at 36% 38%,rgba(150,118,255,.22),rgba(150,118,255,0) 72%),
+ radial-gradient(closest-side at 66% 66%,rgba(70,190,220,.14),rgba(70,190,220,0) 70%),
+ radial-gradient(closest-side at 62% 28%,rgba(255,140,190,.1),rgba(255,140,190,0) 70%);
+ opacity:.8;animation:ga-aura 14s ease-in-out infinite}
+.ga[data-etat=lecture] .ga-scene::before{animation-duration:10s}
+@keyframes ga-aura{0%,100%{transform:translate(-50%,-50%) scale(.95);opacity:.72}50%{transform:translate(-50%,-50%) scale(1.03);opacity:1}}
+.ga-scene::after{content:"";position:absolute;inset:2% 0;z-index:-1;pointer-events:none;opacity:.85;
+ background-image:radial-gradient(circle at 31% 63%,rgba(226,220,255,0.85) 0,rgba(226,220,255,0) 1.4px),
+ radial-gradient(circle at 96% 13%,rgba(226,220,255,0.55) 0,rgba(226,220,255,0) 1.7px),
+ radial-gradient(circle at 6% 28%,rgba(226,220,255,0.85) 0,rgba(226,220,255,0) 1px),
+ radial-gradient(circle at 28% 47%,rgba(255,246,220,0.7) 0,rgba(255,246,220,0) 1px),
+ radial-gradient(circle at 82% 15%,rgba(255,236,200,0.85) 0,rgba(255,236,200,0) 1.7px),
+ radial-gradient(circle at 21% 92%,rgba(255,246,220,0.85) 0,rgba(255,246,220,0) 1.7px),
+ radial-gradient(circle at 7% 65%,rgba(255,246,220,0.7) 0,rgba(255,246,220,0) 1.4px),
+ radial-gradient(circle at 26% 74%,rgba(226,220,255,0.7) 0,rgba(226,220,255,0) 1px),
+ radial-gradient(circle at 84% 64%,rgba(255,236,200,0.95) 0,rgba(255,236,200,0) 1.7px),
+ radial-gradient(circle at 73% 70%,rgba(255,236,200,0.7) 0,rgba(255,236,200,0) 1px),
+ radial-gradient(circle at 23% 30%,rgba(255,236,200,0.55) 0,rgba(255,236,200,0) 1px),
+ radial-gradient(circle at 6% 17%,rgba(255,246,220,0.7) 0,rgba(255,246,220,0) 1px),
+ radial-gradient(circle at 92% 67%,rgba(255,236,200,0.55) 0,rgba(255,236,200,0) 1.2px),
+ radial-gradient(circle at 24% 6%,rgba(255,236,200,0.7) 0,rgba(255,236,200,0) 1.2px),
+ radial-gradient(circle at 86% 39%,rgba(255,246,220,0.95) 0,rgba(255,246,220,0) 1px),
+ radial-gradient(circle at 68% 54%,rgba(226,220,255,0.7) 0,rgba(226,220,255,0) 1.7px),
+ radial-gradient(circle at 19% 73%,rgba(255,236,200,0.85) 0,rgba(255,236,200,0) 1px),
+ radial-gradient(circle at 8% 65%,rgba(255,236,200,0.85) 0,rgba(255,236,200,0) 1px),
+ radial-gradient(circle at 83% 81%,rgba(226,220,255,0.7) 0,rgba(226,220,255,0) 1.2px),
+ radial-gradient(circle at 25% 79%,rgba(255,246,220,0.7) 0,rgba(255,246,220,0) 1px),
+ radial-gradient(circle at 65% 28%,rgba(255,246,220,0.7) 0,rgba(255,246,220,0) 1px),
+ radial-gradient(circle at 70% 41%,rgba(255,246,220,0.55) 0,rgba(255,246,220,0) 1.4px);
+ -webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent);mask-image:radial-gradient(closest-side,#000 58%,transparent)}
 .ga-svg{display:block;flex:none;height:100%;width:auto;aspect-ratio:240/500;max-width:100%;overflow:visible}
 .ga-corps{fill:url(#ga-chair)}
+.ga-peint{pointer-events:none}
 .ga-halo{fill:none;stroke:#E2C285;stroke-width:5;opacity:.2;transition:opacity 1.2s}
-.ga-trait{fill:none;stroke:url(#ga-or);stroke-width:1.5;stroke-linejoin:round;pointer-events:none}
-.ga-det{fill:none;stroke:#F3D9A4;stroke-width:.7;stroke-dasharray:1.6 3;opacity:.24;pointer-events:none}
-.ga-zt{fill:#F3D9A4;fill-opacity:0;cursor:pointer;transition:fill-opacity .9s ease,fill .9s ease}
-.ga-zt:hover{fill-opacity:.09}
-.ga-zt.vu{fill-opacity:.06}
-.ga-zt.on{fill-opacity:.17}
+.ga-trait{fill:none;stroke:url(#ga-or);stroke-width:1.15;stroke-linejoin:round;pointer-events:none;opacity:.95}
+.ga-det{fill:none;stroke:#FFF1CF;stroke-width:1.05;stroke-linecap:round;stroke-dasharray:0 3.4;opacity:.36;pointer-events:none}
+.ga-zt{fill:#FFE2AE;fill-opacity:0;cursor:pointer;transition:fill-opacity .9s ease,fill .9s ease}
+.ga-zt:hover{fill-opacity:.1}
+.ga-zt.vu{fill:url(#ga-vu);fill-opacity:1}
+.ga-zt.on{fill:#FFE2AE;fill-opacity:.18}
 .ga-gs{pointer-events:none}
 .ga-g{fill:url(#ga-lum);opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity 1.1s ease,transform 1.5s cubic-bezier(.3,.7,.3,1)}
 .ga-g.on{opacity:1}
 .ga[data-etat=pause] .ga-gs{opacity:.6}
-.ga-sol{fill:url(#ga-sol-g);opacity:.35;transition:opacity 1.2s}
+.ga-sol{fill:url(#ga-sol-g);opacity:.42;transition:opacity 1.2s}
 .ga-dos{fill:#F3D9A4;opacity:0;pointer-events:none;transition:opacity 1.2s}
 .ga[data-z=dos] .ga-dos{opacity:.8}
 .ga[data-z=appuis] .ga-sol{opacity:1}.ga[data-z=appuis] .ga-halo{opacity:.55}
@@ -163,26 +269,33 @@ GA_CSS = """
 @keyframes ga-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .ga-cmd{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .ga-cmd .ot-btn{min-width:230px}
-.ga-cmd .ot-btn svg{width:20px;height:20px}
+.ga-cmd .ot-btn svg{width:22px;height:22px}
+.ga-go .p{display:none}
 .ga-ctl{display:flex;align-items:center;justify-content:center;gap:10px}
-.ga-b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.16);
- background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
-.ga-b:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,175,106,.07)}
-.ga-b svg{width:22px;height:22px}
-.ga-b.ga-play{width:68px;height:68px;border:0;background:linear-gradient(135deg,#E2C285,#b8934f);color:#161122;box-shadow:0 14px 32px -12px rgba(212,175,106,.85)}
-.ga-b.ga-play:hover{color:#161122;filter:brightness(1.07)}
-.ga-play svg{width:30px;height:30px}
+.ga-b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(226,194,133,.36);
+ background:radial-gradient(circle at 50% 16%,rgba(255,236,190,.15),rgba(255,236,190,0) 58%),radial-gradient(circle,rgba(30,26,56,.92),rgba(12,11,26,.94) 76%);
+ box-shadow:inset 0 1px 0 rgba(255,240,210,.16),inset 0 -2px 6px rgba(0,0,0,.45),0 6px 14px -8px rgba(0,0,0,.85);color:var(--ink);cursor:pointer;
+ transition:border-color .2s,box-shadow .2s,transform .2s}
+.ga-b:hover{border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,240,210,.2),inset 0 -2px 6px rgba(0,0,0,.45),0 0 18px -4px rgba(226,194,133,.6)}
+.ga-b:active{transform:translateY(1px)}
+.ga-b svg{width:24px;height:24px}
+.ga-b.ga-play{width:68px;height:68px;border:0;
+ background:radial-gradient(circle at 36% 28%,#FFF5DA 0,#F3D798 20%,#D9B067 48%,#AE8443 76%,#8C6631 100%);
+ box-shadow:inset 0 2px 3px rgba(255,251,238,.65),inset 0 -5px 10px rgba(92,60,18,.45),0 0 0 1px rgba(255,236,190,.4),0 14px 32px -12px rgba(212,175,106,.9),0 0 34px -10px rgba(255,214,150,.55)}
+.ga-b.ga-play:hover{filter:brightness(1.06)}
+.ga-play svg{width:31px;height:31px}
 .ga-play .p,.ga[data-etat=lecture] .ga-play .l{display:none}.ga[data-etat=lecture] .ga-play .p{display:inline}
 .ga-prog{display:grid;gap:2px}
 .ga-piste{position:relative;height:32px}
 .ga-rail{position:absolute;left:0;right:0;top:14px;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
-.ga-rail i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b8934f,#F3D9A4)}
+.ga-rail i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#9C7335,#E2C285 60%,#FFF1CF)}
 .ga-tk{position:absolute;top:13px;width:3px;height:6px;margin-left:-1.5px;background:#141327;pointer-events:none}
 .ga-pos{position:absolute;left:-9px;top:0;width:calc(100% + 18px);height:32px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
 .ga-pos::-webkit-slider-runnable-track{height:32px;background:transparent}
-.ga-pos::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:7px;border-radius:50%;background:#F5E6C8;border:2px solid #b8934f;box-shadow:0 2px 10px rgba(0,0,0,.55)}
+.ga-pos::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:7px;border-radius:50%;border:0;
+ background:radial-gradient(circle at 36% 30%,#FFFBEF 0,#F5E1B4 30%,#D2A85E 70%,#9C7335 100%);box-shadow:0 0 0 1px rgba(255,240,205,.5),0 2px 10px rgba(0,0,0,.55),0 0 12px -2px rgba(243,217,164,.7)}
 .ga-pos::-moz-range-track{background:transparent}
-.ga-pos::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#F5E6C8;border:2px solid #b8934f}
+.ga-pos::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:0;background:radial-gradient(circle at 36% 30%,#FFFBEF 0,#F5E1B4 30%,#D2A85E 70%,#9C7335 100%);box-shadow:0 0 0 1px rgba(255,240,205,.5),0 2px 10px rgba(0,0,0,.55)}
 .ga-pos:focus{outline:none}.ga-pos:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px;border-radius:10px}
 .ga-tps{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 13px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
 .ga-son{display:inline-flex;align-items:center;gap:7px;color:var(--gold);opacity:0;transition:opacity .3s}.ga-son.on{opacity:1}
@@ -193,12 +306,16 @@ GA_CSS = """
 .ga-chs .ot-k{margin:0 0 9px}
 .ga-chap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .ga-chap li{margin:0;padding:0}
-.ga-chap button{position:relative;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:12px;
- border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);color:var(--muted);font:500 14px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;text-align:left;cursor:pointer;
- transition:border-color .2s,color .2s,background .2s}
-.ga-chap button::before{content:"";position:absolute;inset:0;z-index:-1;transform-origin:0 50%;transform:scaleX(var(--p,0));background:rgba(var(--acc-rgb),.16)}
+.ga-chap button{position:relative;isolation:isolate;overflow:hidden;width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);color:var(--muted);
+ font:500 14px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.ga-chap button::before{content:"";position:absolute;inset:0;z-index:-1;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,rgba(var(--acc-rgb),.1),rgba(var(--acc-rgb),.2))}
 .ga-chap button:hover{border-color:rgba(212,175,106,.55);color:var(--ink)}
-.ga-chap b{flex:none;min-width:36px;font:600 12px/1 'Avenir Next','Segoe UI',sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+.ga-ci{grid-column:1;grid-row:1/3;display:block;width:30px;height:30px;margin:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));transition:transform .35s cubic-bezier(.3,.7,.3,1),filter .35s}
+.ga-chap button span{grid-column:2;grid-row:1;align-self:end;min-width:0}
+.ga-chap b{grid-column:2;grid-row:2;align-self:start;font:600 11.5px/1 'Avenir Next','Segoe UI',sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+.ga-chap button:hover .ga-ci,.ga-chap [aria-current] .ga-ci{transform:scale(1.1)}
+.ga-chap [aria-current] .ga-ci{filter:drop-shadow(0 2px 3px rgba(0,0,0,.6)) drop-shadow(0 0 7px rgba(243,217,164,.55))}
 .ga-chap .fait{color:var(--ink)}.ga-chap .fait b{color:rgb(var(--acc-rgb))}
 .ga-chap [aria-current]{border-color:var(--gold);color:#fff7e8;background:rgba(212,175,106,.06)}
 .ga-chap [aria-current] b{color:var(--gold)}
@@ -207,7 +324,7 @@ GA_CSS = """
 .ga-opts legend{padding:0;margin:0 0 8px}
 .ga-amb label{padding-left:6px}
 .ga-amb label img{width:28px;height:28px;margin:0;border:0;border-radius:50%;object-fit:cover}
-.ga-amb label .no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px dashed rgba(255,255,255,.3);font-size:12px}
+.ga-amb label img.ga-ai{border-radius:0;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
 .ga-vol{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13.5px;color:var(--muted)}
 .ga-vol .ot-range{flex:1;max-width:220px}
 .ga-fin{text-align:center;padding:4px 0;outline:none}
@@ -219,11 +336,14 @@ GA_CSS = """
 .ga-fin .ot-r-app{margin:20px 0 0;text-align:left}
 .ga-fin .ot-r-t{text-align:left;margin-top:22px}
 .ga-stats{display:flex;justify-content:center;margin:0 0 14px;padding:0;list-style:none}
-.ga-stats li{font:500 13px/1 'Avenir Next',sans-serif;color:var(--ink);border:1px solid rgba(212,175,106,.42);background:rgba(212,175,106,.08);border-radius:99px;padding:8px 13px;font-variant-numeric:tabular-nums}
+.ga-stats li{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 'Avenir Next',sans-serif;color:var(--ink);border:1px solid rgba(212,175,106,.42);
+ background:linear-gradient(180deg,rgba(255,230,180,.12),rgba(212,175,106,.05));border-radius:99px;padding:6px 14px 6px 8px;font-variant-numeric:tabular-nums;box-shadow:0 0 18px -10px rgba(243,217,164,.6)}
+.ga-stats li::before{content:"";flex:none;width:20px;height:20px;background:url(/assets/outils/bodyscan/lotus-dore-36.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.ga-veille .ga-scene,.ga-veille .ga-scene *,.ga-veille .ga-scene::before,.ga-veille .ga-scene::after{animation-play-state:paused!important}
 @media(max-width:820px){.ga{grid-template-columns:1fr;gap:16px}.ga-scene{height:min(56vh,430px);min-height:340px}}
-@media(max-width:420px){.ga-ctl{gap:7px}.ga-b{width:42px;height:42px}.ga-b.ga-play{width:62px;height:62px}.ga-chap button{gap:8px;padding:6px 9px;font-size:13.5px}.ga-chap b{min-width:32px}
- .ga-st{padding:10px 12px}.ga-cmd .ot-btn{min-width:0;width:100%}}
-@media(prefers-reduced-motion:reduce){.ga-g,.ga-zt,.ga-st span,.ga-scene::before,.ga-halo{transition:none!important}.ga-st.neuf span,.ga-son::before{animation:none!important}}
+@media(max-width:420px){.ga-ctl{gap:7px}.ga-b{width:42px;height:42px}.ga-b.ga-play{width:62px;height:62px}.ga-chap button{grid-template-columns:26px minmax(0,1fr);column-gap:8px;padding:6px 8px 6px 7px;font-size:13.5px}
+ .ga-ci{width:26px;height:26px}.ga-st{padding:10px 12px}.ga-cmd .ot-btn{min-width:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.ga-g,.ga-zt,.ga-st span,.ga-halo,.ga-ci{transition:none!important}.ga-st.neuf span,.ga-son::before,.ga-scene::before{animation:none!important}}
 """
 
 
@@ -243,27 +363,38 @@ def horloge(s):
     return f'{s // 60}:{s % 60:02d}'
 
 
-def chapitres_html(c, chap):
-    return ''.join(f'<li><button type="button" data-ch="{i}"><b>{horloge(t)}</b><span>{c.E(c.o["chap"][k])}</span></button></li>'
-                   for i, (t, k) in enumerate(chap))
+def img(c, dossier, nom, t, titre, cls):
+    """Petite illustration de l'app (décor : cachée aux lecteurs d'écran, hors plan des images du site)."""
+    b = f'/assets/outils/{dossier}/{nom}'
+    return (f'<img class="{cls}" src="{b}-{t}.webp" srcset="{b}-{2 * t}.webp 2x" width="{t}" height="{t}" alt="{c.E(ALTS[nom][c.lang])}" '
+            f'title="{c.E(titre)}" loading="lazy" decoding="async" aria-hidden="true" data-nosm>')
 
 
-def lecteur(c, cle, chap, duree, scene_plus='', defs='', dessous='', dedans='', dessus='', avant_scene=''):
-    """Gabarit HTML du lecteur guidé (état de départ : rien ne bouge au chargement)."""
+def chapitres_html(c, chap, images=None, dossier='bodyscan'):
+    """Les chapitres (les étapes de la séance), chacun avec son illustration quand il en a une."""
+    images = images or {}
+    return ''.join(f'<li><button type="button" data-ch="{i}">'
+                   + (img(c, dossier, images[k], 30, c.o['chap'][k], 'ga-ci') if k in images else '')
+                   + f'<b>{horloge(t)}</b><span>{c.E(c.o["chap"][k])}</span></button></li>' for i, (t, k) in enumerate(chap))
+
+
+def lecteur(c, cle, chap, duree, scene_plus='', defs='', dessous='', dedans='', dessus='', avant_scene='', images=None, lueur=None):
+    """Gabarit HTML du lecteur guidé (état de départ : rien ne bouge au chargement). images : {chapitre: illustration}
+    (assets/outils/<cle>/) ; lueur : balisage des lueurs de zone (voir silhouette)."""
     o, E = c.o, c.E
     src = f'{c.audio}/{c.lang}/{cle}.mp3'
     ticks = ''.join(f'<span class="ga-tk" style="left:{100 * t / duree:.2f}%"></span>' for t, _ in chap[1:])
     sons = ''.join(
         f'<input type="radio" name="ga-amb" id="ga-amb-{k}" value="{k}"' + (' checked' if k == 'aucun' else '') + f'><label for="ga-amb-{k}">'
-        + ('<span class="no" aria-hidden="true">✕</span>' if k == 'aucun' else c.icone_son(k, o['sons'][k], 28))
+        + (img(c, 'bodyscan', 'plume-sur-galet', 28, o['sons'][k], 'ga-ai') if k == 'aucun' else c.icone_son(k, o['sons'][k], 28))
         + f'{E(o["sons"][k])}</label>' for k in ['aucun'] + SONS)
     return (
         f'<div class="ga ga-{cle}" data-etat="repos" data-z="" data-ph="">'
-        f'<div class="ga-scene">{avant_scene}{silhouette(defs, dessous, dedans, dessus)}{scene_plus}</div>'
+        f'<div class="ga-scene">{avant_scene}{silhouette(defs, dessous, dedans, dessus, lueur)}{scene_plus}</div>'
         '<div class="ga-pan">'
         f'<div class="ga-tete"><p class="ot-k ga-k">{E(o["k_repos"].replace("{d}", duree_txt(duree, o)))}</p><p class="ga-titre">{E(o["t_repos"])}</p></div>'
         f'<p class="ga-st aide"><span>{E(o["intro"])}</span></p>'
-        f'<div class="ga-cmd"><button type="button" class="ot-btn ga-go">{ico("lire")}<span>{E(o["commencer"])}</span></button>'
+        f'<div class="ga-cmd"><button type="button" class="ot-btn ga-go">{ico("lire", "-go")}<span>{E(o["commencer"])}</span></button>'
         f'<button type="button" class="ot-btn2 ga-zero" hidden>{E(o["debut"])}</button></div>'
         f'<div class="ga-ctl" hidden><button type="button" class="ga-b ga-prec" aria-label="{E(o["prec"])}">{ico("prec")}</button>'
         f'<button type="button" class="ga-b ga-rec" aria-label="{E(o["recul"])}">{ico("rec")}</button>'
@@ -274,7 +405,7 @@ def lecteur(c, cle, chap, duree, scene_plus='', defs='', dessous='', dedans='', 
         f'<div class="ga-prog"><div class="ga-piste"><div class="ga-rail"><i></i></div>{ticks}'
         f'<input class="ga-pos" type="range" min="0" max="{int(duree)}" step="1" value="0" aria-label="{E(o["position"])}"></div>'
         f'<div class="ga-tps"><span class="ga-t">0:00</span><span class="ga-son">{E(o["charge"])}</span><span>{horloge(duree)}</span></div></div>'
-        f'<div class="ga-chs"><p class="ot-k" id="ga-chs-t">{E(o["chapitres"])}</p><ol class="ga-chap" aria-labelledby="ga-chs-t">{chapitres_html(c, chap)}</ol></div>'
+        f'<div class="ga-chs"><p class="ot-k" id="ga-chs-t">{E(o["chapitres"])}</p><ol class="ga-chap" aria-labelledby="ga-chs-t">{chapitres_html(c, chap, images, cle)}</ol></div>'
         '<div class="ga-opts">'
         f'<button type="button" class="ot-switch ga-sst" role="switch" aria-checked="true"><i aria-hidden="true"></i>{E(o["soustitres"])}</button>'
         f'<fieldset><legend class="ot-k">{E(o["ambiance"])}</legend><div class="ot-seg ga-amb">{sons}</div>'
@@ -343,18 +474,35 @@ def lampe():
     return out
 
 
-BS_DEFS = ('<radialGradient id="bs-lampe-g"><stop offset="0" stop-color="#FFF9EA" stop-opacity=".95"/><stop offset=".3" stop-color="#F7DFAE" stop-opacity=".55"/>'
-           '<stop offset=".7" stop-color="#B9A6FF" stop-opacity=".14"/><stop offset="1" stop-color="#A08CFF" stop-opacity="0"/></radialGradient>'
-           '<linearGradient id="bs-vague-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A4" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4DA" stop-opacity=".62"/>'
-           '<stop offset="1" stop-color="#C9B8FF" stop-opacity="0"/></linearGradient>')
-BS_DEDANS = ('<rect class="bs-flot" x="-20" y="-60" width="280" height="120" fill="url(#bs-vague-g)"/>'
-             '<rect class="bs-vague" x="-20" y="-60" width="280" height="120" fill="url(#bs-vague-g)"/>'
-             '<circle class="bs-lampe" cx="0" cy="0" r="40" fill="url(#bs-lampe-g)"/>')
+# les étapes de la séance, illustrées par les images de l'app (assets/outils/bodyscan/<nom>-30|60.webp)
+IMAGES = {'installation': 'allonge-sur-tapis', 'appuis': 'main-sur-la-mousse', 'tete': 'visage-serein', 'cou': 'etirement-du-cote',
+          'bras': 'mains-au-repos', 'poitrine': 'mains-sur-le-coeur', 'ventre': 'main-sur-le-ventre', 'jambes': 'empreintes-de-pas',
+          'entier': 'meditant-aureole', 'retour': 'soleil-dore'}
+# la lampe : halo chaud (or au cœur, rose puis violet au bord), nappe de lumière qui balaie la zone de haut en bas, quelques étincelles
+BS_DEFS = ('<radialGradient id="bs-lampe-g"><stop offset="0" stop-color="#FFF9EA" stop-opacity=".95"/><stop offset=".22" stop-color="#FFE4B0" stop-opacity=".66"/>'
+           '<stop offset=".5" stop-color="#F2B484" stop-opacity=".24"/><stop offset=".76" stop-color="#B9A6FF" stop-opacity=".09"/><stop offset="1" stop-color="#A08CFF" stop-opacity="0"/></radialGradient>'
+           '<radialGradient id="bs-balai-g"><stop offset="0" stop-color="#FFFBEF" stop-opacity=".85"/><stop offset=".45" stop-color="#FFE0A8" stop-opacity=".32"/>'
+           '<stop offset="1" stop-color="#FFC890" stop-opacity="0"/></radialGradient>'
+           '<linearGradient id="bs-vague-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A4" stop-opacity="0"/><stop offset=".42" stop-color="#FFE6B8" stop-opacity=".42"/>'
+           '<stop offset=".5" stop-color="#FFF6DE" stop-opacity=".7"/><stop offset=".62" stop-color="#D9C8FF" stop-opacity=".3"/><stop offset="1" stop-color="#C9B8FF" stop-opacity="0"/></linearGradient>'
+           '<linearGradient id="bs-crete-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8E6" stop-opacity="0"/><stop offset=".5" stop-color="#FFF8E6" stop-opacity=".42"/>'
+           '<stop offset="1" stop-color="#FFF8E6" stop-opacity="0"/></linearGradient>')
+_VAGUE = '<rect x="-20" y="-60" width="280" height="120" fill="url(#bs-vague-g)"/><rect x="-20" y="-4.5" width="280" height="9" fill="url(#bs-crete-g)"/>'
+BS_DEDANS = (f'<g class="bs-flot">{_VAGUE}</g><g class="bs-vague">{_VAGUE}</g>'
+             '<g class="bs-lampe"><circle r="40" fill="url(#bs-lampe-g)"/><g class="bs-balai"><ellipse rx="40" ry="5.5" fill="url(#bs-balai-g)"/></g>'
+             '<g class="bs-eti"><circle cx="-13" cy="-9" r="1.1"/><circle cx="11" cy="-15" r=".8"/><circle cx="17" cy="6" r="1"/>'
+             '<circle cx="-6" cy="14" r=".75"/><circle cx="3" cy="-3" r=".6"/></g></g>')
 CSS = GA_CSS + """
-.ga-bodyscan .ga-zt.vu{fill:#C9B8FF;fill-opacity:.075}
-.ga-bodyscan .ga-zt.on{fill:#F3D9A4;fill-opacity:.16}
+.ga-bodyscan .ga-zt.on{fill:#FFE2AE;fill-opacity:.14}
 .bs-lampe{opacity:0;pointer-events:none;transition:transform 2.2s cubic-bezier(.45,.05,.25,1),opacity 1.2s ease}
-.bs-lampe.on{opacity:.95}
+.bs-lampe.on{opacity:1}
+.bs-balai{animation:bs-balaie 4.6s ease-in-out infinite alternate}
+.bs-eti circle{fill:#FFF6DC;opacity:0;animation:bs-scint 3.4s ease-in-out infinite}
+.bs-eti circle:nth-child(2){animation-delay:-1.1s}.bs-eti circle:nth-child(3){animation-delay:-2.3s}.bs-eti circle:nth-child(4){animation-delay:-.5s}
+.bs-eti circle:nth-child(5){animation-delay:-1.7s}
+.bs-lampe:not(.on) .bs-balai,.bs-lampe:not(.on) .bs-eti circle,.ga[data-etat=pause] .bs-balai,.ga[data-etat=pause] .bs-eti circle{animation-play-state:paused}
+@keyframes bs-balaie{from{transform:translateY(-22px)}to{transform:translateY(22px)}}
+@keyframes bs-scint{0%,100%{opacity:0}50%{opacity:.95}}
 .bs-vague{opacity:0;pointer-events:none;transform:translateY(520px);transition:transform 2.8s cubic-bezier(.45,.05,.25,1),opacity 1.4s ease}
 .bs-vague.on{opacity:1}
 .bs-flot{opacity:0;pointer-events:none;transform:translateY(560px)}
@@ -362,21 +510,25 @@ CSS = GA_CSS + """
 .ga[data-etat=repos] .bs-flot,.ga.ga-tout .bs-flot{animation:bs-monte 9s cubic-bezier(.45,.05,.55,.95) infinite}
 .ga[data-etat=repos] .bs-flot{animation-duration:11s}
 .ga[data-etat=pause] .bs-flot{animation-play-state:paused}
-.ga-bodyscan.ga-tout .ga-zt{fill:#F3D9A4;fill-opacity:.1}
+.ga-bodyscan.ga-tout .ga-zt{fill:#FFE2AE;fill-opacity:.1}
 @keyframes bs-monte{0%{transform:translateY(560px);opacity:0}12%{opacity:.9}80%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
-.bs-zone{position:absolute;left:0;top:6px;display:inline-flex;align-items:center;gap:7px;max-width:calc(50% - 22px);padding:6px 11px;border-radius:99px;border:1px solid rgba(var(--acc-rgb),.5);
- background:rgba(14,13,27,.7);font:600 12.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.03em;color:#fff7e8;opacity:0;transform:translateY(-4px);
+.bs-zone{position:absolute;left:0;top:6px;display:inline-flex;align-items:center;gap:8px;max-width:calc(50% - 22px);padding:7px 13px 7px 10px;border-radius:99px;
+ border:1px solid transparent;background:linear-gradient(rgba(17,15,34,.88),rgba(17,15,34,.88)) padding-box,
+ linear-gradient(120deg,rgba(255,240,205,.9),rgba(196,156,86,.55) 45%,rgba(150,118,255,.5)) border-box;
+ box-shadow:0 10px 22px -12px rgba(0,0,0,.85),0 0 20px -10px rgba(243,217,164,.55);
+ font:600 12.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.03em;color:#fff7e8;opacity:0;transform:translateY(-4px);
  transition:opacity .6s,transform .6s;pointer-events:none}
 .bs-zone.on{opacity:1;transform:none}
-.bs-zone i{flex:none;width:7px;height:7px;border-radius:50%;background:#F3D9A4;box-shadow:0 0 10px #F3D9A4}
-@media(prefers-reduced-motion:reduce){.bs-lampe,.bs-vague{transition:opacity .6s!important}.bs-flot{animation:none!important}}
+.bs-zone i{flex:none;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0,#FFE9B8 30%,#E0B062 70%,#9C7335 100%);
+ box-shadow:0 0 10px 1px rgba(243,217,164,.75)}
+@media(prefers-reduced-motion:reduce){.bs-lampe,.bs-vague{transition:opacity .6s!important}.bs-flot,.bs-balai,.bs-eti circle{animation:none!important}}
 """
 
 
 def widget(c):
     C = carte('bodyscan', c.lang)
     return lecteur(c, 'bodyscan', chapitres(C), C['duree'], scene_plus='<p class="bs-zone" aria-hidden="true"><i></i><span></span></p>',
-                   defs=BS_DEFS, dedans=BS_DEDANS)
+                   defs=BS_DEFS, dedans=BS_DEDANS, images=IMAGES)
 
 
 def donnees(c):

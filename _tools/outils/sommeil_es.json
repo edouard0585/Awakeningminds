@@ -4,88 +4,307 @@
     "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). Test de HÁBITOS, NO MÉDICO: ninguna página de insomnio se busca. « higiene del sueño » y « rutina antes de dormir » pertenecen al artículo higiene-del-sueno-rutina-antes-de-dormir, « cómo dormir mejor » y « rutina para dormir » a sueno-y-suenos, « dormir mejor » a la página objetivo: se enlazan. « calculadora de sueño » y « ciclos de sueño » quedan para la calculadora.",
     "principal": {"mot": "test del sueño", "volume": 210},
     "second": {"mot": "hábitos de sueño", "volume": 1000},
-    "autres": [{"mot": "calidad del sueño", "volume": 720}, {"mot": "test de sueño", "volume": 170}, {"mot": "cuántas horas hay que dormir", "volume": 1900},
-               {"mot": "cuestionario de sueño", "volume": 30}, {"mot": "por qué duermo mal", "volume": 30}]
+    "autres": [
+      {"mot": "calidad del sueño", "volume": 720},
+      {"mot": "test de sueño", "volume": 170},
+      {"mot": "cuántas horas hay que dormir", "volume": 1900},
+      {"mot": "cuestionario de sueño", "volume": 30},
+      {"mot": "por qué duermo mal", "volume": 30}
+    ]
   },
-  "seo": "Test del sueño gratis: revisa tus hábitos en 10 preguntas",
-  "desc": "Test del sueño gratis y no médico. Diez preguntas sobre tus noches, tus mañanas y tu dormitorio. Descubre tu mapa del sueño y tres ideas para mejorar.",
+  "seo": "Test del sueño gratis: revisa tus hábitos en 20 preguntas",
+  "desc": "Test del sueño gratis y no médico. Veinte preguntas sobre tus noches, tus mañanas y tu dormitorio para ver qué frena tu sueño y qué puedes cambiar.",
   "h1": "Test del sueño: ¿tus hábitos te ayudan a dormir bien?",
   "image_sujet": "Test del sueño",
   "legende": "Una buena noche se prepara desde la mañana.",
   "fil": "Test del sueño",
   "court": "Test del sueño",
-  "carte": "Diez preguntas para revisar tus noches.",
-  "eye": "Test gratis · no médico · 2 minutos",
-  "lead": "Horarios, pantallas o café: este test repasa diez **hábitos de sueño** que cuentan. Descubre tu mapa del sueño, tres puntos fuertes y tres ideas. Este test no es médico.",
+  "carte": "Veinte preguntas para ver qué frena tus noches.",
+  "eye": "Test gratis · no médico · 4 minutos",
+  "lead": "Horarios, pantallas o café: este test repasa veinte **hábitos de sueño** que cuentan. Ves lo que más frena tus noches y te llevas consejos precisos. Este test no es médico.",
   "outil": {
     "aria": "Test del sueño",
     "intro_t": "¿Cómo van tus hábitos de sueño?",
-    "intro_p": "Diez preguntas sobre tus noches, tus mañanas y tu dormitorio. Responde según tus dos últimas semanas.",
+    "intro_p": "Veinte preguntas sobre tus noches, tus mañanas y tu dormitorio. Responde según tus dos últimas semanas.",
     "commencer": "Empezar el test",
-    "meta": ["10 preguntas", "2 minutos", "No médico"],
+    "meta": ["20 preguntas", "4 minutos", "No médico"],
     "habitudes": {
-      "horaires": {"q": "¿Te acuestas y te levantas a horas regulares, fines de semana incluidos?",
-                   "options": ["Sí, casi siempre", "La mayoría de las veces", "Sobre todo entre semana", "Pocas veces"],
-                   "court": "Horarios regulares", "fort": "Unos horarios regulares dan a tu reloj interno una referencia estable.",
-                   "piste": "Levántate cada día a la misma hora, con una hora de margen, también el fin de semana."},
-      "duree": {"q": "¿Cuánto tiempo dejas a tu noche, desde que te acuestas hasta que te levantas?",
-                "options": ["8 horas o más", "Entre 7 y 8 horas", "Entre 6 y 7 horas", "Menos de 6 horas"],
-                "court": "Tiempo de noche", "fort": "Das a tu noche el tiempo que tu cuerpo necesita.",
-                "piste": "Adelanta tu hora de acostarte quince minutos esta semana, y otros quince la siguiente."},
-      "ecrans": {"q": "Por la noche, ¿cuándo dejas las pantallas?",
-                 "options": ["Una hora antes de dormir, o más", "Media hora antes", "Justo antes de apagar la luz", "Me duermo con ellas"],
-                 "court": "Pantallas de noche", "fort": "Das a tu mente un verdadero respiro sin pantallas antes de la noche.",
-                 "piste": "Deja el móvil fuera del dormitorio treinta minutos antes de apagar la luz."},
-      "cafeine": {"q": "¿A qué hora tomas tu último café, té o refresco?",
-                  "options": ["Antes del mediodía, o nunca", "A primera hora de la tarde", "A última hora de la tarde", "Por la noche"],
-                  "court": "Cafeína", "fort": "Tu última taza llega lo bastante pronto para dejar tranquila tu noche.",
-                  "piste": "Deja el café y el té para la mañana, y luego pásate a las infusiones."},
-      "rituel": {"q": "¿Tienes un pequeño ritual para bajar el ritmo antes de dormir?",
-                 "options": ["Sí, casi cada noche", "A menudo", "A veces", "La verdad es que no"],
-                 "court": "Ritual relajante", "fort": "Tu ritual relajante avisa a tu cuerpo de que llega la noche.",
-                 "piste": "Elige un gesto tranquilo para cada noche: leer, estirarte o respirar despacio."},
-      "chambre": {"q": "¿Tu dormitorio es oscuro, silencioso y más bien fresco?",
-                  "options": ["Sí, las tres cosas", "Dos de tres", "Una de tres", "Ninguna de las tres"],
-                  "court": "Dormitorio", "fort": "Tu dormitorio es un verdadero refugio: oscuro, silencioso y fresco.",
-                  "piste": "Busca un dormitorio oscuro y silencioso, a unos 18 °C. Un antifaz o unos tapones pueden ayudar."},
-      "pensees": {"q": "Al acostarte, ¿tus pensamientos dan vueltas sin parar?",
-                  "options": ["Pocas veces", "A veces", "A menudo", "Casi cada noche"],
-                  "court": "Mente al acostarte", "fort": "Tu mente sabe calmarse cuando llega la hora de dormir.",
-                  "piste": "Antes de apagar la luz, anota en un papel lo que te ocupa y cierra el cuaderno."},
-      "siestes": {"q": "¿Duermes la siesta durante el día?",
-                  "options": ["No, o menos de 20 minutos", "A veces algo más larga", "A menudo más de una hora", "A menudo al final del día"],
-                  "court": "Siestas", "fort": "Tus siestas son cortas y no le roban nada a tu noche.",
-                  "piste": "Si duermes la siesta, que dure menos de 20 minutos y sea antes de las 15 h."},
-      "lumiere": {"q": "Por la mañana, ¿recibes la luz del día, fuera o junto a una ventana?",
-                  "options": ["Casi cada mañana", "A menudo", "A veces", "Pocas veces"],
-                  "court": "Luz de la mañana", "fort": "La luz de la mañana ayuda a tu reloj interno a ponerse en hora.",
-                  "piste": "Pasa diez minutos fuera o junto a una ventana en la hora que sigue a tu despertar."},
-      "mouvement": {"q": "¿Te mueves un poco cada día: caminar, bici o deporte?",
-                    "options": ["Cada día o casi", "Varias veces por semana", "Una vez por semana", "Pocas veces"],
-                    "court": "Movimiento", "fort": "Moverte durante el día ayuda a tu cuerpo a encontrar el sueño por la noche.",
-                    "piste": "Camina veinte minutos al día, mejor antes de última hora de la tarde."}
+      "horaires": {
+        "q": "¿Te acuestas y te levantas a horas regulares, fines de semana incluidos?",
+        "options": ["Sí, casi siempre", "La mayoría de las veces", "Sobre todo entre semana", "Pocas veces"],
+        "court": "Horarios regulares",
+        "fort": "Unos horarios regulares dan a tu reloj interno una referencia estable.",
+        "piste": "Levántate cada día a la misma hora, con una hora de margen, también el fin de semana. Luego, la [calculadora de sueño](/es/herramientas/calculadora-de-sueno.html) te ayuda a elegir la hora de acostarte.",
+        "soir": "Esta noche, elige tu hora de levantarte de mañana y mantenla toda la semana.",
+        "savais": "La palabra **circadiano** viene del latín circa diem, «alrededor de un día». Tu reloj interno marca ciclos de algo más de 24 horas, y la luz lo ajusta a diario."
+      },
+      "duree": {
+        "q": "¿Cuánto tiempo dejas a tu noche, desde que te acuestas hasta que te levantas?",
+        "options": ["8 horas o más", "Entre 7 y 8 horas", "Entre 6 y 7 horas", "Menos de 6 horas"],
+        "court": "Tiempo de noche",
+        "fort": "Das a tu noche el tiempo que tu cuerpo necesita.",
+        "piste": "Adelanta tu hora de acostarte quince minutos esta semana, y otros quince la siguiente. Poco a poco, tu noche recupera el tiempo que le falta.",
+        "soir": "Esta noche, apaga la luz quince minutos antes de lo habitual.",
+        "savais": "La **fase REM**, la de los sueños más vívidos, se concentra al final de la noche. El cerebro trabaja entonces casi como en la vigilia, pero los músculos se aflojan."
+      },
+      "endormir": {
+        "q": "Una vez apagada la luz, ¿cuánto tardas en dormirte?",
+        "options": ["Menos de 20 minutos", "De 20 a 30 minutos", "De 30 minutos a una hora", "Más de una hora"],
+        "court": "Conciliar el sueño",
+        "fort": "El sueño llega rápido en cuanto apagas la luz.",
+        "piste": "Si el sueño no llega en unos veinte minutos, levántate y lee un poco con luz tenue. Vuelve a la cama cuando te pesen los párpados.",
+        "soir": "Esta noche, deja un libro y una lámpara suave en otra habitación. Si el sueño tarda, ve allí a leer un rato.",
+        "savais": "El paso de la vigilia al sueño se llama estado **hipnagógico**, del griego «que conduce al sueño». A veces surgen imágenes o sonidos, como sueños relámpago."
+      },
+      "reveils": {
+        "q": "¿Te despiertas por la noche y te cuesta volver a dormirte?",
+        "options": ["Casi nunca", "A veces", "A menudo", "Casi cada noche"],
+        "court": "Despertares nocturnos",
+        "fort": "Tus noches siguen de un tirón, o casi.",
+        "piste": "Si te despiertas de noche, deja la luz apagada y respira despacio, sin intentar dormirte. Entrena esa respiración lenta de día con la [esfera de respiración](/es/herramientas/inhala-exhala.html).",
+        "soir": "Esta noche, prepara tu respuesta a los despertares: luz apagada, respiración lenta y nada que conseguir.",
+        "savais": "Antes de la luz eléctrica, muchos textos europeos hablan de un «primer sueño» y un «segundo sueño». Entre ambos, la gente solía velar una hora o más."
+      },
+      "matin_tot": {
+        "q": "¿Te despiertas demasiado temprano y ya no puedes volver a dormirte?",
+        "options": ["Casi nunca", "A veces", "A menudo", "Casi cada mañana"],
+        "court": "Despertar temprano",
+        "fort": "Duermes hasta tu hora, sin despertares demasiado tempranos.",
+        "piste": "No te acuestes antes para compensar: tu noche terminaría aún más temprano. Un paseo al aire libre al final de la tarde ayuda a retrasar tu reloj interno.",
+        "soir": "Esta noche, espera a tu hora habitual para acostarte, aunque el sueño llegue pronto.",
+        "savais": "A quienes disfrutan de la mañana se les llama **alondras**, y a quienes prefieren la noche, **búhos**. Esa tendencia, llamada cronotipo, depende en parte de los genes."
+      },
+      "forme": {
+        "q": "Al despertarte, ¿cómo te sientes la mayoría de los días?",
+        "options": ["Con energía", "Depende del día", "Me cuesta mucho arrancar", "Sin energía, casi cada mañana"],
+        "court": "Energía al despertar",
+        "fort": "La mayoría de las mañanas te levantas con energía.",
+        "piste": "Al despertarte, abre bien las cortinas y bebe un vaso de agua. La luz del día ayuda a tu cuerpo a dejar atrás la noche.",
+        "soir": "Esta noche, deja un vaso de agua junto a tu cama para mañana.",
+        "savais": "Esa niebla al despertar tiene nombre: **inercia del sueño**. Suele durar de quince a treinta minutos, y luego la mente se aclara."
+      },
+      "lumiere": {
+        "q": "Por la mañana, ¿recibes la luz del día, fuera o junto a una ventana?",
+        "options": ["Casi cada mañana", "A menudo", "A veces", "Pocas veces"],
+        "court": "Luz de la mañana",
+        "fort": "La luz de la mañana ayuda a tu reloj interno a ponerse en hora.",
+        "piste": "Pasa diez minutos fuera o junto a una ventana en la hora que sigue a tu despertar. Esa luz pone en hora tu reloj interno para la noche siguiente.",
+        "soir": "Esta noche, elige el rincón más luminoso de tu casa para el desayuno de mañana.",
+        "savais": "Incluso con el cielo gris, la luz exterior supera con creces a la de interior. La luz de la mañana adelanta tu reloj interno, y la de la noche lo retrasa."
+      },
+      "mouvement": {
+        "q": "¿Te mueves un poco cada día: caminar, bici o deporte?",
+        "options": ["Cada día o casi", "Varias veces por semana", "Una vez por semana", "Pocas veces"],
+        "court": "Movimiento",
+        "fort": "Moverte durante el día ayuda a tu cuerpo a encontrar el sueño por la noche.",
+        "piste": "Camina veinte minutos al día, mejor antes de última hora de la tarde. Un cuerpo que se ha movido encuentra antes el sueño.",
+        "soir": "Esta noche, planea tu paseo de mañana: la hora y el recorrido.",
+        "savais": "Al principio de la noche, durante el sueño profundo, tu cuerpo libera un pico de **hormona del crecimiento**. Ayuda a tus músculos a recuperarse del esfuerzo del día."
+      },
+      "siestes": {
+        "q": "¿Duermes la siesta durante el día?",
+        "options": ["No, o menos de 20 minutos", "A veces algo más larga", "A menudo más de una hora", "A menudo al final del día"],
+        "court": "Siestas",
+        "fort": "Tus siestas son cortas y no le roban nada a tu noche.",
+        "piste": "Si duermes la siesta, que dure menos de 20 minutos y sea antes de las 15 h. Una siesta larga o tardía retrasa el sueño de la noche.",
+        "soir": "Esta noche, programa ya la alarma de tu siesta de mañana en 20 minutos.",
+        "savais": "La palabra siesta viene del latín sexta hora: la sexta hora tras el amanecer, el mediodía. El bajón de primera hora de la tarde también lo marca tu reloj interno."
+      },
+      "cafeine": {
+        "q": "¿A qué hora tomas tu último café, té o refresco?",
+        "options": ["Antes del mediodía, o nunca", "A primera hora de la tarde", "A última hora de la tarde", "Por la noche"],
+        "court": "Cafeína",
+        "fort": "Tu última taza llega lo bastante pronto para dejar en paz tu noche.",
+        "piste": "Deja el café, el té y los refrescos para la mañana, y luego pásate a las infusiones. La cafeína sigue actuando horas después de la última taza.",
+        "soir": "Esta noche, cambia tu última bebida del día por una infusión suave.",
+        "savais": "La **teína** del té es exactamente la misma molécula que la cafeína del café. De media, el cuerpo tarda unas cinco horas en eliminar la mitad."
+      },
+      "repas": {
+        "q": "Por lo general, ¿cuánto tiempo antes de acostarte terminas de cenar?",
+        "options": ["Tres horas o más", "Unas dos horas", "Una hora más o menos", "Justo antes de acostarme"],
+        "court": "Hora de la cena",
+        "fort": "Tu cena deja a tu cuerpo tiempo para digerir antes de la noche.",
+        "piste": "Termina de cenar dos o tres horas antes de acostarte, con algo más bien ligero. Si vuelve el hambre, basta con una fruta o un yogur.",
+        "soir": "Esta noche, apunta la hora de tu cena. Mañana, adelántala media hora.",
+        "savais": "Tu hígado y tu intestino tienen sus propios relojes. Los horarios de las comidas los ajustan, igual que la luz ajusta el de tu cerebro."
+      },
+      "lumiere_soir": {
+        "q": "Por la noche en casa, ¿qué luz te rodea?",
+        "options": ["Suave y tenue, sobre todo lámparas", "Más bien suave", "Más bien intensa", "Intensa hasta acostarme"],
+        "court": "Luz de la noche",
+        "fort": "Tu luz suave de la noche avisa a tu cuerpo de que llega el descanso.",
+        "piste": "Una hora antes de acostarte, apaga la luz del techo y enciende lámparas bajas de tonos cálidos. Tu cuerpo lee esa penumbra como la señal de la noche.",
+        "soir": "Esta noche, apaga la luz del techo una hora antes de dormir y deja una lámpara suave.",
+        "savais": "La unidad de intensidad luminosa, la **candela**, viene del latín y significa «vela». Una vela común emite más o menos una."
+      },
+      "ecrans": {
+        "q": "Por la noche, ¿cuándo dejas las pantallas?",
+        "options": ["Una hora antes de dormir, o más", "Media hora antes", "Justo antes de apagar la luz", "Me duermo con ellas"],
+        "court": "Pantallas de noche",
+        "fort": "Das a tu mente un verdadero respiro sin pantallas antes de la noche.",
+        "piste": "Deja el móvil fuera del dormitorio treinta minutos antes de apagar la luz. Cámbialo por una [rutina sin pantallas](/es/blog/higiene-del-sueno-rutina-antes-de-dormir.html): leer, estirarte o música suave.",
+        "soir": "Esta noche, pon el móvil a cargar fuera de tu dormitorio.",
+        "savais": "Tus ojos tienen unas células que no sirven para formar imágenes. Miden la luz para tu reloj interno y reaccionan sobre todo a la luz azul."
+      },
+      "rituel": {
+        "q": "¿Tienes un pequeño ritual para bajar el ritmo antes de dormir?",
+        "options": ["Sí, casi cada noche", "A menudo", "A veces", "La verdad es que no"],
+        "court": "Ritual relajante",
+        "fort": "Tu ritual relajante avisa a tu cuerpo de que llega la noche.",
+        "piste": "Elige un gesto sereno para cada noche: leer, estirarte o respirar despacio. Una [meditación para dormir](/es/blog/meditacion-para-dormir.html) también puede abrir tu noche.",
+        "soir": "Esta noche, regálate diez minutos de calma antes de apagar la luz, sin pantallas.",
+        "savais": "Mucho antes de acostarte, tu cuerpo ya se prepara. Unas dos horas antes de tu hora habitual, empieza a liberar **melatonina**, la hormona que anuncia la noche."
+      },
+      "tension": {
+        "q": "Al acostarte, ¿notas tensión en el cuerpo: mandíbula, hombros o vientre?",
+        "options": ["Pocas veces", "A veces", "A menudo", "Casi cada noche"],
+        "court": "Cuerpo al acostarte",
+        "fort": "Tu cuerpo se suelta con facilidad cuando llega la noche.",
+        "piste": "Contrae y suelta cada grupo de músculos, de los pies a la cara. La [relajación muscular](/es/herramientas/relajacion-muscular-progresiva.html) te guía paso a paso.",
+        "soir": "Esta noche, en la cama, aprieta los puños cinco segundos y suéltalos despacio.",
+        "savais": "El **masetero**, el músculo que cierra la mandíbula, es uno de los más potentes del cuerpo para su tamaño. Separar los dientes por la noche le da por fin un descanso."
+      },
+      "pensees": {
+        "q": "Al acostarte, ¿tus pensamientos dan vueltas sin parar?",
+        "options": ["Pocas veces", "A veces", "A menudo", "Casi cada noche"],
+        "court": "Mente al acostarte",
+        "fort": "Tu mente sabe calmarse cuando llega la hora de dormir.",
+        "piste": "Antes de apagar la luz, anota en un papel lo que te ocupa y cierra el cuaderno. Si los pensamientos vuelven, un [ruido blanco](/es/herramientas/ruido-blanco-sonidos-relajantes.html) da a tu mente un fondo sereno.",
+        "soir": "Esta noche, deja un cuaderno junto a tu cama y apunta tres cosas para mañana.",
+        "savais": "En 2018, un estudio estadounidense comparó dos maneras de escribir antes de dormir. Apuntar las tareas del día siguiente ayudaba a dormirse más rápido que repasar las ya hechas."
+      },
+      "horloge": {
+        "q": "Cuando el sueño tarda, ¿miras la hora o el móvil?",
+        "options": ["No, o el sueño llega rápido", "A veces", "A menudo", "Casi siempre"],
+        "court": "Mirar la hora",
+        "fort": "Por la noche, dejas la hora de lado.",
+        "piste": "Gira el reloj hacia la pared y deja el móvil lejos de la cama. Contar las horas que quedan mantiene la mente en alerta.",
+        "soir": "Esta noche, gira el reloj hacia la pared antes de apagar la luz.",
+        "savais": "En 2007, un estudio observó a varias personas mientras intentaban dormirse. Quienes vigilaban un reloj se preocupaban más y tardaban más en conciliar el sueño."
+      },
+      "chambre": {
+        "q": "¿Tu dormitorio es oscuro, silencioso y más bien fresco?",
+        "options": ["Sí, las tres cosas", "Dos de tres", "Una de tres", "Ninguna de las tres"],
+        "court": "Dormitorio",
+        "fort": "Tu dormitorio es un verdadero refugio: oscuro, silencioso y fresco.",
+        "piste": "Busca un dormitorio oscuro, silencioso y fresco, a unos 18 °C. Unas cortinas gruesas o un antifaz ya marcan la diferencia.",
+        "soir": "Esta noche, baja la calefacción y cierra bien las cortinas antes de acostarte.",
+        "savais": "Concilias el sueño con más facilidad cuando tu cuerpo pierde un poco de calor. Su temperatura interna baja al anochecer y toca fondo de madrugada."
+      },
+      "bruit": {
+        "q": "Por la noche, ¿te despiertan ruidos: la calle, los vecinos o unos ronquidos?",
+        "options": ["Casi nunca", "A veces", "A menudo", "Casi cada noche"],
+        "court": "Ruidos nocturnos",
+        "fort": "Tu noche queda a salvo de los ruidos.",
+        "piste": "Prueba unos tapones de espuma, bien enrollados antes de ponértelos. Un sonido constante como la [lluvia o el ruido blanco](/es/herramientas/ruido-blanco-sonidos-relajantes.html) también tapa los ruidos repentinos.",
+        "soir": "Esta noche, deja unos tapones para los oídos en tu mesilla.",
+        "savais": "Mientras duermes, tu cerebro sigue clasificando los sonidos. Reacciona más a tu nombre que a otras palabras."
+      },
+      "chaleur": {
+        "q": "Por la noche, ¿pasas demasiado calor en la cama?",
+        "options": ["Casi nunca", "A veces", "A menudo", "Casi cada noche"],
+        "court": "Calor nocturno",
+        "fort": "Tu cama se mantiene fresca y agradable toda la noche.",
+        "piste": "Elige un edredón más ligero y sábanas de algodón o de lino. Una ducha templada una hora antes de acostarte también ayuda a tu cuerpo a refrescarse.",
+        "soir": "Esta noche, ventila tu dormitorio diez minutos antes de acostarte.",
+        "savais": "En meteorología, una noche tropical es aquella en la que el termómetro no baja de 20 °C. Las ciudades tienen muchas más que el campo."
+      }
     },
+    "axes": {
+      "endormissement": {
+        "nom": "Conciliar el sueño",
+        "frein": "Conciliar el sueño",
+        "causes": {
+          "pensees": "Tus pensamientos siguen dando vueltas cuando apagas la luz.",
+          "tension": "Tu cuerpo guarda las tensiones del día a la hora de dormir.",
+          "horloge": "Mirar la hora alimenta la espera y aleja el sueño.",
+          "rituel": "Falta un momento de calma entre tu día y tu noche.",
+          "endormir": "El sueño tarda en llegar una vez apagada la luz."
+        },
+        "sinon": "El paso del día a la noche sigue siendo algo brusco."
+      },
+      "continuite": {
+        "nom": "Dormir de un tirón",
+        "frein": "Los despertares nocturnos",
+        "causes": {
+          "bruit": "Los ruidos cortan tu sueño.",
+          "chaleur": "El calor en la cama te saca del sueño.",
+          "chambre": "Tu dormitorio aún no es lo bastante oscuro, silencioso o fresco.",
+          "reveils": "Tu noche se corta a menudo y el sueño tarda en volver.",
+          "matin_tot": "Tu noche termina a menudo mucho antes de tiempo."
+        },
+        "sinon": "Tu noche todavía se corta de vez en cuando."
+      },
+      "rythme": {
+        "nom": "Ritmo y despertar",
+        "frein": "Tu ritmo",
+        "causes": {
+          "horaires": "Tus horas de acostarte y de levantarte cambian a menudo, y tu reloj interno se pierde.",
+          "duree": "Tus noches son más cortas de lo que tu cuerpo necesita.",
+          "lumiere": "A tu reloj interno le falta la luz de la mañana.",
+          "siestes": "Unas siestas largas o tardías le roban tiempo a tu noche.",
+          "forme": "A menudo te levantas sin energía."
+        },
+        "sinon": "Tu reloj interno todavía busca sus referencias."
+      },
+      "jour": {
+        "nom": "Día y tarde",
+        "frein": "Tus días y tus tardes",
+        "causes": {
+          "ecrans": "Las pantallas mantienen tu mente en alerta hasta la hora de dormir.",
+          "cafeine": "La cafeína de la tarde sigue actuando a la hora de dormir.",
+          "lumiere_soir": "Una luz intensa por la noche retrasa la señal del descanso.",
+          "repas": "Una cena tardía mantiene ocupado a tu cuerpo al acostarte.",
+          "mouvement": "Tu cuerpo se mueve poco durante el día."
+        },
+        "sinon": "Algunos hábitos del día todavía pesan sobre tu noche."
+      }
+    },
+    "axes_t": "Tu sueño en cuatro tiempos",
+    "frein_k": "Lo que más frena tus noches",
+    "aucun_t": "Nada destaca",
+    "aucun_p": "Tus noches se apoyan en buenas bases. Tus consejos afinan los últimos detalles.",
     "profils": {
-      "chouchouter": {"nom": "Noches que mimar", "titre": "Tus noches merecen que las **mimes**",
-                      "texte": "Varios hábitos frenan tu sueño en este momento. La buena noticia es que cada uno puede cambiar. Empieza por una única idea esta semana."},
-      "consolider": {"nom": "Bases que reforzar", "titre": "Unas bases que **reforzar**",
-                     "texte": "Ya tienes buenas referencias. Algunos hábitos todavía frenan tus noches. Uno o dos cambios suelen bastar para notar la diferencia."},
-      "bonnes": {"nom": "Buenos hábitos", "titre": "Buenos **hábitos de sueño**",
-                 "texte": "Tus noches se apoyan en buenas bases. Quedan uno o dos ajustes para hacerlas aún más suaves."},
-      "belles": {"nom": "Hábitos excelentes", "titre": "Unos **hábitos de sueño** excelentes",
-                 "texte": "Tus hábitos cuidan de tus noches. Sigue así y disfruta de este tiempo para ti."}
+      "chouchouter": {
+        "nom": "Noches que mimar",
+        "titre": "Tus noches merecen que las **mimes**",
+        "texte": "Varios hábitos frenan tu sueño en este momento. La buena noticia es que cada uno puede cambiar, poco a poco."
+      },
+      "consolider": {
+        "nom": "Bases que reforzar",
+        "titre": "Unas bases que **reforzar**",
+        "texte": "Ya tienes buenas referencias, pero algunos hábitos todavía frenan tus noches. Uno o dos cambios suelen bastar para notar la diferencia."
+      },
+      "bonnes": {
+        "nom": "Buenos hábitos",
+        "titre": "Buenos **hábitos de sueño**",
+        "texte": "Tus noches se apoyan en buenas bases. Quedan uno o dos ajustes para hacerlas aún más suaves."
+      },
+      "belles": {
+        "nom": "Hábitos excelentes",
+        "titre": "Unos **hábitos de sueño** excelentes",
+        "texte": "Tus hábitos cuidan de tus noches. Sigue así y disfruta de este tiempo para ti."
+      }
     },
     "etats": ["Por construir", "Frágil", "Sólido", "Bien asentado"],
+    "jauge_k": "Tu puntuación",
     "carte_t": "Tu mapa del sueño",
     "forts_t": "Tus puntos fuertes",
-    "pistes_t": "Ideas para mejorar",
-    "vide_forts": "Tus puntos fuertes aparecerán con tus primeros cambios. Empieza por una idea.",
+    "pistes_t": "Tus consejos",
+    "vide_forts": "Tus puntos fuertes aparecerán con tus primeros cambios. Empieza por un consejo.",
     "vide_pistes": "Nada urgente que cambiar: tus hábitos van por buen camino.",
+    "soir_t": "Tu primer paso, desde esta noche",
+    "soir_vide": "Esta noche, mantén tu ritual de siempre y disfruta de este momento para ti.",
     "note": "Este test habla de tus hábitos. Te da una referencia, no un consejo médico. Si duermes mal desde hace tiempo o lo estás pasando mal, habla con un médico.",
+    "note_forte": "Tus respuestas hablan de noches difíciles. Si esto dura desde hace varias semanas, habla con un médico o con otro profesional de la salud. Este test te da una referencia, no un consejo médico.",
     "outils_t": "Herramientas gratis para tus noches",
-    "outils": {"bodyscan": ["Body scan guiado", "Relaja tu cuerpo de la cabeza a los pies"],
-               "sons": ["Sonidos relajantes", "Lluvia, olas o ruido blanco"],
-               "calcsommeil": ["Calculadora de sueño", "Tu hora de acostarte según tus ciclos"]},
+    "outils": {
+      "sphere": ["Esfera de respiración", "Una respiración lenta para deslizarte hacia el sueño"],
+      "jacobson": ["Relajación muscular", "Suelta tus músculos uno a uno"],
+      "sons": ["Sonidos relajantes", "Lluvia, olas o ruido blanco"],
+      "calcsommeil": ["Calculadora de sueño", "Tu hora de acostarte según tus ciclos"],
+      "bodyscan": ["Body scan guiado", "Relaja tu cuerpo de la cabeza a los pies"]
+    },
     "seances_t": "Sesiones de la app para tus noches",
     "pourquoi": {
       "corpsc03": "Soltar todo esfuerzo y dejar que llegue el sueño, sin despertar al final.",
@@ -96,10 +315,37 @@
       "corps01": "Sentir cómo la respiración se extiende por todo el cuerpo.",
       "tradi10": "Repasar tu día sin juzgarte y luego dejarlo ir.",
       "visual07": "Una habitación conocida donde cae la luz de la tarde.",
-      "visual04": "Un cuenco cantor lejano que sigues con el oído."
+      "visual04": "Un cuenco cantor lejano que sigues con el oído.",
+      "appren05": "Ver pasar los pensamientos como trenes, sin subirte a ellos."
     },
-    "app": "En la app MeditaDream, sesiones guiadas te acompañan por la noche, algunas sin despertar al final. {meds} meditaciones guiadas, gratis, sin anuncios ni cuenta.",
-    "partage": "He revisado mis hábitos de sueño con este test gratis. Diez preguntas, dos minutos.",
+    "images": {
+      "horaires": "Yin y yang pintados, el día y la noche",
+      "duree": "Luna creciente de plata cincelada",
+      "endormir": "Niño dorado que duerme sobre una nube",
+      "reveils": "Búho tallado posado en una rama",
+      "matin_tot": "Gorrión en una rama de cerezo en flor",
+      "forme": "Mariposa naranja posada sobre un loto",
+      "lumiere": "Sol dorado de rayos ardientes",
+      "mouvement": "Caminante con capa verde en un sendero",
+      "siestes": "Gato atigrado que duerme sobre un cojín rojo",
+      "cafeine": "Tetera turquesa con flores y taza de té",
+      "repas": "Copa dorada llena de fruta",
+      "lumiere_soir": "Farol de bronce con una llama cálida",
+      "ecrans": "Cuadro de una luna llena sobre un lago",
+      "rituel": "Vela azul encendida con estrellas doradas",
+      "tension": "Pluma blanca sobre un guijarro",
+      "pensees": "Remolino de agua azul",
+      "horloge": "Reloj de arena de madera y latón",
+      "chambre": "Ventana redonda abierta a un lago de noche",
+      "bruit": "Campana de bronce cincelada",
+      "chaleur": "Llama viva sobre un loto dorado",
+      "note": "Farol dorado con una luna creciente",
+      "lunes": ["Luna nueva apenas iluminada", "Fina luna creciente dorada", "Luna dorada casi llena", "Luna llena dorada"],
+      "jauge": "Luna dorada iluminada según tu puntuación",
+      "croissant": "Luna creciente dorada"
+    },
+    "app": "En la app MeditaDream, sesiones guiadas te acompañan por la noche. Algunas terminan sin despertar. Encontrarás {meds} meditaciones guiadas, gratis, sin anuncios ni cuenta.",
+    "partage": "He revisado mis hábitos de sueño con este test gratis. Veinte preguntas, cuatro minutos.",
     "avant": "La vez anterior ({quand}): {s} de {m}.",
     "auj": "hoy",
     "hier": "ayer",
@@ -113,65 +359,129 @@
     "revoir": "Volver a verlo"
   },
   "sections": [
-    {"id": "definicion", "h2": "¿Qué es un test del sueño?", "toc": "Definición",
-     "def": "Un **test del sueño** es una breve serie de preguntas sobre tus hábitos alrededor de la noche. Muestra lo que ayuda a tu sueño y lo que lo frena. No es una prueba médica.",
-     "p": ["Lo ha escrito el equipo de MeditaDream con palabras de todos los días. Es gratis, sin registro y en español."]},
-    {"id": "como-funciona", "h2": "¿Cómo hacer este test de sueño gratis?", "toc": "Cómo funciona", "howto": true,
-     "steps": [["Piensa en tus dos últimas semanas", "Responde según tus hábitos reales, no según tus buenos propósitos."],
-               ["Responde a las diez preguntas", "De los horarios a la luz de la mañana, todo cabe en dos minutos."],
-               ["Descubre tu mapa del sueño", "Cada hábito se convierte en una luna, de la luna nueva a la luna llena."],
-               ["Elige un único cambio", "Mantenlo dos semanas y repite el test para ver cómo se llenan tus lunas."]],
-     "p2": ["Tus respuestas se quedan en tu navegador. No se envía nada."]},
-    {"id": "habitos", "h2": "Los hábitos de sueño que más cuentan", "toc": "Hábitos clave",
-     "p": ["Tus noches se preparan con gestos de todos los días. Se agrupan en tres familias."],
-     "cards": [["Tu ritmo", "Horarios regulares y tiempo suficiente para la noche. Tu reloj interno adora la regularidad."],
-               ["Antes de dormir", "Menos pantallas, nada de café tardío y un momento para bajar el ritmo. Tu cuerpo entiende que llega la noche."],
-               ["Tus días", "La luz de la mañana y un poco de movimiento. El sueño se prepara desde que te levantas."]],
-     "p2": ["Tu dormitorio también cuenta. Oscuro, silencioso y más bien fresco, invita al sueño.",
-            "Para ir más lejos, lee nuestra guía sobre la [higiene del sueño](/es/blog/higiene-del-sueno-rutina-antes-de-dormir.html). Y para elegir tu hora de acostarte, prueba nuestra [calculadora de sueño](/es/herramientas/calculadora-de-sueno.html)."]},
-    {"id": "perfiles", "h2": "Cuatro perfiles de sueño", "toc": "Los cuatro perfiles",
-     "p": ["Cada respuesta cuenta de 0 a 3 puntos. El total va de 0 a 30 y dibuja uno de los cuatro perfiles."],
-     "table": {"head": ["Perfil", "Puntos", "Qué significa"],
-               "rows": [["Noches que mimar", "0 a 11", "Varios hábitos frenan tus noches. Un cambio cada vez basta."],
-                        ["Bases que reforzar", "12 a 19", "Las referencias están ahí. Dos o tres ajustes marcarán la diferencia."],
-                        ["Buenos hábitos", "20 a 25", "Tus noches tienen buenas bases. Quedan algunos detalles."],
-                        ["Hábitos excelentes", "26 a 30", "Tus hábitos te cuidan. Sigue así."]]},
-     "p2": ["Tu perfil no es una nota. Cambia con las estaciones, tus horarios y tu vida."]},
-    {"id": "calidad", "h2": "Calidad del sueño: cuando la mente no para", "toc": "Cuando la mente no para",
-     "p": ["Los pensamientos que dan vueltas son uno de los frenos más frecuentes. El cuerpo pide la noche, pero la cabeza sigue con su día."],
-     "ul": ["**Vacía la cabeza en un papel**: anota lo que te ocupa y cierra el cuaderno hasta mañana.",
-            "**Respira más despacio**: una [meditación para dormir profundamente](/es/sesiones/meditacion-para-dormir-profundamente.html) alarga la espiración y calma el cuerpo.",
-            "**Déjate guiar**: una [meditación para dormir](/es/blog/meditacion-para-dormir.html) da a tu mente un hilo suave que seguir."],
-     "p2": ["¿Quieres ir más lejos? Descubre los beneficios del [yoga nidra para el sueño](/es/blog/yoga-nidra-beneficios-sueno.html)."],
-     "essayer": "Hacer el test del sueño"},
-    {"id": "medico", "h2": "¿Cuándo hablar con un médico?", "toc": "Cuándo consultar",
-     "p": ["Este test habla de hábitos. No sustituye la opinión de un médico. Pide cita si alguno de estos puntos te resulta familiar."],
-     "ul": ["Tus noches son difíciles desde hace varias semanas.", "La falta de sueño pesa sobre tus días, tu ánimo o tu trabajo.",
-            "Alguien cercano nota que roncas fuerte o que tu respiración se detiene por la noche."],
-     "p2": ["Un médico puede escucharte y orientarte. Este test es una simple referencia."]}
+    {
+      "id": "definicion",
+      "h2": "¿Qué es un test del sueño?",
+      "toc": "Definición",
+      "def": "Un **test del sueño** es una breve serie de preguntas sobre tus hábitos alrededor de la noche. Muestra lo que ayuda a tu sueño y lo que lo frena. No es una prueba médica.",
+      "p": ["Lo ha escrito el equipo de MeditaDream con palabras de todos los días. Es gratis, sin registro y en español."]
+    },
+    {
+      "id": "como-funciona",
+      "h2": "¿Cómo hacer este test de sueño gratis?",
+      "toc": "Cómo funciona",
+      "howto": true,
+      "steps": [
+        ["Piensa en tus dos últimas semanas", "Responde según tus hábitos reales, no según tus buenos propósitos."],
+        ["Responde a las veinte preguntas", "Del momento de dormirte a la luz de la mañana, todo cabe en cuatro minutos."],
+        ["Descubre tu mapa del sueño", "Cada hábito se convierte en una luna. También ves lo que más frena tus noches."],
+        ["Empieza por tu primer paso", "Mantenlo dos semanas y repite el test para ver cómo se llenan tus lunas."]
+      ],
+      "p2": ["Tus respuestas se quedan en tu navegador. No se envía nada."]
+    },
+    {
+      "id": "habitos",
+      "h2": "Los hábitos de sueño que más cuentan",
+      "toc": "Hábitos clave",
+      "p": ["Tus noches se preparan con gestos de todos los días. Se agrupan en tres familias."],
+      "cards": [
+        ["Tu ritmo", "Horarios regulares, tiempo suficiente para la noche y luz de la mañana. Tu reloj interno adora la regularidad."],
+        ["Antes de dormir", "Una cena ligera, pantallas apagadas pronto y un momento para bajar el ritmo. Tu cuerpo entiende que llega la noche."],
+        ["Tu noche", "Un dormitorio oscuro, silencioso y fresco, y una mente que se calma. El sueño llega antes y dura más."]
+      ],
+      "p2": [
+        "El test también mira tus noches: cuánto tardas en dormirte, los despertares y tu energía por la mañana.",
+        "Para ir más lejos, lee nuestra guía sobre la [higiene del sueño](/es/blog/higiene-del-sueno-rutina-antes-de-dormir.html). Y para elegir tu hora de acostarte, prueba nuestra [calculadora de sueño](/es/herramientas/calculadora-de-sueno.html)."
+      ]
+    },
+    {
+      "id": "perfiles",
+      "h2": "Cuatro perfiles de sueño",
+      "toc": "Los cuatro perfiles",
+      "p": ["Cada respuesta cuenta de 0 a 3 puntos. El total va de 0 a 60 y dibuja uno de los cuatro perfiles."],
+      "table": {
+        "head": ["Perfil", "Puntos", "Qué significa"],
+        "rows": [
+          ["Noches que mimar", "0 a 22", "Varios hábitos frenan tus noches. Un cambio cada vez basta."],
+          ["Bases que reforzar", "23 a 38", "Las referencias están ahí. Dos o tres ajustes marcarán la diferencia."],
+          ["Buenos hábitos", "39 a 50", "Tus noches tienen buenas bases. Quedan algunos detalles."],
+          ["Hábitos excelentes", "51 a 60", "Tus hábitos te cuidan. Sigue así."]
+        ]
+      },
+      "p2": ["Tu perfil no es una nota. Cambia con las estaciones, tus horarios y tu vida."]
+    },
+    {
+      "id": "calidad",
+      "h2": "Calidad del sueño: cuando la mente no para",
+      "toc": "Cuando la mente no para",
+      "p": ["Los pensamientos que dan vueltas son uno de los frenos más frecuentes. El cuerpo pide la noche, pero la cabeza sigue con su día."],
+      "ul": [
+        "**Vacía la cabeza en un papel**: anota lo que te ocupa y cierra el cuaderno hasta mañana.",
+        "**Respira más despacio**: una [meditación para dormir profundamente](/es/sesiones/meditacion-para-dormir-profundamente.html) alarga la espiración y calma el cuerpo.",
+        "**Déjate guiar**: una [meditación para dormir](/es/blog/meditacion-para-dormir.html) da a tu mente un hilo suave que seguir."
+      ],
+      "p2": ["¿Quieres ir más lejos? Descubre los beneficios del [yoga nidra para el sueño](/es/blog/yoga-nidra-beneficios-sueno.html)."],
+      "essayer": "Hacer el test del sueño"
+    },
+    {
+      "id": "medico",
+      "h2": "¿Cuándo hablar con un médico?",
+      "toc": "Cuándo consultar",
+      "p": ["Este test habla de hábitos. No sustituye la opinión de un médico. Pide cita si alguno de estos puntos te resulta familiar."],
+      "ul": [
+        "Tus noches son difíciles desde hace varias semanas.",
+        "La falta de sueño pesa sobre tus días, tu ánimo o tu trabajo.",
+        "Alguien cercano nota que roncas fuerte o que tu respiración se detiene por la noche."
+      ],
+      "p2": ["Un médico puede escucharte y orientarte. Este test es una simple referencia."]
+    }
   ],
   "app": {
-    "h2": "En la app: sesiones para deslizarte hacia el sueño", "toc": "En la app",
+    "h2": "En la app: sesiones para deslizarte hacia el sueño",
+    "toc": "En la app",
     "t": "Deslízate hacia el sueño con la app MeditaDream",
-    "bandeau": "Sesiones guiadas para la noche, algunas sin despertar al final. {meds} meditaciones guiadas, gratis, sin anuncios ni cuenta.",
-    "p": ["En la app MeditaDream, sesiones enteras te acompañan por la noche. Algunas te dejan deslizarte hacia el sueño, sin despertar al final.",
-          "También puedes escuchar un sonido ambiente con temporizador, sin ninguna voz."],
+    "bandeau": "Sesiones guiadas para la noche, algunas sin despertar al final. En total: {meds} meditaciones guiadas gratis, sin anuncios ni cuenta.",
+    "p": [
+      "En la app MeditaDream, sesiones enteras te acompañan por la noche. Algunas te dejan deslizarte hacia el sueño, sin despertar al final.",
+      "También puedes escuchar un sonido ambiente con temporizador, sin ninguna voz."
+    ],
     "seances": ["corpsc03", "reves02", "appren01", "corps05", "visual04"],
-    "pourquoi": {"corpsc03": "Soltar todo esfuerzo y dejar que llegue el sueño, sin despertar al final.",
-                 "reves02": "Deslizarte hacia el sueño sin retener nada.",
-                 "appren01": "Recorrer el cuerpo región por región para soltar el día.",
-                 "corps05": "Una cascada imaginaria que se lleva las tensiones.",
-                 "visual04": "Un cuenco cantor lejano que sigues con el oído."}
+    "pourquoi": {
+      "corpsc03": "Soltar todo esfuerzo y dejar que llegue el sueño, sin despertar al final.",
+      "reves02": "Deslizarte hacia el sueño sin retener nada.",
+      "appren01": "Recorrer el cuerpo región por región para soltar el día.",
+      "corps05": "Una cascada imaginaria que se lleva las tensiones.",
+      "visual04": "Un cuenco cantor lejano que sigues con el oído."
+    }
   },
-  "liens": ["/es/objetivos/dormir-mejor.html", "/es/blog/higiene-del-sueno-rutina-antes-de-dormir.html", "/es/blog/meditacion-para-dormir.html", "/es/sonidos-para-dormir.html",
-            "/es/meditaciones/meditacion-guiada-para-dormir.html", "/es/blog/sueno-y-suenos.html", "/es/sesiones/meditacion-para-dormir-profundamente.html"],
+  "liens": [
+    "/es/objetivos/dormir-mejor.html",
+    "/es/blog/higiene-del-sueno-rutina-antes-de-dormir.html",
+    "/es/blog/meditacion-para-dormir.html",
+    "/es/sonidos-para-dormir.html",
+    "/es/meditaciones/meditacion-guiada-para-dormir.html",
+    "/es/blog/sueno-y-suenos.html",
+    "/es/sesiones/meditacion-para-dormir-profundamente.html"
+  ],
   "faq": [
     ["¿Este test del sueño es médico?", "No. Habla de tus hábitos y te da ideas sencillas. Si duermes mal desde hace tiempo, habla con un médico."],
-    ["¿Qué muestra mi mapa del sueño?", "Cada luna representa un hábito. Cuanto más llena está, más ayuda ese hábito a tus noches."],
-    ["¿Por qué cambio empiezo?", "Por el más sencillo para ti. Un hábito mantenido dos semanas vale más que cinco probados una noche."],
-    ["¿Cuántas horas hay que dormir?", "La mayoría de los adultos necesita entre siete y nueve horas. Las necesidades varían de una persona a otra. Nuestra calculadora de sueño te ayuda a elegir tu hora de acostarte."],
+    [
+      "¿Qué muestra mi mapa del sueño?",
+      "Cada luna representa un hábito: cuanto más llena está, más ayuda ese hábito a tus noches. Las cuatro barras muestran lo que más te frena."
+    ],
+    [
+      "¿Por qué consejo empiezo?",
+      "Por tu primer paso, propuesto en el resultado. Un hábito mantenido dos semanas vale más que cinco probados una noche."
+    ],
+    [
+      "¿Cuántas horas hay que dormir?",
+      "La mayoría de los adultos necesita entre siete y nueve horas. Las necesidades varían de una persona a otra. Nuestra calculadora de sueño te ayuda a elegir tu hora de acostarte."
+    ],
     ["¿Se guardan mis respuestas?", "No. No se envía nada. Únicamente tu último intento se queda en este navegador."],
     ["¿Cada cuánto repetir el test?", "Cada dos semanas, por ejemplo. Verás cómo se llenan tus lunas con tus cambios."],
-    ["¿Por qué duermo mal?", "A menudo influyen los hábitos: horarios, pantallas o café. Este test te ayuda a verlos. Si duermes mal desde hace tiempo, habla con un médico."]
+    [
+      "¿Por qué duermo mal?",
+      "A menudo influyen los hábitos: horarios, pantallas o café. Este test te ayuda a verlos. Si duermes mal desde hace tiempo, habla con un médico."
+    ]
   ]
 }

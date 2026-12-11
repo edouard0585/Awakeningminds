@@ -9,7 +9,7 @@
      MDO.boucle(url, volume)            ambiance en boucle, fondu enchaîné sans coupure → {volume(v), stop(fondu)}
      MDO.eveil(oui)                     garde l'écran allumé pendant l'exercice (si le navigateur le permet)
      MDO.garde(cle, valeur) / MDO.lit(cle, defaut)   préférences dans ce navigateur seulement (clé « mdo_… »)
-     MDO.partage({titre, texte, url})   partage natif, sinon copie du lien → Promise
+     MDO.partage({titre, texte, url})   réseaux sociaux (assets/partage.js), sinon partage natif ou copie du lien → Promise
      MDO.copie(texte)                   copie dans le presse-papiers → Promise
      MDO.bulle(texte)                   petit message en bas de l'écran
      MDO.mesure(etape, params)          événement Analytics « outil » (seulement si la mesure est acceptée)
@@ -160,6 +160,11 @@
   function partage(o) {
     o = o || {};
     var url = o.url || (location.origin + location.pathname);
+    if (window.MDPartage) {   // 11-12 : réseaux sociaux (feuille de partage sur ordinateur, partage du système sur téléphone)
+      var tact = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      mesure('partage', { via: navigator.share && tact ? 'natif' : 'feuille' });
+      return window.MDPartage.partage({ titre: o.titre || document.title, texte: o.texte || '', url: url });
+    }
     mesure('partage', { via: navigator.share ? 'natif' : 'copie' });
     if (navigator.share) {
       return navigator.share({ title: o.titre || document.title, text: o.texte || '', url: url }).catch(function () {});

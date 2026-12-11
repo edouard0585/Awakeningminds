@@ -5,7 +5,8 @@ pages de catégories, mondes, guides, pages de fonctionnalités et pages objecti
 Chaque page du site a un mot-clé principal (_tools/liens_cles.json, exporté par la carte des mots-clés). Quand un
 article publié contient, dans un paragraphe ou une liste, le mot principal d'une AUTRE page déjà en ligne, ce mot
 devient un lien vers elle. Au plus 3 liens par article (5 à partir de 1 200 mots ; 07-12 : pour un article du blog, 12 liens internes en tout dans le texte), un seul par page visée, jamais dans un titre, une légende,
-la FAQ, l'encadré « À pratiquer » ou un lien existant, jamais vers l'article lui-même.
+la FAQ, l'encadré « À pratiquer » ou un lien existant, jamais vers l'article lui-même. 11-12 : jamais dans un paragraphe (ou
+un élément de liste) qui a déjà 2 liens internes (PAR_MAX, règle d'Edouard), liens écrits à la main compris.
 
 Les pages pas encore en ligne (articles programmés, catégorie cachée par a_venir.json) n'ont pas de fichier : elles
 ne reçoivent aucun lien. Dès leur publication, la construction suivante (action GitHub comprise) les relie toute seule.
@@ -95,8 +96,46 @@ def _internes(parts):
     return n
 
 
+PAR_MAX = 2   # 11-12 : règle d'Edouard, 2 liens internes au plus par paragraphe (liens écrits à la main compris)
+
+
+def _lien_interne(href, url_page):
+    """vrai pour un lien vers une autre page du site : adresse /…, relative ou https://meditadream.com/… ; pas une ancre de la
+    page elle-même (#…, ou /…/page.html#extrait sur cette page), ni un lien externe, mailto: ou tel:."""
+    h = (href or '').strip()
+    if not h or h.startswith(('#', 'mailto:', 'tel:', 'javascript:', '//')): return False
+    if re.match(r'https?://', h):
+        if not re.match(r'https?://(?:www\.)?meditadream\.com(?:/|$)', h): return False
+        h = re.sub(r'^https?://(?:www\.)?meditadream\.com', '', h) or '/'
+    return h.split('#')[0] != url_page
+
+
+def _paragraphes(parts, url_page):
+    """11-12 : pour chaque morceau de texte, le paragraphe qui le contient (indice de la balise <p> ou <li> ouvrante la plus
+    proche, None hors paragraphe) et le nombre de liens internes déjà présents dans chaque paragraphe."""
+    pile, par, nb = [], {}, {}
+    for k, p in enumerate(parts):
+        if p.startswith('<'):
+            m = re.match(r'<\s*(/)?\s*([a-zA-Z0-9]+)([^>]*)>', p)
+            if not m: continue
+            tag = m.group(2).lower()
+            if tag in VIDES or p.endswith('/>'): continue
+            if m.group(1):
+                while pile and pile.pop()[0] != tag: pass
+                continue
+            if tag == 'a':
+                h = re.search(r'href="([^"]*)"', m.group(3))
+                q = next((kk for t, kk in reversed(pile) if t in ('p', 'li')), None)
+                if q is not None and h and _lien_interne(h.group(1), url_page): nb[q] = nb.get(q, 0) + 1
+            pile.append((tag, k))
+        else:
+            par[k] = next((kk for t, kk in reversed(pile) if t in ('p', 'li')), None)
+    return par, nb
+
+
 def lier(page, lang, url_page, cib):
-    """ajoute au plus MAX liens dans le corps de la page (de la balise <article> à la FAQ)."""
+    """ajoute au plus MAX liens dans le corps de la page (de la balise <article> à la FAQ) ; 11-12 : jamais dans un paragraphe
+    (ou un élément de liste) qui a déjà PAR_MAX liens internes, liens ajoutés ici compris."""
     m0 = re.search(r'<article[\s>]', page)
     if not m0: return page, 0
     i = m0.start()
@@ -105,6 +144,7 @@ def lier(page, lang, url_page, cib):
     corps = AUTO.sub(r'\1', page[i:j])
     hrefs = [h for h in re.findall(r'href="([^"]+)"', PANNEAUX.sub('', corps)) if not h.endswith('#extrait')]   # 08-12 : un outil du panneau peut aussi être lié dans le texte   # 29-11 : le renvoi d'un extrait (« texte de l'extrait : … ») n'empêche pas le lien du mot-clé
     parts = TAG.split(corps)
+    par, nb = _paragraphes(parts, url_page)
     maxi = MAX_LONG if len(re.sub(r'<[^>]+>', ' ', corps).split()) >= 1200 else MAX
     if '/blog/' in url_page:   # 07-12 : jamais plus de TOTAL_BLOG liens internes dans le texte d'un article
         maxi = min(maxi, max(0, TOTAL_BLOG - _internes(parts)))
@@ -125,12 +165,15 @@ def lier(page, lang, url_page, cib):
         tags = {t for t, _ in pile}
         if not tags & {'p', 'li'} or tags & INTERDITS: continue
         if any(x in a for _, a in pile for x in EXCLUS): continue
+        q = par.get(k)
+        if q is not None and nb.get(q, 0) >= PAR_MAX: continue   # 11-12 : paragraphe déjà à 2 liens internes
         for rx, url in cib:
             if url == url_page or url in faits or _deja(url, hrefs): continue
             m = rx.search(p)
             if m:
                 parts[k] = p[:m.start()] + f'<a href="{url}" class="lien-cle">' + p[m.start():m.end()] + '</a>' + p[m.end():]
                 faits.add(url); n += 1
+                if q is not None: nb[q] = nb.get(q, 0) + 1
                 break
     return page[:i] + ''.join(parts) + page[j:], n
 

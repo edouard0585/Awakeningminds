@@ -1,13 +1,15 @@
-/* MeditaDream · quel type de méditation te correspond ? (11-12-2026). Dépend de commun.js (window.MDO) ; chargé avant
-   parcours.js, qui lit window.MDO_PC. La carte du ciel : huit branches, une par style ; à chaque réponse, la constellation
-   (polygone et étoiles) prend la forme de tes points, et le style en tête s'allume. Au résultat, chaque branche vaut ton
-   accord avec le style (comme parcours.js, pourcent « accord ») et la couleur du style gagnant baigne la carte. Sur
-   téléphone, la carte se glisse dans l'écran affiché. Rien n'est envoyé ailleurs. */
+/* MeditaDream · quel type de méditation te correspond ? (11-12-2026, dessins refaits le même jour). Dépend de commun.js
+   (window.MDO) ; chargé avant parcours.js, qui lit window.MDO_PC. La carte du ciel est un astrolabe : huit médaillons d'or,
+   un par style ; à chaque réponse, la constellation (polygone lumineux et pointes en étoile) prend la forme de tes points,
+   et le médaillon du style en tête s'allume. Au résultat, chaque branche vaut ton accord avec le style (comme parcours.js,
+   pourcent « accord »), la couleur du style gagnant baigne la carte, chaque barre du classement reçoit son médaillon, et
+   la phrase du style complémentaire ne reste que s'il talonne le premier (MDO.D.ty.proche). Sur téléphone, la carte se
+   glisse dans l'écran affiché. Rien n'est envoyé ailleurs ; rien ne bouge en mouvement réduit. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
   var D = (M.D || {}).ty || {}, P = ((M.D || {}).parcours || {}).profils || {};
-  var S = D.styles || [], G = D.geo || [160, 26, 118], CL = D.couleurs || {};
+  var S = D.styles || [], G = D.geo || [160, 26, 118], CL = D.couleurs || {}, IC = D.icones || {};
   var ty = document.querySelector('.ty'); if (!ty || !S.length) return;
   var ciel = ty.querySelector('.ty-ciel'), poly = ty.querySelector('.ty-poly');
   var pts = [].slice.call(ty.querySelectorAll('.ty-pt'));
@@ -19,6 +21,7 @@
   while (cur.length < S.length) cur.push(0.5);
 
   function nom(k) { return (P[k] || {}).nom || ''; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function legende(k, n) { if (capK) capK.textContent = k; if (capN) capN.textContent = n; }
   function allume(k) {
     for (var f in md) md[f].classList.toggle('on', f === k);
@@ -44,7 +47,7 @@
   if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
   function passe(x) { if (x !== etat) { etat = x; ty.setAttribute('data-etat', x); } place(); }   // place() aussi si l'écran a été réécrit
 
-  // constellation : valeur v (0 à 1) de chaque branche → polygone et étoiles, avec un fondu de forme
+  // constellation : valeur v (0 à 1) de chaque branche → polygone et pointes en étoile, avec un fondu de forme
   function xy(i, v) {
     var a = i * 2 * Math.PI / S.length, r = G[1] + (G[2] - G[1]) * v;
     return [G[0] + r * Math.sin(a), G[0] - r * Math.cos(a)];
@@ -52,9 +55,9 @@
   function dessine(vs) {
     if (!poly) return;
     poly.setAttribute('points', vs.map(function (v, i) {
-      var p = xy(i, v);
-      if (pts[i]) { pts[i].setAttribute('cx', p[0].toFixed(1)); pts[i].setAttribute('cy', p[1].toFixed(1)); }
-      return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+      var p = xy(i, v), x = p[0].toFixed(1), y = p[1].toFixed(1);
+      if (pts[i]) pts[i].setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+      return x + ',' + y;
     }).join(' '));
   }
   function forme(cible) {
@@ -88,6 +91,12 @@
     });
     return p;
   }
+  // médaillon d'un style (image de l'app sertie d'or), décrit dans la langue de la page
+  function icone(k, t, cls) {
+    var x = IC[k]; if (!x) return '';
+    return '<img class="' + cls + '" src="' + esc(x[0]) + '" srcset="' + esc(x[0]) + ' 48w, ' + esc(x[1]) + ' 96w" sizes="' + t + 'px" width="' + t
+      + '" height="' + t + '" alt="' + esc(x[2]) + '" title="' + esc(x[3]) + '" loading="lazy" decoding="async">';
+  }
 
   window.MDO_PC = {
     etape: function (i, rep, Q) {
@@ -104,9 +113,19 @@
       S.forEach(function (s) { f[s] = ps[s] ? p[s] / ps[s] : 0; if (f[s] > mx) mx = f[s]; });
       forme(S.map(function (s) { return mx ? 0.08 + 0.92 * f[s] / mx : 0.08; }));
       allume(r.cle);
+      // style complémentaire : la phrase du 2e (gardée par data-si « rang ») ne reste que s'il talonne le premier
+      var o = r.ordre || [], pc = r.pc || {}, a = +pc[o[0]] || 0, b = +pc[o[1]] || 0;
+      if (!(a > 0 && b / a >= (+D.proche || 0.85))) {
+        [].forEach.call(el.querySelectorAll('[data-ty-duo]'), function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+      }
+      // classement : la couleur et le médaillon de chaque style, le nom avec sa majuscule
       [].forEach.call(el.querySelectorAll('.ot-cl li'), function (li) {
         var x = li.querySelector('span'), t = x ? x.textContent : '';
-        S.forEach(function (s) { if (nom(s) === t && CL[s]) li.style.setProperty('--acc-rgb', CL[s]); });
+        S.forEach(function (s) {
+          if (nom(s) !== t) return;
+          if (CL[s]) li.style.setProperty('--acc-rgb', CL[s]);
+          if (x && !x.querySelector('img')) x.innerHTML = icone(s, 30, 'ty-cl-ic') + '<span class="ty-cl-n">' + esc(t.charAt(0).toUpperCase() + t.slice(1)) + '</span>';
+        });
       });
     }
   };

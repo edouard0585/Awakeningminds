@@ -2373,8 +2373,8 @@
   "s": "respiration profonde"
  },
  "/fr/outils/mandala-anime.html": {
-  "p": "mandala animé",
-  "s": "kaléidoscope en ligne"
+  "p": "mandala zen",
+  "s": "mandala signification"
  },
  "/fr/outils/meteo-des-emotions.html": {
   "p": "météo des émotions",
@@ -2527,5 +2527,17 @@
  "/fr/voyage-astral.html": {
   "p": "voyage astral",
   "s": "corps astral"
+ },
+ "/fr/outils/defi-21-jours.html": {
+  "p": "défi 21 jours",
+  "s": "21 jours pour changer une habitude"
+ },
+ "/en/tools/21-day-challenge.html": {
+  "p": "21 day challenge",
+  "s": "21 days to form a habit"
+ },
+ "/es/herramientas/reto-21-dias.html": {
+  "p": "reto 21 días",
+  "s": "21 días para crear un hábito"
  }
 }

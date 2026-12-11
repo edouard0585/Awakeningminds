@@ -349,8 +349,25 @@ def seances_html(ap, lang, cat, P, titre):
     return f'<h2 id="seances">{E(titre)}</h2><ol class="ap-list">{li}</ol>', [m['title'][lang] for _, m in ms]
 
 
-def liens_html(ap, lang, cat, P, cle):
-    """Bas de page : catégories de séances, objectifs, pages thématiques et guides liés, autres outils."""
+LIENS_MIN = 8   # 11-12 : en dessous, la construction le signale (la liste du bas de page doit rester fournie)
+
+
+def liens_html(ap, lang, cat, P, cle, texte=''):
+    """Bas de page : catégories de séances, objectifs, pages thématiques et guides liés, autres outils.
+    11-12 : texte = HTML du texte de la page ; une page déjà liée dans le texte (les 3 outils cités dans les paragraphes de
+    la respiration, par exemple) n'est pas répétée dans la liste."""
+    li = _liens_li(ap, lang, cat, P, cle)
+    deja = {h.split('#')[0] for h in re.findall(r'href="([^"]+)"', texte or '')}
+    items = re.findall(r'<li>.*?</li>', li, re.S)
+    gardes = [x for x in items if re.search(r'href="([^"#]*)', x).group(1) not in deja]
+    if len(gardes) < LIENS_MIN:
+        print(f'  ! outil {cle} ({lang}) : {len(gardes)} liens dans la liste du bas de page (moins de {LIENS_MIN})')
+    li = ''.join(gardes)
+    return f'<h2>{E(ap.XL[lang]["themes"])}</h2><ul class="ap-links">{li}</ul>' if li else ''
+
+
+def _liens_li(ap, lang, cat, P, cle):
+    """Les <li> de la liste du bas de page, avant le retrait des pages déjà liées dans le texte."""
     import objectifs
     p = P[lang]; li = ''
     for c in CATEGORIES:
@@ -364,7 +381,7 @@ def liens_html(ap, lang, cat, P, cle):
     li += ''.join(f'<li><a href="/{lang}/{TH[k]["slug"]}.html">{E(TH[k]["h1"])}</a></li>' for k in THEMES if k in TH)
     li += ap.piliers.links_li(ap, lang, PILIERS)
     li += ''.join(f'<li><a href="{h}">{E(nom)}</a></li>' for k, nom, h in [(x['cle'], x['nom'], x['h']) for x in liste(lang)] if k != cle)
-    return f'<h2>{E(ap.XL[lang]["themes"])}</h2><ul class="ap-links">{li}</ul>' if li else ''
+    return li
 
 
 def respiration(ap, bb, lang, cat, P, alts):
@@ -392,7 +409,7 @@ def respiration(ap, bb, lang, cat, P, alts):
     body = (ap.crumbs(lang, bc) + insecable(
             f'<article class="ap-theme ol-page"><h1>{E(d["h1"])}</h1><p class="lead">{E(d["lead"])}</p>'
             '<script>document.documentElement.className+=" js"</script>'
-            + outil_html(o) + secs + seances + ap.cta(lang) + ap.faq_html(lang, faq) + liens_html(ap, lang, cat, P, 'respiration') + '</article>')
+            + outil_html(o) + secs + seances + ap.cta(lang) + ap.faq_html(lang, faq) + liens_html(ap, lang, cat, P, 'respiration', secs) + '</article>')
             + grille_autres(lang, 'respiration'))
     faq_ld = [tuple(q) for q in brut.get('faq', [])]
     graph = [
@@ -418,7 +435,7 @@ def grille_autres(lang, cle):
     L = [x for x in liste(lang) if x['cle'] != cle]
     if not L: return ''
     c = COMMUN[lang]
-    li = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"])}</span><span><b>{E(x["nom"])}</b>'
+    li = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"], taille=46, lang=lang)}</span><span><b>{E(x["nom"])}</b>'
                  f'<span>{E(x["carte"])}</span><em>{E(c["ouvrir"])} →</em></span></a></li>' for x in L)
     return f'<nav class="ot-autres" data-otx aria-label="{E(c["autres"])}"><h2>{E(c["autres"])}</h2><ul class="ot-grid">{li}</ul></nav>'
 
@@ -469,6 +486,7 @@ REG = [
     ('symboles', 'connaitre', '212,175,106', 'p11'),
     ('programme', 'pratiquer', '120,220,190', 'p25'),
     ('defis', 'pratiquer', '230,120,80', 'p09'),
+    ('defi21', 'pratiquer', '250,190,100', 'p18'),
     ('mandala', 'mediter', '200,150,255', 'p49'),
     ('chrono', 'mediter', '200,180,140', 'p05'),
 ]
@@ -486,7 +504,7 @@ SUJETS = [
     (r'respir|breath|souffle|coh[eé]rence|coherent|pranayama', ['respiration', 'sphere', 'jacobson', 'minuteur', 'stress', 'sons']),
     (r'corps|body|cuerpo|scan|relax|d[eé]tente|yoga|qi-?gong|tension', ['bodyscan', 'jacobson', 'respiration', 'sons', 'sphere', 'minuteur']),
     (r'symbol|s[ií]mbol|arbre-de-vie|tree-of-life|mandala|tarot|oracle|bouddh|buddh|budis', ['symboles', 'mandala', 'quizchakras', 'types', 'test', 'humeur']),
-    (r'd[eé]fi|challenge|reto|30-|21-|habit|habitude|h[aá]bito|quotidien|daily|diaria|routine|rutina|matin|morning|ma[nñ]ana', ['defis', 'programme', 'minuteur', 'chrono', 'test', 'respiration']),
+    (r'd[eé]fi|challenge|reto|30-|21-|habit|habitude|h[aá]bito|quotidien|daily|diaria|routine|rutina|matin|morning|ma[nñ]ana', ['defi21', 'defis', 'programme', 'minuteur', 'chrono', 'test']),
     (r'd[eé]but|beginner|principiante|commencer|start|empezar|apprendre|learn|aprender|technique|t[eé]cnica|types?-|tipos', ['test', 'types', 'programme', 'minuteur', 'respiration', 'sons']),
     (r'astral|transe|trance|chaman|shaman|visuali|monde|world|mundo|lieux|sacred|sagrad', ['mandala', 'sons', 'symboles', 'types', 'test', 'minuteur']),
     (r'minuteur|timer|temporiz|silence|silenc|vipassana|zen|zaz', ['minuteur', 'chrono', 'sons', 'programme', 'defis', 'test']),
@@ -510,14 +528,50 @@ ICONES = {
     'symboles': '<circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="2.6"/><path d="M16 5.5v7.9M16 18.6v7.9M5.5 16h7.9M18.6 16h7.9M8.6 8.6l5.6 5.6M17.8 17.8l5.6 5.6M23.4 8.6l-5.6 5.6M14.2 17.8l-5.6 5.6"/>',
     'programme': '<rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 12.5h22M11 4.5v5M21 4.5v5M11.8 19.6l3 3 5.6-6.1"/>',
     'defis': '<path d="M3.5 26.5l8.5-12.5 5 7 3-4 8.5 9.5z"/><path d="M12 14V4.5l6 2.6-6 2.6"/>',
+    'defi21': '<path d="M16 27.5V14"/><path d="M16 18.5c-4.6 0-7.5-2.9-7.5-7.5 4.6 0 7.5 2.9 7.5 7.5zM16 14c0-4.1 2.6-6.7 6.7-6.7 0 4.1-2.6 6.7-6.7 6.7z"/><path d="M9 27.5h14"/>',
     'mandala': '<circle cx="16" cy="16" r="2.4"/><path d="M16 4c2.4 2.9 2.4 6.3 0 9.2-2.4-2.9-2.4-6.3 0-9.2zM16 28c-2.4-2.9-2.4-6.3 0-9.2 2.4 2.9 2.4 6.3 0 9.2zM4 16c2.9-2.4 6.3-2.4 9.2 0-2.9 2.4-6.3 2.4-9.2 0zM28 16c-2.9 2.4-6.3 2.4-9.2 0 2.9-2.4 6.3-2.4 9.2 0z"/><path d="M7.5 7.5c3.7.3 6 2.6 6.3 6.3-3.7-.3-6-2.6-6.3-6.3zM24.5 24.5c-3.7-.3-6-2.6-6.3-6.3 3.7.3 6 2.6 6.3 6.3zM24.5 7.5c-.3 3.7-2.6 6-6.3 6.3.3-3.7 2.6-6 6.3-6.3zM7.5 24.5c.3-3.7 2.6-6 6.3-6.3-.3 3.7-2.6 6-6.3 6.3z" opacity=".6"/>',
     'chrono': '<circle cx="16" cy="18" r="10"/><path d="M16 18v-5.4M13 3.5h6M16 3.5V8M24.2 9.6l1.9-1.9"/>',
     'hub': '<path d="M16 3.5l2.7 9.8 9.8 2.7-9.8 2.7-2.7 9.8-2.7-9.8L3.5 16l9.8-2.7z"/>',
 }
 
 
-def icone(cle, cls='', taille=None):
-    """Icône au trait d'un outil (svg en ligne, décorative)."""
+# 11-12 : icônes illustrées de l'application (Edouard : « fais des icônes un peu plus sympa ressemblant à celles de
+# l'application ! au besoin reprend les mêmes »). Fichier assets/outils/icones/outil-<nom>.webp (160 px) et -96 (96 px),
+# texte alternatif par langue (ce que montre l'image), titre = nom de l'outil. Hors sitemap des images (data-nosm) : décor.
+ICONES_APP = {
+    'test': ('boussole-doree', {'fr': 'Boussole dorée ancienne', 'en': 'Antique golden compass', 'es': 'Brújula dorada antigua'}),
+    'minuteur': ('cloche-bronze-flute', {'fr': 'Cloche de bronze et flûte de bambou', 'en': 'Bronze bell and bamboo flute', 'es': 'Campana de bronce y flauta de bambú'}),
+    'respiration': ('souffle-expire', {'fr': 'Homme qui expire lentement, les yeux fermés', 'en': 'Man breathing out slowly with eyes closed', 'es': 'Hombre que exhala despacio con los ojos cerrados'}),
+    'sons': ('bol-chantant-coussin', {'fr': 'Bol chantant tibétain sur un coussin rouge', 'en': 'Tibetan singing bowl on a red cushion', 'es': 'Cuenco tibetano sobre un cojín rojo'}),
+    'calcsommeil': ('lune-sur-nuage', {'fr': 'Croissant de lune posé sur un nuage', 'en': 'Crescent moon resting on a cloud', 'es': 'Luna creciente sobre una nube'}),
+    'sphere': ('sphere-cristal-mer', {'fr': 'Sphère de cristal avec la mer au soleil levant', 'en': 'Crystal sphere holding a sunrise sea', 'es': 'Esfera de cristal con el mar al amanecer'}),
+    'bodyscan': ('corps-allonge-tapis', {'fr': 'Personne allongée sur un tapis de détente', 'en': 'Person lying on a relaxation mat', 'es': 'Persona tumbada sobre una esterilla'}),
+    'jacobson': ('etirement-en-tailleur', {'fr': 'Femme qui s’étire, assise en tailleur', 'en': 'Woman stretching while sitting cross-legged', 'es': 'Mujer que se estira sentada con las piernas cruzadas'}),
+    'stress': ('galets-empiles', {'fr': 'Galets empilés et feuilles vertes', 'en': 'Stacked zen stones and green leaves', 'es': 'Piedras zen apiladas y hojas verdes'}),
+    'sommeil': ('masque-de-nuit-lune', {'fr': 'Masque de nuit brodé d’une lune', 'en': 'Sleep mask embroidered with a moon', 'es': 'Antifaz para dormir bordado con una luna'}),
+    'humeur': ('soleil-dore', {'fr': 'Soleil doré rayonnant', 'en': 'Radiant golden sun', 'es': 'Sol dorado radiante'}),
+    'types': ('meditant-en-tailleur', {'fr': 'Homme qui médite en tailleur', 'en': 'Man meditating cross-legged', 'es': 'Hombre que medita con las piernas cruzadas'}),
+    'quizchakras': ('lotus-dore', {'fr': 'Lotus doré épanoui', 'en': 'Golden lotus in full bloom', 'es': 'Loto dorado en flor'}),
+    'symboles': ('noeud-sans-fin', {'fr': 'Nœud sans fin doré', 'en': 'Golden endless knot', 'es': 'Nudo infinito dorado'}),
+    'programme': ('escalier-lanternes', {'fr': 'Escalier fleuri bordé de lanternes', 'en': 'Flowered stairway lined with lanterns', 'es': 'Escalera florida con faroles'}),
+    'defis': ('flamme-sur-lotus', {'fr': 'Flamme vive sur un lotus doré', 'en': 'Bright flame on a golden lotus', 'es': 'Llama viva sobre un loto dorado'}),
+    'defi21': ('pousse-sur-rocher', {'fr': 'Jeune pousse qui sort d’un rocher', 'en': 'Young sprout growing from a rock', 'es': 'Brote joven que nace de una roca'}),
+    'mandala': ('mandala-colore', {'fr': 'Mandala coloré aux motifs tibétains', 'en': 'Colorful Tibetan-style mandala', 'es': 'Mandala colorido de estilo tibetano'}),
+    'chrono': ('sablier-bois-laiton', {'fr': 'Sablier en bois et laiton', 'en': 'Wood and brass hourglass', 'es': 'Reloj de arena de madera y latón'}),
+    'hub': ('coffre-aux-tresors', {'fr': 'Coffre aux trésors ouvert', 'en': 'Open treasure chest', 'es': 'Cofre del tesoro abierto'}),
+}
+
+
+def icone(cle, cls='', taille=None, lang=None):
+    """Icône d'un outil. Avec la langue : illustration de l'application (<img> décrite, chargée à l'affichage) ;
+    sans langue (anciens appels) : icône au trait (svg décoratif)."""
+    if lang in ('fr', 'en', 'es'):
+        f, alts = ICONES_APP.get(cle) or ICONES_APP['hub']
+        t = taille or 48
+        ti = (nom(cle, lang)[0] if cle in ICONES_APP and cle != 'hub' else '') or COMMUN[lang].get('outils_t') or alts[lang]
+        b = '/assets/outils/icones/outil-' + f
+        return (f'<img class="ot-ic{(" " + cls) if cls else ""}" src="{b}.webp" srcset="{b}-96.webp 96w, {b}.webp 160w" sizes="{t}px" '
+                f'width="{t}" height="{t}" alt="{E(alts[lang])}" title="{E(ti)}" loading="lazy" decoding="async" data-nosm>')
     t = f' width="{taille}" height="{taille}"' if taille else ''
     return (f'<svg class="{cls}" viewBox="0 0 32 32"{t} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
             f'stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONES.get(cle, ICONES["hub"])}</svg>')
@@ -610,7 +664,9 @@ COMMUN = {
            'tous': 'Tous les outils', 'autres': 'Autres outils gratuits', 'plus_loin': 'Pour aller plus loin', 'seances_app': 'Les séances de l’app',
            'sommaire': 'Sommaire', 'ouvrir': 'Ouvrir', 'p_t': 'Pratique tout de suite, sans rien installer', 'faq': 'Questions fréquentes',
            'min': 'min', 'type_a': 'Article', 'type_g': 'Guide', 'type_o': 'Objectif', 'type_p': 'Page', 'type_m': 'Méditations', 'type_s': 'Séance',
-           'dans_app_b': 'Télécharger l’app'},
+           'dans_app_b': 'Télécharger l’app',
+           'savais_t': 'Le savais-tu ?', 'appris_t': 'Ce que tu as appris', 'appris_p': 'Les notions découvertes au fil des questions.',
+           'partager_t': 'Partager', 'partager_sur': 'Partager sur {r}', 'copier_lien': 'Copier le lien', 'par_mail': 'Envoyer par e-mail'},
     'en': {'copie': 'Link copied', 'bravo': 'Correct.', 'presque': 'Not quite.', 'refaire': 'Start again', 'partager': 'Share',
            'dernier': 'Your last result: {r}', 'suivant': 'Next', 'retour': 'Previous question', 'question': 'Question',
            'sur': 'of', 'resultat': 'Your result', 'dans_app': 'In the MeditaDream app', 'app_b': 'Continue in the free app',
@@ -619,7 +675,9 @@ COMMUN = {
            'tous': 'All tools', 'autres': 'More free tools', 'plus_loin': 'Keep exploring', 'seances_app': 'Sessions in the app',
            'sommaire': 'Contents', 'ouvrir': 'Open', 'p_t': 'Practice right now, nothing to install', 'faq': 'FAQ',
            'min': 'min', 'type_a': 'Article', 'type_g': 'Guide', 'type_o': 'Goal', 'type_p': 'Page', 'type_m': 'Meditations', 'type_s': 'Session',
-           'dans_app_b': 'Get the app'},
+           'dans_app_b': 'Get the app',
+           'savais_t': 'Did you know?', 'appris_t': 'What you learned', 'appris_p': 'The ideas you discovered along the way.',
+           'partager_t': 'Share', 'partager_sur': 'Share on {r}', 'copier_lien': 'Copy link', 'par_mail': 'Send by email'},
     'es': {'copie': 'Enlace copiado', 'bravo': 'Correcto.', 'presque': 'No exactamente.', 'refaire': 'Empezar de nuevo', 'partager': 'Compartir',
            'dernier': 'Tu último resultado: {r}', 'suivant': 'Siguiente', 'retour': 'Pregunta anterior', 'question': 'Pregunta',
            'sur': 'de', 'resultat': 'Tu resultado', 'dans_app': 'En la app MeditaDream', 'app_b': 'Seguir en la app gratuita',
@@ -628,7 +686,9 @@ COMMUN = {
            'tous': 'Todas las herramientas', 'autres': 'Más herramientas gratis', 'plus_loin': 'Para ir más lejos', 'seances_app': 'Las sesiones de la app',
            'sommaire': 'Índice', 'ouvrir': 'Abrir', 'p_t': 'Practica ahora mismo, sin instalar nada', 'faq': 'Preguntas frecuentes',
            'min': 'min', 'type_a': 'Artículo', 'type_g': 'Guía', 'type_o': 'Objetivo', 'type_p': 'Página', 'type_m': 'Meditaciones', 'type_s': 'Sesión',
-           'dans_app_b': 'Descargar la app'},
+           'dans_app_b': 'Descargar la app',
+           'savais_t': '¿Lo sabías?', 'appris_t': 'Lo que aprendiste', 'appris_p': 'Las ideas que descubriste en cada pregunta.',
+           'partager_t': 'Compartir', 'partager_sur': 'Compartir en {r}', 'copier_lien': 'Copiar el enlace', 'par_mail': 'Enviar por correo'},
 }
 
 
@@ -650,6 +710,8 @@ OT_CSS = """
 .ot-hic{display:inline-flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;margin:0 0 14px;color:var(--accc);
  border:1px solid rgba(var(--acc-rgb),.5);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.24),rgba(var(--acc-rgb),.04) 70%);box-shadow:0 0 44px -6px rgba(var(--acc-rgb),.6)}
 .ot-hic svg{width:34px;height:34px}
+.ot-hero .ot-hic{width:100px;height:100px}.ot-hic img.ot-ic{width:88px;height:88px}
+img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .ot-hero .pl-eye{justify-content:center;margin-bottom:12px}
 .ot-hero h1{font-size:clamp(33px,4.9vw,56px);line-height:1.06;letter-spacing:-.01em;margin:0 auto 14px;max-width:20ch;text-wrap:balance;
  background:linear-gradient(180deg,#fff9ec 35%,#E9CF98);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -783,6 +845,15 @@ html:not(.js) .ot-nojs{display:block}html:not(.js) .ot-ui{display:none}
 .ot-app span{display:block;margin-top:3px;font:14.5px/1.5 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted)}
 .ot-app .badges{margin:0!important;justify-content:flex-end!important}
 @media(max-width:820px){.ot-app>div{grid-template-columns:auto minmax(0,1fr)}.ot-app .badges{grid-column:1/-1;justify-content:flex-start!important}}
+/* bandeau fin de l'app sous le titre (11-12) */
+.ot-bd{box-sizing:border-box;max-width:900px;margin:-8px auto 26px;padding:0 20px}
+.ot-bd>div{display:flex;align-items:center;gap:14px;padding:9px 12px 9px 10px;border-radius:16px;border:1px solid rgba(212,175,106,.3);
+ background:linear-gradient(90deg,rgba(212,175,106,.13),rgba(212,175,106,.04) 62%,rgba(255,255,255,.015))}
+.ot-bd img.ot-bd-i{display:block;flex:none;width:40px;height:40px;margin:0!important;border:0!important;border-radius:10px!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.85)}
+.ot-bd p{flex:1 1 auto;min-width:0;margin:0!important;font:14.5px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted);text-align:left;text-wrap:pretty}
+.ot-bd p b{color:#fff2d6;font-weight:600}
+.ot-bd .badges{flex:none;margin:0!important;gap:8px!important;justify-content:flex-end!important}
+@media(max-width:720px){.ot-bd>div{flex-wrap:wrap;justify-content:center;gap:10px 12px}.ot-bd p{flex-basis:calc(100% - 56px)}.ot-bd .badges{width:100%;justify-content:center!important}}
 /* corps de page */
 .ot .pl-body{margin-top:44px}
 .ot-fig{margin:6px 0 22px}
@@ -807,6 +878,8 @@ html:not(.js) .ot-nojs{display:block}html:not(.js) .ot-ui{display:none}
 .ot-grid a:hover{border-color:rgba(var(--acc-rgb),.75);box-shadow:0 18px 40px -26px rgba(var(--acc-rgb),.85);transform:translateY(-2px)}
 .ot-gi{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;color:rgb(var(--acc-rgb));border:1px solid rgba(var(--acc-rgb),.45);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.22),rgba(var(--acc-rgb),.03) 70%)}
 .ot-gi svg{width:26px;height:26px}
+.ot-grid .ot-gi{width:54px;height:54px;flex:none}.ot-gi img.ot-ic{width:46px;height:46px}
+img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .ot-grid b,.ot-grid h3{display:block;margin:2px 0 5px;font:600 21px/1.18 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .ot-grid span{display:block;font:14px/1.5 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted)}
 .ot-grid em{display:inline-block;margin-top:8px;font:600 12.5px/1 'Avenir Next',sans-serif;font-style:normal;color:rgb(var(--acc-rgb))}
@@ -830,8 +903,11 @@ HUB_CSS = """
  animation:ot-tour 120s linear infinite reverse;transition:transform .2s}
 .ot-orb a:hover,.ot-orb a:focus-visible{transform:scale(1.14)}
 .ot-orb svg{width:26px;height:26px}
+.ot-orb a img.ot-ic{width:48px;height:48px}
 .ot-orb .c{position:absolute;inset:38%;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#F3D9A4}
 .ot-orb .c svg{width:46%;height:46%}
+.ot-orb .c img.ot-ic{width:74%;height:74%}
+img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 @keyframes ot-tour{to{transform:rotate(360deg)}}
 @keyframes ot-souffle{0%,100%{transform:scale(.9);opacity:.85}50%{transform:scale(1.06);opacity:1}}
 @media(prefers-reduced-motion:reduce){.ot-orb ol,.ot-orb a,.ot-orb::before{animation:none}}
@@ -862,30 +938,34 @@ PANNEAU_CSS = """
 .otp-i{flex:0 0 38px;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;color:rgb(var(--acc-rgb));
  border:1px solid rgba(var(--acc-rgb),.45);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.24),rgba(var(--acc-rgb),.03) 70%)}
 .otp-i svg{width:21px;height:21px}
+.otp .otp-i{flex:0 0 44px;width:44px;height:44px}.otp-i img.ot-ic{width:38px;height:38px}
+img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .otp li b{display:block;font:600 17px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .otp li em{display:block;margin-top:2px;font:normal 12.5px/1.35 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted,#B8B1C9)}
 @media(max-width:760px){.otp ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.otp{padding:16px 14px}.otp ul{grid-template-columns:1fr}.otp li em{display:none}}
 """
 
-# Entrée « Outils » du menu principal (ordinateur : menu à part, doré ; téléphone : section en tête du panneau « Menu »)
+# Entrée « Outils » du menu principal de l'ordinateur (menu à part, doré) ; menu du téléphone : piliers.MENU_MOBILE_CSS (11-12)
 MENU_CSS = """
 details.mnu.mnu-ot>summary{color:#F3D9A4}
 .mnu-ot summary .mnu-n{font:600 10px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.04em;color:#161122;background:linear-gradient(135deg,#E2C285,#b8934f);border-radius:99px;padding:3px 6px 2px;margin-left:2px}
 .mnu .mnu-ots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 22px}
 .mnu .mnu-ots>div>b{display:block;font:600 11px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:4px 0 6px 10px}
 .mnu .mnu-p .mnu-ots ul{display:block}
-.mnu .mnu-p .mnu-ots a,.mnu .mnu-otm a{gap:10px}
+.mnu .mnu-p .mnu-ots a{gap:10px}
 .mnu .mnu-p a .mnu-oi{flex:0 0 26px;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:rgb(var(--acc-rgb));border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.1)}
 .mnu .mnu-p a .mnu-oi svg{width:15px;height:15px}
-.mnu .mnu-otm{display:none}
-@media(max-width:600px){details.mnu.mnu-ot{display:none}.mnu .mnu-otm{display:block;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
- .mnu .mnu-otm ul{grid-template-columns:1fr 1fr}.mnu .mnu-p .mnu-otm a{font-size:16px;padding:7px 8px}}
+.mnu .mnu-p a .mnu-oi{flex:0 0 32px;width:32px;height:32px}.mnu .mnu-p a .mnu-oi img.ot-ic{width:28px;height:28px}
+img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 """
+MOTS_OUTIL = {'fr': ('outil', 'outils'), 'en': ('tool', 'tools'), 'es': ('herramienta', 'herramientas')}
 
 
 def menu_outils(lang, current=None):
-    """(menu « Outils » pour ordinateur, section du panneau « Menu » sur téléphone) ; ('', '') sans outils dans la langue."""
+    """(menu « Outils » pour ordinateur, section « Outils gratuits » du menu du téléphone) ; ('', '') sans outils dans la langue.
+    11-12 : sur téléphone, les 19 outils sont repliés par groupes (un accordéon par groupe, icônes des premiers outils en
+    aperçu) ; le groupe de la page ouverte est déplié (piliers.menu_mobile, styles piliers.MENU_MOBILE_CSS)."""
     L = liste(lang); hub = chemin(lang, None)
     if not L or not hub: return '', ''
     c = COMMUN[lang]; H = textes_hub(lang) or {}
@@ -896,15 +976,27 @@ def menu_outils(lang, current=None):
         if not xs: continue
         cols += (f'<div><b>{E((gn.get(g) or {}).get("court") or g)}</b><ul>' + ''.join(
             f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"' + (' aria-current="page"' if current == x['h'] else '')
-            + f'><span class="mnu-oi">{icone(x["cle"])}</span>{E(x["nom"])}</a></li>' for x in xs) + '</ul></div>')
+            + f'><span class="mnu-oi">{icone(x["cle"], taille=28, lang=lang)}</span>{E(x["nom"])}</a></li>' for x in xs) + '</ul></div>')
     tous = f'<p class="mnu-all"><a href="{hub}">{E(c["tous"])} ({len(L)}) →</a></p>'
     det = (f'<details class="mnu mnu-ot"><summary' + (' class="on"' if current and current.startswith(hub) else '')
            + f'>{E(c["outils"])}</summary><div class="mnu-p"><div class="mnu-in"><b class="mnu-t">{E(c["outils_t"])}</b>'
            + f'<div class="mnu-ots">{cols}</div>{tous}</div></div></details>')
-    vedettes = [x for k in VEDETTES for x in L if x['cle'] == k][:6]
-    sec = (f'<div class="mnu-otm"><b class="mnu-t">{E(c["outils_t"])}</b><ul>' + ''.join(
-        f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="mnu-oi">{icone(x["cle"])}</span>{E(x["nom"])}</a></li>' for x in vedettes)
-        + f'</ul>{tous}</div>')
+    import piliers
+    mots = MOTS_OUTIL[lang]
+    grp = ''
+    for g in GROUPES:
+        xs = [x for x in L if x['groupe'] == g]
+        if not xs: continue
+        grp += piliers.accordeon(
+            (gn.get(g) or {}).get('court') or g,
+            ''.join(f'<i style="--acc-rgb:{x["acc"]}">{icone(x["cle"], taille=26, lang=lang)}</i>' for x in xs[:3]),
+            '<ul>' + ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"' + (' aria-current="page"' if current == x['h'] else '')
+                             + f'><span class="mm-ic">{icone(x["cle"], taille=34, lang=lang)}</span><span>{E(x["nom"])}</span></a></li>'
+                             for x in xs) + '</ul>',
+            any(current == x['h'] for x in xs), f'{len(xs)} {mots[len(xs) > 1]}')
+    sec = (f'<p class="mm-h">{E(c["outils_t"])}</p><div class="mm-c">{grp}<p class="mm-all"><a href="{hub}"'
+           + (' aria-current="page"' if current in (hub, hub + 'index.html') else '')
+           + f'>{E(c["tous"])} ({len(L)})<span aria-hidden="true">→</span></a></p></div>')
     return det, sec
 
 
@@ -931,7 +1023,7 @@ def panneau(lang, sujet='', sauf=None, n=6):
     c = COMMUN[lang]; tot = len(liste(lang))
     return (f'<aside class="otp" data-otx aria-label="{E(c["outils_t"])}"><div class="otp-h"><p class="otp-e">✦ {E(c["outils_t"])}</p>'
             f'<a class="otp-all" href="{hub}">{E(c["tous"])} ({tot}) →</a><p class="otp-t">{E(c["p_t"])}</p></div><ul>'
-            + ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="otp-i">{icone(x["cle"])}</span>'
+            + ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="otp-i">{icone(x["cle"], taille=38, lang=lang)}</span>'
                       f'<span><b>{E(x["nom"])}</b><em>{E(court(x["carte"]))}</em></span></a></li>' for x in xs)
             + '</ul></aside>')
 
@@ -953,6 +1045,8 @@ VITRINE_CSS = """
 .otv-i{grid-row:1/4;align-self:start;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;color:rgb(var(--acc-rgb));
  border:1px solid rgba(var(--acc-rgb),.5);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.3),rgba(var(--acc-rgb),.04) 70%);box-shadow:0 0 30px -8px rgba(var(--acc-rgb),.75)}
 .otv-i svg{width:32px;height:32px}
+.otv-i img.ot-ic{width:60px;height:60px}
+img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .otv-v a:hover .otv-i{box-shadow:0 0 38px -4px rgba(var(--acc-rgb),.9)}
 .otv-v b{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;line-height:1.1;color:#fff7e8}
 .otv-v em{font-style:normal;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:6px}
@@ -963,12 +1057,13 @@ VITRINE_CSS = """
 .otv-et a:hover{border-color:rgba(var(--acc-rgb),.7);background:rgba(var(--acc-rgb),.1)}
 .otv-et a i{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:rgb(var(--acc-rgb));border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.1)}
 .otv-et a i svg{width:15px;height:15px}
+.otv-et a i{width:32px;height:32px}.otv-et a i img.ot-ic{width:28px;height:28px}
 .otv-app{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 22px;margin-top:26px;padding:18px 22px;border-radius:20px;
  border:1px solid rgba(212,175,106,.32);background:linear-gradient(135deg,rgba(212,175,106,.12),rgba(255,255,255,.02))}
 .otv-app p{margin:0;color:var(--ink);font-size:16px;max-width:62ch}
 .otv-app .cta{padding:12px 22px}
 @media(max-width:900px){.otv-v{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.otv-v{grid-template-columns:1fr}.otv-v a{grid-template-columns:52px minmax(0,1fr);padding:16px}.otv-i{width:52px;height:52px}.otv-i svg{width:26px;height:26px}.otv-v b{font-size:22px}
+@media(max-width:560px){.otv-v{grid-template-columns:1fr}.otv-v a{grid-template-columns:52px minmax(0,1fr);padding:16px}.otv-i{width:52px;height:52px}.otv-i svg{width:26px;height:26px}.otv-i img.ot-ic{width:48px;height:48px}.otv-v b{font-size:22px}
  .otv-all{width:100%;justify-content:center}.otv-app .cta{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.otv-v a,.otv-v a:hover{transition:none;transform:none}}
 """
@@ -982,10 +1077,10 @@ def vitrine(lang):
     c = COMMUN[lang]; n = str(len(L))
     v = [x for k in VEDETTES for x in L if x['cle'] == k][:6]
     autres = [x for x in L if x not in v]
-    tuiles = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="otv-i">{icone(x["cle"])}</span><b>{E(x["nom"])}</b>'
+    tuiles = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="otv-i">{icone(x["cle"], taille=60, lang=lang)}</span><b>{E(x["nom"])}</b>'
                      f'<em>{E(x["carte"])}</em><span class="otv-go">{E(a.get("ouvrir") or c["ouvrir"])} →</span></a></li>' for x in v)
     pastilles = ('<p class="otv-et"><span>' + E(a['et']) + '</span>' + ''.join(
-        f'<a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><i>{icone(x["cle"])}</i>{E(x["nom"])}</a>' for x in autres) + '</p>') if autres else ''
+        f'<a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><i>{icone(x["cle"], taille=28, lang=lang)}</i>{E(x["nom"])}</a>' for x in autres) + '</p>') if autres else ''
     return (f'<section id="outils"><div class="wrap"><div class="otv-top"><div class="sec-head"><div class="kicker">✦ {E(c["outils_t"])}</div>'
             f'<h2>{E(a["h2"])}</h2><p>{E(a["p"].replace("{outils}", n))}</p></div>'
             f'<a class="otv-all" href="{hub}">{E(a["tous"].replace("{outils}", n))} →</a></div>'
@@ -1113,7 +1208,7 @@ def photo(ap, lang, ph, sujet):
     src, s440 = '/assets/blog/' + x['src'], '/assets/blog/' + x['src_s']
     alt = x.get(f'alt_{lang}') or x['alt_fr']
     if sujet: alt = f"{sujet}{' : ' if lang == 'fr' else ': '}{alt[0].lower()}{alt[1:]}"
-    titre = alt if len(alt) <= 70 else alt[:alt.rfind(' ', 0, 66)].rstrip(' ,;:')
+    titre = alt if len(alt) <= 70 else (sujet if sujet and len(sujet) <= 70 else alt)   # 11-12 : texte toujours entier (seo_medias raccourcit proprement le reste)
     tag = (f'<img src="{ap.rel(src, DEPTH)}" srcset="{ap.rel(s440, DEPTH)} 440w, {ap.rel(src, DEPTH)} 760w" sizes="(max-width: 760px) 92vw, 720px" '
            f'alt="{E(alt)}" title="{E(titre)}"{ap.dims(src)} loading="lazy" decoding="async">')
     return tag, src, alt
@@ -1215,18 +1310,18 @@ def page_outil(ap, bb, lang, cle, cat, P, alts):
     if faq:
         corps += ap.faq_html(lang, faq).replace('<section class="afaq">', '<section class="afaq" id="faq">')
         toc.append(('faq', c['faq']))
-    autres = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"])}</span><span><b>{E(x["nom"])}</b>'
+    autres = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"], taille=46, lang=lang)}</span><span><b>{E(x["nom"])}</b>'
                      f'<span>{E(x["carte"])}</span><em>{E(c["ouvrir"])} →</em></span></a></li>' for x in liste(lang) if x['cle'] != cle)
     bc = [(ap.L[lang]['home'], f'/{lang}/'), (c['outils'], hub), (brut.get('fil') or brut['court'], None)]
     app_t = apb.get('t') or c['app_t']; app_p = apb.get('bandeau') or ''
     body = (f'<div class="pl ot" style="--acc-rgb:{ACC[cle]}">' + ap.crumbs(lang, bc)
-            + f'<div class="ot-hero"><span class="ot-hic">{icone(cle)}</span><p class="pl-eye"><span aria-hidden="true">✦</span>{E(d.get("eye") or c["eye"])}</p>'
-            f'<h1>{E(d["h1"])}</h1><p class="pl-lead">{ap.piliers.rich(d["lead"])}</p></div>'
-            f'<section class="ot-stage" id="outil" aria-label="{E(d.get("outil", {}).get("aria") or brut["court"])}"><script>document.documentElement.className+=" js"</script>'
+            + f'<div class="ot-hero"><span class="ot-hic">{icone(cle, taille=88, lang=lang)}</span><p class="pl-eye"><span aria-hidden="true">✦</span>{E(d.get("eye") or c["eye"])}</p>'
+            f'<h1>{E(d["h1"])}</h1><p class="pl-lead">{ap.piliers.rich(d["lead"])}</p></div>' + bandeau_app(lang, cle)
+            + f'<section class="ot-stage" id="outil" aria-label="{E(d.get("outil", {}).get("aria") or brut["court"])}"><script>document.documentElement.className+=" js"</script>'
             f'<div class="ot-card ot-{cle}"><div class="ot-ui">{widget}</div><p class="ot-nojs">{E(c["sansjs"])}</p></div>'
             + '<script type="application/json" id="ot-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>' + js + '</section>'
             + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
-            f'<div><b>{E(typo(ap, lang, app_t))}</b><span>{E(typo(ap, lang, app_p))}</span></div>{magasins_badges(lang, cle)}</div></aside>'
+            f'<div><b>{E(typo(ap, lang, app_t))}</b><span>{E(typo(ap, lang, app_p))}</span></div>{magasins_badges(lang, cle)}</div></aside><!--pt-ici-->'
             + f'<div class="pl-body"><nav class="pl-toc" aria-label="{E(c["sommaire"])}"><b>{E(c["sommaire"])}</b><ol>'
             + ''.join(f'<li><a href="#{E(i)}">{E(n)}</a></li>' for i, n in toc) + f'</ol></nav><article class="pl-art">{corps}{ap.cta(lang)}</article></div>'
             + f'<nav class="ot-autres" data-otx aria-label="{E(c["autres"])}"><h2>{E(c["autres"])}</h2><ul class="ot-grid">{autres}</ul></nav></div>' + piliers.TOC_JS)
@@ -1262,6 +1357,26 @@ def magasins_badges(lang, cle):
     return magasins.rangee(lang, 40, '0', f'outil-{cle}')
 
 
+# Bandeau fin sous le titre de chaque outil (demande d'Edouard du 11-12-2026) : badges officiels qui mènent droit au magasin ;
+# sur téléphone, seul le badge du bon magasin reste (le script juste après le bandeau retire l'autre).
+BANDEAU_APP = {
+    'fr': ('L’app MeditaDream', 'Pour <b>plus d’outils, des sons d’ambiance et <span data-chiffre-libre>160 méditations guidées</span></b>, télécharge l’app gratuite MeditaDream.'),
+    'en': ('The MeditaDream app', 'For <b>more tools, ambient sounds and <span data-chiffre-libre>160 guided meditations</span></b>, get the free MeditaDream app.'),
+    'es': ('La app MeditaDream', 'Para <b>más herramientas, sonidos de ambiente y <span data-chiffre-libre>160 meditaciones guiadas</span></b>, descarga la app gratuita MeditaDream.'),
+}
+BANDEAU_JS = (r'''<script>(function(){var s=document.currentScript,b=s&&s.previousElementSibling,u=navigator.userAgent||'','''
+              r'''k=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'play.google':(/Android/.test(u)?'apps.apple':'');'''
+              r'''if(!b||!k)return;var a=b.querySelectorAll('a[href*="'+k+'"]');for(var i=0;i<a.length;i++)a[i].parentNode.removeChild(a[i])})()</script>''')
+
+
+def bandeau_app(lang, cle):
+    import magasins
+    aria, texte = BANDEAU_APP[lang]
+    return (f'<aside class="ot-bd" aria-label="{E(aria)}"><div><img class="ot-bd-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" '
+            f'title="MeditaDream" width="40" height="40" loading="lazy" decoding="async"><p>{texte}</p>'
+            f'{magasins.rangee(lang, 40, "0", f"bandeau-{cle}")}</div></aside>{BANDEAU_JS}')
+
+
 def page_hub(ap, bb, lang, cat, P):
     """Page d'ensemble des outils d'une langue."""
     import piliers
@@ -1275,9 +1390,9 @@ def page_hub(ap, bb, lang, cat, P):
     tag, src, img_alt = photo(ap, lang, 'p30', d.get('image_sujet'))
     # orbite d'icônes (héros)
     ext = [x for x in L][:12]; inn = [x for x in L][12:]
-    orb = ''.join(f'<li style="--a:{round(360 * i / max(1, len(ext)) - 90)}deg"><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}" title="{E(x["nom"])}" aria-label="{E(x["nom"])}">{icone(x["cle"])}</a></li>'
+    orb = ''.join(f'<li style="--a:{round(360 * i / max(1, len(ext)) - 90)}deg"><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}" title="{E(x["nom"])}" aria-label="{E(x["nom"])}">{icone(x["cle"], taille=48, lang=lang)}</a></li>'
                   for i, x in enumerate(ext))
-    orb += ''.join(f'<li class="in" style="--a:{round(360 * i / max(1, len(inn)) - 60)}deg"><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}" title="{E(x["nom"])}" aria-label="{E(x["nom"])}">{icone(x["cle"])}</a></li>'
+    orb += ''.join(f'<li class="in" style="--a:{round(360 * i / max(1, len(inn)) - 60)}deg"><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}" title="{E(x["nom"])}" aria-label="{E(x["nom"])}">{icone(x["cle"], taille=48, lang=lang)}</a></li>'
                    for i, x in enumerate(inn))
     grp = ''
     for g in GROUPES:
@@ -1286,7 +1401,7 @@ def page_hub(ap, bb, lang, cat, P):
         G = d.get('groupes', {}).get(g, {})
         grp += (f'<section class="ot-grp" id="{E(G.get("id") or g)}"><h2>{E(G.get("h2") or g)}</h2>' + (f'<p>{ap.piliers.rich(G["p"])}</p>' if G.get('p') else '')
                 + '<ul class="ot-grid">' + ''.join(
-                    f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"])}</span><span><h3>{E(x["nom"])}</h3>'
+                    f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"], taille=46, lang=lang)}</span><span><h3>{E(x["nom"])}</h3>'
                     f'<span>{E(x["carte"])}</span><em>{E(c["ouvrir"])} →</em></span></a></li>' for x in xs) + '</ul></section>')
     secs = d.get('sections', [])
     C = SimpleNamespace(seances=lambda *a, **k: '')
@@ -1302,7 +1417,7 @@ def page_hub(ap, bb, lang, cat, P):
             + f'<div class="pl-hero"><div class="pl-ht"><p class="pl-eye"><span aria-hidden="true">✦</span>{E(d["eye"])}</p><h1>{E(d["h1"])}</h1>'
             f'<p class="pl-lead">{ap.piliers.rich(d["lead"])}</p><ul class="pl-facts">{facts}</ul>'
             f'<p class="pl-cta"><a class="b1" href="#{E(d.get("ancre") or "outils")}">{E(d["cta1"])} ↓</a><a class="b2" href="/app/" data-ot-app="hub">✦ {E(d["cta2"])}</a></p></div>'
-            f'<div class="ot-orb" aria-label="{E(c["outils_t"])}"><span class="c">{icone("hub")}</span><ol>{orb}</ol></div></div>'
+            f'<div class="ot-orb" aria-label="{E(c["outils_t"])}"><span class="c">{icone("hub", taille=120, lang=lang)}</span><ol>{orb}</ol></div></div>'
             f'<div id="{E(d.get("ancre") or "outils")}">{grp}</div>'
             + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
             f'<div><b>{E(d["app"]["t"])}</b><span>{E(d["app"]["p"])}</span></div>{magasins_badges(lang, "hub")}</div></aside>'

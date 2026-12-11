@@ -2,71 +2,298 @@
   "slug": "stress-level-test",
   "mots": {
     "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). NON-MEDICAL quiz: « stress test » (60 k) is ambiguous (cardiology, banks) and never targeted ; « symptoms of stress », « perceived stress scale » and « burnout test » are never targeted (burnout is only named to send people to a doctor).",
-    "principal": {"mot": "stress level test", "volume": 720},
-    "second": {"mot": "am i stressed", "volume": 1600},
-    "autres": [{"mot": "stress quiz", "volume": 480}, {"mot": "how to manage stress", "volume": 14800}, {"mot": "signs of stress", "volume": 9900},
-               {"mot": "mental load", "volume": 4400}, {"mot": "stress questionnaire", "volume": 320}, {"mot": "am i stressed quiz", "volume": 170},
-               {"mot": "stress check", "volume": 140}, {"mot": "how stressed am i", "volume": 70}]
+    "principal": {
+      "mot": "stress level test",
+      "volume": 720
+    },
+    "second": {
+      "mot": "am i stressed",
+      "volume": 1600
+    },
+    "autres": [
+      {
+        "mot": "stress quiz",
+        "volume": 480
+      },
+      {
+        "mot": "how to manage stress",
+        "volume": 14800
+      },
+      {
+        "mot": "signs of stress",
+        "volume": 9900
+      },
+      {
+        "mot": "mental load",
+        "volume": 4400
+      },
+      {
+        "mot": "stress questionnaire",
+        "volume": 320
+      },
+      {
+        "mot": "am i stressed quiz",
+        "volume": 170
+      },
+      {
+        "mot": "stress check",
+        "volume": 140
+      },
+      {
+        "mot": "how stressed am i",
+        "volume": 70
+      }
+    ]
   },
-  "seo": "Stress level test: a free 2-minute check-in, no sign-up",
-  "desc": "Free stress level test, not medical. Ten questions about your last two weeks, four gently named levels and three tips. No account, no ads, no email.",
+  "seo": "Stress level test: a free 4-minute check-in, no sign-up",
+  "desc": "Free stress level test, not medical. Twenty questions about your last two weeks show where your stress weighs most, with four levels and targeted tips.",
   "h1": "Stress level test: where are you right now?",
   "image_sujet": "Stress level test",
   "legende": "Stress loosens more easily when you see it coming.",
   "fil": "Stress level test",
   "court": "Stress level test",
-  "carte": "Ten questions to check in with your stress.",
-  "eye": "Free quiz · not medical · 2 minutes",
-  "lead": "Asking yourself “**am I stressed**, or just busy?” Ten simple questions about your last two weeks give you a clear marker. You also get three tips and calming sessions. This quiz is not medical.",
+  "carte": "Twenty questions to see where your stress weighs most.",
+  "eye": "Free quiz · not medical · 4 minutes",
+  "lead": "**Am I stressed**, or just busy? Twenty simple questions about your last two weeks give you a clear marker. You also see where stress weighs most, with three tips and calming sessions. This quiz is not medical.",
   "outil": {
     "aria": "Stress level test",
     "intro_t": "How is your stress right now?",
     "intro_p": "Answer based on your last two weeks. There are no right or wrong answers.",
     "commencer": "Start the test",
-    "meta": ["10 questions", "2 minutes", "Not medical"],
+    "meta": [
+      "20 questions",
+      "4 minutes",
+      "Not medical"
+    ],
     "aide": "Over the last two weeks",
-    "options": ["Never", "Sometimes", "Often", "Very often"],
+    "options": [
+      "Never",
+      "Sometimes",
+      "Often",
+      "Very often"
+    ],
+    "axes": {
+      "corps": "Your body",
+      "pensees": "Your thoughts",
+      "emotions": "Your emotions",
+      "repos": "Your rest",
+      "rythme": "Your pace"
+    },
     "questions": {
       "corps": "Did your body tighten up: shoulders, jaw or stomach?",
       "pensees": "Did your thoughts go round in circles, even in quiet moments?",
       "charge": "Did you have too many things to handle at once?",
       "sommeil": "Did worries delay your sleep or cut your nights short?",
       "irritabilite": "Did the smallest thing get on your nerves?",
+      "souffle": "Did you catch yourself breathing shallowly or holding your breath?",
+      "inquietude": "Did you picture the worst about things that hadn’t happened yet?",
       "pause": "Did you take a moment just for yourself during the day?",
-      "energie": "Did you run out of energy long before the day was over?",
+      "reveils": "Did you wake up in the night and struggle to fall back asleep?",
+      "alerte": "Did an unexpected noise or message make you jump?",
+      "coeur": "Did your heart race even though you were not making any effort?",
       "attention": "Did you struggle to keep your attention on one task?",
+      "energie": "Did you run out of energy long before the day was over?",
+      "recup": "Did you wake up feeling that you hadn’t recharged?",
+      "larmes": "Did tears come more easily than usual?",
       "detente": "Did you find it hard to unwind, even in your free time?",
-      "temps": "Did you feel like you were racing against the clock?"
+      "liste": "Did you keep a long list of things not to forget in your head?",
+      "temps": "Did you feel like you were racing against the clock?",
+      "soirees": "In the evening, did you find it hard to switch off from work or screens?",
+      "soutien": "Were you able to share what you’re going through with someone close?"
     },
-    "zones": {"calme": "Calm", "tension": "Tension", "charge": "Load", "forte": "Heavy load"},
+    "savais": {
+      "corps": "The word “stress” goes back to the Latin **stringere**, “to draw tight”. “Strict” and “strain” come from the same root.",
+      "pensees": "To ruminate first meant what cows do: chewing the cud. Only later did the word turn to thoughts that go round and round.",
+      "charge": "Your brain can’t truly handle two demanding tasks at once: it switches back and forth. Each switch costs a little time and accuracy.",
+      "sommeil": "**Cortisol**, often called the stress hormone, follows your body clock. It is lowest early in the night and peaks shortly after you wake up.",
+      "irritabilite": "When little things get to you, the alarm often starts in the **amygdala**, deep in the brain. Its name comes from the Greek for “almond”, after its shape.",
+      "souffle": "Without noticing, you sigh about twelve times an hour. These deep breaths help reopen the tiny air sacs in your lungs.",
+      "inquietude": "**Worry** comes from the Old English wyrgan, “to strangle”. It only took on its anxious meaning in the 19th century.",
+      "pause": "The Romans called free time for rest and thought **otium**. Business was negotium, literally “not-leisure”, which gave English the word “negotiate”.",
+      "reveils": "Before electric light, many Europeans slept in two stretches. Historian Roger Ekirch found the words they used: “**first sleep**” and “second sleep”.",
+      "alerte": "The startle reflex begins with a blink, within a few hundredths of a second. You jump before you even know why.",
+      "coeur": "Your heart doesn’t beat like a metronome. It speeds up a little as you breathe in and slows down as you breathe out.",
+      "attention": "A Harvard study published in 2010 found that the mind wanders for almost half of our waking hours. Simply noticing it is the first step back.",
+      "energie": "At only about 2% of your body weight, your brain still uses close to 20% of your energy at rest.",
+      "recup": "That groggy feeling after waking has a name: **sleep inertia**. It usually lasts from a few minutes to about half an hour.",
+      "larmes": "Your eyes make **three kinds of tears**. Some keep them moist, some wash out dust and some come with emotion.",
+      "detente": "In 1929, American researcher Edmund Jacobson published a relaxation method: tense a muscle, then let it go. The contrast teaches you what release feels like.",
+      "liste": "In 1927, psychologist Bluma Zeigarnik showed that people remember interrupted tasks better than finished ones. This is now called the Zeigarnik effect.",
+      "temps": "The ancient Greeks had two words for time. **Chronos** is the time that ticks by, while **kairos** is the right moment to seize.",
+      "soirees": "**Curfew** comes from the Old French cuevrefeu, “cover fire”. An evening bell told households to cover their hearths for the night.",
+      "soutien": "In 2006, a US study found that holding a loved one’s hand calmed the brain’s response to a threat."
+    },
+    "courts": {
+      "corps": "Where “stress” comes from",
+      "pensees": "The word ruminate",
+      "charge": "One task at a time",
+      "sommeil": "The stress hormone",
+      "irritabilite": "An almond-shaped alarm",
+      "souffle": "Twelve sighs an hour",
+      "inquietude": "The word worry",
+      "pause": "Otium and negotium",
+      "reveils": "First and second sleep",
+      "alerte": "The startle reflex",
+      "coeur": "Heart and breath",
+      "attention": "The wandering mind",
+      "energie": "A hungry brain",
+      "recup": "Sleep inertia",
+      "larmes": "Three kinds of tears",
+      "detente": "Tense, then release",
+      "liste": "The Zeigarnik effect",
+      "temps": "Chronos and kairos",
+      "soirees": "Cover the fire",
+      "soutien": "A calming hand"
+    },
+    "zones": {
+      "calme": "Calm",
+      "tension": "Tension",
+      "charge": "Load",
+      "forte": "Heavy load"
+    },
     "paliers": {
-      "calme": {"nom": "Mostly calm", "titre": "Your days are mostly **calm**",
-                "texte": "Over the last two weeks, tension stayed light. You probably have good anchors, so keep them alive.",
-                "conseils": ["Notice what did you good lately and keep making room for it.",
-                             "One minute of slow breathing a day is enough to tend this calm.",
-                             "When a day fills up, breathe out longer than you breathe in, three times."]},
-      "tension": {"nom": "Some tension", "titre": "**Some tension** runs through your days",
-                  "texte": "Nothing unusual: life brings its share of pressure. This is a good time to build small habits, before the load grows.",
-                  "conseils": ["Three times a day, take three slow breaths with a longer out-breath.",
-                               "Tonight, write down three things that weigh on you. Then pick just one for tomorrow.",
-                               "Keep a moment just for you each day, even ten minutes."]},
-      "charge": {"nom": "A heavy load", "titre": "You are carrying **a heavy load**",
-                 "texte": "Your body and mind are carrying a lot right now. This is not a failure. It is a signal to slow down and look after yourself.",
-                 "conseils": ["Lighten your list: three priorities a day, no more.",
-                              "Every two hours, give yourself two minutes of slow breathing.",
-                              "Talk about what you are going through with someone you trust. Saying it often lightens it."]},
-      "forte": {"nom": "A very heavy load", "titre": "You are carrying **a very heavy load**",
-                "texte": "You carry a lot, maybe for a while now. This quiz is only a marker, but this marker deserves your attention. Be gentle with yourself this week.",
-                "conseils": ["Talk to a doctor or someone you trust this week.",
-                             "Each day, keep ten minutes of complete stillness with no screens.",
-                             "When everything rises at once, plant your feet on the floor and breathe out slowly."]}
+      "calme": {
+        "nom": "Mostly calm",
+        "titre": "Your days are mostly **calm**",
+        "texte": "Over the last two weeks, tension stayed light. You probably have good anchors, so keep them alive.",
+        "conseils": [
+          "Notice what has done you good lately, and keep making room for it.",
+          "One minute of slow breathing a day is enough to tend this calm.",
+          "When a day fills up, breathe out longer than you breathe in, three times."
+        ]
+      },
+      "tension": {
+        "nom": "Some tension",
+        "titre": "**Some tension** runs through your days",
+        "texte": "Nothing unusual: life brings its share of pressure. This is a good time to build small habits, before the load grows.",
+        "conseils": [
+          "Three times a day, take three slow breaths with a longer out-breath.",
+          "Tonight, write down three things that weigh on you. Then pick just one for tomorrow.",
+          "Keep a moment just for you each day, even ten minutes."
+        ]
+      },
+      "charge": {
+        "nom": "A heavy load",
+        "titre": "You are carrying **a heavy load**",
+        "texte": "These days are asking a lot of you. This is not a failure. It is a signal to slow down and look after yourself.",
+        "conseils": [
+          "Lighten your list: three priorities a day, no more.",
+          "Every two hours, give yourself two minutes of slow breathing.",
+          "Talk about what you are going through with someone you trust. Saying it often lightens it."
+        ]
+      },
+      "forte": {
+        "nom": "A very heavy load",
+        "titre": "You are carrying **a very heavy load**",
+        "texte": "You carry a lot, maybe for a while now. This quiz is only a marker, but this marker deserves your attention. Be gentle with yourself this week.",
+        "conseils": [
+          "Each day, keep ten minutes of complete stillness with no screens.",
+          "When everything rises at once, plant your feet on the floor and breathe out slowly.",
+          "Share what you’re going through with someone you trust this week."
+        ]
+      }
     },
-    "conseils_t": "Three ideas for this week",
+    "axes_t": "Where your stress weighs most",
+    "portraits": {
+      "corps": "Your **body** is taking most of the strain. Under pressure, muscles tighten and breathing gets shorter, as if getting ready to act.",
+      "pensees": "Your **thoughts** carry most of the load. Your mind keeps looking for solutions even at rest, so it spins and scatters.",
+      "emotions": "Your stress shows up mostly in your **emotions**. When reserves run low, patience wears thin and everything hits harder.",
+      "repos": "Your **rest** is what suffers most. The day’s stress follows you into the evening and eats into your night’s recharge.",
+      "rythme": "Your **pace** is what weighs most. Your days move faster than you do and leave little room to breathe.",
+      "diffus": "No area really stands out. Your stress is spread out, with no clear peak.",
+      "leger": "No area really weighs on you right now. Stress comes and goes without settling in."
+    },
+    "appuis": {
+      "deux": "What already helps: time for yourself and someone to confide in. Keep both of these anchors alive.",
+      "pause": "What already helps: you make time for yourself. Keep that appointment, even on busy days.",
+      "soutien": "What already helps: someone you can confide in. That bond matters, so keep nurturing it."
+    },
+    "conseils_t": "Three tips for you",
+    "conseils_q": {
+      "corps": "Every two hours, lift your shoulders to your ears, then let them drop as you breathe out. Unclench your jaw too.",
+      "pensees": "When a thought keeps looping, write it down in one sentence. On paper, it takes up less room.",
+      "charge": "Each morning, choose three priorities, no more. Whatever is left for tomorrow is not a failure.",
+      "sommeil": "An hour before bed, jot down what’s on your mind and what you’ll do tomorrow. Your head no longer has to hold it.",
+      "irritabilite": "When irritation rises, breathe out slowly three times before you reply. Those few seconds often change what comes next.",
+      "souffle": "Three times a day, breathe in for a count of four and out for six. A longer out-breath helps your body slow down.",
+      "inquietude": "When a worry shows up, ask yourself what you can do about it today. Take that small step and leave the rest for tomorrow.",
+      "pause": "Put ten minutes just for you in your calendar each day. Treat them like a real appointment.",
+      "reveils": "If you wake in the night, don’t check the time. Breathe slowly, without trying to force sleep.",
+      "alerte": "When you feel on edge, plant your feet on the floor. Then name five things you can see around you.",
+      "coeur": "When your heart races, rest a hand on your chest. Then gently lengthen each out-breath, five times in a row.",
+      "attention": "Work in 25-minute blocks on one task at a time, with your phone out of sight.",
+      "energie": "Spot the energy dip in your day and put a real break there, away from screens.",
+      "recup": "Keep a regular wake-up time, even at weekends. Your body clock loves a steady rhythm.",
+      "larmes": "If tears come, let them flow without judging yourself. Then give yourself something gentle, like a warm drink.",
+      "detente": "In the evening, clench your fists for five seconds, then let go. The contrast helps your body find release.",
+      "liste": "Empty your head onto a sheet of paper, then circle three priorities. The rest can wait on the page.",
+      "temps": "Leave ten minutes of slack between two appointments. That little gap saves you from rushing.",
+      "soirees": "Set a finishing time for work and screens. Then mark the end of your day with a small ritual.",
+      "soutien": "Pick someone you trust and tell them about your week. A few words are enough to start."
+    },
+    "conseils_axe": {
+      "corps": "Move a little every day: a ten-minute walk helps release the tension in your body.",
+      "pensees": "Give your mind a real break: two minutes following your breath, with nothing to solve.",
+      "emotions": "Each evening, put a word to the emotion that filled your day. Naming it helps you step back.",
+      "repos": "Treat your evenings as a gentle wind-down, with soft light and slower moves.",
+      "rythme": "This week, say no to one request or hand one task to someone else."
+    },
+    "premier_t": "Your first step, today",
+    "premier": {
+      "corps": "Tonight, lie down for three minutes. With each out-breath, let your shoulders sink a little lower.",
+      "pensees": "Take five minutes to write down everything spinning in your head. Then close the notebook.",
+      "emotions": "Name what you’re feeling right now. Then say it to someone or write it down.",
+      "repos": "Tonight, switch off screens thirty minutes before bed. Write down what’s on your mind, then set the notebook aside.",
+      "rythme": "Cross one thing off today’s list. Give yourself ten minutes with nothing planned.",
+      "diffus": "Take three slow breaths, right now. Then notice one thing that is going well today."
+    },
     "note": "This quiz gives you a marker, not medical advice. If you are struggling or this weight has lasted a long time, talk to a doctor.",
+    "note_t": "This quiz is only a marker",
+    "note_forte": "This quiz is only a marker, not medical advice. Your score is high, and this weight deserves to be shared. Talk to a doctor or a health professional, this week if you can.",
+    "note_coeur": "If your heart often races without effort, mention it to a doctor too.",
     "outils_t": "Free tools to unwind",
-    "outils": {"respiration": ["Guided breathing", "Slow breathing in 5 minutes"],
-               "sphere": ["Breathe in, breathe out", "A bubble that breathes with you"],
-               "jacobson": ["Muscle relaxation", "Release your muscles one by one"]},
+    "outils": {
+      "respiration": [
+        "Guided breathing",
+        "Slow breathing in 5 minutes"
+      ],
+      "sphere": [
+        "Breathing bubble",
+        "A glowing bubble that breathes with you"
+      ],
+      "jacobson": [
+        "Muscle relaxation",
+        "Tense, then release each part of your body"
+      ],
+      "bodyscan": [
+        "Guided body scan",
+        "Move through your body, guided by a voice"
+      ],
+      "mandala": [
+        "Animated mandala",
+        "A glowing mandala to quiet a busy mind"
+      ],
+      "minuteur": [
+        "Meditation timer",
+        "A mindful break, with a gong or a singing bowl"
+      ],
+      "humeur": [
+        "Mood check in",
+        "Your inner weather today, then three steps"
+      ],
+      "sons": [
+        "Nature sounds",
+        "Rain, a crackling fire or white noise"
+      ],
+      "sommeil": [
+        "Sleep quiz",
+        "Check in on your nights"
+      ],
+      "calcsommeil": [
+        "Sleep calculator",
+        "Your best bedtime, cycle by cycle"
+      ]
+    },
     "seances_t": "App sessions to unwind",
     "pourquoi": {
       "4minut03": "Three minutes to savour what is going well.",
@@ -82,10 +309,14 @@
       "croiss01": "Welcome a difficult emotion without fighting it.",
       "appren01": "Move through the body region by region to feel where it tightens.",
       "corps07": "When tension rises fast: feet on the ground and senses awake.",
-      "cons06": "Kindness for yourself, then for others."
+      "cons06": "Kindness for yourself, then for others.",
+      "corpsc03": "Let go of all effort, little by little, and let sleep come.",
+      "tradi02": "Rest your mind on a single point, the Tibetan way.",
+      "4minut06": "Loosen what tightened after an argument.",
+      "tradi10": "Look back on your day without judging yourself, then prepare for tomorrow."
     },
-    "app": "In the MeditaDream app, the Oracle asks how you are feeling and suggests sessions to unwind. {meds} guided meditations, free, with no ads and no account.",
-    "partage": "I checked in with my stress using this free, non-medical quiz. Two minutes, ten questions.",
+    "app": "In the MeditaDream app, the Oracle asks how you are feeling and suggests sessions to unwind. It offers {meds} guided meditations, free, with no ads and no account.",
+    "partage": "I checked in with my stress using this free, non-medical quiz. Four minutes, twenty questions.",
     "avant": "Last time ({quand}): {s} out of {m}.",
     "auj": "today",
     "hier": "yesterday",
@@ -99,71 +330,221 @@
     "revoir": "See it again"
   },
   "sections": [
-    {"id": "definition", "h2": "What is a stress level test?", "toc": "Definition",
-     "def": "A **stress level test** is a short set of questions about your recent experience. It gives you a marker of your current load. It is not a medical measure and gives no diagnosis.",
-     "p": ["This one was written by the MeditaDream team in everyday words. It is free, with no sign-up and no ads."]},
-    {"id": "how-it-works", "h2": "How does this free stress quiz work?", "toc": "How it works", "howto": true,
-     "steps": [["Think about your last two weeks", "Not just your worst day or your best one. Keep the whole period in mind."],
-               ["Answer the ten questions", "Never, sometimes, often or very often. Your first answer is often the truest."],
-               ["Discover your level", "The gauge places you on four levels, from calm to a very heavy load."],
-               ["Choose a first step", "Three tips, free tools and guided sessions are waiting under your result."]],
-     "p2": ["Your answers stay in your browser. Take the test again in two weeks to see how your stress level changes."]},
-    {"id": "levels", "h2": "Four stress levels, gently named", "toc": "The four levels",
-     "p": ["Each answer counts from 0 to 3 points. The total runs from 0 to 30 and places you on one of four levels."],
-     "table": {"head": ["Level", "Score", "What it means"],
-               "rows": [["Mostly calm", "0 to 7", "Tension stays light. Your anchors are working well."],
-                        ["Some tension", "8 to 14", "Pressure builds at times. Small habits are often enough."],
-                        ["A heavy load", "15 to 22", "Your body and mind carry a lot. It is time to slow down."],
-                        ["A very heavy load", "23 to 30", "The weight is heavy. Talk to a doctor or someone you trust."]]},
-     "p2": ["Your score is not a grade. It changes with the seasons of your life, and that is normal."]},
-    {"id": "signs", "h2": "Signs of stress worth listening to", "toc": "Signs of stress",
-     "p": ["Stress is a normal reaction to pressure. It becomes heavy when it lasts or piles up. Its signs often show up in three places."],
-     "cards": [["In your body", "Raised shoulders, a clenched jaw, a knotted stomach. The body often speaks before the mind."],
-               ["In your mind", "Thoughts that keep circling, scattered attention and a to-do list that never ends."],
-               ["In your days", "Less patience, shorter nights and the feeling of always running late."]],
-     "p2": ["These signs are messages, not faults. Spotting them early helps you slow down before the load grows.",
-            "Is it mostly your nights that suffer? Try our two-minute [sleep quiz](/en/tools/sleep-quiz.html) too."]},
-    {"id": "manage", "h2": "How to manage stress day to day", "toc": "Managing stress",
-     "p": ["You do not need to change everything. A few small habits repeated each day loosen stress little by little."],
-     "ul": ["**Breathe slowly**: a few minutes of [guided breathing](/en/guided-breathing-exercises.html) calm the breath, and the body follows.",
-            "**Put down what weighs on you**: in the evening, write your worries down and pick one for tomorrow.",
-            "**Take a real break**: a [4-minute meditation](/en/meditations/4-minute-meditation.html) is enough to stop the rush."],
-     "p2": ["Want more ideas? Read our [breathing exercises to calm down](/en/blog/breathing-exercises-to-calm-down.html) or learn [how to calm down quickly](/en/sessions/how-to-calm-down-quickly.html)."],
-     "essayer": "Take the stress quiz"},
-    {"id": "mental-load", "h2": "Mental load and stress: what is the link?", "toc": "Mental load",
-     "p": ["**Mental load** is the invisible list your mind carries all the time. Appointments, groceries, messages to return: it never really stops.",
-           "The longer the list, the harder it is to switch off. It is often what keeps stress running at night."],
-     "ul": ["Write down everything on your mind, without sorting.", "Keep three priorities for tomorrow, no more.", "Hand one task to someone else this week."],
-     "p2": ["At work too, a few minutes can ease the pressure. See how teams make room for [meditation at work](/en/meditation-app-for-teams.html)."]},
-    {"id": "doctor", "h2": "When should you talk to a doctor?", "toc": "When to see a doctor",
-     "p": ["This quiz does not replace a doctor’s advice. Make an appointment if one of these points sounds familiar."],
-     "ul": ["Stress has lasted several weeks and is not easing.", "It weighs on your sleep, your work or the people close to you.",
-            "You feel at the end of your rope or struggle to cope."],
-     "p2": ["A doctor can listen and help you find the right support. In an emergency, call your local emergency number."]}
+    {
+      "id": "definition",
+      "h2": "What is a stress level test?",
+      "toc": "Definition",
+      "def": "A **stress level test** is a short set of questions about your recent experience. It gives you a marker of your current load. It is not a medical measure and does not replace a doctor.",
+      "p": [
+        "This one was written by the MeditaDream team in everyday words. It is free, with no sign-up and no ads."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "h2": "How does this free stress quiz work?",
+      "toc": "How it works",
+      "howto": true,
+      "steps": [
+        [
+          "Think about your last two weeks",
+          "Not just your worst day or your best one. Keep the whole period in mind."
+        ],
+        [
+          "Answer the twenty questions",
+          "Never, sometimes, often or very often. Your first answer is often the truest."
+        ],
+        [
+          "Discover your level",
+          "The gauge places you on four levels, from calm to a very heavy load. Bars show where your stress weighs most."
+        ],
+        [
+          "Choose a first step",
+          "Three targeted tips, free tools and guided sessions are waiting under your result."
+        ]
+      ],
+      "p2": [
+        "Your answers stay in your browser. Take the test again in two weeks to see how your stress level changes."
+      ]
+    },
+    {
+      "id": "levels",
+      "h2": "Four stress levels, gently named",
+      "toc": "The four levels",
+      "p": [
+        "Each answer counts from 0 to 3 points. The total runs from 0 to 60 and places you on one of four levels."
+      ],
+      "table": {
+        "head": [
+          "Level",
+          "Score",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "Mostly calm",
+            "0 to 14",
+            "Tension stays light. Your anchors are working well."
+          ],
+          [
+            "Some tension",
+            "15 to 29",
+            "Pressure builds at times. Small habits are often enough."
+          ],
+          [
+            "A heavy load",
+            "30 to 44",
+            "Your body and mind carry a lot. It is time to slow down."
+          ],
+          [
+            "A very heavy load",
+            "45 to 60",
+            "The weight is heavy. Talk to a doctor or someone you trust."
+          ]
+        ]
+      },
+      "p2": [
+        "Your score is not a grade. It changes with the seasons of your life, and that is normal. Between two quizzes, a quick [mood checker](/en/tools/mood-check-in.html) helps you name how you feel in under a minute.",
+        "Your result also breaks down five areas, from your body to the pace of your days."
+      ]
+    },
+    {
+      "id": "signs",
+      "h2": "Signs of stress worth listening to",
+      "toc": "Signs of stress",
+      "p": [
+        "Stress is a normal reaction to pressure. It becomes heavy when it lasts or piles up. Its signs often show up in three places."
+      ],
+      "cards": [
+        [
+          "In your body",
+          "Raised shoulders, a clenched jaw, a knotted stomach. The body often speaks before the mind."
+        ],
+        [
+          "In your mind",
+          "Thoughts that keep circling, scattered attention and a to-do list that never ends."
+        ],
+        [
+          "In your days",
+          "Less patience, shorter nights and the feeling of always running late."
+        ]
+      ],
+      "p2": [
+        "These signs are messages, not faults. Spotting them early helps you slow down before the load grows. To slow down on the spot, try a minute of [relaxing breathing](/en/tools/breathing-bubble.html) with a glowing bubble.",
+        "Is it mostly your nights that suffer? Try our [sleep quiz](/en/tools/sleep-quiz.html) too."
+      ]
+    },
+    {
+      "id": "manage",
+      "h2": "How to manage stress day to day",
+      "toc": "Managing stress",
+      "p": [
+        "You do not need to change everything. A few small habits repeated each day loosen stress little by little."
+      ],
+      "ul": [
+        "**Breathe slowly**: a few minutes of [guided breathing](/en/guided-breathing-exercises.html) calm the breath, and the body follows.",
+        "**Put down what weighs on you**: in the evening, write your worries down and pick one for tomorrow.",
+        "**Take a real break**: a [4-minute meditation](/en/meditations/4-minute-meditation.html) is enough to stop the rush."
+      ],
+      "p2": [
+        "Want more ideas? Read our [breathing exercises to calm down](/en/blog/breathing-exercises-to-calm-down.html) or learn [how to calm down quickly](/en/sessions/how-to-calm-down-quickly.html)."
+      ],
+      "essayer": "Take the stress quiz"
+    },
+    {
+      "id": "mental-load",
+      "h2": "Mental load and stress: what is the link?",
+      "toc": "Mental load",
+      "p": [
+        "**Mental load** is the invisible list your mind carries all the time. Appointments, groceries, messages to return: it never really stops.",
+        "The longer the list, the harder it is to switch off. It is often what keeps stress running at night."
+      ],
+      "ul": [
+        "Write down everything on your mind, without sorting.",
+        "Keep three priorities for tomorrow, no more.",
+        "Hand one task to someone else this week."
+      ],
+      "p2": [
+        "At work too, a few minutes can ease the pressure. See how teams make room for [meditation at work](/en/meditation-app-for-teams.html)."
+      ]
+    },
+    {
+      "id": "doctor",
+      "h2": "When should you talk to a doctor?",
+      "toc": "When to see a doctor",
+      "p": [
+        "This quiz does not replace a doctor’s advice. Make an appointment if one of these points sounds familiar."
+      ],
+      "ul": [
+        "Stress has lasted several weeks and is not easing.",
+        "It weighs on your sleep, your work or the people close to you.",
+        "You feel at the end of your rope or struggle to cope."
+      ],
+      "p2": [
+        "A doctor can listen and help you find the right support. In an emergency, call your local emergency number."
+      ]
+    }
   ],
   "app": {
-    "h2": "In the app: the Oracle and sessions to unwind", "toc": "In the app",
+    "h2": "In the app: the Oracle and sessions to unwind",
+    "toc": "In the app",
     "t": "Unwind with the MeditaDream app",
     "bandeau": "The Oracle asks how you are feeling and suggests sessions. {meds} guided meditations, free, with no ads and no account.",
-    "p": ["In the MeditaDream app, the Oracle starts with a simple question: “How are you feeling?” Then it suggests tips and sessions that fit.",
-          "On busy days, the 4-minute sessions fit anywhere. Longer ones help you release the body deeply."],
-    "seances": ["4minut04", "4minut05", "4minut01", "corps01", "croiss01"],
-    "pourquoi": {"4minut04": "Eyes open: the floor, an object, then the breath.",
-                 "4minut05": "Release the body area by area, in three minutes.",
-                 "4minut01": "An inner refuge, for the space of a few breaths.",
-                 "corps01": "Feel the breath spread through your whole body.",
-                 "croiss01": "Welcome a difficult emotion without fighting it."}
+    "p": [
+      "In the MeditaDream app, the Oracle starts with a simple question. “How are you feeling?” Then it suggests tips and sessions that fit.",
+      "On busy days, the 4-minute sessions fit anywhere. Longer ones help you release the body deeply."
+    ],
+    "seances": [
+      "4minut04",
+      "4minut05",
+      "4minut01",
+      "corps01",
+      "croiss01"
+    ],
+    "pourquoi": {
+      "4minut04": "Eyes open: the floor, an object, then the breath.",
+      "4minut05": "Release the body area by area, in three minutes.",
+      "4minut01": "An inner refuge, for the space of a few breaths.",
+      "corps01": "Feel the breath spread through your whole body.",
+      "croiss01": "Welcome a difficult emotion without fighting it."
+    }
   },
-  "liens": ["/en/goals/stress-relief.html", "/en/goals/calm-anxiety.html", "/en/blog/breathing-exercises-to-calm-down.html",
-            "/en/sessions/how-to-calm-down-quickly.html", "/en/meditations/4-minute-meditation.html", "/en/guided-breathing-exercises.html",
-            "/en/blog/emotions-and-inner-life.html"],
+  "liens": [
+    "/en/goals/stress-relief.html",
+    "/en/goals/calm-anxiety.html",
+    "/en/blog/breathing-exercises-to-calm-down.html",
+    "/en/sessions/how-to-calm-down-quickly.html",
+    "/en/meditations/4-minute-meditation.html",
+    "/en/guided-breathing-exercises.html",
+    "/en/blog/emotions-and-inner-life.html"
+  ],
   "faq": [
-    ["Is this stress level test reliable?", "It is a simple marker, not a medical measure. It helps you check in and follow your stress level over time."],
-    ["Does this quiz give a diagnosis?", "No. It gives no diagnosis and does not replace a doctor. If you are struggling, talk to a doctor."],
-    ["Am I stressed or just busy?", "Being busy and being stressed are not the same. Stress shows when tension stays after the busy moment ends. This quiz helps you see which one fits your last two weeks."],
-    ["Is this a burnout test?", "No. Burnout calls for a doctor’s opinion. If work has weighed on you for months, make an appointment."],
-    ["Are my answers saved?", "No. Nothing is sent anywhere. Only your last attempt stays in this browser, to remind you next time."],
-    ["How often should I retake it?", "Every two weeks, for example. You will see if your new habits lighten your load."],
-    ["What if my score is high?", "Start with one small step, like three slow breaths several times a day. And if the weight lasts, talk to a doctor."]
+    [
+      "Is this stress level test reliable?",
+      "It is a simple marker, not a medical measure. It helps you check in and follow your stress level over time."
+    ],
+    [
+      "Does this quiz replace medical advice?",
+      "No. It gives you a marker and does not replace a doctor. If you are struggling, talk to a doctor."
+    ],
+    [
+      "Am I stressed or just busy?",
+      "Being busy and being stressed are not the same. Stress shows when tension stays after the busy moment ends. This quiz helps you see which one fits your last two weeks."
+    ],
+    [
+      "Is this a burnout test?",
+      "No. Burnout calls for a doctor’s opinion. If work has weighed on you for months, make an appointment."
+    ],
+    [
+      "Are my answers saved?",
+      "No. Nothing is sent anywhere. Only your last attempt stays in this browser, to remind you next time."
+    ],
+    [
+      "How often should I retake it?",
+      "Every two weeks, for example. You will see if your new habits lighten your load."
+    ],
+    [
+      "What if my score is high?",
+      "Start with one small step, like three slow breaths several times a day. And if the weight lasts, talk to a doctor."
+    ]
   ]
 }

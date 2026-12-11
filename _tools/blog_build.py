@@ -81,21 +81,21 @@ T = {
  'fr': dict(blog='Le blog', back='← MeditaDream', idx_title="Apprendre à méditer seul : le blog",
    idx_seo="Apprendre à méditer seul : blog de méditation · MeditaDream",
    idx_desc="Le blog de méditation de MeditaDream : des guides gratuits et des schémas pour apprendre à méditer seul. Posture, respiration, pensées, techniques, pas à pas.",
-   read='min de lecture', published_on='Publié le', soon="De nouveaux articles arrivent chaque semaine. Apprendre à méditer, c’est gratuit : chaque guide de méditation reste en accès libre.",
+   read='min de lecture', published_on='Publié le', soon="De nouveaux articles arrivent chaque semaine. Apprendre à méditer, c’est gratuit : chaque guide de méditation reste en accès libre. Envie d’un [plan de méditation](/fr/outils/programme-de-meditation.html) pour ta première semaine ? Le programme gratuit te propose une séance guidée par jour. Pour tenir dans la durée, puise dans les [idées de défis](/fr/outils/defi-30-jours.html) : un petit pas par jour, à ton rythme.",   # 11-12 (maillage) : [ancre](/adresse) rendu par piliers.rich
    cta_t="Envie de pratiquer plutôt que de lire ?",
    cta_p="Tout ce que décrit cet article se pratique dans MeditaDream, application de méditation gratuite : {meds} méditations guidées et {worlds} mondes immersifs en français, sans abonnement, sans publicité, sans compte, et hors ligne une fois les séances téléchargées.",
    cta_b="Découvrir l'application gratuite", other="À lire ensuite"),
  'en': dict(blog='The blog', back='← MeditaDream', idx_title="Learn how to meditate: the MeditaDream meditation blog",
    idx_seo="Meditation Blog: How to Meditate, Free Guides · MeditaDream",
    idx_desc="A meditation and mindfulness blog for beginners, to learn how to meditate for free: guides, meditation tips and articles with diagrams, from MeditaDream.",
-   read='min read', published_on='Published', soon="More articles are coming — one every week.",
+   read='min read', published_on='Published', soon="More articles are coming — one every week. Want to start practicing now? A [free meditation program](/en/tools/meditation-program.html) matches each guided session to your intention and your time. To make it stick, an online [habit tracker](/en/tools/21-day-challenge.html) walks you through three weeks, one small step at a time.",
    cta_t="Rather practice than read?",
    cta_p="Everything in this article can be practiced in MeditaDream, a free meditation app: {meds} guided meditations and {worlds} immersive worlds, with no subscription, no ads, no account, and offline once downloaded.",
    cta_b="Discover the free app", other="Read next"),
  'es': dict(blog='El blog', back='← MeditaDream', idx_title="Blog de meditación: cómo aprender a meditar a tu ritmo",
    idx_seo="Blog de meditación: cómo meditar, guías gratis · MeditaDream",
    idx_desc="Blog de meditación y mindfulness de MeditaDream: cómo meditar y aprender meditación desde cero, con guías de meditación gratis sobre postura y respiración.",
-   read='min de lectura', published_on='Publicado el', soon="Cada semana llegan nuevos artículos sobre meditación.",
+   read='min de lectura', published_on='Publicado el', soon="Cada semana llegan nuevos artículos sobre meditación. Si quieres [meditar todos los días](/es/herramientas/programa-de-meditacion.html), el programa web pone un recordatorio diario en tu calendario. Y para no perder el hilo, el reto web te sirve de [seguimiento de hábitos](/es/herramientas/reto-21-dias.html), con un balance cada semana.",
    cta_t="¿Prefieres practicar antes que leer?",
    cta_p="Todo lo que describe este artículo se practica en MeditaDream, una app de meditación gratis: {meds} meditaciones guiadas y {worlds} mundos inmersivos en español, sin suscripción, sin anuncios, sin cuenta y sin conexión una vez descargadas.",
    cta_b="Descubre la app gratis", other="Sigue leyendo"),
@@ -598,7 +598,8 @@ def head(lang, title, desc, path_of, canonical, image, extra_ld='', kw='', img_a
 def header_html(lang, blog_path_of):
     t = T[lang]
     lg = ''.join(f'<a href="{blog_path_of(x)}" class="{"on" if x == lang else ""}">{x.upper()}</a>' for x in LANGS)
-    mnu = app_pages.piliers.menu_html(lang, extra=[(t['blog'], f'/{lang}/blog/')])   # 24-10 : les 9 pages piliers dans le menu principal
+    mnu = app_pages.piliers.menu_html(lang, extra=[(t['blog'], f'/{lang}/blog/')],   # 24-10 : les 9 pages piliers dans le menu principal
+                                      langs=[(x, blog_path_of(x)) for x in LANGS])   # 11-12 : langues reprises dans le menu du téléphone
     return f'<header><div class="wrap"><a href="../" class="b">{E(t["back"])}</a><a href="./" class="hx">{E(t["blog"])}</a>{mnu}<div class="lg">{lg}</div></div></header>' + app_pages.piliers.MENU_JS
 
 APROPOS_T = {'fr': 'À propos', 'en': 'About', 'es': 'Quiénes somos'}
@@ -832,6 +833,7 @@ header .wrap,footer .wrap{max-width:1500px}
 .bx-more:hover{transform:translateY(-2px)}
 .bx-more-w[hidden]{display:none}
 .bx-soon{margin:26px 0 0;color:var(--dim);font-size:15px;text-align:center}
+.bx-soon a{color:#E9CF98;text-decoration:underline;text-decoration-color:rgba(212,175,106,.45);text-underline-offset:3px}.bx-soon a:hover{text-decoration-color:var(--gold)}
 .bx-s{display:flex;flex-direction:column;gap:14px;min-width:0}
 .bx-s>h2{margin:0 0 4px;font-size:26px;line-height:1.1;color:#fff7e8;font-weight:500}
 .bx-sc{scroll-margin-top:90px;padding:14px 12px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.08);
@@ -947,7 +949,8 @@ def render_index(lang, arts):
         h += outils.panneau(lang, '')
     except Exception:
         pass
-    h += f'<p class="bx-soon">{E(t["soon"])}</p></section><aside class="bx-s" aria-labelledby="bx-c"><h2 id="bx-c">{E(B["cats"])}</h2>'
+    # 11-12 (maillage) : la phrase sous la grille accepte [ancre](/adresse) et **gras** (piliers.rich échappe le reste du texte)
+    h += f'<p class="bx-soon">{app_pages.piliers.rich(t["soon"])}</p></section><aside class="bx-s" aria-labelledby="bx-c"><h2 id="bx-c">{E(B["cats"])}</h2>'
     for g in cats:
         L = par_cat[g]; lien = theme[g] or f'#cat-{g}'
         h += (f'<section class="bx-sc" id="cat-{g}" style="--k:{BX_K.get(g, BX_K["bases"])}"><h3><a href="{lien}" data-f="{g}" data-h="{theme[g] or ""}">'

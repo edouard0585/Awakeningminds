@@ -143,6 +143,14 @@
    "es": "Una puerta redonda abierta al jardín de los sentidos"
   }
  },
+ "appren08": {
+  "src": "/assets/icones/meditations/icone-meditation-premiere-meditation.webp",
+  "alt": {
+   "fr": "En tailleur, ramener l’attention encore et encore",
+   "en": "Cross-legged, bringing attention back each time it wanders",
+   "es": "Piernas cruzadas, traer de vuelta la atención cada vez que se va"
+  }
+ },
  "shaman01": {
   "src": "/assets/icones/meditations/icone-meditation-la-quete-de-vision.webp",
   "alt": {
@@ -255,6 +263,86 @@
    "es": "El loto azul utpala, la flor que sostiene Tārā"
   }
  },
+ "tradi01": {
+  "src": "/assets/icones/meditations/icone-meditation-initiation-a-vipassana.webp",
+  "alt": {
+   "fr": "Une pagode d’or, apprendre à voir les sensations changer",
+   "en": "A golden pagoda, learning to watch sensations come and go",
+   "es": "Una pagoda dorada, observar cómo cambia cada sensación"
+  }
+ },
+ "tradi02": {
+  "src": "/assets/icones/meditations/icone-meditation-shamatha.webp",
+  "alt": {
+   "fr": "Un monastère tibétain sur la roche, l’attention stable et claire",
+   "en": "A Tibetan monastery anchored in rock, the mind steady and clear",
+   "es": "Un monasterio tibetano aferrado a la roca, la mente estable y clara"
+  }
+ },
+ "tradi03": {
+  "src": "/assets/icones/meditations/icone-meditation-tonglen.webp",
+  "alt": {
+   "fr": "Drapeaux de prières au vent, donner et recevoir à chaque souffle",
+   "en": "Prayer flags in the wind, giving and receiving with every breath",
+   "es": "Banderas de oración que ondean al viento, dar y recibir al respirar"
+  }
+ },
+ "tradi04": {
+  "src": "/assets/icones/meditations/icone-meditation-naikan.webp",
+  "alt": {
+   "fr": "Un carnet et sa plume, noter ce qu’on a reçu, donné et causé",
+   "en": "A journal and quill, to weigh what you received, gave and caused",
+   "es": "Un cuaderno y su pluma, tres preguntas para mirar con honestidad"
+  }
+ },
+ "tradi05": {
+  "src": "/assets/icones/meditations/icone-meditation-shinrin-yoku.webp",
+  "alt": {
+   "fr": "Un grand arbre et sa lanterne, ralentir pour sentir la forêt",
+   "en": "A great tree and its lantern, slowing down to soak in the forest",
+   "es": "Un gran árbol y su farol, el bosque saboreado sin prisa"
+  }
+ },
+ "tradi06": {
+  "src": "/assets/icones/meditations/icone-meditation-seon-et-hwadu.webp",
+  "alt": {
+   "fr": "La cloche du temple, une question qui résonne sans réponse",
+   "en": "A temple bell, one question left ringing, unanswered",
+   "es": "Una campana de bronce, una pregunta viva que sigue resonando"
+  }
+ },
+ "tradi07": {
+  "src": "/assets/icones/meditations/icone-meditation-le-sourire-interieur.webp",
+  "alt": {
+   "fr": "Deux carpes en yin et yang, un sourire offert au corps",
+   "en": "Two koi circling as yin and yang, a smile turned toward the body",
+   "es": "Dos carpas como el yin y el yang, una sonrisa que recorre el cuerpo"
+  }
+ },
+ "tradi08": {
+  "src": "/assets/icones/meditations/icone-meditation-priere-contemplative-du-silence.webp",
+  "alt": {
+   "fr": "Une bougie de cire d’abeille, la prière qui se fait silence",
+   "en": "A lit beeswax candle, prayer settling into silence",
+   "es": "Una vela de cera de abeja, una llama quieta para orar en silencio"
+  }
+ },
+ "tradi09": {
+  "src": "/assets/icones/meditations/icone-meditation-hitbodedut.webp",
+  "alt": {
+   "fr": "Un étui à parchemin sculpté, des mots bien à soi confiés à Dieu",
+   "en": "A carved scroll case, your own words entrusted to God",
+   "es": "Un estuche de pergamino, palabras sencillas y sinceras para Dios"
+  }
+ },
+ "tradi10": {
+  "src": "/assets/icones/meditations/icone-meditation-examen-de-conscience-stoicien.webp",
+  "alt": {
+   "fr": "L’encrier du soir, pour revoir sa journée sans se juger",
+   "en": "An inkwell at nightfall, reviewing the day without judgment",
+   "es": "Un tintero al caer la noche, repasar el día y preparar el mañana"
+  }
+ },
  "visual02": {
   "src": "/assets/icones/meditations/icone-meditation-film.webp",
   "alt": {
@@ -280,11 +368,11 @@
   }
  },
  "visual05": {
-  "src": "/assets/icones/meditations/icone-meditation-les-trois-sens-reunis.webp",
+  "src": "/assets/icones/meditations/icone-meditation-les-trois-sens-reunis-sommet-d-un-volcan.webp",
   "alt": {
-   "fr": "Un sommet, et tout un paysage construit par les sens",
-   "en": "A summit, and a whole landscape built by the senses",
-   "es": "Una cima, y todo un paisaje construido por los sentidos"
+   "fr": "Un sommet et son torrent, un paysage à voir, entendre et toucher",
+   "en": "A sunlit peak above a stream, a landscape to see, hear and feel",
+   "es": "Una cumbre y su arroyo, un paisaje para ver, oír y tocar"
   }
  },
  "visual06": {
@@ -445,6 +533,22 @@
    "fr": "La cascade, chaque filet d’eau le long du corps",
    "en": "The waterfall, each trickle of water along the body",
    "es": "La cascada, cada hilo de agua a lo largo del cuerpo"
+  }
+ },
+ "corps06": {
+  "src": "/assets/icones/meditations/icone-meditation-apaiser-la-douleur-retrouver-le-confort.webp",
+  "alt": {
+   "fr": "Une bougie dans une noix de coco, du calme autour de la douleur",
+   "en": "A candle in a coconut shell, making room for calm around pain",
+   "es": "Una vela en media cáscara de coco, calma alrededor del dolor"
+  }
+ },
+ "corps07": {
+  "src": "/assets/icones/meditations/icone-meditation-apaiser-une-montee-d-anxiete-et-de-panique.webp",
+  "alt": {
+   "fr": "Une main sur la pierre, retrouver le sol et l’instant présent",
+   "en": "A hand flat on the stone, back to solid ground and the present",
+   "es": "Una mano en la piedra, sentir el suelo firme y volver al presente"
   }
  },
  "lieux01": {
@@ -613,6 +717,22 @@
    "fr": "Une pousse qui grandit, même à travers la pierre",
    "en": "A sprout that grows, even through stone",
    "es": "Un brote que crece, incluso a través de la piedra"
+  }
+ },
+ "croiss08": {
+  "src": "/assets/icones/meditations/icone-meditation-prendre-une-decision-en-cinq-minutes.webp",
+  "alt": {
+   "fr": "Trois cartes au lotus, mettre ses options à plat pour choisir",
+   "en": "Three lotus cards laid out, weighing each option before choosing",
+   "es": "Tres cartas con lotos, aclarar las opciones antes de decidir"
+  }
+ },
+ "croiss09": {
+  "src": "/assets/icones/meditations/icone-meditation-booster-sa-confiance-en-soi.webp",
+  "alt": {
+   "fr": "Un lion de pierre bien assis, la confiance bâtie sur des preuves",
+   "en": "A stone lion steady on its plinth, confidence built on evidence",
+   "es": "Un león de piedra bien asentado, la confianza que se apoya en hechos"
   }
  },
  "guides01": {

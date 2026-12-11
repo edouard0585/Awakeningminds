@@ -218,24 +218,55 @@ def ty(lang, s):
     return s.replace('« ', '« ').replace("'", '’')
 
 
+# 11-12 (règle d'Edouard « texte toujours entier ») : bulle (attribut title) d'une image, 70 caractères au plus (limite de
+# scripts/site/images_audit.py), jamais de « … », jamais de mot coupé ni de phrase arrêtée au milieu de son sens
+BULLE_MAX = 70
+
+
+def bulle(texte, court=None):
+    """Texte de la bulle d'une image : le texte entier s'il tient dans BULLE_MAX caractères ; sinon le texte complet plus
+    court (titre de la séance avant « — », sujet de l'objectif avant « : ») ; sinon la première partie complète de l'un ou
+    de l'autre, coupée à un séparateur (« — », « : » ou une virgule), qui tient. Si rien ne tient (aucun cas le 11-12) :
+    le texte entier, signalé à la construction."""
+    for t in (texte, court):
+        t = (t or '').strip()
+        if t and len(t) <= BULLE_MAX: return t
+    for t in (court, texte):
+        t = (t or '').strip()
+        for sep in (r'\s+[—–]\s+', r'\s*:\s+', r',\s+'):
+            m = re.search(sep, t)
+            if m and m.start() > 0 and len(t[:m.start()].rstrip()) <= BULLE_MAX:
+                return t[:m.start()].rstrip()
+    t = (texte or '').strip()
+    print(f'  ! bulle d’image sans texte complet de {BULLE_MAX} caractères au plus : « {t} »')
+    return t
+
+
+def avant_tiret(titre):
+    """Titre d'une séance avant « — » (« Le sourire intérieur — Taoïsme chinois : … » → « Le sourire intérieur »)."""
+    return re.split(r'\s+[—–]\s+', titre or '', maxsplit=1)[0]
+
+
 def photo(ap, lang, key, sujet=None):
     """(balise <img> de l'en-tête, chemin, alt) depuis _queue/photos.json : WebP 760 px et 440 px.
-    07-11 : « sujet » (l'objectif de la page) précède la description de la photo dans l'alt, comme le mot principal."""
+    07-11 : « sujet » (l'objectif de la page) précède la description de la photo dans l'alt, comme le mot principal.
+    11-12 : bulle = l'alt s'il tient, sinon le sujet (voir bulle)."""
     P = {x['id']: x for x in json.load(open(os.path.join(ROOT, '_queue', 'photos.json'), encoding='utf-8'))}
     x = P[PHOTO[key]]
     src, s440 = '/assets/blog/' + x['src'], '/assets/blog/' + x['src_s']
     alt = x.get(f'alt_{lang}') or x['alt_fr']
     if sujet:
         alt = f"{sujet}{' : ' if lang == 'fr' else ': '}{alt[0].lower()}{alt[1:]}"
-    titre = alt if len(alt) <= 70 else alt[:alt.rfind(' ', 0, 66)].rstrip(' ,;:') + '…'
+    titre = bulle(alt, sujet)
     tag = (f'<img src="{ap.rel(src, DEPTH)}" srcset="{ap.rel(s440, DEPTH)} 440w, {ap.rel(src, DEPTH)} 760w" sizes="(max-width: 860px) 62vw, 360px" '
            f'alt="{E(alt)}" title="{E(titre)}"{ap.dims(src)} fetchpriority="high" decoding="async">')
     return tag, src, alt
 
 
 def icone(ap, src, alt, titre, extra=''):
+    """11-12 : bulle = le titre s'il tient, sinon le titre de la séance avant « — » (voir bulle)."""
     if not src: return ''
-    return f'<img src="{ap.rel(src, DEPTH)}" alt="{E(alt)}" title="{E(titre[:70])}"{ap.dims(src)} loading="lazy" decoding="async"{extra}>'
+    return f'<img src="{ap.rel(src, DEPTH)}" alt="{E(alt)}" title="{E(bulle(titre, avant_tiret(titre)))}"{ap.dims(src)} loading="lazy" decoding="async"{extra}>'
 
 
 def icone_med(ap, lang, mid, titre):

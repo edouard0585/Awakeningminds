@@ -8,9 +8,15 @@ Historique de la semaine dans ce navigateur (bande de petites météos), partage
 Repris de l'app (~/MindExplorerOffline, sans la modifier) : familles de l'Oracle et leurs séances (src/lib/oracleFamilles.ts),
 leurs messages (réécrits sans accord de genre quand il le fallait), conseils du jour par thème (src/data/oracleConseilsTextes.ts,
 THEMES et FAMILLE_THEME). Séances : seulement des id du catalogue (~/Documents/outils-meditadream-0812/catalogue.txt).
-Script : assets/outils/humeur.js. Textes : _tools/outils/humeur_<langue>.json (clé « outil »)."""
+Script : assets/outils/humeur.js. Textes : _tools/outils/humeur_<langue>.json (clé « outil »).
 
-JS = ['commun', 'humeur']
+11-12 (« refais vraiment tous les dessins… bien plus joli, coloré, réaliste ») : les 8 ciels sont repeints (nuages peints en
+demi-sphères éclairées, arc-en-ciel, voiles de brume, éclair, pluie en traînées de lumière, soleil doré et lune d'argent de l'app,
+feuilles de l'app dans le vent, halo coloré propre à chaque ciel), icônes des besoins et du programme reprises de l'app.
+Images : assets/outils/humeur/ (fabrication : ~/Documents/outils-meditadream-0812/travail/visuels/humeur/fabriquer_ciels.py).
+assets/outils/humeur/ciel-vivant.js met les ciels en pause hors de l'écran ou quand l'onglet est caché."""
+
+JS = ['commun', 'humeur', 'humeur/ciel-vivant']
 
 CIELS = ['soleil', 'eclaircies', 'arcenciel', 'nuages', 'brouillard', 'pluie', 'orage', 'vent']
 
@@ -142,9 +148,10 @@ CSS = """
  border:1px solid rgba(255,255,255,.14);border-radius:18px;cursor:pointer;background:rgba(255,255,255,.03);transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
 .hu-besoins label:hover{border-color:rgba(var(--acc-rgb),.6);background:rgba(var(--acc-rgb),.06)}
 .hu-besoins input:checked+label{border-color:var(--accc);background:rgba(var(--acc-rgb),.15)}
-.hu-besoins i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--accc);border:1px solid rgba(var(--acc-rgb),.45);
- background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.22),rgba(var(--acc-rgb),.03) 70%)}
-.hu-besoins i svg{width:22px;height:22px}
+.hu-besoins i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;
+ background:radial-gradient(circle at 50% 55%,rgba(var(--acc-rgb),.26),rgba(var(--acc-rgb),0) 70%)}
+.hu-besoins i img{display:block;width:48px;height:48px;max-width:none;margin:-2px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));transition:transform .3s}
+.hu-besoins label:hover i img,.hu-besoins input:checked+label i img{transform:scale(1.08)}
 .hu-besoins b{display:block;font:600 19px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .hu-besoins small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--muted)}
 /* résultat */
@@ -184,7 +191,7 @@ CSS = """
 .hu-sem li.auj span{color:var(--gold)}
 .hu-sem li .hu-ciel{width:100%;max-width:50px}
 .hu-sem li i{display:flex;align-items:center;justify-content:center;width:100%;max-width:50px;aspect-ratio:4/3}
-.hu-sem li i::after{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.14)}
+.hu-sem li i::after{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,rgba(226,222,255,.5) 0 1.2px,rgba(200,196,255,.16) 2.4px,rgba(200,196,255,0) 6px)}
 .hu-sem li.auj{border-radius:12px;background:rgba(var(--acc-rgb),.08);box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.35);padding:6px 0 4px}
 .hu-sem p{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--dim)}
 .hu-sem p button{border:0;background:none;padding:0 0 0 4px;min-height:32px;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -207,17 +214,27 @@ CSS = """
 .hu-deja button,.hu-sem p button{border:0;background:none;padding:0 0 0 4px;min-height:40px;color:var(--gold);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .hu-deja button:focus-visible,.hu-sem p button:focus-visible,.hu-autres:focus-visible,.hu-ret:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px;border-radius:6px}
 .hu-prog-t{margin:30px 0 10px}
-.hu-num svg{width:18px;height:18px}
+.hu-num svg{display:none}
+.hu-num{background:radial-gradient(circle at 50% 38%,rgba(255,244,220,.16),rgba(18,16,40,.7) 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.hu-num::after{content:"";position:absolute;inset:2px;border-radius:50%;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.hu-p1 .hu-num::after{background-image:url(/assets/outils/humeur/plume-souffle-pierre-68.webp)}
+.hu-prog>li:nth-child(2) .hu-num::after{inset:1px;background-image:url(/assets/outils/humeur/soleil-dore-rayons-150.webp)}
+.hu-p3 .hu-num::after{inset:4px;background-image:url(/assets/outils/humeur/lune-argent-ciselee-96.webp)}
 .hu-prog>li:nth-child(2) .hu-num{color:#F3D9A4;border-color:rgba(243,217,164,.6)}
 .hu-prog>li:nth-child(3){background:linear-gradient(180deg,rgba(124,112,230,.11),rgba(255,255,255,.012))}
 .hu-prog>li:nth-child(3) .hu-num{color:#cfc8ff;border-color:rgba(176,166,255,.55)}
-.hu-prog>li.fait .hu-num{background:var(--accc);border-color:var(--accc);color:#17162d}
+.hu-prog>li.fait .hu-num{background:radial-gradient(circle at 50% 40%,rgba(255,240,200,.5),rgba(var(--acc-rgb),.35) 75%);border-color:#F3D9A4;
+ box-shadow:0 0 0 2px rgba(243,217,164,.35),0 0 18px rgba(243,217,164,.55)}
 .hu-souffle .hu-pb{margin-top:12px}
 .hu-sp{transition:opacity .3s}
 .hu-r-tete .hu-scene{filter:drop-shadow(0 10px 28px rgba(var(--hu-rgb,240,170,70),.28))}
 /* ciels : formes et mouvements (transform et opacité seulement, très lents) */
 .hu-ciel .k{transform-box:fill-box;transform-origin:center}
-.hu-ray{animation:hu-tour 60s linear infinite}
+.hu-ray{animation:hu-tour 70s linear infinite}
+.hu-arci{animation:hu-irise 7s ease-in-out infinite}
+.hu-flash{animation:hu-flash 7s ease-in-out infinite}
+.hu-ride{animation:hu-ride 2.6s ease-out infinite}
+.hu-pause .hu-ciel,.hu-pause .hu-ciel *{animation-play-state:paused!important}
 .hu-halo{animation:hu-pouls 7s ease-in-out infinite}
 .hu-der{animation:hu-derive 9s ease-in-out infinite alternate}
 .hu-der2{animation:hu-derive 12s ease-in-out infinite alternate-reverse}
@@ -240,6 +257,8 @@ CSS = """
 @keyframes hu-vole{0%{transform:translate(-10px,4px) rotate(0)}50%{transform:translate(10px,-6px) rotate(40deg)}100%{transform:translate(-10px,4px) rotate(0)}}
 @keyframes hu-scint{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes hu-irise{0%,100%{opacity:.78}50%{opacity:1}}
+@keyframes hu-flash{0%,38%,62%,100%{opacity:.18}44%{opacity:.95}47%{opacity:.4}50%{opacity:1}56%{opacity:.3}}
+@keyframes hu-ride{0%{transform:scale(.3);opacity:0}15%{opacity:.85}100%{transform:scale(1.6);opacity:0}}
 .hu-ciel .n2,.hu-ciel .n3,.hu-ciel .n4,.hu-ciel .n5{transition:opacity .6s}
 .hu-n1 .n2,.hu-n1 .n3,.hu-n1 .n4,.hu-n1 .n5,.hu-n2 .n3,.hu-n2 .n4,.hu-n2 .n5,.hu-n3 .n4,.hu-n3 .n5,.hu-n4 .n5{opacity:0}
 .hu-fixe *{animation:none!important}
@@ -265,101 +284,139 @@ CSS = """
 """
 
 # ───────────────────────── dessins ─────────────────────────
+# Les 8 ciels (viewBox 160 × 120) : peintures de assets/outils/humeur/ posées dans un halo coloré propre à chaque ciel.
+# Les éléments n2…n5 n'apparaissent qu'à partir de ce niveau d'intensité ; les classes hu-* les font vivre très lentement.
+IMG = '/assets/outils/humeur/'
+PATCH = {   # halo de chaque ciel : (couleur du cœur, opacité), (couleur du milieu, opacité)
+    'soleil': (('255,224,150', .55), ('248,176,110', .24)), 'eclaircies': (('170,205,255', .42), ('240,196,140', .18)),
+    'arcenciel': (('206,184,255', .4), ('150,200,255', .16)), 'nuages': (('182,186,218', .36), ('130,136,180', .14)),
+    'brouillard': (('210,208,236', .36), ('160,158,200', .12)), 'pluie': (('124,154,224', .44), ('80,100,170', .16)),
+    'orage': (('136,100,216', .52), ('80,60,150', .2)), 'vent': (('130,212,200', .38), ('100,170,190', .14)),
+}
+
+
+def _rgba(c, a):
+    return f'stop-color="rgb({c})" stop-opacity="{a}"'
+
+
 DEFS = ('<svg class="hu-defs" aria-hidden="true" focusable="false"><defs>'
-        '<radialGradient id="hu-gsol" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".5" stop-color="#F3D9A4"/><stop offset="1" stop-color="#CFA35A"/></radialGradient>'
-        '<radialGradient id="hu-ghalo"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".55"/><stop offset=".6" stop-color="#F3D9A4" stop-opacity=".12"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient>'
-        '<radialGradient id="hu-glune" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".55"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient>'
-        '</defs></svg>')
-
-FORME = ('<circle cx="18" cy="24" r="12"/><circle cx="35" cy="15" r="15.5"/><circle cx="53" cy="22.5" r="11.5"/>'
-         '<rect x="8" y="21" width="56" height="16" rx="8"/>')
-
-
-def nuage(x, y, s, fond, ombre, anim='hu-der', cls=''):
-    """Un nuage (cercles + rectangle arrondi, boîte 8..64 × 0..37) : ombre décalée dessous, puis la forme."""
-    o = f'<g fill="{ombre}" transform="translate(0 3.2)">{FORME}</g>' if ombre else ''
-    return (f'<g transform="translate({x} {y}) scale({s})"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>'
-            f'<g class="k {anim}">{o}<g fill="{fond}">{FORME}</g></g></g>')
-
-
-def rayons(cx, cy, r1, r2, n=12, w=3):
-    import math
-    out = []
-    for i in range(n):
-        a = 2 * math.pi * i / n
-        out.append(f'<path d="M{cx + r1 * math.cos(a):.1f} {cy + r1 * math.sin(a):.1f}L{cx + r2 * math.cos(a):.1f} {cy + r2 * math.sin(a):.1f}"/>')
-    return f'<g class="k hu-ray" stroke="#F3D9A4" stroke-width="{w}" stroke-linecap="round">{"".join(out)}</g>'
+        '<radialGradient id="hu-ghalo"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".7"/><stop offset=".55" stop-color="#F3C98A" stop-opacity=".16"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient>'
+        '<radialGradient id="hu-glune" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E9E6FF" stop-opacity=".6"/><stop offset="1" stop-color="#E9E6FF" stop-opacity="0"/></radialGradient>'
+        '<radialGradient id="hu-getoile" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#FFF1CF"/><stop offset="1" stop-color="#E7B660"/></radialGradient>'
+        '<radialGradient id="hu-gring"><stop offset=".78" stop-color="#F3D9A4" stop-opacity="0"/><stop offset=".9" stop-color="#FFE6B0" stop-opacity=".42"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient>'
+        '<radialGradient id="hu-gscint"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></radialGradient>'
+        '<radialGradient id="hu-gorage"><stop offset="0" stop-color="#EDE2FF" stop-opacity=".62"/><stop offset=".5" stop-color="#9C80F0" stop-opacity=".22"/><stop offset="1" stop-color="#9C80F0" stop-opacity="0"/></radialGradient>'
+        '<linearGradient id="hu-ggoutte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8E1FF" stop-opacity="0"/><stop offset="1" stop-color="#EAF4FF" stop-opacity=".95"/></linearGradient>'
+        '<linearGradient id="hu-gvent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EAF6FF" stop-opacity="0"/><stop offset=".35" stop-color="#EAF6FF" stop-opacity=".7"/>'
+        '<stop offset=".78" stop-color="#EAF6FF" stop-opacity=".4"/><stop offset="1" stop-color="#EAF6FF" stop-opacity="0"/></linearGradient>'
+        '<filter id="hu-flou" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>'
+        '<linearGradient id="hu-grai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBC0" stop-opacity=".5"/><stop offset="1" stop-color="#FFEBC0" stop-opacity="0"/></linearGradient>'
+        + ''.join(f'<radialGradient id="hu-p-{k}"><stop offset="0" {_rgba(*a)}/><stop offset=".5" {_rgba(*b)}/><stop offset="1" {_rgba(b[0], 0)}/></radialGradient>'
+                  for k, (a, b) in PATCH.items())
+        + '</defs></svg>')
 
 
-def soleil(cx, cy, r, halo):
-    return (f'<circle class="k hu-halo" cx="{cx}" cy="{cy}" r="{halo}" fill="url(#hu-ghalo)"/>'
-            + rayons(cx, cy, r + 7, r + 15, 12, 3)
-            + f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#hu-gsol)"/>'
-            + f'<circle cx="{cx - r * .32:.1f}" cy="{cy - r * .34:.1f}" r="{r * .28:.1f}" fill="#fff" opacity=".35"/>')
+def img(nom, x, y, w, h, extra=''):
+    return f'<image href="{IMG}{nom}.webp" x="{x}" y="{y}" width="{w}" height="{h}"{extra}/>'
+
+
+def niv(contenu, cls):
+    """Niveau d'intensité (n2…n5) sur une enveloppe à part : les animations d'opacité ne le contredisent jamais."""
+    return f'<g class="{cls}">{contenu}</g>' if cls else contenu
+
+
+def bouge(contenu, anim, cls='', delai=None):
+    """Enveloppe animée (l'animation remplace la transformation : la position reste sur l'image)."""
+    st = f' style="animation-delay:{delai}s"' if delai is not None else ''
+    return niv(f'<g class="k {anim}"{st}>{contenu}</g>', cls)
+
+
+def halo(cle):
+    return f'<ellipse cx="80" cy="60" rx="84" ry="64" fill="url(#hu-p-{cle})"/>'
 
 
 def etoile(x, y, s, cls='', delai=0):
-    d = f'M{x} {y - s}L{x + s * .28:.2f} {y - s * .28:.2f}L{x + s} {y}L{x + s * .28:.2f} {y + s * .28:.2f}L{x} {y + s}L{x - s * .28:.2f} {y + s * .28:.2f}L{x - s} {y}L{x - s * .28:.2f} {y - s * .28:.2f}Z'
-    return f'<path class="k hu-eto {cls}" d="{d}" fill="#FFF3D6" style="animation-delay:{delai}s"/>'
+    d = (f'M{x} {y - s}Q{x} {y} {x + s} {y}Q{x} {y} {x} {y + s}Q{x} {y} {x - s} {y}Q{x} {y} {x} {y - s}Z')
+    return niv(f'<g class="k hu-eto" style="animation-delay:{delai}s"><circle cx="{x}" cy="{y}" r="{s * 1.7:.1f}" fill="url(#hu-gscint)"/>'
+               f'<path d="{d}" fill="url(#hu-getoile)"/></g>', cls)
 
 
-def gouttes(points, couleur='#9CC8F2', w=2.6):
-    """Gouttes de pluie : (x, y, niveau, délai) → la goutte n'apparaît qu'à partir de ce niveau d'intensité."""
-    return ''.join(f'<path class="k hu-goutte{" n" + str(n) if n > 1 else ""}" d="M{x} {y}l-1.6 7" stroke="{couleur}" stroke-width="{w}" '
-                   f'stroke-linecap="round" style="animation-delay:{d}s"/>' for x, y, n, d in points)
+def gouttes(points, w=1.6):
+    """Pluie : (x, y, niveau, délai) → une traînée de lumière qui tombe, visible à partir de ce niveau d'intensité."""
+    out = ''
+    for n in range(1, 6):
+        g = ''.join(f'<path class="k hu-goutte" d="M{x} {y}l-1.5 8.5" stroke="url(#hu-ggoutte)" stroke-width="{w}" stroke-linecap="round" '
+                    f'style="animation-delay:{d}s"/>' for x, y, nn, d in points if nn == n)
+        if g: out += niv(g, f'n{n}' if n > 1 else '')
+    return out
+
+
+def ronds(points):
+    """Ronds dans l'eau, en bas du ciel de pluie."""
+    return ''.join(niv(f'<ellipse class="k hu-ride" cx="{x}" cy="{y}" rx="6" ry="1.5" fill="none" stroke="#D6E8FF" stroke-opacity=".7" stroke-width=".7" '
+                       f'style="animation-delay:{d}s"/>', f'n{n}') for x, y, n, d in points)
+
+
+def soleil(cx, cy, taille, halo_r):
+    return (f'<circle class="k hu-halo" cx="{cx}" cy="{cy}" r="{halo_r}" fill="url(#hu-ghalo)"/>'
+            + bouge(img('soleil-dore-rayons-150', cx - taille / 2, cy - taille / 2, taille, taille), 'hu-ray'))
 
 
 def dessin(cle):
     """Le dessin d'un ciel (viewBox 160 × 120). Les éléments n2…n5 n'apparaissent qu'à partir de ce niveau d'intensité."""
+    h = halo(cle)
     if cle == 'soleil':
-        return (soleil(80, 60, 25, 52)
-                + etoile(30, 30, 4.5, 'n3', .4) + etoile(132, 88, 4, 'n4', 1.6) + etoile(126, 26, 3.2, 'n5', 2.4)
-                + f'<circle class="n5" cx="80" cy="60" r="56" fill="none" stroke="#F3D9A4" stroke-opacity=".25" stroke-width="1.2"/>')
+        return (h + soleil(80, 58, 70, 56)
+                + etoile(46, 92, 2.6, 'n2', 1.1) + etoile(30, 30, 4.5, 'n3', .4) + etoile(132, 88, 4, 'n4', 1.6) + etoile(126, 26, 3.2, 'n5', 2.4)
+                + niv('<circle class="k hu-halo" cx="80" cy="58" r="60" fill="url(#hu-gring)"/>', 'n5'))
     if cle == 'eclaircies':
-        return (soleil(62, 46, 19, 40)
-                + nuage(58, 52, 1.32, '#EEEAFB', '#B9B3DA')
-                + nuage(4, 70, .7, '#DCD7F0', None, 'hu-der2', 'n4')
-                + etoile(118, 24, 3.6, 'n3', .8))
+        return (h + soleil(62, 44, 52, 42)
+                + '<g class="n2" filter="url(#hu-flou)"><path d="M56 56L20 120H38Z" fill="url(#hu-grai)"/><path d="M66 60L56 120H70Z" fill="url(#hu-grai)" opacity=".75"/></g>'
+                + bouge(img('nuage-cumulus-dore', 48, 38, 110, 66), 'hu-der')
+                + bouge(img('nuage-lavande-leger', -4, 70, 66, 36), 'hu-der2', 'n4')
+                + etoile(118, 22, 3.6, 'n3', .8))
     if cle == 'arcenciel':
-        arcs = ''.join(f'<path d="M{80 - r} 98A{r} {r} 0 0 1 {80 + r} 98" stroke="{c}"/>'
-                       for r, c in ((54, '#F2A7B5'), (47, '#F3D9A4'), (40, '#A8E0C2'), (33, '#9CC8F2'), (26, '#C3A9F2')))
-        return (f'<g class="hu-arc" fill="none" stroke-width="6" stroke-linecap="round">{arcs}</g>'
-                + nuage(4, 76, .78, '#F1EEFC', '#C9C3E6') + nuage(104, 76, .78, '#F1EEFC', '#C9C3E6', 'hu-der2')
-                + etoile(30, 34, 4.2, '', .2) + etoile(132, 30, 3.6, 'n3', 1.3) + etoile(80, 22, 3.2, 'n4', 2.2) + etoile(16, 58, 3, 'n5', 2.8))
+        return (h + bouge(img('arc-en-ciel-peint', 6, 16, 148, 78), 'hu-arci')
+                + bouge(img('nuage-cumulus-dore', -10, 66, 78, 47), 'hu-der')
+                + bouge(img('nuage-cumulus-dore', 92, 66, 78, 47, ' transform="matrix(-1 0 0 1 262 0)"'), 'hu-der2')
+                + etoile(30, 34, 4.2, '', .2) + etoile(132, 30, 3.6, 'n3', 1.3) + etoile(80, 12, 3.2, 'n4', 2.2) + etoile(16, 58, 3, 'n5', 2.8))
     if cle == 'nuages':
-        return (nuage(52, 18, 1.2, '#A29DC6', '#837EA9', 'hu-der2')
-                + nuage(10, 44, 1.45, '#DCD7F0', '#A9A3CC')
-                + nuage(92, 62, .85, '#C4BFE0', None, 'hu-der', 'n3')
-                + nuage(0, 12, .8, '#8E89B4', None, 'hu-der2', 'n4'))
+        return (h + bouge(img('nuage-gris-pluie', -8, 4, 68, 34), 'hu-der2', 'n4')
+                + bouge(img('nuage-gris-pluie', 42, 8, 116, 58), 'hu-der2')
+                + bouge(img('nuage-lavande-leger', 2, 38, 124, 68), 'hu-der')
+                + bouge(img('nuage-lavande-leger', 92, 62, 66, 36, ' transform="matrix(-1 0 0 1 250 0)"'), 'hu-der', 'n3'))
     if cle == 'brouillard':
-        bandes = ''.join(f'<path class="k hu-bande{" " + n if n else ""}" d="M{a} {y}H{b}" opacity="{o}"/>'
-                         for a, b, y, o, n in ((26, 124, 50, .6, ''), (42, 142, 64, .5, ''), (16, 112, 78, .55, ''), (52, 138, 92, .45, 'n2'),
-                                               (30, 98, 36, .4, 'n3'), (20, 130, 104, .35, 'n4')))
-        return (f'<circle cx="108" cy="38" r="30" fill="url(#hu-glune)"/><circle cx="108" cy="38" r="15" fill="#F3D9A4" opacity=".35"/>'
-                f'<g stroke="#D6D2EC" stroke-width="7.5" stroke-linecap="round" fill="none">{bandes}</g>')
+        bandes = ''.join(bouge(img('voile-de-brume', x, y - w / 12, w, w / 6, f' opacity="{o}"'), 'hu-bande', n)
+                         for x, y, w, o, n in ((14, 50, 124, .8, ''), (30, 64, 128, .7, ''), (4, 78, 120, .75, ''), (40, 92, 116, .6, 'n2'),
+                                               (20, 36, 96, .5, 'n3'), (8, 104, 138, .5, 'n4')))
+        return (h + '<circle cx="110" cy="36" r="30" fill="url(#hu-glune)"/>'
+                + img('lune-argent-ciselee-96', 94, 20, 32, 32, ' opacity=".9"') + bandes)
     if cle == 'pluie':
         pts = [(52, 70, 1, 0), (74, 74, 1, .7), (96, 70, 1, .35), (118, 74, 1, 1.05),
                (63, 86, 2, .5), (107, 88, 2, 1.2), (40, 82, 2, .9),
                (85, 90, 3, .2), (128, 86, 3, .8), (58, 96, 3, 1.3),
                (46, 70, 4, .15), (90, 76, 4, .95), (124, 98, 4, .45),
                (70, 100, 5, 1.1), (100, 98, 5, .3), (36, 94, 5, .65)]
-        return (gouttes(pts)
-                + nuage(18, 14, 1.62, '#B7B2D6', '#8C87B3')
-                + nuage(70, 30, .9, '#8C87B3', None, 'hu-der2', 'n4'))
+        return (h + gouttes(pts) + ronds([(56, 113, 3, .2), (98, 115, 4, 1.1), (126, 112, 5, 1.8)])
+                + bouge(img('nuage-gris-pluie', 78, 22, 80, 40), 'hu-der2', 'n4')
+                + bouge(img('nuage-gris-pluie', 6, 6, 136, 68), 'hu-der'))
     if cle == 'orage':
         pts = [(46, 78, 2, .3), (120, 80, 2, .9), (60, 94, 3, .6), (110, 96, 3, 1.2), (36, 92, 4, 0), (130, 94, 4, .45), (52, 104, 5, .8), (122, 106, 5, 1.4)]
-        return (gouttes(pts, '#8FB4E0', 2.4)
-                + '<path class="k hu-ecl" d="M84 52L70 80H82L74 106L100 72H87L96 52Z" fill="#F3D9A4"/>'
-                + '<path class="k hu-ecl n4" d="M118 58L111 72H117L113 84L126 67H120L124 58Z" fill="#F3D9A4" style="animation-delay:2.2s"/>'
-                + nuage(16, 10, 1.65, '#6F6A96', '#4E4A73')
-                + nuage(84, 26, .8, '#5B5682', None, 'hu-der2', 'n3'))
+        return (h + '<circle class="k hu-flash" cx="84" cy="72" r="46" fill="url(#hu-gorage)"/>'
+                + gouttes(pts, 1.4)
+                + bouge(img('eclair-lumineux', 67, 44, 34, 62), 'hu-flash')
+                + bouge(img('eclair-lumineux', 110, 54, 20, 36, ' transform="matrix(-1 0 0 1 240 0)"'), 'hu-flash', 'n4', 2.2)
+                + bouge(img('nuage-orage-violet', 84, 22, 72, 38), 'hu-der2', 'n3')
+                + bouge(img('nuage-orage-violet', 6, 2, 148, 78), 'hu-der'))
     if cle == 'vent':
         traits = [('M14 46H94c13 0 17-17 4-19c-8-1-11 7-6 10', '', 0), ('M28 66H118c13 0 16 15 4 17c-8 1-11-6-6-9', '', .9),
                   ('M18 86H86c10 0 13-11 3-13', 'n2', 1.7), ('M56 28H124c9 0 11-10 3-11', 'n3', .5), ('M8 104H70c9 0 11 9 3 11', 'n4', 1.2)]
         t = ''.join(f'<path class="k hu-vent{" " + n if n else ""}" d="{d}" style="animation-delay:-{dl}s"/>' for d, n, dl in traits)
-        feuilles = ('<g transform="translate(120 40)"><path class="k hu-feuille" d="M0 0c5-6 13-6 17 0c-4 6-12 6-17 0z" fill="#A8E0C2"/></g>'
-                    '<g transform="translate(36 98)" class="n3"><path class="k hu-feuille" d="M0 0c4-5 10-5 13 0c-3 5-9 5-13 0z" fill="#F3D9A4" style="animation-delay:-3s"/></g>')
-        return f'<g fill="none" stroke="#CFE3F5" stroke-width="3.2" stroke-linecap="round">{t}</g>{feuilles}'
+        feuilles = (f'<g transform="translate(122 38)">{bouge(img("feuille-verte-vent-48", -11, -11, 22, 22), "hu-feuille")}</g>'
+                    f'<g transform="translate(36 96)" class="n3">{bouge(img("feuille-doree-vent-48", -10, -10, 20, 20), "hu-feuille", "", -3)}</g>'
+                    f'<g transform="translate(86 16)" class="n4">{bouge(img("feuille-verte-vent-48", -8, -8, 16, 16), "hu-feuille", "", -5)}</g>')
+        return (h + bouge(img('nuage-lavande-leger', 30, 26, 104, 46, ' preserveAspectRatio="none" opacity=".85"'), 'hu-bande')
+                + f'<g fill="none" stroke="url(#hu-gvent)" stroke-width="2.5" stroke-linecap="round">{t}</g>{feuilles}')
     return ''
 
 
@@ -368,18 +425,32 @@ def ciel(cle, cls=''):
             f'{dessin(cle)}</svg>')
 
 
-ICONES = {
-    'calmer': '<path d="M3 9.5c3-3 6-3 9 0s6 3 9 0M3 15.5c3-3 6-3 9 0s6 3 9 0"/>',
-    'comprendre': '<circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l5.3 5.3"/>',
-    'reconforter': '<path d="M12 20.2s-7.6-4.6-7.6-10.4A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.6 2.6c0 5.8-7.6 10.4-7.6 10.4z"/>',
-    'energie': '<path d="M13.2 2.8L5.4 13.4h5.9l-1.1 7.8 7.9-10.7h-6z"/>',
-    'savourer': '<path d="M12 3.2l1.9 5.4 5.6 1.5-5.6 1.6L12 17.2l-1.9-5.5-5.6-1.6 5.6-1.5z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+# Besoins : icônes peintes de l'app (assets/outils/humeur/*-44.webp et -88.webp)
+BESOIN_IMG = {'calmer': 'jardin-zen-sable-ratisse', 'comprendre': 'lanterne-bronze-allumee', 'reconforter': 'coeur-quartz-rose-lotus',
+              'energie': 'flamme-sur-lotus-dore', 'savourer': 'coupe-doree-fruits'}
+BESOIN_ALT = {
+    'fr': {'calmer': 'Jardin zen au sable ratissé, avec un bonsaï et une pierre, pour te calmer',
+           'comprendre': 'Lanterne de bronze allumée qui éclaire la nuit, pour voir plus clair en toi',
+           'reconforter': 'Cœur de quartz rose posé sur un lotus doré, pour un peu de douceur',
+           'energie': 'Flamme vive posée sur un lotus doré, pour retrouver de l’énergie',
+           'savourer': 'Coupe dorée pleine de fruits et d’une fleur, pour savourer ce qui va bien'},
+    'en': {'calmer': 'Zen garden with raked sand, a bonsai and a stone, to calm down',
+           'comprendre': 'Lit bronze lantern glowing in the night, to see more clearly inside',
+           'reconforter': 'Rose quartz heart resting on a golden lotus, for a little gentleness',
+           'energie': 'Bright flame on a golden lotus, to find your energy again',
+           'savourer': 'Golden bowl full of fruit and a flower, to savor the good part'},
+    'es': {'calmer': 'Jardín zen de arena rastrillada con un bonsái y una piedra, para calmarte',
+           'comprendre': 'Farol de bronce encendido que ilumina la noche, para ver más claro por dentro',
+           'reconforter': 'Corazón de cuarzo rosa sobre un loto dorado, para un poco de ternura',
+           'energie': 'Llama viva sobre un loto dorado, para recuperar energía',
+           'savourer': 'Copa dorada llena de frutas y una flor, para saborear lo bueno'},
 }
 
 
-def icone(k):
-    return (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" '
-            f'aria-hidden="true" focusable="false">{ICONES[k]}</svg>')
+def icone(k, c):
+    b = IMG + BESOIN_IMG[k]
+    return (f'<img src="{b}-44.webp" srcset="{b}-44.webp 44w, {b}-88.webp 88w" sizes="48px" width="48" height="48" '
+            f'alt="{c.E(BESOIN_ALT[c.lang][k])}" title="{c.E(c.o["besoins"][k][0])}" loading="lazy" decoding="async" data-nosm>')
 
 
 def outils(c):
@@ -409,7 +480,7 @@ def widget(c):
         f'<span><b>{E(o["ciels"][k][0])}</b><small>{E(o["ciels"][k][1])}</small></span></label>' for k in CIELS)
     mots = ''.join(f'<input type="radio" name="hu-emo" id="hu-m-{k}" value="{k}"><label for="hu-m-{k}">{E(o["emos"][k])}</label>' for k in EMOS)
     besoins = ''.join(
-        f'<input type="radio" name="hu-besoin" id="hu-b-{k}" value="{k}"><label for="hu-b-{k}"><i>{icone(k)}</i>'
+        f'<input type="radio" name="hu-besoin" id="hu-b-{k}" value="{k}"><label for="hu-b-{k}"><i>{icone(k, c)}</i>'
         f'<span><b>{E(o["besoins"][k][0])}</b><small>{E(o["besoins"][k][1])}</small></span></label>' for k in BESOINS)
     seances = ''.join(f'<template data-s="{m}">{c.seances([m])}</template>' for m in toutes_seances() if c.seance(m))
     dessins = ''.join(f'<template data-c="{k}">{ciel(k)}</template>' for k in CIELS)

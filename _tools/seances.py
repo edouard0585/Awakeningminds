@@ -73,7 +73,7 @@ def build(ap, bb, cat, P):
             meta = (f'<div class="ap-meta"><span>{ap.dmin(m, lang)} {E(t["min"])}</span><span>{E(niveau)}</span>'
                     f'<span><a href="{cat_url}">{E(c["name"][lang])}</a></span></div>')
             ext_html, ext_ld = ap.extrait_audio(bb, lang, mid, ap.dmin(m, lang), m['title'][lang], ici=path) if ap.extrait_de(lang, [mid]) else ('', None)
-            secs = ''.join(f'<h2>{E(x["h2"])}</h2>' + ''.join(f'<p>{E(q)}</p>' for q in x['p']) for x in s.get('sections', []))
+            secs = ''.join(f'<h2>{E(x["h2"])}</h2>' + ''.join(f'<p>{ap.piliers.rich(q)}</p>' for q in x['p']) for x in s.get('sections', []))   # 11-12 : liens permis
             obs = obs_de.get(mid, [])
             ob = ('<div class="ap-ob"><b>' + E(ap.OB_T[lang]) + '</b><ul>' + ''.join(
                 f'<li><a href="{h}" style="--acc-rgb:{objectifs.ACC[n]}">{E(objectifs.ty(lang, nom))}</a><span>{E(objectifs.ty(lang, interet))}</span></li>'

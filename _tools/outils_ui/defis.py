@@ -1,16 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Défi 7, 14 ou 30 jours (11-12-2026) : la personne choisit une durée, un thème (calme, sommeil, gratitude, concentration,
+"""Défi 7, 14, 21 ou 30 jours (11-12-2026) : la personne choisit une durée, un thème (calme, sommeil, gratitude, concentration,
 confiance, énergie) et un temps par jour (3, 5, 10 ou 15 min). Elle reçoit un défi complet : une carte par jour (banque de
-mini-défis écrite dans chaque langue, progression douce en trois phases), une séance de l'app certains jours, un outil du site
+mini-défis écrite dans chaque langue, progression douce en trois étapes), une séance de l'app certains jours, un outil du site
 d'autres jours. Grille à cocher et série en cours (flamme) dans ce navigateur, carte à partager (image dessinée dans le
 navigateur), rappels d'agenda (.ics fabriqué dans le navigateur, un rappel par jour), bloc « continuer dans l'app » : badges
 du Passeport Zen (série de 3, 7 et 30 jours, src/lib/passport.ts) et dragon compagnon (paliers de la page dragon du site :
 éclosion à 10 min, jeune dragon à 60, explorateur à 300). Même choix = même défi (tirage à graine).
+11-12 (après-midi) : couche d'apprentissage. Chaque carte dit « pourquoi ça marche » (un fait vrai) et « ce que tu entraînes »
+(une compétence en 2 à 4 mots) ; note du jour facultative (140 signes, ce navigateur) ; bilans aux jours 7, 14, 21 et au
+dernier jour (compétences, notes, question pour la suite) ; bilan final (chemin parcouru, comment continuer) ; carte de
+réussite. Le même dessin sert au défi 21 jours (_tools/outils_ui/defi21.py) : rendu(c, o, cfg) et config(c, o, cfg).
 Script : assets/outils/defis.js. Textes et banque : _tools/outils/defis_<langue>.json (clé « outil »)."""
 import json
 
-JS = ['commun', 'defis']
-DUREES = [7, 14, 30]
+JS = ['commun', 'defis', 'defis/lumieres']   # 11-12 (soir) : lumières (braises, pollen, lanternes célestes)
+DUREES = [7, 14, 21, 30]
 MINUTES = [3, 5, 10, 15]
 THEMES = ['calme', 'sommeil', 'gratitude', 'concentration', 'confiance', 'energie']
 
@@ -42,25 +46,71 @@ PLAN = {
 # Dragon compagnon : paliers tels que la page dragon du site les donne (minutes de méditation dans l'app)
 STADES = [('egg', 0, 150), ('hatchling', 10, 200), ('young', 60, 200), ('explorer', 300, 200)]
 
-ICONES = {
-    'calme': '<path d="M3 9.5c3-3 6-3 9 0s6 3 9 0M3 15.5c3-3 6-3 9 0s6 3 9 0"/>',
-    'sommeil': '<path d="M18.6 14.8A7.6 7.6 0 0 1 9.2 5.4a7.6 7.6 0 1 0 9.4 9.4z"/><path d="M17.2 3.6l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/>',
-    'gratitude': '<path d="M12 20.2s-7.6-4.6-7.6-10.4A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.6 2.6c0 5.8-7.6 10.4-7.6 10.4z"/>',
-    'concentration': '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
-    'confiance': '<path d="M2.8 19.5l6.4-10 3.8 5.6 2.6-3.6 5.6 8z"/><path d="M9.2 9.5V3.8l4.2 1.6-4.2 1.6"/>',
-    'energie': '<path d="M13.2 2.8L5.4 13.4h5.9l-1.1 7.8 7.9-10.7h-6z"/>',
+# 11-12 (soir) : tous les dessins de l'outil refaits dans le style peint de l'app (Edouard : « refais vraiment tous les dessins
+# […] avec du bien plus joli, coloré, réaliste »). Images de l'app reprises et recadrées (thèmes, lampe, lanterne, carnet,
+# feuille de bodhi, flamme sur lotus, étoile de cristal) ou peintes pour l'outil (plante qui grandit sur son rocher, tuiles de
+# lanterne en papier des cases). Fichiers : assets/outils/defis/<nom>-<taille>.webp (1x et 2x), plante : assets/outils/defi21/.
+# Décor : texte alternatif et titre pour l'audit des images, aria-hidden (le texte voisin dit déjà tout), hors sitemap (data-nosm).
+IMG = '/assets/outils/defis/'
+IMG21 = '/assets/outils/defi21/'
+THEME_IMG = {'calme': 'bol-de-lotus', 'sommeil': 'lune-sur-nuage', 'gratitude': 'coeur-de-quartz-rose',
+             'concentration': 'cristal-de-roche', 'confiance': 'lion-gardien', 'energie': 'soleil-dore'}
+ETAPE_IMG = ['graine-doree', 'jeune-pousse', 'jeune-arbre', 'arbre-en-fleurs']
+PLANTE_IMG = ['plante-graine', 'plante-pousse', 'plante-jeune-arbre', 'plante-arbre-en-fleurs']
+ALT = {
+    'bol-de-lotus': ('Bol de céramique où flotte un lotus rose', 'Ceramic bowl with a floating pink lotus', 'Cuenco de cerámica con un loto rosa flotando'),
+    'lune-sur-nuage': ('Croissant de lune doré posé sur un nuage', 'Golden crescent moon resting on a cloud', 'Luna creciente dorada sobre una nube'),
+    'coeur-de-quartz-rose': ('Cœur de quartz rose sur un lotus doré', 'Rose quartz heart on a golden lotus', 'Corazón de cuarzo rosa sobre un loto dorado'),
+    'cristal-de-roche': ('Cristal de roche limpide posé dans la mousse', 'Clear rock crystal resting in moss', 'Cristal de roca transparente sobre el musgo'),
+    'lion-gardien': ('Lion gardien sculpté dans la pierre', 'Guardian lion carved in stone', 'León guardián tallado en piedra'),
+    'soleil-dore': ('Soleil doré rayonnant', 'Radiant golden sun', 'Sol dorado radiante'),
+    'graine-doree': ('Graine dorée qui germe dans la mousse', 'Golden seed sprouting in moss', 'Semilla dorada que germina en el musgo'),
+    'jeune-pousse': ('Jeune pousse à deux feuilles dans la mousse', 'Young two-leaf sprout in moss', 'Brote joven de dos hojas en el musgo'),
+    'jeune-arbre': ('Jeune arbre aux feuilles vertes', 'Young tree with green leaves', 'Árbol joven de hojas verdes'),
+    'arbre-en-fleurs': ('Petit arbre couvert de fleurs roses', 'Small tree covered in pink blossoms', 'Arbolito cubierto de flores rosas'),
+    'rocher-moussu': ('Rocher fendu couvert de mousse', 'Split rock covered in moss', 'Roca partida cubierta de musgo'),
+    'plante-graine': ('Graine dorée nichée dans la mousse du rocher', 'Golden seed nestled in the moss of a rock', 'Semilla dorada en el musgo de la roca'),
+    'plante-pousse': ('Jeune pousse sortie de la fente du rocher', 'Young sprout growing from a crack in the rock', 'Brote joven que sale de la grieta de la roca'),
+    'plante-jeune-arbre': ('Jeune arbre qui grandit sur le rocher', 'Young tree growing on the rock', 'Árbol joven que crece sobre la roca'),
+    'plante-arbre-en-fleurs': ('Arbre en fleurs sur son rocher moussu', 'Tree in bloom on its mossy rock', 'Árbol en flor sobre su roca con musgo'),
+    'flamme-sur-lotus': ('Flamme vive sur un lotus doré', 'Bright flame on a golden lotus', 'Llama viva sobre un loto dorado'),
+    'flamme-vive': ('Lueur dansante de la flamme', 'Dancing glow of the flame', 'Brillo danzante de la llama'),
+    'lampe-a-huile': ('Lampe à huile dorée allumée', 'Lit golden oil lamp', 'Lámpara de aceite dorada encendida'),
+    'lanterne-allumee': ('Lanterne de métal allumée', 'Lit metal lantern', 'Farol de metal encendido'),
+    'lanterne-eteinte': ('Lanterne de métal éteinte', 'Unlit metal lantern', 'Farol de metal apagado'),
+    'carnet-de-cuir': ('Carnet relié de cuir', 'Leather-bound notebook', 'Cuaderno encuadernado en cuero'),
+    'feuille-de-bodhi': ('Feuille de bodhi dorée', 'Golden bodhi leaf', 'Hoja de bodhi dorada'),
 }
-FLAMME = ('<svg class="df-flamme" viewBox="0 0 32 40" aria-hidden="true" focusable="false"><defs><linearGradient id="df-gf" x1="0" y1="1" x2="0" y2="0">'
-          '<stop offset="0" stop-color="#E26A3A"/><stop offset=".55" stop-color="#F2A65A"/><stop offset="1" stop-color="#FCE3A8"/></linearGradient></defs>'
-          '<path class="df-f1" fill="url(#df-gf)" d="M16 2c1 7 10 11 10 22a10 10 0 0 1-20 0c0-5 3-8 5-10 0 4 2 6 4 6 3 0 4-3 3-7-1-4-3-6-2-11z"/>'
-          '<path class="df-f2" fill="#FFF1D0" d="M16 21c1 2.4 4.4 3.6 4.4 7.6a4.4 4.4 0 0 1-8.8 0c0-2 1-3.4 2.2-4.4 0 1.2.8 2.2 1.8 2.2s1.6-1.8.4-5.4z"/></svg>')
+DESSIN = {   # titres des dessins qui n'ont pas déjà un libellé dans les textes de l'outil
+    'fr': {'serie': 'Ta série en cours', 'jour_ok': 'Jour fait', 'jour_non': 'Jour pas encore fait', 'plante': 'Ta plante'},
+    'en': {'serie': 'Your current streak', 'jour_ok': 'Day done', 'jour_non': 'Day not done yet', 'plante': 'Your plant'},
+    'es': {'serie': 'Tu racha actual', 'jour_ok': 'Día hecho', 'jour_non': 'Día aún sin hacer', 'plante': 'Tu planta'},
+}
+
+
+def peint(c, nom, t1, t2, w, h, titre, cls='', dossier=IMG, carte=None):
+    """<img> d'un dessin peint (t1 en 1x, t2 en 2x), décoratif : alt et titre dans la langue de la page, aria-hidden.
+    carte = taille de l'image que la carte à partager (canvas) dessine (data-c)."""
+    b = dossier + nom
+    alt = ALT[nom][('fr', 'en', 'es').index(c.lang)] if c.lang in ('fr', 'en', 'es') else ALT[nom][1]
+    ss = f' srcset="{b}-{t1}.webp 1x, {b}-{t2}.webp 2x"' if t2 and t2 != t1 else ''
+    dc = f' data-c="{b}-{carte}.webp"' if carte else ''
+    return (f'<img{" class=" + chr(34) + cls + chr(34) if cls else ""} src="{b}-{t1}.webp"{ss} width="{w}" height="{h}" alt="{c.E(alt)}" '
+            f'title="{c.E(titre)}" loading="lazy" decoding="async" data-nosm aria-hidden="true"{dc}>')
+
+
+def flamme(c):
+    """Série en cours : flamme peinte sur son lotus (image de l'app) ; un second calque de la flamme danse doucement."""
+    t = DESSIN.get(c.lang, DESSIN['en'])['serie']
+    return ('<span class="df-fl" aria-hidden="true"><i class="df-fl-h"></i>'
+            + peint(c, 'flamme-sur-lotus', 48, 96, 44, 56, t, 'df-fl-b') + peint(c, 'flamme-vive', 48, 96, 44, 56, t, 'df-fl-v') + '</span>')
 
 CSS = """
-.df{position:relative;max-width:900px;margin:0 auto;isolation:isolate}
+.df{position:relative;max-width:900px;margin:0 auto;isolation:isolate;--df-app:#F3D9A4;--df-out:rgb(var(--acc-rgb));--df-hab:#9ad7b4}
 .df-aura{position:absolute;left:0;right:0;top:-30px;height:420px;z-index:-1;pointer-events:none;
  background:radial-gradient(56% 60% at 50% 0%,rgba(var(--acc-rgb),.16),rgba(var(--acc-rgb),0) 72%)}
 .df [hidden]{display:none!important}
-.df fieldset{border:0;margin:0;padding:0;min-width:0}
+.df fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}
 .df-v{animation:df-entre .45s ease both}
 @keyframes df-entre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .df input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
@@ -69,9 +119,9 @@ CSS = """
 .df-compo{text-align:center}
 .df-compo .ot-h{margin:6px 0 6px}
 .df-aide{margin:0 auto;max-width:54ch;font-size:15px;line-height:1.5;color:var(--dim)}
-.df-f{margin:24px 0 0}
+.df-f{margin:22px 0 0}
 .df-f legend{width:100%;margin:0 0 12px;text-align:center}
-.df-durees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:620px;margin:0 auto}
+.df-durees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:780px;margin:0 auto}
 .df-durees label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;padding:12px 8px;border-radius:22px;cursor:pointer;
  border:1px solid rgba(255,255,255,.13);background:radial-gradient(120% 90% at 50% 0%,rgba(var(--acc-rgb),.08),rgba(255,255,255,.02) 62%);transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .df-durees b{font:600 50px/1 'Cormorant Garamond',Georgia,serif;color:#fff7e8;font-variant-numeric:lining-nums}
@@ -82,9 +132,11 @@ CSS = """
 .df-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:820px;margin:0 auto}
 .df-themes label{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;height:100%;box-sizing:border-box;min-height:72px;padding:12px 14px;text-align:left;border-radius:18px;cursor:pointer;
  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
-.df-ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--accc);border:1px solid rgba(var(--acc-rgb),.45);
- background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.24),rgba(var(--acc-rgb),.03) 70%)}
-.df-ico svg{width:22px;height:22px}
+.df-ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,217,164,.32);
+ background:radial-gradient(circle at 50% 42%,rgba(255,226,170,.26),rgba(var(--acc-rgb),.1) 52%,rgba(16,14,32,.6) 74%);box-shadow:inset 0 1px 0 rgba(255,240,210,.12);transition:box-shadow .3s}
+.df-ico img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5));transition:transform .3s}
+.df-themes input:checked+label .df-ico{box-shadow:0 0 0 1px rgba(243,217,164,.75),0 0 22px -3px rgba(255,206,130,.8)}
+.df-themes input:checked+label .df-ico img,.df-themes label:hover .df-ico img{transform:scale(1.08)}
 .df-themes b{display:block;font:600 19px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .df-themes small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
 .df-mins{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -102,26 +154,45 @@ CSS = """
 /* le défi */
 .df-tete{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:6px 20px;align-items:center}
 .df-medaille{position:relative;display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;color:#fff2dc;
- background:radial-gradient(circle at 50% 30%,rgba(var(--acc-rgb),.55),rgba(var(--acc-rgb),.08) 72%);box-shadow:0 0 0 1px rgba(var(--acc-rgb),.55),0 0 40px -6px rgba(var(--acc-rgb),.7)}
-.df-medaille::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(243,217,164,.35)}
-.df-medaille svg{width:38px;height:38px}
+ background:radial-gradient(circle at 50% 36%,rgba(255,224,168,.34),rgba(var(--acc-rgb),.16) 46%,rgba(16,14,34,.94) 76%);
+ box-shadow:0 0 0 1px rgba(243,217,164,.6),0 0 0 4px rgba(243,217,164,.07),0 12px 30px -10px rgba(0,0,0,.75),0 0 44px -8px rgba(var(--acc-rgb),.8)}
+.df-medaille::before{content:"";position:absolute;inset:-16px;z-index:-1;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,206,130,.42),rgba(255,206,130,0) 64%);opacity:calc(.2 + var(--df-f,0) * .8);transition:opacity 1.2s}
+.df-medaille::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(243,217,164,.38)}
+.df-medaille>img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(0,0,0,.55))}
+.df-gagne .df-medaille::before{opacity:1;animation:df-aura 5s ease-in-out infinite}
+@keyframes df-aura{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+/* plante du défi 21 jours : rocher fixe, plante qui se balance et grandit (calques) */
+.df-pl{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.df-pl img{position:absolute;left:2%;bottom:-27%;width:96%;height:auto}
+.df-pla{position:absolute;inset:0;transform-origin:51% 78%;animation:df-pousse 6.5s ease-in-out infinite}
+.df-pla.df-grandit img{transform-origin:51.5% 59%;animation:df-grandit 1.6s cubic-bezier(.2,.7,.2,1) both}
+.df-pla.df-part{transition:opacity 1.2s;opacity:0}
+@keyframes df-pousse{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.1deg)}}
+@keyframes df-grandit{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:none}}
 .df-tete .ot-k{margin:0 0 4px}
 .df-tete .ot-r-h{margin:0 0 4px}
 .df-sous{margin:0;font-size:15px;color:var(--muted)}
 .df-serie{display:flex;flex-direction:column;align-items:center;min-width:86px;text-align:center}
-.df-flamme{width:34px;height:42px;overflow:visible;filter:drop-shadow(0 4px 14px rgba(242,140,70,.55))}
-.df-f1,.df-f2{transform-box:fill-box;transform-origin:50% 100%}
-.df-f1{animation:df-flamme 3.2s ease-in-out infinite}
-.df-f2{animation:df-flamme 2.6s ease-in-out infinite reverse;opacity:.9}
-@keyframes df-flamme{0%,100%{transform:scale(1,1) skewX(0)}35%{transform:scale(.97,1.05) skewX(-2deg)}70%{transform:scale(1.02,.97) skewX(2deg)}}
-.df-serie.zero .df-flamme{filter:grayscale(1);opacity:.35}
-.df-serie.zero .df-f1,.df-serie.zero .df-f2{animation:none}
+.df-fl{position:relative;display:block;width:44px;height:56px}
+.df-fl img{position:absolute;left:0;top:0;width:44px;height:56px}
+.df-fl-b{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));transition:filter 1s}
+.df-fl-v{mix-blend-mode:screen;transform-origin:50% 66%;opacity:.55;animation:df-vive 3.1s ease-in-out infinite;transition:opacity 1s}
+.df-fl-h{position:absolute;left:50%;top:40%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,176,90,.42),rgba(255,140,60,0) 64%);animation:df-halo 3.7s ease-in-out infinite;transition:opacity 1s}
+@keyframes df-vive{0%,100%{transform:scale(1,1) skewX(0);opacity:.45}24%{transform:scale(.97,1.06) skewX(-2deg);opacity:.72}52%{transform:scale(1.03,.96) skewX(1.6deg);opacity:.5}78%{transform:scale(.99,1.03) skewX(-1deg);opacity:.66}}
+@keyframes df-halo{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+.df-serie.zero .df-fl-b{filter:grayscale(.9) brightness(.55)}
+.df-serie.zero .df-fl-v,.df-serie.zero .df-fl-h{opacity:0;animation:none}
 .df-serie b{font:600 30px/1 'Cormorant Garamond',Georgia,serif;color:#fff7e8;margin-top:2px}
 .df-serie span{font-size:12px;line-height:1.3;color:var(--muted);max-width:11ch}
 .df-pop{animation:df-pop .6s ease}
 @keyframes df-pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 .df-prog{display:flex;align-items:center;gap:14px;margin:18px 0 0}
-.df-prog .ot-barre{flex:1}
+.df-prog .ot-barre{flex:1;height:6px;overflow:visible;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.55)}
+.df-prog .ot-barre i{position:relative;background:linear-gradient(90deg,#9a5a24,#e3a45a 45%,#f8d79a 85%,#fff3d2);box-shadow:0 0 10px rgba(255,190,110,.5)}
+.df-prog .ot-barre i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;
+ background:radial-gradient(circle,#fff 0,#ffe7b4 30%,rgba(255,196,120,0) 70%)}
 .df-prog span{flex:none;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .df-jour{position:relative;margin:20px 0 0;padding:20px 22px 22px;border-radius:24px;border:1px solid rgba(var(--acc-rgb),.35);
  background:linear-gradient(180deg,rgba(var(--acc-rgb),.1),rgba(255,255,255,.015) 60%);box-shadow:0 18px 50px -30px rgba(var(--acc-rgb),.7);transition:border-color .3s,box-shadow .3s}
@@ -134,41 +205,161 @@ CSS = """
 .df-jk{flex:1;margin:0;text-align:center;font:600 12px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
 .df-jk i{font-style:normal;color:var(--dim);letter-spacing:.06em}
 .df-jk i::before{content:"· "}
-.df-jt{margin:14px 0 8px;text-align:center;font:600 clamp(25px,3vw,31px)/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:balance}
+.df-et{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F3D9A4}
+.df-et img{flex:none;width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.df-jt{margin:8px 0 8px;text-align:center;font:600 clamp(25px,3vw,31px)/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:balance}
 .df-jc{margin:0 auto;max-width:56ch;text-align:center;font-size:17px;line-height:1.6;color:var(--ink)}
 .df-jx{margin:16px auto 0;max-width:560px}
 .df-jx .ot-med{grid-template-columns:1fr}
 .df-jx .df-lien{display:flex;justify-content:center}
+/* pourquoi ça marche, ce que tu entraînes */
+.df-ap{display:grid;gap:12px;max-width:560px;margin:18px auto 0}
+.df-pq{position:relative;margin:0;padding:14px 16px 15px 50px;border-radius:16px;text-align:left;border:1px solid rgba(243,217,164,.2);background:linear-gradient(180deg,rgba(243,217,164,.08),rgba(243,217,164,.02))}
+.df-pq>img{position:absolute;left:11px;top:10px;width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(255,196,110,.45))}
+.df-pq b{display:block;margin:0 0 3px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F3D9A4}
+.df-pqt{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink)}
+.df-aq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:0;font-size:13.5px;color:var(--muted)}
+.df-aq b{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;border:1px solid rgba(var(--acc-rgb),.55);background:rgba(var(--acc-rgb),.15);color:#fff7e8;font-size:14.5px;font-weight:600}
+.df-aq b::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff8e6,rgb(var(--acc-rgb)) 55%,rgba(var(--acc-rgb),.6));box-shadow:0 0 10px rgb(var(--acc-rgb))}
 .df-fin{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 0}
 .df-fait{min-width:220px}
 .df-fait[aria-pressed=true]{background:linear-gradient(180deg,#fff3d6,#F3D9A4);color:#1d1a33}
 .df-fin small{font-size:13px;color:var(--dim)}
+/* note du jour */
+.df-note{max-width:560px;margin:18px auto 0;text-align:left}
+.df-nl{display:block;margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.df-nl span{font-weight:400;color:var(--dim)}
+.df-nt{display:block;width:100%;box-sizing:border-box;min-height:66px;margin:0;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);
+ color:var(--ink);font:400 16px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;resize:vertical}
+.df-nt::placeholder{color:var(--dim);opacity:1}
+.df-nt:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
+.df-nm{display:flex;justify-content:space-between;gap:10px;min-height:18px;margin:6px 2px 0;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.df-ns{color:var(--gold)}
+.df-na{margin:2px 2px 0;font-size:12.5px;line-height:1.45;color:var(--dim)}
+/* pastilles de compétences */
+.df-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.df-chips li{padding:6px 12px;border-radius:99px;font-size:13.5px;line-height:1.3;border:1px solid rgba(var(--acc-rgb),.5);color:#fff7e8;
+ background:linear-gradient(180deg,rgba(255,232,190,.14),rgba(var(--acc-rgb),.12));box-shadow:inset 0 1px 0 rgba(255,240,210,.12)}
+.df-nw{white-space:nowrap}
+.df-chips li.off{border-style:dashed;border-color:rgba(255,255,255,.2);background:none;color:var(--dim)}
+.df-acq{margin:22px 0 0;padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.df-acq .ot-k{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0 0 10px}
+.df-acqn{font:600 13px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.df-acq0{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+/* bilans */
+.df-bilan{max-width:620px;margin:22px auto 0;padding:20px 20px 22px;border-radius:22px;text-align:left;border:1px solid rgba(243,217,164,.45);
+ background:radial-gradient(120% 80% at 50% 0%,rgba(243,217,164,.12),rgba(255,255,255,.02) 70%);box-shadow:0 20px 50px -30px rgba(243,217,164,.5)}
+.df-bilan.futur{padding:14px 18px;border-style:dashed;border-color:rgba(243,217,164,.3);background:none;box-shadow:none}
+.df-blk{margin:0;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F3D9A4}
+.df-blh{margin:6px 0 14px;font:600 26px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.df-blh:focus{outline:none}
+.df-blf{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.df-blt{margin:18px 0 8px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.df-bln ul{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.df-bln li{font-size:15px;line-height:1.5;color:var(--ink)}
+.df-bln li b{margin-right:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.df-bl0{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.df-blq{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:rgba(var(--acc-rgb),.1);border-left:3px solid rgb(var(--acc-rgb))}
+.df-blq .df-blt{margin:0 0 4px}
+.df-blq p+p{margin:0;font:italic 500 21px/1.35 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.df-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;text-align:center}
+.df-stats li{padding:10px 6px 12px;border-radius:14px;border:1px solid rgba(243,217,164,.16);
+ background:radial-gradient(90% 70% at 50% 0%,rgba(255,214,150,.12),rgba(255,255,255,.02) 70%)}
+.df-stats img{display:block;width:auto;height:34px;margin:0 auto 6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.df-stats li:first-child img{filter:drop-shadow(0 0 8px rgba(255,180,90,.55))}
+.df-bll{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;margin:16px 0 0}
+.df-bll .df-blf{margin:0 0 4px}
+.df-blr{display:flex;gap:9px;padding:7px 6px 0;background:linear-gradient(90deg,rgba(243,217,164,0),rgba(243,217,164,.55) 12%,rgba(243,217,164,.55) 88%,rgba(243,217,164,0)) 0 2px/100% 1px no-repeat}
+.df-blr img{display:block;width:auto;height:34px;transform-origin:50% 0;animation:df-balance 5s ease-in-out infinite}
+.df-blr img:nth-child(2n){animation-delay:-1.6s}.df-blr img:nth-child(3n){animation-delay:-3.1s}
+.df-blr .on{filter:drop-shadow(0 0 7px rgba(255,180,90,.7))}
+.df-blr .off{opacity:.8}
+@keyframes df-balance{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.df-stats b{display:block;font:600 30px/1 'Cormorant Garamond',Georgia,serif;color:#fff7e8;font-variant-numeric:lining-nums}
+.df-stats span{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.df-blg{margin:0 0 12px}
+.df-blg>p{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.df-blg img{flex:none;width:26px;height:26px;object-fit:contain}
+.df-blv{margin:18px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.df-suite{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.df-suite a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;min-height:44px;padding:12px 14px;border-radius:16px;text-decoration:none;
+ border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
+.df-suite a:hover{border-color:rgba(var(--acc-rgb),.6);background:rgba(var(--acc-rgb),.08)}
+.df-suite a:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
+.df-suite .df-sic{justify-self:center;width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.df-suite b{display:block;font:600 19px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.df-suite small{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.df-bla{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 0}
+/* grille */
 .df-gh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin:26px 0 10px}
 .df-gh .ot-k{margin:0}
 .df-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--dim)}
-.df-leg i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;vertical-align:1px}
-.df-leg .a{background:#F3D9A4}.df-leg .o{background:rgb(var(--acc-rgb))}
+.df-leg i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;vertical-align:0;--p:var(--df-app);
+ background:radial-gradient(circle at 34% 30%,#fffaf0,var(--p) 52%,rgba(0,0,0,.35) 100%);box-shadow:0 0 7px var(--p)}
+.df-leg .o{--p:var(--df-out)}.df-leg .h{--p:var(--df-hab)}
+.df-leg .b{width:14px;height:14px;margin-right:4px;vertical-align:-2px;border-radius:0;box-shadow:none;background:var(--df-etoile) center/contain no-repeat;filter:drop-shadow(0 0 3px rgba(190,220,255,.7))}
 .df-grille{--c:7;--cm:7;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:8px;list-style:none;margin:0 auto;padding:0;max-width:calc(var(--c) * 60px + (var(--c) - 1) * 8px)}
-@media (max-width:560px){.df-grille{grid-template-columns:repeat(var(--cm),minmax(0,1fr));gap:6px;max-width:none}
- .df-tete{grid-template-columns:50px minmax(0,1fr) auto;grid-template-areas:"med k serie" "med titre serie" "sous sous sous";gap:2px 12px}
+.df-grille .df-wk{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.df-grille .df-wk:first-child{margin-top:0}
+.df-wk img{flex:none;width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.df-wk b{font:600 11.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.df-wk i{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.df-wk.plein b,.df-wk.plein i{color:#fff7e8}
+@media (max-width:560px){.df-grille{grid-template-columns:repeat(var(--cm),minmax(0,1fr));gap:4px;max-width:none;margin:0 -8px}
+ .df-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .df-chips li{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;padding:6px 8px;font-size:13px}
+ .df-tete{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"med k serie" "med titre serie" "sous sous sous";gap:2px 12px}
  .df-tt{display:contents}.df-medaille{grid-area:med}.df-tete .df-k{grid-area:k;margin:0}.df .df-titre{grid-area:titre;margin:0}
  .df .df-sous{grid-area:sous;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.df-serie{grid-area:serie}
- .df .df-medaille{width:50px;height:50px}.df-medaille::after{inset:-5px}.df .df-medaille svg{width:24px;height:24px}
+ .df .df-medaille{width:56px;height:56px}.df-medaille::after{inset:-5px}
+ .df-fl,.df-fl img{width:36px;height:46px}.df-fl-h{width:56px;height:56px;margin:-28px 0 0 -28px}
+ .df-grille button{font-size:17px;border-radius:11px}.df-grille .k-a::before,.df-grille .k-o::before,.df-grille .k-h::before{top:4px;width:5px;height:5px;margin-left:-2.5px}
+ .df-bs{right:2px;top:2px;width:11px;height:11px}.df-grille .ok::after{right:4px;bottom:5px;width:6px;height:3px}
  .df .df-titre{font-size:24px;line-height:1.15}
  .df-sous{font-size:13.5px;line-height:1.45}
  .df .df-serie{min-width:52px}.df-serie b{font-size:26px}
- .df-jk i{display:block;margin-top:4px;text-transform:none;letter-spacing:.02em;font-size:13px}.df-jk i::before{content:none}}
+ .df-jk i{display:block;margin-top:4px;text-transform:none;letter-spacing:.02em;font-size:13px}.df-jk i::before{content:none}
+ .df-durees{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .df-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .df-bilan{padding:16px 14px 18px}.df-blh{font-size:23px}}
+.df{--df-case0:url(/assets/outils/defis/lanterne-papier-eteinte-128.webp);--df-case1:url(/assets/outils/defis/lanterne-papier-allumee-128.webp);
+ --df-etoile:url(/assets/outils/defis/etoile-de-cristal-32.webp)}
+@supports (background-image:image-set(url(a.webp) 1x)){.df{
+ --df-case0:image-set(url(/assets/outils/defis/lanterne-papier-eteinte-64.webp) 1x,url(/assets/outils/defis/lanterne-papier-eteinte-128.webp) 2x);
+ --df-case1:image-set(url(/assets/outils/defis/lanterne-papier-allumee-64.webp) 1x,url(/assets/outils/defis/lanterne-papier-allumee-128.webp) 2x);
+ --df-etoile:image-set(url(/assets/outils/defis/etoile-de-cristal-16.webp) 1x,url(/assets/outils/defis/etoile-de-cristal-32.webp) 2x)}}
 .df-grille button{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;min-height:44px;padding:0;border-radius:14px;cursor:pointer;
- border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);color:var(--dim);font:600 18px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;transition:background .25s,border-color .25s,transform .2s,color .25s}
-.df-grille button:hover{border-color:rgba(var(--acc-rgb),.6);color:#fff7e8}
-.df-grille .passe{color:var(--muted);border-style:dashed;border-color:rgba(255,255,255,.2)}
-.df-grille .auj{color:#fff7e8;border:2px solid #F3D9A4;box-shadow:0 0 18px -4px rgba(243,217,164,.6)}
-.df-grille .ok{color:#1d1a33;border-color:transparent;background:linear-gradient(160deg,#fff1d0,rgb(var(--acc-rgb)))}
-.df-grille .ok::after{content:"";position:absolute;right:5px;bottom:5px;width:9px;height:5px;border:solid #1d1a33;border-width:0 0 2px 2px;transform:rotate(-45deg)}
-.df-grille .sel{transform:translateY(-3px);box-shadow:0 6px 16px -6px rgba(0,0,0,.6),0 0 0 2px rgba(243,217,164,.45)}
-.df-grille .k-a::before,.df-grille .k-o::before{content:"";position:absolute;left:50%;top:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%}
-.df-grille .k-a::before{background:#F3D9A4}.df-grille .k-o::before{background:rgb(var(--acc-rgb))}
-.df-grille .ok.k-a::before,.df-grille .ok.k-o::before{background:#1d1a33;opacity:.5}
+ border:0;background:#1c1a31 var(--df-case0) center/cover no-repeat;color:#e6dac2;font:600 19px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;
+ box-shadow:0 5px 12px -7px rgba(0,0,0,.8);transition:transform .25s,box-shadow .4s,filter .25s}
+.df-grille button:hover{filter:brightness(1.14)}
+.df-cl,.df-cg{position:absolute;pointer-events:none;border-radius:inherit}
+.df-cl{inset:0;background:var(--df-case1) center/cover no-repeat;opacity:0;transition:opacity .7s}
+.df-cg{inset:-30%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.75),rgba(255,170,80,.25) 40%,rgba(255,150,60,0) 68%);opacity:0}
+.df-cn{position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.df-grille .passe{color:#b9ad98}.df-grille .passe .df-cn{opacity:.75}
+.df-grille .futur{filter:saturate(.85)}
+.df-grille .auj{color:#fff7e8}
+.df-grille .auj::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px #F3D9A4,0 0 18px -2px rgba(243,217,164,.75);animation:df-veille 2.8s ease-in-out infinite}
+@keyframes df-veille{0%,100%{opacity:.6}50%{opacity:1}}
+.df-grille .ok{color:#4a2810;box-shadow:0 0 18px -5px rgba(255,186,100,.8),0 5px 12px -7px rgba(0,0,0,.8)}
+.df-grille .ok .df-cn{text-shadow:0 0 6px rgba(255,248,225,.9)}
+.df-grille .ok .df-cl{opacity:1;animation:df-flamme 5.5s ease-in-out infinite}
+.df-grille li:nth-child(3n) .ok .df-cl{animation-delay:-1.8s}.df-grille li:nth-child(4n+1) .ok .df-cl{animation-delay:-3.4s}.df-grille li:nth-child(5n+2) .ok .df-cl{animation-duration:6.4s}
+@keyframes df-flamme{0%,100%{opacity:1}45%{opacity:.88}60%{opacity:.97}}
+.df-grille .ok::after{content:"";position:absolute;right:6px;bottom:7px;width:8px;height:4px;border:solid #6a3a14;border-width:0 0 2px 2px;transform:rotate(-45deg);opacity:.7}
+.df-grille .sel{transform:translateY(-3px);box-shadow:0 9px 18px -8px rgba(0,0,0,.8),0 0 0 2px rgba(243,217,164,.6)}
+.df-grille .ok.sel{box-shadow:0 0 22px -4px rgba(255,186,100,.9),0 9px 18px -8px rgba(0,0,0,.8),0 0 0 2px rgba(255,236,196,.8)}
+.df-grille .k-a::before,.df-grille .k-o::before,.df-grille .k-h::before{content:"";position:absolute;z-index:1;left:50%;top:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;--p:var(--df-app);
+ background:radial-gradient(circle at 34% 30%,#fffaf0,var(--p) 55%,rgba(0,0,0,.3));box-shadow:0 0 5px var(--p)}
+.df-grille .k-o::before{--p:var(--df-out)}.df-grille .k-h::before{--p:var(--df-hab)}
+.df-grille .ok.k-a::before,.df-grille .ok.k-o::before,.df-grille .ok.k-h::before{box-shadow:0 0 0 1px rgba(90,50,20,.35)}
+.df-bs{position:absolute;z-index:1;right:3px;top:3px;width:14px;height:14px;background:var(--df-etoile) center/contain no-repeat;filter:drop-shadow(0 0 3px rgba(190,220,255,.8))}
+.df-allume .df-cl{animation:df-allume 1.3s ease-out both}
+.df-allume .df-cg{animation:df-eclat 1.5s ease-out both}
+.df-eteint .df-cl{animation:df-eteint .8s ease-in both}
+@keyframes df-allume{0%{opacity:0}35%{opacity:.75}55%{opacity:.6}100%{opacity:1}}
+@keyframes df-eclat{0%{opacity:0;transform:scale(.5)}30%{opacity:.95}100%{opacity:0;transform:scale(1.25)}}
+@keyframes df-eteint{from{opacity:1}to{opacity:0}}
 .df-act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0 0}
 .df-bloc{margin:22px 0 0;padding:18px 20px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
 .df-bloc .ot-k{margin:0 0 6px}
@@ -176,16 +367,19 @@ CSS = """
 .df-rl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 0}
 .df-rl label{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted)}
 .df-stades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:16px 0 6px;padding:0;position:relative}
-.df-stades::before{content:"";position:absolute;left:12%;right:12%;top:40px;height:1px;background:linear-gradient(90deg,rgba(243,217,164,.5),rgba(var(--acc-rgb),.5));z-index:0}
+.df-stades::before{content:"";position:absolute;left:12%;right:12%;top:39px;height:3px;z-index:0;
+ background:radial-gradient(circle,rgba(243,217,164,.75) 0 1.2px,rgba(243,217,164,0) 1.8px) 0 0/9px 3px repeat-x;filter:drop-shadow(0 0 3px rgba(243,217,164,.5))}
 .df-stades li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;opacity:.42;filter:grayscale(.85);transition:opacity .5s,filter .5s}
 .df-stades li.ok{opacity:1;filter:none}
-.df-stades img{width:80px;height:80px;object-fit:contain;border-radius:50%;background:radial-gradient(circle,rgba(var(--acc-rgb),.22),rgba(20,18,40,.9) 70%);box-shadow:0 0 0 1px rgba(255,255,255,.1)}
-.df-stades li.ok img{box-shadow:0 0 0 1px rgba(243,217,164,.6),0 0 26px -6px rgba(243,217,164,.7)}
+.df-stades img{width:80px;height:80px;object-fit:contain;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,220,160,.2),rgba(var(--acc-rgb),.12) 46%,rgba(16,14,34,.95) 74%);
+ box-shadow:0 0 0 1px rgba(243,217,164,.25),0 0 0 4px rgba(243,217,164,.05)}
+.df-stades li.ok img{box-shadow:0 0 0 1px rgba(243,217,164,.7),0 0 0 4px rgba(243,217,164,.08),0 0 28px -6px rgba(255,206,130,.8)}
 .df-stades b{font:600 16px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .df-stades span{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
 .df-badges{margin:10px 0 0!important}
 .df .ot-r-app{margin-top:16px}
-.df-fini{margin:16px 0 0;padding:14px 16px;border-radius:16px;text-align:center;border:1px solid rgba(243,217,164,.45);background:rgba(243,217,164,.08);color:#fff7e8;font-size:15.5px}
+.df-fini{margin:16px 0 0;padding:14px 16px;border-radius:16px;text-align:center;border:1px solid rgba(243,217,164,.55);color:#fff7e8;font-size:15.5px;
+ background:radial-gradient(70% 120% at 50% 0%,rgba(255,214,150,.2),rgba(243,217,164,.05) 70%);box-shadow:0 14px 40px -24px rgba(255,200,120,.8)}
 @media(max-width:700px){
  .df-durees{gap:8px}
  .df-durees label{min-height:96px;border-radius:18px}
@@ -194,9 +388,8 @@ CSS = """
  .df-themes label{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:12px 8px}
  .df-themes small{display:none}
  .df-mins label{min-width:0;flex:1 1 0;padding:10px 6px}
- .df-tete{grid-template-columns:62px minmax(0,1fr) auto;gap:4px 12px}
- .df-medaille{width:62px;height:62px}
- .df-medaille svg{width:28px;height:28px}
+ .df-tete{grid-template-columns:66px minmax(0,1fr) auto;gap:4px 12px}
+ .df-medaille{width:66px;height:66px}
  .df-serie{min-width:58px}
  .df-jour{padding:16px 14px 18px}
  .df-jc{font-size:16px}
@@ -205,14 +398,11 @@ CSS = """
  .df-stades b{font-size:14.5px}
  .df-go .ot-btn{width:100%}
 }
-@media(prefers-reduced-motion:reduce){.df-v,.df-pop{animation:none}.df-f1,.df-f2{animation:none}.df label:hover{transform:none}}
-.df-fixe .df-f1,.df-fixe .df-f2,.df-fixe .df-v,.df-fixe .df-pop{animation:none}
+@media(prefers-reduced-motion:reduce){.df-v,.df-pop{animation:none}.df label:hover{transform:none}}
+.df-fixe .df-v,.df-fixe .df-pop,.df-fixe .df-fl-v,.df-fixe .df-fl-h,.df-fixe .df-pla,.df-fixe .df-pla img,.df-fixe .df-cl,.df-fixe .df-cg,.df-fixe .df-blr img,
+.df-fixe .auj::after,.df-fixe .df-medaille::before{animation:none!important}
+.df-fixe .df-cl{transition:none}
 """
-
-
-def icone(k, cls=''):
-    return (f'<svg{" class=" + chr(34) + cls + chr(34) if cls else ""} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONES[k]}</svg>')
 
 
 def outils(c):
@@ -232,15 +422,51 @@ ALT_DRAGON = {
     'es': {'egg': 'Huevo del dragón de MeditaDream', 'hatchling': 'Dragón bebé de MeditaDream',
            'young': 'Dragón joven de MeditaDream', 'explorer': 'Dragón explorador de MeditaDream'}}
 
+# Libellés envoyés au script (MDO.t) : ceux qui manquent dans les textes sont simplement ignorés
+LIBELLES = ('titre_defi', 'sous', 'jour_x', 'jour_k', 'k_pratique', 'k_outil', 'k_app', 'k_habitude', 'app_t', 'app_c',
+            'c_fait', 'c_defait', 'avenir', 'pc', 'serie_0', 'serie_1', 'serie_n', 'etat_ok', 'etat_auj', 'etat_passe', 'etat_futur',
+            'cell', 'cell_bilan', 'partage_txt', 'partage_fin', 'carte_k', 'carte_k_ok', 'carte_serie', 'carte_faits', 'carte_nom',
+            'carte_m', 'carte_acq', 'carte_plus', 'ics_nom', 'ics_titre', 'ics_ok', 'changer', 'changer_ok', 'fini', 'dragon_p',
+            'dire_cree', 'dire_fait', 'dire_bilan', 'dire_final', 'ouvrir_outil', 'min_jour', 'commence', 'termine',
+            'etape_k', 'semaine', 'pq_t', 'note_ok', 'note_jour', 'acq_1', 'acq_n', 'bilan_k', 'bilan_h', 'bilan_jours',
+            'bilan_notes', 'bilan_sans_note', 'bilan_q', 'bilan_futur', 'bilan_rattraper', 'final_k', 'final_h', 'final_futur',
+            'final_faits', 'final_record', 'final_notes', 'final_acq', 'final_toutes', 'final_notes_t', 'final_honnete',
+            'suite_t', 'carte_ok', 'ics_pq')
 
-def widget(c):
-    o, E = c.o, c.E
-    durees = ''.join(
-        f'<input type="radio" name="df-n" id="df-n{n}" value="{n}"{" checked" if n == 30 else ""}><label for="df-n{n}">'
-        f'<b>{n}</b><span>{E(o["jours"])}</span><small>{E(o["durees"][str(n)])}</small></label>' for n in DUREES)
+
+def suite(c, o, cles):
+    """« Et maintenant ? » du bilan final : autres outils (défi, programme) puis l'app ; [{t, d, h, ico, app}]."""
+    out = []
+    for k in cles:
+        if k == 'app':
+            ico = (f'<img class="df-sic" src="{IMG}dragon-hatchling.webp" width="40" height="40" alt="{c.E(ALT_DRAGON[c.lang]["hatchling"])}" '
+                   f'title="{c.E(o["suite_app_t"])}" loading="lazy" decoding="async" data-nosm>')
+            out.append({'t': o['suite_app_t'], 'd': o['suite_app_d'], 'h': '/app/', 'ico': ico, 'app': f'{c.cle}-final'})
+            continue
+        h = c.chemin(k)
+        if h: out.append({'t': o[f'suite_{k}_t'], 'd': o[f'suite_{k}_d'], 'h': h, 'ico': c.icone(k, 'df-sic', 40, c.lang)})
+    return out
+
+
+CFG = {'durees': DUREES, 'defaut': 30, 'cle': 'defis', 'suite': ['defi21', 'programme', 'app']}
+
+
+def rendu(c, o, cfg):
+    """L'outil complet (composer, défi en cours, carte du jour enrichie, bilans, grille, compétences, rappels, dragon).
+    o = libellés et banque (déjà typographiés) ; cfg = {durees, defaut, cle, fixe, semaines, plante, suite}."""
+    E = c.E
+    fixe = cfg.get('fixe')
+    if fixe:   # défi à durée imposée (21 jours) : le chemin des trois semaines remplace le choix de la durée
+        choix_n = (f'<div class="df-f"><p class="ot-k">{E(o["chemin_t"])}</p><ol class="df-chemin">' + ''.join(
+            f'<li><span class="df-ci">{peint(c, ETAPE_IMG[i], 112, 112, 58, 58, o["etapes"][i])}</span><span><b>{E(o["etape_k"].replace("{n}", str(i + 1)).replace("{nom}", o["etapes"][i]))}</b>'
+            f'<small>{E(t)}</small></span></li>' for i, t in enumerate(o['chemin'][:3])) + '</ol></div>')
+    else:
+        choix_n = (f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_duree"])}</legend><div class="df-durees">' + ''.join(
+            f'<input type="radio" name="df-n" id="df-n{n}" value="{n}"{" checked" if n == cfg.get("defaut") else ""}><label for="df-n{n}">'
+            f'<b>{n}</b><span>{E(o["jours"])}</span><small>{E(o["durees"][str(n)])}</small></label>' for n in cfg['durees']) + '</div></fieldset>')
     themes = ''.join(
         f'<input type="radio" name="df-th" id="df-t-{k}" value="{k}"{" checked" if k == "calme" else ""}><label for="df-t-{k}">'
-        f'<i class="df-ico">{icone(k)}</i><span><b>{E(o["banque"]["themes"][k]["nom"])}</b><small>{E(o["banque"]["themes"][k]["aide"])}</small></span></label>'
+        f'<i class="df-ico">{peint(c, THEME_IMG[k], 48, 96, 42, 42, o["banque"]["themes"][k]["nom"])}</i><span><b>{E(o["banque"]["themes"][k]["nom"])}</b><small>{E(o["banque"]["themes"][k]["aide"])}</small></span></label>'
         for k in THEMES)
     mins = ''.join(
         f'<input type="radio" name="df-m" id="df-m{m}" value="{m}"{" checked" if m == 5 else ""}><label for="df-m{m}"><b>{m}</b><span>{E(o["min"])}</span></label>'
@@ -253,11 +479,31 @@ def widget(c):
     stades = ''.join(
         f'<li data-min="{mn}"><img src="/assets/outils/defis/dragon-{k}.webp" alt="{E(ALT_DRAGON[c.lang][k])}" title="{E(o["stades"][k])}" width="{w}" height="200" loading="lazy" decoding="async">'
         f'<b>{E(o["stades"][k])}</b><span>{mn} {E(o["min"])}</span></li>' for k, mn, w in STADES)
+    leg = f'<span><i class="a"></i>{E(o["leg_app"])}</span><span><i class="o"></i>{E(o["leg_outil"])}</span>'
+    if fixe and o.get('leg_habitude'): leg += f'<span><i class="h"></i>{E(o["leg_habitude"])}</span>'
+    leg += f'<span><i class="b"></i>{E(o["leg_bilan"])}</span>'
+    suite_h = ''.join(
+        f'<li><a href="{E(s["h"])}"' + (f' data-ot-app="{E(s["app"])}"' if s.get('app') else '') + f'>{s["ico"]}<span><b>{E(s["t"])}</b>'
+        f'<small>{E(s["d"])}</small></span></a></li>' for s in suite(c, o, cfg.get('suite', [])))
+    dz = DESSIN.get(c.lang, DESSIN['en'])
+    noms_p = list(o['etapes'][:3]) + [(o.get('plantes') or [''] * 4)[3] or o['etapes'][2]]
+    modeles = (seances + ''.join(f'<template data-i="{k}">{peint(c, THEME_IMG[k], 96, 128, 64, 64, o["banque"]["themes"][k]["nom"], "df-mi", carte=128)}</template>' for k in THEMES)
+               + ''.join(f'<template data-p="{i}">{peint(c, ETAPE_IMG[i], 24, 48, 26, 26, noms_p[i], carte=112)}</template>' for i in range(4))
+               + (f'<template data-roc>{peint(c, "rocher-moussu", 88, 176, 80, 99, dz["plante"], "df-roc", IMG21, 176)}</template>'
+                  + ''.join(f'<template data-pl="{i}">{peint(c, PLANTE_IMG[i], 88, 176, 80, 99, (o.get("plantes") or noms_p)[i], "", IMG21, 176)}</template>' for i in range(4))
+                  if cfg.get('plante') else '')
+               + f'<template data-g="on">{peint(c, "lanterne-allumee", 40, 80, 17, 34, dz["jour_ok"], "on")}</template>'
+               + f'<template data-g="off">{peint(c, "lanterne-eteinte", 40, 80, 17, 34, dz["jour_non"], "off")}</template>'
+               + f'<template data-g="faits">{peint(c, "lanterne-allumee", 40, 80, 17, 34, o["final_faits"])}</template>'
+               + f'<template data-g="record">{peint(c, "flamme-sur-lotus", 48, 96, 27, 34, o["final_record"], carte=96)}</template>'
+               + f'<template data-g="notes">{peint(c, "carnet-de-cuir", 32, 64, 34, 34, o["final_notes"])}</template>'
+               + f'<template data-g="acq">{peint(c, "feuille-de-bodhi", 32, 64, 34, 34, o["final_acq"])}</template>'
+               + f'<template class="df-suite-tpl"><ul class="df-suite">{suite_h}</ul></template>')
     return (
-        '<div class="df" data-v="compo"><div class="df-aura" aria-hidden="true"></div>'
+        f'<div class="df" data-v="compo"{" data-mode=" + chr(34) + str(fixe) + chr(34) if fixe else ""}><div class="df-aura" aria-hidden="true"></div>'
         # 1. composer son défi
         f'<form class="df-compo df-v" novalidate><p class="ot-h">{E(o["titre_compo"])}</p><p class="df-aide">{E(o["aide_compo"])}</p>'
-        f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_duree"])}</legend><div class="df-durees">{durees}</div></fieldset>'
+        + choix_n +
         f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_theme"])}</legend><div class="df-themes">{themes}</div></fieldset>'
         f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_min"])}</legend><div class="df-mins">{mins}</div></fieldset>'
         f'<div class="df-go"><label class="df-date"><span>{E(o["debut_l"])}</span><input type="date" class="df-debut" required></label>'
@@ -265,16 +511,24 @@ def widget(c):
         f'<button type="button" class="df-reprendre" hidden>{E(o["reprendre"])}</button></form>'
         # 2. le défi en cours
         f'<section class="df-defi" hidden aria-label="{E(o["defi_aria"])}">'
-        f'<div class="df-tete"><div class="df-medaille"></div><div class="df-tt"><p class="ot-k df-k"></p><h2 class="ot-r-h df-titre"></h2><p class="df-sous"></p></div>'
-        f'<div class="df-serie zero">{FLAMME}<b class="df-sn">0</b><span class="df-sl"></span></div></div>'
+        f'<div class="df-tete"><div class="df-medaille" aria-hidden="true"></div><div class="df-tt"><p class="ot-k df-k"></p><h2 class="ot-r-h df-titre"></h2><p class="df-sous"></p></div>'
+        f'<div class="df-serie zero">{flamme(c)}<b class="df-sn">0</b><span class="df-sl"></span></div></div>'
         '<div class="df-prog"><div class="ot-barre" aria-hidden="true"><i></i></div><span class="df-pc"></span></div>'
         f'<article class="df-jour"><div class="df-jh"><button type="button" class="df-nav df-prec" aria-label="{E(o["prec"])}">‹</button>'
         f'<p class="df-jk"></p><button type="button" class="df-nav df-suiv" aria-label="{E(o["suiv"])}">›</button></div>'
-        '<h3 class="df-jt"></h3><p class="df-jc"></p><div class="df-jx"></div>'
+        '<p class="df-et"></p><h3 class="df-jt"></h3><p class="df-jc"></p><div class="df-jx"></div>'
+        f'<div class="df-ap"><div class="df-pq">{peint(c, "lampe-a-huile", 28, 56, 30, 30, o["pq_t"])}<b>{E(o["pq_t"])}</b><p class="df-pqt"></p></div>'
+        f'<p class="df-aq"><span>{E(o["aq_t"])}</span><b class="df-aqt"></b></p></div>'
         f'<div class="df-fin"><button type="button" class="ot-btn df-fait" aria-pressed="false">{E(o["c_fait"])}</button><small class="df-fs"></small></div>'
+        f'<div class="df-note"><label class="df-nl" for="df-nt">{E(o["note_l"])} <span>({E(o["note_f"])})</span></label>'
+        f'<textarea id="df-nt" class="df-nt" rows="2" maxlength="140" placeholder="{E(o["note_ph"])}" aria-describedby="df-na"></textarea>'
+        '<p class="df-nm"><span class="df-ns" role="status"></span><span class="df-nn" aria-hidden="true">0/140</span></p>'
+        f'<p class="df-na" id="df-na">{E(o["note_aide"])}</p></div>'
+        '<section class="df-bilan" aria-labelledby="df-blh" hidden></section>'
         '<p class="df-fini" hidden></p></article>'
-        f'<div class="df-gh"><p class="ot-k">{E(o["grille_t"])}</p><span class="df-leg"><span><i class="a"></i>{E(o["leg_app"])}</span>'
-        f'<span><i class="o"></i>{E(o["leg_outil"])}</span></span></div><ol class="df-grille"></ol>'
+        f'<div class="df-gh"><p class="ot-k">{E(o["grille_t"])}</p><span class="df-leg">{leg}</span></div><ol class="df-grille"></ol>'
+        f'<div class="df-acq"><p class="ot-k"><span>{E(o["acq_t"])}</span><span class="df-acqn"></span></p><ul class="df-chips df-acql"></ul>'
+        f'<p class="df-acq0">{E(o["acq_0"])}</p></div>'
         f'<div class="df-act"><button type="button" class="ot-btn2 df-partage">{E(o["partager"])}</button>'
         f'<button type="button" class="ot-btn2 df-carte">{E(o["carte_b"])}</button>'
         f'<button type="button" class="ot-btn2 df-changer">{E(o["changer"])}</button></div>'
@@ -284,11 +538,11 @@ def widget(c):
         f'<div class="df-bloc df-dragon"><p class="ot-k">{E(o["dragon_t"])}</p><p class="df-dp"></p><ol class="df-stades">{stades}</ol>'
         f'<p class="df-badges">{E(o["badges_p"])}</p>' + c.bloc_app(o['app_fin'], 'resultat') + '</div></section>'
         '<span class="ot-sr df-dire" role="status" aria-live="polite"></span>'
-        f'<div hidden>{seances}{"".join(f"<template data-i={chr(34)}{k}{chr(34)}>{icone(k)}</template>" for k in THEMES)}</div></div>')
+        f'<div hidden>{modeles}</div></div>')
 
 
-def donnees(c):
-    o = c.o
+def config(c, o, cfg):
+    """Réglages et banque envoyés au script (MDO.D.defis) et libellés (MDO.t)."""
     S = {}
     for k in THEMES:
         S[k] = []
@@ -298,15 +552,23 @@ def donnees(c):
                 try: mn = int(str(x['min']).split()[0])
                 except ValueError: mn = 10
                 S[k].append({'id': m, 'min': mn})
+    fixe = cfg.get('fixe') or 0
     return {
-        'defis': {'durees': DUREES, 'minutes': MINUTES, 'themes': THEMES, 'outilsTheme': OUTILS_THEME, 'seances': S,
-                  'outils': outils(c), 'stades': [[k, mn] for k, mn, _ in STADES], 'banque': o['banque']},
-        't': {k: o[k] for k in ('titre_defi', 'sous', 'jour_x', 'jour_k', 'k_pratique', 'k_outil', 'k_app', 'app_t', 'app_c',
-                                'c_fait', 'c_defait', 'avenir', 'pc', 'serie_0', 'serie_1', 'serie_n', 'etat_ok', 'etat_auj',
-                                'etat_passe', 'etat_futur', 'cell', 'partage_txt', 'carte_k', 'carte_serie', 'carte_faits', 'carte_nom',
-                                'ics_nom', 'ics_titre', 'ics_ok', 'changer', 'changer_ok', 'fini', 'dragon_p', 'dire_cree', 'dire_fait',
-                                'ouvrir_outil', 'min_jour', 'commence', 'termine', 'carte_m')},
+        'defis': {'durees': cfg['durees'], 'minutes': MINUTES, 'themes': THEMES, 'outilsTheme': OUTILS_THEME, 'seances': S,
+                  'outils': outils(c), 'stades': [[k, mn] for k, mn, _ in STADES], 'banque': o['banque'],
+                  'cle': cfg['cle'], 'nFixe': fixe, 'semaines': bool(cfg.get('semaines')), 'plante': bool(cfg.get('plante')),
+                  'modele': cfg.get('modele'), 'habitudes': o.get('habitudes') if fixe else None,
+                  'etapes': o['etapes'], 'questions': o['questions'], 'plantes': o.get('plantes'), 'plantesDire': o.get('plantes_dire')},
+        't': {k: o[k] for k in LIBELLES if k in o},
     }
+
+
+def widget(c):
+    return rendu(c, c.o, CFG)
+
+
+def donnees(c):
+    return config(c, c.o, CFG)
 
 
 def ld(c):

@@ -5,10 +5,15 @@ rétention et se vide à l'expiration. Autour, un anneau montre tout le cycle (i
 point qui avance. Rythmes prêts (4-4, 4-6, 5-5, 4-7-8, carré) ou rythme libre ; consignes à voix haute (voix de l'app,
 assets/outils/voix/<langue>/), note douce ou silence ; 1, 3, 5, 10 min ou sans fin ; 4 thèmes ; plein écran ; écran allumé.
 Complète l'exercice guidé de cohérence cardiaque (/fr/exercice-de-respiration-coherence-cardiaque.html) : ici, une immersion
-visuelle libre. Script : assets/outils/sphere.js. Textes : _tools/outils/sphere_<langue>.json (clé « outil »).
-Réglages gardés dans ce navigateur (mdo_sphere) ; un lien « #46 » du texte de la page règle le rythme 4-6."""
+visuelle libre. Script : assets/outils/sphere/bulle-de-verre.js (avant le 11-12 : assets/outils/sphere.js). Textes : _tools/outils/sphere_<langue>.json (clé « outil »).
+Réglages gardés dans ce navigateur (mdo_sphere) ; un lien « #46 » du texte de la page règle le rythme 4-6.
 
-JS = ['commun', 'sphere']
+11-12-2026 (« plus réaliste, joli, artistique ») : la sphère devient une bulle de verre (assets/outils/sphere/bulle-de-verre.js,
+qui remplace assets/outils/sphere.js : même comportement, seul le dessin change) ; les rythmes et le guide sonore ont les
+petites illustrations de l'app (assets/outils/sphere/<nom>-<taille>.webp, 1x et 2x, reprises de ~/MindExplorerOffline/assets/
+icones) ; les pastilles de couleur sont des billes de verre ; le bouton plein écran a des coins dorés."""
+
+JS = ['commun', 'sphere/bulle-de-verre']                 # 11-12 : bulle de verre (remplace assets/outils/sphere.js, même comportement)
 # rythmes prêts : clé → secondes [inspire, retiens, expire, pause] ; la clé « code » sert aux liens du texte (#46…)
 RYTHMES = [('detente', [4, 0, 4, 0]), ('apaisement', [4, 0, 6, 0]), ('equilibre', [5, 0, 5, 0]),
            ('sommeil', [4, 7, 8, 0]), ('carre', [4, 4, 4, 4])]
@@ -17,14 +22,33 @@ BORNES = [(2, 10), (0, 10), (2, 12), (0, 10)]            # secondes permises pou
 TEMPS = ['inspire', 'retiens', 'expire', 'pause']
 DUREES = [1, 3, 5, 10, 0]                                # minutes ; 0 = sans fin
 GUIDES = ['voix', 'note', 'aucun']
-# thèmes : clair, milieu, profond, halo (r, g, b) — le même dessin, quatre lumières
+# thèmes : clair, milieu, profond, halo, éclat (r, g, b) — le même dessin, quatre lumières ; l'éclat (lumière chaude des
+# reflets, de la comète et de quelques poussières) relie chaque thème à l'or du site
 THEMES = {
-    'ocean': [[225, 250, 255], [110, 210, 232], [38, 104, 186], [90, 200, 235]],
-    'aurore': [[255, 238, 224], [255, 170, 152], [208, 92, 148], [255, 150, 128]],
-    'or': [[255, 247, 226], [243, 217, 164], [184, 147, 79], [232, 192, 112]],
-    'nuit': [[232, 228, 255], [152, 138, 255], [68, 50, 160], [128, 108, 255]],
+    'ocean': [[225, 250, 255], [110, 210, 232], [38, 104, 186], [90, 200, 235], [255, 236, 196]],
+    'aurore': [[255, 238, 224], [255, 170, 152], [208, 92, 148], [255, 150, 128], [255, 222, 168]],
+    'or': [[255, 247, 226], [243, 217, 164], [184, 147, 79], [232, 192, 112], [255, 240, 205]],
+    'nuit': [[232, 228, 255], [152, 138, 255], [68, 50, 160], [128, 108, 255], [246, 224, 176]],
 }
 DEFAUT = {'rythme': 'apaisement', 'duree': 3, 'guide': 'voix', 'theme': 'ocean'}
+# petites illustrations de l'app : clé du rythme ou du guide → (fichier, taille 1x, texte alternatif par langue)
+ICONES = {
+    'detente': ('galets-empiles', 30, {'fr': 'Galets empilés entre des feuilles', 'en': 'Pebbles stacked among green leaves',
+                                       'es': 'Guijarros apilados entre hojas verdes'}),
+    'apaisement': ('nenuphar-blanc', 30, {'fr': 'Nénuphar blanc ouvert sur sa feuille', 'en': 'White water lily open on its pad',
+                                          'es': 'Nenúfar blanco abierto sobre su hoja'}),
+    'equilibre': ('yin-yang', 30, {'fr': 'Yin et yang peints à l’encre', 'en': 'Yin and yang painted in ink', 'es': 'Yin y yang pintados con tinta'}),
+    'sommeil': ('croissant-de-lune', 30, {'fr': 'Croissant de lune en argent ciselé', 'en': 'Carved silver crescent moon',
+                                          'es': 'Luna creciente de plata cincelada'}),
+    'carre': ('coffret-en-bois', 30, {'fr': 'Coffret carré en bois sculpté', 'en': 'Carved square wooden box', 'es': 'Cofre cuadrado de madera tallada'}),
+    'libre': ('colombe-blanche', 30, {'fr': 'Colombe blanche qui prend son envol', 'en': 'White dove taking flight', 'es': 'Paloma blanca alzando el vuelo'}),
+    'voix': ('souffle-expire', 26, {'fr': 'Homme qui expire lentement, les yeux fermés', 'en': 'Man breathing out slowly with eyes closed',
+                                    'es': 'Hombre que exhala despacio con los ojos cerrados'}),
+    'note': ('bol-chantant', 26, {'fr': 'Bol chantant en laiton sur son coussin', 'en': 'Brass singing bowl on its cushion',
+                                  'es': 'Cuenco tibetano de latón sobre su cojín'}),
+    'aucun': ('plume-sur-galet', 26, {'fr': 'Plume blanche posée sur un galet', 'en': 'White feather resting on a pebble',
+                                      'es': 'Pluma blanca sobre un guijarro'}),
+}
 # séances de l'app proposées à la fin, selon l'intention du rythme
 INTENTION = {'detente': 'calme', 'equilibre': 'calme', 'carre': 'calme', 'libre': 'calme', 'apaisement': 'apaise', 'sommeil': 'sommeil'}
 SEANCES = {'calme': ['corps04', 'appren02', '4minut05'], 'apaise': ['corps07', '4minut04', 'corps01'],
@@ -42,9 +66,11 @@ CSS = """
 .sp-compte{font:500 clamp(38px,4.4vw,50px)/1 'Cormorant Garamond',Georgia,serif;color:#fff1d6;font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(8,8,24,.5);min-height:1em}
 .sp-compte:empty{display:none}
 .sp-pe{position:absolute;right:2%;bottom:2%;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;cursor:pointer;
- border:1px solid rgba(255,255,255,.22);background:rgba(12,11,26,.55);color:#fff7e8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .15s,background .15s}
-.sp-pe:hover{border-color:var(--gold);background:rgba(212,175,106,.16)}
-.sp-pe svg{width:19px;height:19px}.sp-pe .q{display:none}
+ border:1px solid rgba(226,194,133,.42);color:#fff7e8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s;
+ background:radial-gradient(circle at 50% 22%,rgba(255,236,190,.16),rgba(255,236,190,0) 58%),radial-gradient(circle,rgba(24,21,44,.82),rgba(10,9,22,.86) 74%);
+ box-shadow:inset 0 1px 0 rgba(255,240,210,.18),inset 0 -2px 6px rgba(0,0,0,.45),0 6px 16px -8px rgba(0,0,0,.85)}
+.sp-pe:hover{border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,240,210,.22),inset 0 -2px 6px rgba(0,0,0,.45),0 0 18px -4px rgba(226,194,133,.6)}
+.sp-pe svg{width:22px;height:22px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}.sp-pe .q{display:none}
 .sp.sp-fs .sp-pe .o{display:none}.sp.sp-fs .sp-pe .q{display:block}
 .sp-info{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:0;min-height:20px;font:14px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
 .sp-info b{font-weight:600;color:#fff7e8}
@@ -56,7 +82,7 @@ CSS = """
 .sp-r fieldset[disabled]{opacity:.45}
 .sp-rythmes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sp-rythmes input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.sp-rythmes label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:7px 4px;text-align:center;cursor:pointer;
+.sp-rythmes label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:8px 4px 7px;text-align:center;cursor:pointer;
  border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.03);color:var(--muted);font:500 14px/1.15 'Avenir Next','Segoe UI',system-ui,sans-serif;
  transition:border-color .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
 .sp-rythmes label small{font-size:12px;letter-spacing:.05em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -64,20 +90,39 @@ CSS = """
 .sp-rythmes input:checked+label{border-color:rgb(var(--acc-rgb));background:rgba(var(--acc-rgb),.14);color:#fff7e8}
 .sp-rythmes input:checked+label small{color:rgb(var(--acc-rgb))}
 .sp-rythmes input:focus-visible+label{outline:2px solid #F3D9A4;outline-offset:2px}
+.sp-ic{display:block;flex:none;width:30px;height:30px;margin:0 0 2px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));transition:transform .35s cubic-bezier(.3,.7,.3,1),filter .35s}
+.sp-rythmes label:hover .sp-ic,.sp-rythmes input:checked+label .sp-ic{transform:translateY(-1px) scale(1.07);filter:drop-shadow(0 3px 4px rgba(0,0,0,.6)) drop-shadow(0 0 7px rgba(var(--acc-rgb),.45))}
+.sp-f-guide .ot-seg label{padding-left:7px}
+.sp-f-guide .sp-ic{width:26px;height:26px;margin:0}
+.sp-f-guide input:checked+label .sp-ic{filter:drop-shadow(0 3px 4px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(243,217,164,.5))}
 .sp-libre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
 .sp-pas{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 3px 3px 12px;border:1px solid rgba(255,255,255,.14);border-radius:99px;min-width:0}
 .sp-pas span{font:500 13.5px/1.2 'Avenir Next',sans-serif;color:var(--muted);min-width:0}
 .sp-pas div{display:flex;align-items:center;flex:none}
-.sp-pas button{width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:19px;line-height:1;cursor:pointer}
-.sp-pas button:hover{background:rgba(var(--acc-rgb),.16);color:#fff7e8}
-.sp-pas button[disabled]{opacity:.3;cursor:default;background:none}
+.sp-pas button{width:40px;height:40px;border:1px solid rgba(226,194,133,.3);border-radius:50%;color:#F3D9A4;font-size:19px;line-height:1;cursor:pointer;
+ background:radial-gradient(circle at 50% 18%,rgba(255,236,190,.14),rgba(255,236,190,0) 58%),radial-gradient(circle,rgba(30,26,56,.85),rgba(12,11,26,.9) 76%);
+ box-shadow:inset 0 1px 0 rgba(255,240,210,.14),inset 0 -2px 5px rgba(0,0,0,.4);text-shadow:0 0 8px rgba(243,217,164,.45);transition:border-color .2s,box-shadow .2s}
+.sp-pas button:hover{border-color:var(--gold);color:#fff7e8;box-shadow:inset 0 1px 0 rgba(255,240,210,.18),inset 0 -2px 5px rgba(0,0,0,.4),0 0 14px -4px rgba(226,194,133,.55)}
+.sp-pas button[disabled]{opacity:.3;cursor:default;box-shadow:none}
 .sp-pas output{min-width:34px;text-align:center;font:600 14.5px/1 'Avenir Next',sans-serif;color:#fff7e8;font-variant-numeric:tabular-nums}
 .sp-themes label{padding-left:8px}
-.sp-pt{width:22px;height:22px;border-radius:50%;flex:none;background:radial-gradient(circle at 38% 34%,rgb(var(--a)),rgb(var(--b)) 52%,rgb(var(--c)));box-shadow:0 0 10px -1px rgb(var(--b))}
+.sp-pt{position:relative;width:24px;height:24px;border-radius:50%;flex:none;
+ background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 9%,rgba(255,255,255,0) 21%),
+ radial-gradient(70% 42% at 62% 88%,rgba(var(--a),.95),rgba(var(--a),0) 70%),
+ radial-gradient(circle at 42% 38%,rgb(var(--b)),rgb(var(--c)) 62%,rgb(var(--c)) 78%,rgba(var(--b),.95) 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -3px 5px rgba(0,0,0,.28),0 0 12px -2px rgb(var(--b)),0 3px 5px -1px rgba(0,0,0,.6)}
+.sp-pt::after{content:"";position:absolute;left:24%;right:24%;bottom:-5px;height:4px;border-radius:50%;background:rgba(var(--b),.45);filter:blur(2px)}
+.sp-themes input:checked+label .sp-pt{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 -3px 5px rgba(0,0,0,.25),0 0 16px 0 rgb(var(--b)),0 3px 5px -1px rgba(0,0,0,.6)}
 .sp-fin{grid-column:2;grid-row:1;text-align:center;padding:4px 0 0;min-width:0;outline:none}
 .sp-fin .ot-h{font-size:clamp(27px,3.2vw,34px)}
 .sp-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px;padding:0;list-style:none}
-.sp-stats li{font:500 13px/1 'Avenir Next',sans-serif;color:var(--ink);border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.09);border-radius:99px;padding:8px 13px;font-variant-numeric:tabular-nums}
+.sp-stats li{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 'Avenir Next',sans-serif;color:var(--ink);border:1px solid rgba(var(--acc-rgb),.45);
+ background:linear-gradient(180deg,rgba(var(--acc-rgb),.14),rgba(var(--acc-rgb),.05));border-radius:99px;padding:6px 14px 6px 8px;font-variant-numeric:tabular-nums;
+ box-shadow:0 0 18px -10px rgba(var(--acc-rgb),.7)}
+.sp-stats li::before{content:"";flex:none;width:20px;height:20px;background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.sp-s1::before{background-image:url(/assets/outils/sphere/sablier-laiton-36.webp)}
+.sp-s2::before{background-image:url(/assets/outils/sphere/feuille-au-vent-36.webp)}
+.sp-s3::before{background-image:url(/assets/outils/sphere/lotus-dore-36.webp)}
 .sp-fin .ot-med{grid-template-columns:1fr;text-align:left;margin:0 0 4px}
 .sp-fin .ot-r-t{text-align:left}
 .sp-fin .ot-r-app{text-align:left}
@@ -103,10 +148,27 @@ html.sp-fs-on .ot-card.ot-sphere{z-index:150}
 @media(prefers-reduced-motion:reduce){.sp-centre{will-change:auto}.sp.sp-fs .sp-cmd,.sp.sp-fs .sp-info,.sp.sp-fs .sp-pe{transition:none}}
 """
 
-PE = ('<svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-      '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
-      '<svg class="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-      '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>')
+def _coins(cls, d):
+    """Coins dorés du bouton plein écran : métal (dégradé), arête claire, ombre portée par le CSS."""
+    g = f'sp-pe-{cls}'
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs>'
+            f'<linearGradient id="{g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4D6"/><stop offset=".45" stop-color="#E9CB8E"/>'
+            f'<stop offset="1" stop-color="#A87F3F"/></linearGradient></defs>'
+            f'<path d="{d}" fill="none" stroke="#5a3f16" stroke-opacity=".55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="url(#{g})" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.35 -.35)"/>'
+            '</svg>')
+
+
+PE = _coins('o', 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5') + _coins('q', 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5')
+
+
+def img(c, k, titre):
+    """Petite illustration de l'app (décor de l'option : cachée aux lecteurs d'écran, hors plan des images)."""
+    f, t, alts = ICONES[k]
+    b = f'/assets/outils/sphere/{f}'
+    return (f'<img class="sp-ic" src="{b}-{t}.webp" srcset="{b}-{2 * t}.webp 2x" width="{t}" height="{t}" alt="{c.E(alts[c.lang])}" '
+            f'title="{c.E(titre)}" loading="lazy" decoding="async" aria-hidden="true" data-nosm>')
 
 
 def code(s):
@@ -124,9 +186,9 @@ def widget(c):
     d0 = DEFAUT
     rythmes = ''.join(
         f'<input type="radio" name="sp-rythme" id="sp-r-{k}" value="{k}"' + (' checked' if k == d0['rythme'] else '')
-        + f' aria-label="{E(o["rythmes"][k] + " : " + lu(o, s))}"><label for="sp-r-{k}"><b>{E(o["rythmes"][k])}</b>'
+        + f' aria-label="{E(o["rythmes"][k] + " : " + lu(o, s))}"><label for="sp-r-{k}">{img(c, k, o["rythmes"][k])}<b>{E(o["rythmes"][k])}</b>'
         + f'<small aria-hidden="true">{code(s)}</small></label>' for k, s in RYTHMES)
-    rythmes += (f'<input type="radio" name="sp-rythme" id="sp-r-libre" value="libre"><label for="sp-r-libre"><b>{E(o["rythmes"]["libre"])}</b>'
+    rythmes += (f'<input type="radio" name="sp-rythme" id="sp-r-libre" value="libre"><label for="sp-r-libre">{img(c, "libre", o["rythmes"]["libre"])}<b>{E(o["rythmes"]["libre"])}</b>'
                 f'<small aria-hidden="true">{E(o["a_toi"])}</small></label>')
     pas = ''.join(
         f'<div class="sp-pas" data-i="{i}"><span id="sp-pl-{i}">{E(o["phases_libre"][t])}</span><div>'
@@ -159,7 +221,7 @@ def widget(c):
         f'<fieldset class="sp-f-duree"><legend class="ot-k">{E(o["duree"])}</legend><div class="ot-seg" role="radiogroup">'
         + radios('duree', DUREES, d0['duree'], lambda v: E(o['sans_fin']) if v == 0 else f'{v} {E(o["min"])}') + '</div></fieldset>'
         f'<fieldset class="sp-f-guide"><legend class="ot-k">{E(o["guide"])}</legend><div class="ot-seg" role="radiogroup">'
-        + radios('guide', GUIDES, d0['guide'], lambda v: E(o['guides'][v])) + '</div></fieldset>'
+        + radios('guide', GUIDES, d0['guide'], lambda v: img(c, v, o['guides'][v]) + E(o['guides'][v])) + '</div></fieldset>'
         f'<fieldset class="sp-f-theme"><legend class="ot-k">{E(o["theme"])}</legend><div class="ot-seg sp-themes" role="radiogroup">{themes}</div></fieldset>'
         '</div>'
         f'<div class="sp-fin" tabindex="-1" hidden><p class="ot-k">{E(o["fin_k"])}</p><p class="ot-h sp-fin-t"></p>'

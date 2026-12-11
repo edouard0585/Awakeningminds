@@ -1,10 +1,14 @@
-/* MeditaDream · outils en ligne : moteur des questionnaires (08-12-2026, revu le 09-12). Aucune dépendance (sauf commun.js).
+/* MeditaDream · outils en ligne : moteur des questionnaires (08-12-2026, revu le 09-12 et le 11-12). Aucune dépendance (sauf commun.js).
    Une page outil qui contient <div class="ot-pc" data-pc="CLE"> et une configuration dans MDO.D.parcours :
      mode        "profil" (on additionne des points par profil, le plus haut gagne),
                  "score" (on additionne des valeurs, un palier selon le total),
                  "quiz" (bonnes réponses comptées, explication après chaque réponse)
-     questions   [{id, q, aide?, multi?, min?, max?, options: [{t, p: {profil: points}} | {t, v: valeur} | {t, ok: true}], expl?}]
+     questions   [{id, q, aide?, multi?, min?, max?, axe?, options: [{t, p: {profil: points}} | {t, v: valeur} | {t, ok: true}, tags?], expl?, savais?, court?}]
                  multi : plusieurs réponses ; min et max (facultatifs) bornent le nombre de réponses
+                 axe : l'axe de la question (modes score et quiz) → sous-score r.axes[axe] = {score, max, pc}
+                 tags : étiquettes d'une option (["ecrans", "soir"]), pour les conditions « tag:… » du bilan sur mesure
+                 savais : un fait court (texte riche **gras**) montré après la réponse, dans une carte « Le savais-tu ? »
+                 court : titre court de la notion dans « Ce que tu as appris » (facultatif)
      tirage      {n, graine: "semaine"} : n questions tirées de la banque, les mêmes pour tous pendant une semaine
                  (sans graine « semaine » : un nouveau tirage à chaque début)
      profils     {cle: {nom}}            (mode profil : noms pour le classement)
@@ -13,23 +17,116 @@
      paliers     [{max, cle, nom?}]      (modes score et quiz : le premier palier dont max ≥ total)
      partage     "texte du partage, avec {resultat} {score} {max}"
      n_classement  nombre de profils montrés dans le classement (3 par défaut ; un profil à 0 n'y figure pas)
+     axes        {cle: {nom}}            (noms et ordre des sous-scores ; une question sans « axe » ne compte dans aucun)
    Les résultats sont déjà écrits dans la page : <template data-r="cle">…</template> (séances de l'app, liens, conseils).
    Dans un résultat : {score} {max} {resultat} sont remplacés ; <div data-classement></div> reçoit les barres du classement
-   (mode profil), <ol data-recap></ol> le corrigé (mode quiz).
+   (mode profil), <div data-axes hidden></div> celles des sous-scores (même dessin ; data-axes="tri" : du plus haut au plus
+   bas), <ol data-recap></ol> le corrigé (mode quiz), <div data-appris hidden></div> « Ce que tu as appris ».
+   Bilan sur mesure (11-12) : tout élément d'un résultat qui porte data-si="condition" n'y reste que si la condition est vraie
+   (réponses choisies, étiquettes, points d'une question, sous-scores, part d'un profil : voir atome()) ; un élément
+   data-sinon ne reste que si aucun de ses voisins data-si n'est resté ; data-garde="N" sur une liste ne garde que ses N
+   premiers enfants (écrire les conseils du plus important au moins important) ; un bloc data-si-bloc disparaît quand il
+   ne contient plus aucun élément data-si ou data-sinon. En mode profil, r.pc donne la part de chaque profil et r.ordre le
+   classement complet.
    Libellés facultatifs de la page (clé « t » de donnees(c)) : « voir_resultat » (bouton de la dernière question),
    « valider » (quiz au clavier : on choisit avec les flèches, puis on valide), « revoir » (bouton qui remontre le dernier
-   résultat, à côté du rappel « Ton dernier résultat » de l'écran d'accueil).
+   résultat, à côté du rappel « Ton dernier résultat » de l'écran d'accueil), « savais_t », « appris_t », « appris_p »
+   (libellés communs, qu'une page peut remplacer), « appris_plus » / « appris_moins » (bouton qui déplie une longue liste),
+   « ta_rep » / « bonne_rep » (corrigé du quiz : « Ta réponse : {r} », « Bonne réponse : {r} »).
    Un outil peut changer le calcul ou le rendu : window.MDO_PC = {questions(cfg), resultat(reponses, cfg, Q),
-   apres(el, r, reponses, Q), etape(i, reponses, Q)} — etape : appelée à chaque question affichée (i = son rang), pour un
-   décor qui suit le parcours. Le moteur démarre au DOMContentLoaded : l'ordre des scripts de la page est indifférent.
+   apres(el, r, reponses, Q, info), etape(i, reponses, Q)} — etape : appelée à chaque question affichée (i = son rang), pour un
+   décor qui suit le parcours ; info.revoir vaut true quand apres() remontre le dernier résultat. Le moteur démarre au
+   DOMContentLoaded : l'ordre des scripts de la page est indifférent.
    Mesure : MDO.mesure('debut'), MDO.mesure('fin', {resultat}), MDO.mesure('revoir', {resultat}).
    09-12 (agent questionnaires-profils) : au clavier, les flèches choisissent sans avancer (Entrée ou « Suivant » avance) ;
    « Suivant » visible sur une question déjà répondue ; une question de quiz déjà corrigée reste verrouillée ; maximum juste en
    mode score avec plusieurs réponses ; texte de partage sans entités HTML ; la question revient sous l'en-tête du site sur
-   téléphone ; transitions douces (sauf « réduire les animations ») ; « % » collé en anglais ; dernier résultat revu d'un clic. */
+   téléphone ; transitions douces (sauf « réduire les animations ») ; « % » collé en anglais ; dernier résultat revu d'un clic.
+   11-12 (apprendre en répondant) : une question avec « savais » ouvre, après la réponse, une carte « Le savais-tu ? » sous les
+   choix, et le parcours attend « Suivant » (plus d'avance automatique sur cette question ; réponses multiples : la carte vient
+   après la validation). En quiz, la même carte porte le verdict, l'explication « expl » et le « savais ». Au résultat, la
+   section « Ce que tu as appris » reprend les notions vues (dans [data-appris], sinon juste avant Recommencer / Partager) ;
+   en quiz, le corrigé complet en tient lieu (ta réponse, la bonne, l'explication, le savais-tu). Une liste longue se replie.
+   Bonne et mauvaise réponse enfin lisibles (la mauvaise restait aux couleurs du choix) avec ✓ et ✕. Les styles du moteur
+   sont posés une fois dans la page par ce script (aucun fichier de plus). */
 (function () {
   'use strict';
   var parti = false;
+  // libellés propres au moteur, absents des libellés communs (une page peut les remplacer dans sa clé « t »)
+  var LIB = {
+    fr: { appris_plus: 'Voir les {n} notions', appris_moins: 'Réduire la liste' },
+    en: { appris_plus: 'See all {n} ideas', appris_moins: 'Show fewer' },
+    es: { appris_plus: 'Ver las {n} ideas', appris_moins: 'Ver menos' }
+  };
+  var CSS = [
+    /* bonne et mauvaise réponse : plus fortes que l'état « coché » */
+    '.ot-pc .ot-pc-opts input+label.bon,.ot-pc .ot-pc-opts input:checked+label.bon{border-color:#7fd1a6;background:rgba(127,209,166,.15)}',
+    '.ot-pc .ot-pc-opts input+label.faux,.ot-pc .ot-pc-opts input:checked+label.faux{border-color:#e48a8a;background:rgba(228,138,138,.13)}',
+    '.ot-pc .ot-pc-opts input+label.bon .ot-pc-c,.ot-pc .ot-pc-opts input:checked+label.bon .ot-pc-c{border-color:#7fd1a6;background:rgba(127,209,166,.22);box-shadow:none}',
+    '.ot-pc .ot-pc-opts input+label.faux .ot-pc-c,.ot-pc .ot-pc-opts input:checked+label.faux .ot-pc-c{border-color:#e48a8a;background:rgba(228,138,138,.2);box-shadow:none}',
+    '.ot-pc .ot-pc-opts label.bon .ot-pc-c::after,.ot-pc .ot-pc-opts label.faux .ot-pc-c::after{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 12px/1 system-ui,sans-serif}',
+    '.ot-pc .ot-pc-opts label.bon .ot-pc-c::after{content:"\\2713";color:#bff0d4}',
+    '.ot-pc .ot-pc-opts label.faux .ot-pc-c::after{content:"\\2715";color:#ffd0d0}',
+    /* carte « Le savais-tu ? » (et verdict du quiz) */
+    '.ot-pc .ot-pc-sv{position:relative;margin:16px 0 0;padding:16px 18px;border-radius:18px;border:1px solid rgba(212,175,106,.4);',
+    ' background:radial-gradient(130% 150% at 0% 0%,rgba(212,175,106,.14),rgba(212,175,106,.035) 55%,rgba(255,255,255,.015));',
+    ' box-shadow:0 20px 44px -30px rgba(0,0,0,.95);font-size:15.5px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}',
+    '.ot-pc .ot-pc-sv[hidden]{display:none}',
+    '.ot-pc .ot-pc-sv p{margin:0}',
+    '.ot-pc-sv-v{display:flex;align-items:center;gap:10px;margin:0 0 7px!important;font:600 15.5px/1.35 "Avenir Next","Segoe UI",system-ui,sans-serif;color:#fff7e8}',
+    '.ot-pc-sv-v i{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font:700 13px/1 system-ui,sans-serif}',
+    '.ot-pc-sv-v.ok i{background:rgba(127,209,166,.2);color:#bff0d4;box-shadow:0 0 0 1px rgba(127,209,166,.55)}',
+    '.ot-pc-sv-v.ko i{background:rgba(228,138,138,.18);color:#ffd0d0;box-shadow:0 0 0 1px rgba(228,138,138,.55)}',
+    '.ot-pc-sv-x{color:var(--muted)}',
+    '.ot-pc-sv strong{color:#fff7e8;font-weight:600}',
+    '.ot-pc-sv-f{margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(212,175,106,.24)}',
+    '.ot-pc-sv-f:first-child{margin:0;padding:0;border:0}',
+    '.ot-pc-sv-k{display:flex;align-items:center;gap:8px;margin:0 0 5px!important;font:600 11.5px/1.3 "Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}',
+    '.ot-pc-sv-k svg{flex:none;width:15px;height:15px;filter:drop-shadow(0 0 5px rgba(243,217,164,.7))}',
+    '.ot-pc-sv-t{color:var(--ink)}',
+    /* « Ce que tu as appris » */
+    '.ot-pc-ap{margin:26px 0 4px;padding:20px 20px 18px;border-radius:22px;border:1px solid rgba(212,175,106,.3);',
+    ' background:radial-gradient(120% 90% at 0% 0%,rgba(212,175,106,.1),rgba(212,175,106,.02) 60%,rgba(255,255,255,.01))}',
+    '.ot-pc-ap>.ot-r-t{display:flex;align-items:center;gap:9px;margin:0 0 6px}',
+    '.ot-pc-ap>.ot-r-t svg{width:16px;height:16px;flex:none}',
+    '.ot-pc-ap-p{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:var(--muted)}',
+    '.ot-pc-ap-l{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:ap}',
+    '.ot-pc-ap-l li{counter-increment:ap;position:relative;margin:0;padding:12px 14px 12px 50px;border-radius:16px;border:1px solid rgba(255,255,255,.08);',
+    ' background:rgba(10,10,20,.32);font-size:15px;line-height:1.58;color:var(--ink);overflow-wrap:anywhere}',
+    '.ot-pc-ap-l li::before{content:counter(ap);position:absolute;left:13px;top:12px;width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;',
+    ' font:600 12.5px/1 "Avenir Next","Segoe UI",system-ui,sans-serif;color:#1a1830;background:linear-gradient(180deg,#F3D9A4,#D4AF6A);box-shadow:0 0 12px -2px rgba(243,217,164,.55)}',
+    '.ot-pc-ap-l li[hidden]{display:none}',
+    '.ot-pc-ap-l b{display:block;margin:0 0 2px;font-weight:600;color:#fff7e8}',
+    '.ot-pc-ap-l strong{color:#fff7e8;font-weight:600}',
+    '.ot-pc-ap-l li:focus{outline:none}.ot-pc-ap-l li:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}',
+    '@media(min-width:720px){.ot-pc-ap-l{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+    /* corrigé du quiz (mode quiz) */
+    '.ot-pc .ot-recap li{overflow-wrap:anywhere}',
+    '.ot-pc .ot-recap li[hidden]{display:none}',
+    '.ot-pc .ot-recap li:focus{outline:none}.ot-pc .ot-recap li:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}',
+    '.ot-pc .ot-recap .ot-pc-rc-m{margin-top:3px;color:#ffc9c9}',
+    '.ot-pc .ot-recap .ot-pc-rc-b{margin-top:3px;color:#bff0d4}',
+    '.ot-pc .ot-recap .ot-pc-rc-x{margin-top:7px;font-size:14.5px;line-height:1.58;color:var(--muted)}',
+    '.ot-pc .ot-recap .ot-pc-rc-f{margin-top:9px;padding:9px 12px 10px;border-radius:12px;border:1px solid rgba(212,175,106,.26);background:rgba(212,175,106,.07);font-size:14.5px;line-height:1.58;color:var(--ink)}',
+    '.ot-pc .ot-recap .ot-pc-rc-f i{display:block;margin:0 0 3px;font:600 10.5px/1.3 "Avenir Next","Segoe UI",system-ui,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}',
+    '.ot-pc .ot-recap strong{color:#fff7e8;font-weight:600}',
+    /* bouton qui déplie une longue liste */
+    '.ot-pc-plus{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 0;padding:10px 18px;border-radius:99px;border:1px solid rgba(212,175,106,.55);',
+    ' background:rgba(212,175,106,.05);color:var(--gold);font:600 14.5px/1.2 "Avenir Next","Segoe UI",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.ot-pc-plus:hover{background:rgba(212,175,106,.12)}',
+    '.ot-pc-plus:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}',
+    '.ot-pc-plus::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}',
+    '.ot-pc-plus[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}',
+    '@media(prefers-reduced-motion:reduce){.ot-pc-plus::after{transition:none}}'
+  ].join('\n');
+  function styles() {
+    if (document.getElementById('ot-pc-css')) return;
+    var s = document.createElement('style'); s.id = 'ot-pc-css'; s.textContent = CSS;
+    var h = document.head || document.documentElement, x = h.querySelector('style,link[rel="stylesheet"]');
+    h.insertBefore(s, x || null);   // en tête : les styles du site et de l'outil peuvent les ajuster
+  }
+  var ETOILE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.8l2.1 7.1 7.1 2.1-7.1 2.1L12 20.2l-2.1-7.1L2.8 11l7.1-2.1z"/></svg>';
+
   function init() {
     if (parti) return; parti = true;
     var M = window.MDO; if (!M) return;
@@ -37,6 +134,7 @@
     var cfg = M.D.parcours || {}; var H = window.MDO_PC || {}; var T = M.D.t || {};
     var LANG = (document.documentElement.getAttribute('lang') || '').slice(0, 2);
     var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var riche = function (s) { return E(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); };   // texte court : **gras** seulement
     var $ = function (s) { return root.querySelector(s); };
     var chaque = function (xs, f) { Array.prototype.forEach.call(xs, f); };
     var ecrans = { intro: $('[data-ecran=intro]'), q: $('[data-ecran=q]'), res: $('[data-ecran=res]') };
@@ -44,8 +142,16 @@
       n: $('.ot-pc-n b'), tot: $('.ot-pc-n i'), barre: $('.ot-pc-barre i'), quest: $('.ot-pc-quest'), aide: $('.ot-pc-aide'),
       opts: $('.ot-pc-opts'), expl: $('.ot-pc-expl'), suite: $('[data-suite]'), ret: $('[data-ret]'), champ: $('.ot-pc-q fieldset')
     };
-    if (!ecrans.q || !ecrans.res || !el.opts || !el.suite) return;
-    var reduit = !!M.reduit, pourcent = M.lang === 'en' ? '%' : ' %';
+    if (!ecrans.q || !ecrans.res || !el.opts || !el.suite || !el.expl) return;
+    styles();
+    el.expl.setAttribute('aria-live', 'polite'); el.expl.setAttribute('aria-atomic', 'true');
+    var reduit = !!M.reduit, pourcent = M.lang === 'en' ? '%' : ' %', uid = 0;
+    var LB = LIB[LANG] || LIB[M.lang] || LIB.fr;
+    var lib = function (k, v) {   // libellé de la page, sinon celui du moteur
+      var s = T[k] != null ? String(T[k]) : String(LB[k] || '');
+      if (v) for (var x in v) if (Object.prototype.hasOwnProperty.call(v, x)) s = s.split('{' + x + '}').join(v[x]);
+      return s;
+    };
     var crochet = function (nom, args) {
       if (!H[nom]) return undefined;
       try { return H[nom].apply(H, args); } catch (e) { if (window.console) console.error('MDO_PC.' + nom, e); return undefined; }
@@ -64,31 +170,38 @@
     }
     var ident = function (q) { return q.id != null ? 'i:' + q.id : 'q:' + q.q; };
     var Q = tirer();
-    var i = 0, rep = [], valides = {}, verrou = false, clavier = false, attente = 0;
+    var i = 0, rep = [], valides = {}, vus = {}, verrou = false, clavier = false, attente = 0;
 
     // ───── affichage ─────
     function montre(nom) { for (var k in ecrans) if (ecrans[k]) ecrans[k].hidden = k !== nom; }
-    function anime(x) {
+    function anime(x, duree, delai) {
       if (reduit || !x || !x.animate) return;
-      try { x.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1)' }); } catch (e) {}
+      try { x.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: duree || 320, delay: delai || 0, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }); } catch (e) {}
     }
     function marge() {   // hauteur de l'en-tête collant du site
       var h = document.querySelector('header'), p = h && window.getComputedStyle(h).position;
       return (p === 'sticky' || p === 'fixed' ? h.getBoundingClientRect().height : 0) + 14;
     }
+    function defile(y) { try { window.scrollTo({ top: Math.max(0, y), behavior: reduit ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); } }
     function vers(x, loin) {   // remet le haut de x sous l'en-tête s'il est sorti de l'écran (ou, si « loin », trop bas)
       if (!x) return;
       var m = marge(), haut = x.getBoundingClientRect().top;
-      if (haut < m || (loin && haut > window.innerHeight * 0.6)) {
-        var y = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop) + haut - m);
-        try { window.scrollTo({ top: y, behavior: reduit ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }
-      }
+      if (haut < m || (loin && haut > window.innerHeight * 0.6)) defile((window.pageYOffset || document.documentElement.scrollTop) + haut - m);
+    }
+    function devoile() {   // téléphone : la carte et « Suivant » entrent dans l'écran, sans pousser la carte sous l'en-tête
+      if (ecrans.q.hidden || el.expl.hidden) return;
+      var bas = (el.suite.hidden ? el.expl : el.suite).getBoundingClientRect().bottom, H2 = window.innerHeight || document.documentElement.clientHeight;
+      if (bas <= H2 - 12) return;
+      var d = Math.min(bas - H2 + 20, el.expl.getBoundingClientRect().top - marge());
+      if (d > 4) defile((window.pageYOffset || document.documentElement.scrollTop) + d);
     }
     function focusQ() { try { el.quest.focus({ preventScroll: true }); } catch (e) {} }
     function minimum(q) { return Math.max(1, +q.min || 1); }
+    function aCarte(q) { return cfg.mode !== 'quiz' && !!(q && q.savais); }   // hors quiz : la carte « Le savais-tu ? » (en quiz : corrige())
     function libelle() {
       var q = Q[i];
       if (cfg.mode === 'quiz' && !q.multi && !verrou) return T.valider || M.t('suivant');
+      if (q.multi && aCarte(q) && !vus[i]) return T.valider || M.t('suivant');
       return i === Q.length - 1 && T.voir_resultat ? T.voir_resultat : M.t('suivant');
     }
     function bornes() {   // choix multiple plafonné : les autres cases se grisent quand le maximum est atteint
@@ -105,6 +218,27 @@
       else if (cfg.mode === 'quiz') { el.suite.hidden = !verrou && !(clavier && n); el.suite.disabled = !n; }
       else { el.suite.hidden = !n; el.suite.disabled = !n; }
       el.suite.textContent = libelle();
+    }
+    // la carte d'apprentissage, sous les choix : verdict et explication (quiz), puis « Le savais-tu ? »
+    function carte(q, verdict, doux) {   // verdict : null hors quiz, sinon true (bonne réponse) ou false
+      var h = '';
+      if (verdict != null) {
+        h += '<p class="ot-pc-sv-v ' + (verdict ? 'ok' : 'ko') + '"><i aria-hidden="true">' + (verdict ? '✓' : '✕') + '</i><b>'
+          + E(verdict ? M.t('bravo') : M.t('presque')) + '</b></p>' + (q.expl ? '<p class="ot-pc-sv-x">' + riche(q.expl) + '</p>' : '');
+      }
+      if (q.savais) h += '<div class="ot-pc-sv-f"><p class="ot-pc-sv-k">' + ETOILE + '<span>' + E(M.t('savais_t')) + '</span></p><p class="ot-pc-sv-t">' + riche(q.savais) + '</p></div>';
+      el.expl.className = 'ot-pc-expl ot-pc-sv';
+      el.expl.hidden = !h;
+      el.expl.innerHTML = h;   // après l'avoir montrée : le lecteur d'écran l'annonce
+      if (!h || !doux) return;
+      if (!reduit && el.expl.animate) {
+        try {
+          el.expl.animate([{ opacity: 0, transform: 'translateY(8px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.3,1)' });
+          var et = el.expl.querySelector('.ot-pc-sv-k svg');
+          if (et) et.animate([{ opacity: 0, transform: 'scale(.3) rotate(-40deg)' }, { opacity: 1, transform: 'scale(1.3) rotate(10deg)', offset: 0.6 }, { opacity: 1, transform: 'none' }], { duration: 760, delay: 120, easing: 'ease-out', fill: 'backwards' });
+        } catch (e) {}
+      }
+      setTimeout(devoile, 40);   // (pas de requestAnimationFrame : il ne tourne pas dans un onglet en arrière-plan)
     }
     function question() {
       clearTimeout(attente); verrou = false; clavier = false;
@@ -123,21 +257,23 @@
       }).join('');
       el.opts.className = 'ot-pc-opts' + (q.options.length > 4 && !q.options.some(function (o) { return String(o.t).length > 34; }) ? ' deux' : '');
       if (cfg.mode === 'quiz' && !multi && deja.length && valides[i]) corrige(deja[0], true);   // déjà corrigée : elle reste verrouillée
-      else etatSuite();
+      else {
+        if (aCarte(q) && vus[i] && deja.length) carte(q, null, false);   // carte déjà lue : elle revient telle quelle
+        etatSuite();
+      }
       montre('q');
       anime(el.champ);
       crochet('etape', [i, rep, Q]);
     }
-    function corrige(j, revue) {   // quiz : bonne réponse en vert, la tienne en rouge si elle diffère, explication
+    function corrige(j, revue) {   // quiz : bonne réponse en vert, la tienne en rouge si elle diffère, puis la carte
       var q = Q[i]; verrou = true; valides[i] = true;
       var bon = -1; q.options.forEach(function (o, k) { if (o.ok) bon = k; });
       var labels = el.opts.querySelectorAll('label');
       chaque(el.opts.querySelectorAll('input'), function (x) { x.disabled = true; });
       if (labels[bon]) labels[bon].classList.add('bon');
       if (j !== bon && labels[j]) labels[j].classList.add('faux');
-      el.expl.innerHTML = '<b>' + E(j === bon ? M.t('bravo') : M.t('presque')) + '</b> ' + E(q.expl || '');
-      el.expl.hidden = false;
       el.suite.hidden = false; el.suite.disabled = false; el.suite.textContent = libelle();
+      carte(q, j === bon, !revue);
       if (!revue) { try { el.suite.focus({ preventScroll: true }); } catch (e) {} }
     }
     function choisis(j) {
@@ -153,6 +289,12 @@
         return;
       }
       rep[i] = [j];
+      if (aCarte(q)) {   // la carte s'ouvre, et le parcours attend « Suivant » (au clavier : Entrée)
+        clearTimeout(attente);
+        etatSuite();
+        if (!vus[i]) { vus[i] = true; carte(q, null, true); }
+        return;
+      }
       if (clavier) { etatSuite(); return; }   // au clavier : on choisit, puis Entrée ou « Suivant »
       clearTimeout(attente); attente = setTimeout(suivante, reduit ? 60 : 280);
     }
@@ -162,15 +304,47 @@
       if (ecrans.q.hidden) return;   // résultat déjà affiché : un minuteur ou un clic en retard n'y touche plus
       if (!q || !n || (q.multi && n < minimum(q))) return;   // jamais sans réponse
       if (cfg.mode === 'quiz' && !q.multi && !verrou) { corrige(rep[i][0]); return; }
+      if (aCarte(q) && !vus[i]) { vus[i] = true; etatSuite(); carte(q, null, true); return; }   // réponses multiples : la carte après la validation
       if (i < Q.length - 1) { i++; question(); focusQ(); vers(ecrans.q); }
       else fin();
     }
 
     // ───── calcul ─────
-    function calcule(R, QQ) {
+    var somme = function (vs) { return vs.reduce(function (s, v) { return s + v; }, 0); };
+    function calcule(R, QQ) {   // le résultat (calcul du moteur ou du crochet), puis les sous-scores par axe s'il y en a
+      var r = calcule0(R, QQ);
+      if (r && !r.axes) { var ax = axesDe(R, QQ); if (ax) r.axes = ax; }
+      return r;
+    }
+    function maxQ(q) {   // meilleur total possible d'une question (modes score et quiz)
+      if (cfg.mode === 'quiz') return 1;
+      var vs = q.options.map(function (o) { return +o.v || 0; });
+      if (q.multi) { var pos = vs.filter(function (v) { return v > 0; }).sort(function (a, b) { return b - a; }); return somme(q.max ? pos.slice(0, q.max) : pos); }
+      return vs.length ? Math.max.apply(null, vs) : 0;
+    }
+    function valeurQ(q, js) {   // points d'une réponse (mode quiz : 1 si elle est juste)
+      if (cfg.mode === 'quiz') return q.options[(js || [])[0]] && q.options[js[0]].ok ? 1 : 0;
+      return somme((js || []).map(function (j) { return +(q.options[j] || {}).v || 0; }));
+    }
+    function axesDe(R, QQ) {   // sous-scores : chaque question « axe » ajoute ses points à son axe → {cle: {score, max, pc}}
+      if (cfg.mode === 'profil') return null;   // en mode profil, les profils sont déjà les axes (r.pc)
+      var A = cfg.axes || {}, ordre = Object.keys(A), x = {}, out = null;
+      QQ.forEach(function (q, n) {
+        if (!q || !q.axe) return;
+        var k = String(q.axe);
+        if (!x[k]) { x[k] = { score: 0, max: 0 }; if (ordre.indexOf(k) < 0) ordre.push(k); }
+        x[k].score += valeurQ(q, R[n]); x[k].max += maxQ(q);
+      });
+      ordre.forEach(function (k) {
+        if (!x[k]) return;
+        x[k].pc = x[k].max > 0 ? Math.min(100, Math.round(Math.max(0, x[k].score) / x[k].max * 100)) : 0;
+        (out = out || {})[k] = x[k];
+      });
+      return out;
+    }
+    function calcule0(R, QQ) {
       if (H.resultat) { var x = crochet('resultat', [R, cfg, QQ]); if (x) return x; }
       var r = { score: 0, max: 0, classement: [] };
-      var somme = function (vs) { return vs.reduce(function (s, v) { return s + v; }, 0); };
       if (cfg.mode === 'profil') {
         var prof = cfg.profils || {}, ordre = Object.keys(prof), pts = {}, poss = {};
         ordre.forEach(function (k) { pts[k] = 0; poss[k] = 0; });
@@ -188,7 +362,8 @@
         var total = ks.reduce(function (s, k) { return s + Math.max(0, pts[k]); }, 0) || 1;
         var part = function (k) { return accord ? (poss[k] ? Math.max(0, pts[k]) / poss[k] : 0) : Math.max(0, pts[k]) / total; };
         ks.sort(function (a, b) { return (accord ? part(b) - part(a) : 0) || pts[b] - pts[a] || ordre.indexOf(a) - ordre.indexOf(b); });
-        r.cle = ks[0]; r.points = pts;
+        r.cle = ks[0]; r.points = pts; r.ordre = ks.slice(); r.pc = {};
+        ks.forEach(function (k) { r.pc[k] = Math.min(100, Math.round(part(k) * 100)); });
         r.classement = ks.slice(0, cfg.n_classement || 3).map(function (k) {
           return { cle: k, nom: (prof[k] || {}).nom || k, pc: Math.min(100, Math.round(part(k) * 100)) };
         }).filter(function (c, n) { return n === 0 || c.pc > 0; });
@@ -196,16 +371,7 @@
         r.score = Math.max(0, pts[r.cle] || 0); r.max = accord ? (poss[r.cle] || 0) : total;
         return r;
       }
-      QQ.forEach(function (q, n) {
-        var js = R[n] || [];
-        if (cfg.mode === 'quiz') { r.max++; if (q.options[js[0]] && q.options[js[0]].ok) r.score++; return; }
-        var vs = q.options.map(function (o) { return +o.v || 0; });
-        if (q.multi) {
-          var pos = vs.filter(function (v) { return v > 0; }).sort(function (a, b) { return b - a; });
-          r.max += somme(q.max ? pos.slice(0, q.max) : pos);
-        } else r.max += vs.length ? Math.max.apply(null, vs) : 0;
-        js.forEach(function (j) { r.score += +(q.options[j] || {}).v || 0; });
-      });
+      QQ.forEach(function (q, n) { r.max += maxQ(q); r.score += valeurQ(q, R[n]); });
       var pal = (cfg.paliers || []).filter(function (p) { return r.score <= p.max; })[0] || (cfg.paliers || [])[(cfg.paliers || []).length - 1] || {};
       r.cle = pal.cle; r.resultat = pal.nom || (r.score + '/' + r.max);
       return r;
@@ -215,8 +381,141 @@
       return String(s || '').split('{score}').join(v(r.score)).split('{max}').join(v(r.max)).split('{resultat}').join(html ? E(v(r.resultat)) : v(r.resultat));
     }
 
+    // ───── bilan sur mesure : un contenu du résultat ne reste que si sa condition data-si est vraie ─────
+    // « a & b » : les deux ; « a | b » : l'un ou l'autre (le & lie plus fort) ; « !a » : le contraire. Atomes :
+    //   tag:X            une réponse choisie porte l'étiquette X (option {t, tags: ['X']})
+    //   o:ID=2 / o:ID=0,3 / o:ID!=1   réponse(s) choisie(s) à la question ID (rang de l'option dans la configuration, à partir de 0)
+    //   v:ID>=2          points de la réponse à la question ID (somme des « v » ; mode quiz : 1 si juste)
+    //   axe:X>=60        sous-score de l'axe X, en % (questions « axe »)
+    //   p:X>=40          part du profil X, en % comme dans le classement (mode profil)
+    //   rang:X<=2        place du profil X dans le classement complet (1 = le profil du résultat)
+    //   score>=12 / pc>=50   total, ou total en % du maximum
+    // Opérateurs : >= <= > < = !=. Une condition illisible vaut « faux » (avertissement dans la console).
+    function pcDe(r, k) {
+      if (r.pc && r.pc[k] != null) return +r.pc[k];
+      if (r.points && r.max) return Math.round(Math.max(0, +r.points[k] || 0) / r.max * 100);
+      var c = (r.classement || []).filter(function (x) { return x.cle === k; })[0];
+      return c ? +c.pc : 0;
+    }
+    function rangDe(r, k) {
+      var o = r.ordre || (r.points ? Object.keys(r.points).sort(function (a, b) { return (+r.points[b] || 0) - (+r.points[a] || 0); }) : (r.classement || []).map(function (x) { return x.cle; }));
+      var n = o.indexOf(k);
+      return n < 0 ? 99 : n + 1;
+    }
+    function compare(x, op, y) {
+      return op === '>=' ? x >= y : op === '<=' ? x <= y : op === '>' ? x > y : op === '<' ? x < y : op === '!=' ? x !== y : x === y;
+    }
+    function atome(a, r, R, QQ) {
+      if (!a) return true;
+      if (a.charAt(0) === '!') return !atome(a.slice(1).trim(), r, R, QQ);
+      var m = /^([a-z]+)(?::([^\s<>=!]+))?\s*(>=|<=|!=|=|>|<)?\s*([^\s<>=!]*)$/i.exec(a);
+      if (!m) { if (window.console) console.warn('MDO parcours : condition illisible « ' + a + ' »'); return false; }
+      var t = m[1].toLowerCase(), k = m[2] || '', op = m[3] || '', val = m[4], nb = +val;
+      var cherche = function (id) { for (var n = 0; n < QQ.length; n++) if (QQ[n] && String(QQ[n].id) === id) return n; return -1; };
+      if (t === 'tag') {
+        return QQ.some(function (q, n) { return (R[n] || []).some(function (j) { var o = q.options[j]; return !!(o && o.tags && o.tags.indexOf(k) >= 0); }); });
+      }
+      if (t === 'o') {
+        var n = cherche(k); if (n < 0 || !op) return false;
+        var js = R[n] || [], vs = val.split(',').map(Number), un = js.some(function (j) { return vs.indexOf(j) >= 0; });
+        return op === '!=' ? !un : un;
+      }
+      if (!op || val === '' || isNaN(nb)) { if (window.console) console.warn('MDO parcours : condition illisible « ' + a + ' »'); return false; }
+      if (t === 'v') { var i2 = cherche(k); return i2 >= 0 && compare(valeurQ(QQ[i2], R[i2]), op, nb); }
+      if (t === 'axe') return !!(r.axes && r.axes[k]) && compare(r.axes[k].pc, op, nb);
+      if (t === 'p') return compare(pcDe(r, k), op, nb);
+      if (t === 'rang') return compare(rangDe(r, k), op, nb);
+      if (t === 'score') return compare(+r.score || 0, op, nb);
+      if (t === 'pc') return compare(r.max ? Math.round((+r.score || 0) / r.max * 100) : 0, op, nb);
+      if (window.console) console.warn('MDO parcours : condition inconnue « ' + a + ' »');
+      return false;
+    }
+    function vrai(expr, r, R, QQ) {
+      return String(expr).split('|').some(function (g) { return g.split('&').every(function (a) { return atome(a.trim(), r, R, QQ); }); });
+    }
+    function surMesure(res, r, R, QQ) {   // data-si, data-sinon, data-garde, data-si-bloc (voir l'en-tête)
+      var si = Array.prototype.slice.call(res.querySelectorAll('[data-si]'));
+      if (!si.length && !res.querySelector('[data-garde],[data-sinon]')) return;
+      si.forEach(function (x) { x._pcOk = vrai(x.getAttribute('data-si'), r, R, QQ); });
+      chaque(res.querySelectorAll('[data-sinon]'), function (x) {   // repli : seulement si aucun voisin data-si n'est resté
+        var un = false;
+        chaque(x.parentNode.children, function (y) { if (y !== x && y._pcOk) un = true; });
+        if (un) x.parentNode.removeChild(x);
+      });
+      si.forEach(function (x) { if (!x._pcOk && x.parentNode) x.parentNode.removeChild(x); });
+      chaque(res.querySelectorAll('[data-garde]'), function (x) {   // les N premiers enfants seulement (l'ordre d'écriture = la priorité)
+        var n = Math.max(0, +x.getAttribute('data-garde') || 0), k = 0;
+        Array.prototype.slice.call(x.children).forEach(function (y) { if (++k > n) x.removeChild(y); });
+      });
+      chaque(res.querySelectorAll('[data-si-bloc]'), function (x) { if (x.parentNode && !x.querySelector('[data-si],[data-sinon]')) x.parentNode.removeChild(x); });
+    }
+    function barres(cl, lignes) {   // barres du classement et des axes (même dessin), qui se remplissent une à une
+      cl.innerHTML = '<ol class="ot-cl">' + lignes.map(function (c) {
+        return '<li' + (c.axe ? ' data-axe="' + E(c.axe) + '"' : '') + '><span>' + E(c.nom) + '</span><i><b style="width:' + (reduit ? c.pc : 0) + '%" data-v="' + c.pc + '"></b></i><em>' + c.pc + pourcent + '</em></li>';
+      }).join('') + '</ol>';
+      if (reduit) return;
+      setTimeout(function () {   // (minuterie : requestAnimationFrame ne tourne pas dans un onglet en arrière-plan)
+        chaque(cl.querySelectorAll('b[data-v]'), function (b, n) {
+          void b.offsetWidth;
+          b.style.transition = 'width 1.1s cubic-bezier(.2,.7,.3,1) ' + (0.2 + n * 0.14) + 's';
+          b.style.width = b.getAttribute('data-v') + '%';
+        });
+      }, 40);
+    }
+
+    // ───── ce que tu as appris ─────
+    function notions(QQ) {   // les notions vues pendant le parcours, dans l'ordre des questions
+      var out = [];
+      QQ.forEach(function (q) {
+        var x = cfg.mode === 'quiz' ? (q.expl || '') : '', s = q.savais || '';
+        if (x || s) out.push({ t: q.court || '', x: x, s: s });
+      });
+      return out;
+    }
+    function apprisHtml(N) {
+      var id = 'ot-pc-ap-' + (++uid);
+      return '<section class="ot-pc-ap" aria-labelledby="' + id + '"><p class="ot-r-t" id="' + id + '">' + ETOILE + '<span>' + E(M.t('appris_t')) + '</span></p>'
+        + (T.appris_p ? '<p class="ot-pc-ap-p">' + E(M.t('appris_p')) + '</p>' : '')
+        + '<ol class="ot-pc-ap-l">' + N.map(function (x) {
+          return '<li>' + (x.t ? '<b>' + E(x.t) + '</b>' : '') + (x.x ? riche(x.x) + (x.s ? ' ' : '') : '') + (x.s ? riche(x.s) : '') + '</li>';
+        }).join('') + '</ol></section>';
+    }
+    function recapHtml(R, QQ) {   // quiz : le corrigé complet, qui tient lieu de « Ce que tu as appris »
+      return QQ.map(function (q, n) {
+        var bon = q.options.filter(function (o) { return o.ok; })[0] || {}, mien = q.options[(R[n] || [])[0]] || {}, ok = !!mien.ok;
+        return '<li class="' + (ok ? 'bon' : 'faux') + '" data-n="' + n + '"><b>' + E(q.q) + '</b>'
+          + (ok || !mien.t ? '' : '<span class="ot-pc-rc-m">' + E(T.ta_rep ? M.t('ta_rep', { r: mien.t }) : mien.t) + '</span>')
+          + '<span class="ot-pc-rc-b">' + E(T.bonne_rep ? M.t('bonne_rep', { r: bon.t || '' }) : (bon.t || '')) + '</span>'
+          + (q.expl ? '<span class="ot-pc-rc-x">' + riche(q.expl) + '</span>' : '')
+          + (q.savais ? '<span class="ot-pc-rc-f"><i>' + E(M.t('savais_t')) + '</i>' + riche(q.savais) + '</span>' : '') + '</li>';
+      }).join('');
+    }
+    function replie(liste, garde) {   // une longue liste montre ses premiers éléments ; un bouton déplie le reste
+      var lis = liste.children, n = lis.length;
+      if (n <= garde + 1) return;
+      if (!liste.id) liste.id = 'ot-pc-l-' + (++uid);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ot-pc-plus'; b.setAttribute('aria-controls', liste.id);
+      function pose(ouvert) {
+        for (var k = garde; k < n; k++) lis[k].hidden = !ouvert;
+        b.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+        b.textContent = ouvert ? lib('appris_moins') : lib('appris_plus', { n: n });
+      }
+      pose(false);
+      liste.parentNode.insertBefore(b, liste.nextSibling);
+      b.addEventListener('click', function () {
+        var ouvert = b.getAttribute('aria-expanded') !== 'true';
+        pose(ouvert);
+        if (ouvert) {
+          for (var k = garde; k < n; k++) anime(lis[k], 360, (k - garde) * 45);
+          lis[garde].setAttribute('tabindex', '-1');
+          try { lis[garde].focus({ preventScroll: true }); } catch (e) {}
+        } else vers(b, true);
+      });
+    }
+
     // ───── résultat ─────
-    function afficher(r, R, QQ) {
+    function afficher(r, R, QQ, revoir) {
       clearTimeout(attente);
       el.barre.style.width = '100%';
       var tpl = null;
@@ -225,26 +524,27 @@
       var html = r.html || (tpl ? remplace(tpl.innerHTML, r, true) : '');
       ecrans.res.innerHTML = html + '<div class="ot-pc-fin"><button type="button" class="ot-btn2" data-refaire>' + E(M.t('refaire')) + '</button>'
         + (cfg.partage ? '<button type="button" class="ot-btn2" data-pc-partage>' + E(M.t('partager')) + '</button>' : '') + '</div>';
+      surMesure(ecrans.res, r, R, QQ);
       var cl = ecrans.res.querySelector('[data-classement]');
-      if (cl && r.classement && r.classement.length) {
-        cl.innerHTML = '<ol class="ot-cl">' + r.classement.map(function (c) {
-          return '<li><span>' + E(c.nom) + '</span><i><b style="width:' + (reduit ? c.pc : 0) + '%" data-v="' + c.pc + '"></b></i><em>' + c.pc + pourcent + '</em></li>';
-        }).join('') + '</ol>';
-        if (!reduit) requestAnimationFrame(function () { requestAnimationFrame(function () {
-          chaque(cl.querySelectorAll('b[data-v]'), function (b, n) {
-            b.style.transition = 'width 1.1s cubic-bezier(.2,.7,.3,1) ' + (0.2 + n * 0.14) + 's';
-            b.style.width = b.getAttribute('data-v') + '%';
-          });
-        }); });
+      if (cl && r.classement && r.classement.length) barres(cl, r.classement);
+      var ax = ecrans.res.querySelector('[data-axes]');
+      if (ax && r.axes) {   // sous-scores par axe : dans l'ordre de cfg.axes, ou du plus haut au plus bas avec data-axes="tri"
+        var A = cfg.axes || {}, ks = Object.keys(r.axes);
+        if (ax.getAttribute('data-axes') === 'tri') ks.sort(function (a, b) { return r.axes[b].pc - r.axes[a].pc; });
+        barres(ax, ks.map(function (k) { return { axe: k, nom: (A[k] || {}).nom || k, pc: r.axes[k].pc }; }));
+        ax.hidden = false;
       }
-      var rc = ecrans.res.querySelector('[data-recap]');
-      if (rc && cfg.mode === 'quiz') {
-        rc.innerHTML = QQ.map(function (q, n) {
-          var bon = q.options.filter(function (o) { return o.ok; })[0] || {}, j = (R[n] || [])[0], ok = q.options[j] && q.options[j].ok;
-          return '<li class="' + (ok ? 'bon' : 'faux') + '"><b>' + E(q.q) + '</b><span>' + E(bon.t || '') + '</span></li>';
-        }).join('');
+      var rc = cfg.mode === 'quiz' ? ecrans.res.querySelector('[data-recap]') : null;
+      if (rc) rc.innerHTML = recapHtml(R, QQ);
+      var N = notions(QQ);
+      if (N.length && !rc) {
+        var ap = ecrans.res.querySelector('[data-appris]'), fin = ecrans.res.querySelector('.ot-pc-fin');
+        if (ap) { ap.innerHTML = apprisHtml(N); ap.hidden = false; }
+        else if (fin) fin.insertAdjacentHTML('beforebegin', apprisHtml(N));
       }
-      crochet('apres', [ecrans.res, r, R, QQ]);
+      crochet('apres', [ecrans.res, r, R, QQ, { revoir: !!revoir }]);
+      if (rc) replie(rc, 3);
+      var al = ecrans.res.querySelector('.ot-pc-ap-l'); if (al) replie(al, 4);
       montre('res');
       anime(ecrans.res);
       try { ecrans.res.focus({ preventScroll: true }); } catch (e) {}
@@ -252,11 +552,11 @@
       var pb = ecrans.res.querySelector('[data-pc-partage]');
       if (pb) pb.addEventListener('click', function () { M.partage({ texte: remplace(cfg.partage, r, false), titre: document.title }); });
       var rf = ecrans.res.querySelector('[data-refaire]');
-      if (rf) rf.addEventListener('click', function () { Q = tirer(); rep = []; valides = {}; i = 0; question(); focusQ(); vers(ecrans.q, true); });
+      if (rf) rf.addEventListener('click', function () { Q = tirer(); rep = []; valides = {}; vus = {}; i = 0; question(); focusQ(); vers(ecrans.q, true); });
     }
     function fin() {
       var r = calcule(rep, Q);
-      afficher(r, rep, Q);
+      afficher(r, rep, Q, false);
       M.garde(cleDernier, { cle: r.cle, resultat: r.resultat, score: r.score, max: r.max, t: Date.now(), rep: rep.slice(0, Q.length), ids: Q.map(ident), lang: LANG });
       M.mesure('fin', { resultat: String(r.cle || '') });
     }
@@ -271,16 +571,16 @@
     el.opts.addEventListener('pointerdown', pointeur);
     el.opts.addEventListener('mousedown', pointeur);
     el.opts.addEventListener('touchstart', pointeur, { passive: true });
-    el.opts.addEventListener('click', function (e) {   // un clic sur la réponse déjà cochée avance aussi
+    el.opts.addEventListener('click', function (e) {   // un clic sur la réponse déjà cochée avance aussi (jamais quand une carte est à lire)
       var lab = e.target.closest && e.target.closest('label');
-      if (!lab || !Q[i] || Q[i].multi || cfg.mode === 'quiz') return;
+      if (!lab || !Q[i] || Q[i].multi || cfg.mode === 'quiz' || aCarte(Q[i])) return;
       var inp = document.getElementById(lab.getAttribute('for'));
       if (inp && inp.checked && rep[i] && rep[i][0] === +inp.value) { e.preventDefault(); clavier = false; clearTimeout(attente); attente = setTimeout(suivante, 60); }
     });
     el.suite.addEventListener('click', function () { if (!el.suite.disabled) suivante(); });
     if (el.ret) el.ret.addEventListener('click', function () { if (i > 0) { i--; question(); focusQ(); vers(ecrans.q); } });
     var go = root.querySelector('[data-go]');
-    if (go) go.addEventListener('click', function () { M.mesure('debut'); Q = tirer(); i = 0; rep = []; valides = {}; question(); focusQ(); vers(ecrans.q); });
+    if (go) go.addEventListener('click', function () { M.mesure('debut'); Q = tirer(); i = 0; rep = []; valides = {}; vus = {}; question(); focusQ(); vers(ecrans.q); });
 
     // dernier résultat gardé dans ce navigateur : rappel sur l'écran d'accueil, et « revoir » si la page le propose
     var cleDernier = (M.D.cle || 'pc') + '_dernier';
@@ -314,9 +614,9 @@
         b.style.cssText = 'margin:0 0 0 6px;padding:8px 6px;min-height:40px;border:0;background:none;color:var(--gold);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer';
         rap.appendChild(b);
         b.addEventListener('click', function () {
-          Q = QR; rep = dernier.rep.slice(); valides = {}; rep.forEach(function (x, n) { valides[n] = true; }); i = Q.length - 1;
+          Q = QR; rep = dernier.rep.slice(); valides = {}; vus = {}; rep.forEach(function (x, n) { valides[n] = true; vus[n] = true; }); i = Q.length - 1;
           var r = calcule(rep, Q);
-          afficher(r, rep, Q);
+          afficher(r, rep, Q, true);
           M.mesure('revoir', { resultat: String(r.cle || '') });
         });
       }

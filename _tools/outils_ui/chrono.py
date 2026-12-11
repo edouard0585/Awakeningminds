@@ -5,7 +5,10 @@ la suivante), tours avec écarts, plein écran (API Fullscreen, ou plein écran 
 toutes les N minutes (bol ou gong du dépôt, assets/outils/gongs/, programmée sur l'horloge audio), raccourcis clavier,
 écran gardé allumé, temps dans le titre de l'onglet, journal de méditation local (aucun compte, rien n'est envoyé).
 À la fin d'une séance : un résumé, des séances guidées et l'encadré de l'app.
-Script : assets/outils/chrono.js. Textes : _tools/outils/chrono_<langue>.json (clé « outil »)."""
+Habillage (11-12-2026) : boîtier de laiton poli au bord moleté et cadran bleu nuit soleillé (images peintes
+assets/outils/chrono/cadran-laiton-soleille-*.webp), chiffres et graduations dorés, verre bombé, aiguille fine qui suit
+la perle, boutons-poussoirs de laiton, icônes du bol et du gong (les mêmes que dans l'app).
+Script : assets/outils/chrono.js (inchangé). Textes : _tools/outils/chrono_<langue>.json (clé « outil »)."""
 import math
 
 JS = ['commun', 'chrono']
@@ -13,6 +16,18 @@ CLOCHES = [0, 1, 5, 10, 15]        # une cloche toutes les N minutes (0 : aucune
 SONS = ['bol', 'gong']             # assets/outils/gongs/<nom>.mp3
 SEANCES_COURT = ['learnFirstSilence', 'appren08']   # après une séance de moins de 10 min
 SEANCES_LONG = ['appren05', 'tradi02']              # après une séance plus longue
+IMG = '/assets/outils/chrono/'
+CADRAN = IMG + 'cadran-laiton-soleille-'
+ICONES_SON = {                     # (fichier, {langue: (alt, title)}) : images de l'app, 28 px (et 56 px pour les écrans denses)
+    'bol': ('bol-chantant-bronze', {
+        'fr': ('Bol chantant de bronze ciselé posé sur un coussin rouge, avec son maillet', 'Bol chantant de bronze'),
+        'en': ('Engraved bronze singing bowl on a red cushion, with its mallet', 'Bronze singing bowl'),
+        'es': ('Cuenco cantor de bronce cincelado sobre un cojín rojo, con su mazo', 'Cuenco cantor de bronce')}),
+    'gong': ('gong-sur-portique', {
+        'fr': ('Gong de bronze suspendu à un portique de bois sculpté', 'Gong de bronze'),
+        'en': ('Bronze gong hanging from a carved wooden stand', 'Bronze gong'),
+        'es': ('Gong de bronce colgado de un soporte de madera tallada', 'Gong de bronce')}),
+}
 
 # Plein écran : mêmes règles pour :fullscreen, :-webkit-full-screen et le repli .ch-plein (iPhone) ; une liste de
 # sélecteurs avec un pseudo-classe inconnu serait ignorée en entier, d'où trois copies.
@@ -20,7 +35,7 @@ _PLEIN = """
 .ch-g§{width:100%;max-width:none;height:100%;margin:0;border:0;border-radius:0;align-content:center;gap:clamp(16px,3vh,30px);overflow:auto;
  padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));
  background:radial-gradient(58% 52% at 50% 40%,rgba(200,180,140,.17),rgba(9,8,18,0) 72%),radial-gradient(40% 40% at 12% 8%,rgba(122,96,180,.14),rgba(9,8,18,0) 70%),#0b0a16}
-.ch-g§ .ch-cadran{width:min(78vmin,640px)}
+.ch-g§ .ch-cadran{width:min(78vmin,640px);background-image:-webkit-image-set(url(/assets/outils/chrono/cadran-laiton-soleille-760.webp) 1x,url(/assets/outils/chrono/cadran-laiton-soleille-1140.webp) 2x);background-image:image-set(url(/assets/outils/chrono/cadran-laiton-soleille-760.webp) 1x,url(/assets/outils/chrono/cadran-laiton-soleille-1140.webp) 2x)}
 .ch-g§ .ch-temps{font-size:clamp(60px,12.5vmin,148px)}
 .ch-g§ .ch-cs{font-size:.4em}
 .ch-g§ .ch-etat{font-size:clamp(11.5px,1.7vmin,15px)}
@@ -36,18 +51,32 @@ CSS = """
  border:1px solid rgba(var(--acc-rgb),.3);background:radial-gradient(64% 56% at 50% 36%,rgba(var(--acc-rgb),.14),rgba(255,255,255,0) 72%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008))}
 .ch-g.ch-plein{position:fixed;inset:0;z-index:2147483000}
 .ch-pl{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;
- border:1px solid rgba(255,255,255,.16);background:rgba(10,10,20,.4);color:var(--muted);transition:color .15s,border-color .15s,background .15s}
-.ch-pl:hover{color:#fff7e8;border-color:rgba(212,175,106,.6);background:rgba(212,175,106,.1)}
+ border:0;color:#EBCB8B;background:radial-gradient(circle at 50% 36%,#2a2946,#11101f 74%);
+ box-shadow:0 0 0 1.5px #7d5b25,0 0 0 2.5px #d9b46a,0 0 0 3.5px #5a3c12,inset 0 -3px 6px rgba(0,0,0,.55),0 8px 16px -8px rgba(0,0,0,.8);
+ transition:color .15s,box-shadow .15s}
+.ch-pl:hover{color:#fff3d2;box-shadow:0 0 0 1.5px #9a7433,0 0 0 2.5px #f3d495,0 0 0 3.5px #6b4b1c,inset 0 -3px 6px rgba(0,0,0,.55),0 0 16px rgba(243,206,140,.35)}
+.ch-pl svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
 .ch-pl svg{width:18px;height:18px}
 .ch-pl .so,.ch[data-plein="1"] .ch-pl .en{display:none}.ch[data-plein="1"] .ch-pl .so{display:block}
-.ch-cadran{position:relative;width:min(100%,370px);aspect-ratio:1}
+.ch-cadran{position:relative;width:min(100%,370px);aspect-ratio:1;border-radius:50%;
+ background:url(/assets/outils/chrono/cadran-laiton-soleille-380.webp) center/100% 100% no-repeat;
+ background-image:-webkit-image-set(url(/assets/outils/chrono/cadran-laiton-soleille-380.webp) 1x,url(/assets/outils/chrono/cadran-laiton-soleille-760.webp) 2x);
+ background-image:image-set(url(/assets/outils/chrono/cadran-laiton-soleille-380.webp) 1x,url(/assets/outils/chrono/cadran-laiton-soleille-760.webp) 2x);
+ box-shadow:0 28px 60px -22px rgba(0,0,0,.9),0 10px 22px -12px rgba(0,0,0,.7)}
+.ch-cadran::after{content:"";position:absolute;inset:7.4%;border-radius:50%;pointer-events:none;
+ background:radial-gradient(78% 52% at 31% 9%,rgba(255,255,255,.15),rgba(255,255,255,.035) 56%,rgba(255,255,255,0) 72%),
+ radial-gradient(56% 34% at 70% 97%,rgba(170,190,255,.08),rgba(170,190,255,0) 72%);
+ box-shadow:inset 0 0 16px 3px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.12)}
 .ch-scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ch-fond{fill:none;stroke:rgba(255,255,255,.065);stroke-width:4.6}
+.ch-fond{fill:none;stroke:rgba(9,8,20,.86);stroke-width:4.5}
 .ch-voile{fill:url(#ch-voile)}
-.ch-gr line{stroke:rgba(245,230,200,.2);stroke-width:.7;stroke-linecap:round}
-.ch-gr line.m{stroke:rgba(245,230,200,.5);stroke-width:1.2}
-.ch-arc{fill:none;stroke:url(#ch-or);stroke-width:4.6;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(243,217,164,.5))}
-.ch-perle .h{fill:rgba(243,217,164,.22)}.ch-perle .c{fill:#fff7e8}
+.ch-gr,.ch-num{filter:drop-shadow(0 .5px .4px rgba(0,0,0,.75))}
+.ch-gr line{stroke:rgba(250,236,205,.46);stroke-width:.65;stroke-linecap:round}
+.ch-gr line.m{stroke:#EBCB8B;stroke-width:1.5}
+.ch-num text{font:600 7.6px 'Cormorant Garamond',Georgia,serif;fill:#E6C483;text-anchor:middle;dominant-baseline:central;letter-spacing:.02em}
+.ch-arc{fill:none;stroke:url(#ch-or);stroke-width:4.2;stroke-linecap:round;filter:drop-shadow(0 0 2.5px rgba(255,214,140,.55))}
+.ch-aig{fill:url(#ch-aig);stroke:rgba(10,6,2,.5);stroke-width:.28}
+.ch-perle .h{fill:url(#ch-lueur)}.ch-perle .c{fill:url(#ch-bille);stroke:rgba(60,38,10,.55);stroke-width:.35}
 .ch[data-etat="repos"] .ch-perle{opacity:.5}
 .ch[data-etat="cours"] .ch-perle .h{animation:ch-pouls 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ch-pouls{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.25);opacity:1}}
@@ -63,16 +92,22 @@ CSS = """
 .ch-b{display:grid;justify-items:center;gap:6px;min-width:68px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;
  font:500 13.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 .ch-bw{display:grid;place-items:center;height:78px}
-.ch-bi{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.035);
- color:#F5E6C8;transition:border-color .15s,background .15s,transform .15s}
-.ch-b:hover .ch-bi{border-color:rgba(212,175,106,.6);background:rgba(212,175,106,.1)}
+.ch-bi{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:0;color:#EBCB8B;
+ background:radial-gradient(circle at 50% 34%,#2c2b4a,#121121 74%);
+ box-shadow:0 0 0 2px #7d5b25,0 0 0 3.2px #e2bd74,0 0 0 4.6px #5a3c12,inset 0 2px 3px rgba(255,255,255,.07),inset 0 -4px 8px rgba(0,0,0,.6),0 12px 20px -10px rgba(0,0,0,.85);
+ transition:box-shadow .15s,transform .15s}
+.ch-bi svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.65))}
+.ch-b:hover .ch-bi{box-shadow:0 0 0 2px #9a7433,0 0 0 3.2px #f6d89c,0 0 0 4.6px #6b4b1c,inset 0 2px 3px rgba(255,255,255,.09),inset 0 -4px 8px rgba(0,0,0,.6),0 0 18px rgba(243,206,140,.3)}
 .ch-b:active .ch-bi{transform:scale(.96)}
 .ch-b svg{width:22px;height:22px}
-.ch-b[disabled]{opacity:.36;cursor:default}.ch-b[disabled] .ch-bi{border-color:rgba(255,255,255,.14);background:none;transform:none}
+.ch-b[disabled]{opacity:.4;cursor:default}.ch-b[disabled] .ch-bi{transform:none;box-shadow:0 0 0 2px #5e4520,0 0 0 3.2px #9c8150,0 0 0 4.6px #3d2a0e,inset 0 -4px 8px rgba(0,0,0,.6)}
 .ch-go{color:#fff7e8}
-.ch-go .ch-bi{width:78px;height:78px;border:0;color:#161122;background:linear-gradient(135deg,#F3D9A4,#b8934f);box-shadow:0 16px 36px -14px rgba(212,175,106,.9)}
-.ch-go:hover .ch-bi{background:linear-gradient(135deg,#F7E3B5,#c29d58);border:0}
-.ch-go svg{width:30px;height:30px}
+.ch-go .ch-bi{width:78px;height:78px;border:0;color:#2a1906;
+ background:radial-gradient(circle at 36% 27%,#fff7dc 0,#f5d792 15%,#d6a958 38%,#a6782f 66%,#6e4a16 100%);
+ box-shadow:inset 0 2px 2px rgba(255,250,228,.75),inset 0 -7px 12px rgba(70,40,8,.55),0 0 0 2px #5a3c12,0 0 0 3.6px #e2bd74,0 0 0 5px #4a3110,0 18px 36px -14px rgba(212,175,106,.85)}
+.ch-go:hover .ch-bi{background:radial-gradient(circle at 36% 27%,#fffbea 0,#f9e0a6 16%,#ddb466 40%,#ad8035 67%,#74501a 100%);
+ box-shadow:inset 0 2px 2px rgba(255,250,228,.8),inset 0 -7px 12px rgba(70,40,8,.5),0 0 0 2px #5a3c12,0 0 0 3.6px #f3d495,0 0 0 5px #4a3110,0 0 26px rgba(243,206,140,.45)}
+.ch-go svg{width:30px;height:30px;filter:drop-shadow(0 1px 0 rgba(255,244,210,.55))}
 .ch-go .pa,.ch[data-etat="cours"] .ch-go .pl{display:none}.ch[data-etat="cours"] .ch-go .pa{display:block}
 .ch-gauche .z,.ch[data-etat="pause"] .ch-gauche .t{display:none}.ch[data-etat="pause"] .ch-gauche .z{display:block}
 .ch-tours{width:100%;max-width:460px;max-height:252px;overflow:auto;overscroll-behavior:contain;border-top:1px solid rgba(255,255,255,.08)}
@@ -97,6 +132,8 @@ CSS = """
 .ch-r .ot-seg label{min-height:40px;padding:0 14px;font-size:14px}
 .ch-clf .ot-seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .ch-clf .ot-seg label{padding:0 4px;white-space:nowrap}
+.ch-sonf .ot-seg label{gap:8px;padding-left:7px}
+.ch-sonf label img{width:28px;height:28px;margin:0;border:0;border-radius:50%;flex:none;object-fit:cover;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 .ch-r .ot-switch{justify-self:start;margin:-4px 0 -6px;text-align:left}
 .ch-j .ot-k{margin:0}
 .ch-jt{margin:-6px 0 0;font:600 23px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
@@ -138,7 +175,7 @@ CSS = """
 @media(max-width:880px){.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "f" "r"}}
 @media(max-width:560px){.ch{gap:16px}.ch-g{padding:20px 10px 14px;border-radius:22px;gap:14px}.ch-cadran{width:min(100%,318px)}
  .ch-temps{font-size:clamp(46px,14vw,58px)}.ch.ch-h .ch-temps{font-size:clamp(36px,11vw,46px)}
- .ch-bi{width:54px;height:54px}.ch-go .ch-bi{width:72px;height:72px}.ch-bw{height:72px}.ch-b{min-width:62px}
+ .ch-bi{width:52px;height:52px}.ch-go .ch-bi{width:70px;height:70px}.ch-bw{height:72px}.ch-b{min-width:62px}
  .ch-bloc{padding:16px 14px 14px}.ch-clf .ot-seg label{padding:0 2px;font-size:13px}.ch-tours th,.ch-tours td{padding:8px 5px}}
 @media(prefers-reduced-motion:reduce){.ch[data-etat="cours"] .ch-cs{visibility:hidden}.ch[data-etat="cours"] .ch-perle .h{animation:none}}
 """ + CSS_PLEIN
@@ -146,15 +183,18 @@ CSS = """
 _SVG = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"'
 PLAY = '<svg class="pl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor"/></svg>'
 PAUSE = '<svg class="pa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></svg>'
-I_TOUR = f'<svg class="t" {_SVG}><path d="M6 21V4"/><path d="M6 4.6c3.1-1.7 5.9 1.7 9 0 1.2-.66 2.3-.86 3.4-.6v8.4c-1.1-.26-2.2-.06-3.4.6-3.1 1.7-5.9-1.7-9 0"/></svg>'
-I_ZERO = f'<svg class="z" {_SVG}><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25"/><path d="M4.6 4.4v4.2h4.2"/></svg>'
-I_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.6" y="6.6" width="10.8" height="10.8" rx="2.4" fill="currentColor"/></svg>'
+I_TOUR = (f'<svg class="t" {_SVG}><path d="M6 21V4" stroke="url(#ch-ic)"/>'
+          '<path d="M6 4.6c3.1-1.7 5.9 1.7 9 0 1.2-.66 2.3-.86 3.4-.6v8.4c-1.1-.26-2.2-.06-3.4.6-3.1 1.7-5.9-1.7-9 0" fill="url(#ch-ic)" fill-opacity=".3" stroke="url(#ch-ic)"/></svg>')
+I_ZERO = f'<svg class="z" {_SVG}><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25" stroke="url(#ch-ic)"/><path d="M4.6 4.4v4.2h4.2" stroke="url(#ch-ic)"/></svg>'
+I_STOP = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.6" y="6.6" width="10.8" height="10.8" rx="2.4" fill="url(#ch-ic)" '
+          'stroke="#3a2608" stroke-width=".6"/><path d="M8.4 9.2c.2-.6.6-.9 1.2-.95h4.2" fill="none" stroke="#fff4d6" stroke-opacity=".6" stroke-width=".9" stroke-linecap="round"/></svg>')
 I_PLEIN = f'<svg class="en" {_SVG}><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
 I_SORT = f'<svg class="so" {_SVG}><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
 
 
 def scene():
-    """Le cadran : piste, 60 graduations (une sur cinq plus marquée), arc doré (un tour par minute) et perle."""
+    """Le cadran : piste, 60 graduations (une sur cinq plus marquée), chiffres des secondes, arc doré (un tour par minute),
+    aiguille fine et perle (le groupe .ch-perle tourne avec la minute)."""
     gr = []
     for i in range(60):
         a = math.radians(i * 6)
@@ -162,19 +202,38 @@ def scene():
         x1, y1 = 100 + r1 * math.sin(a), 100 - r1 * math.cos(a)
         x2, y2 = 100 + r2 * math.sin(a), 100 - r2 * math.cos(a)
         gr.append(f'<line{" class=" + chr(34) + "m" + chr(34) if i % 5 == 0 else ""} x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}"/>')
+    num = ''.join(f'<text x="{100 + 68.6 * math.sin(math.radians(i * 30)):.2f}" y="{100 - 68.6 * math.cos(math.radians(i * 30)):.2f}">{i * 5 or 60}</text>'
+                  for i in range(12))
     return ('<svg class="ch-scene" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs>'
-            '<linearGradient id="ch-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBEBC6"/>'
-            '<stop offset=".5" stop-color="#E2C083"/><stop offset="1" stop-color="#A9843F"/></linearGradient>'
+            '<linearGradient id="ch-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0C8"/>'
+            '<stop offset=".5" stop-color="#EBC983"/><stop offset="1" stop-color="#A97E3A"/></linearGradient>'
+            '<linearGradient id="ch-ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1CC"/>'
+            '<stop offset=".55" stop-color="#E6C27C"/><stop offset="1" stop-color="#B08441"/></linearGradient>'
+            '<linearGradient id="ch-aig" gradientUnits="userSpaceOnUse" x1="100" y1="58" x2="100" y2="8">'
+            '<stop offset="0" stop-color="#C99A4F" stop-opacity="0"/><stop offset=".3" stop-color="#D9AE62" stop-opacity=".75"/>'
+            '<stop offset=".55" stop-color="#F0D191"/><stop offset="1" stop-color="#FFF8E6"/></linearGradient>'
+            '<radialGradient id="ch-lueur"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7B0" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="ch-bille" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFDF4"/><stop offset=".45" stop-color="#F6DFA8"/>'
+            '<stop offset="1" stop-color="#B58A44"/></radialGradient>'
             '<radialGradient id="ch-voile" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".09"/>'
             '<stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></radialGradient></defs>'
             '<circle class="ch-voile" cx="100" cy="100" r="74"/><circle class="ch-fond" cx="100" cy="100" r="91"/>'
-            f'<g class="ch-gr">{"".join(gr)}</g>'
+            f'<g class="ch-gr">{"".join(gr)}</g><g class="ch-num">{num}</g>'
             '<circle class="ch-arc" cx="100" cy="100" r="91" pathLength="1000" transform="rotate(-90 100 100)" stroke-dasharray="0 1000"/>'
-            '<g class="ch-perle"><circle class="h" cx="100" cy="9" r="6.4"/><circle class="c" cx="100" cy="9" r="3"/></g></svg>')
+            '<g class="ch-perle"><path class="ch-aig" d="M100 8.6 100.9 47.5Q100 52 99.1 47.5Z"/>'
+            '<path class="ch-aig" d="M100 39.6 101.7 43.6 100 47.6 98.3 43.6Z"/>'
+            '<circle class="h" cx="100" cy="9" r="6.4"/><circle class="c" cx="100" cy="9" r="3"/></g></svg>')
+
+
+def _img(c, nom, t, alt, titre):
+    E = c.E; b = IMG + nom
+    return (f'<img src="{b}-{t}.webp" srcset="{b}-{t}.webp 1x, {b}-{2 * t}.webp 2x" width="{t}" height="{t}" alt="{E(alt)}" '
+            f'title="{E(titre)}" loading="lazy" decoding="async" data-nosm>')
 
 
 def widget(c):
     o, E = c.o, c.E
+    lg = c.lang if c.lang in ('fr', 'en', 'es') else 'en'
     seg = lambda nom, vals, noms, cls='': ''.join(
         f'<input type="radio" name="{nom}" id="{nom}-{v}" value="{v}"><label for="{nom}-{v}">{E(noms[str(v)])}</label>' for v in vals)
     cmd = (f'<div class="ch-cmd">'
@@ -208,7 +267,9 @@ def widget(c):
          f'<fieldset class="ch-clf"><legend class="ot-k">{E(o["cloche"])}</legend><div class="ot-seg" role="radiogroup">'
          f'{seg("ch-cl", CLOCHES, o["cloches"])}</div></fieldset>'
          f'<fieldset class="ch-sonf"><legend class="ot-k">{E(o["son"])}</legend><div class="ot-seg" role="radiogroup">'
-         f'{seg("ch-son", SONS, o["sons"])}</div></fieldset>'
+         + ''.join(f'<input type="radio" name="ch-son" id="ch-son-{v}" value="{v}"><label for="ch-son-{v}">'
+                   f'{_img(c, ICONES_SON[v][0], 28, *ICONES_SON[v][1][lg])}{E(o["sons"][v])}</label>' for v in SONS)
+         + '</div></fieldset>'
          f'<button type="button" class="ot-switch ch-noter" role="switch" aria-checked="true"><i aria-hidden="true"></i>{E(o["noter"])}</button></div>'
          f'<div class="ch-bloc ch-j"><p class="ot-k">{E(o["j_t"])}</p><p class="ch-jt"></p>'
          f'<ol class="ch-jb" aria-label="{E(o["j_semaine"])}"></ol><p class="ch-jvide">{E(o["j_vide"])}</p><ul class="ch-jl" data-x="{E(croix)}"></ul>'

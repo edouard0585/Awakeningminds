@@ -24,6 +24,7 @@ import magasins  # badges officiels App Store / Google Play (encadrés « cta »
 import bandeau   # 06-11 : bandeau fin de téléchargement en haut de chaque page
 import tableaux  # 02-12 : tableaux lisibles sur téléphone
 import vitesse   # 06-11 : police de secours calée sur Cormorant Garamond (décalage CLS)
+import partage  # 11-12 : rangée « Partager » (réseaux sociaux, e-mail, copie du lien) sur chaque page indexable
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://meditadream.com'
@@ -80,13 +81,29 @@ def index_alts():
 SEPS = (' : ', ': ', ' — ', ' – ', ' - ', ', ', ' (', ' ; ', '. ')
 
 
-def titre_court(t, maxi=70):
+CONJ = re.compile(r'\s(?:et|ou|ni|and|or|nor|y|e|o|u)\s', re.I)
+
+
+def titre_court(t, maxi=70, repli=None):
     """Titre d'image court (≤ 70 car.) tiré d'un texte plus long : coupé au premier séparateur naturel
-    (deux-points, tiret, virgule…) placé après 15 caractères, sinon au dernier mot qui tient."""
+    (deux-points, tiret, virgule…) placé après 15 caractères. 11-12 : texte toujours entier (règle d'Edouard) : jamais
+    à la virgule d'une énumération (« sensation, émotion et pensée »), et sans séparateur sûr, le texte complet de repli
+    (nom de la page) plutôt qu'une phrase arrêtée au dernier mot qui tient."""
     t = re.sub(r'\s+', ' ', t or '').strip()
     if len(t) <= maxi: return t
-    coupes = [i for i in (t.find(x, 15) for x in SEPS) if 15 <= i <= maxi]
+    coupes = []
+    for x in SEPS:
+        i = t.find(x, 15)
+        while 15 <= i <= maxi:
+            suite = re.split(r'[,;:.(—–]', t[i + len(x):], maxsplit=1)[0] if x in (', ', ' ; ') else ''
+            if not CONJ.search(' ' + suite + ' '):
+                coupes.append(i)
+                break
+            i = t.find(x, i + 1)
     if coupes: return t[:min(coupes)].rstrip(' ,;:—–-(.')
+    if repli:
+        r = titre_court(repli, maxi)
+        if r: return r
     return t[:maxi].rsplit(' ', 1)[0].rstrip(' ,;:—–-(.')
 
 
@@ -127,7 +144,7 @@ def corrige(s, l, alts):
                 t = ATTR('alt').sub(lambda _: f' alt="{alt}"', t, 1) if a else t.replace('<img', f'<img alt="{alt}"', 1)
         ti0 = ATTR('title').search(t)
         if not ti0 or len(html.unescape(ti0.group(1))) > 70:
-            ti = titre_court(html.unescape(ti0.group(1)) if ti0 else (carte or html.unescape((ATTR('alt').search(t) or [None, ''])[1])))
+            ti = titre_court(html.unescape(ti0.group(1)) if ti0 else (carte or html.unescape((ATTR('alt').search(t) or [None, ''])[1])), repli=nom_page(s))
             if ti:
                 ti = html.escape(ti, quote=True)
                 t = ATTR('title').sub(lambda _: f' title="{ti}"', t, 1) if ti0 else t[:-1].rstrip('/').rstrip() + f' title="{ti}">'
@@ -243,6 +260,7 @@ def main():
         s2 = vitesse.ajoute(s2, l, r)
         s2 = tableaux.ajoute(s2, l, r)
         s2 = reseaux.ajoute(s2, l, racine=(r == 'index.html'))
+        s2 = partage.ajoute(s2, l, r, indexable=indexable(s2))
         loc = canonique(s2)
         if loc and indexable(s2): s2 = image_ld(s2, l, loc)
         if s2 != s: open(f, 'w', encoding='utf-8').write(s2); total += n

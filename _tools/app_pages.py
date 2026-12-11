@@ -118,9 +118,10 @@ def section_theme(x, lang):
               f'loading="lazy" decoding="async"><figcaption>{E(sh["cap"].replace("{meds}", "").replace("{cats}", "").replace("{worlds}", ""))}</figcaption></figure>')
     if x.get('liens'):   # 15-11 : sources externes [texte, adresse], en nofollow, avant les paragraphes (mentions)
         h += '<ul class="ap-sources">' + ''.join(f'<li><a href="{E(u_)}" rel="nofollow noopener" target="_blank">{E(t_)}</a></li>' for t_, u_ in x['liens']) + '</ul>'
-    h += ''.join(f'<p>{E(q)}</p>' for q in x.get('p', []))
-    if x.get('ul'): h += '<ul>' + ''.join(f'<li>{E(b)}</li>' for b in x['ul']) + '</ul>'
-    if x.get('ol'): h += '<ol class="ap-etapes">' + ''.join(f'<li>{E(b)}</li>' for b in x['ol']) + '</ol>'
+    # 11-12 (maillage) : paragraphes et listes acceptent [ancre](/chemin) et **gras**, comme les piliers
+    h += ''.join(f'<p>{piliers.rich(q)}</p>' for q in x.get('p', []))
+    if x.get('ul'): h += '<ul>' + ''.join(f'<li>{piliers.rich(b)}</li>' for b in x['ul']) + '</ul>'
+    if x.get('ol'): h += '<ol class="ap-etapes">' + ''.join(f'<li>{piliers.rich(b)}</li>' for b in x['ol']) + '</ol>'
     if x.get('table'):   # 15-11 : tableau comparatif (première colonne = en-tête de ligne), défilement horizontal sur téléphone
         tb = x['table']
         h += ('<div class="ap-table"><table><thead><tr>' + ''.join(f'<th scope="col">{E(c)}</th>' for c in tb['head']) + '</tr></thead><tbody>'
@@ -539,7 +540,8 @@ def header(lang, here, alt_of):
     lg = ''.join(f'<a href="{alt_of(x)}" class="{"on" if x == lang else ""}">{x.upper()}</a>' for x in LANGS)
     return (f'<header><div class="wrap"><a href="/{lang}/" class="b">← {E(t["home"])}</a>'
             f'<a href="{u(lang, "med")}" class="hx">{E(t["med"])}</a><a href="/{lang}/blog/" class="hx">{E(t["blog"])}</a>'
-            + piliers.menu_html(lang, here, [(t['med'], u(lang, 'med')), (t['blog'], f'/{lang}/blog/')])   # 24-10 : les 9 pages piliers dans le menu principal
+            + piliers.menu_html(lang, here, [(t['med'], u(lang, 'med')), (t['blog'], f'/{lang}/blog/')],   # 24-10 : les 9 pages piliers dans le menu principal
+                                langs=[(x, alt_of(x)) for x in LANGS])   # 11-12 : langues reprises dans le menu du téléphone
             + f'<div class="lg">{lg}</div></div></header>' + piliers.MENU_JS)
 
 
@@ -784,12 +786,12 @@ def build(bb):
             body = (crumbs(lang, bc) + f'<article><div class="ap-hero">{HERO_CAT(cid, lang)}'
                     f'<div><h1>{E(s["h1"])}</h1>{meta}</div></div>'
                     + ''.join(f'<p class="lead">{E(x)}</p>' for x in s['intro'][:1])
-                    + ''.join(f'<p class="intro">{E(x)}</p>' for x in s['intro'][1:] if (lang, cid) in EXTRAIT_APRES)
+                    + ''.join(f'<p class="intro">{piliers.rich(x)}</p>' for x in s['intro'][1:] if (lang, cid) in EXTRAIT_APRES)   # 11-12 : liens permis hors du chapeau
                     + ext_html   # 02-12 : l'extrait à écouter juste après l'introduction (sur mobile il arrivait au 2e écran), la suite du texte dessous
-                    + ''.join(f'<p class="intro">{E(x)}</p>' for x in s['intro'][1:] if (lang, cid) not in EXTRAIT_APRES)
+                    + ''.join(f'<p class="intro">{piliers.rich(x)}</p>' for x in s['intro'][1:] if (lang, cid) not in EXTRAIT_APRES)
                     + f'<h2>{E(t["list"])}</h2><ol class="ap-list">{items}</ol>'
                     # 15-10 : guide propre à chaque langue (pages qui visent une requête « comment faire »)
-                    + ''.join(f'<h2>{E(g["h2"])}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in g['p']) for g in s.get('guide', []))
+                    + ''.join(f'<h2>{E(g["h2"])}</h2>' + ''.join(f'<p>{piliers.rich(x)}</p>' for x in g['p']) for g in s.get('guide', []))
                     + cta(lang) + read
                     + f'<h2>{E(t["other"])}</h2><ul class="ap-links">{others}</ul>' + faq_html(lang, faq) + blog_cat_html(bb, lang, cid) + '</article>')
             ld = ld_tag({'@context': 'https://schema.org', '@graph': [
@@ -823,9 +825,9 @@ def build(bb):
             x = MX.get(wid) or {}
             xl = XL[lang]
             h2x = x.get('h2') or {}   # 07-11 soir (scores SEO) : intertitre propre au monde (mondes_<l>.json « h2 »), sinon le libellé commun
-            extra = ((f'<h2>{E(h2x.get("qui") or xl["qui"])}</h2><p class="intro">{E(x["pour_qui"])}</p>' if x.get('pour_qui') else '')
-                     + (f'<h2>{E(h2x.get("deroule") or xl["deroule"])}</h2><p class="intro">{E(x["deroule"])}</p>' if x.get('deroule') else '')
-                     + (f'<h2>{E(h2x.get("conseils") or xl["conseils"])}</h2><ul>' + ''.join(f'<li>{E(c)}</li>' for c in x['conseils']) + '</ul>' if x.get('conseils') else ''))
+            extra = ((f'<h2>{E(h2x.get("qui") or xl["qui"])}</h2><p class="intro">{piliers.rich(x["pour_qui"])}</p>' if x.get('pour_qui') else '')   # 11-12 : liens permis
+                     + (f'<h2>{E(h2x.get("deroule") or xl["deroule"])}</h2><p class="intro">{piliers.rich(x["deroule"])}</p>' if x.get('deroule') else '')
+                     + (f'<h2>{E(h2x.get("conseils") or xl["conseils"])}</h2><ul>' + ''.join(f'<li>{piliers.rich(c)}</li>' for c in x['conseils']) + '</ul>' if x.get('conseils') else ''))
             wfaq = [tuple(q) for q in x.get('faq', [])]
             s = p['worlds'][wid]; path = u(lang, 'world', s['slug'])
             alts = {x: u(x, 'world', P[x]['worlds'][wid]['slug']) for x in P if wid in P[x]['worlds']}

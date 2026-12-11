@@ -1,13 +1,16 @@
 # -*- coding: utf-8 -*-
-"""Test méditation (« Quelle méditation choisir ? », 11-12-2026) : sept questions courtes et une boussole dont l'aiguille
-s'oriente à chaque réponse vers six familles de séances, tirées du catalogue de l'app. Résultat : la famille qui te
-ressemble et le classement des trois premières, pourquoi en deux phrases, cinq séances de l'app choisies selon ton temps
-et ton expérience (comme le premier lancement de l'app : séances ouvertes dès le départ, pas de séance avancée pour qui
-débute), un conseil pour ce soir, trois outils du site, les magasins et le partage.
-Moteur : assets/outils/parcours.js (mode « profil », pourcent « accord ») ; boussole, première phrase du pourquoi et choix
-des séances : assets/outils/test.js (window.MDO_PC). Textes : _tools/outils/test_<langue>.json (clé « outil »).
+"""Test méditation (« Quelle méditation choisir ? », 11-12-2026) : quatorze questions courtes et une boussole ancienne en
+laiton dont l'aiguille s'oriente à chaque réponse vers six familles de séances, tirées du catalogue de l'app.
+Résultat : la famille qui te ressemble, pourquoi (tes réponses nommées), deux ou trois conseils sur mesure choisis selon
+tes réponses (data-si, du plus important au moins important), le classement des trois premières familles, cinq séances
+de l'app choisies selon ton temps, ton moment, ton expérience et tes réponses (comme le premier lancement de l'app :
+séances ouvertes dès le départ, pas de séance avancée pour qui débute), un premier pas pour ce soir, ce que tu as appris
+et trois outils du site choisis selon tes réponses.
+Moteur : assets/outils/parcours.js (mode « profil », pourcent « accord ») ; boussole, première phrase du pourquoi, ligne et
+choix des séances : assets/outils/test.js (window.MDO_PC). Textes : _tools/outils/test_<langue>.json (clé « outil »).
+Images : assets/outils/test/ (cadran de laiton rendu à part, icônes peintes de l'app recadrées pour les médaillons).
 Ce module installe aussi le contournement du nom « types » (voir _charge_types)."""
-import os, sys, math, random, importlib.util
+import os, sys, math, re, importlib.util
 
 JS = ['commun', 'test', 'parcours']
 
@@ -46,31 +49,144 @@ FAMILLES = ['souffle', 'corps', 'images', 'voyage', 'coeur', 'attention']
 COUL = {'souffle': '120,192,232', 'corps': '236,172,118', 'images': '172,152,244', 'voyage': '214,140,222',
         'coeur': '242,140,162', 'attention': '122,208,170'}
 # Questions (dans l'ordre) : id et points de chaque réponse par famille. Textes : outil.questions du JSON, même ordre.
+# 11-12 : 7 → 14 questions (posture, esprit, ressenti, respiration, emotions, imagination, frein) ; équilibre vérifié
+# par travail/test/simu.py (chaque famille gagne 14 à 19 % des tirages au hasard).
 QUESTIONS = [
     ('but', [{'souffle': 3, 'corps': 1}, {'corps': 3, 'souffle': 1, 'images': 1}, {'attention': 3, 'souffle': 1},
              {'coeur': 3, 'attention': 1}, {'images': 3, 'voyage': 1}, {'voyage': 3, 'images': 1}]),
-    ('temps', [{'souffle': 1}, {'attention': 1, 'coeur': 1}, {'corps': 1, 'images': 1}, {'voyage': 1, 'images': 1}]),
     ('niveau', [{'attention': 1, 'souffle': 1}, {'souffle': 1, 'corps': 1}, {'attention': 1, 'coeur': 1}, {'voyage': 1, 'images': 1}]),
-    ('aide', [{'images': 2, 'coeur': 1, 'corps': 1}, {'attention': 3}, {'souffle': 3}, {'corps': 3}, {'images': 3, 'voyage': 1}, {'coeur': 3}]),
+    ('temps', [{'souffle': 1}, {'attention': 1, 'coeur': 1}, {'corps': 1, 'images': 1}, {'voyage': 1, 'images': 1}]),
     ('moment', [{'attention': 2, 'souffle': 1}, {'souffle': 2, 'images': 1}, {'coeur': 1, 'corps': 1, 'images': 1}, {'corps': 3},
                 {'souffle': 2, 'coeur': 1}]),
-    ('apres', [{'corps': 3}, {'attention': 3}, {'coeur': 3}, {'souffle': 2, 'corps': 1}, {'images': 3}, {'voyage': 3}]),
+    ('posture', [{'attention': 1, 'souffle': 1}, {'attention': 2, 'voyage': 1}, {'corps': 2, 'images': 1, 'voyage': 1},
+                 {'attention': 1, 'corps': 1, 'images': 1}, {'souffle': 1, 'coeur': 1}]),
+    ('esprit', [{'attention': 2}, {'coeur': 2, 'attention': 1}, {'souffle': 2, 'coeur': 2}, {'images': 2, 'voyage': 2},
+                {'voyage': 2, 'attention': 1}]),
+    ('ressenti', [{'corps': 3}, {'souffle': 2, 'corps': 1}, {'corps': 2, 'coeur': 1}, {'voyage': 1, 'attention': 1, 'images': 1},
+                  {'corps': 2, 'attention': 1}]),
+    ('respiration', [{'souffle': 3}, {'attention': 1, 'images': 1}, {'images': 2, 'corps': 1, 'coeur': 1}, {'souffle': 1, 'corps': 1}]),
+    ('emotions', [{'voyage': 2, 'attention': 1}, {'souffle': 1, 'coeur': 1}, {'souffle': 2, 'corps': 1, 'coeur': 1}, {'coeur': 3},
+                  {'coeur': 2, 'souffle': 1}]),
+    ('imagination', [{'images': 3, 'voyage': 1}, {'attention': 1, 'images': 1, 'voyage': 1}, {'corps': 2, 'images': 1},
+                     {'images': 1, 'voyage': 1, 'attention': 1}, {'attention': 2, 'corps': 1}]),
+    ('aide', [{'images': 2, 'coeur': 1, 'corps': 1}, {'attention': 3}, {'souffle': 3}, {'corps': 3}, {'images': 3, 'voyage': 1}, {'coeur': 3}]),
     ('curiosite', [{'voyage': 3}, {'voyage': 1, 'images': 2}, {'attention': 1, 'coeur': 1, 'corps': 1}]),
+    ('frein', [{'souffle': 1, 'attention': 1}, {'attention': 1, 'coeur': 1}, {'corps': 1}, {'souffle': 1, 'images': 1},
+               {'voyage': 2, 'images': 1}, {}]),
+    ('apres', [{'corps': 3}, {'attention': 3}, {'coeur': 3}, {'souffle': 2, 'corps': 1}, {'images': 3}, {'voyage': 3}]),
 ]
+# Étiquettes des réponses (une liste par option, même ordre) : conditions « tag:… » et choix des séances dans test.js
+# (une séance qui partage une étiquette remonte ; « sans-souffle » fait descendre les séances centrées sur le souffle,
+# « sommeil » celles qui réveillent, étiquetées « eveil » dans ETIQ).
+TAGS = {
+    'but': [['stress', 'court'], ['sommeil'], ['souffle', 'silence'], ['compassion'], ['visuel'], ['explore']],
+    'niveau': [['debut'], [], [], []],
+    'temps': [['court'], [], [], []],
+    'moment': [[], ['court'], [], ['sommeil'], ['stress', 'court']],
+    'posture': [[], ['silence'], ['corps'], ['marche'], ['court', 'yeux']],
+    'esprit': [['souffle'], ['compassion'], ['stress'], ['visuel'], ['explore']],
+    'ressenti': [['corps'], ['marche', 'energie'], ['energie'], [], ['corps']],
+    'respiration': [['souffle'], [], ['sons', 'corps', 'sans-souffle'], []],
+    'emotions': [[], [], ['stress'], ['confiance', 'compassion'], ['compassion']],
+    'imagination': [['visuel'], ['sons'], ['corps'], [], ['sons', 'corps']],
+    'aide': [[], ['silence'], ['souffle'], ['corps'], ['visuel'], ['compassion']],
+    'curiosite': [['explore'], [], []],
+    'frein': [['court'], ['debut', 'confiance'], [], ['motivation'], ['visuel', 'marche'], []],
+    'apres': [['corps'], ['silence'], ['compassion'], ['souffle'], ['visuel'], ['explore']],
+}
 TEMPS = [5, 10, 20, 30]     # minutes visées selon la réponse à « temps »
 NIVEAUX = [0, 1, 1, 2]      # 0 = première fois, 1 = quelques fois ou reprise, 2 = habitude
 NIV = {'beginner': 0, 'intermediate': 1, 'advanced': 2}
-# Séances candidates de chaque famille (toutes ouvertes dès le départ dans l'app) ; test.js en garde cinq selon le temps et
-# l'expérience, dans l'ordre de préférence en cas d'égalité.
+# Séances candidates de chaque famille (toutes ouvertes dès le départ dans l'app : la moitié la plus simple de chaque
+# catégorie, voir src/lib/unlockPolicy.ts) ; test.js en garde cinq selon le temps, l'expérience et les étiquettes, dans
+# l'ordre de préférence en cas d'égalité.
 SEANCES = {
-    'souffle': ['4minut01', 'appren02', 'corps07', '4minut05', 'corps01', 'corps04', 'learnFirstSilence', 'corps05'],
-    'corps': ['4minut05', 'corps07', 'corps05', 'corpsc03', 'corps02', 'appren06', 'cons02', 'chi01', 'chi02'],
-    'images': ['4minut01', 'tradi05', 'lieux04', 'lieux05', 'lieux02', 'visual04', 'visual02', 'miniav02', 'miniav01'],
-    'voyage': ['4minut01', 'guides04', 'consci05', 'consci04', 'trance07', 'shaman03', 'microd01', 'trance06', 'savoir01'],
-    'coeur': ['4minut03', 'cons06', 'tradi03', 'croiss09', 'croiss06', 'croiss03', 'ombre01', 'buddhi07', 'guides01'],
-    'attention': ['learnFirstSilence', 'appren08', 'tradi02', 'appren04', 'appren02', 'appren06', 'buddhi03'],
+    'souffle': ['4minut01', 'appren02', 'corps07', '4minut05', 'corps01', 'corps04', '4minut06', 'learnFirstSilence', 'corps05', 'visual04'],
+    'corps': ['4minut05', 'corpsc03', 'corps05', 'corps02', 'corps07', 'appren06', 'visual03', 'cons02', 'chi01', 'chi02', 'tradi05'],
+    'images': ['4minut01', 'lieux04', 'tradi05', 'lieux05', 'lieux02', 'lieux06', 'visual04', 'visual03', 'visual02', 'miniav02', 'miniav01'],
+    'voyage': ['4minut01', 'guides04', 'consci05', 'consci04', 'trance07', 'shaman03', 'microd01', 'trance06', 'savoir01', 'miniav02'],
+    'coeur': ['4minut03', 'cons06', 'tradi03', 'croiss09', 'croiss06', 'croiss03', 'ombre01', 'ombre09', 'ombre08', '4minut06', 'buddhi07', 'guides01'],
+    'attention': ['learnFirstSilence', 'appren08', 'tradi02', 'appren04', 'appren02', 'appren06', 'tradi08', 'tradi05', 'tradi04', 'buddhi03'],
 }
-# Outils du site proposés avec chaque famille (adresse du plan tant que la page n'est pas construite)
+# Étiquettes des séances (mêmes mots que TAGS)
+ETIQ = {
+    '4minut01': ['court', 'stress'], '4minut03': ['court', 'compassion'], '4minut05': ['court', 'corps', 'stress'],
+    '4minut06': ['court', 'stress', 'compassion'], 'appren02': ['souffle', 'debut'], 'appren04': ['yeux', 'debut', 'eveil'],
+    'appren06': ['debut', 'eveil'], 'appren08': ['debut', 'court'], 'learnFirstSilence': ['silence', 'debut', 'court'],
+    'corps01': ['souffle', 'corps', 'sommeil'], 'corps02': ['souffle', 'corps'], 'corps04': ['souffle', 'visuel'], 'corps05': ['corps', 'visuel', 'sommeil'],
+    'corps07': ['stress', 'souffle', 'court'], 'corpsc03': ['sommeil', 'corps'], 'cons02': ['corps', 'sommeil'],
+    'chi01': ['energie', 'corps', 'eveil'], 'chi02': ['energie', 'corps', 'eveil'], 'tradi02': ['silence', 'court'], 'tradi03': ['compassion', 'court'],
+    'tradi04': ['compassion', 'court'], 'tradi05': ['marche', 'court', 'eveil'], 'tradi08': ['silence', 'court'],
+    'lieux02': ['visuel'], 'lieux04': ['visuel'], 'lieux05': ['visuel', 'explore'], 'lieux06': ['visuel'],
+    'visual02': ['visuel'], 'visual03': ['corps'], 'visual04': ['sons'], 'miniav01': ['visuel', 'explore'], 'miniav02': ['visuel', 'explore'],
+    'guides04': ['explore'], 'guides01': ['compassion', 'explore'], 'consci04': ['explore', 'visuel'], 'consci05': ['explore', 'visuel'],
+    'trance07': ['explore'], 'trance06': ['explore'], 'shaman03': ['explore'], 'microd01': ['explore'], 'savoir01': ['explore'],
+    'cons06': ['compassion', 'court'], 'croiss09': ['confiance', 'court'], 'croiss06': ['confiance'], 'croiss03': ['compassion'],
+    'ombre01': ['compassion'], 'ombre08': ['confiance'], 'ombre09': ['confiance', 'court'], 'buddhi07': ['compassion', 'visuel'],
+    'buddhi03': ['silence'],
+}
+# Conseils sur mesure : clé du texte (outil.conseils du JSON) → condition data-si (« !o:x=1 » plutôt que « o:x!=1 » : vrai
+# aussi quand la question manque, pour « Revoir » un résultat de l'ancienne version à 7 questions). Le bilan en garde trois, dans l'ordre
+# URGENTS + DEBUT + PREMIERS[famille] + ORDRE ; sans aucun conseil, le repli de la famille (familles[k].conseil).
+CONSEILS = {
+    'souffle_gene': 'o:respiration=2',
+    'chagrin': 'o:emotions=4',
+    'severe': 'o:emotions=3',
+    'premiere': 'o:niveau=0 & o:temps=0,1',
+    'debut_long': 'o:niveau=0 & o:temps=2,3',
+    'reprise': 'o:niveau=2',
+    'avance': 'o:niveau=3 & o:curiosite=0',
+    'temps_court': 'o:temps=0 | o:frein=0',
+    'stress': 'o:emotions=2 | o:moment=4',
+    'souffle_haut': 'o:respiration=0',
+    'esprit_saute': 'o:esprit=0',
+    'esprit_ressasse': 'o:esprit=1',
+    'tension': 'o:ressenti=0',
+    'bouge': 'o:ressenti=1 & !o:posture=3',
+    'energie': 'o:ressenti=2 & !o:frein=2',
+    'corps_absent': 'o:ressenti=4',
+    'images_peu': 'o:imagination=4',
+    'images_sons': 'o:imagination=1',
+    'images_vives': 'o:imagination=0',
+    'posture_dos': 'o:posture=2 & !o:frein=2',
+    'posture_marche': 'o:posture=3',
+    'posture_partout': 'o:posture=4 & !o:temps=0 & !o:frein=0',
+    'peur': 'o:frein=1',
+    'sommeil_ok': 'o:frein=2 & o:but=1',
+    'endormir': 'o:frein=2 & !o:but=1',
+    'tenir': 'o:frein=3',
+    'ennui': 'o:frein=4 & !o:ressenti=1',
+    'reveil': 'o:moment=0',
+    'lit': 'o:moment=3 & !o:frein=2',
+}
+URGENTS = ['souffle_gene', 'chagrin', 'severe']
+DEBUT = ['premiere', 'debut_long', 'reprise']
+PREMIERS = {
+    'souffle': ['stress', 'souffle_haut', 'temps_court', 'posture_partout', 'esprit_saute', 'reveil'],
+    'corps': ['tension', 'sommeil_ok', 'lit', 'endormir', 'corps_absent', 'posture_dos', 'bouge', 'energie'],
+    'images': ['images_peu', 'images_vives', 'images_sons', 'posture_dos', 'ennui', 'lit'],
+    'voyage': ['avance', 'images_peu', 'images_vives', 'ennui', 'posture_dos'],
+    'coeur': ['esprit_ressasse', 'stress', 'peur', 'tenir'],
+    'attention': ['esprit_saute', 'esprit_ressasse', 'posture_marche', 'reveil', 'peur', 'temps_court'],
+}
+ORDRE = ['avance', 'temps_court', 'stress', 'tension', 'esprit_saute', 'esprit_ressasse', 'souffle_haut', 'images_peu', 'corps_absent',
+         'sommeil_ok', 'endormir', 'peur', 'tenir', 'energie', 'bouge', 'ennui', 'posture_dos', 'posture_marche', 'posture_partout',
+         'images_sons', 'images_vives', 'reveil', 'lit']
+# Outils du site : d'abord ceux qu'une réponse appelle (dans cet ordre), puis ceux de la famille ; trois au total.
+OUTILS_SI = [
+    ('stress', 'o:emotions=2 | o:moment=4'),
+    ('sommeil', 'o:but=1 | o:frein=2'),
+    ('jacobson', 'o:ressenti=0'),
+    ('bodyscan', 'o:ressenti=4 | o:imagination=2'),
+    ('respiration', 'o:respiration=0'),
+    ('humeur', 'o:emotions=1,4'),
+    ('sons', 'o:imagination=1'),
+    ('minuteur', 'o:aide=1 | o:niveau=3'),
+    ('defi21', 'o:frein=3'),
+    ('programme', 'o:niveau=0,2'),
+    ('mandala', 'o:imagination=0'),
+    ('types', 'o:curiosite=0'),
+]
 OUTILS_F = {'souffle': ['respiration', 'sphere', 'stress'], 'corps': ['bodyscan', 'jacobson', 'sons'],
             'images': ['mandala', 'sons', 'symboles'], 'voyage': ['types', 'symboles', 'quizchakras'],
             'coeur': ['humeur', 'sphere', 'types'], 'attention': ['minuteur', 'programme', 'chrono']}
@@ -87,90 +203,110 @@ PLAN = {'minuteur': ('minuteur-en-ligne', 'meditation-timer-online', 'temporizad
         'stress': ('test-de-stress', 'stress-level-test', 'test-de-estres'),
         'humeur': ('meteo-des-emotions', 'mood-check-in', 'como-me-siento-hoy'),
         'jacobson': ('relaxation-musculaire-progressive', 'progressive-muscle-relaxation', 'relajacion-muscular-progresiva'),
-        'bodyscan': ('body-scan-guide', 'guided-body-scan', 'body-scan-guiado')}
-# Icônes des familles (trait, carré de 24)
-ICONES = {
-    'souffle': '<path d="M3 8.6h10.2a2.7 2.7 0 1 0-2.7-2.7M3 12.4h15.2a2.7 2.7 0 1 1-2.7 2.7M3 16.2h7"/>',
-    'corps': '<circle cx="12" cy="5.2" r="2.3"/><path d="M12 8.6v5.2M6.2 11.8l5.8 2 5.8-2M4.6 19.2c2.3-1.5 4.8-2.2 7.4-2.2s5.1.7 7.4 2.2M8.6 17.4l3.4-3.6 3.4 3.6"/>',
-    'images': '<path d="M2.8 18.6l5.6-7.2 4 4.6 2.6-3 6.2 5.6z"/><circle cx="16.8" cy="6.6" r="2.3"/>',
-    'voyage': '<path d="M15.4 4.2a7.8 7.8 0 1 0 4.3 13.9 6.3 6.3 0 0 1-4.3-13.9z"/><path d="M6.2 3.6v3.6M4.4 5.4H8"/>',
-    'coeur': '<path d="M12 19.6s-7.2-4.4-7.2-9.6A3.9 3.9 0 0 1 12 7.9a3.9 3.9 0 0 1 7.2 2.1c0 5.2-7.2 9.6-7.2 9.6z"/>',
-    'attention': '<path d="M2.4 12s3.6-6.2 9.6-6.2 9.6 6.2 9.6 6.2-3.6 6.2-9.6 6.2S2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.7"/>',
-}
-LUNE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" '
-        'aria-hidden="true" focusable="false"><path d="M19.6 14.6A8.2 8.2 0 0 1 9.4 4.4a8.2 8.2 0 1 0 10.2 10.2z"/><path d="M16.4 3.4v2.8M15 4.8h2.8"/></svg>')
+        'bodyscan': ('body-scan-guide', 'guided-body-scan', 'body-scan-guiado'),
+        'sommeil': ('test-sommeil', 'sleep-quiz', 'test-del-sueno'),
+        'defi21': ('defi-21-jours', '21-day-challenge', 'reto-21-dias')}
+
+# Images (assets/outils/test/) : cadran de laiton (rendu procédural), icônes peintes de l'app dans les médaillons
+IMG = '/assets/outils/test/'
+CADRAN = 'boussole-ancienne-laiton'
+MEDAILLONS = {'souffle': 'medaillon-plume-galet', 'corps': 'medaillon-chat-coussin', 'images': 'medaillon-portail-etoile',
+              'voyage': 'medaillon-fiole-galaxie', 'coeur': 'medaillon-coeur-quartz', 'attention': 'medaillon-lampe-doree'}
+LANTERNE = 'lanterne-doree-lune'
+RAYON_MD = 102          # centre des médaillons (unités du cadran : 300 de diamètre)
+CREUX = 19.4            # rayon du creux d'un médaillon
+# étincelles sur l'émail (positions libres, hors médaillons et rose ; relatives au centre)
+SCINT = [(98.0, -21.2), (-55.3, -15.6), (-20.9, -67.1), (24.5, 80.9), (55.0, -56.7), (-109.4, 22.2), (-30.4, 92.7),
+         (40.7, -93.0), (-65.2, -88.2), (61.5, 92.9), (-53.6, -59.5)]
 
 CSS = """
 .te{position:relative}
 .te .ot-pc{max-width:none;margin:0}
 .te-bo{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto}
-.te-halo{position:absolute;left:50%;top:0;width:min(100%,300px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;pointer-events:none;
- background:radial-gradient(closest-side,rgba(var(--acc-rgb),.26),rgba(var(--acc-rgb),.06) 62%,rgba(10,10,20,0));animation:te-halo 8s ease-in-out infinite}
-@keyframes te-halo{0%,100%{opacity:.6;transform:translateX(-50%) scale(.94)}50%{opacity:1;transform:translateX(-50%) scale(1.05)}}
-.te-b{position:relative;display:block;width:min(100%,300px);height:auto;overflow:visible;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5));transition:width .5s ease}
-.te-disque{stroke:rgba(243,217,164,.2);stroke-width:1}
-.te-r1{fill:none;stroke:rgba(243,217,164,.46);stroke-width:1.3}
-.te-r2{fill:none;stroke:rgba(255,255,255,.08);stroke-width:1}
-.te-r3{fill:none;stroke:rgba(243,217,164,.24);stroke-width:1;stroke-dasharray:1.4 5.2}
-.te-tk{stroke:rgba(255,255,255,.2);stroke-width:1;stroke-linecap:round}.te-tk.m{stroke:rgba(243,217,164,.75);stroke-width:1.7}
-.te-ciel{fill:#fff;transform-origin:150px 150px;animation:te-tourne 260s linear infinite}
-@keyframes te-tourne{to{transform:rotate(360deg)}}
-.te-rose{fill:url(#te-g-rose);stroke:rgba(243,217,164,.4);stroke-width:.8;stroke-linejoin:round}
-.te-md{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,1.45,.5,1),opacity .6s}
-.te-mh{opacity:0;transition:opacity .6s}
-.te-mc{fill:rgba(var(--c),.1);stroke:rgba(var(--c),.55);stroke-width:1.2;transition:fill .5s,stroke .5s}
-.te-mi{fill:none;stroke:rgb(var(--c));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.82;transition:opacity .5s}
-.te-md.on .te-mh{opacity:1}
-.te-md.on .te-mc{fill:rgba(var(--c),.28);stroke:rgb(var(--c))}
-.te-md.on .te-mi{opacity:1}
-.te[data-etat=res] .te-md{transform:scale(var(--k,1))}
-.te[data-etat=res] .te-md:not(.on){opacity:.55}
-.te-ai{transform-origin:150px 150px;transition:transform 1.6s cubic-bezier(.34,1.5,.5,1)}
-.te-ai2{transform-origin:150px 150px;filter:drop-shadow(0 0 7px rgba(243,217,164,.5))}
-.te-n1{fill:#fff4dc}.te-n2{fill:#cf9f50}.te-s1{fill:rgba(255,255,255,.32)}.te-s2{fill:rgba(255,255,255,.13)}
-.te-cp{fill:url(#te-g-cap);stroke:rgba(0,0,0,.35);stroke-width:1}.te-cp2{fill:#15132a}
+.te-b{position:relative;width:min(100%,330px);aspect-ratio:1;transition:width .5s ease}
+.te-b::before{content:"";position:absolute;inset:-17%;border-radius:50%;pointer-events:none;
+ background:radial-gradient(closest-side,rgba(255,206,128,.3),rgba(var(--acc-rgb),.1) 58%,rgba(12,10,26,0));animation:te-halo 8s ease-in-out infinite}
+@keyframes te-halo{0%,100%{opacity:.6;transform:scale(.95)}50%{opacity:1;transform:scale(1.04)}}
+.te .te-b img.te-cadran{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;padding:0;border:0;border-radius:50%;
+ background:none;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.te-md{position:absolute;width:12.94%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(var(--s,1));
+ transition:transform .9s cubic-bezier(.3,1.45,.5,1),opacity .6s}
+.te .te-md img{position:relative;z-index:1;display:block;width:100%;height:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;
+ background:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.te-md::before{content:"";position:absolute;inset:-62%;border-radius:50%;opacity:0;transition:opacity .6s;
+ background:radial-gradient(closest-side,rgba(var(--c),.62),rgba(var(--c),.18) 55%,rgba(var(--c),0))}
+.te-md::after{content:"";position:absolute;inset:-10%;border-radius:50%;transition:box-shadow .6s;
+ box-shadow:0 0 0 1.6px rgba(var(--c),0),0 0 12px 1px rgba(var(--c),0)}
+.te-md.on::before{opacity:1}
+.te-md.on::after{box-shadow:0 0 0 1.6px rgba(var(--c),.95),0 0 14px 2px rgba(var(--c),.6)}
+.te[data-etat=res] .te-md{--s:var(--k,1)}
+.te[data-etat=res] .te-md:not(.on){opacity:.62}
+.te-sv{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.te-ai,.te-ai2{transform-origin:150px 150px}
+.te-sc path{fill:#fff7e0;transform-box:fill-box;transform-origin:center;opacity:.2;animation:te-scint 6s ease-in-out infinite}
+@keyframes te-scint{0%,100%{opacity:.12;transform:scale(.55)}50%{opacity:.95;transform:scale(1.1)}}
+.te-eclat{animation:te-eclat 7s ease-in-out infinite}
+@keyframes te-eclat{0%,100%{opacity:.5}50%{opacity:1}}
 /* accueil : l'aiguille cherche, chaque médaillon s'allume quand elle passe */
 .te[data-etat=intro] .te-ai2{animation:te-cherche 12s linear infinite}
 @keyframes te-cherche{to{transform:rotate(360deg)}}
-.te[data-etat=intro] .te-mh{animation:te-phare 12s linear infinite}
-.te[data-etat=intro] .te-md:nth-of-type(2) .te-mh{animation-delay:2s}.te[data-etat=intro] .te-md:nth-of-type(3) .te-mh{animation-delay:4s}
-.te[data-etat=intro] .te-md:nth-of-type(4) .te-mh{animation-delay:6s}.te[data-etat=intro] .te-md:nth-of-type(5) .te-mh{animation-delay:8s}
-.te[data-etat=intro] .te-md:nth-of-type(6) .te-mh{animation-delay:10s}
+.te[data-etat=intro] .te-md::before{animation:te-phare 12s linear infinite}
+.te[data-etat=intro] .te-md:nth-of-type(2)::before{animation-delay:2s}.te[data-etat=intro] .te-md:nth-of-type(3)::before{animation-delay:4s}
+.te[data-etat=intro] .te-md:nth-of-type(4)::before{animation-delay:6s}.te[data-etat=intro] .te-md:nth-of-type(5)::before{animation-delay:8s}
+.te[data-etat=intro] .te-md:nth-of-type(6)::before{animation-delay:10s}
 @keyframes te-phare{0%{opacity:1}14%{opacity:0}92%{opacity:0}100%{opacity:1}}
 /* questions : l'aiguille frémit doucement */
 .te[data-etat=q] .te-ai2{animation:te-vibre 2.8s ease-in-out infinite}
-@keyframes te-vibre{0%,100%{transform:rotate(0)}25%{transform:rotate(2.4deg)}75%{transform:rotate(-2.4deg)}}
-.te-md.on .te-mh{animation:te-pouls 2.6s ease-in-out infinite}
-@keyframes te-pouls{0%,100%{opacity:.65}50%{opacity:1}}
-.te-cap{margin:12px 0 0;text-align:center;min-height:3.2em}
+@keyframes te-vibre{0%,100%{transform:rotate(0)}25%{transform:rotate(2.2deg)}75%{transform:rotate(-2.2deg)}}
+.te-md.on::before{animation:te-pouls 2.6s ease-in-out infinite}
+@keyframes te-pouls{0%,100%{opacity:.62}50%{opacity:1}}
+.te-cap{margin:14px 0 0;text-align:center;min-height:3.2em}
 .te[data-etat=res] .te-cap{display:none}
 .te-cap-k{display:block;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .te-cap-n{display:block;margin-top:6px;font:600 clamp(22px,2.6vw,27px)/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:balance}
 .te-cap-n::first-letter{text-transform:uppercase}
 .te .ot-pc-intro .ot-h{font-size:clamp(28px,3.4vw,40px)}
+/* résultat : classement en médaillons et barres lumineuses, à la couleur de chaque famille */
+.te .ot-cl{gap:12px}
+.te .ot-cl li{grid-template-columns:38px minmax(0,1.15fr) minmax(0,2fr) 46px;gap:12px}
+.te .ot-cl li::before{content:"";width:38px;height:38px;border-radius:50%;
+ background:var(--ic,none) center/88% no-repeat,radial-gradient(circle at 50% 38%,#2b2654,#100e25 72%);
+ box-shadow:0 0 0 1.5px rgba(243,217,164,.75),0 0 0 3px rgba(var(--acc-rgb),.35),0 0 14px rgba(var(--acc-rgb),.35)}
+.te .ot-cl span{min-width:0;font:600 17.5px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .te .ot-cl span::first-letter{text-transform:uppercase}
-.te .ot-cl b{background:linear-gradient(90deg,rgba(var(--acc-rgb),.5),rgb(var(--acc-rgb)))}
+.te .ot-cl i{position:relative;height:12px;overflow:visible;border-radius:99px;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(255,255,255,.05));
+ box-shadow:inset 0 1px 2px rgba(0,0,0,.65),0 0 0 1px rgba(243,217,164,.2)}
+.te .ot-cl b{position:relative;min-width:12px;background:linear-gradient(90deg,rgba(var(--acc-rgb),.42),rgb(var(--acc-rgb)) 85%,#fff3d6);
+ box-shadow:0 0 12px rgba(var(--acc-rgb),.5)}
+.te .ot-cl b::before{content:"";position:absolute;left:5px;right:5px;top:2px;height:3px;border-radius:99px;background:rgba(255,255,255,.38)}
+.te .ot-cl b::after{content:"";position:absolute;right:-2px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff8e8;
+ box-shadow:0 0 6px 2px rgba(255,240,210,.8),0 0 14px 4px rgba(var(--acc-rgb),.75)}
+.te .ot-cl em{color:#f3d9a4;font-weight:600}
+""" + ''.join(f".te .ot-cl li[data-te-f={k}]{{--ic:url({IMG}{f}-96.webp)}}\n" for k, f in MEDAILLONS.items()) + """
 /* résultat : couleur de la famille */
 .te-r .ot-r-h{font-size:clamp(32px,4vw,44px)}
 .te-r .ot-r-p{font-size:17px;color:var(--ink)}
+.te-r .te-cs{margin-bottom:6px}
+.te-sl{margin:-2px 0 12px;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .te-med li[hidden]{display:none}
-.te-soir{display:flex;gap:14px;align-items:flex-start;margin:20px 0 4px;padding:16px 18px;border-radius:18px;border:1px solid rgba(var(--acc-rgb),.38);
- background:radial-gradient(120% 140% at 0 0,rgba(var(--acc-rgb),.14),rgba(var(--acc-rgb),.03) 60%)}
-.te-soir svg{flex:none;width:26px;height:26px;margin-top:2px;color:rgb(var(--acc-rgb))}
+.te-soir{display:flex;gap:14px;align-items:center;margin:20px 0 4px;padding:14px 18px;border-radius:18px;border:1px solid rgba(var(--acc-rgb),.38);
+ background:radial-gradient(120% 140% at 0 0,rgba(255,200,120,.12),rgba(var(--acc-rgb),.05) 45%,rgba(var(--acc-rgb),.02))}
+.te .te-soir img{flex:none;width:54px;height:54px;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;
+ filter:drop-shadow(0 0 10px rgba(255,196,110,.45)) drop-shadow(0 3px 5px rgba(0,0,0,.5))}
 .te-soir b{display:block;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--acc-rgb))}
 .te-soir p{margin:6px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink)}
 .te-outils{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .te-outils a{display:flex;align-items:center;gap:11px;height:100%;box-sizing:border-box;padding:11px 12px;border-radius:16px;text-decoration:none;
  border:1px solid rgba(var(--o),.32);background:linear-gradient(180deg,rgba(var(--o),.08),rgba(255,255,255,.01));transition:border-color .15s,background .15s}
 .te-outils a:hover{border-color:rgba(var(--o),.75);background:rgba(var(--o),.12)}
-.te-oi{flex:0 0 40px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:rgb(var(--o));
+.te-oi{flex:0 0 44px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;
  border:1px solid rgba(var(--o),.45);background:radial-gradient(circle at 50% 35%,rgba(var(--o),.24),rgba(var(--o),.03) 70%)}
-.te-oi svg{width:22px;height:22px}
+.te-oi img.ot-ic{width:38px;height:38px}
 .te-outils b{display:block;font:600 17.5px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .te-outils em{display:block;margin-top:2px;font:normal 12.5px/1.35 'Avenir Next',sans-serif;color:var(--muted)}
 @media(min-width:861px){
- .te{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:clamp(26px,4vw,48px);align-items:start}
- .te-bo{position:sticky;top:92px;width:100%;padding:4px 0}
+ .te{display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);gap:clamp(26px,4vw,48px);align-items:start}
+ .te-bo{position:sticky;top:92px;width:100%;padding:8px 0}
  .te[data-etat=intro]{align-items:center}
  .te .ot-pc-intro{text-align:left}
  .te .ot-pc-intro .ot-p{margin-left:0}
@@ -178,15 +314,19 @@ CSS = """
  .te .ot-pc fieldset{margin-top:14px}
 }
 @media(max-width:860px){
- .te-bo{width:min(100%,250px);margin-bottom:6px}
- .te[data-etat=q] .te-bo{width:118px;margin:2px auto 0}
- .te[data-etat=q] .te-cap,.te[data-etat=q] .te-halo{display:none}
+ .te-bo{width:min(100%,250px);margin-bottom:8px}
+ .te[data-etat=q] .te-bo{width:118px;margin:4px auto 0}
+ .te[data-etat=q] .te-cap,.te[data-etat=q] .te-b::before{display:none}
  .te[data-etat=res] .te-bo{width:min(100%,200px);margin-bottom:12px}
  .te-outils{grid-template-columns:1fr}
 }
+@media(max-width:560px){
+ .te .ot-cl li{grid-template-columns:38px minmax(0,1fr) 46px;grid-template-areas:"ic n p" "ic b b";row-gap:7px;column-gap:12px}
+ .te .ot-cl li::before{grid-area:ic}.te .ot-cl span{grid-area:n}.te .ot-cl i{grid-area:b}.te .ot-cl em{grid-area:p}
+}
 @media(prefers-reduced-motion:reduce){
- .te-halo,.te-ciel,.te[data-etat] .te-ai2,.te[data-etat] .te-mh{animation:none}
- .te-ai,.te-md,.te-b{transition:none}
+ .te-b::before,.te-sc path,.te-eclat,.te[data-etat] .te-ai2,.te[data-etat] .te-md::before{animation:none}
+ .te-md,.te-b{transition:none}
 }
 """
 
@@ -197,41 +337,75 @@ def _pt(a, r, c=150):
     return c + r * math.sin(t), c - r * math.cos(t)
 
 
-def boussole_svg():
-    """Cadran étoilé, graduations, rose à douze branches, six médaillons (un par famille), aiguille dorée tournée par test.js."""
-    tk = ''
-    for i in range(72):
-        m = i % 6 == 0
-        (x0, y0), (x1, y1) = _pt(i * 5, 127 if m else 131.5), _pt(i * 5, 137)
-        tk += f'<line class="te-tk{" m" if m else ""}" x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}"/>'
-    rose = ' '.join('%.1f,%.1f' % _pt(k * 15, 84 if k % 4 == 0 else 50 if k % 4 == 2 else 13) for k in range(24))
-    g = random.Random(12)
-    ciel = ''
-    for _ in range(38):
-        x, y = _pt(g.uniform(0, 360), g.uniform(18, 121))
-        ciel += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{g.uniform(.45, 1.2):.2f}" opacity="{g.uniform(.2, .7):.2f}"/>'
-    defs = ('<radialGradient id="te-g-fond" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#2a2550"/><stop offset=".62" stop-color="#15132c"/>'
-            '<stop offset="1" stop-color="#0b0a19"/></radialGradient>'
-            '<linearGradient id="te-g-rose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A4" stop-opacity=".3"/>'
-            '<stop offset="1" stop-color="#F3D9A4" stop-opacity=".04"/></linearGradient>'
-            '<radialGradient id="te-g-cap" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3d6"/><stop offset=".55" stop-color="#d9ad62"/>'
-            '<stop offset="1" stop-color="#8d6a2e"/></radialGradient>'
-            + ''.join(f'<radialGradient id="te-g-{k}"><stop offset="0" stop-color="rgb({COUL[k]})" stop-opacity=".55"/>'
-                      f'<stop offset="1" stop-color="rgb({COUL[k]})" stop-opacity="0"/></radialGradient>' for k in FAMILLES))
+def _img(c, base, taille, alt, titre, cls='', sizes=None, charge='lazy', grand=False):
+    """Une image de assets/outils/test/ en deux tailles (1x et 2x), décrite dans la langue de la page."""
+    t2 = taille * 2
+    attrs = f' class="{cls}"' if cls else ''
+    prio = ' fetchpriority="high"' if grand else f' loading="{charge}"'
+    return (f'<img{attrs} src="{IMG}{base}-{taille}.webp" srcset="{IMG}{base}-{taille}.webp {taille}w, {IMG}{base}-{t2}.webp {t2}w" '
+            f'sizes="{sizes or str(taille) + "px"}" width="{taille}" height="{taille}" alt="{c.E(alt)}" title="{c.E(titre)}" '
+            f'decoding="async"{prio} data-nosm>')
+
+
+def _nom(c, k):
+    n = c.o['familles'][k]['nom']
+    return n[:1].upper() + n[1:]
+
+
+def boussole(c):
+    """Boussole ancienne : cadran de laiton et d'émail (image), six médaillons peints (un par famille), étincelles,
+    aiguille de laiton et d'acier bleui tournée par test.js, reflet du verre."""
+    o, IMGS = c.o, c.o['images']
+    cad = _img(c, CADRAN, 330, IMGS['cadran'][0], IMGS['cadran'][1], cls='te-cadran', sizes='(max-width: 860px) 250px, 330px', grand=True)
     mds = ''
     for i, k in enumerate(FAMILLES):
-        x, y = _pt(i * 60, 104)
-        mds += (f'<g class="te-md" data-te-f="{k}" style="--c:{COUL[k]}"><circle class="te-mh" cx="{x:.1f}" cy="{y:.1f}" r="31" fill="url(#te-g-{k})"/>'
-                f'<circle class="te-mc" cx="{x:.1f}" cy="{y:.1f}" r="19"/>'
-                f'<g class="te-mi" transform="translate({x - 10.8:.1f} {y - 10.8:.1f}) scale(.9)">{ICONES[k]}</g></g>')
-    aiguille = ('<g class="te-ai"><g class="te-ai2"><polygon class="te-n1" points="150,68 150,150 140.5,150"/>'
-                '<polygon class="te-n2" points="150,68 159.5,150 150,150"/><polygon class="te-s1" points="150,212 150,150 140.5,150"/>'
-                '<polygon class="te-s2" points="150,212 159.5,150 150,150"/><circle class="te-cp" cx="150" cy="150" r="10.5"/>'
-                '<circle class="te-cp2" cx="150" cy="150" r="3.4"/></g></g>')
-    return (f'<svg class="te-b" viewBox="0 0 300 300" focusable="false"><defs>{defs}</defs>'
-            '<circle class="te-disque" cx="150" cy="150" r="146" fill="url(#te-g-fond)"/><circle class="te-r1" cx="150" cy="150" r="141"/>'
-            f'<g class="te-ciel">{ciel}</g><g>{tk}</g><circle class="te-r2" cx="150" cy="150" r="122"/>'
-            f'<circle class="te-r3" cx="150" cy="150" r="64"/><polygon class="te-rose" points="{rose}"/><g>{mds}</g>{aiguille}</svg>')
+        x, y = _pt(i * 60, RAYON_MD)
+        mds += (f'<span class="te-md" data-te-f="{k}" style="left:{x / 3:.3f}%;top:{y / 3:.3f}%;--c:{COUL[k]}">'
+                + _img(c, MEDAILLONS[k], 48, IMGS[k], _nom(c, k), sizes='44px', charge='eager') + '</span>')
+    # étincelles à quatre branches (coordonnées absolues : l'animation CSS remplace tout attribut transform)
+    sc = ''
+    for n, (dx, dy) in enumerate(SCINT):
+        x, y, t = 150 + dx, 150 + dy, 2.2 + (n % 3) * 0.6
+        sc += (f'<path style="animation-delay:-{n * 1.7 % 6:.1f}s" d="M{x:.1f} {y - t:.2f}L{x + t * .22:.2f} {y - t * .22:.2f}L{x + t:.2f} {y:.1f}'
+               f'L{x + t * .22:.2f} {y + t * .22:.2f}L{x:.1f} {y + t:.2f}L{x - t * .22:.2f} {y + t * .22:.2f}L{x - t:.2f} {y:.1f}'
+               f'L{x - t * .22:.2f} {y - t * .22:.2f}Z"/>')
+    # reflet en croissant du verre, en haut à gauche
+    (x1, y1), (x2, y2) = _pt(268, 127), _pt(350, 127)
+    # aiguille aimantée : monture d'or, pointe nord en émail rouge, queue sud en acier poli, chapeau d'or et saphir
+    defs = ('<linearGradient id="te-g-or" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbe7b4"/><stop offset=".48" stop-color="#e8bf6d"/>'
+            '<stop offset=".52" stop-color="#b8843a"/><stop offset="1" stop-color="#6c4414"/></linearGradient>'
+            '<linearGradient id="te-g-rouge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9d90"/><stop offset=".48" stop-color="#e23a4f"/>'
+            '<stop offset=".52" stop-color="#a5132d"/><stop offset="1" stop-color="#5a0617"/></linearGradient>'
+            '<linearGradient id="te-g-acier" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f7fc"/><stop offset=".48" stop-color="#b9c4da"/>'
+            '<stop offset=".52" stop-color="#67738f"/><stop offset="1" stop-color="#242b44"/></linearGradient>'
+            '<radialGradient id="te-g-cap" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff7de"/><stop offset=".45" stop-color="#e2b664"/>'
+            '<stop offset="1" stop-color="#6f4818"/></radialGradient>'
+            '<radialGradient id="te-g-saphir" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#d7e8ff"/><stop offset=".45" stop-color="#3f74dc"/>'
+            '<stop offset="1" stop-color="#0f2766"/></radialGradient>'
+            '<radialGradient id="te-g-verre" cx="32%" cy="24%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".2"/>'
+            '<stop offset=".42" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="te-g-reflet" x1=".1" y1=".1" x2=".75" y2=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/>'
+            '<stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            '<radialGradient id="te-g-eclat"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity=".4"/>'
+            '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+            '<filter id="te-f-om" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.9" result="b"/>'
+            '<feOffset in="b" dx="2.6" dy="4" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope=".62"/></feComponentTransfer>'
+            '<feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+    aiguille = ('<g filter="url(#te-f-om)"><g class="te-ai"><g class="te-ai2">'
+                '<path d="M150 66L158.6 150L150 214L141.4 150Z" fill="url(#te-g-or)" stroke="#2b1606" stroke-opacity=".6" stroke-width=".7" stroke-linejoin="round"/>'
+                '<path d="M150 75L155.3 147.4H144.7Z" fill="url(#te-g-rouge)"/>'
+                '<path d="M144.7 152.6H155.3L150 205Z" fill="url(#te-g-acier)"/>'
+                '<path d="M150 78V143" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>'
+                '<path d="M150 157V200" stroke="#fff" stroke-opacity=".45" stroke-width=".45"/>'
+                '<circle cx="150" cy="150" r="12" fill="none" stroke="#f3d9a4" stroke-opacity=".95" stroke-width="1.5"/>'
+                '<circle cx="150" cy="150" r="7.8" fill="url(#te-g-cap)" stroke="#3a250b" stroke-opacity=".7" stroke-width=".6"/>'
+                '<circle cx="150" cy="150" r="3" fill="url(#te-g-saphir)"/><circle cx="149" cy="148.9" r=".9" fill="#fff" fill-opacity=".9"/>'
+                '</g></g></g>')
+    verre = (f'<circle cx="150" cy="150" r="136" fill="url(#te-g-verre)"/>'
+             f'<path d="M{x1:.1f} {y1:.1f}A127 127 0 0 1 {x2:.1f} {y2:.1f}A160 160 0 0 0 {x1:.1f} {y1:.1f}Z" fill="url(#te-g-reflet)"/>'
+             '<circle class="te-eclat" cx="96" cy="76" r="8" fill="url(#te-g-eclat)"/>')
+    svg = (f'<svg class="te-sv" viewBox="0 0 300 300" focusable="false"><defs>{defs}</defs><g class="te-sc">{sc}</g>{aiguille}{verre}</svg>')
+    return f'<div class="te-b">{cad}{mds}{svg}</div>'
 
 
 def niveau(c, mid):
@@ -242,14 +416,15 @@ def niveau(c, mid):
 
 
 def seances_html(c, mids, n=5):
-    """Séances candidates d'une famille (format de c.seances), avec durée et niveau pour le choix de test.js ; les cinq
-    premières sont visibles sans JavaScript."""
+    """Séances candidates d'une famille (format de c.seances), avec durée, niveau et étiquettes pour le choix de test.js ;
+    les cinq premières sont visibles sans JavaScript."""
     E, out, vus = c.E, '', 0
     for mid in mids:
         x = c.seance(mid)
         if not x: continue
         d = c.ty(x['desc']) if x.get('desc') else ''
-        out += (f'<li data-min="{x["min"]}" data-niv="{niveau(c, mid)}"' + (' hidden' if vus >= n else '') + f'><a href="{x["h"]}">'
+        out += (f'<li data-min="{x["min"]}" data-niv="{niveau(c, mid)}" data-tags="{" ".join(ETIQ.get(mid, []))}"'
+                + (' hidden' if vus >= n else '') + f'><a href="{x["h"]}">'
                 f'{x["icone"] or "<span></span>"}<span><b>{E(x["titre"])}</b><em>{x["min"]} {E(c.cm["min"])} · {E(x["niveau"])} · {E(x["cat"])}</em>'
                 + (f'<span>{E(d)}</span>' if d else '') + '</span></a></li>')
         vus += 1
@@ -270,32 +445,71 @@ def lien_outil(c, k):
     return f'/{c.lang}/{DOSSIER[c.lang]}/{s[("fr", "en", "es").index(c.lang)]}.html' if s and c.lang in DOSSIER else None
 
 
-def outils_html(c, ks):
-    out = ''
-    for k in ks:
-        h = lien_outil(c, k)
-        if not h or k not in c.o['outils']: continue
-        nom, ligne = c.o['outils'][k]
-        out += (f'<li><a href="{h}" style="--o:{acc(k)}"><span class="te-oi">{c.icone(k)}</span>'
-                f'<span><b>{c.E(nom)}</b><em>{c.E(ligne)}</em></span></a></li>')
-    return f'<p class="ot-r-t">{c.E(c.o["outils_t"])}</p><ul class="te-outils">{out}</ul>' if out else ''
+def non(expr):
+    """Contraire d'une condition « a & b | c » (sans parenthèses), réécrit sous la même forme : !(a&b | c) = (!a | !b) & !c.
+    « !o:x=1 » plutôt que « o:x!=1 » : vrai aussi quand la question manque (dernier résultat d'une ancienne version)."""
+    def inv(a):
+        a = a.strip()
+        if a.startswith('!'): return a[1:].strip()
+        m = re.match(r'^o:([\w-]+)!=(.+)$', a)
+        return f'o:{m.group(1)}={m.group(2)}' if m else '!' + a
+    groupes = [[inv(a) for a in g.split('&')] for g in expr.split('|')]
+    out = [[]]
+    for g in groupes:      # produit : un atome inversé de chaque groupe
+        out = [x + [a] for x in out for a in g]
+    return ' | '.join(' & '.join(x) for x in out)
+
+
+def lie(c, s):
+    """{m:id} → lien vers la séance de l'app (son titre) ; {u:outil} → adresse d'un outil du site."""
+    def m(x):
+        se = c.seance(x.group(1))
+        return f'[{se["titre"]}]({se["h"]})' if se else ''
+    s = re.sub(r'\{m:(\w+)\}', m, s)
+    return re.sub(r'\{u:(\w+)\}', lambda x: lien_outil(c, x.group(1)) or '/', s)
+
+
+def conseils_html(c, k):
+    """Deux ou trois conseils sur mesure (data-si), du plus important au moins important pour la famille k."""
+    T, ordre = c.o['conseils'], []
+    for x in URGENTS + DEBUT + PREMIERS[k] + ORDRE:
+        if x not in ordre and x in CONSEILS: ordre.append(x)
+    lis = ''.join(f'<li data-si="{c.E(CONSEILS[x])}">{c.R(lie(c, T[x]))}</li>' for x in ordre if T.get(x))
+    return (f'<p class="ot-r-t">{c.E(c.o["conseils_t"])}</p><ul class="ot-r-l te-cs" data-garde="3">{lis}'
+            f'<li data-sinon>{c.R(lie(c, c.o["familles"][k]["conseil"]))}</li></ul>')
+
+
+def outils_html(c, k):
+    """Trois outils du site : ceux que tes réponses appellent, puis ceux de la famille (chacun une seule fois)."""
+    def li(t, si=None):
+        h = lien_outil(c, t)
+        if not h or t not in c.o['outils']: return ''
+        nom, ligne = c.o['outils'][t]
+        return (f'<li' + (f' data-si="{c.E(si)}"' if si else '') + f'><a href="{h}" style="--o:{acc(t)}"><span class="te-oi">'
+                f'{c.icone(t, taille=38, lang=c.lang)}</span><span><b>{c.E(nom)}</b><em>{c.E(ligne)}</em></span></a></li>')
+    si = dict(OUTILS_SI)
+    out = ''.join(li(t, s) for t, s in OUTILS_SI)
+    out += ''.join(li(t, non(si[t]) if t in si else None) for t in OUTILS_F[k])
+    return f'<p class="ot-r-t">{c.E(c.o["outils_t"])}</p><ul class="te-outils" data-garde="3">{out}</ul>' if out else ''
 
 
 def resultat(c, k):
     o, E = c.o, c.E
     f = o['familles'][k]
-    nom = f['nom'][:1].upper() + f['nom'][1:]
-    extra = (f'<p class="ot-r-t">{E(o["cl_t"])}</p><div data-classement></div>'
-             f'<p class="ot-r-t">{E(o["seances_t"])}</p>{seances_html(c, SEANCES[k])}'
-             f'<div class="te-soir">{LUNE}<div><b>{E(o["soir_t"])}</b><p>{c.R(f["soir"])}</p></div></div>' + outils_html(c, OUTILS_F[k]))
-    h = c.resultat(f'<em>{E(nom)}</em>', f'<span data-te-pq></span> {c.R(f["pq"])}', (), (), None, app_texte=o['app'], extra=extra, eyebrow=o['res_k'])
+    lanterne = _img(c, LANTERNE, 56, o['images']['soir'], o['soir_t'], sizes='54px')
+    extra = (conseils_html(c, k)
+             + f'<p class="ot-r-t">{E(o["cl_t"])}</p><div data-classement></div>'
+             f'<p class="ot-r-t">{E(o["seances_t"])}</p><p class="te-sl" data-te-sl hidden></p>{seances_html(c, SEANCES[k])}'
+             f'<div class="te-soir">{lanterne}<div><b>{E(o["soir_t"])}</b><p>{c.R(f["soir"])}</p></div></div>'
+             '<div data-appris hidden></div>' + outils_html(c, k))
+    h = c.resultat(f'<em>{E(_nom(c, k))}</em>', f'<span data-te-pq></span> {c.R(f["pq"])}', (), (), None, app_texte=o['app'], extra=extra, eyebrow=o['res_k'])
     return f'<div class="te-r" data-te-r="{k}" style="--acc-rgb:{COUL[k]};--accc:rgb({COUL[k]})">{h}</div>'
 
 
 def widget(c):
     o, E = c.o, c.E
     html = c.parcours(o['intro_t'], o['intro_p'], o['commencer'], {k: resultat(c, k) for k in FAMILLES}, o['meta'])
-    bo = (f'<div class="te-bo" aria-hidden="true"><div class="te-halo"></div>{boussole_svg()}'
+    bo = (f'<div class="te-bo" aria-hidden="true">{boussole(c)}'
           f'<p class="te-cap"><span class="te-cap-k">{E(o["cap"][0])}</span><b class="te-cap-n">{E(o["cap"][1])}</b></p></div>')
     return f'<div class="te" data-etat="intro">{bo}{html}</div>'
 
@@ -303,17 +517,32 @@ def widget(c):
 def donnees(c):
     o = c.o
     qs = []
+    if len(o['questions']) != len(QUESTIONS): print(f'  ! outil test : {len(o["questions"])} questions dans le JSON ({c.lang}), {len(QUESTIONS)} dans test.py')
     for n, (qid, pts) in enumerate(QUESTIONS):
         q = o['questions'][n]
-        x = {'id': qid, 'q': q['q'], 'options': [{'t': t, 'p': p} for t, p in zip(q['options'], pts)]}
-        if q.get('aide'): x['aide'] = q['aide']
+        if len(q['options']) != len(pts) or len(TAGS[qid]) != len(pts):
+            print(f'  ! outil test : question {qid} ({c.lang}) : {len(q["options"])} options, {len(pts)} points, {len(TAGS[qid])} étiquettes')
+        ops = []
+        for t, p, tg in zip(q['options'], pts, TAGS[qid]):
+            x = {'t': t, 'p': p}
+            if tg: x['tags'] = tg
+            ops.append(x)
+        x = {'id': qid, 'q': q['q'], 'options': ops}
+        for cle in ('aide', 'savais', 'court'):
+            if q.get(cle): x[cle] = q[cle]
         qs.append(x)
     cap = o['cap']
     return {'parcours': {'mode': 'profil', 'pourcent': 'accord', 'n_classement': 3, 'questions': qs, 'partage': o['partage'],
                          'profils': {k: {'nom': o['familles'][k]['nom']} for k in FAMILLES}},
-            'te': {'familles': FAMILLES, 'couleurs': COUL, 'temps': TEMPS, 'niveaux': NIVEAUX, 'but': o['but_frag'], 'aide': o['aide_frag']},
-            't': {'voir_resultat': o['voir_resultat'], 'revoir': o['revoir'], 'te_pq': o['pq'], 'te_k0': cap[0], 'te_n0': cap[1],
-                  'te_k1': cap[2], 'te_n1': cap[3], 'te_kq': cap[4], 'te_kr': cap[5]}}
+            'te': {'familles': FAMILLES, 'couleurs': COUL, 'temps': TEMPS, 'niveaux': NIVEAUX, 'but': o['but_frag'], 'aide': o['aide_frag'],
+                   'temps_f': o['temps_frag'], 'moment_f': o['moment_frag'], 'niveau_f': o['niveau_frag']},
+            't': {'voir_resultat': o['voir_resultat'], 'revoir': o['revoir'], 'te_pq': o['pq'], 'te_sl': o['seances_l'], 'te_k0': cap[0],
+                  'te_n0': cap[1], 'te_k1': cap[2], 'te_n1': cap[3], 'te_kq': cap[4], 'te_kr': cap[5], **libelles_savais(o)}}
+
+
+def libelles_savais(o):
+    """« Le savais-tu ? » et « Ce que tu as appris » : le JSON de l'outil peut remplacer les libellés communs (COMMUN)."""
+    return {k: o[k] for k in ('savais_t', 'appris_t', 'appris_p') if o.get(k)}
 
 
 def ld(c):

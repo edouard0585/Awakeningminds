@@ -1,0 +1,179 @@
+{
+  "slug": "reto-21-dias",
+  "mots": {
+    "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/kp-21-jours-1112.md). «reto 30 días» y «retos personales» pertenecen a la página del reto 30 días: esta página no los busca y enlaza con ella. Intención: empezar un hábito en tres semanas y entender lo que vale la regla de los 21 días.",
+    "principal": {"mot": "reto 21 días", "volume": 480},
+    "second": {"mot": "21 días para crear un hábito", "volume": 170},
+    "autres": [
+      {"mot": "seguimiento de hábitos", "volume": 320},
+      {"mot": "nuevos hábitos", "volume": 210},
+      {"mot": "reto de 21 días", "volume": 170},
+      {"mot": "regla de los 21 días", "volume": 140},
+      {"mot": "la regla de los 21 días", "volume": 110},
+      {"mot": "crear un hábito", "volume": 70},
+      {"mot": "21 días de meditación", "volume": 40},
+      {"mot": "teoría de los 21 días", "volume": 30},
+      {"mot": "meditación 21 días", "volume": 30},
+      {"mot": "21 días para cambiar tu vida", "volume": 10}
+    ]
+  },
+  "seo": "Reto 21 días: 21 días para crear un hábito, en español",
+  "desc": "Empieza tu reto 21 días gratis: un gesto al día, por qué funciona y un balance cada semana. Tres etapas para crear un hábito. Sin registro y en español.",
+  "h1": "Reto 21 días: tres semanas para empezar un hábito nuevo",
+  "image_sujet": "Reto 21 días",
+  "legende": "Cada mañana es una nueva ocasión de repetir tu gesto.",
+  "fil": "Reto 21 días",
+  "court": "Reto 21 días",
+  "carte": "Tres semanas para empezar un hábito, paso a paso.",
+  "lead": "¿Quieres crear un hábito sin perderte por el camino? Este reto te da **21 días para crear un hábito**, con un gesto al día y un balance cada semana. Cada tarjeta explica por qué funciona el gesto.",
+  "outil": {
+    "aria": "Reto 21 días",
+    "defi_aria": "Tu reto 21 días",
+    "titre_compo": "Empieza tu reto 21 días",
+    "aide_compo": "Bastan dos elecciones: un tema y tu tiempo diario. Las mismas elecciones dan siempre el mismo reto.",
+    "chemin_t": "Tu camino en tres etapas",
+    "chemin": ["Semana 1: un gesto al día para descubrir lo que te sienta bien.", "Semana 2: profundizas y encuentras tu momento fijo.", "Semana 3: afianzas el hábito para lo que viene."],
+    "creer": "Empezar mi reto 21 días",
+    "titre_defi": "Reto 21 días · {theme}",
+    "leg_habitude": "tarjeta de hábito",
+    "plantes": ["Semilla", "Brote", "Árbol joven", "Árbol en flor"],
+    "plantes_dire": "Tu planta ha crecido: {nom}.",
+    "partage_txt": "Empiezo un reto 21 días: {theme}, {m} min al día. ¿Te apuntas?",
+    "partage_fin": "He terminado mi reto 21 días: {theme}, {m} min al día. ¿Te animas?",
+    "ics_nom": "reto 21 dias {theme}",
+    "suite_defis_t": "El reto 30 días",
+    "suite_defis_d": "Elige 7, 14, 21 o 30 días y un tema nuevo.",
+    "habitudes": [
+      ["Tu momento fijo", "Practica a la hora y en el lugar que mejor te vayan. Mantén ese mismo momento los días siguientes.", "En el estudio de Phillippa Lally, el gesto se volvía automático al repetirse en el mismo contexto. La hora y el lugar dan la señal.", "Elegir tu momento"],
+      ["Tu versión mínima", "Decide tu versión mínima para los días con prisa: tres respiraciones o una línea escrita. Pruébala hoy.", "Para BJ Fogg, investigador de Stanford, un gesto muy fácil se repite incluso los días sin ganas. El hilo no se rompe.", "No perder el hilo"],
+      ["Engancha tu gesto", "Engancha tu práctica a algo que ya haces cada día. Por ejemplo: «Después del café, respiro tres minutos».", "BJ Fogg llama «ancla» a ese gesto que ya existe. Te recuerda la práctica sin esfuerzo de memoria.", "Enganchar un gesto"],
+      ["Prevé el obstáculo", "Piensa en lo que podría impedirte practicar. Escribe tu plan: «Si llego tarde, hago tres respiraciones en la cama».", "El psicólogo Peter Gollwitzer lo llama «intención de implementación». Un plan del tipo «si pasa esto, hago aquello» ayuda a actuar.", "Anticipar el obstáculo"]
+    ]
+  },
+  "sections": [
+    {
+      "id": "definicion",
+      "h2": "¿Qué es el reto de 21 días?",
+      "toc": "Definición",
+      "def": "El **reto 21 días** consiste en repetir un pequeño gesto cada día durante tres semanas. El objetivo es empezar un hábito, no hacerlo perfecto.",
+      "p": [
+        "Aquí, cada día tiene su tarjeta: un gesto concreto, por qué funciona y la habilidad que entrena. Eliges un tema y tu tiempo diario, de 3 a 15 minutos.",
+        "Las tres semanas siguen tres etapas. Descubres, luego profundizas y por fin afianzas el gesto en tu vida.",
+        "Elige la calma para vivir 21 días de meditación, o la gratitud para dar las gracias cada día. Para poner nombre a tu [estado de ánimo](/es/herramientas/como-me-siento-hoy.html) cada día, un termómetro de emociones empieza con un cielo."
+      ]
+    },
+    {
+      "id": "regla-de-los-21-dias",
+      "h2": "¿De dónde viene la regla de los 21 días?",
+      "toc": "La regla de los 21 días",
+      "p": [
+        "Maxwell Maltz escribió en 1960 que se necesitan «un mínimo de unos 21 días» para adaptarse a un cambio. Lo contó en su libro Psycho-Cybernetics.",
+        "Hablaba de un mínimo, no de una garantía. Con el tiempo, la palabra «mínimo» desapareció y la teoría de los 21 días se volvió una promesa sencilla.",
+        "Aun así, tiene un valor real: tres semanas bastan para notar un cambio sin hacerse eternas."
+      ]
+    },
+    {
+      "id": "cuanto-tiempo",
+      "h2": "¿Cuánto tiempo se tarda en crear un hábito?",
+      "toc": "¿Cuánto tiempo?",
+      "p": [
+        "Un equipo del University College London, dirigido por Phillippa Lally, siguió a 96 personas durante doce semanas. El estudio salió en 2009.",
+        "Cada participante repetía a diario un gesto elegido: beber agua, correr o hacer abdominales. Esto es lo que mostró el estudio."
+      ],
+      "table": {
+        "head": ["Idea común", "Lo que mostró el estudio"],
+        "rows": [
+          ["21 días bastan", "Una mediana de 66 días para que un gesto se vuelva automático"],
+          ["Todo el mundo avanza al mismo ritmo", "De 18 a 254 días según la persona y el gesto"],
+          ["Saltarse un día obliga a empezar de cero", "Un olvido aislado casi no cambió nada"]
+        ]
+      },
+      "p2": [
+        "¿Cuántos días hacen falta, entonces? Depende del gesto: beber un vaso de agua se asienta antes que salir a correr cada noche.",
+        "Lo esencial: cada repetición cuenta, incluso después de un día sin práctica. El [reto 30 días](/es/herramientas/reto-30-dias.html) toma el relevo si quieres seguir."
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "h2": "Cómo funciona este seguimiento de hábitos",
+      "toc": "Cómo funciona",
+      "howto": true,
+      "steps": [
+        ["Elige tu tema", "Seis temas, de la calma a la energía. Cada uno tiene su propio banco de gestos."],
+        ["Ajusta tu tiempo diario", "De 3 a 15 minutos. La primera semana es algo más corta, para empezar con suavidad."],
+        ["Haz el gesto del día", "Lee la tarjeta, haz el gesto y marca el día. Tu cuadrícula se queda en este navegador, sin cuenta."],
+        ["Anota lo que notas", "Basta una frase, 140 caracteres como máximo. Tus notas vuelven en tus balances."],
+        ["Haz balance cada semana", "Los días 7, 14 y 21 te dan un balance de tus habilidades y tus notas. Una pregunta te ayuda a preparar lo que viene."]
+      ],
+      "p2": [
+        "También tienes recordatorios para tu calendario, uno al día y a la hora que elijas. El archivo se crea en tu dispositivo."
+      ]
+    },
+    {
+      "id": "tres-semanas",
+      "h2": "Tres semanas para afianzar tus nuevos hábitos",
+      "toc": "Tres etapas",
+      "p": [
+        "Cada semana tiene su papel para crear nuevos hábitos. Los gestos cambian, pero tu momento de práctica sigue igual."
+      ],
+      "cards": [
+        ["Semana 1 · Descubrir", "Gestos cortos para probar. El día 7, eliges tu momento fijo: misma hora, mismo lugar."],
+        ["Semana 2 · Profundizar", "Tu tiempo completo y prácticas más ricas. El día 14, preparas una versión mínima para los días con prisa."],
+        ["Semana 3 · Afianzar", "Enganchas tu gesto a una rutina que ya existe y prevés los obstáculos. El día 21, haces balance."]
+      ],
+      "p2": [
+        "Estas tarjetas de hábito se basan en estudios conocidos. En Stanford, BJ Fogg recomienda gestos diminutos enganchados a una rutina. Peter Gollwitzer mostró el valor de los planes «si pasa esto, hago aquello»."
+      ]
+    },
+    {
+      "id": "despues-de-21-dias",
+      "h2": "Después de 21 días: seguir sin presión",
+      "toc": "¿Y después?",
+      "p": [
+        "El día 21, tu balance final muestra todo lo que has entrenado. Es una etapa, no una meta final.",
+        "Guarda tu versión mínima para los días con prisa. Un gesto que sigue vale más que un gesto perfecto."
+      ],
+      "p2": [
+        "Para ir más allá, descubre cómo crear tu [rutina de meditación](/es/blog/rutina-de-meditacion.html) paso a paso. ¿Prefieres un camino guiado? El [programa de meditación](/es/herramientas/programa-de-meditacion.html) te acompaña durante 7 días.",
+        "Para guardar un rastro escrito de tus avances, abre tu [diario de gratitud](/es/diario-de-gratitud.html)."
+      ]
+    }
+  ],
+  "app": {
+    "h2": "En la app: tu dragón y tu Pasaporte Zen para seguir",
+    "toc": "En la app",
+    "t": "Sigue tu hábito en la app",
+    "bandeau": "{meds} meditaciones guiadas en español, un temporizador y un dragón que crece contigo. Gratis, sin anuncios ni cuenta.",
+    "p": [
+      "Después de 21 días, la app MeditaDream te ayuda a mantener el ritmo. Tu dragón compañero eclosiona a los 10 minutos de meditación y crece con cada sesión.",
+      "Tu Pasaporte Zen gana una insignia a los 3, 7 y 30 días seguidos. Así alargas tu racha más allá del reto.",
+      "Aquí tienes sesiones para empezar, aguantar y llegar más lejos."
+    ],
+    "seances": ["learnFirstSilence", "4minut10", "4minut09", "4minut01", "appren02"],
+    "pourquoi": {
+      "learnFirstSilence": "Cinco minutos para descubrir el silencio, con suavidad.",
+      "4minut10": "Tres minutos para recuperar el impulso cuando baja la motivación.",
+      "4minut09": "Tres minutos para los días en que te apetece dejarlo todo.",
+      "4minut01": "Cuatro minutos de refugio: tu versión mínima para los días con prisa.",
+      "appren02": "Una sesión más larga para aprender a volver, incluso después de un despiste."
+    }
+  },
+  "liens": [
+    "/es/herramientas/reto-30-dias.html",
+    "/es/herramientas/programa-de-meditacion.html",
+    "/es/blog/rutina-de-meditacion.html",
+    "/es/diario-de-gratitud.html",
+    "/es/blog/programa-de-meditacion-para-principiantes-4-semanas.html",
+    "/es/dragon-companero-meditacion.html",
+    "/es/blog/meditacion-en-el-dia-a-dia.html"
+  ],
+  "faq": [
+    ["¿Es verdad la regla de los 21 días?", "En parte. En el estudio de Phillippa Lally, la mediana fue de 66 días, con un rango de 18 a 254. Tres semanas siguen siendo un gran comienzo."],
+    ["¿Cuántos días se necesitan para crear un hábito?", "Depende del gesto y de la persona. Un gesto sencillo, como beber un vaso de agua, se asienta antes que correr cada día."],
+    ["¿Quién inventó la regla de los 21 días?", "La idea viene del libro Psycho-Cybernetics de Maxwell Maltz, publicado en 1960. Maltz hablaba de al menos 21 días para adaptarse a un cambio."],
+    ["¿Se puede cambiar de vida en 21 días?", "No de golpe. En 21 días, en cambio, puedes empezar un hábito y notar sus primeros efectos. Los grandes cambios suelen empezar así."],
+    ["¿Qué pasa si me salto un día?", "Nada grave. Tu racha vuelve a cero, pero tu cuadrícula guarda todos los días hechos. En el estudio de Lally, un olvido aislado casi no cambió nada."],
+    ["¿Y si quiero seguir más tiempo?", "El reto 30 días te deja elegir tu duración, hasta un mes, y un tema nuevo. También puedes mantener tu versión mínima a tu ritmo."],
+    ["¿Este reto es gratis?", "Sí, del todo. Sin registro ni anuncios, y nada que instalar. Tu cuadrícula y tus notas se quedan en este navegador."]
+  ]
+}

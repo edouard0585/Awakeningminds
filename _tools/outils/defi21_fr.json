@@ -1,0 +1,178 @@
+{
+  "slug": "defi-21-jours",
+  "mots": {
+    "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/kp-21-jours-1112.md). « défi 30 jours », « idées de défis », « défi personnel » et « défi méditation » appartiennent à d’autres pages : celle-ci ne les vise pas et les relie. Intention : lancer une habitude en trois semaines et comprendre ce que vaut la règle des 21 jours.",
+    "principal": {"mot": "défi 21 jours", "volume": 20},
+    "second": {"mot": "21 jours pour changer une habitude", "volume": 50},
+    "autres": [
+      {"mot": "bonnes habitudes", "volume": 70},
+      {"mot": "combien de temps pour créer une habitude", "volume": 50},
+      {"mot": "21 jours pour changer sa vie", "volume": 30},
+      {"mot": "combien de jours pour prendre une habitude", "volume": 30},
+      {"mot": "nouvelle habitude", "volume": 30},
+      {"mot": "21 jours habitude", "volume": 30},
+      {"mot": "la règle des 21 jours", "volume": 10},
+      {"mot": "théorie des 21 jours", "volume": 10},
+      {"mot": "challenge 21 jours", "volume": 10},
+      {"mot": "21 jours pour créer une habitude", "volume": 10}
+    ]
+  },
+  "seo": "Défi 21 jours gratuit : 21 jours pour changer une habitude",
+  "desc": "Lance ton défi 21 jours gratuit, sans inscription et en français. Un geste par jour, son pourquoi et un bilan chaque semaine pour ancrer une habitude.",
+  "h1": "Défi 21 jours : trois semaines pour lancer une habitude",
+  "image_sujet": "Défi 21 jours",
+  "legende": "Chaque matin est une nouvelle chance de refaire ton geste.",
+  "fil": "Défi 21 jours",
+  "court": "Défi 21 jours",
+  "carte": "Trois semaines pour lancer une habitude, pas à pas.",
+  "lead": "Tu veux lancer une habitude sans te perdre en route ? Ce défi t’offre **21 jours pour changer une habitude**, avec un geste par jour et un bilan chaque semaine. Chaque carte t’explique pourquoi le geste marche.",
+  "outil": {
+    "aria": "Défi 21 jours",
+    "defi_aria": "Ton défi 21 jours",
+    "titre_compo": "Lance ton défi 21 jours",
+    "aide_compo": "Deux choix suffisent : un thème et ton temps par jour. Les mêmes choix donnent toujours le même défi.",
+    "chemin_t": "Ton chemin en trois étapes",
+    "chemin": ["Semaine 1 : un geste par jour pour découvrir ce qui te va.", "Semaine 2 : tu approfondis et tu trouves ton moment fixe.", "Semaine 3 : tu ancres l’habitude pour la suite."],
+    "creer": "Commencer mon défi 21 jours",
+    "titre_defi": "Défi 21 jours · {theme}",
+    "leg_habitude": "carte d’habitude",
+    "plantes": ["Graine", "Pousse", "Jeune arbre", "Arbre en fleurs"],
+    "plantes_dire": "Ta plante a grandi : {nom}.",
+    "partage_txt": "Je me lance dans un défi 21 jours : {theme}, {m} min par jour. Tu viens ?",
+    "partage_fin": "J’ai terminé mon défi 21 jours : {theme}, {m} min par jour. Et toi, tu te lances ?",
+    "ics_nom": "defi 21 jours {theme}",
+    "suite_defis_t": "Le défi 30 jours",
+    "suite_defis_d": "Choisis 7, 14, 21 ou 30 jours et un nouveau thème.",
+    "habitudes": [
+      ["Ton moment fixe", "Fais ta pratique à l’heure et au lieu qui te vont le mieux. Garde ce même moment pour les jours suivants.", "Dans l’étude de Phillippa Lally, le geste devenait automatique en se répétant dans le même contexte. L’heure et le lieu donnent le signal.", "Choisir ton moment"],
+      ["Ta version minimale", "Décide de ta version minimale pour les jours chargés : trois souffles ou une ligne écrite. Essaie-la aujourd’hui.", "Pour BJ Fogg, chercheur à Stanford, un geste très facile se répète même les jours sans envie. Le fil ne se casse pas.", "Garder le fil"],
+      ["Accrocher ton geste", "Accroche ta pratique à un geste que tu fais déjà chaque jour. Par exemple : « Après mon café, je respire trois minutes. »", "BJ Fogg appelle ce geste existant une « ancre ». Il te rappelle ta pratique sans effort de mémoire.", "Accrocher un geste"],
+      ["Prévoir l’obstacle", "Pense à ce qui pourrait t’empêcher de pratiquer. Écris ta parade : « Si je rentre tard, je fais trois souffles au lit. »", "Le psychologue Peter Gollwitzer appelle cela une « intention de mise en œuvre ». Un plan « si, alors » aide à passer à l’acte.", "Anticiper l’obstacle"]
+    ]
+  },
+  "sections": [
+    {
+      "id": "definition",
+      "h2": "C’est quoi, le défi 21 jours ?",
+      "toc": "Définition",
+      "def": "Le **défi 21 jours** consiste à répéter un petit geste chaque jour pendant trois semaines. Le but : lancer une habitude, pas la rendre parfaite.",
+      "p": [
+        "Ici, chaque jour a sa carte : un geste concret, la raison pour laquelle il marche et la compétence qu’il entraîne. Tu choisis un thème et ton temps par jour, de 3 à 15 minutes.",
+        "Les trois semaines suivent trois étapes. Tu découvres, puis tu approfondis, enfin tu ancres le geste dans ta vie. On parle aussi de challenge 21 jours."
+      ]
+    },
+    {
+      "id": "regle-des-21-jours",
+      "h2": "D’où vient la règle des 21 jours ?",
+      "toc": "La règle des 21 jours",
+      "p": [
+        "En 1960, Maxwell Maltz écrit dans Psycho-Cybernetics qu’il faut « au minimum environ 21 jours » pour s’habituer à un changement. Il parle d’un minimum, pas d’une durée garantie.",
+        "Avec le temps, le mot « minimum » a disparu. La théorie des 21 jours est devenue une promesse simple, souvent répétée sans sa nuance.",
+        "Elle garde pourtant un vrai intérêt : trois semaines, c’est assez long pour sentir un changement et assez court pour tenir."
+      ]
+    },
+    {
+      "id": "combien-de-temps",
+      "h2": "Combien de temps pour créer une habitude ?",
+      "toc": "Combien de temps ?",
+      "p": [
+        "Une équipe de l’University College London, menée par Phillippa Lally, a suivi 96 personnes pendant douze semaines. L’étude est parue en 2009.",
+        "Chaque personne répétait un geste choisi chaque jour : boire de l’eau, courir ou faire des abdominaux. Voici ce que l’étude a montré."
+      ],
+      "table": {
+        "head": ["Idée reçue", "Ce que montre l’étude"],
+        "rows": [
+          ["21 jours suffisent", "66 jours en médiane pour qu’un geste devienne automatique"],
+          ["Tout le monde avance au même rythme", "De 18 à 254 jours selon les personnes et les gestes"],
+          ["Un jour manqué fait tout recommencer", "Un oubli isolé n’a presque rien changé"]
+        ]
+      },
+      "p2": [
+        "Combien de jours pour prendre une habitude ? Tout dépend du geste : boire un verre d’eau s’installe plus vite que courir chaque soir.",
+        "Retiens surtout ceci : chaque répétition compte, même après un jour manqué. Le [défi 30 jours](/fr/outils/defi-30-jours.html) prend le relais si tu veux continuer."
+      ]
+    },
+    {
+      "id": "mode-d-emploi",
+      "h2": "Comment fonctionne ce défi de 21 jours ?",
+      "toc": "Mode d’emploi",
+      "howto": true,
+      "steps": [
+        ["Choisis ton thème", "Six thèmes au choix, du calme à l’énergie. Chacun a sa propre banque de gestes."],
+        ["Règle ton temps par jour", "De 3 à 15 minutes. La première semaine est un peu plus courte, pour démarrer en douceur. Pas besoin de guetter l’heure : un [minuteur 15 minutes](/fr/outils/minuteur-en-ligne.html) se règle à la minute près."],
+        ["Fais le geste du jour", "Lis la carte, fais le geste, puis coche ta journée. Ta grille reste dans ce navigateur, sans compte."],
+        ["Note ce que tu remarques", "Une phrase suffit, 140 signes au plus. Tes notes reviennent dans tes bilans. En panne de mots ? Choisis un ciel pour [nommer tes émotions](/fr/outils/meteo-des-emotions.html) en une minute."],
+        ["Fais le point chaque semaine", "Les jours 7, 14 et 21 t’offrent un bilan : tes compétences et tes notes. Une question t’aide à préparer la suite."]
+      ],
+      "p2": [
+        "Des rappels d’agenda t’attendent aussi, un par jour, à l’heure de ton choix. Le fichier se crée sur ton appareil."
+      ]
+    },
+    {
+      "id": "trois-semaines",
+      "h2": "Trois semaines pour ancrer une nouvelle habitude",
+      "toc": "Trois étapes",
+      "p": [
+        "Chaque semaine a son rôle pour installer de bonnes habitudes. Les gestes changent, mais ton moment de pratique reste le même."
+      ],
+      "cards": [
+        ["Semaine 1 · Découvrir", "Des gestes courts pour essayer. Le jour 7, tu choisis ton moment fixe : même heure, même lieu."],
+        ["Semaine 2 · Approfondir", "Ton temps complet et des pratiques plus riches. Le jour 14, tu prépares ta version minimale pour les jours chargés."],
+        ["Semaine 3 · Ancrer", "Tu accroches ton geste à une habitude existante et tu prévois les obstacles. Le jour 21, tu fais le bilan."]
+      ],
+      "p2": [
+        "Ces cartes d’habitude s’appuient sur des travaux connus. À Stanford, BJ Fogg recommande des gestes minuscules accrochés à une routine. Peter Gollwitzer a montré l’intérêt des plans « si, alors »."
+      ]
+    },
+    {
+      "id": "apres-21-jours",
+      "h2": "Après 21 jours : continuer sans pression",
+      "toc": "Et après ?",
+      "p": [
+        "Le jour 21, ton bilan final montre tout ce que tu as entraîné. C’est une étape, pas une ligne d’arrivée.",
+        "Garde ta version minimale pour les jours chargés. Un geste qui continue vaut mieux qu’un geste parfait."
+      ],
+      "p2": [
+        "Pour aller plus loin, découvre comment [méditer tous les jours](/fr/blog/mediter-tous-les-jours.html) sans te forcer. Tu préfères un parcours guidé ? Le [programme de méditation](/fr/outils/programme-de-meditation.html) t’accompagne pendant 7 jours.",
+        "Pour garder une trace écrite de tes progrès, ouvre ton [journal de gratitude](/fr/journal-de-gratitude.html)."
+      ]
+    }
+  ],
+  "app": {
+    "h2": "Dans l’app : ton dragon et ton Passeport Zen pour continuer",
+    "toc": "Dans l’app",
+    "t": "Continue ton habitude dans l’app",
+    "bandeau": "{meds} méditations guidées en français, un minuteur et un dragon qui grandit avec toi. Gratuite, sans publicité ni compte.",
+    "p": [
+      "Après 21 jours, l’app MeditaDream t’aide à garder le rythme. Ton dragon compagnon éclot après 10 minutes de méditation et grandit avec chaque séance.",
+      "Ton Passeport Zen gagne un badge à 3, 7 et 30 jours de suite. De quoi prolonger ta série au-delà du défi.",
+      "Voici des séances pour démarrer, tenir bon puis aller plus loin."
+    ],
+    "seances": ["learnFirstSilence", "4minut10", "4minut09", "4minut01", "appren02"],
+    "pourquoi": {
+      "learnFirstSilence": "Cinq minutes pour découvrir le silence, en douceur.",
+      "4minut10": "Trois minutes pour retrouver l’élan quand la motivation baisse.",
+      "4minut09": "Trois minutes pour les jours où tu as envie de tout arrêter.",
+      "4minut01": "Quatre minutes de refuge : ta version minimale pour les jours chargés.",
+      "appren02": "Une séance plus longue pour apprendre à revenir, même après un écart."
+    }
+  },
+  "liens": [
+    "/fr/outils/defi-30-jours.html",
+    "/fr/outils/programme-de-meditation.html",
+    "/fr/blog/mediter-tous-les-jours.html",
+    "/fr/journal-de-gratitude.html",
+    "/fr/blog/programme-meditation-debutant-4-semaines.html",
+    "/fr/dragon-compagnon-meditation.html",
+    "/fr/blog/meditation-du-matin.html"
+  ],
+  "faq": [
+    ["Faut-il vraiment 21 jours pour créer une habitude ?", "Pas toujours. Dans l’étude de Phillippa Lally, il a fallu 66 jours en médiane, de 18 à 254 selon les gestes. Trois semaines restent un très bon départ."],
+    ["Combien de jours pour prendre une habitude ?", "Cela dépend du geste et de la personne. Un geste simple, comme boire un verre d’eau, s’installe plus vite qu’un footing quotidien."],
+    ["Qu’est-ce que la règle des 21 jours ?", "C’est une idée tirée du livre Psycho-Cybernetics de Maxwell Maltz, paru en 1960. Il parlait d’au moins 21 jours pour s’habituer à un changement."],
+    ["Peut-on changer sa vie en 21 jours ?", "Pas d’un coup. En 21 jours, tu peux en revanche lancer une habitude et sentir ses premiers effets. Les grands changements commencent souvent ainsi."],
+    ["Que se passe-t-il si je rate un jour ?", "Rien de grave. Ta série repart de zéro, mais ta grille garde tous les jours faits. Dans l’étude de Lally, un oubli isolé n’a presque rien changé."],
+    ["Et si je veux continuer plus longtemps ?", "Le défi 30 jours te laisse choisir ta durée, jusqu’à un mois, et un nouveau thème. Tu peux aussi garder ta version minimale, à ton rythme."],
+    ["Ce défi est-il gratuit ?", "Oui, entièrement. Pas d’inscription ni de publicité, et rien à installer. Ta grille et tes notes restent dans ce navigateur."]
+  ]
+}

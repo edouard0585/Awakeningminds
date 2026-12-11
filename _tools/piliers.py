@@ -561,13 +561,18 @@ def links_li(ap, lang, keys):
 MENU_L = {'fr': ('Guides', 'Les guides complets'), 'en': ('Guides', 'In-depth guides'), 'es': ('Guías', 'Guías completas')}
 
 
-def menu_html(lang, current=None, extra=()):
-    """Entrée « Guides » du menu principal (24-10) : panneau des 9 pages piliers, même rendu sur tout le site.
-    extra = [(libellé, adresse)] : liens de l'en-tête repris dans le panneau sur téléphone (l'entrée s'appelle alors « Menu »)."""
+def _mondes_w():
+    from types import SimpleNamespace
+    return SimpleNamespace(u=lambda l, kind, slug=None: f'/{l}/' + {'fr': 'mondes', 'en': 'worlds', 'es': 'mundos'}[l] + '/')
+
+
+def menu_html(lang, current=None, extra=(), langs=None, mobile=True):
+    """Menu principal. Ordinateur (24-10, 06-11, 08-12) : entrées « Outils », « Objectifs » et « Guides » (panneaux déroulants).
+    Téléphone et petite tablette (11-12, ≤ 720 px) : un seul bouton « Menu » (menu_mobile, ajouté ici sauf mobile=False).
+    extra = [(libellé, adresse)] : liens de l'en-tête repris dans le menu du téléphone ; langs = [(code, adresse)] : langues."""
     D = charge(lang)
     if not D: return ''
-    from types import SimpleNamespace
-    W = SimpleNamespace(u=lambda l, kind, slug=None: f'/{l}/' + {'fr': 'mondes', 'en': 'worlds', 'es': 'mundos'}[l] + '/')
+    W = _mondes_w()
     li = ''
     for k in ORDRE:
         if k not in D: continue
@@ -575,15 +580,11 @@ def menu_html(lang, current=None, extra=()):
         cur = ' aria-current="page"' if current and current in (h, h + 'index.html') else ''
         li += f'<li><a href="{h}" style="--acc-rgb:{CFG[k]["acc"]}"{cur}><i aria-hidden="true"></i>{E(LBL[lang]["short"][k])}</a></li>'
     t, tt = MENU_L[lang]
-    x = ''.join(f'<li><a href="{h}">{E(n)}</a></li>' for n, h in extra)
-    ob_det, ob_sec = menu_objectifs(lang, current)
+    ob_det, _ = menu_objectifs(lang, current)
     ot_det, ot_sec = menu_outils(lang, current)   # 08-12 : entrée « Outils » (section des outils gratuits)
-    lab = f'<span class="mnu-d">{E(t)}</span><span class="mnu-m">Menu</span>' if (extra or ob_sec or ot_sec) else E(t)
-    return (ot_det + ob_det + f'<details class="mnu"><summary>{lab}</summary><div class="mnu-p"><div class="mnu-in">'
-            + (f'<ul class="mnu-x">{x}</ul>' if x else '')
-            + ot_sec
-            + (f'<div class="mnu-obm">{ob_sec}</div>' if ob_sec else '')
-            + f'<b class="mnu-t">{E(tt)}</b><ul>{li}</ul></div></div></details>')
+    return (ot_det + ob_det + f'<details class="mnu"><summary>{E(t)}</summary><div class="mnu-p"><div class="mnu-in">'
+            + f'<b class="mnu-t">{E(tt)}</b><ul>{li}</ul></div></div></details>'
+            + (menu_mobile(lang, current, extra, langs, outils_sec=ot_sec) if mobile else ''))
 
 
 MENU_OB = {'fr': ('Objectifs', 'Ton objectif', 'Les 14 objectifs'), 'en': ('Goals', 'Your goal', 'All 14 goals'),
@@ -591,8 +592,8 @@ MENU_OB = {'fr': ('Objectifs', 'Ton objectif', 'Les 14 objectifs'), 'en': ('Goal
 
 
 def menu_objectifs(lang, current=None):
-    """06-11 : entrée « Objectifs » du menu principal (pages _tools/objectifs.py) : menu à part sur ordinateur,
-    rangée en tête du panneau « Menu » sur téléphone. Renvoie (menu, section du panneau) ; ('', '') sans pages objectifs."""
+    """06-11 : entrée « Objectifs » du menu principal (pages _tools/objectifs.py) : menu à part sur ordinateur (sur téléphone,
+    depuis le 11-12 : groupe « Objectifs » de menu_mobile). Renvoie (menu, section de panneau) ; ('', '') sans pages objectifs."""
     try:
         import objectifs
         bs = objectifs.boutons(lang)
@@ -618,9 +619,120 @@ def menu_outils(lang, current=None):
         return '', ''
 
 
-MENU_JS = ('<script>(function(){var d=document.querySelectorAll("details.mnu");if(!d.length)return;'
-           'document.addEventListener("click",function(e){d.forEach(function(x){if(x.open&&!x.contains(e.target))x.open=false})});'
-           'document.addEventListener("keydown",function(e){if(e.key==="Escape")d.forEach(function(x){x.open=false})})})();</script>')
+# 11-12 — menu du téléphone (Edouard : « le menu sur mobile il est difficile de voir tous les éléments, refais-le bien »).
+# Libellés écrits pour chaque langue (tutoiement).
+MENU_M = {
+    'fr': {'menu': 'Menu', 'fermer': 'Fermer', 'med': 'Méditations', 'page': 'Sur cette page', 'explorer': 'Explorer',
+           'langue': 'Langue', 'app': 'Télécharger l’app', 'n': {'objectifs': ('objectif', 'objectifs'), 'guides': ('guide', 'guides')}},
+    'en': {'menu': 'Menu', 'fermer': 'Close', 'med': 'Meditations', 'page': 'On this page', 'explorer': 'Explore',
+           'langue': 'Language', 'app': 'Get the app', 'n': {'objectifs': ('goal', 'goals'), 'guides': ('guide', 'guides')}},
+    'es': {'menu': 'Menú', 'fermer': 'Cerrar', 'med': 'Meditaciones', 'page': 'En esta página', 'explorer': 'Explorar',
+           'langue': 'Idioma', 'app': 'Descargar la app', 'n': {'objectifs': ('objetivo', 'objetivos'), 'guides': ('guía', 'guías')}},
+}
+MED_DIR = {'fr': 'meditations', 'en': 'meditations', 'es': 'meditaciones'}   # = app_pages.DIR['med']
+SVG_MENU = ('<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 1.5h16M1 7h16M1 12.5h16" '
+            'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>')
+SVG_FERMER = ('<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2L2 12" '
+              'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>')
+
+
+def accordeon(titre, apercu, corps, ouvert=False, sr=''):
+    """Un groupe replié du menu du téléphone : aperçu (icônes), titre, chevron ; corps = la liste des liens."""
+    return (f'<details class="mm-g"{" open" if ouvert else ""}><summary><span class="mm-pk" aria-hidden="true">{apercu}</span>'
+            f'<span class="mm-n">{E(titre)}' + (f'<span class="mm-sr"> · {E(sr)}</span>' if sr else '')
+            + f'</span><i class="mm-ch" aria-hidden="true"></i></summary>{corps}</details>')
+
+
+def menu_mobile(lang, current=None, extra=(), langs=None, ancres=(), outils_sec=None):
+    """11-12 : menu du téléphone et des petites tablettes (≤ 720 px). Le bouton « Menu » ouvre une feuille plein écran posée
+    au-dessus de toute la page : rien ne la cache, elle défile seule, la page derrière ne bouge pas, rien n'est coupé en bas.
+    Le bouton devient « Fermer » ; Échap ferme aussi (MENU_JS). Contenu : Méditations et Blog (+ extra), sections de la page
+    (ancres = [(libellé, #id)], accueils), outils gratuits repliés par groupes, objectifs, guides, langue, application.
+    Le groupe de la page ouverte est déplié, la page est marquée (aria-current)."""
+    D = charge(lang)
+    if not D: return ''
+    M = MENU_M[lang]
+    nb = lambda n, mots: f'{n} {mots[n > 1]}'
+    cur = lambda h: ' aria-current="page"' if current and current in (h, h + 'index.html') else ''
+    # liens principaux : toujours Méditations et Blog, puis les liens de l'en-tête qui ne les répètent pas
+    base = [(M['med'], f'/{lang}/{MED_DIR[lang]}/'), ('Blog', f'/{lang}/blog/')]
+    princ = base + [(n, h) for n, h in extra if h not in {b for _, b in base}]
+    x = ''.join(f'<li><a href="{h}"' + (cur(h) or (' aria-current="true"' if current and current.startswith(h) else ''))
+                + f'>{E(n)}</a></li>' for n, h in princ)
+    pg = (f'<p class="mm-h">{E(M["page"])}</p><ul class="mm-pg">' + ''.join(f'<li><a href="{h}">{E(n)}</a></li>' for n, h in ancres)
+          + '</ul>') if ancres else ''
+    if outils_sec is None: outils_sec = menu_outils(lang, current)[1]
+    # objectifs (pages _tools/objectifs.py) : icônes illustrées des accueils
+    ob = ''
+    try:
+        import objectifs
+        bs = objectifs.boutons(lang)
+        I = (objectifs.charge('icones_site.json') or {}).get('objectifs', {})
+    except Exception:
+        bs, I = [], {}
+    if bs:
+        hub = objectifs.chemin(lang)
+        t, _, tous = MENU_OB[lang]
+
+        def img(n, nom, src, taille):
+            ic = I.get(n) or {}
+            a, b = ic.get('src64'), ic.get('src') or src
+            if not (a or b): return ''
+            jeu = f' srcset="{a} 64w, {b} 128w" sizes="{taille}px"' if a and b else ''
+            return (f'<img src="{a or b}"{jeu} width="{taille}" height="{taille}" alt="{E((ic.get("alt") or {}).get(lang) or nom)}" '
+                    f'title="{E(objectifs.ty(lang, nom))}" loading="lazy" decoding="async" data-nosm>')
+        li = ''.join(f'<li><a href="{h}" style="--acc-rgb:{objectifs.ACC[n]}"{cur(h)}><span class="mm-ic">{img(n, nom, src, 34)}</span>'
+                     f'<span>{E(objectifs.ty(lang, nom))}</span></a></li>' for n, nom, h, src in bs)
+        ob = accordeon(t, ''.join(f'<i style="--acc-rgb:{objectifs.ACC[n]}">{img(n, nom, src, 26)}</i>' for n, nom, h, src in bs[:3]),
+                       f'<ul>{li}</ul><p class="mm-all"><a href="{hub}"{cur(hub)}>{E(tous.replace("14", str(len(bs))))}'
+                       f'<span aria-hidden="true">→</span></a></p>', bool(current) and current.startswith(hub), nb(len(bs), M['n']['objectifs']))
+    # guides (pages piliers)
+    gs = [(k, path(_mondes_w(), lang, k, D)) for k in ORDRE if k in D]
+    li = ''.join(f'<li><a href="{h}" style="--acc-rgb:{CFG[k]["acc"]}"{cur(h)}><span class="mm-ic mm-d" aria-hidden="true"></span>'
+                 f'<span>{E(LBL[lang]["short"][k])}</span></a></li>' for k, h in gs)
+    gd = accordeon(MENU_L[lang][0], ''.join(f'<i class="mm-d" style="--acc-rgb:{CFG[k]["acc"]}"></i>' for k, _ in gs[:3]),
+                   f'<ul>{li}</ul>', any(cur(h) for _, h in gs), nb(len(gs), M['n']['guides'])) if gs else ''
+    lg = (f'<div class="mm-lg"><span>{E(M["langue"])}</span>' + ''.join(
+        f'<a href="{h}" hreflang="{c}" lang="{c}"' + (' class="on" aria-current="true"' if c == lang else '') + f'>{c.upper()}</a>'
+        for c, h in langs) + '</div>') if langs else ''
+    return (f'<details class="mm"><summary><span class="mm-o">{SVG_MENU}{E(M["menu"])}</span>'
+            f'<span class="mm-f">{E(M["fermer"])}{SVG_FERMER}</span></summary>'
+            f'<div class="mm-s"><div class="mm-in"><div class="mm-top"><a class="mm-br" href="/{lang}/"><i aria-hidden="true"></i>MeditaDream</a></div>'
+            f'<ul class="mm-x">{x}</ul>{pg}{outils_sec}'
+            + (f'<p class="mm-h">{E(M["explorer"])}</p><div class="mm-c">{ob}{gd}</div>' if (ob or gd) else '')
+            + f'{lg}<a class="mm-app" href="/app/"><span aria-hidden="true">✦</span>{E(M["app"])}</a></div></div></details>')
+
+
+# 11-12 : comportement des menus (ordinateur et téléphone) : aria-expanded tenu à jour, un seul menu ouvert à la fois, clic
+# à côté et Échap pour fermer (le focus revient au bouton), feuille du téléphone : page derrière bloquée (html.mm-on), Tab
+# reste dans la feuille, lien vers une section de la même page = fermeture, retour arrière (cache du navigateur) = menu fermé.
+MENU_JS = """<script>(function(){var D=document,H=D.documentElement;if(H.getAttribute('data-mnu'))return;H.setAttribute('data-mnu','1');
+var SEL='details.mnu,details.mm,details.mm-g';
+function Q(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))}
+function S(d){var s=d&&d.firstElementChild;return s&&s.tagName==='SUMMARY'?s:null}
+function A(d){var s=S(d);if(s)s.setAttribute('aria-expanded',d.open?'true':'false')}
+function B(o){H.classList.toggle('mm-on',!!o)}
+function init(){Q(SEL).forEach(A)}
+function voir(m){var s=m.querySelector('.mm-s'),c=m.querySelector('.mm-g[open] [aria-current]');if(!s||!c)return;
+var r=c.getBoundingClientRect(),q=s.getBoundingClientRect();if(r.bottom>q.bottom-24)s.scrollTop+=r.bottom-q.bottom+q.height/3}
+init();D.addEventListener('DOMContentLoaded',init);
+D.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.matches||!d.matches(SEL))return;A(d);
+if(d.classList.contains('mm')){B(d.open);if(d.open)voir(d)}
+else if(d.open&&d.classList.contains('mnu'))Q('details.mnu[open]').forEach(function(x){if(x!==d)x.open=false})},true);
+D.addEventListener('click',function(e){var t=e.target;Q('details.mnu[open]').forEach(function(x){if(!x.contains(t))x.open=false});
+if(!t.closest)return;var s=t.closest('details.mm>summary');if(s){B(!s.parentNode.open);return}
+var a=t.closest('details.mm a[href]');if(a&&a.hash&&a.pathname===location.pathname){a.closest('details.mm').open=false;B(false)}});
+D.addEventListener('keydown',function(e){var m=D.querySelector('details.mm[open]');
+if(e.key==='Escape'||e.key==='Esc'){var o=Q('details.mnu[open],details.mm[open]');if(!o.length)return;
+o.forEach(function(x){var f=x===m||x.contains(D.activeElement);x.open=false;if(f&&S(x))S(x).focus()});B(false);return}
+if(e.key!=='Tab'||!m||!S(m).getClientRects().length)return;
+var f=Q('summary,a[href],button:not([disabled])',m).filter(function(x){return x.getClientRects().length});if(!f.length)return;
+var p=f[0],z=f[f.length-1],c=D.activeElement;
+if(!m.contains(c)){e.preventDefault();(e.shiftKey?z:p).focus()}
+else if(e.shiftKey&&c===p){e.preventDefault();z.focus()}
+else if(!e.shiftKey&&c===z){e.preventDefault();p.focus()}});
+addEventListener('pageshow',function(e){if(e.persisted){Q('details.mm[open],details.mnu[open]').forEach(function(x){x.open=false});B(false)}});
+})();</script>"""
 
 MENU_CSS = """
 details.mnu{border:0;border-radius:0;background:none;margin:0;padding:0}
@@ -639,16 +751,9 @@ details.mnu>summary{padding:0;font-family:'Cormorant Garamond',Georgia,serif;fon
 .mnu .mnu-p a:hover,.mnu .mnu-p a:focus-visible{background:rgba(255,255,255,.05);color:#fff}
 .mnu .mnu-p a[aria-current]{color:var(--gold)}
 .mnu .mnu-p a i{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:rgb(var(--acc-rgb));box-shadow:0 0 10px rgba(var(--acc-rgb),.7)}
-@media(max-width:600px){.mnu .mnu-p ul{grid-template-columns:1fr 1fr}.mnu .mnu-p a{font-size:17px;padding:8px}}
-.mnu .mnu-m,.mnu .mnu-x{display:none}
-@media(max-width:600px){header .hx{display:none}.mnu .mnu-d{display:none}.mnu .mnu-m{display:inline}
- .mnu .mnu-p ul.mnu-x{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--line)}
- .mnu .mnu-p .mnu-x a{font:600 14px/1 'Avenir Next',sans-serif;border:1px solid var(--line);border-radius:99px;padding:9px 14px}}
-.mnu .mnu-obm{display:none}
 .mnu .mnu-all{margin:12px 0 0 10px}
 .mnu .mnu-p .mnu-all a{display:inline;padding:0;font:600 14px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--gold)}
 .mnu summary.on{color:var(--gold)}
-@media(max-width:600px){details.mnu.mnu-ob{display:none}.mnu .mnu-obm{display:block;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}}
 """
 
 try:   # 08-12 : menu « Outils » et panneau « Outils gratuits » (mêmes pages que le menu)
@@ -656,6 +761,101 @@ try:   # 08-12 : menu « Outils » et panneau « Outils gratuits » (mêmes page
     MENU_CSS += _outils.MENU_CSS + _outils.PANNEAU_CSS
 except Exception:
     pass
+
+# 11-12 : menu du téléphone et des petites tablettes (≤ 720 px ; entre 601 et 720 px l'en-tête d'ordinateur débordait) :
+# bouton « Menu » à droite de l'en-tête, feuille plein écran (menu_mobile). La feuille est fixe et l'en-tête qui la porte passe
+# au premier plan quand elle est ouverte (z-index 1000, flou d'arrière-plan retiré : il ferait de l'en-tête le cadre de la
+# feuille) : aucun contenu de la page ne peut la cacher. Zones de toucher de 44 px au moins, focus visible, sans animation
+# si le visiteur l'a demandé.
+MENU_MOBILE_CSS = """
+details.mm{display:none}
+@media(max-width:720px){
+header .hx,header .lg,header details.mnu{display:none}
+details.mm{display:block;flex:none;margin:0 0 0 auto;padding:0;border:0;border-radius:0;background:none}
+details.mm>summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;margin:0;padding:0 18px 0 15px;border:1px solid rgba(212,175,106,.55);border-radius:99px;
+ background:rgba(212,175,106,.09);color:#F3D9A4;font:600 19px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em;white-space:nowrap;list-style:none;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:background .2s,border-color .2s}
+details.mm>summary::-webkit-details-marker{display:none}
+details.mm>summary::marker{content:""}
+details.mm>summary:hover{background:rgba(212,175,106,.18);border-color:#E2C285}
+details.mm>summary:focus-visible{outline:2px solid #F3D9A4;outline-offset:3px}
+details.mm>summary svg{display:block;flex:none}
+details.mm .mm-o,details.mm[open] .mm-f{display:inline-flex;align-items:center;gap:10px}
+details.mm .mm-f,details.mm[open] .mm-o{display:none}
+details.mm[open]>summary{position:fixed;top:8px;right:max(14px,env(safe-area-inset-right));z-index:3;background:#1b1830}
+html.mm-on body{overflow:hidden}
+html.mm-on body>header{z-index:1000;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mm-s{position:fixed;inset:0;z-index:2;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;text-align:left;
+ background:radial-gradient(120% 50% at 100% 0%,rgba(122,96,180,.22),rgba(11,10,23,0) 62%),radial-gradient(110% 45% at 0% 100%,rgba(212,175,106,.12),rgba(11,10,23,0) 60%),#0b0a17}
+details.mm[open]>.mm-s{animation:mm-in .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes mm-in{from{opacity:0;transform:translateY(-8px)}}
+.mm-in{max-width:560px;min-height:calc(100% + 1px);box-sizing:border-box;margin:0 auto;padding:0 16px max(30px,env(safe-area-inset-bottom))}
+.mm-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;height:60px;margin:0 -16px;padding:0 16px;background:rgba(12,11,25,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.mm-br{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff7e8;text-decoration:none;font:600 22px/1 'Cormorant Garamond',Georgia,serif;white-space:nowrap}
+.mm-br i{flex:none;width:30px;height:30px;border-radius:50%;background:url(/assets/brand/favicon-rond-48.png) center/cover;box-shadow:0 0 0 1px rgba(212,175,106,.45)}
+.mm-s ul{list-style:none;margin:0;padding:0}
+.mm-s p{margin:0;padding:0}
+.mm-s li{margin:0;padding:0}
+.mm-s a{white-space:normal}
+.mm-s a:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
+.mm-s .mm-x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 0}
+.mm-x li:last-child:nth-child(odd){grid-column:1/-1}
+.mm-x a{display:flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box;padding:8px 12px;border-radius:16px;border:1px solid rgba(212,175,106,.32);
+ background:linear-gradient(180deg,rgba(212,175,106,.11),rgba(255,255,255,.02));color:#fff7e8;text-decoration:none;font:600 20px/1.15 'Cormorant Garamond',Georgia,serif;text-align:center}
+.mm-x a:hover,.mm-x a[aria-current]{border-color:#E2C285;color:#F3D9A4}
+.mm-s .mm-h{margin:26px 4px 10px;font:600 11.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D4AF6A}
+.mm-pg{display:flex;flex-wrap:wrap;gap:8px}
+.mm-pg a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.03);
+ color:#F5E6C8;text-decoration:none;font:500 15px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif}
+.mm-pg a:hover{border-color:rgba(212,175,106,.6);color:#fff}
+.mm-c{border:1px solid rgba(212,175,106,.16);border-radius:18px;background:rgba(255,255,255,.028);overflow:hidden}
+details.mm-g{margin:0;padding:0;border:0;border-radius:0;background:none}
+details.mm-g+details.mm-g,.mm-c>.mm-all{border-top:1px solid rgba(255,255,255,.07)}
+details.mm-g>summary{display:flex;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;margin:0;padding:7px 16px 7px 12px;list-style:none;cursor:pointer;
+ color:#fff7e8;font:600 20px/1.2 'Cormorant Garamond',Georgia,serif;-webkit-tap-highlight-color:transparent;transition:background .2s}
+details.mm-g>summary::-webkit-details-marker{display:none}
+details.mm-g>summary::marker{content:""}
+details.mm-g>summary:hover{background:rgba(255,255,255,.035)}
+details.mm-g>summary:focus-visible{outline:2px solid #F3D9A4;outline-offset:-3px;border-radius:16px}
+details.mm-g[open]>summary{color:#F3D9A4;background:rgba(212,175,106,.07)}
+.mm-n{flex:1;min-width:0}
+.mm-pk{flex:none;display:flex;align-items:center;width:70px}
+.mm-pk i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#15132a;border:1px solid rgba(var(--acc-rgb),.6);box-shadow:0 0 0 2px #100e20}
+.mm-pk i+i{margin-left:-10px}
+.mm-pk img{display:block;width:26px;height:26px;max-width:none;margin:0;border:0;border-radius:0;object-fit:contain}
+.mm-pk i.mm-d::after,.mm-ic.mm-d::after{content:"";width:10px;height:10px;border-radius:50%;background:rgb(var(--acc-rgb));box-shadow:0 0 10px rgba(var(--acc-rgb),.8)}
+.mm-pk i.mm-d::after{width:9px;height:9px}
+.mm-ch{flex:none;width:9px;height:9px;margin:0 3px 5px 6px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg);opacity:.75;transition:transform .22s}
+details.mm-g[open]>summary .mm-ch{transform:translateY(4px) rotate(-135deg)}
+.mm-g ul{padding:4px 8px 8px}
+.mm-g li a{display:flex;align-items:center;gap:12px;min-height:52px;box-sizing:border-box;padding:5px 8px;border-radius:14px;color:#F5E6C8;text-decoration:none;font:500 19px/1.2 'Cormorant Garamond',Georgia,serif}
+.mm-g li a:hover,.mm-g li a:focus-visible{background:rgba(var(--acc-rgb),.11);color:#fff}
+.mm-g li a[aria-current]{color:#F3D9A4;background:rgba(212,175,106,.11)}
+.mm-ic{flex:0 0 40px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;border-radius:50%;border:1px solid rgba(var(--acc-rgb),.45);
+ background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.24),rgba(var(--acc-rgb),.03) 70%)}
+.mm-ic img{display:block;width:34px;height:34px;max-width:none;margin:0;border:0;border-radius:0;object-fit:contain}
+.mm-all{margin:0}
+.mm-all a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 18px 0 16px;color:#D4AF6A;text-decoration:none;font:600 14.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif}
+.mm-all a:hover{color:#F3D9A4}
+.mm-g .mm-all a{padding:0 14px 6px 16px}
+.mm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mm-lg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 4px 0}
+.mm-lg>span{flex:1 1 auto;font:600 11.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D4AF6A}
+.mm-lg a{display:inline-flex;align-items:center;justify-content:center;min-width:54px;min-height:44px;box-sizing:border-box;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.15);
+ color:rgba(245,230,200,.78);text-decoration:none;font:600 14px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.04em}
+.mm-lg a:hover{border-color:rgba(212,175,106,.6);color:#fff}
+.mm-lg a.on{color:#161122;background:linear-gradient(135deg,#E2C285,#c49a55);border-color:transparent}
+.mm-app{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;box-sizing:border-box;margin:24px 0 0;padding:0 20px;border-radius:99px;
+ background:linear-gradient(135deg,#E2C285,#b8934f);color:#161122;text-decoration:none;font:700 16px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;box-shadow:0 14px 34px -14px rgba(212,175,106,.7)}
+details.mm-g[open]>ul,details.mm-g[open]>.mm-all{animation:mm-f .22s ease-out}
+@keyframes mm-f{from{opacity:0;transform:translateY(-6px)}}
+}
+@media(max-width:720px){body:has(details.mm[open]){overflow:hidden}}
+@media(max-width:720px){body>header:has(details.mm[open]){z-index:1000;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){details.mm[open]>.mm-s,details.mm-g[open]>ul,details.mm-g[open]>.mm-all{animation:none}
+ .mm-ch,details.mm>summary,details.mm-g>summary{transition:none}}
+"""
+MENU_CSS += MENU_MOBILE_CSS
 
 
 def cat_piliers(cid):

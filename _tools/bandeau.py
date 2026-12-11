@@ -22,7 +22,8 @@ STYLE = ('<style>.mdb{display:block;height:34px;margin:0;background:linear-gradi
          '.mdb .mdb-l{opacity:.9;overflow:hidden;text-overflow:ellipsis}.mdb .mdb-s{display:none;opacity:.9}'
          '.mdb .mdb-b{flex:none;background:#D4AF6A;color:#0A0A14;border-radius:999px;padding:0 12px;line-height:22px;height:22px;font-weight:600;font-size:12px}'
          '.mdb a:hover .mdb-b,.mdb a:focus-visible .mdb-b{background:#E9CF94}.mdb a:focus-visible{outline:2px solid #E9CF94;outline-offset:-3px}'
-         '@media(max-width:560px){.mdb .mdb-l{display:none}.mdb .mdb-s{display:inline}}</style>')
+         '@media(max-width:560px){.mdb .mdb-l{display:none}.mdb .mdb-s{display:inline}}')
+COURT = {'fr': 780, 'en': 700, 'es': 640}   # 11-12 : texte court jusqu'à ces largeurs (mêmes seuils que les accueils, build_site._BANDEAU_COURT) : le texte long débordait entre 561 et ~705 px
 BLOC = re.compile(r'<!--bandeau-->.*?<!--/bandeau-->', re.S)
 EXCLUS = ('index.html', '404.html')
 PREFIXES_EXCLUS = ('app/', 'app-store/', 'google-play/')
@@ -32,6 +33,7 @@ def html_bandeau(l):
     l = l if l in TEXTES else 'en'
     long_, court, bouton, aria = TEXTES[l]
     return ('<!--bandeau--><aside class="mdb" aria-label="MeditaDream">' + STYLE
+            + '@media(max-width:%dpx){.mdb .mdb-l{display:none}.mdb .mdb-s{display:inline}}</style>' % COURT[l]
             + f'<a href="/app/" title="{aria}"><i aria-hidden="true"></i>'
             + f'<span><b>MeditaDream</b><span class="mdb-l"> · {long_}</span><span class="mdb-s"> · {court}</span></span>'
             + f'<span class="mdb-b">{bouton}</span></a></aside><!--/bandeau-->')

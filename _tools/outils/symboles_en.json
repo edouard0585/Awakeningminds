@@ -34,22 +34,22 @@
   ]
  },
  "seo": "Spiritual Symbols Quiz: Find Yours, Plus Buddhist Symbols",
- "desc": "Find your spiritual symbol in 6 questions: lotus, ensō, mandala… Its meaning, origin and an intention for the day, plus the 8 Buddhist symbols explained.",
+ "desc": "Find your spiritual symbol in 12 questions: its meaning, why it fits you and how to meditate with it. Plus the eight Buddhist symbols, explained.",
  "h1": "Spiritual symbols: which one reflects you today?",
  "image_sujet": "Spiritual symbols",
  "legende": "Look at a symbol the way you look at a flower: slowly.",
  "fil": "Spiritual symbols",
  "court": "Symbols",
- "carte": "Your symbol among 12, drawn for you in gold.",
- "lead": "Six questions about how you feel, and your symbol draws itself in gold: lotus, ensō, mandala or another of twelve. Each **spiritual symbol** comes with its meaning, its origin and an intention for your day.",
+ "carte": "Your symbol among 12, and how to meditate with it.",
+ "lead": "Twelve questions about what you are living, and your symbol appears among twelve, from the lotus to the ensō. Many are **Buddhist symbols**, and each comes with its meaning and a simple way to meditate with it.",
  "outil": {
   "aria": "Quiz: find your spiritual symbol",
   "intro_t": "Which symbol reflects you today?",
-  "intro_p": "Six questions about how you feel. Then your symbol draws itself for you, with its meaning, its origin and an intention for the day.",
+  "intro_p": "Twelve questions about what you are living and what draws you. Then your symbol appears, with its meaning and tips to meditate with it.",
   "go": "Find my symbol",
   "meta": [
-   "6 questions",
-   "2 minutes",
+   "12 questions",
+   "4 minutes",
    "12 symbols"
   ],
   "voir_resultat": "See my symbol",
@@ -72,19 +72,43 @@
     "seances": [
      "A lotus lake, rain and an ancient pagoda.",
      "To meet the person you are becoming."
-    ]
+    ],
+    "conseil": "Picture a closed lotus bud in the middle of your chest. With each out-breath, one petal opens.",
+    "soir": "Write down one hard thing from your day, then what it taught you.",
+    "proche": "The lotus is almost as close to you: what weighed on you can still bloom.",
+    "alt": "Pink lotus in bloom on its leaf",
+    "pq": {
+     "renouveau": "You are going through a hard time, or coming out of one, and the lotus is born from mud.",
+     "fleurir": "You wanted to hear that what was heavy can bloom: that is the whole lesson of the lotus.",
+     "porte": "You are looking for a door to something new, like the flower breaking through the water.",
+     "image": "The flower opening on the water caught your eye first.",
+     "eau": "Water soothes you, and the lotus lives between water and light.",
+     "lac": "You dream of meditating by a lake of lotuses, its home landscape."
+    }
    },
    "roue": {
     "nom": "the dharma wheel",
     "titre": "The dharma wheel",
     "trad": "Buddhism · dharmachakra",
     "sens": "The dharma wheel stands for the Buddha's teaching, always in motion. Its eight spokes recall the Noble Eightfold Path: right ways of seeing, speaking and acting. It invites you to move forward wisely, one step at a time.",
-    "origine": "The Buddha is said to have \"set the wheel of dharma in motion\" with his first teaching, at Sarnath in India. In the 3rd century BCE, Emperor Ashoka had it carved on his pillars. A wheel of this kind, with twenty-four spokes, now sits on the flag of India.",
+    "origine": "Tradition says the first teaching of the Buddha, at Sarnath, “set the wheel of dharma in motion”. In the 3rd century BCE, Emperor Ashoka had it carved on great stone pillars. A wheel of this kind, with twenty-four spokes, now sits on the flag of India.",
     "intention": "Today I take one right step, then the next.",
     "seances": [
      "Where the Buddha awoke, before his first teaching.",
      "Sudhana's pilgrimage, from teacher to teacher."
-    ]
+    ],
+    "conseil": "Picture the wheel turning slowly in front of you. Each spoke carries one breath: eight breaths make one turn.",
+    "soir": "Choose your next small step, just one, and write it down for tomorrow.",
+    "proche": "The dharma wheel is almost as close to you: one right step, then the next.",
+    "alt": "Bronze dharma wheel guarded by two lions",
+    "pq": {
+     "pas": "You wanted to hear “one step at a time”: that is how the wheel moves.",
+     "boussole": "You are looking for a compass, and the wheel offers eight right ways to see and act.",
+     "choix": "You have a choice to make, and the wheel helps you move forward wisely.",
+     "forme": "The wheel with eight spokes is the shape that spoke to you.",
+     "lire": "An inspiring text soothes you, and the wheel is the symbol of teaching.",
+     "or": "You chose gold, the color of the wheels that crown temple roofs."
+    }
    },
    "noeud": {
     "nom": "the endless knot",
@@ -96,7 +120,19 @@
     "seances": [
      "Sending wishes of peace, to yourself and then to others.",
      "Tibetan tonglen: giving and receiving with the breath."
-    ]
+    ],
+    "conseil": "Follow the thread of the knot with your eyes, without stopping. At each crossing, think of someone who matters to you.",
+    "soir": "Send a simple message to someone you are thinking of.",
+    "proche": "The endless knot is almost as close to you: your bonds are your strength.",
+    "alt": "Golden endless knot set with turquoise",
+    "pq": {
+     "lien": "You need connection, and this knot says that everything is linked.",
+     "fil": "You are looking for a thread that links you to others: that is exactly this knot.",
+     "relie": "You wanted to hear “everything is connected”: the knot says it without words.",
+     "forme": "The knot with no beginning or end caught your eye among the shapes.",
+     "proches": "Time with the people you love soothes you, and this knot celebrates bonds.",
+     "himalaya": "You dream of a Himalayan monastery, where this knot is everywhere."
+    }
    },
    "enso": {
     "nom": "the ensō",
@@ -108,43 +144,90 @@
     "seances": [
      "Korean Zen: staying with one living question.",
      "A first session with real silences."
-    ]
+    ],
+    "conseil": "On an out-breath, draw a circle in one continuous stroke, with a brush or a pencil. Don't correct it.",
+    "soir": "On a sheet of paper, draw a circle without lifting your hand. Keep it as it is.",
+    "proche": "The ensō is almost as close to you: nothing needs to be perfect.",
+    "alt": "Ensō painted in black ink on paper",
+    "pq": {
+     "imparfait": "You wanted to hear that nothing needs to be perfect: that is the spirit of the ensō.",
+     "miroir": "You are looking for a mirror to understand yourself, and the ensō reflects the mind of whoever draws it.",
+     "calme": "You are looking for calm or for letting go, and the ensō is born from an effortless gesture.",
+     "image": "The circle drawn in a single stroke caught your eye first.",
+     "geste": "A simple gesture, done with full presence, soothes you: that is the ensō.",
+     "jardin": "You dream of a Zen garden, the very world of the ensō."
+    }
    },
    "unalome": {
     "nom": "the unalome",
     "titre": "The unalome",
     "trad": "Southeast Asian Buddhism",
     "sens": "The unalome tells the story of a path. The spiral at the bottom is our beginnings and our confusion. The loops are our detours and doubts. Then the line becomes straight and clear, and opens into dots of light: awakening.",
-    "origine": "Its name is thought to come from the Pali uṇṇā, the curl of hair between the Buddha's eyebrows, one of the marks of a great being. It appears in the sacred yantras of Thailand and Cambodia, and in sak yant tattoos.",
+    "origine": "Its name may come from the Pali uṇṇā, the curl of hair between the Buddha's eyebrows. It appears in the sacred yantras of Thailand and Cambodia, and in sak yant tattoos.",
     "intention": "My detours are part of the path.",
     "seances": [
      "Vipassana, a practice of Southeast Asian Buddhism.",
      "Watching thoughts pass by without getting lost in them."
-    ]
+    ],
+    "conseil": "Trace the unalome with your finger, from the spiral upward. Slow down in the loops, and breathe along the straight line.",
+    "soir": "Think back to a detour in your life that ended up helping you.",
+    "proche": "The unalome is almost as close to you: your detours are part of the path.",
+    "alt": "Golden unalome on a violet medallion",
+    "pq": {
+     "clarte": "You need clarity, and the unalome ends in a straight line toward the light.",
+     "changement": "A big change is happening within you: the unalome draws that passage.",
+     "detours": "You wanted to hear that your detours count: the unalome is made of them.",
+     "forme": "The line that winds, then rises straight up, spoke to you right away.",
+     "ciel": "You feel close to the vast sky, where the line of the unalome opens.",
+     "encre": "The black of ink draws you, the color of sacred sak yant tattoos."
+    }
    },
    "om": {
     "nom": "Om",
     "titre": "Om",
     "trad": "Hinduism · Buddhism · Jainism",
-    "sens": "Om is a sacred syllable, said to be the sound everything comes from. Its three sounds, A, U and M, stand for waking, dreaming and deep sleep. The silence that follows is the fourth state: pure awareness.",
+    "sens": "Om is a sacred syllable, said to be the sound everything comes from. Its three sounds A, U and M stand for waking, dreaming and deep sleep. The silence that follows is the fourth state: pure awareness.",
     "origine": "It already appears in the Vedas, the oldest texts of India, and the Mandukya Upanishad is devoted entirely to it. It is chanted at the start and end of prayers and mantras.",
     "intention": "Before I speak, I take a breath.",
     "seances": [
      "Following the sound of a singing bowl into silence.",
      "Tibetan calm abiding, simple and steady."
-    ]
+    ],
+    "conseil": "Chant “Aum” on a long out-breath, then listen to the silence that follows. Three times is enough.",
+    "soir": "Chant “Aum” softly three times, then stay in the silence for a minute.",
+    "proche": "Om is almost as close to you: the silence after the sound is already an answer.",
+    "alt": "Golden Om on a red medallion",
+    "pq": {
+     "calme": "You need calm and silence, and Om leads straight into silence.",
+     "centre": "You wanted to hear “come back to your center”, and the sound of Om takes you there.",
+     "forme": "The sacred syllable written in ink is the shape that spoke to you.",
+     "son": "You like to meditate with sound, and Om is the sacred sound above all.",
+     "temple": "You dream of a temple at dawn, when Om is chanted there."
+    }
    },
    "mandala": {
     "nom": "the mandala",
     "titre": "The mandala",
     "trad": "Hinduism · Tibetan Buddhism",
-    "sens": "Mandala means \"circle\" in Sanskrit. It is an image of the universe arranged around a center. Looking at it means coming back to that center in you, calm and whole, even when everything moves around you.",
-    "origine": "Tibetan monks make them from colored sand, grain by grain, over several days, then sweep them away: a lesson in impermanence. The psychiatrist Carl Jung, who drew mandalas himself, saw in them an image of the whole self.",
+    "sens": "Mandala means “circle” in Sanskrit. It is an image of the universe arranged around a center. Looking at it means coming back to your own center, even when everything moves around you.",
+    "origine": "Tibetan monks make them from colored sand, grain by grain, over several days. Then they sweep them away: a lesson in impermanence. The psychiatrist Carl Jung, who drew mandalas himself, saw in them an image of the whole self.",
     "intention": "I come back to my center, as many times as it takes.",
     "seances": [
      "Laying down a mandala, then letting it build itself.",
      "Building simple shapes to rest your attention."
-    ]
+    ],
+    "conseil": "Rest your eyes on the center of the mandala. Let the circles come to you, without moving your eyes.",
+    "soir": "Draw a small circle, then another one around it, working out from the center.",
+    "proche": "The mandala is almost as close to you: your center is always there, under the noise.",
+    "alt": "Tibetan mandala in bright colors",
+    "pq": {
+     "paisible": "You are in a peaceful time, and the mandala celebrates that balance.",
+     "centre": "You wanted to hear “come back to your center”: that is the mandala's very invitation.",
+     "pensees": "Your thoughts often race, and the mandala gives them a center to rest on.",
+     "forme": "Circles around a center are the shape that spoke to you.",
+     "creer": "Drawing and making things soothes you, like the monks who build sand mandalas.",
+     "himalaya": "You dream of a Himalayan monastery, where sand mandalas are made."
+    }
    },
    "arbre": {
     "nom": "the tree of life",
@@ -156,55 +239,115 @@
     "seances": [
      "Standing qigong, still as a tree.",
      "Seeing your own growth, six months ahead."
-    ]
+    ],
+    "conseil": "Standing with your feet firmly down, picture roots growing deeper with each out-breath.",
+    "soir": "Walk barefoot for two minutes, or lay your palms flat on the ground.",
+    "proche": "The tree of life is almost as close to you: your roots hold you more than you think.",
+    "alt": "Tree of life with its roots in the rock",
+    "pq": {
+     "racines": "You need stability, and a tree stands tall thanks to its roots.",
+     "ancre": "You are looking for an anchor, and the tree of life takes root before it rises.",
+     "corps": "Your body finds it hard to keep still: the tree teaches you calm while standing.",
+     "image": "The great tree with deep roots caught your eye first.",
+     "foret": "A walk in the forest soothes you, and the tree is its heart.",
+     "lieu": "You dream of meditating under an ancient tree, like the Buddha under the Bodhi fig."
+    }
    },
    "fleur": {
     "nom": "the flower of life",
     "titre": "The flower of life",
     "trad": "Sacred geometry",
     "sens": "Nineteen circles of the same size overlap and form petals. The flower of life shows that everything grows from one shape and that everything is connected. It suggests harmony, balance and creation.",
-    "origine": "This pattern of overlapping circles appears in several cultures since antiquity, and Leonardo da Vinci studied its geometry in his notebooks. The name \"flower of life\" is recent: it comes from the New Age movement of the late 20th century.",
+    "origine": "This pattern of overlapping circles appears in several cultures since antiquity. Leonardo da Vinci sketched and studied its geometry. The name “flower of life” is recent: it comes from the New Age movement of the late 20th century.",
     "intention": "I look for harmony rather than perfection.",
     "seances": [
      "Simple shapes built in the mind to quiet it.",
      "Letting ideas come, even imperfect ones."
-    ]
+    ],
+    "conseil": "Follow one circle with your eyes, then the next. With each circle, slow your breath a little.",
+    "soir": "Tidy just one corner of your room, simply for the pleasure of harmony.",
+    "proche": "The flower of life is almost as close to you: harmony matters more than perfection.",
+    "alt": "Flower of life in gold, mother-of-pearl and turquoise",
+    "pq": {
+     "harmonie": "You are looking for a source of harmony, and the flower of life is its very image.",
+     "relie": "You wanted to hear “everything is connected”: the flower of life shows it in circles.",
+     "paisible": "You are in a peaceful time, and the flower of life celebrates that balance.",
+     "forme": "Circles woven together like petals are the shape that spoke to you.",
+     "beaute": "The beauty of a flower or a pattern soothes you: that is the whole spirit of this symbol.",
+     "air": "You feel close to air, and these circles share its lightness."
+    }
    },
    "hamsa": {
     "nom": "the hamsa",
     "titre": "The hamsa",
     "trad": "Middle East · North Africa",
     "sens": "The hamsa is an open hand, often with an eye in the palm. It is an amulet that protects against the evil eye, and a sign of blessing. It says: I keep my door open, but I protect myself.",
-    "origine": "Its name comes from the Arabic word for \"five\", for the five fingers. Also called the Hand of Fatima or the Hand of Miriam, it is shared by Jewish and Muslim traditions and worn far beyond, from North Africa to the Middle East.",
+    "origine": "Its name comes from the Arabic word for “five”, for the five fingers. It is also called the Hand of Fatima or the Hand of Miriam. Dear to Jewish and Muslim traditions, it is worn far beyond them.",
     "intention": "I protect my energy and choose what I let in.",
     "seances": [
      "Drawing a circle of protection with an element.",
      "A refuge of your own, in four minutes."
-    ]
+    ],
+    "conseil": "Place an open hand on your heart. Picture a soft light forming a shelter around you.",
+    "soir": "Choose one thing you won't let in tonight: a screen, the news or a worry.",
+    "proche": "The hamsa is almost as close to you: you have every right to protect yourself.",
+    "alt": "Golden hamsa with a turquoise eye",
+    "pq": {
+     "abri": "You need shelter, and the hamsa is first of all a hand that protects.",
+     "bouclier": "You are looking for a shield, and the hamsa is worn precisely as protection.",
+     "phrase": "You wanted to hear “you are safe”: that is the message of the hamsa.",
+     "image": "The open hand caught your eye first.",
+     "turquoise": "Turquoise draws you, the color of the blue eye that often adorns the hamsa.",
+     "oasis": "You dream of an oasis, in lands where the hamsa watches over doorways."
+    }
    },
    "lune": {
     "nom": "the crescent moon",
     "titre": "The crescent moon",
     "trad": "Many traditions",
-    "sens": "The moon waxes, wanes, disappears and returns. It speaks of cycles, rest and intuition. The crescent is the start of a new cycle: the moment to let the old go and welcome what is coming.",
-    "origine": "Since antiquity, many calendars have followed its phases. In Hinduism, Shiva wears a crescent moon in his hair. Buddhists celebrate Vesak at the full moon: the birth, awakening and death of the Buddha.",
+    "sens": "The moon waxes, wanes, disappears and returns. It speaks of cycles, rest and intuition. The crescent opens a new cycle: a time to let the old go and welcome what comes.",
+    "origine": "Since antiquity, many calendars have followed its phases. In Hinduism, a crescent moon shines in the hair of Shiva. Buddhists celebrate Vesak at the full moon: the birth, awakening and death of the Buddha.",
     "intention": "I accept my rhythm: there is a time to act and a time to rest.",
     "seances": [
      "Drifting into sleep, holding on to nothing.",
      "The northern lights and a circle of crystals."
-    ]
+    ],
+    "conseil": "Look at the moon, or picture it. Hand it one thing you want to let go of.",
+    "soir": "Look at the sky for a few moments, then go to bed a little earlier.",
+    "proche": "The crescent moon is almost as close to you: your rhythm is allowed to slow down.",
+    "alt": "Engraved silver crescent moon",
+    "pq": {
+     "repos": "You need rest and letting go, and the moon speaks of these quiet times.",
+     "fin": "You are living an ending or a goodbye: the crescent already announces a new cycle.",
+     "cycles": "You wanted to hear that everything passes and returns, like the phases of the moon.",
+     "image": "The thin crescent moon caught your eye first.",
+     "nuit": "The night sky soothes you, and it is the kingdom of the moon.",
+     "aurores": "You dream of meditating under the northern lights, in the glow of the night."
+    }
    },
    "triskele": {
     "nom": "the triskele",
     "titre": "The triskele",
     "trad": "Celtic art · Ireland",
-    "sens": "Three spirals turn around one center. The triskele suggests movement, flowing energy and the cycles of life: being born, growing, changing. It invites you to get moving again.",
-    "origine": "A triple spiral was carved inside the tomb of Newgrange, in Ireland, more than 5,000 years ago, long before the Celts. Celtic art later spread these spirals everywhere. Brittany made it one of its emblems.",
+    "sens": "Three spirals turn around one center. The triskele suggests movement and flowing energy. It speaks of the cycles of life: being born, growing and changing. It invites you to get moving again.",
+    "origine": "A triple spiral was carved in the tomb of Newgrange, in Ireland, over five thousand years ago. That was long before the Celts, whose art later took up these spirals. Brittany made it one of its emblems.",
     "intention": "I start moving again, at my own pace.",
     "seances": [
      "A Scottish cliff facing the ocean.",
      "Dawn light at the center of Stonehenge."
-    ]
+    ],
+    "conseil": "Walk slowly and count three steps per breath: one to be born, one to grow, one to change.",
+    "soir": "Take a ten-minute walk, even a slow one, even a short one.",
+    "proche": "The triskele is almost as close to you: it is time to get moving again.",
+    "alt": "Triskele carved in a mossy stone",
+    "pq": {
+     "elan": "You need momentum, and the three spirals of the triskele never stop.",
+     "etincelle": "You are looking for a spark to get going again: the triskele is pure movement.",
+     "commencement": "You are at a beginning, and the triskele celebrates what is being born.",
+     "image": "The turning spiral caught your eye first.",
+     "falaise": "You dream of a cliff facing the ocean, the land of Celtic spirals.",
+     "feu": "You feel close to fire, the very energy of the triskele."
+    }
    }
   },
   "questions": [
@@ -219,7 +362,37 @@
      "Stability, roots",
      "A fresh start after a hard time",
      "Rest, letting go"
-    ]
+    ],
+    "savais": "The word “symbol” comes from the Greek **symbolon**: an object broken in two. Two people each kept a half, then matched them to recognize each other.",
+    "court": "The symbolon"
+   },
+   {
+    "q": "What moment of your life are you in?",
+    "o": [
+     "A beginning",
+     "An ending, a goodbye",
+     "A hard time that lasts",
+     "A choice to make",
+     "A peaceful time",
+     "A big change within me"
+    ],
+    "savais": "The word “crisis” comes from the Greek **krisis**: the moment of decision. A crisis is first of all a turning point.",
+    "court": "The word “crisis”"
+   },
+   {
+    "q": "What would your ideal symbol be?",
+    "o": [
+     "A shield that protects me",
+     "A compass that guides me",
+     "An anchor that steadies me",
+     "A spark that gets me going",
+     "A door to something new",
+     "A mirror to understand myself",
+     "A thread that links me to others",
+     "A source of harmony"
+    ],
+    "savais": "The word **talisman** comes from the Arabic ṭilasm, itself from the Greek telesma: an object consecrated by a rite.",
+    "court": "The talisman"
    },
    {
     "q": "What soothes you most?",
@@ -232,7 +405,25 @@
      "Drawing, coloring, making things by hand",
      "Reading something that inspires me",
      "Water: a bath, a lake, the rain"
-    ]
+    ],
+    "savais": "Japanese tea masters have a motto: **ichi-go ichi-e**, “one time, one meeting”. Every shared moment is unique and will never come again.",
+    "court": "Ichi-go ichi-e"
+   },
+   {
+    "q": "Where would you like to meditate tonight?",
+    "aide": "Go with the first place that draws you.",
+    "o": [
+     "By a lake full of lotuses",
+     "Under an ancient tree",
+     "On a cliff facing the ocean",
+     "In a Himalayan monastery",
+     "In a Zen garden",
+     "Under the northern lights",
+     "In a desert oasis",
+     "In a temple at dawn"
+    ],
+    "savais": "The northern lights are also called the aurora borealis. Aurora was the Roman goddess of dawn, and Boreas the Greek god of the north wind.",
+    "court": "The northern lights"
    },
    {
     "q": "Which image draws you in right away?",
@@ -244,7 +435,9 @@
      "An open hand",
      "A turning spiral",
      "A circle drawn in a single stroke"
-    ]
+    ],
+    "savais": "Lotus leaves repel water: droplets roll off and carry the dust away. Scientists call this the “lotus effect”.",
+    "court": "The lotus effect"
    },
    {
     "q": "And which of these shapes speaks to you?",
@@ -255,7 +448,9 @@
      "Circles around a center",
      "Circles woven together like petals",
      "A sacred syllable written in ink"
-    ]
+    ],
+    "savais": "In the early 13th century, a **labyrinth** was laid into the floor of Chartres Cathedral. Its single path winds to the center with no dead ends: walking it slowly is a meditation.",
+    "court": "The Chartres labyrinth"
    },
    {
     "q": "Which color does you good today?",
@@ -268,7 +463,9 @@
      "Turquoise",
      "Violet",
      "The black and white of ink"
-    ]
+    ],
+    "savais": "Tibetan prayer flags come in five colors, each linked to an element. Blue stands for the sky, red for fire and yellow for earth.",
+    "court": "Prayer flags"
    },
    {
     "q": "Which element do you feel closest to?",
@@ -278,9 +475,119 @@
      "Fire",
      "Air",
      "Space, the vast sky"
-    ]
+    ],
+    "savais": "“Quintessence” means “fifth essence”. For Aristotle, it was the aether: the stuff of the heavens, beyond the four elements.",
+    "court": "Quintessence"
+   },
+   {
+    "q": "How do you like to meditate?",
+    "o": [
+     "Eyes resting on an image",
+     "Following my breath",
+     "With a sound or a mantra",
+     "Walking, moving",
+     "Drawing or writing",
+     "I'm new to it, not sure yet"
+    ],
+    "savais": "In Sanskrit, a hand gesture is called a **mudra**. Hands resting one in the other, thumbs touching: that is the gesture of meditation.",
+    "court": "The mudra"
+   },
+   {
+    "q": "What scatters you most when you meditate?",
+    "aide": "There's no wrong answer: every mind wanders.",
+    "o": [
+     "My racing thoughts",
+     "My emotions",
+     "A restless body",
+     "Sleep creeping in",
+     "Not enough time"
+    ],
+    "savais": "Buddhist teachers compare a restless mind to a monkey leaping from branch to branch. In English, it has a name: **monkey mind**.",
+    "court": "Monkey mind"
+   },
+   {
+    "q": "Which words would you like to hear tonight?",
+    "aide": "The ones that would do you good, right now.",
+    "o": [
+     "You are safe",
+     "Everything passes and returns",
+     "One step at a time",
+     "Everything is connected",
+     "What was heavy can bloom",
+     "Come back to your center",
+     "Your detours are part of the path",
+     "Nothing needs to be perfect"
+    ],
+    "savais": "Heraclitus is credited with this idea: you never step into the same river twice. The water flows on, and you change too.",
+    "court": "The river of Heraclitus"
    }
-  ]
+  ],
+  "pq_t": "Why this symbol?",
+  "pq_repli": "Your symbol comes from all your answers together, with no single one standing out.",
+  "conseils_t": "Meditating with your symbol",
+  "soir_t": "Your first step tonight",
+  "outils_t": "Tools to keep going",
+  "outils": {
+   "mandala": [
+    "Animated mandala",
+    "A mandala of light to contemplate"
+   ],
+   "respiration": [
+    "Guided breathing",
+    "Five minutes to settle your breath"
+   ],
+   "sons": [
+    "Nature sounds",
+    "A soft soundscape to meditate with"
+   ],
+   "minuteur": [
+    "Meditation timer",
+    "A gong at the end, no clock watching"
+   ],
+   "programme": [
+    "7-day program",
+    "One short session each day"
+   ],
+   "humeur": [
+    "Mood check in",
+    "Words for what you feel"
+   ],
+   "bodyscan": [
+    "Guided body scan",
+    "Relax your body, one area at a time"
+   ],
+   "calcsommeil": [
+    "Sleep calculator",
+    "Your best time to go to bed"
+   ],
+   "sphere": [
+    "Breathing bubble",
+    "A bubble of light that breathes with you"
+   ]
+  },
+  "conseils_pratique": [
+   "Look at your symbol for three minutes with your eyes open. Then close them and keep its image.",
+   "Breathe in as you look at your symbol, breathe out as you close your eyes. Ten breaths are enough.",
+   "Add a soft sound: a singing bowl, or your own voice on a long out-breath.",
+   "Walk with your symbol in mind: one step as you breathe in, one step as you breathe out.",
+   "Draw your symbol from memory, slowly. Or write down three words it brings to mind.",
+   "Start with three minutes, back straight, eyes resting on your symbol. Add a minute each day."
+  ],
+  "conseils_obstacle": [
+   "When a thought carries you off, name it “thinking”, then come back to the center of the image.",
+   "If an emotion rises, let it pass like a wave. Breathe with it instead of pushing it away.",
+   "If your body gets restless, stretch for a minute before you begin.",
+   "If sleep creeps in, keep your eyes half open and your back straight.",
+   "Short on time? One minute each evening with your symbol already counts."
+  ],
+  "seances_pratique": {
+   "appren04": "Meditating with open eyes, as you would before your symbol.",
+   "appren02": "Resting your attention on the breath, step by step.",
+   "visual04": "Following a singing bowl until only silence is left.",
+   "chi04": "Qigong in motion: meditating on your feet, slowly.",
+   "corpsc02": "Letting ideas and shapes come, without judging them.",
+   "learnFirstSilence": "A very first session, with real silences."
+  }
  },
  "sections": [
   {
@@ -289,7 +596,7 @@
    "toc": "Definition",
    "def": "A **spiritual symbol** is a simple image that carries an idea bigger than itself: awakening, protection, connection. You look at it, draw it or meditate on it to keep that idea close.",
    "p": [
-    "The twelve symbols in this quiz come from living traditions: mostly Buddhism, but also Hinduism, Celtic art and the Middle East. Your result is not a prediction. It is an image to contemplate for a day, to shed light on what you are living."
+    "The twelve symbols in this quiz come from living traditions, mostly Asian but also Celtic and Middle Eastern. In India, even the chakras are drawn as lotuses: meet all seven in a free [chakra test](/en/tools/chakra-quiz.html). Many of them were born in [sacred places and ancient wisdom](/en/blog/sacred-places-and-wisdom.html). Your result is not a prediction. It is an image to contemplate for a day, to shed light on what you are living."
    ]
   },
   {
@@ -299,34 +606,34 @@
    "howto": true,
    "steps": [
     [
-     "Answer six questions",
-     "What you need right now, what soothes you, an image, a shape, a color and an element. There is no right answer."
+     "Answer twelve questions",
+     "What you are living, what draws you and how you like to meditate. There is no right answer."
     ],
     [
-     "Watch your symbol draw itself",
-     "It appears in gold lines, with its meaning, its origin and an intention for your day."
+     "Discover your symbol",
+     "It appears with its meaning, its origin and the reasons for this choice."
     ],
     [
-     "Keep it with you",
-     "Rest your eyes on it for a few breaths, morning or evening. Take the quiz again when your life changes: your symbol may change too."
+     "Meditate with it",
+     "You get tips suited to your practice and a first step for tonight. Take the quiz again when your life changes."
     ]
    ],
    "p2": [
-    "Your last symbol stays in this browser and nothing is sent anywhere. You can share it with a friend in one tap."
+    "Your last symbol stays in this browser and nothing is sent anywhere. You can share it with the people close to you in one tap."
    ]
   },
   {
    "id": "bibliotheque",
    "h2": "Spiritual symbol meanings: the 12 in the quiz",
    "toc": "The 12 symbols",
-   "bib_intro": "Here are the twelve symbols of the quiz, with their meaning and origin. Each drawing traces itself as you reach it."
+   "bib_intro": "Here are the twelve symbols of the quiz, with their meaning and origin. Each image lights up as you reach it."
   },
   {
    "id": "buddhist-symbols",
    "h2": "The eight auspicious Buddhist symbols",
    "toc": "Buddhist symbols",
    "p": [
-    "In Tibetan Buddhism, eight auspicious **Buddhist symbols**, the *ashtamangala*, decorate temples, banners and offerings. They come from ancient India, where they also appear in Hinduism and Jainism."
+    "In Tibetan Buddhism, eight auspicious **Buddhist symbols** decorate temples, banners and offerings. They are called the *ashtamangala*. They come from ancient India, where they also appear in Hinduism and Jainism."
    ],
    "table": {
     "head": [
@@ -383,7 +690,7 @@
     ],
     [
      "Look at it as you breathe",
-     "Three minutes are enough. When your mind wanders, gently bring your eyes back to the drawing."
+     "Three minutes are enough. When your mind wanders, gently bring your eyes back to it."
     ],
     [
      "Close your eyes",
@@ -391,7 +698,7 @@
     ]
    ],
    "p2": [
-    "It is a simple form of concentration meditation: the image gives your attention something to rest on. In India and Tibet, mandalas and yantras have been used this way for centuries. The [chakras](/en/chakra-meditation.html) have their own symbols too: lotuses with a set number of petals."
+    "It is a simple form of concentration meditation: the image gives your attention something to rest on. In India and Tibet, mandalas and yantras have been used this way for centuries. For a first try, open the [animated mandala](/en/tools/mandala-meditation.html). The [chakras](/en/chakra-meditation.html) have their own symbols too: lotuses with a set number of petals."
    ],
    "essayer": "Find my symbol"
   }
@@ -402,7 +709,7 @@
   "t": "Your symbols come alive in the MeditaDream app",
   "bandeau": "Mandalas, sacred places and great traditions: {meds} guided meditations",
   "p": [
-   "In the MeditaDream app, symbols become inner journeys: a mandala that builds itself, a pagoda among the lotuses, the Bodhi tree.",
+   "In the MeditaDream app, symbols become inner journeys. A mandala grows before your eyes, and a pagoda rises among the lotuses.",
    "The world traditions meditations teach the practices these symbols come from: Vipassana, Shamatha or Tibetan tonglen."
   ],
   "seances": [
@@ -435,7 +742,7 @@
   ],
   [
    "What are the main Buddhist symbols?",
-   "The best known are the dharma wheel, emblem of the Buddha's teaching, and the lotus, symbol of awakening. With the endless knot, they belong to the eight auspicious symbols of Tibetan Buddhism."
+   "The best known is the dharma wheel, emblem of the Buddha's teaching. Then comes the lotus, symbol of awakening. With the endless knot, they belong to the eight auspicious symbols of Tibetan Buddhism."
   ],
   [
    "What does the lotus flower mean?",
@@ -443,7 +750,11 @@
   ],
   [
    "What does the Om symbol mean?",
-   "It is the sacred syllable of Hinduism, also chanted in Buddhism and Jainism. According to the Mandukya Upanishad, its sounds A, U and M stand for waking, dreaming and deep sleep, and the silence after them for pure awareness."
+   "It is the sacred syllable of Hinduism, also chanted in Buddhism and Jainism. The Mandukya Upanishad links its sounds A, U and M to waking, dreaming and deep sleep. The silence after them stands for pure awareness."
+  ],
+  [
+   "How does the quiz choose my symbol?",
+   "Each answer gives points to one or two symbols. The one with the most points becomes yours, and your result explains why."
   ],
   [
    "Does this quiz say something about my personality?",

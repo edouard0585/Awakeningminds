@@ -28,7 +28,7 @@
     "aide_compo": "Trois choix et ton défi est prêt. Les mêmes choix donnent toujours le même défi.",
     "q_duree": "Combien de jours ?",
     "jours": "jours",
-    "durees": {"7": "une semaine", "14": "deux semaines", "30": "un mois"},
+    "durees": {"7": "une semaine", "14": "deux semaines", "21": "trois semaines", "30": "un mois"},
     "q_theme": "Quel thème ?",
     "q_min": "Combien de temps par jour ?",
     "min": "min",
@@ -56,7 +56,7 @@
     "badges_p": "Dans l’app, ton Passeport Zen gagne aussi un badge à 3, 7 et 30 jours de suite.",
     "stades": {"egg": "Œuf", "hatchling": "Bébé dragon", "young": "Jeune dragon", "explorer": "Explorateur"},
     "app_fin": "Fais ton défi dans l’app : chaque minute fait grandir ton dragon compagnon. Gratuite, sans compte.",
-    "titre_defi": "Défi {n} jours · {theme}",
+    "titre_defi": "Défi {n} jours · {theme}",
     "sous": "{m} min par jour · du {d1} au {d2}",
     "jour_x": "Jour {n} sur {t}",
     "jour_k": "Jour {n} sur {t}",
@@ -91,129 +91,182 @@
     "min_jour": "{m} min",
     "commence": "Commence le {d}",
     "termine": "Défi terminé",
+    "k_habitude": "habitude",
+    "leg_bilan": "jour de bilan",
+    "etape_k": "Étape {n} · {nom}",
+    "semaine": "Semaine {n}",
+    "etapes": ["Découvrir", "Approfondir", "Ancrer"],
+    "questions": ["Quel geste de cette semaine t’a le plus parlé, et pourquoi ?", "À quel moment de la journée ta pratique se passe-t-elle le mieux ?", "Quel petit obstacle as-tu appris à contourner ?", "Qu’est-ce qui t’aiderait à continuer après ce défi ?"],
+    "pq_t": "Pourquoi ça marche",
+    "aq_t": "Ce que tu entraînes",
+    "note_l": "Ce que j’ai remarqué",
+    "note_f": "facultatif",
+    "note_ph": "Une sensation, une pensée ou un petit changement",
+    "note_aide": "140 signes au plus. Ta note reste dans ce navigateur et revient dans tes bilans.",
+    "note_ok": "Note gardée",
+    "note_jour": "Jour {n}",
+    "acq_t": "Ce que tu as entraîné",
+    "acq_0": "Coche un jour : la compétence travaillée viendra s’ajouter ici.",
+    "acq_1": "1 compétence",
+    "acq_n": "{n} compétences",
+    "bilan_k": "Bilan · semaine {n}",
+    "bilan_h": "Ce que tu as entraîné cette semaine",
+    "bilan_jours": "Jours faits : {f} sur {t}",
+    "bilan_notes": "Tes notes",
+    "bilan_sans_note": "Pas de note cette semaine. Une phrase suffit pour garder une trace de ce que tu vis.",
+    "bilan_q": "Pour la suite",
+    "bilan_futur": "Le bilan de la semaine {n} s’ouvrira le {d}.",
+    "bilan_rattraper": "pas encore fait",
+    "final_k": "Bilan final",
+    "final_h": "Ton chemin en {n} jours",
+    "final_futur": "Ton bilan final s’ouvrira le {d}.",
+    "final_faits": "Jours faits",
+    "final_record": "Meilleure série",
+    "final_notes": "Notes",
+    "final_acq": "Compétences",
+    "final_toutes": "Toutes tes compétences",
+    "final_notes_t": "Ton chemin en deux notes",
+    "final_honnete": "Une habitude met souvent plus longtemps à s’installer que la durée d’un défi. Dans l’étude de Phillippa Lally, il a fallu 66 jours en médiane. Garde ton geste le plus simple et continue.",
+    "suite_t": "Et maintenant ?",
+    "carte_k_ok": "Défi terminé",
+    "carte_acq": "Ce que j’ai entraîné",
+    "carte_plus": "+{n}",
+    "carte_ok": "Carte téléchargée",
+    "partage_fin": "J’ai terminé mon défi de {n} jours : {theme}, {m} min par jour. Et toi, tu te lances ?",
+    "cell_bilan": ", jour de bilan",
+    "dire_bilan": "Ton bilan de la semaine s’affiche sous la carte.",
+    "dire_final": "Défi terminé, bravo. Ton bilan final s’affiche sous la carte.",
+    "ics_pq": "Pourquoi ça marche : {t}",
+    "suite_defi21_t": "Le défi 21 jours",
+    "suite_defi21_d": "Trois semaines pour ancrer une habitude, avec un bilan chaque semaine.",
+    "suite_programme_t": "Le programme de 7 jours",
+    "suite_programme_d": "Une séance guidée par jour pour bien démarrer la méditation.",
+    "suite_app_t": "Continuer dans l’app",
+    "suite_app_d": "{meds} méditations guidées, ton dragon et ton Passeport Zen. Gratuite, sans publicité ni compte.",
     "banque": {
+      "app": [["Une voix qui guide t’évite de chercher quoi faire. Ton attention reste libre pour l’essentiel.", "Te laisser guider"], ["Essayer d’autres pratiques montre ce qui te convient le mieux. Varier garde aussi la curiosité en éveil.", "Explorer d’autres pratiques"], ["Une séance à heure fixe rend le geste plus automatique. L’heure et le lieu finissent par donner le signal.", "Tenir un rendez-vous"]],
       "themes": {
         "calme": {
           "nom": "Calme", "aide": "Faire redescendre la pression",
-          "intro": ["Poser ton intention", "Assieds-toi et respire calmement. Puis dis en une phrase pourquoi tu veux plus de calme. Écris-la quelque part."],
-          "fin": ["Regarder le chemin", "Relis ta phrase du premier jour. Respire en silence, puis note ce qui a changé, même un tout petit peu."],
+          "intro": ["Poser ton intention", "Assieds-toi et respire calmement. Puis dis en une phrase pourquoi tu veux plus de calme. Écris-la quelque part.", "Écrire ton intention la rend concrète. Les jours sans envie, la relire te rappelle pourquoi tu as commencé.", "Clarifier ton intention"],
+          "fin": ["Regarder le chemin", "Relis ta phrase du premier jour. Respire en silence, puis note ce qui a changé, même un tout petit peu.", "Comparer avec le premier jour rend visibles des progrès lents. Sans ce regard en arrière, on les oublie vite.", "Mesurer ton chemin"],
           "cartes": [
-            ["Compter dix souffles", "Compte tes expirations de un à dix, puis recommence. Si tu perds le fil, reprends à un, sans te juger."],
-            ["L’expiration longue", "Inspire sur quatre temps, expire sur six. Laisse les épaules descendre un peu plus à chaque expiration."],
-            ["Les appuis du corps", "Sens tes pieds au sol et ton dos contre le siège. Reviens à ces appuis dès que l’esprit s’en va."],
-            ["Nommer et laisser passer", "Quand une pensée arrive, dis-lui « pensée » dans ta tête. Puis reviens doucement au souffle."],
-            ["Le scan express", "Parcours ton corps du front jusqu’aux pieds. Là où tu sens une tension, expire et relâche."],
-            ["Le son le plus lointain", "Ferme les yeux et écoute le son le plus lointain possible. Puis le plus proche, puis le silence entre les deux."],
-            ["Le lieu tranquille", "Imagine un endroit où tu te sens en paix. Ajoute un détail à chaque respiration : une couleur, un son ou une odeur."],
-            ["Trois pauses dans la journée", "Fais ta pratique comme d’habitude. Ajoute trois pauses de trois souffles : au réveil, à midi et le soir."],
-            ["Le calme en mouvement", "Marche lentement, dehors ou chez toi. Sens chaque pied se poser puis se lever."],
-            ["Ta phrase d’ancrage", "Choisis une phrase courte, comme « Je respire, je suis là ». Répète-la doucement à chaque expiration."]
+            ["Compter dix souffles", "Compte tes expirations de un à dix, puis recommence. Si tu perds le fil, reprends à un, sans te juger.", "Compter les souffles est un exercice classique du zen. Chaque retour à un entraîne ton attention à revenir.", "Ramener ton attention"],
+            ["L’expiration longue", "Inspire sur quatre temps, expire sur six. Laisse les épaules descendre un peu plus à chaque expiration.", "Pendant l’expiration, le cœur ralentit un peu. Allonger l’expiration prolonge ce moment de détente.", "Ralentir ton souffle"],
+            ["Les appuis du corps", "Sens tes pieds au sol et ton dos contre le siège. Reviens à ces appuis dès que l’esprit s’en va.", "Les sensations du corps se passent toujours au présent. T’y appuyer te sort du flot des pensées.", "Revenir au présent"],
+            ["Nommer et laisser passer", "Quand une pensée arrive, dis-lui « pensée » dans ta tête. Puis reviens doucement au souffle.", "Cette « notation » vient de la méditation vipassana. Nommer une pensée aide à la voir sans s’y accrocher.", "Observer tes pensées"],
+            ["Le scan express", "Parcours ton corps du front jusqu’aux pieds. Là où tu sens une tension, expire et relâche.", "Le body scan est au cœur du programme MBSR, créé par Jon Kabat-Zinn en 1979. Il apprend à repérer les tensions tôt.", "Repérer les tensions"],
+            ["Le son le plus lointain", "Ferme les yeux et écoute le son le plus lointain possible. Puis le plus proche, puis le silence entre les deux.", "Écouter sans choisir élargit l’attention. Les sons viennent et repartent d’eux-mêmes, comme les pensées.", "Élargir ton attention"],
+            ["Le lieu tranquille", "Imagine un endroit où tu te sens en paix. Ajoute un détail à chaque respiration : une couleur, un son ou une odeur.", "L’imagerie mentale active en partie les mêmes zones du cerveau que la perception. Plus les détails sont précis, plus la scène devient vivante.", "Créer ton refuge intérieur"],
+            ["Trois pauses dans la journée", "Fais ta pratique comme d’habitude. Ajoute trois pauses de trois souffles : au réveil, à midi et le soir.", "Le programme MBSR ajoute des pratiques informelles aux séances. Elles portent la pleine conscience dans la vie de tous les jours.", "Pratiquer au quotidien"],
+            ["Le calme en mouvement", "Marche lentement, dehors ou chez toi. Sens chaque pied se poser puis se lever.", "La marche méditative, appelée kinhin dans le zen, se pratique entre deux méditations immobiles. Elle garde l’attention éveillée en mouvement.", "Méditer en marchant"],
+            ["Ta phrase d’ancrage", "Choisis une phrase courte, comme « Je respire, je suis là ». Répète-la doucement à chaque expiration.", "Répéter une phrase occupe l’esprit qui bavarde. C’est le principe des mantras, présents dans de nombreuses traditions.", "Ancrer ton esprit"]
           ]
         },
         "sommeil": {
           "nom": "Sommeil", "aide": "Préparer des nuits plus douces",
-          "intro": ["Ton rituel du soir", "Fais ta pratique le soir, si possible avant le coucher. Éteins les écrans un peu avant, puis respire lentement."],
-          "fin": ["Ce que tes soirées t’ont appris", "Repense aux soirées de ce défi. Garde le geste qui t’a le plus aidé et fais-en ton rituel."],
+          "intro": ["Ton rituel du soir", "Fais ta pratique le soir, si possible avant le coucher. Éteins les écrans un peu avant, puis respire lentement.", "Un rituel répété chaque soir devient un signal pour le corps. Peu à peu, il associe ces gestes au coucher.", "Créer un rituel"],
+          "fin": ["Ce que tes soirées t’ont appris", "Repense aux soirées de ce défi. Garde le geste qui t’a le plus aidé et fais-en ton rituel.", "Garder ton geste préféré rend la suite facile. Un rituel simple se répète plus volontiers qu’un rituel long.", "Choisir ton rituel"],
           "cartes": [
-            ["Le souffle qui ralentit", "Allonge-toi ou assieds-toi. Inspire sur quatre temps, expire sur six, et laisse le corps devenir lourd."],
-            ["Poser la journée", "Avant de te coucher, écris trois choses terminées pour aujourd’hui. Le reste attendra demain."],
-            ["Le corps qui s’enfonce", "Sens ton corps peser sur le lit, des talons jusqu’à la tête. Chaque expiration l’enfonce un peu plus."],
-            ["Relâcher de la tête aux pieds", "Contracte doucement chaque zone, puis relâche : le visage, les épaules et les mains. Continue ainsi jusqu’aux pieds."],
-            ["Compter à rebours", "Compte de cent à zéro, une respiration par chiffre. Si tu te perds, reprends où tu veux."],
-            ["La pièce sombre", "Baisse la lumière et regarde l’obscurité, les yeux ouverts. Puis ferme les yeux et laisse venir le noir."],
-            ["Le son de la pluie", "Mets un son doux, comme la pluie. Pose ton attention sur lui jusqu’à ce que les pensées s’éloignent."],
-            ["Le téléphone hors de la chambre", "Ce soir, laisse le téléphone dans une autre pièce. Remplace ce temps par ta pratique et quelques pages d’un livre."],
-            ["Les pensées sur le papier", "Si des pensées tournent, écris-les sur une feuille près du lit. Elles y seront encore demain."],
-            ["Le réveil en douceur", "Au réveil, reste au lit trois respirations de plus. Remarque comment tu te sens, sans rien changer."]
+            ["Le souffle qui ralentit", "Allonge-toi ou assieds-toi. Inspire sur quatre temps, expire sur six, et laisse le corps devenir lourd.", "Un souffle lent avec une expiration longue aide le corps à passer en mode repos. C’est la base de nombreuses méthodes de relaxation.", "Ralentir le soir"],
+            ["Poser la journée", "Avant de te coucher, écris trois choses terminées pour aujourd’hui. Le reste attendra demain.", "Le soir, l’esprit repasse souvent ce qui reste à faire. Noter ce qui est fini rappelle que la journée a avancé.", "Clore ta journée"],
+            ["Le corps qui s’enfonce", "Sens ton corps peser sur le lit, des talons jusqu’à la tête. Chaque expiration l’enfonce un peu plus.", "La lourdeur est le premier exercice du training autogène, une méthode de détente publiée par Johannes Schultz en 1932.", "Relâcher le corps"],
+            ["Relâcher de la tête aux pieds", "Contracte doucement chaque zone, puis relâche : le visage, les épaules et les mains. Continue ainsi jusqu’aux pieds.", "C’est la relaxation progressive d’Edmund Jacobson, née dans les années 1920. Contracter d’abord rend le relâchement plus net.", "Sentir la détente"],
+            ["Compter à rebours", "Compte de cent à zéro, une respiration par chiffre. Si tu te perds, reprends où tu veux.", "Compter à rebours occupe l’esprit sans l’exciter. Il reste moins de place pour les soucis qui tournent.", "Calmer tes pensées"],
+            ["La pièce sombre", "Baisse la lumière et regarde l’obscurité, les yeux ouverts. Puis ferme les yeux et laisse venir le noir.", "L’obscurité aide le corps à produire la mélatonine, l’hormone qui prépare au sommeil.", "Préparer ta nuit"],
+            ["Le son de la pluie", "Mets un son doux, comme la pluie. Pose ton attention sur lui jusqu’à ce que les pensées s’éloignent.", "Un son doux et régulier couvre les bruits soudains. Ton attention trouve un point calme où se poser.", "Poser ton attention"],
+            ["Le téléphone hors de la chambre", "Ce soir, laisse le téléphone dans une autre pièce. Remplace ce temps par ta pratique et quelques pages d’un livre.", "La lumière des écrans retarde la mélatonine. Les contenus, eux, gardent l’esprit en éveil.", "Protéger ton sommeil"],
+            ["Les pensées sur le papier", "Si des pensées tournent, écris-les sur une feuille près du lit. Elles y seront encore demain.", "Une étude de l’université Baylor (2018) l’a montré : écrire ses tâches à venir aidait à s’endormir plus vite.", "Vider ton esprit"],
+            ["Le réveil en douceur", "Au réveil, reste au lit trois respirations de plus. Remarque comment tu te sens, sans rien changer.", "Au réveil, le cerveau reste un peu engourdi pendant quelques minutes. On appelle cela l’inertie du sommeil.", "Commencer en douceur"]
           ]
         },
         "gratitude": {
           "nom": "Gratitude", "aide": "Remarquer ce qui va bien",
-          "intro": ["Ton premier merci", "Pense à une chose simple qui t’a fait du bien aujourd’hui. Savoure-la le temps de quelques respirations."],
-          "fin": ["Relire tes mercis", "Relis tout ce que tu as noté pendant ce défi. Choisis un moment et remercie la personne qui y était."],
+          "intro": ["Ton premier merci", "Pense à une chose simple qui t’a fait du bien aujourd’hui. Savoure-la le temps de quelques respirations.", "Savourer un bon moment prolonge l’émotion positive. Les chercheurs appellent cela le « savoring ».", "Savourer l’instant"],
+          "fin": ["Relire tes mercis", "Relis tout ce que tu as noté pendant ce défi. Choisis un moment et remercie la personne qui y était.", "Relire tes notes fait revivre chaque bon moment. Partager un merci renforce aussi le lien avec l’autre personne.", "Partager ta gratitude"],
           "cartes": [
-            ["Trois bonnes choses", "Note trois choses qui se sont bien passées aujourd’hui. Même petites, elles comptent."],
-            ["Un merci précis", "Au lieu de « merci pour ma famille », note un moment exact. Un rire, un geste ou une phrase."],
-            ["Le corps remercié", "Remercie une partie de ton corps pour ce qu’elle fait pour toi. Tes pieds, ton souffle ou tes mains."],
-            ["Savourer vingt secondes", "Repense à un bon moment de la journée. Reste avec lui vingt secondes, comme un bonbon qu’on laisse fondre."],
-            ["Ce qu’on ne remarque plus", "Remercie une chose qu’on oublie souvent : l’eau chaude, la lumière ou un lit. Imagine un instant ta journée sans elle."],
-            ["Une personne discrète", "Pense à quelqu’un qui t’aide sans qu’on le voie. Envoie-lui une pensée bienveillante en respirant."],
-            ["La gratitude des jours difficiles", "Trouve une chose utile dans une journée compliquée. Ce qu’elle t’a appris compte aussi."],
-            ["Le message de merci", "Écris un court message de merci à quelqu’un. Tu peux l’envoyer ou le garder pour toi."],
-            ["Merci en marchant", "Pendant une marche, remercie ce que tu croises. Un arbre, un rayon de soleil ou un sourire."],
-            ["Le pot à mercis", "Écris tes mercis du jour sur des petits papiers. Glisse-les dans un pot et regarde-le se remplir."]
+            ["Trois bonnes choses", "Note trois choses qui se sont bien passées aujourd’hui. Même petites, elles comptent.", "C’est l’exercice « trois bonnes choses » testé par l’équipe de Martin Seligman en 2005. Il entraîne à voir ce qui va bien.", "Voir ce qui va bien"],
+            ["Un merci précis", "Au lieu de « merci pour ma famille », note un moment exact. Un rire, un geste ou une phrase.", "Robert Emmons, grand chercheur de la gratitude, conseille la précision plutôt que les généralités. Les détails font revivre le moment.", "Préciser ta gratitude"],
+            ["Le corps remercié", "Remercie une partie de ton corps pour ce qu’elle fait pour toi. Tes pieds, ton souffle ou tes mains.", "On remarque surtout le corps quand il gêne. Le remercier tourne l’attention vers tout ce qui fonctionne.", "Apprécier ton corps"],
+            ["Savourer vingt secondes", "Repense à un bon moment de la journée. Reste avec lui vingt secondes, comme un bonbon qu’on laisse fondre.", "Le cerveau retient plus vite le négatif, c’est le biais de négativité. Rester sur un bon moment rééquilibre la balance.", "Savourer le positif"],
+            ["Ce qu’on ne remarque plus", "Remercie une chose qu’on oublie souvent : l’eau chaude, la lumière ou un lit. Imagine un instant ta journée sans elle.", "On s’habitue vite à ce qui est toujours là, c’est l’adaptation hédonique. Imaginer son absence le fait réapparaître.", "Remarquer l’ordinaire"],
+            ["Une personne discrète", "Pense à quelqu’un qui t’aide sans qu’on le voie. Envoie-lui une pensée bienveillante en respirant.", "Envoyer une pensée bienveillante vient de la méditation metta, ou bienveillance aimante, pratiquée depuis des siècles.", "Cultiver la bienveillance"],
+            ["La gratitude des jours difficiles", "Trouve une chose utile dans une journée compliquée. Ce qu’elle t’a appris compte aussi.", "Chercher ce qu’une difficulté t’apprend change ta façon de la voir. Les psychologues parlent de recadrage.", "Recadrer une difficulté"],
+            ["Le message de merci", "Écris un court message de merci à quelqu’un. Tu peux l’envoyer ou le garder pour toi.", "Dans l’étude de Seligman (2005), la lettre de gratitude a donné l’effet le plus fort à court terme.", "Exprimer ta gratitude"],
+            ["Merci en marchant", "Pendant une marche, remercie ce que tu croises. Un arbre, un rayon de soleil ou un sourire.", "Une étude de 2020 en Californie a testé des « marches d’émerveillement ». Les personnes qui marchaient ressentaient plus d’émotions positives au fil des semaines.", "T’émerveiller dehors"],
+            ["Le pot à mercis", "Écris tes mercis du jour sur des petits papiers. Glisse-les dans un pot et regarde-le se remplir.", "Une grande analyse de 2016 l’a montré : suivre ses progrès aide à atteindre ses objectifs. Le pot les rend visibles.", "Voir tes progrès"]
           ]
         },
         "concentration": {
           "nom": "Concentration", "aide": "Entraîner ton attention",
-          "intro": ["Ton point de départ", "Pose ton attention sur le souffle et compte combien de fois l’esprit s’en va. Ce chiffre n’est pas une note."],
-          "fin": ["Refaire le premier jour", "Refais l’exercice du premier jour et compare, sans te juger. L’attention s’entraîne comme un muscle."],
+          "intro": ["Ton point de départ", "Pose ton attention sur le souffle et compte combien de fois l’esprit s’en va. Ce chiffre n’est pas une note.", "Une étude de Harvard (2010) l’a mesuré : l’esprit vagabonde près de la moitié du temps. Le remarquer, c’est déjà t’entraîner.", "Mesurer ton attention"],
+          "fin": ["Refaire le premier jour", "Refais l’exercice du premier jour et compare, sans te juger. L’attention s’entraîne comme un muscle.", "Refaire le même test rend le progrès mesurable. Des études montrent que la méditation régulière améliore l’attention.", "Mesurer tes progrès"],
           "cartes": [
-            ["Le bout du nez", "Sens l’air frais qui entre par le nez et l’air tiède qui sort. Reste sur ce petit point."],
-            ["Un seul objet", "Pose un objet devant toi et regarde-le, sans rien faire d’autre. Remarque un nouveau détail à chaque minute."],
-            ["Compter jusqu’à cinq", "Compte cinq respirations, puis recommence. Si tu dépasses cinq, l’esprit s’est envolé : reprends à un."],
-            ["Une tâche à la fois", "Choisis une tâche simple, comme laver une tasse. Fais-la en entier, sans rien faire d’autre en même temps."],
-            ["Le son qui s’éteint", "Écoute un son qui s’efface, comme un gong ou un bol. Suis-le jusqu’au silence complet."],
-            ["Le regard posé", "Pose ton regard sur un point fixe, un peu plus bas que tes yeux. Respire sans le quitter."],
-            ["Noter les distractions", "Chaque fois que l’esprit part, note d’un mot où il est allé : « travail », « bruit » ou « souvenir »."],
-            ["Le téléphone à distance", "Pendant une heure de travail, laisse ton téléphone dans une autre pièce. Remarque l’envie d’aller le voir."],
-            ["Écouter jusqu’au bout", "Dans une conversation, écoute l’autre jusqu’à la fin de sa phrase. Ne prépare pas ta réponse pendant que l’autre parle."],
-            ["La pause entre deux tâches", "Entre deux tâches, prends trois respirations avant de commencer la suivante. L’attention repart toute neuve."]
+            ["Le bout du nez", "Sens l’air frais qui entre par le nez et l’air tiède qui sort. Reste sur ce petit point.", "Sentir l’air au bord des narines vient de l’anapanasati, l’attention au souffle enseignée par le Bouddha.", "Affiner ton attention"],
+            ["Un seul objet", "Pose un objet devant toi et regarde-le, sans rien faire d’autre. Remarque un nouveau détail à chaque minute.", "Fixer un objet est une méthode ancienne, comme trataka dans le yoga. Chercher un détail neuf garde l’attention vivante.", "Soutenir ton attention"],
+            ["Compter jusqu’à cinq", "Compte cinq respirations, puis recommence. Si tu dépasses cinq, l’esprit s’est envolé : reprends à un.", "Un compte court montre tout de suite quand l’esprit part. Tu apprends à le remarquer plus tôt.", "Repérer la distraction"],
+            ["Une tâche à la fois", "Choisis une tâche simple, comme laver une tasse. Fais-la en entier, sans rien faire d’autre en même temps.", "Passer d’une tâche à l’autre a un coût. Une étude de 2001 l’a mesuré : chaque changement fait perdre du temps.", "Rester sur une tâche"],
+            ["Le son qui s’éteint", "Écoute un son qui s’efface, comme un gong ou un bol. Suis-le jusqu’au silence complet.", "Suivre un son jusqu’au silence demande une attention de plus en plus fine. L’esprit n’a pas le temps de partir.", "Écouter avec précision"],
+            ["Le regard posé", "Pose ton regard sur un point fixe, un peu plus bas que tes yeux. Respire sans le quitter.", "Dans le zazen, le regard se pose au sol, à un mètre environ. Un regard immobile aide l’esprit à se poser.", "Stabiliser ton regard"],
+            ["Noter les distractions", "Chaque fois que l’esprit part, note d’un mot où il est allé : « travail », « bruit » ou « souvenir ».", "Nommer où l’esprit est allé révèle tes distractions favorites. Les connaître aide à les voir venir.", "Connaître tes distractions"],
+            ["Le téléphone à distance", "Pendant une heure de travail, laisse ton téléphone dans une autre pièce. Remarque l’envie d’aller le voir.", "Selon une étude texane de 2017, un téléphone posé en vue réduit l’attention disponible, même éteint.", "Protéger ton attention"],
+            ["Écouter jusqu’au bout", "Dans une conversation, écoute l’autre jusqu’à la fin de sa phrase. Ne prépare pas ta réponse pendant que l’autre parle.", "Préparer ta réponse divise ton attention. Écouter jusqu’au bout entraîne une attention entière, tournée vers l’autre personne.", "Écouter vraiment"],
+            ["La pause entre deux tâches", "Entre deux tâches, prends trois respirations avant de commencer la suivante. L’attention repart toute neuve.", "La chercheuse Sophie Leroy parle de « résidu d’attention » : une part de l’esprit reste sur la tâche d’avant. Une pause aide à tourner la page.", "Tourner la page"]
           ]
         },
         "confiance": {
           "nom": "Confiance", "aide": "Grandir en confiance en toi",
-          "intro": ["Ta raison d’y croire", "Note une chose que tu as déjà réussie, même petite. Respire en la gardant en tête."],
-          "fin": ["Ta liste de preuves", "Relis tout ce que tu as noté pendant le défi. C’est ta meilleure réponse aux jours de doute."],
+          "intro": ["Ta raison d’y croire", "Note une chose que tu as déjà réussie, même petite. Respire en la gardant en tête.", "Pour le psychologue Albert Bandura, la confiance naît d’abord des réussites vécues. Même une petite réussite compte.", "Rappeler tes réussites"],
+          "fin": ["Ta liste de preuves", "Relis tout ce que tu as noté pendant le défi. C’est ta meilleure réponse aux jours de doute.", "Les faits notés résistent mieux au doute que les souvenirs flous. Tu peux les relire quand tu veux.", "T’appuyer sur des faits"],
           "cartes": [
-            ["Le dos redressé", "Redresse le dos et ouvre les épaules. Respire calmement et sens la place que tu prends."],
-            ["Une preuve par jour", "Ce soir, note une chose que tu as faite aujourd’hui. Un appel, un « non » ou un pas en avant."],
-            ["La voix bienveillante", "Remarque une critique que tu te fais. Redis-la comme le ferait une personne qui t’aime."],
-            ["Respirer avant d’agir", "Avant un moment qui t’impressionne, prends trois respirations lentes. Pose bien les pieds à plat."],
-            ["Tes qualités", "Écris trois qualités qu’une personne proche te reconnaît. Choisis-en une et respire avec elle."],
-            ["Un petit inconfort", "Fais une petite chose qui te sort un peu de tes habitudes. Puis observe ce que tu ressens."],
-            ["Un moment de fierté", "Repense à un moment de fierté. Revis-le en détail : le lieu, les sons et ce que tu ressentais."],
-            ["Donner ton avis", "Aujourd’hui, donne ton avis une fois, simplement et calmement. Remarque que tout se passe bien, ou presque."],
-            ["Le regard dans le miroir", "Regarde-toi dans les yeux le temps de quelques respirations. Dis-toi une phrase gentille, même si c’est étrange au début."],
-            ["Fêter les petits pas", "Choisis une façon de fêter tes progrès. Un bon thé, une promenade ou un message à un proche."]
+            ["Le dos redressé", "Redresse le dos et ouvre les épaules. Respire calmement et sens la place que tu prends.", "Plusieurs études trouvent qu’une posture droite donne un plus grand sentiment d’assurance.", "Habiter ta posture"],
+            ["Une preuve par jour", "Ce soir, note une chose que tu as faite aujourd’hui. Un appel, un « non » ou un pas en avant.", "Noter une action chaque jour rend tes progrès visibles. Selon une grande analyse de 2016, suivre ses progrès aide à atteindre ses objectifs.", "Voir tes progrès"],
+            ["La voix bienveillante", "Remarque une critique que tu te fais. Redis-la comme le ferait une personne qui t’aime.", "La psychologue Kristin Neff étudie l’autocompassion. Se parler avec bonté aide à repartir après une erreur.", "Te parler avec bonté"],
+            ["Respirer avant d’agir", "Avant un moment qui t’impressionne, prends trois respirations lentes. Pose bien les pieds à plat.", "Quelques respirations lentes calment le cœur qui s’emballe avant un moment intense. Les pieds à plat donnent un appui stable.", "Garder ton calme"],
+            ["Tes qualités", "Écris trois qualités qu’une personne proche te reconnaît. Choisis-en une et respire avec elle.", "Penser à ses qualités s’appelle l’affirmation de soi, étudiée depuis 1988. Elle aide à recevoir les critiques avec plus de calme.", "Reconnaître tes qualités"],
+            ["Un petit inconfort", "Fais une petite chose qui te sort un peu de tes habitudes. Puis observe ce que tu ressens.", "Affronter un petit inconfort montre qu’il est supportable. La confiance grandit à chaque petit pas franchi.", "Oser un petit pas"],
+            ["Un moment de fierté", "Repense à un moment de fierté. Revis-le en détail : le lieu, les sons et ce que tu ressentais.", "Revivre un souvenir en détail ravive les émotions du moment. Tu retrouves un peu de cette force.", "Retrouver ta force"],
+            ["Donner ton avis", "Aujourd’hui, donne ton avis une fois, simplement et calmement. Remarque que tout se passe bien, ou presque.", "La confiance vient souvent en agissant, pas avant. Chaque prise de parole calme rend la suivante plus facile.", "T’affirmer avec calme"],
+            ["Le regard dans le miroir", "Regarde-toi dans les yeux le temps de quelques respirations. Dis-toi une phrase gentille, même si c’est étrange au début.", "Te parler en disant « tu » aide à prendre du recul, selon les travaux du psychologue Ethan Kross.", "Te regarder avec douceur"],
+            ["Fêter les petits pas", "Choisis une façon de fêter tes progrès. Un bon thé, une promenade ou un message à un proche.", "Pour BJ Fogg, chercheur à Stanford, fêter un petit progrès aide le geste à s’ancrer. L’émotion positive fixe l’habitude.", "Célébrer tes progrès"]
           ]
         },
         "energie": {
           "nom": "Énergie", "aide": "Réveiller le corps et l’envie",
-          "intro": ["Ton niveau d’énergie", "Note ton énergie de 1 à 10, au réveil puis le soir. Tu verras peu à peu ce qui la fait monter."],
-          "fin": ["Tes gestes d’énergie", "Relis tes notes du défi. Garde les deux gestes qui t’ont donné le plus d’élan."],
+          "intro": ["Ton niveau d’énergie", "Note ton énergie de 1 à 10, au réveil puis le soir. Tu verras peu à peu ce qui la fait monter.", "Noter ton énergie deux fois par jour révèle ce qui la fait varier. Ce qu’on mesure, on le remarque mieux.", "Écouter ton énergie"],
+          "fin": ["Tes gestes d’énergie", "Relis tes notes du défi. Garde les deux gestes qui t’ont donné le plus d’élan.", "Garder deux gestes rend la suite simple et réaliste. Ce sont ceux que tu as vérifiés toi-même.", "Garder tes meilleurs gestes"],
           "cartes": [
-            ["Le souffle tonique", "Inspire par le nez sur trois temps, expire sur trois. Garde le dos bien droit."],
-            ["Les mains qui chauffent", "Frotte tes mains l’une contre l’autre, puis pose-les sur ton visage. Sens la chaleur se répandre."],
-            ["S’étirer en conscience", "Étire-toi lentement, les bras vers le ciel. Inspire en montant, expire en relâchant."],
-            ["La lumière du jour", "Sors quelques minutes à la lumière du jour, le matin si possible. Respire en regardant le ciel."],
-            ["Tapoter le corps", "Tapote doucement tes bras, tes épaules et tes jambes du bout des doigts. Le corps se réveille."],
-            ["L’arbre immobile", "Debout, les genoux souples, imagine des racines sous tes pieds. Respire tranquillement dans cette posture."],
-            ["Marcher d’un bon pas", "Marche d’un pas vif en respirant au rythme de tes pas. Deux pas pour inspirer, deux pour expirer."],
-            ["Le grand verre d’eau", "Bois un grand verre d’eau lentement, en sentant chaque gorgée. Puis respire trois fois profondément."],
-            ["La pause sans écran", "Remplace une pause écran par une pause mouvement. Quelques étirements réveillent plus qu’un fil d’actualité."],
-            ["Le sourire intérieur", "Souris légèrement, même sans raison. Sens ce sourire descendre dans la poitrine puis dans le ventre."]
+            ["Le souffle tonique", "Inspire par le nez sur trois temps, expire sur trois. Garde le dos bien droit.", "Le rythme du souffle agit sur l’éveil du corps. Plus vif, il réveille. Plus lent, il apaise.", "Réveiller ton souffle"],
+            ["Les mains qui chauffent", "Frotte tes mains l’une contre l’autre, puis pose-les sur ton visage. Sens la chaleur se répandre.", "Frotter ses mains vient de l’automassage du qi gong. La chaleur attire l’attention vers les sensations du corps.", "Éveiller tes sensations"],
+            ["S’étirer en conscience", "Étire-toi lentement, les bras vers le ciel. Inspire en montant, expire en relâchant.", "S’étirer au réveil est un geste naturel, partagé par beaucoup d’animaux. Il réveille les muscles en douceur.", "Étirer ton corps"],
+            ["La lumière du jour", "Sors quelques minutes à la lumière du jour, le matin si possible. Respire en regardant le ciel.", "La lumière du matin aide à régler l’horloge interne. Elle rend l’éveil plus net dans la journée.", "Caler ton horloge"],
+            ["Tapoter le corps", "Tapote doucement tes bras, tes épaules et tes jambes du bout des doigts. Le corps se réveille.", "Le tapotement est un geste d’éveil du qi gong. Il stimule la peau et ramène l’attention dans le corps.", "Réveiller ton corps"],
+            ["L’arbre immobile", "Debout, les genoux souples, imagine des racines sous tes pieds. Respire tranquillement dans cette posture.", "Cette posture vient du qi gong, où elle s’appelle zhan zhuang. Tenir debout sans bouger demande une énergie calme et stable.", "Trouver ta stabilité"],
+            ["Marcher d’un bon pas", "Marche d’un pas vif en respirant au rythme de tes pas. Deux pas pour inspirer, deux pour expirer.", "Dans une étude de Robert Thayer (1987), dix minutes de marche rapide donnaient plus d’énergie qu’une barre chocolatée.", "Retrouver de l’élan"],
+            ["Le grand verre d’eau", "Bois un grand verre d’eau lentement, en sentant chaque gorgée. Puis respire trois fois profondément.", "Selon plusieurs études, même une légère déshydratation réduit l’énergie et la concentration.", "Hydrater ton corps"],
+            ["La pause sans écran", "Remplace une pause écran par une pause mouvement. Quelques étirements réveillent plus qu’un fil d’actualité.", "Bouger quelques minutes casse l’immobilité et relance l’attention. Un fil d’actualité, lui, garde le corps immobile.", "Choisir tes pauses"],
+            ["Le sourire intérieur", "Souris légèrement, même sans raison. Sens ce sourire descendre dans la poitrine puis dans le ventre.", "Le sourire intérieur est une pratique taoïste ancienne. Selon plusieurs études, sourire influence légèrement l’humeur.", "Cultiver la légèreté"]
           ]
         }
       },
       "commun": [
-        ["Le 5-4-3-2-1", "Nomme cinq choses que tu vois, puis quatre que tu entends. Continue avec trois sensations, deux odeurs et un goût."],
-        ["La tasse en pleine conscience", "Bois une boisson chaude lentement. Sens la chaleur, l’odeur et le goût de chaque gorgée."],
-        ["Le vrai silence", "Reste sans rien faire, sans téléphone ni musique. Juste toi et ta respiration."],
-        ["La marche très lente", "Marche dix fois plus lentement que d’habitude. Sens le talon, puis la plante, puis les orteils."],
-        ["La main sur le cœur", "Pose une main sur ta poitrine et sens-la se soulever. Respire avec douceur sous ta paume."],
-        ["Le ciel par la fenêtre", "Regarde le ciel par une fenêtre. Suis un nuage ou la lumière, et laisse les pensées passer comme lui."],
-        ["Trois lignes pour toi", "Écris trois lignes sur ce que tu ressens, sans te relire. Puis respire calmement."],
-        ["Le geste lent", "Choisis un geste du quotidien, comme te brosser les dents. Fais-le deux fois plus lentement, en y prêtant attention."]
+        ["Le 5-4-3-2-1", "Nomme cinq choses que tu vois, puis quatre que tu entends. Continue avec trois sensations, deux odeurs et un goût.", "Passer en revue les cinq sens ramène l’attention au présent. C’est un exercice d’ancrage très répandu.", "Revenir à tes sens"],
+        ["La tasse en pleine conscience", "Bois une boisson chaude lentement. Sens la chaleur, l’odeur et le goût de chaque gorgée.", "Boire en pleine conscience s’inspire de la cérémonie du thé japonaise. Un geste ordinaire devient un moment de présence.", "Savourer un geste"],
+        ["Le vrai silence", "Reste sans rien faire, sans téléphone ni musique. Juste toi et ta respiration.", "Une étude de 2014 l’a montré : rester quinze minutes sans rien faire, avec ses pensées, est difficile pour beaucoup. Ça s’apprend.", "Apprivoiser le silence"],
+        ["La marche très lente", "Marche dix fois plus lentement que d’habitude. Sens le talon, puis la plante, puis les orteils.", "Ralentir à l’extrême révèle des sensations qu’on ne remarque jamais. Thich Nhat Hanh enseignait cette marche.", "Ralentir le pas"],
+        ["La main sur le cœur", "Pose une main sur ta poitrine et sens-la se soulever. Respire avec douceur sous ta paume.", "Kristin Neff propose ce geste dans ses exercices d’autocompassion. Un toucher doux aide le corps à se sentir en sécurité.", "T’apaiser par le toucher"],
+        ["Le ciel par la fenêtre", "Regarde le ciel par une fenêtre. Suis un nuage ou la lumière, et laisse les pensées passer comme lui.", "Regarder au loin repose les yeux, habitués aux écrans proches. Suivre un nuage entraîne à laisser passer les pensées.", "Laisser passer"],
+        ["Trois lignes pour toi", "Écris trois lignes sur ce que tu ressens, sans te relire. Puis respire calmement.", "Le psychologue James Pennebaker étudie l’écriture expressive depuis 1986. Mettre des mots sur ce qu’on ressent aide à y voir plus clair.", "Mettre des mots"],
+        ["Le geste lent", "Choisis un geste du quotidien, comme te brosser les dents. Fais-le deux fois plus lentement, en y prêtant attention.", "Selon la psychologue Wendy Wood, environ 43 % de nos actions quotidiennes sont des habitudes. Ralentir un geste y remet de l’attention.", "Sortir du pilote automatique"]
       ],
       "outils": {
-        "respiration": ["Le cercle de respiration", "Ouvre l’exercice de respiration du site. Suis le cercle qui grandit et rétrécit, à ton rythme."],
-        "sphere": ["La sphère qui respire", "Ouvre la sphère de respiration. Inspire quand elle grandit, expire quand elle se vide."],
-        "minuteur": ["Le silence jusqu’au gong", "Le minuteur est réglé sur ton temps du jour. Ferme les yeux et reste avec ton souffle jusqu’au gong."],
-        "sons": ["Un fond sonore apaisant", "Ouvre les sons relaxants et choisis-en un ou deux. Écoute-les les yeux fermés."],
-        "bodyscan": ["Le body scan guidé", "Lance le body scan guidé du site. Laisse la voix t’emmener dans chaque partie du corps."],
-        "jacobson": ["Relâcher les muscles", "Suis la relaxation musculaire progressive du site. Contracte puis relâche, zone après zone."],
-        "humeur": ["Ta météo intérieure", "Fais ta météo des émotions sur le site. Choisis ton ciel, puis suis le petit programme proposé."]
+        "respiration": ["Le cercle de respiration", "Ouvre l’exercice de respiration du site. Suis le cercle qui grandit et rétrécit, à ton rythme.", "Un repère visuel règle le souffle sans compter. Vers six respirations par minute, le rythme du cœur devient plus régulier.", "Régler ton souffle"],
+        "sphere": ["La sphère qui respire", "Ouvre la sphère de respiration. Inspire quand elle grandit, expire quand elle se vide.", "Un guide visuel libère l’esprit du comptage. Tu suis le mouvement, et le souffle trouve son rythme.", "Suivre un rythme"],
+        "minuteur": ["Le silence jusqu’au gong", "Le minuteur est réglé sur ton temps du jour. Ferme les yeux et reste avec ton souffle jusqu’au gong.", "Un minuteur enlève le souci de l’heure. L’attention peut rester sur le souffle jusqu’au bout.", "Tenir ta durée"],
+        "sons": ["Un fond sonore apaisant", "Ouvre les sons relaxants et choisis-en un ou deux. Écoute-les les yeux fermés.", "Plusieurs études trouvent les sons de la nature reposants. Ils couvrent aussi les bruits gênants.", "Créer ton ambiance"],
+        "bodyscan": ["Le body scan guidé", "Lance le body scan guidé du site. Laisse la voix t’emmener dans chaque partie du corps.", "Le body scan vient du programme MBSR de Jon Kabat-Zinn. Une voix qui guide aide à ne sauter aucune zone.", "Écouter ton corps"],
+        "jacobson": ["Relâcher les muscles", "Suis la relaxation musculaire progressive du site. Contracte puis relâche, zone après zone.", "Alterner tension et relâchement, zone après zone, crée un contraste net. Il apprend à reconnaître la détente.", "Relâcher les tensions"],
+        "humeur": ["Ta météo intérieure", "Fais ta météo des émotions sur le site. Choisis ton ciel, puis suis le petit programme proposé.", "Une étude menée à UCLA en 2007 l’a montré : nommer une émotion aide à l’apaiser. On parle d’« affect labeling ».", "Nommer tes émotions"]
       }
     }
   },
@@ -224,7 +277,7 @@
       "toc": "Définition",
       "def": "Un **défi 30 jours** consiste à faire un petit geste chaque jour pendant un mois. Ici, chaque jour a sa carte : une pratique courte et concrète.",
       "p": [
-        "Trente jours laissent le temps d’essayer, de rater un jour et de reprendre. Pour commencer en douceur, tu peux aussi choisir 7 ou 14 jours.",
+        "Trente jours laissent le temps d’essayer, de rater un jour et de reprendre. Pour commencer en douceur, tu peux aussi choisir 7, 14 ou 21 jours.",
         "Le défi se construit à partir de tes trois choix. Les mêmes choix donnent toujours le même défi, pour le refaire ou le partager."
       ]
     },
@@ -234,10 +287,10 @@
       "toc": "Mode d’emploi",
       "howto": true,
       "steps": [
-        ["Choisis la durée", "7, 14 ou 30 jours. Une semaine pour essayer, un mois pour ancrer."],
+        ["Choisis la durée", "7, 14, 21 ou 30 jours. Une semaine pour essayer, un mois pour ancrer."],
         ["Choisis un thème", "Six thèmes au choix, du calme à l’énergie. Chacun a sa propre banque de mini-défis."],
         ["Règle ton temps par jour", "De 3 à 15 minutes par jour. Les premiers jours sont un peu plus courts, pour démarrer en douceur."],
-        ["Coche chaque jour", "Ta série grandit au fil des jours. Ta grille reste dans ce navigateur, sans compte."]
+        ["Coche chaque jour", "Ta série grandit au fil des jours. Ta grille reste dans ce navigateur, sans compte."], ["Fais le point chaque semaine", "Chaque carte dit pourquoi le geste marche et ce qu’il entraîne. Un bilan chaque semaine rassemble tes compétences et tes notes."]
       ],
       "p2": [
         "Tu peux aussi ajouter un rappel par jour à ton agenda. Le fichier se crée ici, sur ton appareil, et tu l’ouvres d’un geste."
@@ -264,7 +317,7 @@
       "h2": "Une progression douce en trois temps",
       "toc": "Progression",
       "p": [
-        "Le défi avance en trois phases. Le début fait découvrir, le milieu approfondit et la fin ancre le geste dans ta vie."
+        "Le défi avance en trois phases. Le début fait découvrir, le milieu approfondit et la fin ancre le geste dans ta vie.", "Chaque carte explique en une phrase pourquoi le geste marche. Elle nomme aussi la compétence que tu entraînes, pour sentir ce que tu apprends."
       ],
       "ul": [
         "**Découvrir** : des gestes simples, un peu plus courts que le temps choisi.",
@@ -282,9 +335,10 @@
       "p": [
         "Une étude publiée en 2009 à l’University College London a suivi des personnes adoptant une nouvelle habitude. En général, il a fallu environ 66 jours pour que ce geste devienne automatique.",
         "Rater un jour n’a presque rien changé à leurs progrès. Un défi de 30 jours est donc un très bon début, pas une fin.",
-        "Ici, ta série compte les jours d’affilée, mais ta grille garde tous les jours faits. Un jour manqué ne remet rien à zéro."
+        "Ici, ta série compte les jours d’affilée, mais ta grille garde tous les jours faits. Un jour manqué ne remet rien à zéro. Pour suivre aussi tes minutes, le chronomètre du site tient un [journal de méditation](/fr/outils/chronometre-en-ligne.html) privé."
       ],
       "p2": [
+        "Pour lancer une habitude précise en trois semaines, essaie le [défi 21 jours](/fr/outils/defi-21-jours.html), avec un bilan chaque semaine.",
         "Pour aller plus loin, découvre comment [méditer tous les jours](/fr/blog/mediter-tous-les-jours.html) sans te forcer. Tu débutes ? Ce [programme de 4 semaines](/fr/blog/programme-meditation-debutant-4-semaines.html) t’accompagne pas à pas."
       ]
     },
@@ -325,7 +379,8 @@
     "/fr/blog/meditation-au-quotidien.html",
     "/fr/meditations/meditation-guidee-debutant.html",
     "/fr/outils/minuteur-en-ligne.html",
-    "/fr/outils/meteo-des-emotions.html"
+    "/fr/outils/meteo-des-emotions.html",
+    "/fr/outils/defi-21-jours.html"
   ],
   "faq": [
     ["Comment fonctionne un défi 30 jours ?", "Tu fais un petit geste chaque jour pendant 30 jours. Ici, chaque jour a sa carte et tu coches ta grille au fur et à mesure."],

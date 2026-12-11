@@ -1,0 +1,180 @@
+{
+  "slug": "21-day-challenge",
+  "mots": {
+    "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/kp-21-jours-1112.md). “30 day challenge”, “challenge ideas” and “wellness challenge” belong to the 30 day challenge page: this page links to it instead. Intent: start a habit in three weeks and understand what the 21 day rule is worth.",
+    "principal": {"mot": "21 day challenge", "volume": 880},
+    "second": {"mot": "21 days to form a habit", "volume": 880},
+    "autres": [
+      {"mot": "habit tracker", "volume": 27100},
+      {"mot": "how long does it take to form a habit", "volume": 9900},
+      {"mot": "how many days to form a habit", "volume": 4400},
+      {"mot": "how long to form a habit", "volume": 2400},
+      {"mot": "how to build a habit", "volume": 1000},
+      {"mot": "new habit", "volume": 880},
+      {"mot": "21 day habit", "volume": 210},
+      {"mot": "21 day rule", "volume": 170},
+      {"mot": "21 day meditation challenge", "volume": 140},
+      {"mot": "21 day gratitude challenge", "volume": 90},
+      {"mot": "21 day habit tracker", "volume": 50}
+    ]
+  },
+  "seo": "21 day challenge: 21 days to form a habit, step by step",
+  "desc": "Start your free 21 day challenge: one small step a day, why it works and a weekly review. Three stages to build a habit. No sign-up and no ads.",
+  "h1": "21 day challenge: three weeks to start a new habit",
+  "image_sujet": "21 day challenge",
+  "legende": "Each morning is a new chance to repeat your step.",
+  "fil": "21 day challenge",
+  "court": "21 day challenge",
+  "carte": "Three weeks to start a habit, step by step.",
+  "lead": "Want to build a habit without losing your way? This challenge gives you **21 days to form a habit**, with one step a day and a review each week. Each card explains why the step works.",
+  "outil": {
+    "aria": "21 day challenge",
+    "defi_aria": "Your 21 day challenge",
+    "titre_compo": "Start your 21 day challenge",
+    "aide_compo": "Two choices are enough: a theme and your daily time. The same choices always give the same challenge.",
+    "chemin_t": "Your path in three stages",
+    "chemin": ["Week 1: one step a day to find out what suits you.", "Week 2: you go deeper and find your set time.", "Week 3: you anchor the habit for what comes next."],
+    "creer": "Start my 21 day challenge",
+    "titre_defi": "21 day challenge · {theme}",
+    "leg_habitude": "habit card",
+    "plantes": ["Seed", "Sprout", "Young tree", "Tree in bloom"],
+    "plantes_dire": "Your plant has grown: {nom}.",
+    "partage_txt": "I’m starting a 21 day challenge: {theme}, {m} min a day. Want to join me?",
+    "partage_fin": "I finished my 21 day challenge: {theme}, {m} min a day. Your turn?",
+    "ics_nom": "21 day challenge {theme}",
+    "suite_defis_t": "The 30 day challenge",
+    "suite_defis_d": "Pick 7, 14, 21 or 30 days and a new theme.",
+    "habitudes": [
+      ["Your set time", "Practice at the time and place that suit you best. Keep that same moment for the days ahead.", "In Phillippa Lally’s study, a behavior became automatic when repeated in the same context. Time and place give the cue.", "Choose your moment"],
+      ["Your tiny version", "Decide on your tiny version for busy days: three breaths or one written line. Try it today.", "For BJ Fogg, a Stanford researcher, a very easy behavior gets repeated even on low days. The thread never breaks.", "Keep the thread"],
+      ["Anchor your practice", "Attach your practice to something you already do every day. For example: “After my coffee, I breathe for three minutes.”", "BJ Fogg calls this existing routine an anchor. It reminds you to practice with no effort of memory.", "Anchor a habit"],
+      ["Plan for obstacles", "Think about what could stop you from practicing. Write your plan: “If I get home late, I take three breaths in bed.”", "Psychologist Peter Gollwitzer calls this an implementation intention. An “if, then” plan helps you take action.", "Anticipate obstacles"]
+    ]
+  },
+  "sections": [
+    {
+      "id": "definition",
+      "h2": "What is a 21 day challenge?",
+      "toc": "Definition",
+      "def": "A **21 day challenge** means repeating one small step every day for three weeks. The goal is to start a habit, not to make it perfect.",
+      "p": [
+        "Here, each day has its own card: a concrete step, why it works and the skill it trains. You choose a theme and your daily time, from 3 to 15 minutes.",
+        "The three weeks follow three stages. You discover, then you deepen, and finally you anchor the habit in your life.",
+        "Pick calm for a 21 day meditation challenge, or gratitude for a 21 day gratitude challenge. If you pick calm, a free stopwatch can add up your [mindful minutes](/en/tools/online-stopwatch.html) in a private log."
+      ]
+    },
+    {
+      "id": "21-day-rule",
+      "h2": "Where does the 21 day rule come from?",
+      "toc": "The 21 day rule",
+      "p": [
+        "Maxwell Maltz wrote in 1960 that it takes “a minimum of about 21 days” to adjust to a change. The idea appeared in the book Psycho-Cybernetics.",
+        "Maltz meant a minimum, not a guarantee. Over time, the word minimum disappeared and the 21 day rule became a simple promise.",
+        "It still has real value: three weeks is long enough to feel a change and short enough to stick with."
+      ]
+    },
+    {
+      "id": "how-long",
+      "h2": "How long does it take to form a habit?",
+      "toc": "How long?",
+      "p": [
+        "A University College London team led by Phillippa Lally followed 96 people for twelve weeks. The study came out in 2009.",
+        "Each person repeated a chosen behavior every day: drinking water, running or doing sit-ups. Here is what the study found."
+      ],
+      "table": {
+        "head": ["Common belief", "What the study found"],
+        "rows": [
+          ["21 days is enough", "A median of 66 days for a behavior to become automatic"],
+          ["Everyone moves at the same pace", "From 18 to 254 days, depending on the person and the behavior"],
+          ["Missing a day resets everything", "A single missed day made almost no difference"]
+        ]
+      },
+      "p2": [
+        "So how many days to form a habit? It depends on the behavior: drinking a glass of water settles faster than a daily run.",
+        "Above all, every repetition counts, even after a missed day. The [30 day challenge](/en/tools/30-day-challenge.html) takes over if you want to keep going."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "h2": "How this 21 day habit tracker works",
+      "toc": "How it works",
+      "howto": true,
+      "steps": [
+        ["Choose your theme", "Six themes to choose from, from calm to energy. Each one has its own bank of steps."],
+        ["Set your daily time", "From 3 to 15 minutes. The first week is a little shorter, so you can start gently."],
+        ["Do the step of the day", "Read the card, do the step, then tick the day. Your grid stays in this browser, no account needed."],
+        ["Write what you notice", "One sentence is enough, 140 characters max. Your notes come back in your reviews."],
+        ["Review each week", "Days 7, 14 and 21 bring a review of your skills and notes. A question helps you plan what comes next."]
+      ],
+      "p2": [
+        "Calendar reminders are there too, one a day, at the time you choose. The file is created on your device."
+      ]
+    },
+    {
+      "id": "three-weeks",
+      "h2": "Three weeks to build a new habit",
+      "toc": "Three stages",
+      "p": [
+        "Each week has its own role in building good habits. The steps change, but your practice time stays the same."
+      ],
+      "cards": [
+        ["Week 1 · Discover", "Short steps to try things out. On day 7, you pick your set time: same hour, same place."],
+        ["Week 2 · Deepen", "Your full time and richer practices. On day 14, you prepare a tiny version for busy days."],
+        ["Week 3 · Anchor", "You attach your step to an existing routine and plan for obstacles. On day 21, you review it all."]
+      ],
+      "p2": [
+        "These habit cards draw on well-known research. At Stanford, BJ Fogg recommends tiny behaviors attached to a routine. Peter Gollwitzer showed the value of “if, then” plans."
+      ]
+    },
+    {
+      "id": "after-21-days",
+      "h2": "After 21 days: keep going without pressure",
+      "toc": "What next?",
+      "p": [
+        "On day 21, your final review shows everything you trained. It is a milestone, not a finish line.",
+        "Keep your tiny version for busy days. A step that continues beats a perfect step."
+      ],
+      "p2": [
+        "To go further, read how to build a [daily meditation habit](/en/blog/daily-meditation-habit.html). Prefer a guided path? The [7 day meditation program](/en/tools/meditation-program.html) walks you through it.",
+        "To keep a written trace of your progress, open your [gratitude journal](/en/gratitude-journal.html)."
+      ]
+    }
+  ],
+  "app": {
+    "h2": "In the app: your dragon and Zen Passport to keep going",
+    "toc": "In the app",
+    "t": "Keep your habit going in the app",
+    "bandeau": "{meds} guided meditations, a timer and a dragon that grows with you. Free, no ads, no account.",
+    "p": [
+      "After 21 days, the MeditaDream app helps you keep the rhythm. Your dragon companion hatches after 10 minutes of meditation and grows with every session.",
+      "Your Zen Passport earns a badge at 3, 7 and 30 days in a row. A good way to extend your streak beyond the challenge.",
+      "Here are sessions to start, to hold on and to go further."
+    ],
+    "seances": ["learnFirstSilence", "4minut10", "4minut09", "4minut01", "appren02"],
+    "pourquoi": {
+      "learnFirstSilence": "Five minutes to discover silence, gently.",
+      "4minut10": "Three minutes to find your drive again when motivation dips.",
+      "4minut09": "Three minutes for the days you feel like quitting.",
+      "4minut01": "Four minutes of refuge: your tiny version for busy days.",
+      "appren02": "A longer session to learn how to come back, even after a slip."
+    }
+  },
+  "liens": [
+    "/en/tools/30-day-challenge.html",
+    "/en/tools/meditation-program.html",
+    "/en/blog/daily-meditation-habit.html",
+    "/en/gratitude-journal.html",
+    "/en/blog/4-week-beginner-meditation-program.html",
+    "/en/meditation-dragon-companion.html",
+    "/en/blog/meditation-practice.html"
+  ],
+  "faq": [
+    ["Is the 21 day rule true?", "Only in part. In Phillippa Lally’s study, the median was 66 days, ranging from 18 to 254. Three weeks is still a great start."],
+    ["How many days does it take to form a habit?", "It depends on the behavior and the person. A simple one, like drinking a glass of water, settles faster than a daily run."],
+    ["Who came up with the 21 day rule?", "The idea comes from Maxwell Maltz’s book Psycho-Cybernetics, published in 1960. Maltz spoke of at least 21 days to get used to a change."],
+    ["Can a 21 day challenge change my life?", "Not overnight. In 21 days, though, you can start a habit and feel its first effects. Big changes often begin that way."],
+    ["What if I miss a day?", "Nothing serious. Your streak starts over, but your grid keeps every day you completed. In Lally’s study, a single missed day made almost no difference."],
+    ["What if I want to keep going longer?", "The 30 day challenge lets you pick your length, up to a month, and a new theme. You can also keep your tiny version going at your own pace."],
+    ["Is this challenge free?", "Yes, completely. No sign-up, no ads and nothing to install. Your grid and notes stay in this browser."]
+  ]
+}

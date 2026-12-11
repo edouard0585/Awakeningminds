@@ -4,88 +4,307 @@
     "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). HABITS quiz, NON-MEDICAL: no insomnia page is targeted. « bedtime routine » belongs to the bedtime-routine article and « how to sleep better » to sleep-and-dreams: we link to them. « sleep calculator », « bedtime calculator » and « what time should i go to bed » are left to the sleep calculator.",
     "principal": {"mot": "sleep quiz", "volume": 1600},
     "second": {"mot": "sleep habits", "volume": 2400},
-    "autres": [{"mot": "sleep test", "volume": 8100}, {"mot": "how to improve sleep", "volume": 3600}, {"mot": "sleep assessment", "volume": 590},
-               {"mot": "sleep quality test", "volume": 110}, {"mot": "sleep hygiene quiz", "volume": 50}]
+    "autres": [
+      {"mot": "sleep test", "volume": 8100},
+      {"mot": "how to improve sleep", "volume": 3600},
+      {"mot": "sleep assessment", "volume": 590},
+      {"mot": "sleep quality test", "volume": 110},
+      {"mot": "sleep hygiene quiz", "volume": 50}
+    ]
   },
-  "seo": "Sleep quiz: check your sleep habits in 10 free questions",
-  "desc": "Free sleep quiz, not medical. Ten questions about your evenings, nights and mornings. Get your sleep map, three strengths and three things to try.",
+  "seo": "Sleep quiz: check your sleep habits in 20 free questions",
+  "desc": "Free sleep quiz, not medical. Twenty questions about your evenings, nights and mornings show what holds your sleep back, with clear tips to try.",
   "h1": "Sleep quiz: do your habits help you sleep well?",
   "image_sujet": "Sleep quiz",
   "legende": "A good night starts in the morning.",
   "fil": "Sleep quiz",
   "court": "Sleep quiz",
-  "carte": "Ten questions to check in on your nights.",
-  "eye": "Free quiz · not medical · 2 minutes",
-  "lead": "Late coffee, screens in bed or irregular hours? This quiz looks at ten **sleep habits** that matter. You get your sleep map, three strengths and three things to try. It is not medical.",
+  "carte": "Twenty questions to see what holds your nights back.",
+  "eye": "Free quiz · not medical · 4 minutes",
+  "lead": "Late coffee, screens in bed or irregular hours? This quiz looks at twenty **sleep habits** that matter. You see what holds your nights back most and get clear tips to try. It is not medical.",
   "outil": {
     "aria": "Sleep quiz",
     "intro_t": "How are your sleep habits?",
-    "intro_p": "Ten questions about your evenings, nights and mornings. Answer based on your last two weeks.",
+    "intro_p": "Twenty questions about your evenings, nights and mornings. Answer based on your last two weeks.",
     "commencer": "Start the quiz",
-    "meta": ["10 questions", "2 minutes", "Not medical"],
+    "meta": ["20 questions", "4 minutes", "Not medical"],
     "habitudes": {
-      "horaires": {"q": "Do you go to bed and get up at regular times, weekends included?",
-                   "options": ["Yes, almost always", "Most of the time", "Mainly on weekdays", "Rarely"],
-                   "court": "Regular hours", "fort": "Regular hours give your body clock a steady anchor.",
-                   "piste": "Get up at the same time every day, within an hour, even at weekends."},
-      "duree": {"q": "How much time do you give your night, from bedtime to wake-up?",
-                "options": ["8 hours or more", "Between 7 and 8 hours", "Between 6 and 7 hours", "Less than 6 hours"],
-                "court": "Time for sleep", "fort": "You give your night the time your body needs.",
-                "piste": "Move your bedtime fifteen minutes earlier this week, then again next week."},
-      "ecrans": {"q": "In the evening, when do you put your screens away?",
-                 "options": ["An hour before sleep, or more", "Half an hour before", "Right before lights out", "I fall asleep with them"],
-                 "court": "Evening screens", "fort": "You give your mind a real screen-free buffer before the night.",
-                 "piste": "Leave your phone outside the bedroom thirty minutes before lights out."},
-      "cafeine": {"q": "When do you have your last coffee, tea or soda?",
-                  "options": ["Before noon, or never", "Early afternoon", "Late afternoon", "In the evening"],
-                  "court": "Caffeine", "fort": "Your last cup comes early enough to leave your night in peace.",
-                  "piste": "Keep coffee and tea for the morning, then switch to herbal tea."},
-      "rituel": {"q": "Do you have a small ritual to slow down before sleep?",
-                 "options": ["Yes, almost every evening", "Often", "Sometimes", "Not really"],
-                 "court": "Wind-down ritual", "fort": "Your wind-down ritual tells your body that night is coming.",
-                 "piste": "Pick one calm habit to repeat each evening: reading, stretching or slow breathing."},
-      "chambre": {"q": "Is your bedroom dark, quiet and fairly cool?",
-                  "options": ["Yes, all three", "Two out of three", "One out of three", "None of the three"],
-                  "court": "Bedroom", "fort": "Your bedroom is a real cocoon: dark, quiet and cool.",
-                  "piste": "Aim for a dark, quiet room around 65 °F (18 °C). An eye mask or earplugs can help."},
-      "pensees": {"q": "At bedtime, do your thoughts go round in circles?",
-                  "options": ["Rarely", "Sometimes", "Often", "Almost every night"],
-                  "court": "Mind at bedtime", "fort": "Your mind knows how to settle when it is time to sleep.",
-                  "piste": "Before lights out, jot down what is on your mind, then close the notebook."},
-      "siestes": {"q": "Do you nap during the day?",
-                  "options": ["No, or under 20 minutes", "Sometimes a little longer", "Often over an hour", "Often late in the day"],
-                  "court": "Naps", "fort": "Your naps stay short and take nothing from your night.",
-                  "piste": "If you nap, keep it under 20 minutes and before 3 PM."},
-      "lumiere": {"q": "In the morning, do you get daylight, outside or near a window?",
-                  "options": ["Almost every morning", "Often", "Sometimes", "Rarely"],
-                  "court": "Morning light", "fort": "Morning light helps your body clock keep good time.",
-                  "piste": "Spend ten minutes outside or by a window within an hour of getting up."},
-      "mouvement": {"q": "Do you move a little every day: walking, cycling or sport?",
-                    "options": ["Every day or almost", "Several times a week", "Once a week", "Rarely"],
-                    "court": "Movement", "fort": "Moving during the day helps your body find sleep at night.",
-                    "piste": "Walk twenty minutes a day, ideally before late afternoon."}
+      "horaires": {
+        "q": "Do you go to bed and get up at regular times, weekends included?",
+        "options": ["Yes, almost always", "Most of the time", "Mainly on weekdays", "Rarely"],
+        "court": "Regular hours",
+        "fort": "Regular hours give your body clock a steady anchor.",
+        "piste": "Get up at the same time every day, within an hour, even at weekends. Then let the [sleep calculator](/en/tools/sleep-calculator.html) suggest a bedtime.",
+        "soir": "Tonight, pick tomorrow’s wake-up time and keep it all week.",
+        "savais": "The word **circadian** comes from the Latin circa diem, “about a day”. Your body clock runs on a cycle slightly longer than 24 hours, and daylight resets it every day."
+      },
+      "duree": {
+        "q": "How much time do you give your night, from bedtime to wake-up?",
+        "options": ["8 hours or more", "Between 7 and 8 hours", "Between 6 and 7 hours", "Less than 6 hours"],
+        "court": "Time for sleep",
+        "fort": "You give your night the time your body needs.",
+        "piste": "Move your bedtime fifteen minutes earlier this week, then again next week. Step by step, your night wins back the time it lacks.",
+        "soir": "Tonight, turn the light off fifteen minutes earlier than usual.",
+        "savais": "Most **REM sleep**, the stage of vivid dreams, comes late in the night. Your brain is then almost as active as when awake, yet your muscles go limp."
+      },
+      "endormir": {
+        "q": "Once the light is off, how long does it take you to fall asleep?",
+        "options": ["Less than 20 minutes", "20 to 30 minutes", "30 minutes to an hour", "More than an hour"],
+        "court": "Falling asleep",
+        "fort": "Sleep comes quickly once the light is off.",
+        "piste": "If sleep hasn’t come after about twenty minutes, get up and read in dim light. Go back to bed once your eyelids feel heavy.",
+        "soir": "Tonight, leave a book and a soft lamp in another room. If sleep is slow to come, read there for a while.",
+        "savais": "The drift from waking into sleep is called the **hypnagogic** state, from the Greek for “leading to sleep”. Images or sounds sometimes flash up, like tiny dreams."
+      },
+      "reveils": {
+        "q": "Do you wake up at night and struggle to get back to sleep?",
+        "options": ["Almost never", "Sometimes", "Often", "Almost every night"],
+        "court": "Night waking",
+        "fort": "Your nights run straight through, or nearly.",
+        "piste": "If you wake at night, keep the light off and breathe slowly, without trying to fall back asleep. Practice that slow breath by day with the [breathing bubble](/en/tools/breathing-bubble.html).",
+        "soir": "Tonight, plan your answer to night waking: light off, slow breath and nothing to achieve.",
+        "savais": "Before electric light, European writings often mention a “first sleep” and a “second sleep”. In between, people often lay awake for an hour or more."
+      },
+      "matin_tot": {
+        "q": "Do you wake up far too early and can’t get back to sleep?",
+        "options": ["Almost never", "Sometimes", "Often", "Almost every morning"],
+        "court": "Waking too early",
+        "fort": "You sleep until your own time, with no early wake-ups.",
+        "piste": "Don’t go to bed earlier to make up for it: your night would end even sooner. A late-afternoon walk outside helps your body clock shift later.",
+        "soir": "Tonight, wait for your usual bedtime, even if you feel sleepy early.",
+        "savais": "People who love mornings are often called **larks**, and night lovers **owls**. This leaning, known as your chronotype, is partly written in your genes."
+      },
+      "forme": {
+        "q": "How do you usually feel when you wake up?",
+        "options": ["Refreshed, most days", "It depends on the day", "It takes me a long time to come round", "Drained almost every morning"],
+        "court": "Morning energy",
+        "fort": "Most mornings, you get up feeling refreshed.",
+        "piste": "When you wake, open the curtains wide and drink a glass of water. Daylight helps your body leave the night behind.",
+        "soir": "Tonight, set a glass of water by your bed for the morning.",
+        "savais": "That foggy feeling after waking has a name: **sleep inertia**. It usually lasts fifteen to thirty minutes, then your mind clears."
+      },
+      "lumiere": {
+        "q": "In the morning, do you get daylight, outside or near a window?",
+        "options": ["Almost every morning", "Often", "Sometimes", "Rarely"],
+        "court": "Morning light",
+        "fort": "Morning light helps your body clock keep good time.",
+        "piste": "Spend ten minutes outside or by a window within an hour of getting up. That light resets your body clock for the night ahead.",
+        "soir": "Tonight, choose the brightest spot in your home for tomorrow’s breakfast.",
+        "savais": "Even on a gray day, outdoor light is far brighter than indoor lighting. Morning light moves your body clock earlier, while evening light pushes it later."
+      },
+      "mouvement": {
+        "q": "Do you move a little every day: walking, cycling or sport?",
+        "options": ["Every day or almost", "Several times a week", "Once a week", "Rarely"],
+        "court": "Movement",
+        "fort": "Moving during the day helps your body find sleep at night.",
+        "piste": "Walk twenty minutes a day, ideally before late afternoon. A body that has moved finds sleep more easily.",
+        "soir": "Tonight, plan tomorrow’s walk: what time and which route.",
+        "savais": "Early in the night, during deep sleep, your body releases a surge of **growth hormone**. It helps your muscles recover from the day’s effort."
+      },
+      "siestes": {
+        "q": "Do you nap during the day?",
+        "options": ["No, or under 20 minutes", "Sometimes a little longer", "Often over an hour", "Often late in the day"],
+        "court": "Naps",
+        "fort": "Your naps stay short and take nothing from your night.",
+        "piste": "If you nap, keep it under 20 minutes and before 3 PM. A long or late nap pushes back your evening sleepiness.",
+        "soir": "Tonight, set tomorrow’s nap alarm for 20 minutes.",
+        "savais": "The Spanish word siesta comes from the Latin sexta hora: the sixth hour of the day, noon. The early-afternoon dip follows your body clock, not just your lunch."
+      },
+      "cafeine": {
+        "q": "When do you have your last coffee, tea or soda?",
+        "options": ["Before noon, or never", "Early afternoon", "Late afternoon", "In the evening"],
+        "court": "Caffeine",
+        "fort": "Your last cup comes early enough to leave your night in peace.",
+        "piste": "Keep coffee, tea and soda for the morning, then switch to herbal tea. Caffeine keeps working for hours after the last cup.",
+        "soir": "Tonight, swap your last drink of the day for a caffeine-free herbal tea.",
+        "savais": "The caffeine in tea is the very same molecule as in coffee. On average, your body takes five hours to clear half of it."
+      },
+      "repas": {
+        "q": "How long before bed do you usually finish dinner?",
+        "options": ["Three hours or more", "About two hours", "About an hour", "Right before bed"],
+        "court": "Dinner time",
+        "fort": "Your dinner leaves your body time to digest before the night.",
+        "piste": "Finish dinner two to three hours before bed and keep it fairly light. If you get hungry later, a piece of fruit or a yogurt is enough.",
+        "soir": "Tonight, note when you finish dinner. Tomorrow, try half an hour earlier.",
+        "savais": "Your liver and gut run their own clocks. Mealtimes set them, much as daylight sets the clock in your brain."
+      },
+      "lumiere_soir": {
+        "q": "In the evening at home, what kind of light surrounds you?",
+        "options": ["Soft and dim, mostly lamps", "Fairly soft", "Fairly bright", "Bright until bedtime"],
+        "court": "Evening light",
+        "fort": "Your soft evening light tells your body that night is near.",
+        "piste": "An hour before bed, switch off the ceiling light and use low lamps with warm tones. Your body reads that dimness as the signal for night.",
+        "soir": "Tonight, turn off the ceiling light an hour before bed and keep one soft lamp on.",
+        "savais": "The unit of light intensity, the **candela**, takes its name from the Latin for “candle”. A single candle gives off roughly one."
+      },
+      "ecrans": {
+        "q": "In the evening, when do you put your screens away?",
+        "options": ["An hour before sleep, or more", "Half an hour before", "Right before lights out", "I fall asleep with them"],
+        "court": "Evening screens",
+        "fort": "You give your mind a real screen-free buffer before the night.",
+        "piste": "Leave your phone outside the bedroom thirty minutes before lights out. Swap it for a [screen-free bedtime routine](/en/blog/bedtime-routine-15-minutes-before-sleep.html): reading, stretching or soft music.",
+        "soir": "Tonight, charge your phone outside your bedroom.",
+        "savais": "Your eyes contain cells that aren’t used for seeing images. They measure light for your body clock and respond most to blue light."
+      },
+      "rituel": {
+        "q": "Do you have a small ritual to slow down before sleep?",
+        "options": ["Yes, almost every evening", "Often", "Sometimes", "Not really"],
+        "court": "Wind-down ritual",
+        "fort": "Your wind-down ritual tells your body that night is coming.",
+        "piste": "Pick one calm habit to repeat each evening: reading, stretching or slow breathing. A [guided sleep meditation](/en/blog/guided-sleep-meditation.html) can also open the night.",
+        "soir": "Tonight, give yourself ten quiet minutes before lights out, with no screen.",
+        "savais": "Long before you turn in, your body is already getting ready. About two hours before your usual bedtime, it starts releasing **melatonin**, the hormone that signals night."
+      },
+      "tension": {
+        "q": "At bedtime, do you feel tension in your body: jaw, shoulders or stomach?",
+        "options": ["Rarely", "Sometimes", "Often", "Almost every night"],
+        "court": "Body at bedtime",
+        "fort": "Your body lets go easily when night comes.",
+        "piste": "Tense, then release each muscle group, from your feet up to your face. The [muscle relaxation](/en/tools/progressive-muscle-relaxation.html) tool guides you step by step.",
+        "soir": "Tonight in bed, clench your fists for five seconds, then slowly let go.",
+        "savais": "The **masseter**, the muscle that closes your jaw, is one of the strongest in the body for its size. Unclenching your teeth at night finally lets it rest."
+      },
+      "pensees": {
+        "q": "At bedtime, do your thoughts go round in circles?",
+        "options": ["Rarely", "Sometimes", "Often", "Almost every night"],
+        "court": "Mind at bedtime",
+        "fort": "Your mind knows how to settle when it is time to sleep.",
+        "piste": "Before lights out, jot down what is on your mind, then close the notebook. If thoughts come back, [white noise](/en/tools/white-noise-nature-sounds.html) gives your mind a calm backdrop.",
+        "soir": "Tonight, put a notebook by your bed and write three things to do tomorrow.",
+        "savais": "A 2018 American study compared two kinds of writing before bed. Listing tomorrow’s tasks helped people fall asleep faster than listing tasks already done."
+      },
+      "horloge": {
+        "q": "When sleep is slow to come, do you check the time or your phone?",
+        "options": ["No, or sleep comes quickly", "Sometimes", "Often", "Almost every time"],
+        "court": "Clock-watching",
+        "fort": "You leave the clock alone at night.",
+        "piste": "Turn your clock to face the wall and keep your phone away from the bed. Counting the hours left keeps your mind on alert.",
+        "soir": "Tonight, turn your clock to face the wall before lights out.",
+        "savais": "A 2007 study watched people as they tried to fall asleep. Those who kept checking a clock worried more and took longer to drift off."
+      },
+      "chambre": {
+        "q": "Is your bedroom dark, quiet and fairly cool?",
+        "options": ["Yes, all three", "Two out of three", "One out of three", "None of the three"],
+        "court": "Bedroom",
+        "fort": "Your bedroom is a real cocoon: dark, quiet and cool.",
+        "piste": "Aim for a room that is dark, quiet and cool, around 65 °F (18 °C). Thick curtains or a sleep mask already make a difference.",
+        "soir": "Tonight, turn the heating down and close the curtains well before bed.",
+        "savais": "You fall asleep more easily as your body sheds a little heat. Its core temperature drops through the evening and bottoms out late in the night."
+      },
+      "bruit": {
+        "q": "At night, do noises wake you up: traffic, neighbors or snoring?",
+        "options": ["Almost never", "Sometimes", "Often", "Almost every night"],
+        "court": "Night noise",
+        "fort": "Your night stays sheltered from noise.",
+        "piste": "Try foam earplugs, rolled up well before you put them in. A steady sound like [rain or white noise](/en/tools/white-noise-nature-sounds.html) also masks sudden noises.",
+        "soir": "Tonight, leave a pair of earplugs on your nightstand.",
+        "savais": "Even in sleep, your brain keeps sorting sounds. It reacts more to your own name than to other words."
+      },
+      "chaleur": {
+        "q": "At night, do you feel too hot in bed?",
+        "options": ["Almost never", "Sometimes", "Often", "Almost every night"],
+        "court": "Night heat",
+        "fort": "Your bed stays pleasantly cool all night.",
+        "piste": "Choose a lighter duvet and cotton or linen sheets. A warm shower an hour before bed also helps your body cool down.",
+        "soir": "Tonight, air your bedroom for ten minutes before bed.",
+        "savais": "In weather terms, a **tropical night** is one when the temperature never drops below 20 °C (68 °F). Cities get far more of them than the countryside."
+      }
     },
+    "axes": {
+      "endormissement": {
+        "nom": "Falling asleep",
+        "frein": "Falling asleep",
+        "causes": {
+          "pensees": "Your thoughts keep turning when the light goes off.",
+          "tension": "Your body still holds the day’s tension at bedtime.",
+          "horloge": "Checking the time feeds the waiting and pushes sleep away.",
+          "rituel": "There is no calm bridge between your day and your night.",
+          "endormir": "Sleep takes its time once the light is off."
+        },
+        "sinon": "The shift from day to night is still a little abrupt."
+      },
+      "continuite": {
+        "nom": "Sleeping through",
+        "frein": "Waking in the night",
+        "causes": {
+          "bruit": "Noises break up your sleep.",
+          "chaleur": "Heat in bed pulls you out of sleep.",
+          "chambre": "Your bedroom is not yet dark, quiet or cool enough.",
+          "reveils": "Your night breaks often and sleep is slow to return.",
+          "matin_tot": "Your night often ends well before it should."
+        },
+        "sinon": "Your night still breaks from time to time."
+      },
+      "rythme": {
+        "nom": "Rhythm and waking",
+        "frein": "Your rhythm",
+        "causes": {
+          "horaires": "Your bedtimes and wake-up times shift often, and your body clock loses track.",
+          "duree": "Your nights are shorter than your body needs.",
+          "lumiere": "Your body clock misses morning light.",
+          "siestes": "Long or late naps eat into your night.",
+          "forme": "You often get up feeling drained."
+        },
+        "sinon": "Your body clock is still finding its bearings."
+      },
+      "jour": {
+        "nom": "Day and evening",
+        "frein": "Your days and evenings",
+        "causes": {
+          "ecrans": "Screens keep your mind on alert until bedtime.",
+          "cafeine": "Afternoon caffeine is still working at bedtime.",
+          "lumiere_soir": "Bright evening light delays the signal for night.",
+          "repas": "A late dinner keeps your body busy at bedtime.",
+          "mouvement": "Your body moves little during the day."
+        },
+        "sinon": "A few daytime habits still weigh on your night."
+      }
+    },
+    "axes_t": "Your sleep in four parts",
+    "frein_k": "What holds your nights back most",
+    "aucun_t": "Nothing stands out",
+    "aucun_p": "Your nights rest on solid ground. Your tips fine-tune the last details.",
     "profils": {
-      "chouchouter": {"nom": "Nights that need care", "titre": "Your nights need a little **care**",
-                      "texte": "Several habits are holding your sleep back right now. The good news is that each one can change. Start with just one change this week."},
-      "consolider": {"nom": "Foundations to build on", "titre": "Good **foundations** to build on",
-                     "texte": "You already have some good anchors. A few habits still hold your nights back. One or two changes are often enough to feel a difference."},
-      "bonnes": {"nom": "Good habits", "titre": "Good **sleep habits**",
-                 "texte": "Your nights rest on solid ground. One or two small tweaks could make them even gentler."},
-      "belles": {"nom": "Excellent habits", "titre": "Excellent **sleep habits**",
-                 "texte": "Your habits take good care of your nights. Keep going and enjoy this time for yourself."}
+      "chouchouter": {
+        "nom": "Nights that need care",
+        "titre": "Your nights need a little **care**",
+        "texte": "Several habits are holding your sleep back right now. The good news is that each one can change, one at a time."
+      },
+      "consolider": {
+        "nom": "Foundations to build on",
+        "titre": "Good **foundations** to build on",
+        "texte": "You already have some good anchors, but a few habits still hold your nights back. One or two changes are often enough to feel a difference."
+      },
+      "bonnes": {
+        "nom": "Good habits",
+        "titre": "Good **sleep habits**",
+        "texte": "Your nights rest on solid ground. One or two small tweaks could make them even gentler."
+      },
+      "belles": {
+        "nom": "Excellent habits",
+        "titre": "Excellent **sleep habits**",
+        "texte": "Your habits take good care of your nights. Keep going and enjoy this time for yourself."
+      }
     },
     "etats": ["To build", "Fragile", "Solid", "Well anchored"],
+    "jauge_k": "Your score",
     "carte_t": "Your sleep map",
     "forts_t": "Your strengths",
-    "pistes_t": "Things to try",
-    "vide_forts": "Your strengths will show up with your first changes. Start with one idea.",
+    "pistes_t": "Your tips",
+    "vide_forts": "Your strengths will show up with your first changes. Start with one tip.",
     "vide_pistes": "Nothing urgent to change: your habits are right on track.",
+    "soir_t": "Your first step, starting tonight",
+    "soir_vide": "Tonight, keep your usual routine and enjoy this time for yourself.",
     "note": "This quiz is about your habits. It gives you a marker, not medical advice. If you have been sleeping badly for a long time or you are struggling, talk to a doctor.",
+    "note_forte": "Your answers point to difficult nights. If this has lasted several weeks, talk to a doctor or another health professional. This quiz gives you a marker, not medical advice.",
     "outils_t": "Free tools for your evenings",
-    "outils": {"bodyscan": ["Guided body scan", "Relax your body from head to toe"],
-               "sons": ["Relaxing sounds", "Rain, waves or white noise"],
-               "calcsommeil": ["Sleep calculator", "Your bedtime based on sleep cycles"]},
+    "outils": {
+      "sphere": ["Breathing bubble", "Slow breathing to drift off"],
+      "jacobson": ["Muscle relaxation", "Release your muscles one by one"],
+      "sons": ["Relaxing sounds", "Rain, waves or white noise"],
+      "calcsommeil": ["Sleep calculator", "Your bedtime based on sleep cycles"],
+      "bodyscan": ["Guided body scan", "Relax your body from head to toe"]
+    },
     "seances_t": "App sessions for your evenings",
     "pourquoi": {
       "corpsc03": "Let go of all effort and let sleep come, with no wake-up at the end.",
@@ -96,10 +315,37 @@
       "corps01": "Feel the breath spread through your whole body.",
       "tradi10": "Review your day without judging yourself, then set it down.",
       "visual07": "A familiar room where the evening light falls.",
-      "visual04": "A distant singing bowl to follow by ear."
+      "visual04": "A distant singing bowl to follow by ear.",
+      "appren05": "Watch thoughts pass like trains, without climbing aboard."
     },
-    "app": "In the MeditaDream app, guided sessions keep you company in the evening, some with no wake-up at the end. {meds} guided meditations, free, with no ads and no account.",
-    "partage": "I checked my sleep habits with this free quiz. Ten questions, two minutes.",
+    "images": {
+      "horaires": "Painted yin and yang, day and night",
+      "duree": "Carved silver crescent moon",
+      "endormir": "Golden child sleeping on a cloud",
+      "reveils": "Carved owl perched on a branch",
+      "matin_tot": "Sparrow on a blossoming cherry branch",
+      "forme": "Orange butterfly resting on a lotus",
+      "lumiere": "Golden sun with blazing rays",
+      "mouvement": "Walker in a green cloak on a path",
+      "siestes": "Tabby cat asleep on a red cushion",
+      "cafeine": "Turquoise floral teapot and a cup of tea",
+      "repas": "Golden bowl filled with fruit",
+      "lumiere_soir": "Bronze lantern with a warm flame",
+      "ecrans": "Painting of a full moon over a lake",
+      "rituel": "Lit blue candle with golden stars",
+      "tension": "White feather resting on a pebble",
+      "pensees": "Swirl of blue water",
+      "horloge": "Wood and brass hourglass",
+      "chambre": "Round window onto a lake at night",
+      "bruit": "Carved bronze bell",
+      "chaleur": "Bright flame on a golden lotus",
+      "note": "Golden lantern holding a crescent moon",
+      "lunes": ["Barely lit new moon", "Thin golden crescent moon", "Golden moon, almost full", "Golden full moon"],
+      "jauge": "Golden moon lit up by your score",
+      "croissant": "Golden crescent moon"
+    },
+    "app": "In the MeditaDream app, guided sessions keep you company in the evening. Some end with no wake-up. You’ll find {meds} guided meditations there, free, with no ads and no account.",
+    "partage": "I checked my sleep habits with this free quiz. Twenty questions, four minutes.",
     "avant": "Last time ({quand}): {s} out of {m}.",
     "auj": "today",
     "hier": "yesterday",
@@ -113,65 +359,126 @@
     "revoir": "See it again"
   },
   "sections": [
-    {"id": "definition", "h2": "What does this sleep quiz look at?", "toc": "Definition",
-     "def": "This **sleep quiz** is a short set of questions about your habits around the night. It shows what helps your sleep and what holds it back. It is not a medical test.",
-     "p": ["It was written by the MeditaDream team in everyday words. It is free, with no sign-up and no ads."]},
-    {"id": "how-it-works", "h2": "How to take this free sleep test", "toc": "How it works", "howto": true,
-     "steps": [["Think about your last two weeks", "Answer based on your real habits, not your good intentions."],
-               ["Answer the ten questions", "From regular hours to morning light, it all takes two minutes."],
-               ["Discover your sleep map", "Each habit becomes a moon, from new moon to full moon."],
-               ["Choose one change", "Keep it for two weeks, then retake the quiz to watch your moons fill up."]],
-     "p2": ["Your answers stay in your browser. Nothing is sent anywhere."]},
-    {"id": "habits", "h2": "Sleep hygiene: the habits that matter most", "toc": "Key habits",
-     "p": ["Sleep hygiene means the everyday habits that prepare your nights. They fall into three families."],
-     "cards": [["Your rhythm", "Regular hours and enough time for sleep. Your body clock loves routine."],
-               ["Your evenings", "Fewer screens, no late coffee and a moment to slow down. Your body understands that night is coming."],
-               ["Your days", "Morning light and a little movement. Good sleep starts when you wake up."]],
-     "p2": ["Your bedroom matters too. Dark, quiet and fairly cool, it invites sleep.",
-            "A simple [bedtime routine](/en/blog/bedtime-routine-15-minutes-before-sleep.html) takes just fifteen minutes. To pick your bedtime, try our [sleep calculator](/en/tools/sleep-calculator.html)."]},
-    {"id": "profiles", "h2": "Four sleep profiles", "toc": "The four profiles",
-     "p": ["Each answer counts from 0 to 3 points. The total runs from 0 to 30 and draws one of four profiles."],
-     "table": {"head": ["Profile", "Score", "What it means"],
-               "rows": [["Nights that need care", "0 to 11", "Several habits hold your nights back. One change at a time is enough."],
-                        ["Foundations to build on", "12 to 19", "The basics are there. Two or three tweaks will make a difference."],
-                        ["Good habits", "20 to 25", "Your nights rest on solid ground. A few details remain."],
-                        ["Excellent habits", "26 to 30", "Your habits take care of you. Keep going."]]},
-     "p2": ["Your profile is not a grade. It shifts with the seasons, your schedule and your life."]},
-    {"id": "racing-mind", "h2": "How to improve sleep when your mind keeps racing", "toc": "A racing mind",
-     "p": ["Racing thoughts are one of the most common things that keep sleep away. The body asks for the night, but the mind keeps working."],
-     "ul": ["**Empty your head on paper**: jot down what is on your mind, then close the notebook until morning.",
-            "**Breathe more slowly**: these [breathing exercises for sleep](/en/sessions/breathing-exercises-for-sleep.html) lengthen the out-breath and calm the body.",
-            "**Let yourself be guided**: a [guided sleep meditation](/en/blog/guided-sleep-meditation.html) gives your mind a gentle thread to follow."],
-     "p2": ["Want to go further? Discover the benefits of [yoga nidra for sleep](/en/blog/yoga-nidra-benefits-sleep-nsdr.html)."],
-     "essayer": "Take the sleep quiz"},
-    {"id": "doctor", "h2": "When should you talk to a doctor?", "toc": "When to see a doctor",
-     "p": ["This quiz is about habits. It does not replace a doctor’s advice. Make an appointment if one of these points sounds familiar."],
-     "ul": ["Your nights have been difficult for several weeks.", "Lack of sleep weighs on your days, your mood or your work.",
-            "Someone close notices loud snoring or pauses in your breathing at night."],
-     "p2": ["A doctor can listen and help you find the right support. This quiz remains a simple marker."]}
+    {
+      "id": "definition",
+      "h2": "What does this sleep quiz look at?",
+      "toc": "Definition",
+      "def": "This **sleep quiz** is a short set of questions about your habits around the night. It shows what helps your sleep and what holds it back. It is not a medical test.",
+      "p": ["It was written by the MeditaDream team in everyday words. It is free, with no sign-up and no ads."]
+    },
+    {
+      "id": "how-it-works",
+      "h2": "How to take this free sleep test",
+      "toc": "How it works",
+      "howto": true,
+      "steps": [
+        ["Think about your last two weeks", "Answer based on your real habits, not your good intentions."],
+        ["Answer the twenty questions", "From falling asleep to morning light, it all takes four minutes."],
+        ["Discover your sleep map", "Each habit becomes a moon. You also see what holds your nights back most."],
+        ["Start with your first step", "Keep it for two weeks, then retake the quiz to watch your moons fill up."]
+      ],
+      "p2": ["Your answers stay in your browser. Nothing is sent anywhere."]
+    },
+    {
+      "id": "habits",
+      "h2": "Sleep hygiene: the habits that matter most",
+      "toc": "Key habits",
+      "p": ["Sleep hygiene means the everyday habits that prepare your nights. They fall into three families."],
+      "cards": [
+        ["Your rhythm", "Regular hours, enough time for sleep and morning light. Your body clock loves routine."],
+        ["Your evenings", "A light dinner, screens off early and a moment to slow down. Your body understands that night is coming."],
+        ["Your night", "A dark, quiet and cool bedroom and a mind that settles. Sleep comes faster and lasts longer."]
+      ],
+      "p2": [
+        "The quiz also looks at your nights: falling asleep, night waking and morning energy.",
+        "A simple [bedtime routine](/en/blog/bedtime-routine-15-minutes-before-sleep.html) takes just fifteen minutes. To pick your bedtime, try our [sleep calculator](/en/tools/sleep-calculator.html)."
+      ]
+    },
+    {
+      "id": "profiles",
+      "h2": "Four sleep profiles",
+      "toc": "The four profiles",
+      "p": ["Each answer counts from 0 to 3 points. The total runs from 0 to 60 and draws one of four profiles."],
+      "table": {
+        "head": ["Profile", "Score", "What it means"],
+        "rows": [
+          ["Nights that need care", "0 to 22", "Several habits hold your nights back. One change at a time is enough."],
+          ["Foundations to build on", "23 to 38", "The basics are there. Two or three tweaks will make a difference."],
+          ["Good habits", "39 to 50", "Your nights rest on solid ground. A few details remain."],
+          ["Excellent habits", "51 to 60", "Your habits take care of you. Keep going."]
+        ]
+      },
+      "p2": ["Your profile is not a grade. It shifts with the seasons, your schedule and your life."]
+    },
+    {
+      "id": "racing-mind",
+      "h2": "How to improve sleep when your mind keeps racing",
+      "toc": "A racing mind",
+      "p": ["Racing thoughts are one of the most common things that keep sleep away. The body asks for the night, but the mind keeps working."],
+      "ul": [
+        "**Empty your head on paper**: jot down what is on your mind, then close the notebook until morning.",
+        "**Breathe more slowly**: these [breathing exercises for sleep](/en/sessions/breathing-exercises-for-sleep.html) lengthen the out-breath and calm the body.",
+        "**Let yourself be guided**: a [guided sleep meditation](/en/blog/guided-sleep-meditation.html) gives your mind a gentle thread to follow."
+      ],
+      "p2": ["Want to go further? Discover the benefits of [yoga nidra for sleep](/en/blog/yoga-nidra-benefits-sleep-nsdr.html)."],
+      "essayer": "Take the sleep quiz"
+    },
+    {
+      "id": "doctor",
+      "h2": "When should you talk to a doctor?",
+      "toc": "When to see a doctor",
+      "p": ["This quiz is about habits. It does not replace a doctor’s advice. Make an appointment if one of these points sounds familiar."],
+      "ul": [
+        "Your nights have been difficult for several weeks.",
+        "Lack of sleep weighs on your days, your mood or your work.",
+        "Someone close notices loud snoring or pauses in your breathing at night."
+      ],
+      "p2": ["A doctor can listen and help you find the right support. This quiz remains a simple marker."]
+    }
   ],
   "app": {
-    "h2": "In the app: sessions to drift off to sleep", "toc": "In the app",
+    "h2": "In the app: sessions to drift off to sleep",
+    "toc": "In the app",
     "t": "Drift off with the MeditaDream app",
-    "bandeau": "Guided sessions for the evening, some with no wake-up at the end. {meds} guided meditations, free, with no ads and no account.",
-    "p": ["In the MeditaDream app, whole sessions keep you company in the evening. Some let you drift off to sleep, with no wake-up at the end.",
-          "You can also play an ambient sound on its own, with a timer and no voice."],
+    "bandeau": "Guided sessions for the evening, some with no wake-up at the end. In all: {meds} free guided meditations, with no ads and no account.",
+    "p": [
+      "In the MeditaDream app, whole sessions keep you company in the evening. Some let you drift off to sleep, with no wake-up at the end.",
+      "You can also play an ambient sound on its own, with a timer and no voice."
+    ],
     "seances": ["corpsc03", "reves02", "appren01", "corps05", "visual04"],
-    "pourquoi": {"corpsc03": "Let go of all effort and let sleep come, with no wake-up at the end.",
-                 "reves02": "Drift toward sleep, holding on to nothing.",
-                 "appren01": "Move through the body region by region to let the day go.",
-                 "corps05": "An imaginary waterfall that carries tension away.",
-                 "visual04": "A distant singing bowl to follow by ear."}
+    "pourquoi": {
+      "corpsc03": "Let go of all effort and let sleep come, with no wake-up at the end.",
+      "reves02": "Drift toward sleep, holding on to nothing.",
+      "appren01": "Move through the body region by region to let the day go.",
+      "corps05": "An imaginary waterfall that carries tension away.",
+      "visual04": "A distant singing bowl to follow by ear."
+    }
   },
-  "liens": ["/en/goals/better-sleep.html", "/en/blog/bedtime-routine-15-minutes-before-sleep.html", "/en/blog/guided-sleep-meditation.html", "/en/sleep-sounds.html",
-            "/en/meditations/guided-sleep-meditation.html", "/en/blog/sleep-and-dreams.html", "/en/sessions/deep-sleep-meditation.html"],
+  "liens": [
+    "/en/goals/better-sleep.html",
+    "/en/blog/bedtime-routine-15-minutes-before-sleep.html",
+    "/en/blog/guided-sleep-meditation.html",
+    "/en/sleep-sounds.html",
+    "/en/meditations/guided-sleep-meditation.html",
+    "/en/blog/sleep-and-dreams.html",
+    "/en/sessions/deep-sleep-meditation.html"
+  ],
   "faq": [
-    ["Is this sleep quiz medical?", "No. It looks at your habits and gives you simple ideas. If you have been sleeping badly for a long time, talk to a doctor."],
-    ["What does my sleep map show?", "Each moon stands for one habit. The fuller the moon, the more that habit helps your nights."],
-    ["Which change should I start with?", "The easiest one for you. One habit kept for two weeks beats five tried for one night."],
-    ["How much sleep do I need?", "Most adults need seven to nine hours. Needs vary from one person to another. Our sleep calculator helps you choose your bedtime."],
+    [
+      "Is this sleep quiz medical?",
+      "No. It looks at your habits and gives you simple ideas. If you have been sleeping badly for a long time, talk to a doctor."
+    ],
+    [
+      "What does my sleep map show?",
+      "Each moon stands for one habit: the fuller the moon, the more that habit helps your nights. The four bars show what holds you back most."
+    ],
+    ["Which tip should I start with?", "Your first step, suggested in your results. One habit kept for two weeks beats five tried for one night."],
+    [
+      "How much sleep do I need?",
+      "Most adults need seven to nine hours. Needs vary from one person to another. Our sleep calculator helps you choose your bedtime."
+    ],
     ["Are my answers saved?", "No. Nothing is sent anywhere. Only your last attempt stays in this browser, to remind you next time."],
     ["How often should I retake it?", "Every two weeks, for example. You will see your moons fill up as your habits change."],
-    ["How long does the quiz take?", "About two minutes. Ten questions, one answer each."]
+    ["How long does the quiz take?", "About four minutes. Twenty questions, one answer each."]
   ]
 }

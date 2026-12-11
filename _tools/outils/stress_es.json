@@ -2,70 +2,290 @@
   "slug": "test-de-estres",
   "mots": {
     "_note": "11-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). Test NO MÉDICO: « síntomas de estrés », « estrés crónico », « escala de estrés percibido » y « test de burnout » nunca se buscan (el burnout solo se cita para remitir a un médico). « cómo manejar el estrés » pertenece a un artículo del blog. « estoy estresado » es masculino : se usa « cómo saber si tengo estrés ».",
-    "principal": {"mot": "test de estrés", "volume": 1300},
-    "second": {"mot": "nivel de estrés", "volume": 880},
-    "autres": [{"mot": "cómo saber si tengo estrés", "volume": 390}, {"mot": "escala de estrés", "volume": 390}, {"mot": "test estrés", "volume": 320},
-               {"mot": "carga mental", "volume": 1600}, {"mot": "cuestionario de estrés", "volume": 70}, {"mot": "medir el estrés", "volume": 70}]
+    "principal": {
+      "mot": "test de estrés",
+      "volume": 1300
+    },
+    "second": {
+      "mot": "nivel de estrés",
+      "volume": 880
+    },
+    "autres": [
+      {
+        "mot": "cómo saber si tengo estrés",
+        "volume": 390
+      },
+      {
+        "mot": "escala de estrés",
+        "volume": 390
+      },
+      {
+        "mot": "test estrés",
+        "volume": 320
+      },
+      {
+        "mot": "carga mental",
+        "volume": 1600
+      },
+      {
+        "mot": "cuestionario de estrés",
+        "volume": 70
+      },
+      {
+        "mot": "medir el estrés",
+        "volume": 70
+      }
+    ]
   },
-  "seo": "Test de estrés gratis: mide tu nivel de estrés en 2 minutos",
-  "desc": "Test de estrés gratis y no médico. Diez preguntas sobre tus dos últimas semanas, cuatro niveles y consejos sencillos. En español, sin cuenta ni anuncios.",
+  "seo": "Test de estrés gratis: mide tu nivel de estrés en 4 minutos",
+  "desc": "Test de estrés gratis y no médico. Veinte preguntas sobre tus dos últimas semanas para ver dónde pesa más tu estrés, con cuatro niveles y consejos.",
   "h1": "Test de estrés: ¿cómo estás en este momento?",
   "image_sujet": "Test de estrés",
   "legende": "El estrés se afloja mejor cuando lo ves venir.",
   "fil": "Test de estrés",
   "court": "Test de estrés",
-  "carte": "Diez preguntas para hacer balance de tu estrés.",
-  "eye": "Test gratis · no médico · 2 minutos",
-  "lead": "Diez preguntas sencillas sobre tus dos últimas semanas. Descubre tu **nivel de estrés**, tres consejos y sesiones para respirar. Este test no es médico.",
+  "carte": "Veinte preguntas para ver dónde pesa más tu estrés.",
+  "eye": "Test gratis · no médico · 4 minutos",
+  "lead": "Veinte preguntas sencillas sobre tus dos últimas semanas. Descubre tu **nivel de estrés** y dónde pesa más, con tres consejos y sesiones para respirar. Este test no es médico.",
   "outil": {
     "aria": "Test de estrés",
     "intro_t": "¿Cómo va tu estrés?",
     "intro_p": "Responde según lo que has vivido en las dos últimas semanas. No hay respuestas buenas ni malas.",
     "commencer": "Empezar el test",
-    "meta": ["10 preguntas", "2 minutos", "No médico"],
+    "meta": [
+      "20 preguntas",
+      "4 minutos",
+      "No médico"
+    ],
     "aide": "En las dos últimas semanas",
-    "options": ["Nunca", "A veces", "A menudo", "Muy a menudo"],
+    "options": [
+      "Nunca",
+      "A veces",
+      "A menudo",
+      "Muy a menudo"
+    ],
+    "axes": {
+      "corps": "Tu cuerpo",
+      "pensees": "Tus pensamientos",
+      "emotions": "Tus emociones",
+      "repos": "Tu descanso",
+      "rythme": "Tu ritmo"
+    },
     "questions": {
       "corps": "¿Has notado que tu cuerpo se crispaba: hombros, mandíbula o vientre?",
       "pensees": "¿Tus pensamientos han dado vueltas sin parar, incluso en momentos de calma?",
       "charge": "¿Has tenido demasiadas cosas que gestionar a la vez?",
       "sommeil": "¿Tus preocupaciones han retrasado tu sueño o acortado tus noches?",
       "irritabilite": "¿Una pequeñez ha bastado para irritarte?",
-      "pause": "¿Te has tomado un rato solo para ti durante el día?",
-      "energie": "¿Te has quedado sin energía mucho antes de que acabara el día?",
+      "souffle": "¿Te has dado cuenta de que respirabas corto o contenías la respiración?",
+      "inquietude": "¿Has imaginado lo peor sobre cosas que aún no han pasado?",
+      "pause": "¿Te has reservado un rato para ti durante el día?",
+      "reveils": "¿Te has despertado por la noche y te ha costado volver a dormirte?",
+      "alerte": "¿Un ruido o un mensaje inesperado te ha hecho dar un respingo?",
+      "coeur": "¿Se te ha acelerado el corazón sin estar haciendo ningún esfuerzo?",
       "attention": "¿Te ha costado mantener la atención en una tarea?",
+      "energie": "¿Te has quedado sin energía mucho antes de que acabara el día?",
+      "recup": "Al despertar, ¿has sentido que no habías descansado?",
+      "larmes": "¿Se te han saltado las lágrimas con más facilidad que de costumbre?",
       "detente": "¿Te ha costado desconectar, incluso en tu tiempo libre?",
-      "temps": "¿Has tenido la sensación de correr detrás del reloj?"
+      "liste": "¿Has llevado en la cabeza un montón de cosas que no debías olvidar?",
+      "temps": "¿Has tenido la sensación de correr detrás del reloj?",
+      "soirees": "Por la noche, ¿te ha costado soltar el trabajo o las pantallas?",
+      "soutien": "¿Has podido contarle lo que vives a una persona cercana?"
     },
-    "zones": {"calme": "Calma", "tension": "Tensión", "charge": "Carga", "forte": "Mucha carga"},
+    "savais": {
+      "corps": "La palabra «estrés» viene del inglés stress, que se remonta al latín **stringere**, «apretar». De esa misma raíz nacen «estrecho» y «estricto».",
+      "pensees": "Antes de referirse a los pensamientos, «rumiar» era cosa de vacas: volver a masticar la hierba ya tragada. La palabra viene del latín ruminare.",
+      "charge": "Tu cerebro no puede atender a la vez dos tareas exigentes: salta de una a otra. Cada salto le cuesta un poco de tiempo y de precisión.",
+      "sommeil": "El **cortisol**, al que llaman la hormona del estrés, sigue tu reloj interno. Toca fondo al principio de la noche y alcanza su pico al poco de despertar.",
+      "irritabilite": "Cuando todo molesta, la alarma suele encenderse en la **amígdala**, una zona del cerebro con forma de almendra. Eso es justo lo que significa su nombre en griego.",
+      "souffle": "Sin darte cuenta, suspiras unas doce veces por hora. Esas respiraciones hondas ayudan a reabrir los diminutos alvéolos de tus pulmones.",
+      "inquietude": "**Preocupar** viene del latín praeoccupare, «ocupar antes». Preocuparse es ocupar la mente con algo antes de que ocurra.",
+      "pause": "Los romanos llamaban **otium** al tiempo libre para descansar o pensar. Lo contrario era el negotium, el «no-ocio»: de ahí vienen nuestras palabras ocio y negocio.",
+      "reveils": "Antes de la luz eléctrica, muchos europeos dormían en dos tramos. El historiador Roger Ekirch halló sus palabras: «**primer sueño**» y «segundo sueño».",
+      "alerte": "El sobresalto es un reflejo: empieza con un parpadeo en unas centésimas de segundo. Saltas antes incluso de saber por qué.",
+      "coeur": "Tu corazón no late como un metrónomo. Se acelera un poco al inspirar y se frena al espirar.",
+      "attention": "Según un estudio de Harvard de 2010, la mente divaga casi la mitad de las horas de vigilia. Darte cuenta ya es empezar a volver.",
+      "energie": "Con apenas un 2 % del peso de tu cuerpo, el cerebro consume cerca del 20 % de tu energía en reposo.",
+      "recup": "Esa pesadez al despertar tiene nombre: **inercia del sueño**. Suele durar desde unos minutos hasta media hora.",
+      "larmes": "Tus ojos producen **tres tipos de lágrimas**. Unas los mantienen húmedos, otras arrastran el polvo y otras llegan con la emoción.",
+      "detente": "En 1929, el estadounidense Edmund Jacobson publicó un método de relajación: tensar un músculo y luego soltarlo. El contraste ayuda a notar cómo se suelta la tensión.",
+      "liste": "En 1927, la psicóloga Bluma Zeigarnik mostró que recordamos mejor las tareas interrumpidas que las terminadas. Hoy se habla de efecto Zeigarnik.",
+      "temps": "Para hablar del tiempo, los antiguos griegos tenían dos palabras. El **cronos** es el tiempo que corre, y el **kairós** el momento justo que hay que aprovechar.",
+      "soirees": "Antiguamente, la **queda** era la hora de la noche en que una campana pedía a la gente recogerse en casa. De ahí viene «toque de queda».",
+      "soutien": "En 2006, un estudio estadounidense mostró que dar la mano a un ser querido calma al cerebro ante una amenaza."
+    },
+    "courts": {
+      "corps": "El origen de «estrés»",
+      "pensees": "La palabra rumiar",
+      "charge": "Una tarea cada vez",
+      "sommeil": "La hormona del estrés",
+      "irritabilite": "El papel de la amígdala",
+      "souffle": "Doce suspiros por hora",
+      "inquietude": "La palabra preocupar",
+      "pause": "Otium y negotium",
+      "reveils": "Primer y segundo sueño",
+      "alerte": "El reflejo de sobresalto",
+      "coeur": "Corazón y respiración",
+      "attention": "La mente que divaga",
+      "energie": "Un cerebro glotón",
+      "recup": "La inercia del sueño",
+      "larmes": "Tres tipos de lágrimas",
+      "detente": "Tensar y soltar",
+      "liste": "El efecto Zeigarnik",
+      "temps": "Cronos y kairós",
+      "soirees": "El toque de queda",
+      "soutien": "Una mano que calma"
+    },
+    "zones": {
+      "calme": "Calma",
+      "tension": "Tensión",
+      "charge": "Carga",
+      "forte": "Mucha carga"
+    },
     "paliers": {
-      "calme": {"nom": "Más bien en calma", "titre": "Tus días transcurren más bien en **calma**",
-                "texte": "En las dos últimas semanas, la tensión se ha mantenido ligera. Seguramente tienes buenos apoyos: cuídalos.",
-                "conseils": ["Fíjate en lo que te ha sentado bien estos días y hazle sitio.",
-                             "Un minuto de respiración lenta al día basta para cuidar esta calma.",
-                             "Cuando un día se complique, espira más largo de lo que inspiras, tres veces seguidas."]},
-      "tension": {"nom": "Algo de tensión", "titre": "**Algo de tensión** atraviesa tus días",
-                  "texte": "Nada fuera de lo común: la vida trae su parte de presión. Es buen momento para crear pequeños gestos antes de que la carga suba.",
-                  "conseils": ["Tres veces al día, haz tres respiraciones lentas con la espiración más larga.",
-                               "Esta noche, escribe tres cosas que te pesan. Luego quédate con una para mañana.",
-                               "Guarda cada día un rato para ti, aunque sean diez minutos."]},
-      "charge": {"nom": "Una etapa cargada", "titre": "Vives una etapa **cargada**",
-                 "texte": "Tu cuerpo y tu mente cargan con mucho en este momento. No es un fracaso: es una señal para bajar el ritmo y cuidarte.",
-                 "conseils": ["Aligera tu lista: tres prioridades al día, no más.",
-                              "Cada dos horas, regálate dos minutos de respiración lenta.",
-                              "Habla de lo que vives con una persona de confianza. Decirlo suele aligerarlo."]},
-      "forte": {"nom": "Una etapa muy cargada", "titre": "Vives una etapa **muy cargada**",
-                "texte": "Cargas con mucho, quizá desde hace tiempo. Este test no es más que una referencia, pero merece tu atención. Trátate con suavidad esta semana.",
-                "conseils": ["Habla con un médico o con una persona de confianza esta misma semana.",
-                             "Guarda cada día diez minutos de pausa total, sin pantallas.",
-                             "Cuando todo sube de golpe, apoya los pies en el suelo y espira despacio."]}
+      "calme": {
+        "nom": "Más bien en calma",
+        "titre": "Tus días transcurren más bien en **calma**",
+        "texte": "En las dos últimas semanas, la tensión se ha mantenido ligera. Seguramente tienes buenos apoyos: cuídalos.",
+        "conseils": [
+          "Fíjate en lo que te ha hecho bien estos días y hazle sitio.",
+          "Un minuto de respiración lenta al día basta para cuidar esta calma.",
+          "Cuando un día se complique, espira más largo de lo que inspiras, tres veces seguidas."
+        ]
+      },
+      "tension": {
+        "nom": "Algo de tensión",
+        "titre": "**Algo de tensión** atraviesa tus días",
+        "texte": "Nada fuera de lo común: la vida trae su parte de presión. Es buen momento para crear pequeños gestos antes de que la carga suba.",
+        "conseils": [
+          "Tres veces al día, haz tres respiraciones lentas con la espiración más larga.",
+          "Esta noche, escribe tres cosas que te pesan. Luego quédate con una para mañana.",
+          "Guarda cada día un rato para ti, aunque sean diez minutos."
+        ]
+      },
+      "charge": {
+        "nom": "Una etapa cargada",
+        "titre": "Vives una etapa **cargada**",
+        "texte": "Estos días te piden mucho. No es un fracaso: es una señal para bajar el ritmo y cuidarte.",
+        "conseils": [
+          "Aligera tus tareas: tres prioridades al día, no más.",
+          "Cada dos horas, regálate dos minutos de respiración lenta.",
+          "Habla de lo que vives con una persona de confianza. Decirlo suele aligerarlo."
+        ]
+      },
+      "forte": {
+        "nom": "Una etapa muy cargada",
+        "titre": "Vives una etapa **muy cargada**",
+        "texte": "Cargas con mucho, quizá desde hace tiempo. Este test no es más que una referencia, pero merece tu atención. Trátate con suavidad esta semana.",
+        "conseils": [
+          "Guarda cada día diez minutos de pausa total, sin pantallas.",
+          "Cuando todo sube de golpe, apoya los pies en el suelo y espira despacio.",
+          "Cuenta lo que vives a una persona de confianza esta misma semana."
+        ]
+      }
     },
-    "conseils_t": "Tres ideas para esta semana",
+    "axes_t": "Dónde pesa más tu estrés",
+    "portraits": {
+      "corps": "Es **tu cuerpo** el que más lo nota. Ante la presión, los músculos se tensan y la respiración se acorta, como para prepararse a actuar.",
+      "pensees": "Son sobre todo **tus pensamientos** los que cargan con el peso. Tu mente busca soluciones incluso en reposo, así que da vueltas y se dispersa.",
+      "emotions": "Tu estrés pasa sobre todo por **tus emociones**. Cuando bajan las reservas, la paciencia se gasta y todo afecta más.",
+      "repos": "Lo que más se resiente es **tu descanso**. El estrés del día se cuela por la noche y le quita fuerza al sueño.",
+      "rythme": "Lo que más pesa es **tu ritmo**. Tus días van más rápido que tú y dejan poco espacio para respirar.",
+      "diffus": "Ninguna zona destaca de verdad. Tu estrés se reparte un poco por todas partes, sin picos marcados.",
+      "leger": "Ninguna zona pesa de verdad ahora mismo. El estrés pasa sin quedarse."
+    },
+    "appuis": {
+      "deux": "Lo que ya te ayuda: tiempo para ti y alguien con quien desahogarte. Cuida estos dos apoyos.",
+      "pause": "Lo que ya te ayuda: te reservas tiempo para ti. Mantén esa cita, incluso en los días cargados.",
+      "soutien": "Lo que ya te ayuda: alguien con quien desahogarte. Ese vínculo cuenta, sigue cuidándolo."
+    },
+    "conseils_t": "Tres consejos para ti",
+    "conseils_q": {
+      "corps": "Cada dos horas, sube los hombros hacia las orejas y déjalos caer al espirar. Afloja también la mandíbula.",
+      "pensees": "Cuando un pensamiento dé vueltas, escríbelo en una frase. Sobre el papel ocupa menos espacio.",
+      "charge": "Cada mañana, elige tres prioridades, no más. Lo que queda para mañana no es un fracaso.",
+      "sommeil": "Una hora antes de dormir, apunta lo que te preocupa y lo que harás mañana. Tu cabeza ya no tendrá que guardarlo.",
+      "irritabilite": "Cuando suba el enfado, espira despacio tres veces antes de responder. Esos segundos suelen cambiar lo que viene después.",
+      "souffle": "Tres veces al día, inspira contando hasta cuatro y espira hasta seis. Una espiración larga ayuda al cuerpo a frenar.",
+      "inquietude": "Ante una preocupación, pregúntate qué puedes hacer hoy. Da ese pequeño paso y deja el resto para mañana.",
+      "pause": "Apunta en tu agenda diez minutos para ti cada día. Trátalos como una cita de verdad.",
+      "reveils": "Si te despiertas por la noche, no mires la hora. Respira despacio, sin intentar dormir a toda costa.",
+      "alerte": "Cuando te sientas en alerta, apoya bien los pies en el suelo. Luego nombra cinco cosas que veas a tu alrededor.",
+      "coeur": "Cuando se te acelere el corazón, apoya una mano en el pecho. Luego alarga suavemente cada espiración, cinco veces seguidas.",
+      "attention": "Trabaja en bloques de veinticinco minutos, una tarea cada vez, con el móvil fuera de la vista.",
+      "energie": "Localiza el bajón de energía de tu día y coloca ahí una pausa de verdad, lejos de las pantallas.",
+      "recup": "Mantén una hora regular para levantarte, también el fin de semana. Tu reloj interno agradece la regularidad.",
+      "larmes": "Si llegan las lágrimas, déjalas salir sin juzgarte. Luego regálate un momento suave, como una bebida caliente.",
+      "detente": "Por la noche, aprieta los puños cinco segundos y luego suelta. Ese contraste ayuda a tu cuerpo a relajarse.",
+      "liste": "Vuelca en un papel todo lo que tienes en la cabeza y rodea tres prioridades. El resto puede esperar.",
+      "temps": "Deja diez minutos de margen entre dos citas. Ese pequeño hueco te evita ir corriendo.",
+      "soirees": "Ponle hora de cierre al trabajo y a las pantallas. Luego marca el final del día con un pequeño ritual.",
+      "soutien": "Elige a una persona de confianza y cuéntale tu semana. Unas pocas palabras bastan para empezar."
+    },
+    "conseils_axe": {
+      "corps": "Muévete un poco cada día: diez minutos de paseo ayudan a soltar la tensión del cuerpo.",
+      "pensees": "Regala a tu mente un respiro de verdad: dos minutos siguiendo tu respiración, sin resolver nada.",
+      "emotions": "Cada noche, pon nombre a la emoción que más ha estado presente en tu día. Nombrarla ayuda a tomar distancia.",
+      "repos": "Prepara tus noches como un descenso suave, con luz tenue y gestos más lentos.",
+      "rythme": "Esta semana, di que no a una petición o delega una tarea."
+    },
+    "premier_t": "Tu primer paso, hoy",
+    "premier": {
+      "corps": "Esta noche, túmbate tres minutos. Con cada espiración, deja que los hombros bajen un poco más.",
+      "pensees": "Tómate cinco minutos para escribir todo lo que te da vueltas en la cabeza. Luego cierra la libreta.",
+      "emotions": "Pon nombre a lo que sientes ahora mismo. Luego cuéntaselo a alguien o escríbelo.",
+      "repos": "Esta noche, apaga las pantallas treinta minutos antes de dormir. Apunta lo que te preocupa y deja la libreta a un lado.",
+      "rythme": "Quita una tarea de tu día. Regálate diez minutos sin nada previsto.",
+      "diffus": "Haz tres respiraciones lentas, ahora mismo. Luego fíjate en algo que va bien hoy."
+    },
     "note": "Este test te da una referencia, no un consejo médico. Si lo estás pasando mal o este peso dura desde hace tiempo, habla con un médico.",
+    "note_t": "Este test es una referencia",
+    "note_forte": "Este test es una referencia, no un consejo médico. Tu puntuación es alta y este peso merece compartirse. Habla con un médico o con un profesional de la salud, esta misma semana si puedes.",
+    "note_coeur": "Si se te acelera a menudo el corazón sin esfuerzo, coméntaselo también a un médico.",
     "outils_t": "Herramientas gratis para respirar",
-    "outils": {"respiration": ["Respiración guiada", "Respira despacio en 5 minutos"],
-               "sphere": ["Inhala, exhala", "Una burbuja que respira contigo"],
-               "jacobson": ["Relajación muscular", "Suelta tus músculos uno a uno"]},
+    "outils": {
+      "respiration": [
+        "Respiración guiada",
+        "Respira despacio en 5 minutos"
+      ],
+      "sphere": [
+        "Esfera de respiración",
+        "Una esfera de luz que respira contigo"
+      ],
+      "jacobson": [
+        "Relajación muscular",
+        "Contrae y suelta cada zona del cuerpo"
+      ],
+      "bodyscan": [
+        "Body scan guiado",
+        "Recorre tu cuerpo guiado por la voz"
+      ],
+      "mandala": [
+        "Mandala animado",
+        "Un mandala de luz para calmar la mente"
+      ],
+      "minuteur": [
+        "Temporizador",
+        "Una pausa meditada, con gong o cuenco tibetano"
+      ],
+      "humeur": [
+        "Cómo me siento hoy",
+        "Tu cielo interior de hoy y tres gestos"
+      ],
+      "sons": [
+        "Sonidos relajantes",
+        "Lluvia, fuego de leña o ruido blanco"
+      ],
+      "sommeil": [
+        "Test del sueño",
+        "Revisa cómo son tus noches"
+      ],
+      "calcsommeil": [
+        "Calculadora de sueño",
+        "Tu hora de acostarte, ciclo a ciclo"
+      ]
+    },
     "seances_t": "Sesiones de la app para respirar",
     "pourquoi": {
       "4minut03": "Tres minutos para saborear lo que va bien.",
@@ -81,10 +301,14 @@
       "croiss01": "Acoger una emoción difícil sin luchar contra ella.",
       "appren01": "Recorrer el cuerpo región por región para notar dónde aprieta.",
       "corps07": "Cuando la tensión sube de golpe: los pies en el suelo y los sentidos atentos.",
-      "cons06": "Bondad hacia ti y luego hacia los demás."
+      "cons06": "Bondad hacia ti y luego hacia los demás.",
+      "corpsc03": "Soltar poco a poco todo esfuerzo y dejar que llegue el sueño.",
+      "tradi02": "Posar la mente en un punto, a la manera tibetana.",
+      "4minut06": "Aflojar lo que se tensó después de una discusión.",
+      "tradi10": "Repasar tu día sin juzgarte y preparar el mañana."
     },
-    "app": "En la app MeditaDream, el Oráculo te pregunta cómo te sientes y te propone sesiones para respirar. {meds} meditaciones guiadas, gratis, sin anuncios ni cuenta.",
-    "partage": "He hecho balance de mi estrés con este test gratis y no médico. Dos minutos, diez preguntas.",
+    "app": "En la app MeditaDream, el Oráculo te pregunta cómo te sientes y te propone sesiones para respirar. Ofrece {meds} meditaciones guiadas, gratis, sin anuncios ni cuenta.",
+    "partage": "He hecho balance de mi estrés con este test gratis y no médico. Cuatro minutos, veinte preguntas.",
     "avant": "La vez anterior ({quand}): {s} de {m}.",
     "auj": "hoy",
     "hier": "ayer",
@@ -98,70 +322,221 @@
     "revoir": "Volver a verlo"
   },
   "sections": [
-    {"id": "definicion", "h2": "¿Qué es un test de estrés?", "toc": "Definición",
-     "def": "Un **test de estrés** es una breve serie de preguntas sobre lo que has vivido últimamente. Te da una referencia de tu carga actual. No es una medida médica ni da ningún diagnóstico.",
-     "p": ["Lo ha escrito el equipo de MeditaDream con palabras de todos los días. Es gratis, sin registro y en español."]},
-    {"id": "como-funciona", "h2": "¿Cómo hacer este test de estrés gratis?", "toc": "Cómo funciona", "howto": true,
-     "steps": [["Piensa en tus dos últimas semanas", "No únicamente en tu peor día ni en el mejor. Ten en cuenta todo el periodo."],
-               ["Responde a las diez preguntas", "Nunca, a veces, a menudo o muy a menudo. Tu primera respuesta suele ser la más sincera."],
-               ["Descubre tu nivel de estrés", "La aguja te sitúa en una escala de estrés de cuatro niveles, de la calma a mucha carga."],
-               ["Elige un primer gesto", "Tres consejos, herramientas gratis y sesiones guiadas te esperan bajo tu resultado."]],
-     "p2": ["Tus respuestas se quedan en tu navegador. Repite el test dentro de dos semanas para ver cómo cambia tu nivel de estrés."]},
-    {"id": "niveles", "h2": "Una escala de estrés en cuatro niveles", "toc": "Los cuatro niveles",
-     "p": ["Cada respuesta cuenta de 0 a 3 puntos. El total va de 0 a 30 y te sitúa en uno de los cuatro niveles."],
-     "table": {"head": ["Nivel", "Puntos", "Qué significa"],
-               "rows": [["Más bien en calma", "0 a 7", "La tensión es ligera. Tus apoyos funcionan bien."],
-                        ["Algo de tensión", "8 a 14", "La presión sube a ratos. Pequeños gestos suelen bastar."],
-                        ["Una etapa cargada", "15 a 22", "Tu cuerpo y tu mente cargan con mucho. Es hora de bajar el ritmo."],
-                        ["Una etapa muy cargada", "23 a 30", "El peso es grande. Habla con un médico o con una persona de confianza."]]},
-     "p2": ["La puntuación no es una nota. Cambia con las etapas de tu vida, y es normal."]},
-    {"id": "como-saber", "h2": "¿Cómo saber si tengo estrés?", "toc": "Señales de estrés",
-     "p": ["El estrés es una reacción normal ante la presión. Se vuelve pesado cuando dura o se acumula. Sus señales suelen aparecer en tres lugares."],
-     "cards": [["En el cuerpo", "Hombros altos, mandíbula apretada, nudo en el estómago. El cuerpo suele hablar antes que la mente."],
-               ["En la mente", "Pensamientos que dan vueltas, una atención dispersa y una lista que nunca se acaba."],
-               ["En tus días", "Menos paciencia, noches más cortas y la sensación de ir siempre con prisa."]],
-     "p2": ["Estas señales son mensajes, no fallos. Verlas pronto te ayuda a frenar antes de que la carga suba.",
-            "¿Son sobre todo tus noches las que lo notan? Haz también nuestro [test del sueño](/es/herramientas/test-del-sueno.html) en dos minutos."]},
-    {"id": "aliviar", "h2": "Pequeños gestos para aliviar el estrés cada día", "toc": "Aliviar el estrés",
-     "p": ["No hace falta cambiarlo todo. Unos pocos gestos repetidos cada día aflojan el estrés poco a poco."],
-     "ul": ["**Respirar despacio**: unos minutos de [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html) calman el aliento, y el cuerpo sigue.",
-            "**Dejar lo que pesa**: por la noche, escribe tus preocupaciones y elige una para mañana.",
-            "**Hacer una pausa de verdad**: una [meditación corta](/es/meditaciones/meditacion-corta-4-minutos.html) de 4 minutos basta para cortar la carrera."],
-     "p2": ["¿Quieres más ideas? Lee nuestros [ejercicios de respiración para calmarse](/es/blog/ejercicios-de-respiracion-para-calmarse.html) o descubre [cómo calmar los nervios](/es/sesiones/como-calmar-los-nervios.html)."],
-     "essayer": "Hacer el test de estrés"},
-    {"id": "carga-mental", "h2": "Carga mental y estrés: ¿qué relación tienen?", "toc": "Carga mental",
-     "p": ["La **carga mental** es la lista invisible que tu cabeza lleva siempre encima. Citas, compras, mensajes pendientes: nunca se detiene del todo.",
-           "Cuanto más larga es esa lista, más cuesta desconectar. A menudo es ella la que mantiene el estrés encendido por la noche."],
-     "ul": ["Escribe todo lo que te pasa por la cabeza, sin ordenar.", "Quédate con tres prioridades para mañana, no más.", "Delega una tarea esta misma semana."],
-     "p2": ["En el trabajo también bastan unos minutos para soltar presión. Nuestro artículo sobre [cómo concentrarse en el trabajo](/es/blog/como-concentrarse-en-el-trabajo.html) te muestra cómo."]},
-    {"id": "medico", "h2": "¿Cuándo hablar con un médico?", "toc": "Cuándo consultar",
-     "p": ["Este test no sustituye la opinión de un médico. Pide cita si alguno de estos puntos te resulta familiar."],
-     "ul": ["El estrés dura desde hace varias semanas y no baja.", "Pesa sobre tu sueño, tu trabajo o tus seres queridos.", "Sientes que no puedes más o te cuesta hacer frente."],
-     "p2": ["Un médico puede escucharte y orientarte. En caso de urgencia, llama al 112 en España o al número de emergencias de tu país."]}
+    {
+      "id": "definicion",
+      "h2": "¿Qué es un test de estrés?",
+      "toc": "Definición",
+      "def": "Un **test de estrés** es una breve serie de preguntas sobre lo que has vivido últimamente. Te da una referencia de tu carga actual. No es una medida médica ni sustituye a un médico.",
+      "p": [
+        "Lo ha escrito el equipo de MeditaDream con palabras de todos los días. Es gratis, sin registro y en español."
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "h2": "¿Cómo hacer este test de estrés gratis?",
+      "toc": "Cómo funciona",
+      "howto": true,
+      "steps": [
+        [
+          "Piensa en tus dos últimas semanas",
+          "No únicamente en tu peor día ni en el mejor. Ten en cuenta todo el periodo."
+        ],
+        [
+          "Responde a las veinte preguntas",
+          "Nunca, a veces, a menudo o muy a menudo. Tu primera respuesta suele ser la más sincera."
+        ],
+        [
+          "Descubre tu nivel de estrés",
+          "La aguja te sitúa en una escala de estrés de cuatro niveles. Unas barras muestran dónde pesa más tu estrés."
+        ],
+        [
+          "Elige un primer gesto",
+          "Tres consejos a tu medida, herramientas gratis y sesiones guiadas te esperan bajo tu resultado."
+        ]
+      ],
+      "p2": [
+        "Tus respuestas se quedan en tu navegador. Repite el test dentro de dos semanas para ver cómo cambia tu nivel de estrés."
+      ]
+    },
+    {
+      "id": "niveles",
+      "h2": "Una escala de estrés en cuatro niveles",
+      "toc": "Los cuatro niveles",
+      "p": [
+        "Cada respuesta cuenta de 0 a 3 puntos. El total va de 0 a 60 y te sitúa en uno de los cuatro niveles."
+      ],
+      "table": {
+        "head": [
+          "Nivel",
+          "Puntos",
+          "Qué significa"
+        ],
+        "rows": [
+          [
+            "Más bien en calma",
+            "0 a 14",
+            "La tensión es ligera. Tus apoyos funcionan bien."
+          ],
+          [
+            "Algo de tensión",
+            "15 a 29",
+            "La presión sube a ratos. Pequeños gestos suelen bastar."
+          ],
+          [
+            "Una etapa cargada",
+            "30 a 44",
+            "Tu cuerpo y tu mente cargan con mucho. Es hora de bajar el ritmo."
+          ],
+          [
+            "Una etapa muy cargada",
+            "45 a 60",
+            "El peso es grande. Habla con un médico o con una persona de confianza."
+          ]
+        ]
+      },
+      "p2": [
+        "La puntuación no es una nota. Cambia con las etapas de tu vida, y es normal.",
+        "Tu resultado detalla además cinco zonas, del cuerpo al ritmo de tus días."
+      ]
+    },
+    {
+      "id": "como-saber",
+      "h2": "¿Cómo saber si tengo estrés?",
+      "toc": "Señales de estrés",
+      "p": [
+        "El estrés es una reacción normal ante la presión. Se vuelve pesado cuando dura o se acumula. Sus señales suelen aparecer en tres lugares."
+      ],
+      "cards": [
+        [
+          "En el cuerpo",
+          "Hombros altos, mandíbula apretada, nudo en el estómago. El cuerpo suele hablar antes que la mente."
+        ],
+        [
+          "En la mente",
+          "Pensamientos que dan vueltas, una atención dispersa y tareas que nunca se acaban."
+        ],
+        [
+          "En tus días",
+          "Menos paciencia, noches más cortas y la sensación de ir siempre con prisa."
+        ]
+      ],
+      "p2": [
+        "Estas señales son mensajes, no fallos. Verlas pronto te ayuda a frenar antes de que la carga suba.",
+        "¿Son sobre todo tus noches las que lo notan? Haz también nuestro [test del sueño](/es/herramientas/test-del-sueno.html)."
+      ]
+    },
+    {
+      "id": "aliviar",
+      "h2": "Pequeños gestos para aliviar el estrés cada día",
+      "toc": "Aliviar el estrés",
+      "p": [
+        "No hace falta cambiarlo todo. Unos pocos gestos repetidos cada día aflojan el estrés poco a poco. ¿Y la famosa [regla de los 21 días](/es/herramientas/reto-21-dias.html)? Pruébala con un reto en línea, un gesto distinto cada día."
+      ],
+      "ul": [
+        "**Respirar despacio**: unos minutos de [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html) calman el aliento, y el cuerpo sigue.",
+        "**Dejar lo que pesa**: por la noche, escribe tus preocupaciones y elige una para mañana.",
+        "**Hacer una pausa de verdad**: una [meditación corta](/es/meditaciones/meditacion-corta-4-minutos.html) de 4 minutos basta para cortar la carrera."
+      ],
+      "p2": [
+        "¿Quieres más ideas? Lee nuestros [ejercicios de respiración para calmarse](/es/blog/ejercicios-de-respiracion-para-calmarse.html) o descubre [cómo calmar los nervios](/es/sesiones/como-calmar-los-nervios.html)."
+      ],
+      "essayer": "Hacer el test de estrés"
+    },
+    {
+      "id": "carga-mental",
+      "h2": "Carga mental y estrés: ¿qué relación tienen?",
+      "toc": "Carga mental",
+      "p": [
+        "La **carga mental** es ese inventario invisible que tu cabeza lleva siempre encima. Citas, compras, mensajes pendientes: nunca se detiene del todo.",
+        "Cuanto más largo es ese inventario, más cuesta desconectar. A menudo es él el que mantiene el estrés encendido por la noche. Antes de dormir, una [técnica de relajación muscular](/es/herramientas/relajacion-muscular-progresiva.html) guiada te ayuda a soltar el cuerpo en unos cinco minutos."
+      ],
+      "ul": [
+        "Escribe todo lo que te pasa por la cabeza, sin ordenar.",
+        "Quédate con tres prioridades para mañana, no más.",
+        "Delega una tarea esta misma semana."
+      ],
+      "p2": [
+        "En el trabajo también bastan unos minutos para soltar presión. Nuestro artículo sobre [cómo concentrarse en el trabajo](/es/blog/como-concentrarse-en-el-trabajo.html) te muestra cómo."
+      ]
+    },
+    {
+      "id": "medico",
+      "h2": "¿Cuándo hablar con un médico?",
+      "toc": "Cuándo consultar",
+      "p": [
+        "Este test no sustituye la opinión de un médico. Pide cita si alguno de estos puntos te resulta familiar."
+      ],
+      "ul": [
+        "El estrés dura desde hace varias semanas y no baja.",
+        "Pesa sobre tu sueño, tu trabajo o tus seres queridos.",
+        "Sientes que no puedes más o te cuesta hacer frente."
+      ],
+      "p2": [
+        "Un médico puede escucharte y orientarte. En caso de urgencia, llama al 112 en España o al número de emergencias de tu país."
+      ]
+    }
   ],
   "app": {
-    "h2": "En la app: el Oráculo y sesiones para respirar", "toc": "En la app",
+    "h2": "En la app: el Oráculo y sesiones para respirar",
+    "toc": "En la app",
     "t": "Respira un poco con la app MeditaDream",
     "bandeau": "El Oráculo te pregunta cómo te sientes y te propone sesiones. {meds} meditaciones guiadas, gratis, sin anuncios ni cuenta.",
-    "p": ["En la app MeditaDream, el Oráculo empieza con una pregunta sencilla: «¿Cómo te sientes?». Luego te propone consejos y sesiones a tu medida.",
-          "En los días cargados, las sesiones de 4 minutos caben en cualquier parte. Las más largas te ayudan a soltar el cuerpo en profundidad."],
-    "seances": ["4minut04", "4minut05", "4minut01", "corps01", "croiss01"],
-    "pourquoi": {"4minut04": "Con los ojos abiertos: el suelo, un objeto y luego la respiración.",
-                 "4minut05": "Soltar el cuerpo zona por zona, en tres minutos.",
-                 "4minut01": "Un refugio interior, el tiempo de unas respiraciones.",
-                 "corps01": "Sentir cómo la respiración se extiende por todo el cuerpo.",
-                 "croiss01": "Acoger una emoción difícil sin luchar contra ella."}
+    "p": [
+      "En la app MeditaDream, el Oráculo empieza con una pregunta sencilla: «¿Cómo te sientes?». Luego te propone consejos y sesiones a tu medida.",
+      "En los días cargados, las sesiones de 4 minutos caben en cualquier parte. Las más largas te ayudan a soltar el cuerpo en profundidad."
+    ],
+    "seances": [
+      "4minut04",
+      "4minut05",
+      "4minut01",
+      "corps01",
+      "croiss01"
+    ],
+    "pourquoi": {
+      "4minut04": "Con los ojos abiertos: el suelo, un objeto y luego la respiración.",
+      "4minut05": "Soltar el cuerpo zona por zona, en tres minutos.",
+      "4minut01": "Un refugio interior, el tiempo de unas respiraciones.",
+      "corps01": "Sentir cómo la respiración se extiende por todo el cuerpo.",
+      "croiss01": "Acoger una emoción difícil sin luchar contra ella."
+    }
   },
-  "liens": ["/es/objetivos/reducir-el-estres.html", "/es/objetivos/calmar-la-ansiedad.html", "/es/blog/ejercicios-de-respiracion-para-calmarse.html",
-            "/es/sesiones/como-calmar-los-nervios.html", "/es/meditaciones/meditacion-corta-4-minutos.html", "/es/ejercicios-de-respiracion-guiados.html",
-            "/es/blog/emociones-y-vida-interior.html"],
+  "liens": [
+    "/es/objetivos/reducir-el-estres.html",
+    "/es/objetivos/calmar-la-ansiedad.html",
+    "/es/blog/ejercicios-de-respiracion-para-calmarse.html",
+    "/es/sesiones/como-calmar-los-nervios.html",
+    "/es/meditaciones/meditacion-corta-4-minutos.html",
+    "/es/ejercicios-de-respiracion-guiados.html",
+    "/es/blog/emociones-y-vida-interior.html"
+  ],
   "faq": [
-    ["¿Es fiable este test de estrés?", "Es una referencia sencilla, no una medida médica. Te ayuda a hacer balance y a seguir tu nivel de estrés con el tiempo."],
-    ["¿Este test da un diagnóstico?", "No. No da ningún diagnóstico ni sustituye a un médico. Si lo estás pasando mal, habla con un médico."],
-    ["¿Cómo saber si tengo estrés o un simple día cargado?", "Un día cargado no es lo mismo que el estrés. El estrés se nota cuando la tensión sigue después del esfuerzo. Este test te ayuda a verlo en tus dos últimas semanas."],
-    ["¿Es un test de burnout?", "No. El burnout requiere la opinión de un médico. Si tu trabajo te pesa desde hace meses, pide cita."],
-    ["¿Se guardan mis respuestas?", "No. No se envía nada. Únicamente tu último intento se queda en este navegador, para recordártelo la próxima vez."],
-    ["¿Cada cuánto repetir el test?", "Cada dos semanas, por ejemplo. Verás si tus nuevos gestos aligeran tu carga."],
-    ["¿Qué hago si mi puntuación es alta?", "Empieza por un único gesto, como tres respiraciones lentas varias veces al día. Y si el peso dura, habla con un médico."]
+    [
+      "¿Es fiable este test de estrés?",
+      "Es una referencia sencilla, no una medida médica. Te ayuda a hacer balance y a seguir tu nivel de estrés con el tiempo."
+    ],
+    [
+      "¿Este test sustituye a un médico?",
+      "No. Te da una referencia, pero no sustituye a un médico. Si lo estás pasando mal, habla con un médico."
+    ],
+    [
+      "¿Cómo saber si tengo estrés o un simple día cargado?",
+      "Un día cargado no es lo mismo que el estrés. El estrés se nota cuando la tensión sigue después del esfuerzo. Este test te ayuda a verlo en tus dos últimas semanas."
+    ],
+    [
+      "¿Es un test de burnout?",
+      "No. El burnout requiere la opinión de un médico. Si tu trabajo te pesa desde hace meses, pide cita."
+    ],
+    [
+      "¿Se guardan mis respuestas?",
+      "No. No se envía nada. Únicamente tu último intento se queda en este navegador, para recordártelo la próxima vez."
+    ],
+    [
+      "¿Cada cuánto repetir el test?",
+      "Cada dos semanas, por ejemplo. Verás si tus nuevos gestos aligeran tu carga."
+    ],
+    [
+      "¿Qué hago si mi puntuación es alta?",
+      "Empieza por un único gesto, como tres respiraciones lentas varias veces al día. Y si el peso dura, habla con un médico."
+    ]
   ]
 }
