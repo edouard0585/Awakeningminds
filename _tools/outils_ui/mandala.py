@@ -1,32 +1,23 @@
 # -*- coding: utf-8 -*-
 """Mandala animé (11-12-2026) : « mandala animé » (fr), « mandala meditation » (en), « mandala animado » (es).
-Depuis le 11-12 au soir (demande d'Edouard, « comme si dessin avait été fait au crayon de couleur ») : le mandala est
-dessiné à l'encre fine et colorié aux crayons de couleur, tout entier par le code (aucune image téléchargée).
-Chaque graine tire un papier (blanc, crème, ou noir avec contours au stylo blanc) et un dessin : fleur à deux rangs au
-cœur, gouttes et cœurs ou éventails, grands pétales ornés devant des triangles à bandes ou d'autres pétales, bande
-sombre semée de points, bordure de pétales, spirales et points. Le crayon n'accroche que les bosses du papier (grain
-visible) ; chaque forme a ses traits, une deuxième couleur fondue, un bord plus appuyé ; ce qui est devant cache ce
-qui est derrière. Atelier : ~/Documents/outils-meditadream-0812/travail/mandala-ancien (module-crayon.js, assemble.py).
-Avant (11-12 après-midi, gardé dans le script mais plus tiré) : une famille par graine, chacune avec son fond et ses
-matières, anneau par anneau :
-points en relief sur ardoise (gouttes tirées, plumes de points qui diminuent, perles nacrées, fil d'or),
-aquarelle sur papier (lotus en couches lavées, traits d'encre, perles d'or), pierres et or sur velours marine
-(cabochons polis turquoise, lapis, corail, jade, améthyste, cornaline, feuille d'or, perles de nacre),
-sable coloré tibétain (poudre au grain visible, bords dispersés, palais à quatre portes, cernes de poudre blanche)
-ou acrylique sur toile (pétales en couches, traces de pinceau, bords de points blancs, pierres serties).
-Couleurs : un nuancier de 20 couleurs ; chacun en choisit de 1 à 10 (pastilles peintes dans la matière, aria-pressed,
-compteur « 4/10 », gardées dans le navigateur) ; les 4 palettes multicolores remplissent la sélection d'un coup.
-Le générateur et le dessin n'emploient que ces couleurs (le blanc des points et l'or sont des matières).
-Quatre couronnes peintes une seule fois par graine tournent chacune à leur vitesse et respirent doucement.
-Modes : méditatif (très lent), transe (spirale d'or et anneaux qui s'éloignent lentement, jamais de clignotement rapide),
-dessin (kaléidoscope : chaque trait se répète en symétrie dans la matière choisie : points, perles, pierres, poudre,
-or ou pinceau ; effacer, annuler). « Nouveau mandala » tire une graine d'une autre famille (lien partageable
-#m=<graine>.<palette>.<couleurs>) ; l'image PNG (2048 px) n'est créée que sur demande et garde les matières.
-Vitesse du mouvement ×0,5 à ×4 (gardée dans le navigateur, cachée en mouvement réduit).
+Tout est dessiné par le code (aucune image téléchargée), à l'encre fine et colorié aux crayons de couleur : le crayon
+n'accroche que les bosses du papier (blanc, crème, ou noir avec contours au stylo blanc), ce qui est devant cache ce qui
+est derrière. Depuis le 11-12 dans la nuit (demande d'Edouard) : quatre styles au choix, en méditation comme en transe,
+chacun avec ses propres formes (lotus, étoile, entrelacs, soleil), et « Au hasard » (un autre style à chaque fois).
+Chaque visite et chaque « Nouveau mandala » tirent une variante neuve du style choisi (graine au hasard).
+Couleurs : un nuancier de 20 ; chacun en choisit de 1 à 10 (pastilles coloriées au crayon, aria-pressed, compteur
+« 4/10 », gardées dans le navigateur) ; les 4 palettes remplissent la sélection d'un coup.
+Modes : méditatif (très lent), transe (spirale d'or et anneaux qui s'éloignent, jamais de clignotement rapide), dessin
+(kaléidoscope dans le même style : six outils à l'encre et au crayon, papier au choix, symétrie 6 à 16, effet miroir,
+annuler, effacer). En dessin, la couleur du prochain trait est toujours visible (grand rond et son nom) : on la choisit
+d'un toucher parmi ses couleurs, elle passe à la suivante après chaque trait, sauf si on la garde (annoncée à voix haute).
+Vitesse ×0,5 à ×10 (60 images/s au-delà de ×1,5 ; la spirale ne fait jamais passer plus de deux bras par seconde).
+Lien #m=<graine>.<palette>[.<couleurs>]-<style> ; l'image PNG (2048 px) n'est créée que sur demande.
 Minuterie 3, 5 ou 10 min avec bols, monocorde ou aum en boucle (MDO.boucle) ; plein écran ; mouvement réduit : image fixe.
-Script : assets/outils/mandala/mandala-peint.js (l'ancien assets/outils/mandala.js n'est plus chargé).
-Textes : _tools/outils/mandala_<langue>.json (clé « outil ») ; les libellés ajoutés le 11-12 (vitesse, images,
-couleurs, palettes, matières) sont ici."""
+Script : assets/outils/mandala/mandala-peint.js. Atelier : ~/Documents/outils-meditadream-0812/travail/mandala-styles
+(js/ : les blocs neufs, assemble.py les réunit avec les parties gardées de l'ancien script).
+Textes : _tools/outils/mandala_<langue>.json (clé « outil ») ; les libellés ajoutés le 11-12 (vitesse, couleurs,
+palettes, styles, papiers, outils, prochaine couleur) sont ici."""
 
 JS = ['commun', 'mandala/mandala-peint']
 MODES = ['meditatif', 'transe', 'dessin']
@@ -85,23 +76,64 @@ PAL_NOMS = {
     'en': {'or': 'Navy and gold', 'aurore': 'Rainbow', 'ocean': 'Peacock', 'amethyste': 'Sunset'},
     'es': {'or': 'Marino y oro', 'aurore': 'Arcoíris', 'ocean': 'Pavo real', 'amethyste': 'Atardecer'},
 }
-# les matières du mode Dessin : le trait se répète en symétrie dans cette matière
-MATIERES = ['points', 'perles', 'pierres', 'poudre', 'or', 'pinceau']
-MAT_NOMS = {
-    'fr': {'titre': 'Matière', 'points': 'Points', 'perles': 'Perles', 'pierres': 'Pierres', 'poudre': 'Poudre', 'or': 'Or',
-           'pinceau': 'Pinceau'},
-    'en': {'titre': 'Material', 'points': 'Dots', 'perles': 'Pearls', 'pierres': 'Stones', 'poudre': 'Powder', 'or': 'Gold',
-           'pinceau': 'Brush'},
-    'es': {'titre': 'Material', 'points': 'Puntos', 'perles': 'Perlas', 'pierres': 'Piedras', 'poudre': 'Polvo', 'or': 'Oro',
-           'pinceau': 'Pincel'},
+# les quatre styles du mandala (méditation et transe), et « au hasard » : un autre style à chaque nouveau mandala
+FAMILLES = ['lotus', 'etoile', 'entrelacs', 'soleil']
+STYLES = FAMILLES + ['hasard']
+STY_NOMS = {
+    'fr': {'titre': 'Style', 'aide': 'Chaque nouveau mandala est une variante neuve du style choisi.',
+           'lotus': 'Lotus', 'etoile': 'Étoile', 'entrelacs': 'Entrelacs', 'soleil': 'Soleil', 'hasard': 'Au hasard',
+           'dire': 'Nouveau mandala, style {f}.'},
+    'en': {'titre': 'Style', 'aide': 'Every new mandala is a fresh design in the style you pick.',
+           'lotus': 'Lotus', 'etoile': 'Star', 'entrelacs': 'Knotwork', 'soleil': 'Sun', 'hasard': 'Surprise me',
+           'dire': 'New mandala in {f} style.'},
+    'es': {'titre': 'Estilo', 'aide': 'Cada mandala nuevo es una variante distinta del estilo elegido.',
+           'lotus': 'Loto', 'etoile': 'Estrella', 'entrelacs': 'Entrelazado', 'soleil': 'Sol', 'hasard': 'Al azar',
+           'dire': 'Mandala nuevo, estilo {f}.'},
+}
+# le papier du dessin
+PAPIERS = ['creme', 'blanc', 'noir']
+PAP_NOMS = {
+    'fr': {'titre': 'Papier', 'creme': 'Crème', 'blanc': 'Blanc', 'noir': 'Noir'},
+    'en': {'titre': 'Paper', 'creme': 'Cream', 'blanc': 'White', 'noir': 'Black'},
+    'es': {'titre': 'Papel', 'creme': 'Crema', 'blanc': 'Blanco', 'noir': 'Negro'},
+}
+# les outils du dessin : chaque trait se répète en symétrie, à l'encre et au crayon de couleur
+OUTILS = ['encre', 'crayon', 'forme', 'ruban', 'petales', 'points']
+OUT_NOMS = {
+    'fr': {'titre': 'Outil', 'encre': 'Encre', 'crayon': 'Crayon', 'forme': 'Forme', 'ruban': 'Ruban', 'petales': 'Pétales', 'points': 'Points'},
+    'en': {'titre': 'Tool', 'encre': 'Ink', 'crayon': 'Pencil', 'forme': 'Shape', 'ruban': 'Ribbon', 'petales': 'Petals', 'points': 'Dots'},
+    'es': {'titre': 'Herramienta', 'encre': 'Tinta', 'crayon': 'Lápiz', 'forme': 'Forma', 'ruban': 'Cinta', 'petales': 'Pétalos', 'points': 'Puntos'},
+}
+OUT_AIDE = {
+    'fr': {'encre': 'Un trait d’encre qui s’affine aux deux bouts', 'crayon': 'Un trait de crayon de couleur',
+           'forme': 'Ta boucle, coloriée et cernée d’encre', 'ruban': 'Une bande coloriée et cernée d’encre',
+           'petales': 'Une guirlande de feuilles', 'points': 'Des points qui diminuent'},
+    'en': {'encre': 'An ink line that tapers at both ends', 'crayon': 'A colored pencil stroke',
+           'forme': 'Your loop, colored in and outlined in ink', 'ruban': 'A colored band outlined in ink',
+           'petales': 'A garland of leaves', 'points': 'Dots that get smaller'},
+    'es': {'encre': 'Un trazo de tinta que se afina en los extremos', 'crayon': 'Un trazo de lápiz de color',
+           'forme': 'Tu lazo, coloreado y perfilado en tinta', 'ruban': 'Una cinta coloreada y perfilada en tinta',
+           'petales': 'Una guirnalda de hojas', 'points': 'Puntos que se hacen pequeños'},
+}
+# la couleur du prochain trait (dessin) : toujours visible, choisie d'un toucher, gardée si on veut
+PC_TXT = {
+    'fr': {'titre': 'Prochaine couleur', 'garder': 'Garder cette couleur',
+           'aide': 'Touche une couleur pour ton prochain trait. Elle change après chaque trait, sauf si tu la gardes.',
+           'dire': 'Prochaine couleur : {c}.', 'garde': 'Couleur gardée : {c}.'},
+    'en': {'titre': 'Next color', 'garder': 'Keep this color',
+           'aide': 'Tap a color for your next stroke. It changes after each stroke unless you keep it.',
+           'dire': 'Next color: {c}.', 'garde': 'Color kept: {c}.'},
+    'es': {'titre': 'Siguiente color', 'garder': 'Mantener este color',
+           'aide': 'Toca un color para tu próximo trazo. Cambia tras cada trazo, salvo si lo mantienes.',
+           'dire': 'Siguiente color: {c}.', 'garde': 'Color fijado: {c}.'},
 }
 DUREES = [3, 5, 10]
 SONS = ['aucun', 'bols', 'monocorde', 'aum']
 SYMS = [6, 8, 12, 16]
 TRAITS = ['fin', 'moyen', 'large']
-VITESSES = [0.5, 0.75, 1, 1.5, 2, 3, 4]
-GRAINE = 7                                             # le mandala montré à la première visite : points en relief sur ardoise
-DEFAUT = {'mode': 'meditatif', 'pal': 'aurore', 'duree': 5, 'son': 'bols', 'sym': 8, 'trait': 'moyen', 'mat': 'points'}
+VITESSES = [0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 10]
+DEFAUT = {'mode': 'meditatif', 'pal': 'aurore', 'duree': 5, 'son': 'bols', 'sym': 8, 'trait': 'moyen', 'mat': 'petales',
+          'style': 'hasard', 'papier': 'creme'}
 # la sélection de la première visite : l'Arc-en-ciel sans safran ni violet, les deux teintes les plus proches de leurs
 # voisines à l'œil (écart CIEDE2000) ; 8 couleurs sur 10, la personne peut en ajouter tout de suite.
 # Le bouton « Arc-en-ciel » remplit toujours ses 10 couleurs.
@@ -112,14 +144,18 @@ SEANCES = {'meditatif': ['3emeoe05', 'appren04', 'tradi02'], 'transe': ['consci0
 
 # libellés ajoutés le 11-12 : chaque langue écrite pour elle-même
 VIT = {
-    'fr': {'titre': 'Vitesse du mouvement', 'lent': 'Lent', 'vite': 'Rapide', 'txt': ['×0,5', '×0,75', '×1', '×1,5', '×2', '×3', '×4'],
+    'fr': {'titre': 'Vitesse du mouvement', 'lent': 'Lent', 'vite': 'Rapide',
+           'txt': ['×0,5', '×0,75', '×1', '×1,5', '×2', '×3', '×4', '×6', '×8', '×10'],
            'dire': ['deux fois plus lent', 'un peu plus lent', 'vitesse normale', '1,5 fois plus vite', '2 fois plus vite',
-                    '3 fois plus vite', '4 fois plus vite']},
-    'en': {'titre': 'Motion speed', 'lent': 'Slow', 'vite': 'Fast', 'txt': ['×0.5', '×0.75', '×1', '×1.5', '×2', '×3', '×4'],
-           'dire': ['half speed', 'a little slower', 'normal speed', '1.5 times faster', 'twice as fast', '3 times faster', '4 times faster']},
-    'es': {'titre': 'Velocidad del movimiento', 'lent': 'Lento', 'vite': 'Rápido', 'txt': ['×0,5', '×0,75', '×1', '×1,5', '×2', '×3', '×4'],
+                    '3 fois plus vite', '4 fois plus vite', '6 fois plus vite', '8 fois plus vite', '10 fois plus vite']},
+    'en': {'titre': 'Motion speed', 'lent': 'Slow', 'vite': 'Fast',
+           'txt': ['×0.5', '×0.75', '×1', '×1.5', '×2', '×3', '×4', '×6', '×8', '×10'],
+           'dire': ['half speed', 'a little slower', 'normal speed', '1.5 times faster', 'twice as fast', '3 times faster', '4 times faster',
+                    '6 times faster', '8 times faster', '10 times faster']},
+    'es': {'titre': 'Velocidad del movimiento', 'lent': 'Lento', 'vite': 'Rápido',
+           'txt': ['×0,5', '×0,75', '×1', '×1,5', '×2', '×3', '×4', '×6', '×8', '×10'],
            'dire': ['a mitad de velocidad', 'un poco más lento', 'velocidad normal', '1,5 veces más rápido', 'el doble de rápido',
-                    '3 veces más rápido', '4 veces más rápido']},
+                    '3 veces más rápido', '4 veces más rápido', '6 veces más rápido', '8 veces más rápido', '10 veces más rápido']},
 }
 IMG = '/assets/outils/mandala/'
 # images de l'app : (fichier, taille, {langue: (texte alternatif, titre)})
@@ -195,20 +231,21 @@ CSS = """
 .md-sons label img:not(.md-ic){border-radius:50%;object-fit:cover}
 .md-modes input:checked+label img,.md-sons input:checked+label img.md-ic{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(243,217,164,.45))}
 .md-prudence{margin:9px 0 0;font-size:13px;line-height:1.45;color:var(--dim)}
-.md-pals label,.md-mats label{padding-left:7px}
-.md-mt{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-.md-mats input:checked+label .md-mt{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(var(--md-h),.6))}
+.md-pals label,.md-styles label,.md-paps label,.md-outs label{padding-left:7px}
+.md-st,.md-pp,.md-ou{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.md-styles input:checked+label svg,.md-paps input:checked+label svg,.md-outs input:checked+label svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(var(--md-h),.6))}
+.md-styles+.md-cn{margin:9px 0 0}
 .md-pt{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .md-pals input:checked+label .md-pt{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(var(--md-h),.6))}
 .md-cpt{display:inline-block;margin-left:6px;padding:3px 8px;border:1px solid rgba(var(--md-h),.45);border-radius:99px;background:rgba(var(--md-h),.1);
  font:600 12px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#fff7e8;font-variant-numeric:tabular-nums;vertical-align:1px}
 .md-cn{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--dim)}
-.md-nu{display:flex;flex-wrap:wrap;gap:6px;max-width:400px}
-.md-co{position:relative;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+.md-nu{display:flex;flex-wrap:wrap;gap:5px;max-width:450px}
+.md-co{position:relative;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
  transition:transform .15s,opacity .15s,filter .15s}
-.md-co::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 5px rgba(0,0,0,.35)}
-.md-co canvas{position:absolute;inset:0;width:100%;height:100%}
-.md-co[aria-pressed=false]{transform:scale(.84);opacity:.72}
+.md-co::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 5px rgba(0,0,0,.35)}
+.md-co canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform .15s}
+.md-co[aria-pressed=false]{opacity:.72}.md-co[aria-pressed=false] canvas,.md-co[aria-pressed=false]::before{transform:scale(.84)}
 .md-co[aria-pressed=true]::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(var(--md-h),.95);box-shadow:0 0 7px rgba(var(--md-h),.55)}
 .md-co[aria-disabled=true]{opacity:.3;filter:grayscale(.85);cursor:not-allowed}
 .md-co:hover:not([aria-disabled=true]){transform:scale(1.06);opacity:1}
@@ -223,6 +260,27 @@ CSS = """
 .md-tr{display:inline-block;width:var(--s);height:var(--s);border-radius:50%;flex:none;
  background:radial-gradient(circle at 34% 30%,#fffdf6 0,#f4e8cc 28%,#cfae6c 70%,#7c5a26 100%);box-shadow:0 1px 2px rgba(0,0,0,.65),0 0 5px rgba(243,217,164,.35)}
 .md-sons label{padding-left:6px}
+.md-pc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px;width:min(100%,480px);padding:12px 14px;
+ border:1px solid rgba(var(--md-h),.3);border-radius:18px;background:rgba(255,255,255,.03)}
+.md-pcg{grid-row:span 2;width:64px;height:64px;display:block;border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.55)}
+.md-pc-t{display:flex;flex-direction:column;gap:3px;margin:0;min-width:0}
+.md-pc-t .ot-k{margin:0}
+.md-pcn{font:600 18px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;color:#fff7e8}
+.md-pclock{justify-self:start}
+.md-pclock .q{display:none}.md-pclock[aria-pressed=true] .o{display:none}.md-pclock[aria-pressed=true] .q{display:block}
+.md-pclock[aria-pressed=true]{border-color:var(--gold);background:rgba(212,175,106,.15);color:#fff7e8}
+.md-pc-a{grid-column:1/-1;margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--dim)}
+.md-pcl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.md-pk{position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.md-pk canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform .15s}
+.md-pk[aria-checked=false] canvas{transform:scale(.86)}
+.md-pk[aria-checked=false]:hover canvas{transform:scale(.96)}
+.md-pk[aria-checked=true]::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2.5px solid #F3D9A4;box-shadow:0 0 9px rgba(243,217,164,.55)}
+.md .md-pk:focus-visible{outline:2px solid #F3D9A4;outline-offset:6px}
+.md-pulse .md-pcg{animation:md-pulse .5s ease-out}
+@keyframes md-pulse{0%{transform:scale(.8)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+.md[data-pap=clair] .md-aide{color:rgba(56,34,24,.88);text-shadow:0 1px 8px rgba(255,248,234,.95)}
+.md .ot-range{height:44px}
 .md-vol{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13.5px;color:var(--muted)}
 .md-vol .ot-range{flex:1;max-width:220px}
 .md-vol[hidden]{display:none}
@@ -233,11 +291,21 @@ CSS = """
 .md-fin .ot-med{grid-template-columns:1fr;text-align:left;margin:0 0 4px}
 .md-fin .ot-r-t,.md-fin .ot-r-app{text-align:left}
 .md[data-etat=fin] .md-r{display:none}
-.md.md-fs{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));
- background:radial-gradient(70% 60% at 50% 45%,rgba(var(--md-h),.12),rgba(6,6,16,0) 70%),#07060f;overflow:hidden}
+.md.md-fs{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));
+ background:radial-gradient(70% 60% at 50% 45%,rgba(var(--md-h),.12),rgba(6,6,16,0) 70%),#07060f;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 .md.md-fs .md-r,.md.md-fs .md-fin{display:none!important}
 .md.md-fs .md-g{gap:12px;width:100%}
-.md.md-fs .md-scene{width:min(96vw,calc(100vh - 176px),calc(100dvh - 176px))}
+.md.md-fs>.md-g{margin:auto 0}
+.md.md-fs .md-scene{width:min(96vw,calc(100vh - var(--md-reste,176px)));width:min(96vw,calc(100dvh - var(--md-reste,176px)))}
+.md.md-fs[data-mode=dessin] .md-scene{width:min(96vw,max(200px,calc(100vh - var(--md-reste,300px))));width:min(96vw,max(200px,calc(100dvh - var(--md-reste,300px))))}
+.md.md-fs[data-mode=dessin][data-etat=repos] .md-info{display:none}
+.md.md-fs .md-pc{grid-template-columns:44px auto auto;grid-template-areas:'g t l' 's s s';justify-content:center;width:auto;max-width:100%;padding:6px 12px 8px;gap:6px 10px}
+.md.md-fs .md-pcg{grid-area:g;width:44px;height:44px}
+.md.md-fs .md-pc-t{grid-area:t}
+.md.md-fs .md-pclock{grid-area:l;justify-self:end}
+.md.md-fs .md-pc-a{display:none}
+.md.md-fs .md-pcl{grid-area:s;justify-content:center}
+@media(max-width:600px){.md.md-fs .md-pclock,.md.md-fs[data-mode=dessin] .md-enr{width:44px;min-height:44px;padding:0;gap:0;justify-content:center;font-size:0}}
 .md.md-fs .md-pe{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;bottom:auto}
 .md.md-fs.md-calme .md-cmd,.md.md-fs.md-calme .md-act,.md.md-fs.md-calme .md-info,.md.md-fs.md-calme .md-pe{opacity:0;pointer-events:none}
 .md.md-fs.md-calme{cursor:none}
@@ -248,7 +316,7 @@ html.md-fs-on .ot-card.ot-mandala{z-index:150}
 @media(min-width:821px){.md-g{position:sticky;top:76px}.md.md-fs .md-g{position:static}}
 @media(max-width:820px){.md{grid-template-columns:1fr;gap:22px}.md-scene{width:min(92vw,430px)}.md-fin{grid-column:1;grid-row:auto}}
 @media(max-width:380px){.md-mini{padding:0 12px 0 8px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.md.md-fs .md-cmd,.md.md-fs .md-act,.md.md-fs .md-info,.md.md-fs .md-pe{transition:none}.md-vit{display:none}}
+@media(prefers-reduced-motion:reduce){.md.md-fs .md-cmd,.md.md-fs .md-act,.md.md-fs .md-info,.md.md-fs .md-pe{transition:none}.md-vit{display:none}.md-pulse .md-pcg{animation:none}.md-pk canvas,.md-co canvas{transition:none}}
 """
 
 # icônes dessinées (plein écran, annuler) : or en dégradé, cerné d'encre, un reflet
@@ -265,6 +333,8 @@ def _riche(d, gid, cls='', reflet=''):
 
 
 PE = (_riche(_COINS_O, 'md-or-pe1', 'o', 'M4.2 8.6V4.2h4.4M15.4 4.2h4.4v4.4') + _riche(_COINS_Q, 'md-or-pe2', 'q', 'M8.4 4v4.3H4M15.6 4v4.3H20'))
+CADENAS = (_riche('M7.6 10.6V7.2a4.4 4.4 0 0 1 8.5-1.6l-1.9.8A2.4 2.4 0 0 0 9.6 7.2v3.4zM5.4 10.6h13.2v10H5.4z', 'md-or-lk1', 'o', 'M6.6 12v7.4')
+           + _riche('M7.6 10.6V7.6a4.4 4.4 0 0 1 8.8 0v3h-2v-3a2.4 2.4 0 0 0-4.8 0v3zM5.4 10.6h13.2v10H5.4z', 'md-or-lk2', 'q', 'M6.6 12v7.4'))
 ANNULER = _riche('M9.5 4.5 3.5 10l6 5.5V12h4.1c2.3 0 4 1.5 4 3.5s-1.7 3.5-4 3.5H11v3h2.6c4.1 0 7.2-2.8 7.2-6.5S17.7 9 13.6 9H9.5z',
                  'md-or-an', reflet='M5 10l3.6-3.3M10.6 10h3')
 
@@ -289,49 +359,104 @@ def pastille(k):
             f'<circle cx="11.2" cy="11.2" r=".8" fill="#fffbe9" opacity=".85"/></svg>')
 
 
-# les petites images des matières (SVG peints : dégradés, reflets), 22 px
-_MT = 'class="md-mt" viewBox="0 0 24 24" aria-hidden="true" focusable="false"'
-MAT_ICONES = {
-    'points': (f'<svg {_MT}><defs>'
-               + ''.join(f'<radialGradient id="md-mt-p{i}" cx=".38" cy=".36" r=".7"><stop offset="0" stop-color="{a}"/><stop offset=".6" stop-color="{b}"/>'
-                         f'<stop offset="1" stop-color="{c}"/></radialGradient>'
-                         for i, (a, b, c) in enumerate([('#ffb3a6', '#e0363c', '#8a1420'), ('#ffe08a', '#f2a51e', '#9a5a08'), ('#9ef0e6', '#1fb0b4', '#0b5c66')]))
-               + '</defs><circle cx="6" cy="16.6" r="4.3" fill="url(#md-mt-p0)"/><circle cx="13" cy="11.2" r="3.6" fill="url(#md-mt-p1)"/>'
-               '<circle cx="18.8" cy="6.4" r="2.9" fill="url(#md-mt-p2)"/><circle cx="4.7" cy="15.2" r="1.2" fill="#fff" opacity=".85"/>'
-               '<circle cx="12" cy="10.1" r="1" fill="#fff" opacity=".85"/><circle cx="18" cy="5.5" r=".8" fill="#fff" opacity=".85"/></svg>'),
-    'perles': (f'<svg {_MT}><defs><radialGradient id="md-mt-n" cx=".36" cy=".34" r=".72"><stop offset="0" stop-color="#ffffff"/>'
-               '<stop offset=".45" stop-color="#f3ead8"/><stop offset=".85" stop-color="#cdbfa8"/><stop offset="1" stop-color="#a8977e"/></radialGradient>'
-               '<linearGradient id="md-mt-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe8c8" stop-opacity=".45"/>'
-               '<stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffb0c8" stop-opacity=".5"/></linearGradient>'
-               '<radialGradient id="md-mt-o" cx=".36" cy=".34" r=".72"><stop offset="0" stop-color="#fff4cf"/><stop offset=".5" stop-color="#dcae55"/>'
-               '<stop offset="1" stop-color="#7c5218"/></radialGradient></defs>'
-               '<circle cx="10" cy="12" r="7" fill="url(#md-mt-n)"/><circle cx="10" cy="12" r="7" fill="url(#md-mt-i)"/>'
-               '<circle cx="7.6" cy="9.4" r="1.7" fill="#fff" opacity=".95"/><circle cx="19.2" cy="16.4" r="3.4" fill="url(#md-mt-o)"/>'
-               '<circle cx="18.2" cy="15.3" r=".9" fill="#fffbe8"/></svg>'),
-    'pierres': (f'<svg {_MT}><defs><radialGradient id="md-mt-t" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="#b8f2e6"/>'
-                '<stop offset=".5" stop-color="#33b2a8"/><stop offset="1" stop-color="#0c5c5c"/></radialGradient>'
-                '<linearGradient id="md-mt-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".5" stop-color="#d4a24a"/>'
-                '<stop offset="1" stop-color="#6e4612"/></linearGradient></defs>'
-                '<ellipse cx="12" cy="12" rx="10" ry="7.6" fill="url(#md-mt-b)"/><ellipse cx="12" cy="12" rx="8.2" ry="5.9" fill="url(#md-mt-t)"/>'
-                '<path d="M5.6 13.4c1.6-.4 2.2.9 3.8.4s1.4-2.3 3.2-2.2 2 1.6 3.4 1.2M9.4 8.6c.6 1 .2 1.9 1 2.6" fill="none" stroke="#3b2a1a" stroke-width=".55" opacity=".7"/>'
-                '<ellipse cx="8.8" cy="9.6" rx="2.2" ry="1.3" fill="#fff" opacity=".8"/></svg>'),
-    'poudre': (f'<svg {_MT}><defs><radialGradient id="md-mt-h" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#f08a3c"/>'
-               '<stop offset="1" stop-color="#c2352c"/></radialGradient></defs>'
-               '<path d="M2 19.5c2.4-5.6 6.2-9.4 10-9.4s7.6 3.8 10 9.4c-6.6 1.4-13.4 1.4-20 0z" fill="url(#md-mt-h)"/>'
-               + ''.join(f'<circle cx="{x}" cy="{y}" r=".75" fill="{c}"/>' for x, y, c in [
-                   (5, 18, '#ffd84a'), (7.5, 16, '#ffe9a0'), (9, 18.6, '#ff6a4a'), (11, 14.5, '#ffd84a'), (12.6, 17.2, '#fff3cc'),
-                   (14.4, 15.4, '#ffb03a'), (16, 18.4, '#ffd84a'), (18.2, 17, '#fff3cc'), (13.2, 12.4, '#ffe9a0'), (10.2, 12.8, '#ff8a4a'),
-                   (3.2, 21.2, '#e8563a'), (20.6, 21, '#e8563a'), (21.8, 19.6, '#f08a3c'), (1.6, 20.4, '#f08a3c'), (8, 21.2, '#c2352c')])
-               + '</svg>'),
-    'or': (f'<svg {_MT}><defs><linearGradient id="md-mt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c8"/>'
-           '<stop offset=".45" stop-color="#e2b25c"/><stop offset="1" stop-color="#8a5a18"/></linearGradient></defs>'
-           '<path d="M2.5 15.5c3.2-6.4 6.4-6.4 9.5 0s6.3 6.4 9.5 0" fill="none" stroke="#3a2406" stroke-width="4.4" stroke-linecap="round" opacity=".6"/>'
-           '<path d="M2.5 15.5c3.2-6.4 6.4-6.4 9.5 0s6.3 6.4 9.5 0" fill="none" stroke="url(#md-mt-g)" stroke-width="3.2" stroke-linecap="round"/>'
-           '<path d="M2.5 15.5c3.2-6.4 6.4-6.4 9.5 0s6.3 6.4 9.5 0" fill="none" stroke="#fffbe8" stroke-width="1" stroke-linecap="round" stroke-dasharray="1.4 2.2" opacity=".9"/></svg>'),
-    'pinceau': (f'<svg {_MT}><defs><linearGradient id="md-mt-r" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7a2bb0"/>'
-                '<stop offset=".5" stop-color="#e0367a"/><stop offset="1" stop-color="#f6a23a"/></linearGradient></defs>'
-                '<path d="M2.6 20.2C6 13.4 11.4 8.6 21.2 3.4c-6.4 6.8-11.6 12.6-17 17.6-.6.5-1.9-.1-1.6-.8z" fill="url(#md-mt-r)" stroke="#2a1236" stroke-width=".5"/>'
-                '<path d="M5 17.6c3.4-4.2 7.2-7.6 12.6-11.4M6.8 18c3-3.4 6.4-6.6 11-9.8" fill="none" stroke="#fff" stroke-width=".55" opacity=".45"/></svg>'),
+# les petites images des styles, des papiers et des outils : encre et couleurs franches sur un rond de papier crème, 22 px
+_EN = '#3a2418'                                        # l'encre
+_DISQUE = f'<circle cx="12" cy="12" r="11.2" fill="#f1e2c4" stroke="{_EN}" stroke-width=".8"/>'
+
+
+def _svg(cls, corps, defs=''):
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            + (f'<defs>{defs}</defs>' if defs else '') + _DISQUE + corps + '</svg>')
+
+
+def _anneaux():
+    """Trois anneaux entrelacés : chacun passe sur un autre et sous le troisième (anneaux borroméens)."""
+    import math
+    R, d0, f = 4.4, 3.3, lambda v: f'{v:.2f}'.rstrip('0').rstrip('.')
+    cs = [(12 + d0 * math.cos(math.radians(a)), 12 + d0 * math.sin(math.radians(a))) for a in (-90, 30, 150)]
+    cols = ['#e0563c', '#2a5ecc', '#2e9a5c']
+    bande = lambda d, c: (f'<path d="{d}" fill="none" stroke="{_EN}" stroke-width="3.2"/>'
+                          f'<path d="{d}" fill="none" stroke="{c}" stroke-width="1.9"/>')
+    rond = lambda q: f'M{f(q[0] - R)} {f(q[1])}a{R} {R} 0 1 0 {f(2 * R)} 0a{R} {R} 0 1 0 {f(-2 * R)} 0'
+    out = bande(rond(cs[2]), cols[2]) + bande(rond(cs[1]), cols[1]) + bande(rond(cs[0]), cols[0])
+    (ax, ay), (cx, cy) = cs[0], cs[2]                  # le troisième repasse sur le premier, à leurs deux croisements
+    dx, dy = cx - ax, cy - ay
+    d = math.hypot(dx, dy)
+    h = math.sqrt(R * R - d * d / 4)
+    mx, my = (ax + cx) / 2, (ay + cy) / 2
+    for s in (1, -1):
+        px, py = mx - s * h * dy / d, my + s * h * dx / d
+        a = math.atan2(py - cy, px - cx)
+        p0 = (cx + R * math.cos(a - 0.42), cy + R * math.sin(a - 0.42))
+        p1 = (cx + R * math.cos(a + 0.42), cy + R * math.sin(a + 0.42))
+        out += bande(f'M{f(p0[0])} {f(p0[1])}A{R} {R} 0 0 1 {f(p1[0])} {f(p1[1])}', cols[2])
+    return out
+
+
+def _spirale():
+    import math
+    pts = []
+    for i in range(43):
+        th = i / 42 * 3.2 * math.pi
+        r = 0.25 + 0.3 * th
+        pts.append(f'{12 + r * math.cos(th):.2f} {12 + r * math.sin(th):.2f}')
+    return 'M' + 'L'.join(pts)
+
+
+STY_ICONES = {
+    'lotus': _svg('md-st',
+                  ''.join(f'<use href="#md-st-lc" transform="rotate({22.5 + i * 45} 12 12)" fill="#2a5ecc" stroke="{_EN}" stroke-width=".6"/>' for i in range(8))
+                  + ''.join(f'<use href="#md-st-lp" transform="rotate({i * 45} 12 12)" fill="{("#e0563c", "#f2a52a")[i % 2]}" stroke="{_EN}" stroke-width=".65"/>' for i in range(8))
+                  + f'<circle cx="12" cy="12" r="2.3" fill="#22a8a4" stroke="{_EN}" stroke-width=".65"/><circle cx="11.3" cy="11.3" r=".7" fill="#fffaf0" opacity=".85"/>',
+                  '<path id="md-st-lp" d="M12 11.4C10.3 9.6 10.1 6.5 12 3.4c1.9 3.1 1.7 6.2 0 8z"/>'
+                  '<path id="md-st-lc" d="M12 11.4C10.9 10 10.8 8.2 12 6.2c1.2 2 1.1 3.8 0 5.2z"/>'),
+    'etoile': _svg('md-st',
+                   f'<circle cx="12" cy="12" r="7.6" fill="none" stroke="{_EN}" stroke-width=".5"/>'
+                   + ''.join(f'<g transform="rotate({45 + i * 90} 12 12)"><use href="#md-st-sl" fill="#d0811a"/><use href="#md-st-sr" fill="#f6c457"/></g>' for i in range(4))
+                   + ''.join(f'<g transform="rotate({i * 90} 12 12)"><use href="#md-st-el" fill="#1f4fae"/><use href="#md-st-er" fill="#6d9be6"/></g>' for i in range(4))
+                   + f'<circle cx="12" cy="12" r="1.5" fill="#e0563c" stroke="{_EN}" stroke-width=".55"/>',
+                   f'<path id="md-st-el" d="M12 12 10.3 10.3 12 2.4z" stroke="{_EN}" stroke-width=".55" stroke-linejoin="round"/>'
+                   f'<path id="md-st-er" d="M12 12 13.7 10.3 12 2.4z" stroke="{_EN}" stroke-width=".55" stroke-linejoin="round"/>'
+                   f'<path id="md-st-sl" d="M12 12 10.6 10.6 12 5.2z" stroke="{_EN}" stroke-width=".55" stroke-linejoin="round"/>'
+                   f'<path id="md-st-sr" d="M12 12 13.4 10.6 12 5.2z" stroke="{_EN}" stroke-width=".55" stroke-linejoin="round"/>'),
+    'entrelacs': _svg('md-st', _anneaux()),
+    'soleil': _svg('md-st',
+                   ''.join(f'<use href="#md-st-rs" transform="rotate({22.5 + i * 45} 12 12)"/>' for i in range(8))
+                   + ''.join(f'<use href="#md-st-rl" transform="rotate({i * 45} 12 12)"/>' for i in range(8))
+                   + f'<circle cx="12" cy="12" r="4.7" fill="#f6b52a" stroke="{_EN}" stroke-width=".7"/>'
+                   + f'<path d="{_spirale()}" fill="none" stroke="{_EN}" stroke-width=".6" stroke-linecap="round"/>',
+                   f'<path id="md-st-rl" d="M10.6 7.2 12 1.3l1.4 5.9z" fill="#e0563c" stroke="{_EN}" stroke-width=".55" stroke-linejoin="round"/>'
+                   f'<path id="md-st-rs" d="M10.9 7.3 12 3.6l1.1 3.7z" fill="#f2a52a" stroke="{_EN}" stroke-width=".55" stroke-linejoin="round"/>'),
+    'hasard': _svg('md-st',
+                   f'<g transform="rotate(-14 12 12)"><rect x="6.1" y="6.1" width="11.8" height="11.8" rx="2.4" fill="#fffaf0" stroke="{_EN}" stroke-width=".85"/>'
+                   + ''.join(f'<circle cx="{x}" cy="{y}" r="1.3" fill="{c}" stroke="{_EN}" stroke-width=".4"/>' for x, y, c in [
+                       (8.9, 8.9, '#e0563c'), (15.1, 8.9, '#2a5ecc'), (12, 12, '#f2a52a'), (8.9, 15.1, '#2e9a5c'), (15.1, 15.1, '#d23c8c')])
+                   + '</g>'),
+}
+
+
+def _feuille(fond, bord, hach):
+    return (f'<svg class="md-pp" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            f'<path d="M5.5 3h9.2L19 7.3V21H5.5z" fill="{fond}" stroke="{bord}" stroke-width=".9" stroke-linejoin="round"/>'
+            f'<path d="M14.7 3v4.3H19" fill="none" stroke="{bord}" stroke-width=".9" stroke-linejoin="round"/>'
+            f'<path d="M8.2 17.6l3.1-5.5M10.3 18.2l3.3-5.9M12.6 18.3l3-5.3" stroke="{hach}" stroke-width="1.5" stroke-linecap="round"/></svg>')
+
+
+PAP_ICONES = {'creme': _feuille('#efdcb6', _EN, '#e0563c'), 'blanc': _feuille('#fbf8f1', _EN, '#2a5ecc'), 'noir': _feuille('#1c1a20', '#efe8d8', '#f2a52a')}
+_FEUILLE = 'M0 0c1.1-1.5 3.3-1.7 4.8 0-1.5 1.7-3.7 1.5-4.8 0z'
+OUT_ICONES = {
+    'encre': _svg('md-ou', '<path d="M5.2 16.6c2.7-.3 4.6-2.6 6.4-5.3 1.8-2.6 3.8-4.6 7.4-5-2.9 1.4-4.5 3.4-6.1 5.9-1.7 2.6-3.9 4.4-7.7 4.4z" fill="#241510"/>'),
+    'crayon': _svg('md-ou', '<path d="M6.6 16.8 10 9.8M9.1 17.6l3.5-7.2M11.7 18.1l3.5-7.2M14.4 18.1l3-6.1" stroke="#ee7a26" stroke-width="1.7" stroke-linecap="round"/>'
+                            '<path d="M7.9 17.4l3.1-6.4M10.5 17.9l3.2-6.6M13.1 18.2l3-6.1" stroke="#f6b05a" stroke-width=".8" stroke-linecap="round" opacity=".85"/>'),
+    'forme': _svg('md-ou', f'<path d="M7.2 9.2c1.6-3.2 6.4-4.2 9.3-1.9 2.8 2.2 2.5 6.7-.5 8.7-3 2-7.4 1.5-9-1.3-.9-1.6-.7-3.7.2-5.5z" fill="#22a8a4" stroke="{_EN}" stroke-width=".9"/>'
+                           '<ellipse cx="11" cy="9.4" rx="2.3" ry="1.2" fill="#fffaf0" opacity=".5"/>'),
+    'ruban': _svg('md-ou', f'<path d="M3.9 13.6c2.6-3.5 5.2-3.5 7.8 0s5.2 3.5 7.8 0l.9 2.4c-2.9 3.6-5.8 3.6-8.7 0s-5-3.4-7.4-.2z" fill="#d23c8c" stroke="{_EN}" stroke-width=".8" stroke-linejoin="round"/>'
+                           f'<path d="M4.5 14.8c2.5-3.2 4.9-3.1 7.4.1s4.9 3.3 7.8.1" fill="none" stroke="{_EN}" stroke-width=".45" opacity=".6"/>'),
+    'petales': _svg('md-ou', f'<path d="M6.2 18.2C9 15.6 12.4 11.4 17.8 6.6" fill="none" stroke="{_EN}" stroke-width=".8" stroke-linecap="round"/>'
+                             + ''.join(f'<path d="{_FEUILLE}" transform="translate({x} {y}) rotate({a})" fill="{c}" stroke="{_EN}" stroke-width=".55"/>' for x, y, a, c in [
+                                 (9.1, 15.4, -100, '#2e9a5c'), (11.3, 13.1, 8, '#8cc850'), (13.6, 10.8, -100, '#2e9a5c'), (15.8, 8.5, 8, '#8cc850'), (17.6, 6.8, -45, '#2e9a5c')])),
+    'points': _svg('md-ou', ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="{_EN}" stroke-width=".7"/><circle cx="{x - r * .35:.2f}" cy="{y - r * .35:.2f}" r="{r * .3:.2f}" fill="#fffaf0" opacity=".85"/>'
+                                    for x, y, r, c in [(7.4, 15.8, 2.9, '#e0402e'), (12.4, 11.7, 2.3, '#f2a52a'), (16.6, 8.2, 1.7, '#2a5ecc')])),
 }
 
 
@@ -347,12 +472,14 @@ def widget(c):
     o, E = c.o, c.E
     d0 = DEFAUT
     vt = VIT[c.lang]
-    radios = lambda nom, vals, sel, txt, extra=lambda v: '': ''.join(
+    radios = lambda nom, vals, sel, txt, extra=lambda v: '', titre=lambda v: '': ''.join(
         f'<input type="radio" name="md-{nom}" id="md-{nom}-{v}" value="{v}"' + (' checked' if v == sel else '') + extra(v)
-        + f'><label for="md-{nom}-{v}">{txt(v)}</label>' for v in vals)
+        + f'><label for="md-{nom}-{v}"' + (f' title="{E(titre(v))}"' if titre(v) else '') + f'>{txt(v)}</label>' for v in vals)
     modes = radios('mode', MODES, d0['mode'], lambda v: _img(c, v) + E(o['modes'][v]))
     pals = radios('pal', list(PALETTES), d0['pal'], lambda v: pastille(v) + E(PAL_NOMS[c.lang][v]))
-    mn = MAT_NOMS[c.lang]
+    sn, pn, on, oa, pc = STY_NOMS[c.lang], PAP_NOMS[c.lang], OUT_NOMS[c.lang], OUT_AIDE[c.lang], PC_TXT[c.lang]
+    styles = radios('style', STYLES, d0['style'], lambda v: STY_ICONES[v] + E(sn[v]))
+    papiers = radios('papier', PAPIERS, d0['papier'], lambda v: PAP_ICONES[v] + E(pn[v]))
     ct = COUL_TXT[c.lang]
     choix0 = DEFAUT_COUL
     hx = lambda q: '#%02x%02x%02x' % tuple(q)
@@ -365,7 +492,7 @@ def widget(c):
              f'<p class="md-cn" id="md-cn">{E(ct["aide"])}</p>'
              f'<div class="md-nu" role="toolbar" aria-labelledby="md-cl" aria-describedby="md-cn">{nu}</div>'
              '<span class="ot-sr md-cdire" aria-live="polite"></span></fieldset>')
-    mats = radios('mat', MATIERES, d0['mat'], lambda v: MAT_ICONES[v] + E(mn[v]))
+    outils = radios('mat', OUTILS, d0['mat'], lambda v: OUT_ICONES[v] + E(on[v]), titre=lambda v: oa[v])
     syms = radios('sym', SYMS, d0['sym'], lambda v: str(v), lambda v: f' aria-label="{E(o["branches"].replace("{n}", str(v)))}"')
     traits = radios('trait', TRAITS, d0['trait'], lambda v: f'<i class="md-tr" aria-hidden="true" style="--s:{ {"fin": 5, "moyen": 8, "large": 12}[v] }px"></i>' + E(o['traits'][v]))
     durees = radios('duree', DUREES, d0['duree'], lambda v: f'{v} {E(o["min"])}')
@@ -396,14 +523,23 @@ def widget(c):
         + mini('md-enr', 'enr', o['enregistrer'])
         + mini('md-part md-c', 'part', o['partager_m']) +
         '</div>'
+        f'<div class="md-pc md-d" role="group" aria-labelledby="md-pc-k"><canvas class="md-pcg" width="128" height="128" aria-hidden="true"></canvas>'
+        f'<p class="md-pc-t"><span class="ot-k" id="md-pc-k">{E(pc["titre"])}</span><strong class="md-pcn"></strong></p>'
+        f'<button type="button" class="md-mini md-pclock" aria-pressed="false">{CADENAS}{E(pc["garder"])}</button>'
+        f'<p class="md-pc-a" id="md-pc-a">{E(pc["aide"])}</p>'
+        '<div class="md-pcl" role="radiogroup" aria-labelledby="md-pc-k" aria-describedby="md-pc-a"></div>'
+        '<span class="ot-sr md-pdire" aria-live="polite" aria-atomic="true"></span></div>'
         '<span class="ot-sr md-dire" role="status" aria-live="polite" aria-atomic="true"></span></div>'
         '<div class="md-r">'
         f'<fieldset><legend class="ot-k">{E(o["mode"])}</legend><div class="ot-seg md-modes" role="radiogroup">{modes}</div>'
         f'<p class="md-prudence">{E(o["prudence"])}</p></fieldset>'
+        f'<fieldset class="md-c"><legend class="ot-k">{E(sn["titre"])}</legend><div class="ot-seg md-styles" role="radiogroup">{styles}</div>'
+        f'<p class="md-cn">{E(sn["aide"])}</p></fieldset>'
         f'<fieldset><legend class="ot-k">{E(ct["palettes"])}</legend><div class="ot-seg md-pals" role="radiogroup">{pals}</div></fieldset>'
         + couls + vit +
         '<div class="md-dessin md-d">'
-        f'<fieldset><legend class="ot-k">{E(mn["titre"])}</legend><div class="ot-seg md-mats" role="radiogroup">{mats}</div></fieldset>'
+        f'<fieldset><legend class="ot-k">{E(on["titre"])}</legend><div class="ot-seg md-outs" role="radiogroup">{outils}</div></fieldset>'
+        f'<fieldset><legend class="ot-k">{E(pn["titre"])}</legend><div class="ot-seg md-paps" role="radiogroup">{papiers}</div></fieldset>'
         f'<fieldset><legend class="ot-k">{E(o["symetrie"])}</legend><div class="ot-seg" role="radiogroup">{syms}</div></fieldset>'
         f'<fieldset><legend class="ot-k">{E(o["trait"])}</legend><div class="ot-seg" role="radiogroup">{traits}</div>'
         f'<div class="ot-seg" style="margin-top:8px"><input type="checkbox" id="md-miroir" checked><label for="md-miroir">{E(o["miroir"])}</label></div></fieldset>'
@@ -424,12 +560,15 @@ def donnees(c):
     pals = {k: {'fond': v['fond'], 'encre': v['encre'], 'halo': v['halo'], 'coul': v['coul']} for k, v in PALETTES.items()}
     ct = COUL_TXT[c.lang]
     vt = VIT[c.lang]
+    sn, pc = STY_NOMS[c.lang], PC_TXT[c.lang]
     return {'mandala': {'modes': MODES, 'palettes': pals, 'durees': DUREES, 'sons': SONS, 'syms': SYMS, 'traits': TRAITS,
-                        'graine': GRAINE, 'defaut': DEFAUT, 'vitesses': VITESSES, 'matieres': MATIERES, 'max_couleurs': MAX_COUL, 'coul_defaut': DEFAUT_COUL,
+                        'defaut': DEFAUT, 'vitesses': VITESSES, 'familles': FAMILLES, 'outils': OUTILS, 'papiers': PAPIERS,
+                        'max_couleurs': MAX_COUL, 'coul_defaut': DEFAUT_COUL,
                         'nuancier': [{'k': k, 'c': rgb, 'n': nm[c.lang]} for k, rgb, nm in NUANCIER],
                         'vit_txt': vt['txt'], 'vit_dire': vt['dire']},
             't': dict({k: o[k] for k in ('commencer', 'reprendre', 'pauser', 'en_pause', 'reste', 'plein', 'quitter', 'fin_tn',
                                           'stats_min', 'stats_mode', 'stats_ici', 'image_ok', 'efface_ok', 'rien', 'aria_m', 'aria_d',
                                           'partage_m', 'dire_debut', 'dire_fin', 'dire_pause')},
                       modes=o['modes'], palettes=PAL_NOMS[c.lang], consignes=o['consignes'],
-                      coul_1=ct['un'], coul_n=ct['n'], coul_max=ct['max'], coul_min=ct['min'])}
+                      coul_1=ct['un'], coul_n=ct['n'], coul_max=ct['max'], coul_min=ct['min'],
+                      styles={f: sn[f] for f in STYLES}, dire_style=sn['dire'], pc_dire=pc['dire'], pc_garde=pc['garde'])}
