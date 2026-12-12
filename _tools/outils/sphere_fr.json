@@ -142,7 +142,17 @@
   "fin_app": "Dans l’app MeditaDream, le minuteur a un « gong alterné » : un gong pour inspirer, un autre pour expirer. Tu respires les yeux fermés, avec {meds} méditations guidées à côté. Gratuite, sans publicité ni compte.",
   "dire_debut": "La séance commence. Vide d’abord tes poumons.",
   "dire_fin": "La séance est terminée.",
-  "dire_pause": "Séance en pause."
+  "dire_pause": "Séance en pause.",
+  "yeux": "Yeux fermés",
+  "yeux_l": "L’écran passe au noir. Une note douce marque chaque temps du souffle.",
+  "ambiance": "Ambiance",
+  "ambiances": {"aucune": "Aucune", "pluie": "Pluie", "riviere": "Rivière", "feu": "Feu", "bols": "Bols"},
+  "stats_suite": "{n} jours d’affilée",
+  "rappel": "Me le rappeler chaque jour",
+  "rappel_titre": "Inspirer, expirer : {m} min",
+  "rappel_desc": "Ton moment pour respirer t’attend sur MeditaDream.",
+  "rappel_fichier": "rappel-respiration",
+  "rappel_ok": "Rappel chaque jour à {h}, l’heure où tu as commencé. Ouvre le fichier pour l’ajouter à ton agenda."
  },
  "sections": [
   {

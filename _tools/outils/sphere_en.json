@@ -48,7 +48,17 @@
                    "4minut04": "When everything moves too fast, find your breath again.", "corps01": "Feel the breath far beyond the lungs.",
                    "corpsc03": "Let go of all effort and let sleep come.", "reves02": "Drift toward sleep, holding on to nothing."},
   "fin_app": "In the MeditaDream app, the timer has an “alternating gong”: one gong to breathe in, another to breathe out. You breathe with your eyes closed, with {meds} guided meditations alongside. Free, with no ads and no account.",
-  "dire_debut": "The session begins. First, empty your lungs.", "dire_fin": "The session is over.", "dire_pause": "Session paused."
+  "dire_debut": "The session begins. First, empty your lungs.", "dire_fin": "The session is over.", "dire_pause": "Session paused.",
+  "yeux": "Eyes closed",
+  "yeux_l": "The screen goes dark. A soft tone marks each phase of the breath.",
+  "ambiance": "Background sound",
+  "ambiances": {"aucune": "None", "pluie": "Rain", "riviere": "Stream", "feu": "Fire", "bols": "Bowls"},
+  "stats_suite": "{n} days in a row",
+  "rappel": "Remind me every day",
+  "rappel_titre": "Breathing bubble: {m} min",
+  "rappel_desc": "Your breathing break is waiting for you on MeditaDream.",
+  "rappel_fichier": "breathing-reminder",
+  "rappel_ok": "A reminder every day at {h}, the time you started. Open the file to add it to your calendar."
  },
  "sections": [
   {"id": "what-is-a-breathing-bubble", "h2": "What is a breathing bubble?", "toc": "What it is",

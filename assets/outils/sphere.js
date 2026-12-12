@@ -28,6 +28,12 @@
    le temps restant ne bouge pas (au cycle entier le plus proche, jamais avant la fin du cycle en cours). Le rythme libre garde
    ses secondes (le réglage est caché).
    Réglages gardés dans ce navigateur (mdo_sphere) ; un lien #46 (ou #478…) règle le rythme.
+   12-12, tour 2 : « Yeux fermés » (case .sp-yeux, éteinte par défaut, mémorisée par ecran-sombre.js : mdo_sphere_yeux) :
+   pendant la séance, l'écran passe au noir après 4 s sans geste (window.MDO_SOMBRE), et une note douce marque chaque temps
+   du souffle (sonore() : même avec « Silence » ; sous la voix, la note est plus basse). « Ambiance » : une boucle CC0 du
+   site sous la voix (C.ambiances : pluie, rivière, feu, bols ; MDO.boucle), aucune par défaut ; elle part avec la séance,
+   se tait en pause, s'éteint en 6 s à la fin ; au repos, choisir une ambiance la fait entendre 4 s. Jours d'affilée et
+   rappel : assets/outils/sphere/suite.js.
    Mesure : MDO.mesure('debut' | 'fin' | 'stop', {rythme, minutes}). */
 (function () {
   'use strict';
@@ -39,7 +45,7 @@
     scene: $('.sp-scene'), cv: $('.sp-cv'), gl: $('.sp-gl'), femme: $('.sp-femme'), centre: $('.sp-centre'), mot: $('.sp-mot'), compte: $('.sp-compte'), pe: $('.sp-pe'),
     i1: $('.sp-i1'), i2: $('.sp-i2'), go: $('.sp-go'), stop: $('.sp-stop'), dire: $('.sp-dire'), libre: $('.sp-libre'),
     fin: $('.sp-fin'), finT: $('.sp-fin-t'), s1: $('.sp-s1'), s2: $('.sp-s2'), s3: $('.sp-s3'), encore: $('.sp-encore'),
-    fr: $('.sp-f-rythme'), fd: $('.sp-f-duree'), fv: $('.sp-f-vitesse'), vd: $('.sp-v-detail')
+    fr: $('.sp-f-rythme'), fd: $('.sp-f-duree'), fv: $('.sp-f-vitesse'), vd: $('.sp-v-detail'), yeux: $('.sp-yeux')
   };
   var g = el.cv.getContext && el.cv.getContext('2d'); if (!g || !C.rythmes) return;
   var PREP = 3, TAU = 6.2832, titre0 = document.title;
@@ -53,7 +59,8 @@
     duree: C.durees.indexOf(R0.duree) >= 0 ? R0.duree : C.defaut.duree,
     guide: C.guides.indexOf(R0.guide) >= 0 ? R0.guide : C.defaut.guide,
     theme: C.themes[R0.theme] ? R0.theme : C.defaut.theme,
-    vitesse: (C.vitesses && C.vitesses.rythmes[R0.vitesse]) ? R0.vitesse : (C.defaut.vitesse || 'classique')
+    vitesse: (C.vitesses && C.vitesses.rythmes[R0.vitesse]) ? R0.vitesse : (C.defaut.vitesse || 'classique'),
+    ambiance: (C.ambiances && C.ambiances[R0.ambiance]) ? R0.ambiance : 'aucune'
   };
   var h0 = (location.hash || '').match(/^#(\d{2,4}|libre)$/);
   if (h0) reg.rythme = h0[1] === 'libre' ? 'libre' : (C.codes[h0[1]] || reg.rythme);
@@ -99,6 +106,11 @@
   // ───────────── son : consignes et note douce, sur l'horloge audio ─────────────
   var prevus = [], prochain = -1, bolPrevu = false, apercu = null;
   var V = window.MDVoix ? window.MDVoix(M.lang) : null;   // les consignes, communes avec l'exercice de respiration
+  // 12-12 : yeux fermés (écran noir pendant la séance, une note à chaque temps)
+  var sombre = window.MDO_SOMBRE && el.yeux ? window.MDO_SOMBRE({ cle: 'sphere_yeux', bouton: el.yeux, actif: function () { return etat === 'cours'; }, delai: 4 })
+    : { maj: function () {}, fin: function () {} };
+  function yeux() { return !!(el.yeux && el.yeux.checked); }
+  function sonore() { return reg.guide !== 'aucun' || yeux(); }   // un son à chaque temps : le guide choisi, ou les yeux fermés
   function consigne(k) {     // la consigne d'une phase : « puis relâche » après une rétention, « maintiens » poumons vides
     if (k < 0) return 'expire';
     var i = k % phases.length, n = phases[i].n;
@@ -107,10 +119,10 @@
     return n;
   }
   var HZ = { inspire: 523.25, retiens: 659.25, expire: 392, relache: 392 };
-  function note(nom, quand) {  // une note de bol, très douce (partiels inharmoniques, extinction lente)
+  function note(nom, quand, force) {  // une note de bol, très douce (partiels inharmoniques, extinction lente)
     var c = M.ac(), os = []; if (!c) return { stop: function () {} };
     var f = HZ[nom] || 440, t = Math.max(quand, c.currentTime + 0.005), out = c.createGain();
-    out.gain.value = 0.09; out.connect(c.destination);
+    out.gain.value = 0.09 * (force || 1); out.connect(c.destination);
     [[1, 1, 2.6], [2.76, 0.2, 1.2], [5.4, 0.05, 0.6]].forEach(function (p) {
       var o = c.createOscillator(), a = c.createGain();
       o.type = 'sine'; o.frequency.value = f * p[0];
@@ -120,11 +132,13 @@
     return { stop: function () { os.forEach(function (o) { try { o.stop(); } catch (e) {} }); } };
   }
   function joue(nom, quand, fin) {   // quand, fin : heures audio du début de la phase et du début de la suivante
+    var dit = false;
     if (reg.guide === 'voix' && V && V.etat(nom) !== 'echec') {
       var h = V.dit(M.ac(), nom, quand, fin, 1);
-      if (h) { prevus.push({ t: quand, h: h }); return; }
+      if (h) { prevus.push({ t: quand, h: h }); dit = true; }
     }
-    if (reg.guide !== 'aucun') prevus.push({ t: quand, n: note(nom, quand) });   // la note, ou si la voix manque
+    if (!dit && sonore()) prevus.push({ t: quand, n: note(nom, quand) });   // la note, si la voix manque, ou les yeux fermés en silence
+    else if (dit && yeux()) prevus.push({ t: quand, n: note(nom, quand, 0.6) });   // 12-12 : yeux fermés, la note marque le temps sous la voix
   }
   function eteins(x) {   // 12-12 : fondu de 0,3 s au lieu d'un arrêt net (une cloche coupée en plein son claquait)
     try {
@@ -145,9 +159,27 @@
     prevus = garde;
   }
   function tais() { if (apercu) { apercu.stop(); apercu = null; } }   // l'essai du guide sonore (au repos)
+  // 12-12 : ambiance sous la voix (boucles CC0 du site), sur l'horloge de commun.js (MDO.boucle : fondu enchaîné sans coupure)
+  var amb = null, essaiA = null, essaiT = 0;
+  function essaiStop() { clearTimeout(essaiT); if (essaiA) { essaiA.stop(1.2); essaiA = null; } }
+  function essai() {   // au repos : l'ambiance choisie, 4 s
+    essaiStop();
+    var a = C.ambiances && C.ambiances[reg.ambiance]; if (!a) return;
+    M.debloque(); essaiA = M.boucle(a[0], a[1]); essaiT = setTimeout(essaiStop, 4000);
+  }
+  function ambiance(quoi) {   // 'part' (début ou changement), 'reprend', 'pause', 'stop', 'fin'
+    var a = C.ambiances && C.ambiances[reg.ambiance];
+    if (quoi === 'part' || quoi === 'reprend') {
+      essaiStop();
+      if (amb && (!a || amb.id !== reg.ambiance)) { amb.stop(1.5); amb = null; }
+      if (!a) return;
+      if (!amb) { amb = M.boucle(a[0], a[1]); amb.id = reg.ambiance; } else amb.volume(a[1]);
+    } else if (quoi === 'pause') { if (amb) amb.volume(0); }
+    else if (amb) { amb.stop(quoi === 'fin' ? 6 : 1.5); amb = null; }
+  }
   function precharge() { if (reg.guide === 'voix' && V) V.charge(); }  // les consignes, décodées sans rien jouer
   function programme(now) {
-    if (etat !== 'cours' || reg.guide === 'aucun') return;
+    if (etat !== 'cours' || !sonore()) return;
     var c = M.ac(); if (!c) return;
     var ot = null; try { ot = c.getOutputTimestamp ? c.getOutputTimestamp() : null; } catch (er) { ot = null; }
     // le son de l'appareil démarre encore (40 ms environ) : son horloge n'est pas encore calée sur celle de la page
@@ -278,7 +310,7 @@
   }
   var kFin = 1;
   function bruitPop(dans) {       // un petit « pop » (seulement si un guide sonore est choisi)
-    var c = M.ac(); if (!c || reg.guide === 'aucun') return;
+    var c = M.ac(); if (!c || !sonore()) return;
     try {
       var q0 = c.currentTime + dans, o = c.createOscillator(), a = c.createGain();
       o.type = 'sine'; o.frequency.setValueAtTime(540, q0); o.frequency.exponentialRampToValueAtTime(70, q0 + 0.09);
@@ -344,12 +376,13 @@
     if (e === 'fin') { ecrit('mot', el.mot, popA && !M.reduit ? '' : M.t('pop')); ecrit('compte', el.compte, ''); }
     if (e !== 'fin') { popA = 0; popDit = false; root.classList.remove('sp-finie'); }
     calmeFs();
+    if (e === 'fin') sombre.fin(); else sombre.maj();   // 12-12 : l'écran noir ne couvre que la séance en cours
     lance();
   }
   function demarre() {
-    M.debloque(); tais();
+    M.debloque(); tais(); ambiance('part');
     if (reg.guide === 'voix' && V) V.prepare(M.ac());
-    if (reg.guide !== 'aucun') M.prepare([M.base + 'gongs/bol.mp3']);
+    if (sonore()) M.prepare([M.base + 'gongs/bol.mp3']);
     construit();
     total = reg.duree ? Math.ceil(reg.duree * 60 / cycle) * cycle : Infinity;
     L0 = Ld; t0 = performance.now() + (PREP + 0.15) * 1000; eVis = -PREP - 0.15;
@@ -362,13 +395,13 @@
     attendSon(0);
   }
   function attendSon(n) {       // la première consigne (dans 150 ms) est programmée dès que l'horloge audio tourne
-    if (etat !== 'cours' || prochain > -1 || reg.guide === 'aucun' || n > 20) return;
+    if (etat !== 'cours' || prochain > -1 || !sonore() || n > 20) return;
     programme(performance.now());
     if (prochain === -1) setTimeout(function () { attendSon(n + 1); }, 15);
   }
-  function pause() { pauseA = performance.now(); annule(false); bolPrevu = false; mode('pause'); dire(M.t('dire_pause')); }
+  function pause() { pauseA = performance.now(); annule(false); bolPrevu = false; ambiance('pause'); mode('pause'); dire(M.t('dire_pause')); }
   function reprend() {
-    M.debloque();
+    M.debloque(); ambiance('reprend');
     var now = performance.now(); t0 += now - pauseA;
     etat = 'cours'; var e = ecoule(now);
     prochain = e < 0 ? 0 : position(e).k + 1;
@@ -376,14 +409,14 @@
   }
   function stop() {
     var e = ecoule(performance.now());
-    annule(true); M.eveil(false); document.title = titre0;
+    annule(true); M.eveil(false); document.title = titre0; ambiance('stop');
     M.mesure('stop', { rythme: code(), minutes: Math.round(Math.max(0, e) / 60) });
     mode('repos');
   }
   function termine() {
     var n = Math.round(total / cycle), S = M.lit('sphere_stats', { n: 0, m: 0 }) || { n: 0, m: 0 };
     S.n += 1; S.m += Math.round(total / 60); M.garde('sphere_stats', S);
-    prevus = []; M.eveil(false); document.title = titre0; eVis = total;
+    prevus = []; M.eveil(false); document.title = titre0; eVis = total; ambiance('fin');
     el.finT.textContent = M.t(pluriel(n) ? 'fin_tn' : 'fin_t1', { n: n });
     el.s1.textContent = M.t('stats_min', { n: Math.max(1, Math.round(total / 60)) });
     el.s2.textContent = M.t('stats_rythme', { r: code() });
@@ -485,7 +518,7 @@
     }
     dessine(now / 1000);
   }
-  coche('duree', reg.duree); coche('guide', reg.guide); coche('theme', reg.theme); coche('vitesse', reg.vitesse);
+  coche('duree', reg.duree); coche('guide', reg.guide); coche('theme', reg.theme); coche('vitesse', reg.vitesse); coche('ambiance', reg.ambiance);
   rythme(reg.rythme); theme();
 
   root.addEventListener('change', function (e) {
@@ -504,6 +537,12 @@
       }
       else if (x.value === 'note') { M.debloque(); apercu = note('inspire', 0); }
     }
+    else if (x.name === 'sp-ambiance') {   // 12-12 : en séance, la nouvelle boucle prend la place ; au repos, on l'entend 4 s
+      reg.ambiance = x.value; garde();
+      if (etat === 'cours') ambiance('part');
+      else if (etat === 'pause') { if (amb) { amb.stop(1); amb = null; } }
+      else essai();
+    }
     else if (x.name === 'sp-theme') { reg.theme = x.value; garde(); theme(); dessine(performance.now() / 1000); }
   });
   el.libre.addEventListener('click', function (e) {
@@ -521,6 +560,11 @@
     try { el.go.focus({ preventScroll: true }); } catch (e) {}
   });
   el.pe.addEventListener('click', function () { pleinEcran(!root.classList.contains('sp-fs')); });
+  if (el.yeux) el.yeux.addEventListener('change', function () {   // 12-12 : yeux fermés en pleine séance, les notes suivent aussitôt
+    if (etat !== 'cours') return;
+    var now = performance.now(), e = ecoule(now);
+    annule(false); M.debloque(); prochain = e < 0 ? 0 : position(e).k + 1; bolPrevu = false; programme(now);
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && root.classList.contains('sp-fs')) { pleinEcran(false); return; }
     if (e.code !== 'Space' || etat === 'fin' || (e.target.closest && e.target.closest('input,button,a,textarea,select,label,summary'))) return;
@@ -544,7 +588,7 @@
     if (!document.hidden) {
       if (etat === 'cours') {
         var now = performance.now();
-        if (reg.guide !== 'aucun' && M.ac()) { annule(false); var e = ecoule(now); prochain = e < 0 ? 0 : position(e).k + 1; bolPrevu = false; }
+        if (sonore() && M.ac()) { annule(false); var e = ecoule(now); prochain = e < 0 ? 0 : position(e).k + 1; bolPrevu = false; }
         tic(now); M.eveil(true);
       }
       lance();

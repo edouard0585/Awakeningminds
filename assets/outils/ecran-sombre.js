@@ -10,7 +10,8 @@
    mémoire passe directement par localStorage (même clé mdo_<cle>) et la phrase vient des textes ci-dessous. En plein
    écran, le voile se pose dans l'élément affiché en plein écran (sinon il resterait invisible derrière).
    Emploi : var S = MDO_SOMBRE({ cle: 'dj_sombre', bouton: el, actif: function () { return …; }, delai: 8 });
-            S.maj() à chaque changement (départ, pause, reprise, arrêt) ; S.fin() quand la séance se termine. */
+            S.maj() à chaque changement (départ, pause, reprise, arrêt) ; S.fin() quand la séance se termine.
+   12-12 : o.quand(couvert), facultatif, est appelé quand le voile se pose (true) et quand il se lève (false). */
 (function () {
   'use strict';
   var TX = {
@@ -59,6 +60,7 @@
       if (v.parentNode !== hote) hote.appendChild(v);
       void v.offsetWidth;   // la transition part de l'état visible
       v.classList.add('on');
+      if (o.quand) try { o.quand(true); } catch (e) {}
       clearTimeout(H); H = setTimeout(function () { if (couvert()) v.classList.add('vu'); }, 7000);
     }
     function retire(lent) {
@@ -66,6 +68,7 @@
       if (!v) return;
       v.style.transitionDuration = lent ? '3s' : '';
       v.classList.remove('on');
+      if (o.quand) try { o.quand(false); } catch (e) {}
     }
     function arme() { clearTimeout(T); if (on && actif()) T = setTimeout(couvre, delai); }
     function reveil() {

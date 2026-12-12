@@ -33,9 +33,16 @@ commun avec l'exercice de respiration : chaque mot part pile au début de sa pha
 rythmes, les mêmes trois crans que l'exercice guidé (Très lent ×1,4, Lent ×1,2, Classique ×1 ; chaque temps arrondi à la
 demi-seconde). « Lent » par défaut : plus aucune inspiration sous 5 s (Apaisement 5-7, Équilibre 6-6, Sommeil 5-8,5-9,5).
 Le rythme libre garde ses secondes (le réglage est caché). La vitesse peut changer pendant la séance : la bulle, l'anneau,
-la voix et la fin suivent aussitôt. La pause poumons vides s'écrit comme elle se dit : « Maintiens » (Hold, Mantén)."""
+la voix et la fin suivent aussitôt. La pause poumons vides s'écrit comme elle se dit : « Maintiens » (Hold, Mantén).
 
-JS = ['commun', 'respiration/femme', 'respiration/voix', 'sphere']   # 11-12 au soir : la femme à la bulle de chewing-gum (avant : 'sphere/bulle-de-verre') ; 23 h : consignes par voix.js
+12-12-2026, tour 2 : « Yeux fermés » (case éteinte par défaut, mémorisée : mdo_sphere_yeux) : pendant la séance, l'écran
+passe au noir après 4 s sans geste (assets/outils/ecran-sombre.js) et une note douce marque chaque temps du souffle, même
+en silence, plus bas sous la voix. « Ambiance » sous la voix : boucles CC0 du site seulement (AMBIANCES : pluie, rivière,
+feu, bols ; jamais Océan ni Forêt, sous CC BY), au niveau de la page des sons (NIV) mais plus bas ; aucune par défaut.
+Fin de séance : pastille « jours d'affilée » et bouton « Me le rappeler chaque jour » (assets/outils/sphere/suite.js,
+assets/outils/rappel.js : fichier d'agenda fait dans le navigateur, rien n'est envoyé)."""
+
+JS = ['commun', 'respiration/femme', 'respiration/voix', 'ecran-sombre', 'rappel', 'sphere', 'sphere/suite']   # 11-12 au soir : la femme à la bulle de chewing-gum (avant : 'sphere/bulle-de-verre') ; 23 h : consignes par voix.js
 FEMME = ('femme-bulle-de-chewing-gum', [(680, 754), (880, 975)])   # image de la femme, deux tailles (téléphone, Retina)
 ATLAS = 'bulle-et-gomme.webp'                            # bulle, gomme éclatée et sourire, dans une seule image
 GEO = {"img": [1191, 1320], "atlas": [526, 230], "bulle": {"b": [693, 170, 880, 365], "a": [3, 3, 187, 195]}, "gomme": {"b": [590, 168, 790, 392], "a": [193, 3, 200, 224]}, "sourire": {"b": [653, 221, 780, 298], "a": [396, 3, 127, 77]}}   # boîtes des calques dans le dessin d'origine (1191 × 1320) et dans l'atlas ; écrit par travail/femmes/exporte.py
@@ -55,6 +62,10 @@ BORNES = [(2, 10), (0, 10), (2, 12), (0, 10)]            # secondes permises pou
 TEMPS = ['inspire', 'retiens', 'expire', 'pause']
 DUREES = [1, 3, 5, 10, 0]                                # minutes ; 0 = sans fin
 GUIDES = ['voix', 'note', 'aucun']
+# 12-12 : ambiance sous la voix, boucles CC0 de la page des sons (assets/outils/sons/<nom>.mp3) ; jamais Océan ni Forêt (CC BY)
+AMBIANCES = ['aucune', 'pluie', 'riviere', 'feu', 'bols']
+NIV_AMB = {'pluie': 0.1, 'riviere': -1.0, 'feu': 8.2, 'bols': -0.1}   # correction de niveau (dB), celle de sons.py (NIV)
+GAIN_AMB = 0.22                                                       # sous la voix : bien plus bas que la page des sons
 # thèmes : clair, milieu, profond, halo, éclat (r, g, b) — le même dessin, quatre lumières ; l'éclat (lumière chaude des
 # reflets, de la comète et de quelques poussières) relie chaque thème à l'or du site
 THEMES = {
@@ -63,7 +74,7 @@ THEMES = {
     'or': [[255, 247, 226], [243, 217, 164], [184, 147, 79], [232, 192, 112], [255, 240, 205]],
     'nuit': [[232, 228, 255], [152, 138, 255], [68, 50, 160], [128, 108, 255], [246, 224, 176]],
 }
-DEFAUT = {'rythme': 'apaisement', 'duree': 3, 'guide': 'voix', 'theme': 'ocean', 'vitesse': 'lent'}
+DEFAUT = {'rythme': 'apaisement', 'duree': 3, 'guide': 'voix', 'theme': 'ocean', 'vitesse': 'lent', 'ambiance': 'aucune'}
 # petites illustrations de l'app : clé du rythme ou du guide → (fichier, taille 1x, texte alternatif par langue)
 ICONES = {
     'detente': ('galets-empiles', 30, {'fr': 'Galets empilés entre des feuilles', 'en': 'Pebbles stacked among green leaves',
@@ -131,6 +142,9 @@ CSS = """
 .sp-f-guide .ot-seg label{padding-left:7px}
 .sp-f-guide .sp-ic{width:26px;height:26px;margin:0}
 .sp-f-guide input:checked+label .sp-ic{filter:drop-shadow(0 3px 4px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(243,217,164,.5))}
+.sp-yx{display:flex;align-items:flex-start;gap:11px;text-wrap:balance;cursor:pointer;font:14px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted);-webkit-tap-highlight-color:transparent}
+.sp-yx input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:rgb(var(--acc-rgb));cursor:pointer}
+.sp-yx:hover{color:var(--ink)}
 .sp-libre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
 .sp-v-detail{margin:9px 0 0;font:13.5px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
 .sp-pas{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 3px 3px 12px;border:1px solid rgba(255,255,255,.14);border-radius:99px;min-width:0}
@@ -160,6 +174,11 @@ CSS = """
 .sp-s1::before{background-image:url(/assets/outils/sphere/sablier-laiton-36.webp)}
 .sp-s2::before{background-image:url(/assets/outils/sphere/feuille-au-vent-36.webp)}
 .sp-s3::before{background-image:url(/assets/outils/sphere/lotus-dore-36.webp)}
+.sp-s4::before{background-image:url(/assets/outils/defis/flamme-sur-lotus-48.webp)}
+.sp-stats li[hidden]{display:none}
+.sp-rap svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.sp-rap-p{max-width:32em;margin:10px auto 0;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.sp-rap-p:empty{display:none}
 .sp-fin .ot-med{grid-template-columns:1fr;text-align:left;margin:0 0 4px}
 .sp-fin .ot-r-t{text-align:left}
 .sp-fin .ot-r-app{text-align:left}
@@ -186,6 +205,15 @@ html.sp-fs-on .ot-card.ot-sphere{z-index:150}
 @media(prefers-reduced-motion:reduce){.sp.sp-fs .sp-cmd,.sp.sp-fs .sp-info,.sp.sp-fs .sp-pe{transition:none}}
 """
 CSS = CSS.replace('@FEMME_PLACE@', 'left:%.3f%%;top:%.3f%%;width:%.3f%%' % FEMME_PLACE)   # la même fenêtre que la toile WebGL
+
+# 12-12 : petite cloche dorée du bouton « Me le rappeler chaque jour » (la même que le minuteur)
+CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="sp-cloche-or" cx="34%" cy="30%" r="78%">'
+          '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#e3b96a"/><stop offset="1" stop-color="#7d551c"/></radialGradient></defs>'
+          '<circle cx="12" cy="2.9" r="1.2" fill="#e3b96a"/><path d="M12 3.6c-3.3 0-5.6 2.5-5.6 5.9v3.4c0 1.2-.5 2.3-1.4 3.1l-.6.5'
+          'c-.4.4-.1 1.1.4 1.1h14.4c.5 0 .8-.7.4-1.1l-.6-.5c-.9-.8-1.4-1.9-1.4-3.1V9.5c0-3.4-2.3-5.9-5.6-5.9z" fill="url(#sp-cloche-or)"/>'
+          '<path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#a7783a"/>'
+          '<ellipse cx="9.5" cy="8.6" rx="1.3" ry="2.7" fill="#fff" opacity=".38" transform="rotate(18 9.5 8.6)"/></svg>')
+
 
 def _coins(cls, d):
     """Coins dorés du bouton plein écran : métal (dégradé), arête claire, ombre portée par le CSS."""
@@ -300,12 +328,18 @@ def widget(c):
         + radios('duree', DUREES, d0['duree'], lambda v: E(o['sans_fin']) if v == 0 else f'{v} {E(o["min"])}') + '</div></fieldset>'
         f'<fieldset class="sp-f-guide"><legend class="ot-k">{E(o["guide"])}</legend><div class="ot-seg" role="radiogroup">'
         + radios('guide', GUIDES, d0['guide'], lambda v: img(c, v, o['guides'][v]) + E(o['guides'][v])) + '</div></fieldset>'
+        f'<fieldset class="sp-f-yeux"><legend class="ot-k">{E(o["yeux"])}</legend>'
+        f'<label class="sp-yx"><input type="checkbox" class="sp-yeux"><span>{E(o["yeux_l"])}</span></label></fieldset>'
+        f'<fieldset class="sp-f-ambiance"><legend class="ot-k">{E(o["ambiance"])}</legend><div class="ot-seg" role="radiogroup">'
+        + radios('ambiance', AMBIANCES, d0['ambiance'], lambda v: E(o['ambiances'][v])) + '</div></fieldset>'
         f'<fieldset class="sp-f-theme"><legend class="ot-k">{E(o["theme"])}</legend><div class="ot-seg sp-themes" role="radiogroup">{themes}</div></fieldset>'
         '</div>'
         f'<div class="sp-fin" tabindex="-1" hidden><p class="ot-k">{E(o["fin_k"])}</p><p class="ot-h sp-fin-t"></p>'
-        '<ul class="sp-stats"><li class="sp-s1"></li><li class="sp-s2"></li><li class="sp-s3"></li></ul>'
+        '<ul class="sp-stats"><li class="sp-s1"></li><li class="sp-s2"></li><li class="sp-s3"></li><li class="sp-s4" hidden></li></ul>'
         f'<p class="ot-p">{E(o["fin_p"])}</p><div class="sp-cmd"><button type="button" class="ot-btn2 sp-encore">{E(o["encore"])}</button>'
-        f'<button type="button" class="ot-btn2" data-ot-partage data-texte="{E(o["partage"])}">{E(c.cm["partager"])}</button></div>'
+        f'<button type="button" class="ot-btn2" data-ot-partage data-texte="{E(o["partage"])}">{E(c.cm["partager"])}</button>'
+        f'<button type="button" class="ot-btn2 sp-rap">{CLOCHE}{E(o["rappel"])}</button></div>'
+        '<p class="sp-rap-p" aria-live="polite"></p>'
         + meds + c.bloc_app(o['fin_app'], 'fin') + '</div></div>')
 
 
@@ -313,6 +347,7 @@ def donnees(c):
     o = c.o
     return {'sphere': {'rythmes': {k: s for k, s in RYTHMES}, 'libre': LIBRE, 'bornes': BORNES, 'temps': TEMPS, 'durees': DUREES,
                        'guides': GUIDES, 'themes': THEMES, 'defaut': DEFAUT, 'intention': INTENTION,
+                       'ambiances': {k: [f'/assets/outils/sons/{k}.mp3', round(GAIN_AMB * 10 ** (NIV_AMB[k] / 20), 3)] for k in AMBIANCES[1:]},
                        'femme': {'atlas': f'/assets/outils/sphere/{ATLAS}{ver_(c, ATLAS)}', 'geo': GEO, 'vue': VUE},
                        'codes': {code(s).replace('-', ''): k for k, s in RYTHMES},
                        'vitesses': {'ordre': [v for v, _ in VITESSES],
@@ -320,5 +355,6 @@ def donnees(c):
                        'decimale': '.' if c.lang == 'en' else ','},
             't': dict({k: o[k] for k in ('repos', 'commencer', 'reprendre', 'pauser', 'en_pause', 'reste', 'ecoule', 'resp1', 'respn',
                                           'fin_t1', 'fin_tn', 'stats_min', 'stats_ici', 'stats_rythme', 'plein', 'quitter', 'secondes',
-                                          'dire_debut', 'dire_fin', 'dire_pause', 'pop')},
+                                          'dire_debut', 'dire_fin', 'dire_pause', 'pop', 'stats_suite', 'rappel_titre',
+                                          'rappel_desc', 'rappel_fichier', 'rappel_ok')},
                       phases=o['phases'], rythmes=o['rythmes'])}
