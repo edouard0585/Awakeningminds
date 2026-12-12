@@ -299,7 +299,7 @@ CSS = """
 .hu-sem p button{border:0;background:none;padding:0 0 0 4px;min-height:32px;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* tour 3 (12-12) : « Me le rappeler chaque soir », sous la semaine du bilan */
 .hu-rap-z{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
-.hu-rap{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 16px;border-radius:23px;line-height:1.25;text-align:center}
+.hu-rap{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 16px;border-radius:23px;line-height:1.25;text-align:center;text-wrap:balance}
 .hu-rap svg{flex:none;width:18px;height:18px}
 .hu-sem p.hu-rap-p{margin:8px 0 0;font-size:13.5px;color:var(--ink)}
 .hu-sem p.hu-rap-p:empty{display:none}
@@ -392,6 +392,7 @@ CSS = """
 @media(max-width:480px){.hu-qi{width:90px;height:90px}.hu-qi img{width:60px;height:60px}}
 @media(max-width:479.98px){.hu-choix label{grid-template-columns:32px minmax(0,1fr);gap:10px}.hu-choix label>img{width:32px;height:32px}}
 @media(max-width:380px){.hu-ciels b{font-size:18px}.hu-ciels .hu-ciel{max-width:84px}}
+@media(max-width:359.98px){.hu-sem{padding:14px 10px 12px}.hu-sem ol{gap:2px}.hu-sem li span{font-size:11px;letter-spacing:0}}   /* 320 px : les sept jours ne se touchent plus */
 @media(prefers-reduced-motion:reduce){.hu-e{animation:none}.hu-ciel *{animation:none!important}.hu-souffle .hu-ciel{transition:none}.hu-ciels label:hover{transform:none}}
 """
 

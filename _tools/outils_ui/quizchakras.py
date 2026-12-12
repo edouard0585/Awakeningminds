@@ -373,7 +373,7 @@ CSS = """
 @media(prefers-reduced-motion:reduce){.qc-fig::before,.qc-pt,.qc-fil::after{animation:none}.qc-fil{display:none}
  .qc-eclot .qc-pl,.qc-eclot .qc-lotus{animation:none}.qc-barres i{transition:none}}
 /* tour 3 (12-12) : rappel du lundi, « Mes semaines » à l'accueil, « Le savais-tu ? » de la semaine */
-.qc-rap{max-width:100%;padding:8px 18px;border-radius:23px;line-height:1.25;text-align:center}   /* sur deux lignes à 320 px, sans pilule écrasée */
+.qc-rap{max-width:100%;padding:8px 18px;border-radius:23px;line-height:1.25;text-align:center;text-wrap:balance}   /* sur deux lignes à 320 px, sans pilule écrasée */
 .qc-rap svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
 .qc-rap-p{max-width:34em;margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--dim)}
 .qc-rap-p:empty{display:none}
