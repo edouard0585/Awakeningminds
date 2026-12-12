@@ -20,7 +20,7 @@ Script : assets/outils/mandala/mandala-peint.js. Atelier : ~/Documents/outils-me
 (js/ : les blocs neufs, assemble.py les réunit avec les parties gardées de l'ancien script).
 Textes : _tools/outils/mandala_<langue>.json (clé « outil ») ; les libellés de l'outil ajoutés depuis le 11-12 sont ici."""
 
-ETAPE = '2a'
+ETAPE = '2b'
 T2B = ETAPE >= '2b'                                   # les formes de la transe
 T2C = ETAPE >= '2c'                                   # motifs, couronne, colorier
 
@@ -186,7 +186,7 @@ AIDES_TXT = {
 # 12-12 (retour sur la 2a) : en Dessin, « Commencer » dit ce qu'il fait
 GO_DESSIN = {'fr': 'Lancer le son et le minuteur', 'en': 'Start sound and timer', 'es': 'Iniciar sonido y temporizador'}
 FAM_TR8 = ['spirale', 'tourbillon', 'ondes', 'cristal']
-FAMILLES = {'meditatif': FAM_MED, 'transe': FAM_TR8 if T2B else FAM_MED}
+FAMILLES = {'meditatif': FAM_MED, 'transe': FAM_VRAIS + FAM_TR8 if T2B else FAM_MED}   # 2b : les quatre vrais mandalas, puis les quatre formes de la transe
 GABARITS = ['lotus', 'etoile', 'entrelacs', 'soleil'] + FAM_TR8   # les huit mandalas à colorier (2c)
 STY_NOMS = {
     'fr': {'titre': 'Style', 'aide': 'Chaque nouveau mandala est une variante neuve du style choisi.',
