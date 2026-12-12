@@ -94,8 +94,15 @@
   // ───── cloche (horloge audio) ─────
   var ouvert = false, prevues = {}, sources = [];
   function urlCloche() { return M.base + 'gongs/' + reg.s + '.mp3'; }
+  function eteins(x) {   // 12-12 : fondu de 0,3 s au lieu d'un arrêt net (une cloche coupée en plein son claquait)
+    try {
+      var t = x.gain.context.currentTime, g = x.gain.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.3);
+      x.source.stop(t + 0.32);
+    } catch (e) { try { x.source.stop(); } catch (e2) {} }
+  }
   function annule() {
-    sources.forEach(function (p) { if (p && p.then) p.then(function (x) { if (x && x.source) { try { x.source.stop(); } catch (e) {} } }); });
+    sources.forEach(function (p) { if (p && p.then) p.then(function (x) { if (x && x.source) { eteins(x); } }); });
     sources = []; prevues = {};
   }
   function cloches() {

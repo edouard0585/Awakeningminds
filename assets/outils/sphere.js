@@ -126,13 +126,20 @@
     }
     if (reg.guide !== 'aucun') prevus.push({ t: quand, n: note(nom, quand) });   // la note, ou si la voix manque
   }
+  function eteins(x) {   // 12-12 : fondu de 0,3 s au lieu d'un arrêt net (une cloche coupée en plein son claquait)
+    try {
+      var t = x.gain.context.currentTime, g = x.gain.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.3);
+      x.source.stop(t + 0.32);
+    } catch (e) { try { x.source.stop(); } catch (e2) {} }
+  }
   function annule(tout) {    // retire les sons programmés (tout : aussi celui qui joue)
     var c = M.ac(), m = c ? c.currentTime : 0, garde = [];
     prevus.forEach(function (x) {
       var attend = x.h && !x.h.src;   // une consigne qui attend encore son fichier ne partira plus
       if (!tout && !attend && x.t <= m + 0.02) { if (x.t > m - 30) garde.push(x); return; }
       if (x.h) x.h.stop();
-      if (x.p) x.p.then(function (s) { if (s && s.source) { try { s.source.stop(); } catch (e) {} } });
+      if (x.p) x.p.then(function (s) { if (s && s.source) { eteins(s); } });
       if (x.n) x.n.stop();
     });
     prevus = garde;
