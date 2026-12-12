@@ -126,6 +126,17 @@ PAL_NOMS = {
 FAM_VRAIS = ['joyau', 'tibetain', 'rangoli', 'henne']
 FAM_MED = FAM_VRAIS + ['lotus', 'etoile', 'entrelacs']
 FAM_ANCIENNES = {'soleil': 'rangoli'}
+# 12-12 (Edouard : « respecte le style crayon, rajoute pastel, peinture avec trait pinceau visible ») : la technique du rendu,
+# pour tous les styles et les trois modes, gardée d'une visite à l'autre
+TECHNIQUES = ['crayon', 'pastel', 'peinture']
+TECH_NOMS = {
+    'fr': {'titre': 'Technique', 'aide': 'Le même mandala, au crayon de couleur, au pastel ou au pinceau.',
+           'crayon': 'Crayon', 'pastel': 'Pastel', 'peinture': 'Peinture', 'dire': 'Technique : {t}.'},
+    'en': {'titre': 'Technique', 'aide': 'The same mandala, in colored pencil, soft pastel or brush paint.',
+           'crayon': 'Pencil', 'pastel': 'Pastel', 'peinture': 'Paint', 'dire': 'Technique: {t}.'},
+    'es': {'titre': 'Técnica', 'aide': 'El mismo mandala, con lápiz de color, pastel o pincel.',
+           'crayon': 'Lápiz', 'pastel': 'Pastel', 'peinture': 'Pintura', 'dire': 'Técnica: {t}.'},
+}
 # 12-12 (retour sur la 2a) : en Dessin, « Commencer » dit ce qu'il fait
 GO_DESSIN = {'fr': 'Lancer le son et le minuteur', 'en': 'Start sound and timer', 'es': 'Iniciar sonido y temporizador'}
 FAM_TR8 = ['spirale', 'tourbillon', 'ondes', 'cristal']
@@ -228,7 +239,7 @@ TRAITS = ['fin', 'moyen', 'large']
 VITESSES = [0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 10, 15, 20]
 DEFAUT = {'mode': 'meditatif', 'duree': 5, 'son': 'bols', 'sym': 8, 'trait': 'moyen', 'mat': 'petales', 'papier': 'creme',
           'pals': {'meditatif': 'aurore', 'transe': 'cosmos' if T2B else 'aurore', 'dessin': 'aurore'}, 'style': 'joyau',
-          'motif': 'lotus', 'couronne': 'perles', 'gab': 'lotus'}
+          'motif': 'lotus', 'couronne': 'perles', 'gab': 'lotus', 'tech': 'crayon'}
 # la sélection de la première visite (premier tour) : l'Arc-en-ciel sans safran ni violet, les deux teintes les plus
 # proches de leurs voisines à l'œil ; 8 couleurs sur 10. Le bouton « Arc-en-ciel » remplit toujours ses 10 couleurs.
 # La transe (2b) prend toutes les couleurs de sa palette.
@@ -331,11 +342,11 @@ CSS = """
 .md-sons label img:not(.md-ic){border-radius:50%;object-fit:cover}
 .md-modes input:checked+label img,.md-sons input:checked+label img.md-ic{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(243,217,164,.45))}
 .md-prudence{margin:9px 0 0;font-size:13px;line-height:1.45;color:var(--dim)}
-.md-pals label,.md-styles label,.md-paps label,.md-outs label,.md-mots label,.md-cous label,.md-gabs label{padding-left:7px}
+.md-pals label,.md-styles label,.md-techs label,.md-paps label,.md-outs label,.md-mots label,.md-cous label,.md-gabs label{padding-left:7px}
 .md-pals [hidden]{display:none!important}
 .md-st,.md-pp,.md-ou,.md-mo,.md-cr{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .md-r input:checked+label .md-st,.md-paps input:checked+label svg,.md-outs input:checked+label svg,.md-mots input:checked+label svg,.md-cous input:checked+label svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(var(--md-h),.6))}
-.md-styles+.md-cn{margin:9px 0 0}
+.md-styles+.md-cn,.md-techs+.md-cn{margin:9px 0 0}
 .md-pt{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .md-pals input:checked+label .md-pt{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(var(--md-h),.6))}
 .md-cpt{display:inline-block;margin-left:6px;padding:3px 8px;border:1px solid rgba(var(--md-h),.45);border-radius:99px;background:rgba(var(--md-h),.1);
@@ -697,6 +708,27 @@ STY_ICONES['henne'] = _svg('md-st',
     _rot(8, f'<path d="{_LB}" fill="none" stroke="{_EN}" stroke-width=".6"/><path d="M12 9.8c-1.1-.6-1.5-2.2-1-3.2.3-.6.6-.8 1-.8s.7.2 1 .8c.5 1-.1 2.6-1 3.2z" fill="none" stroke="{_EN}" stroke-width=".4"/>')
     + _rot(8, f'<path d="M12 3.3c-.6.9-.9 1.5-.9 2 0 .5.4.9.9.9s.9-.4.9-.9c0-.5-.3-1.1-.9-2z" fill="#2a7ad0" stroke="{_EN}" stroke-width=".35"/>', 22.5)
     + f'<circle cx="12" cy="12" r="2.3" fill="none" stroke="{_EN}" stroke-width=".6"/><circle cx="12" cy="12" r=".9" fill="{_EN}"/>')
+# ── la technique (12-12) : un crayon de couleur, un bâton de pastel et sa trace, un pinceau et son coup de peinture ──
+TECH_ICONES = {
+    'crayon': _svg('md-st',
+        '<g transform="rotate(40 12 12)"><rect x="10" y="3.2" width="4" height="12.3" rx=".5" fill="#2a7ad0" stroke="' + _EN + '" stroke-width=".6"/>'
+        '<path d="M10 15.5h4L12 20.6z" fill="#f2d9a8" stroke="' + _EN + '" stroke-width=".6" stroke-linejoin="round"/><path d="M11.3 18.9h1.4L12 20.6z" fill="#1d4f8c"/>'
+        '<path d="M10 5.2h4" stroke="' + _EN + '" stroke-width=".45"/></g>'),
+    'pastel': _svg('md-st',
+        '<path d="M4.2 17.9c2.8-2 6.6-2.4 10-1.6" fill="none" stroke="#e9839f" stroke-width="3.8" stroke-linecap="round" opacity=".45"/>'
+        '<path d="M5 17.5c2.4-1.5 5.6-1.9 8.6-1.3" fill="none" stroke="#e05a86" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>'
+        '<circle cx="5.9" cy="17.4" r=".32" fill="#fff6ee"/><circle cx="7.6" cy="16.6" r=".3" fill="#fff6ee"/><circle cx="9.3" cy="17.3" r=".34" fill="#fff6ee"/>'
+        '<circle cx="10.8" cy="16.2" r=".3" fill="#fff6ee"/><circle cx="12.4" cy="16.9" r=".3" fill="#fff6ee"/><circle cx="8.4" cy="18.4" r=".28" fill="#fff6ee"/>'
+        '<g transform="rotate(-38 13.5 9.5)"><path d="M7.6 8h11.6v3H7.6c-.9 0-1.4-.7-1.4-1.5S6.7 8 7.6 8z" fill="#e05a86" stroke="' + _EN + '" stroke-width=".6"/>'
+        '<rect x="11.8" y="8" width="5.8" height="3" fill="#f3e6c8" stroke="' + _EN + '" stroke-width=".45"/>'
+        '<path d="M12.7 9h4M12.7 10.1h2.9" stroke="#b99a62" stroke-width=".4"/><path d="M7.8 8.7h3.3" stroke="#f6c6dc" stroke-width=".55" stroke-linecap="round"/></g>'),
+    'peinture': _svg('md-st',
+        '<path d="M4.6 17.6c2.6-2.2 5.4-1.4 8-3.1" fill="none" stroke="#d9372e" stroke-width="2.7" stroke-linecap="round"/>'
+        '<path d="M5.4 17.2c2.3-1.7 4.8-1.1 7-2.5" fill="none" stroke="#f08a70" stroke-width=".6" stroke-linecap="round"/>'
+        '<g transform="rotate(42 14 10)"><rect x="13.1" y="2" width="1.9" height="8.6" rx=".8" fill="#8a5a2b" stroke="' + _EN + '" stroke-width=".5"/>'
+        '<rect x="12.7" y="10.4" width="2.7" height="2.3" fill="#cfcfcf" stroke="' + _EN + '" stroke-width=".5"/>'
+        '<path d="M12.7 12.7h2.7c0 2.3-.6 4-1.35 5-.75-1-1.35-2.7-1.35-5z" fill="#d9372e" stroke="' + _EN + '" stroke-width=".5"/></g>'),
+}
 STY_ICONES['spirale'] = _svgN('md-st', _spiraleT())
 STY_ICONES['tourbillon'] = _svgN('md-st', _tourbillonT())
 STY_ICONES['ondes'] = _svgN('md-st', _ondesT())
@@ -771,6 +803,8 @@ def widget(c):
         for v in PAL_AFF)
     sn, pn, on, oa, pc, dt = STY_NOMS[c.lang], PAP_NOMS[c.lang], OUT_NOMS[c.lang], OUT_AIDE[c.lang], PC_TXT[c.lang], DES_TXT[c.lang]
     styles_m = radios('style', FAMILLES['meditatif'] + ['hasard'], d0['style'], lambda v: STY_ICONES[v] + E(sn[v]))
+    tn = TECH_NOMS[c.lang]
+    techs = radios('tech', TECHNIQUES, d0['tech'], lambda v: TECH_ICONES[v] + E(tn[v]))
     styles_t = radios('styleT', FAMILLES['transe'] + ['hasard'], d0['style'] if d0['style'] in FAMILLES['transe'] else 'hasard', lambda v: STY_ICONES['hasardT' if v == 'hasard' and T2B else v] + E(sn[v]))
     papiers = radios('papier', PAPIERS, d0['papier'], lambda v: PAP_ICONES[v] + E(pn[v]))
     ct = COUL_TXT[c.lang]
@@ -842,6 +876,8 @@ def widget(c):
         f'<p class="md-cn">{E(sn["aide"])}</p></fieldset>'
         f'<fieldset class="md-ct"><legend class="ot-k">{E(sn["titre"])}</legend><div class="ot-seg md-styles" role="radiogroup">{styles_t}</div>'
         f'<p class="md-cn">{E(sn["aide"])}</p></fieldset>'
+        f'<fieldset class="md-tech"><legend class="ot-k">{E(tn["titre"])}</legend><div class="ot-seg md-techs" role="radiogroup">{techs}</div>'
+        f'<p class="md-cn">{E(tn["aide"])}</p></fieldset>'
         f'<fieldset><legend class="ot-k">{E(ct["palettes"])}</legend><div class="ot-seg md-pals" role="radiogroup">{pals}</div></fieldset>'
         + couls + vit +
         '<div class="md-dessin md-d">'
@@ -869,7 +905,7 @@ def donnees(c):
     ct, vt = COUL_TXT[c.lang], VIT[c.lang]
     sn, pc, dt = STY_NOMS[c.lang], PC_TXT[c.lang], DES_TXT[c.lang]
     return {'mandala': {'modes': MODES, 'palettes': pals, 'pal_modes': PAL_MODES, 'anciennes': ANCIENNES, 'coul_defaut': COUL_DEFAUT,
-                        'fam_anciennes': FAM_ANCIENNES, 'durees': DUREES,
+                        'fam_anciennes': FAM_ANCIENNES, 'techniques': TECHNIQUES, 'durees': DUREES,
                         'sons': SONS, 'syms': SYMS, 'traits': TRAITS, 'defaut': DEFAUT, 'vitesses': VITESSES, 'familles': FAMILLES,
                         'outils': OUTILS, 'papiers': PAPIERS, 'motifs': MOTIFS, 'couronnes': COURONNES, 'max_couleurs': MAX_COUL,
                         'nuancier': [{'k': k, 'c': rgb, 'n': nm[c.lang]} for k, rgb, nm in (NUANCIER if T2B else NUANCIER[:20])],
@@ -878,6 +914,7 @@ def donnees(c):
                                           'stats_min', 'stats_mode', 'stats_ici', 'image_ok', 'efface_ok', 'rien', 'aria_m', 'aria_d',
                                           'partage_m', 'dire_debut', 'dire_fin', 'dire_pause')},
                       modes=o['modes'], palettes=PAL_NOMS[c.lang], consignes=o['consignes'], commencer_d=GO_DESSIN[c.lang],
+                      techs={k: TECH_NOMS[c.lang][k] for k in TECHNIQUES}, tech_dire=TECH_NOMS[c.lang]['dire'],
                       coul_1=ct['un'], coul_n=ct['n'], coul_max=ct['max'], coul_min=ct['min'],
                       styles={f: sn[f] for f in FAM_MED + FAM_TR8 + ['soleil', 'hasard']}, dire_style=sn['dire'],
                       pc_dire=pc['dire'], pk_aria=pc['pk'], gab_dire=dt['gab_dire'],

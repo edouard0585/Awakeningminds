@@ -56,8 +56,10 @@
     sym: parmi(+R0.sym, C.syms, D0.sym), miroir: R0.miroir !== false, trait: parmi(R0.trait, C.traits, D0.trait),
     vit: parmi(+R0.vit, VITS, 1), mat: parmi(R0.mat, OUTILS, D0.mat), papier: parmi(R0.papier, PAPS, D0.papier),
     motif: parmi(R0.motif, MOTIFS, D0.motif), couronne: parmi(R0.couronne, COURS, D0.couronne), gab: parmi(R0.gab, GABS, D0.gab),
-    csym: R0.csym !== false, pk: typeof R0.pk === 'string' ? R0.pk : '', m: {}
+    csym: R0.csym !== false, pk: typeof R0.pk === 'string' ? R0.pk : '', m: {},
+    tech: parmi(R0.tech, C.techniques || ['crayon'], D0.tech || 'crayon')   // crayon, pastel ou peinture : gardée d'une visite à l'autre
   };
+  TECH = reg.tech;
   ['meditatif', 'transe', 'dessin'].forEach(function (md) {
     var q = (R0.m && R0.m[md]) || {}, o = { pal: palDe(md, q.pal) };
     if (!R0.m && R0.pal) o.pal = palDe(md, R0.pal);                        // la version d'avant : une seule palette pour tout
@@ -305,11 +307,12 @@
     var x = L.c, Z = CR.z, d = CR.P.dens, rt = o.rt || CR.rt, ang = (o.ang == null ? 0.7 : o.ang) + (rt() - 0.5) * 0.3, regle = o.regle || 'nonzero';
     if (o.cache) masque(L, ch, regle, o.cache === 2);
     x.save(); if (o.clip) x.clip(o.clip); x.clip(ch, regle);
-    x.fillStyle = motifR(x, tuileC(o.c, d), Z, ang, rt); x.fill(ch, regle);
-    x.globalAlpha = 0.6; x.fillStyle = motifR(x, tuileC(o.c, d), Z * 1.1, ang + 0.5, rt); x.fill(ch, regle); x.globalAlpha = 1;
+    var pz = zTech();
+    x.fillStyle = motifR(x, tuileC(o.c, d), Z * pz, ang, rt); x.fill(ch, regle);
+    if (TECH !== 'peinture') { x.globalAlpha = 0.6; x.fillStyle = motifR(x, tuileC(o.c, d), Z * 1.1, ang + 0.5, rt); x.fill(ch, regle); x.globalAlpha = 1; }
     if (o.c2) {
       var cx = o.vers === 'pointe' ? o.b : o.a, L0 = Math.max(0.004, Math.abs(o.b - o.a));
-      x.fillStyle = motifR(x, tuileC(o.c2, d), Z * 0.96, ang - 1.1, rt);
+      x.fillStyle = motifR(x, tuileC(o.c2, d), Z * 0.96 * pz, angDeg(ang), rt);
       [[0.36, 0.6], [0.52, 0.42], [0.7, 0.26]].forEach(function (q) { x.globalAlpha = q[1]; x.beginPath(); x.arc(cx, 0, L0 * q[0], 0, TAU); x.fill(); });
       x.globalAlpha = 1;
     }
@@ -320,9 +323,10 @@
       x.globalAlpha = 0.78; x.lineWidth = lw; x.stroke(ch);
       x.globalAlpha = 1;
     }
-    if (o.lum) {
+    if (o.lum && TECH === 'peinture') toucheClaire(x, o.lum[0], o.lum[1], o.lum[2], o.c, ang, rt);
+    else if (o.lum) {
       var q = o.lum, gr = x.createRadialGradient(q[0], q[1], 0, q[0], q[1], q[2]);
-      if (CR.P.clair) {                   // sur papier clair : moins appuyer, le papier se montre
+      if (eclaircit()) {                  // sur papier clair : moins appuyer, le papier se montre (la peinture, elle, pose une touche plus claire)
         gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(0.55, 'rgba(0,0,0,.24)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
         x.globalCompositeOperation = 'destination-out';
       } else {                            // sur papier noir : la couleur éclaircie au crayon blanc
@@ -332,7 +336,8 @@
       x.globalCompositeOperation = 'source-over';
     }
     x.restore();
-    if (o.deborde !== 0) {               // un peu de couleur qui dépasse le trait, comme quand on colorie vite
+    if (TECH === 'peinture') { if (!o.clip) bordPeint(x, ch, o.c, ang, rt, o.deborde === 0 ? 0.6 : 1); }
+    else if (o.deborde !== 0) {               // un peu de couleur qui dépasse le trait, comme quand on colorie vite
       x.save(); x.globalAlpha = 0.5; x.strokeStyle = motifR(x, tuileC(o.c, d), Z, ang, rt); x.lineWidth = 3.4 * CR.px; x.stroke(ch); x.restore();
     }
   }
@@ -493,7 +498,7 @@
     return res;
   }
   function finitCrayon(L, gs) {          // le grain du papier dans le crayon (et un peu dans l'encre), puis le coloriage glissé sous l'encre
-    crayonne(L.co, CR.P.k, gs);
+    finitCouleur(L.co, gs);               // selon la technique : crayon, pastel ou peinture
     crayonne(L.cv, 1.7, gs);
     var t = L.t; t.save(); t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = 'destination-over'; t.drawImage(L.co, 0, 0); t.restore();
     L.co.width = L.co.height = 1;
@@ -1418,19 +1423,30 @@
   // ── poser une couronne : n formes autour du centre, coloriées par couleur d'un seul geste ──
   function vCouronne(L, n, dec, forme, coul, o) {   // o.c2(i) : une deuxième couleur fondue vers o.vers ('base' ou 'pointe'), entre o.r0 et o.r1 ;
     o = o || {};                                     // o.lum : un reflet [x, y, rayon] dans chaque forme
-    var gr = {}, ordre = [], tout = vB(0), i, j = 0;
+    var gr = {}, ordre = [], tout = vB(0), i, j = 0, pinceau = TECH === 'peinture';
     for (i = 0; i < n; i++) {
       var a = (i + (dec || 0)) * TAU / n, c = coul ? coul(i) : null, c2 = c && o.c2 ? o.c2(i) : null;
       tout.tourne(a); forme(tout, i);
       if (c) {
         var k = c + '|' + c2;
-        if (!gr[k]) { gr[k] = { b: vB(0), c: c, c2: c2, an: [] }; ordre.push(k); }
-        gr[k].b.tourne(a); forme(gr[k].b, i); gr[k].an.push(a);
+        if (!gr[k]) { gr[k] = { b: vB(0), c: c, c2: c2, an: [], ps: [] }; ordre.push(k); }
+        if (pinceau) { var bi = vB(0).tourne(a); forme(bi, i); gr[k].ps.push(bi.p); }   // la peinture : chaque forme à part
+        else { gr[k].b.tourne(a); forme(gr[k].b, i); }
+        gr[k].an.push(a);
       }
     }
     if (o.cache) masque(L, tout.p, 'nonzero', o.cache === 2);
     ordre.forEach(function (k) {
       var g = gr[k], an = (o.ang == null ? 0.5 : o.ang) + 0.7 * j++;
+      if (pinceau) {                     // les coups de pinceau suivent chaque forme, de la base vers la pointe
+        g.ps.forEach(function (P, m) {
+          var a = g.an[m];
+          colorie(L, P, { c: g.c, lw: o.lw == null ? 0.006 : o.lw, ang: a, deborde: o.deborde == null ? 0 : o.deborde, regle: o.regle, clip: o.clip });
+          if (g.c2) vDeg(L, P, g.c2, o.r0, o.r1, o.vers, a);
+          if (o.lum) vLum(L, P, [a], o.lum, g.c);
+        });
+        return;
+      }
       colorie(L, g.b.p, { c: g.c, lw: o.lw == null ? 0.006 : o.lw, ang: an, deborde: o.deborde == null ? 0 : o.deborde, regle: o.regle, clip: o.clip });
       if (g.c2) vDeg(L, g.b.p, g.c2, o.r0, o.r1, o.vers, an);
       if (o.lum) vLum(L, g.b.p, g.an, o.lum, g.c);
@@ -1440,7 +1456,7 @@
   function vDeg(L, P, c2, r0, r1, vers, ang) {   // la deuxième couleur, en trois passages de plus en plus larges depuis la base (ou la pointe)
     var x = L.c, Lr = r1 - r0;
     x.save(); x.clip(P);
-    x.fillStyle = motifR(x, tuileC(c2, CR.P.dens), CR.z * 0.96, ang - 1.1, CR.rt);
+    x.fillStyle = motifR(x, tuileC(c2, CR.P.dens), CR.z * 0.96 * zTech(), angDeg(ang), CR.rt);
     [[0.36, 0.6], [0.52, 0.42], [0.7, 0.26]].forEach(function (q) {
       x.globalAlpha = q[1];
       x.fill(vers === 'pointe' ? anneauP(r1 - Lr * q[0], r1 + 0.02) : anneauP(Math.max(0, r0 - 0.02), r0 + Lr * q[0]), 'evenodd');
@@ -1450,10 +1466,14 @@
   function vLum(L, P, angles, lum, c) {  // un reflet dans chaque forme : moins de crayon sur papier clair, un voile clair sur papier sombre
     var x = L.c, rr = lum[2], cl = mix(c, BLANC, 0.5);
     x.save(); x.clip(P);
-    if (CR.P.clair) x.globalCompositeOperation = 'destination-out';
+    if (TECH === 'peinture') {           // la peinture : une touche plus claire, en coups de pinceau dans le sens de la forme
+      angles.forEach(function (a) { var ca = Math.cos(a), sa = Math.sin(a); toucheClaire(x, lum[0] * ca - lum[1] * sa, lum[0] * sa + lum[1] * ca, rr, c, a, CR.rt); });
+      x.restore(); return;
+    }
+    var dx = eclaircit(); if (dx) x.globalCompositeOperation = 'destination-out';
     angles.forEach(function (a) {
       var ca = Math.cos(a), sa = Math.sin(a), cx = lum[0] * ca - lum[1] * sa, cy = lum[0] * sa + lum[1] * ca, gr = x.createRadialGradient(cx, cy, 0, cx, cy, rr);
-      if (CR.P.clair) { gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(0.55, 'rgba(0,0,0,.24)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); }
+      if (dx) { gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(0.55, 'rgba(0,0,0,.24)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); }
       else { gr.addColorStop(0, rgba(cl, 0.6)); gr.addColorStop(0.55, rgba(cl, 0.28)); gr.addColorStop(1, rgba(cl, 0)); }
       x.fillStyle = gr; x.fillRect(cx - rr, cy - rr, 2 * rr, 2 * rr);
     });
@@ -1938,6 +1958,197 @@
     return termine4(S, q, Ls, 16, p, avecSpirale, unique, 'tibetain', [0.062, 0.196, 0.6, 0.625, 0.7, 0.772, 0.8, 0.935]);
   }
 
+  // ───────────── la technique (12-12, demande d'Edouard : « respecte le style crayon, rajoute pastel, peinture avec trait pinceau visible ») ─────────────
+  // Le même mandala, rendu de trois façons. Tout se décide à la construction (une fois par couronne) : l'animation ne refait rien.
+  //   Crayon :   le crayon de couleur du premier tour, ses traits presque parallèles, le grain du papier dans la couleur.
+  //   Pastel :   une poudre douce posée à plat, estompée d'une couleur à l'autre, un peu de poudre au-delà du trait, un grain très marqué.
+  //   Peinture : une couche couvrante, des coups de pinceau dont on voit les poils, un léger relief, des bords un peu irréguliers.
+  var TECH;                              // réglée au départ par l'interface (la technique gardée), puis à chaque choix (déclarée sans valeur : ce bloc vient après)
+  function tuileTech(c, d) { return TECH === 'pastel' ? tuilePastel(c, d) : TECH === 'peinture' ? tuilePinceau(c, d) : tuileCrayon(c, d); }
+  function oublieTuiles() {              // en changeant de technique : les textures des deux autres ne servent plus, la mémoire du téléphone respire
+    var garde = { crayon: 'cr', pastel: 'ps', peinture: 'pn' }[TECH];
+    for (var q in TUI) {
+      var p2 = q.slice(0, 2);
+      if (((p2 === 'cr' || p2 === 'ps' || p2 === 'pn') && p2 !== garde) || (q.charAt(0) === 'g' && q.indexOf('g' + TECH) !== 0)) delete TUI[q];
+    }
+    nTUI = nPAS = nPIN = nTG = 0;
+  }
+  function videTuiles(p2, n) { for (var q in TUI) if (q.charAt(0) === p2.charAt(0) && q.charAt(1) === p2.charAt(1)) delete TUI[q]; return n; }
+  var nPAS = 0, nPIN = 0;
+  var PAST = null;
+  function structurePastel() {           // la poudre, dessinée une seule fois en gris : son ton (128 la couleur même) et sa couverture
+    if (PAST) return PAST;
+    var n = 128, cv = toile0(n), x = cv.getContext('2d'), r = alea(7717), i, dx, dy;
+    var gris = function (v, a) { var g = Math.round(128 + 127 * v); return 'rgba(' + g + ',' + g + ',' + g + ',' + a + ')'; };
+    x.fillStyle = gris(0, 0.65); x.fillRect(0, 0, n, n);
+    for (i = 0; i < 80; i++) {           // des taches rondes et floues, plus claires ou plus sombres
+      var px = r() * n, py = r() * n, R = 5 + r() * 13, t = r(), v = t < 0.45 ? 1 : t < 0.75 ? -1 : 0, a = (0.1 + r() * 0.2) * 1.25;
+      for (dx = -1; dx <= 1; dx++) for (dy = -1; dy <= 1; dy++) {
+        var X = px + dx * n, Y = py + dy * n; if (X < -R || X > n + R || Y < -R || Y > n + R) continue;
+        var g = x.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, gris(v, a)); g.addColorStop(1, gris(v, 0));
+        x.fillStyle = g; x.fillRect(X - R, Y - R, 2 * R, 2 * R);
+      }
+    }
+    x.lineCap = 'round';
+    for (i = 0; i < 18; i++) {           // les traces larges du bâton couché
+      var an = (r() - 0.5) * 0.3, L = 40 + r() * 60, w = 7 + r() * 8, qx = r() * n, qy = r() * n, a2 = (0.08 + r() * 0.12) * 1.25, v3 = r() < 0.5 ? 1 : 0;
+      var ca = Math.cos(an), sa = Math.sin(an);
+      for (dx = -1; dx <= 1; dx++) for (dy = -1; dy <= 1; dy++) {
+        var x0 = qx + dx * n - ca * L / 2, y0 = qy + dy * n - sa * L / 2, x1 = qx + dx * n + ca * L / 2, y1 = qy + dy * n + sa * L / 2;
+        if (Math.max(x0, x1) < -w || Math.min(x0, x1) > n + w || Math.max(y0, y1) < -w || Math.min(y0, y1) > n + w) continue;
+        var g2 = x.createLinearGradient(x0, y0, x1, y1);
+        g2.addColorStop(0, gris(v3, 0)); g2.addColorStop(0.25, gris(v3, a2)); g2.addColorStop(0.75, gris(v3, a2)); g2.addColorStop(1, gris(v3, 0));
+        x.strokeStyle = g2; x.lineWidth = w; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke();
+      }
+    }
+    var d = x.getImageData(0, 0, n, n).data, V = new Float32Array(n * n), A = new Float32Array(n * n);
+    for (i = 0; i < n * n; i++) { V[i] = (d[i * 4] - 128) / 127; A[i] = d[i * 4 + 3] / 255; }
+    cv.width = cv.height = 1;
+    return (PAST = { v: V, a: A });
+  }
+  function tuilePastel(c, dens) {        // la poudre dans une couleur : plus ou moins couvrante selon le papier
+    var cle = 'ps' + c + '|' + dens;
+    if (TUI[cle]) return TUI[cle];
+    if (++nPAS > 160) nPAS = videTuiles('ps', 1);
+    var S0 = structurePastel(), V = S0.v, A = S0.a, n = 128, cv = toile0(n), x = cv.getContext('2d'), im = x.createImageData(n, n), d = im.data;
+    var cl = mix(c, BLANC, 0.32), cs = mix(c, fonce(c), 0.4), tr = (1 - Math.min(0.9, 0.5 * dens)) / 0.35, i, p, v, q;
+    for (i = 0, p = 0; i < n * n; i++, p += 4) {
+      v = V[i]; q = v >= 0 ? cl : cs; if (v < 0) v = -v;
+      d[p] = c[0] + (q[0] - c[0]) * v; d[p + 1] = c[1] + (q[1] - c[1]) * v; d[p + 2] = c[2] + (q[2] - c[2]) * v;
+      d[p + 3] = 255 * Math.max(0, 1 - (1 - A[i]) * tr);
+    }
+    x.putImageData(im, 0, 0);
+    return (TUI[cle] = cv);
+  }
+  var PINS = null;
+  function structurePinceau() {          // les coups de pinceau, dessinés une seule fois en gris : 128 la couleur même, plus clair ou plus sombre autour
+    if (PINS) return PINS;
+    var n = 128, cv = toile0(n), x = cv.getContext('2d'), r = alea(48611), i, k, dx, dy;
+    var gris = function (v, a) { var g = Math.round(128 + 127 * Math.max(-1, Math.min(1, v))); return 'rgba(' + g + ',' + g + ',' + g + ',' + a + ')'; };
+    x.fillStyle = 'rgb(128,128,128)'; x.fillRect(0, 0, n, n); x.lineCap = 'round';
+    for (i = 0; i < 26; i++) {           // chaque coup d'un ton voisin, fait de poils, une arête claire d'un côté, une ombre de l'autre
+      var px = r() * n, py = r() * n, L = 52 + r() * 72, w = 9 + r() * 10, an = (r() - 0.5) * 0.12, bend = (r() - 0.5) * 9, nb = Math.max(6, Math.round(w / 1.25));
+      var tv = r() < 0.5 ? 0.12 + r() * 0.3 : -(0.1 + r() * 0.32), poils = [];
+      for (k = 0; k < nb; k++) {
+        var v = r(), pv = v < 0.3 ? tv + (-1 - tv) * (0.18 + r() * 0.25) : v > 0.78 ? tv + (1 - tv) * (0.2 + r() * 0.25) : tv;
+        poils.push([(k / (nb - 1) - 0.5) * w, r() * 0.16, r() * 0.26, 0.6 + r() * 0.38, pv, 1.3 + r() * 1.1]);
+      }
+      var ca = Math.cos(an), sa = Math.sin(an), hl = 0.5 + r() * 0.25, ho = 0.38 + r() * 0.2;
+      for (dx = -1; dx <= 1; dx++) for (dy = -1; dy <= 1; dy++) {
+        var cx = px + dx * n, cy = py + dy * n, m2 = L / 2 + w;
+        if (cx + m2 < 0 || cx - m2 > n || cy + m2 < 0 || cy - m2 > n) continue;
+        var trace = function (o, d0, d1) {
+          var x0 = cx - ca * L * (0.5 - d0) - sa * o, y0 = cy - sa * L * (0.5 - d0) + ca * o, x1 = cx + ca * L * (0.5 - d1) - sa * o, y1 = cy + sa * L * (0.5 - d1) + ca * o;
+          x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo((x0 + x1) / 2 - sa * bend, (y0 + y1) / 2 + ca * bend, x1, y1); x.stroke();
+        };
+        for (k = 0; k < nb; k++) { var q = poils[k]; x.strokeStyle = gris(q[4], q[3]); x.lineWidth = q[5]; trace(q[0], q[1], q[2]); }
+        x.strokeStyle = gris(-1, ho); x.lineWidth = 1.5; trace(w / 2 + 0.6, poils[nb - 1][1], poils[nb - 1][2]);        // l'ombre sous le bord du coup
+        x.strokeStyle = gris(1, hl); x.lineWidth = 1.2; trace(-w / 2 - 0.3, poils[0][1], poils[0][2]);                 // la lumière sur l'arête de la pâte
+      }
+    }
+    var d = x.getImageData(0, 0, n, n).data, V = new Float32Array(n * n);
+    for (i = 0; i < n * n; i++) V[i] = (d[i * 4] - 128) / 127;
+    cv.width = cv.height = 1;
+    return (PINS = V);
+  }
+  function tuilePinceau(c) {             // les coups de pinceau dans une couleur : vers son ton clair (au-dessus de 0) ou son ton sombre (en dessous)
+    var cle = 'pn' + c;
+    if (TUI[cle]) return TUI[cle];
+    if (++nPIN > 160) nPIN = videTuiles('pn', 1);
+    var V = structurePinceau(), n = 128, cv = toile0(n), x = cv.getContext('2d'), im = x.createImageData(n, n), d = im.data;
+    var cl = mix(c, BLANC, 0.4), cs = mix(c, fonce(c), 0.62), i, p, v, q;
+    for (i = 0, p = 0; i < n * n; i++, p += 4) {
+      v = V[i]; q = v >= 0 ? cl : cs; if (v < 0) v = -v;
+      d[p] = c[0] + (q[0] - c[0]) * v; d[p + 1] = c[1] + (q[1] - c[1]) * v; d[p + 2] = c[2] + (q[2] - c[2]) * v; d[p + 3] = 255;
+    }
+    x.putImageData(im, 0, 0);
+    return (TUI[cle] = cv);
+  }
+  function estompe(cv, f) {              // le pastel estompé au doigt : les couleurs fondues entre elles, un peu de poudre au-delà du bord
+    var w = cv.width, h = cv.height; if (w < 8 || h < 8) return;
+    var src = cv, tw = w, th = h, t;
+    while (tw / 2 >= w / f && tw > 8) {  // des réductions de moitié : un flou propre, partout pareil
+      tw = Math.round(tw / 2); th = Math.round(th / 2);
+      t = document.createElement('canvas'); t.width = tw; t.height = th;
+      var tx = t.getContext('2d'); tx.imageSmoothingEnabled = true; tx.drawImage(src, 0, 0, tw, th);
+      if (src !== cv) src.width = src.height = 1;
+      src = t;
+    }
+    if (src === cv) return;
+    var x = cv.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingEnabled = true;
+    x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.5; x.drawImage(src, 0, 0, w, h);
+    x.globalCompositeOperation = 'destination-over'; x.globalAlpha = 0.4; x.drawImage(src, 0, 0, w, h);
+    x.restore(); src.width = src.height = 1;
+  }
+  var DPAS = null, LPAS = {};
+  function dentsPastel() {               // le grain du papier à pastel : plus fin et plus serré que celui du papier à dessin
+    if (DPAS) return DPAS;
+    var n = 256, r = alea(5303), A = treillis(128, r), B2 = treillis(64, r), v = new Float32Array(n * n), x, y, i;
+    for (y = 0; y < n; y++) for (x = 0; x < n; x++) v[y * n + x] = 0.42 * vn(A, x / 2, y / 2) + 0.18 * vn(B2, x / 4, y / 4) + 0.4 * r();
+    egalise(v); DPAS = new Uint8Array(n * n);
+    for (i = 0; i < n * n; i++) DPAS[i] = Math.min(255, Math.round(v[i] * 255));
+    return DPAS;
+  }
+  function lutPastel(k1, m) {            // la poudre couvre les bosses du papier et n'entre qu'un peu dans les creux (m : ce qu'il en reste au fond)
+    var cle = k1 + '|' + m; if (LPAS[cle]) return LPAS[cle];
+    var L = new Uint8Array(65536), a, g, pa, t, f;
+    for (a = 0; a < 256; a++) {
+      pa = a / 255; t = 1 - pa * k1; f = Math.min(1, pa * 1.12);
+      for (g = 0; g < 256; g++) L[(a << 8) | g] = Math.round(255 * f * (m + (1 - m) * lisse(t - 0.16, t + 0.16, g / 255)));
+    }
+    return (LPAS[cle] = L);
+  }
+  function poudre(cv, P, gs) {           // le pastel sur le grain : un semis fin et serré de papier entre les grains de poudre
+    var w = cv.width, h = cv.height; if (w < 2) return;
+    var x = cv.getContext('2d'), im = x.getImageData(0, 0, w, h), d = im.data, G = dentsPastel(), Lt = lutPastel(0.9, P.clair ? 0.14 : 0.3), inv = 1 / Math.max(0.5, gs);
+    var gx = new Int32Array(w), X, Y, p, a, row;
+    for (X = 0; X < w; X++) gx[X] = (X * inv | 0) & 255;
+    for (Y = 0; Y < h; Y++) {
+      row = ((Y * inv | 0) & 255) << 8; p = Y * w * 4 + 3;
+      for (X = 0; X < w; X++, p += 4) { a = d[p]; if (a) d[p] = Lt[(a << 8) | G[row | gx[X]]]; }
+    }
+    x.putImageData(im, 0, 0);
+  }
+  function finitCouleur(co, gs) {        // le grain du papier dans la couleur, selon la technique
+    if (TECH === 'pastel') { estompe(co, 4); poudre(co, CR.P, gs); }   // estompé au doigt, puis le grain du papier à pastel
+    else if (TECH === 'peinture') relief(co, gs);                     // la peinture couvre le grain ; la pâte prend un peu de relief
+    else crayonne(co, CR.P.k, gs);
+  }
+  function relief(cv, gs) {              // l'empâtement : la lumière vient d'en haut à gauche, chaque crête de pâte s'éclaire d'un côté et s'ombre de l'autre
+    var w = cv.width, h = cv.height; if (w < 8 || h < 8) return;
+    var x = cv.getContext('2d'), im = x.getImageData(0, 0, w, h), d = im.data, o = Math.max(1, Math.round(gs)), s = new Uint8ClampedArray(d);
+    var dp = (o * w + o) * 4, X, Y, p, q, r2, e;
+    for (Y = o; Y < h - o; Y++) {
+      p = (Y * w + o) * 4;
+      for (X = o; X < w - o; X++, p += 4) {
+        if (s[p + 3] < 200) continue;
+        q = p - dp; r2 = p + dp; if (s[q + 3] < 200 || s[r2 + 3] < 200) continue;
+        e = ((s[q] + s[q + 1] + s[q + 2]) - (s[r2] + s[r2 + 1] + s[r2 + 2])) * 0.16;
+        e = e > 20 ? 20 : e < -20 ? -20 : e;
+        d[p] = s[p] + e; d[p + 1] = s[p + 1] + e; d[p + 2] = s[p + 2] + e;
+      }
+    }
+    x.putImageData(im, 0, 0);
+  }
+  function zTech() { return TECH === 'peinture' ? 1.25 : 1; }                   // les coups de pinceau, plus larges que les traits du crayon
+  function angDeg(a) { return TECH === 'peinture' ? a + 0.06 : a - 1.1; }      // la deuxième couleur : le crayon croise ses traits, le pinceau suit les siens
+  function eclaircit() { return CR.P.clair && TECH !== 'peinture'; }           // le reflet : sur papier clair le crayon appuie moins ; la peinture couvre, elle pose du clair
+  function toucheClaire(x, cx, cy, rr, c, ang, rt) {   // le reflet peint : une touche plus claire, en coups de pinceau, plus dense au milieu
+    x.save(); x.fillStyle = motifR(x, tuileC(mix(c, BLANC, 0.42), CR.P.dens), CR.z * zTech(), ang, rt || CR.rt);
+    [[0.92, 0.18], [0.64, 0.24], [0.38, 0.3]].forEach(function (q) { x.globalAlpha = q[1]; x.beginPath(); x.arc(cx, cy, rr * q[0], 0, TAU); x.fill(); });
+    x.restore();
+  }
+  function bordPeint(x, ch, c, ang, rt, f) {   // le bord d'un aplat peint : le pinceau dépasse un peu, par endroits, et plus ou moins (f : moins près d'un voisin)
+    var px = CR.px * (f || 1), d = [], e = [], i;
+    for (i = 0; i < 6; i++) { d.push((3 + rt() * 12) * px, (2 + rt() * 9) * px); e.push((2 + rt() * 6) * px, (4 + rt() * 14) * px); }
+    x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+    x.strokeStyle = motifR(x, tuileC(c, CR.P.dens), CR.z * zTech(), ang, rt);
+    x.globalAlpha = 0.9; x.lineWidth = 3 * px; x.stroke(ch);                                         // le bord couvert
+    x.setLineDash(d); x.lineDashOffset = rt() * 40 * px; x.lineWidth = 5.2 * px; x.stroke(ch);      // ici et là, la peinture dépasse
+    x.setLineDash(e); x.lineDashOffset = rt() * 40 * px; x.lineWidth = 7 * px; x.globalAlpha = 0.75; x.stroke(ch);
+    x.restore();
+  }
+
   function flou(cv) {           // une copie très floue (réduite puis agrandie) : la lueur d'une couronne, faite une seule fois
     var a = toile0(Math.max(8, Math.round(cv.width / 4))); a.getContext('2d').drawImage(cv, 0, 0, a.width, a.width);
     var b = toile0(Math.max(4, Math.round(cv.width / 12))); b.getContext('2d').drawImage(a, 0, 0, b.width, b.width);
@@ -1997,13 +2208,13 @@
 
   // ───────────── les couleurs, en ronds coloriés au crayon sur un bout de papier ─────────────
   var nTG = 0;
-  function tuileGrain(c, P) {            // le crayon déjà posé sur le grain du papier : le dessin n'a pas à repasser pixel par pixel
-    var cle = 'g' + c + '|' + P.dens + '|' + P.k;
+  function tuileGrain(c, P) {            // la couleur déjà posée sur le grain du papier, selon la technique : le dessin n'a pas à repasser pixel par pixel
+    var cle = 'g' + TECH + c + '|' + P.dens + '|' + P.k;
     if (TUI[cle]) return TUI[cle];
     if (++nTG > 48) { for (var q in TUI) if (q.charAt(0) === 'g') delete TUI[q]; nTG = 1; }
-    var t = tuileCrayon(c, P.dens), cv = toile0(256), x = cv.getContext('2d');
+    var t = tuileTech(c, P.dens), cv = toile0(256), x = cv.getContext('2d');
     x.drawImage(t, 0, 0); x.drawImage(t, 128, 0); x.drawImage(t, 0, 128); x.drawImage(t, 128, 128);
-    crayonne(cv, P.k, 1);
+    if (TECH === 'pastel') poudre(cv, P, 1); else if (TECH !== 'peinture') crayonne(cv, P.k, 1);
     return (TUI[cle] = cv);
   }
   function remplit(x, ch, c, P, Z, rt, regle, an, lw) {   // colorier une forme au crayon : deux passages croisés, un bord appuyé
@@ -2317,7 +2528,7 @@
   // Même fonction « colorie » que les mandalas de méditation et de transe : deux passages de crayon croisés, une deuxième
   // nuance fondue depuis la base ou la pointe, un bord plus appuyé, un endroit plus clair, puis l'encre, les détails et les
   // reflets. Sur le dessin, le crayon est déjà posé sur le grain du papier (aucun passage pixel par pixel à chaque toucher).
-  function tuileC(c, d) { return CR.tuile ? CR.tuile(c) : tuileCrayon(c, d); }
+  function tuileC(c, d) { return CR.tuile ? CR.tuile(c) : tuileTech(c, d); }   // le dessin a sa tuile ; sinon celle de la technique
   function crayonDessin(u) {             // le crayon du dessin : le papier choisi, et le crayon déjà posé sur son grain
     var P = papierDessin(), gs = Math.max(0.8, u * 2 / U / 1000);
     return { P: P, z: gs / u, px: gs / u, rt: alea(7), tuile: function (c) { return tuileGrain(c, P); } };
@@ -2698,7 +2909,7 @@
   }
   function mandDe(md) {          // le mandala d'un mode, refait seulement si sa forme, sa graine, sa palette ou la taille ont changé
     md = mt(md);
-    var o = reg.m[md], p = pal(md), cle = S + '|' + o.fam + '|' + o.graine + '|' + p.cle, m = mands[md];
+    var o = reg.m[md], p = pal(md), cle = S + '|' + o.fam + '|' + o.graine + '|' + p.cle + '|' + reg.tech, m = mands[md];
     if (!m || m.cle !== cle) { m = construit(S, o.graine, o.fam, p, md === 'transe'); m.cle = cle; mands[md] = m; }
     return m;
   }
@@ -2909,6 +3120,14 @@
       return;
     }
     else if (nom === 'papier') { reg.papier = v; papierUI(); refaitCouche(); if (pkB.length) construitBarre(); }
+    else if (nom === 'tech') {               // la technique : le même mandala (ou le même dessin) refait au crayon, au pastel ou au pinceau
+      if (v === reg.tech) return;
+      reg.tech = TECH = v; oublieTuiles(); garde(); root.setAttribute('data-tech', v);
+      dire(M.t('tech_dire', { t: (T.techs || {})[v] || v }));
+      setTimeout(peintPastilles, 40);
+      if (reg.mode === 'dessin') { refaitCouche(); if (pkB.length) construitBarre(); demande(); return; }
+      instantane(); regenere(); demande(); return;
+    }
     else return;
     garde(); demande();
   }
@@ -2984,7 +3203,7 @@
 
   // ───────────── départ ─────────────
   ['mode', 'duree', 'son', 'sym', 'trait', 'mat', 'papier', 'motif', 'couronne', 'gab'].forEach(function (n) { coche(n, reg[n]); });
-  coche('style', reg.m.meditatif.style); coche('styleT', reg.m.transe.style);
+  coche('style', reg.m.meditatif.style); coche('styleT', reg.m.transe.style); coche('tech', reg.tech); root.setAttribute('data-tech', reg.tech);
   el.miroir.checked = reg.miroir; if (el.csym) el.csym.checked = reg.csym;
   root.setAttribute('data-mode', reg.mode); root.setAttribute('data-mat', reg.mat);
   palUI(); couleurs(); volUI(); vitUI(); nuUI(false); papierUI(); etatUI('repos'); boutons();
