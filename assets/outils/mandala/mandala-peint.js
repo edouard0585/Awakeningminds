@@ -22,7 +22,7 @@
   var el = {
     scene: $('.md-scene'), cv: $('.md-cv'), aide: $('.md-aide'), i1: $('.md-i1'), go: $('.md-go'), stop: $('.md-stop'),
     pe: $('.md-pe'), fin: $('.md-fin'), dire: $('.md-dire'), vol: $('.md-vol input'), volb: $('.md-vol'),
-    annuler: $('.md-annuler'), effacer: $('.md-effacer'), miroir: $('#md-miroir'), csym: $('#md-csym'), vit: $('.md-vitr'), vitv: $('.md-vit-v'),
+    annuler: $('.md-annuler'), effacer: $('.md-effacer'), miroir: $('#md-miroir'), csym: $('#md-csym'), evo: $('#md-evo'), vit: $('.md-vitr'), vitv: $('.md-vit-v'),
     cpt: $('.md-cpt'), cdire: $('.md-cdire'), nu: $('.md-nu'),
     pcb: $('.md-pc'), pcg: $('.md-pcg'), pcn: $('.md-pcn'), pcl: $('.md-pcl'), pdire: $('.md-pdire'), pk0: $('.md-pk0'), pk0c: $('.md-pk0 canvas')
   };
@@ -57,7 +57,8 @@
     vit: parmi(+R0.vit, VITS, 1), mat: parmi(R0.mat, OUTILS, D0.mat), papier: parmi(R0.papier, PAPS, D0.papier),
     motif: parmi(R0.motif, MOTIFS, D0.motif), couronne: parmi(R0.couronne, COURS, D0.couronne), gab: parmi(R0.gab, GABS, D0.gab),
     csym: R0.csym !== false, pk: typeof R0.pk === 'string' ? R0.pk : '', m: {},
-    tech: parmi(R0.tech, C.techniques || ['crayon'], D0.tech || 'crayon')   // crayon, pastel ou peinture : gardée d'une visite à l'autre
+    tech: parmi(R0.tech, C.techniques || ['crayon'], D0.tech || 'crayon'),  // crayon, pastel ou peinture : gardée d'une visite à l'autre
+    evol: R0.evol === true                // la métamorphose (2a bis) : éteinte tant qu'on ne l'a pas choisie
   };
   TECH = reg.tech;
   ['meditatif', 'transe', 'dessin'].forEach(function (md) {
@@ -80,7 +81,7 @@
     return a[0] >>> 0;
   }
   function autreFam(md, sauf) { var l = FAMS[md].filter(function (f) { return f !== sauf; }); return l[tire() % l.length]; }
-  var h0 = (location.hash || '').match(/^#m=([0-9a-z]{1,8})(?:\.([a-z]+))?(?:\.([0-9a-z]{1,12}))?(?:-([a-z]+))?$/);
+  var h0 = (location.hash || '').match(/^#m=([0-9a-z]{1,8})(?:\.([a-z]+))?(?:\.([0-9a-z]{1,12}))?(?:-([a-z]+))?(?:~([0-9]{1,2}))?$/), ROT0 = null;
   ['meditatif', 'transe'].forEach(function (md) {          // chaque visite : une variante neuve de la forme choisie (au hasard : une autre forme du mode)
     var o = reg.m[md]; o.graine = tire(); o.fam = o.style === 'hasard' ? autreFam(md, o.fam) : o.style;
   });
@@ -91,6 +92,7 @@
     o0.graine = parseInt(h0[1], 36) >>> 0; o0.fam = parmi(fam0, FAMS[md0], FAMS[md0][0]);
     if (h0[2]) { o0.pal = palDe(md0, h0[2]); o0.coul = deLaPalette(o0.pal); }
     var hc = h0[3] ? demasque(h0[3]) : []; if (hc.length) o0.coul = hc;
+    if (h0[5]) ROT0 = { md: md0, r: +h0[5] };          // les couleurs déplacées par la métamorphose (« ~2 ») : le même dessin, exactement
     reg.mode = md0;
   }
   function garde() { M.garde('mandala', reg); }
@@ -2880,12 +2882,13 @@
     last = t;
     var cible = reg.mode === 'transe' ? 1 : 0;
     kT = M.reduit ? cible : kT + (cible - kT) * (1 - Math.exp(-dt / 1.6));
-    if (kT > 0.01 && mand && !mand.spi && reg.mode === 'transe') spirale(mand, pal('transe'));
+    if (kT > 0.01 && mand && !mand.spi && reg.mode === 'transe') spirale(mand, palVue('transe'));
     if (!M.reduit) {
       var vit = reg.vit, v = TAU / 240 * (1 + 1.3 * kT) * vit;
       for (var i = 0; i < 4; i++) angs[i] += mand ? mand.c[i].v * v * dt : 0;
       angS += TAU / 40 * dt * Math.min(vit, 80 / Math.max(8, mand ? mand.bras : 8));
       tb += dt * Math.sqrt(vit);                // la respiration suit la vitesse, plus doucement
+      evoPas(dt);                               // la métamorphose, si elle est choisie
       if (reg.mode === 'dessin' && traits.length && !enCours && reg.mat !== 'colorier' && t - geste > 1.2) angD += TAU / 150 * dt * vit;
     }
     dessine();
@@ -2894,7 +2897,7 @@
   function dessine() {
     if (!S || (reg.mode !== 'dessin' && !mand)) return;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, S, S);
-    if (reg.mode === 'dessin') composeDessin(g, S, true); else compose(g, S, tb, mand, angs, angS, kT);
+    if (reg.mode === 'dessin') composeDessin(g, S, true); else { compose(g, S, tb, mand, angs, angS, kT); evoDessine(); }
     if (ancien) {
       var f = (performance.now() - fondu0) / 900;
       if (f >= 1 || M.reduit) ancien = null; else { g.globalAlpha = 1 - f * f * (3 - 2 * f); g.drawImage(ancien, 0, 0, S, S); g.globalAlpha = 1; }
@@ -2909,7 +2912,7 @@
   }
   function mandDe(md) {          // le mandala d'un mode, refait seulement si sa forme, sa graine, sa palette ou la taille ont changé
     md = mt(md);
-    var o = reg.m[md], p = pal(md), cle = S + '|' + o.fam + '|' + o.graine + '|' + p.cle + '|' + reg.tech, m = mands[md];
+    var o = reg.m[md], p = palVue(md), cle = S + '|' + o.fam + '|' + o.graine + '|' + p.cle + '|' + reg.tech, m = mands[md];
     if (!m || m.cle !== cle) { m = construit(S, o.graine, o.fam, p, md === 'transe'); m.cle = cle; mands[md] = m; }
     return m;
   }
@@ -3059,9 +3062,9 @@
     el.vit.setAttribute('aria-valuetext', (C.vit_dire || [])[i] || String(reg.vit));
     if (el.vitv) ecrit(el.vitv, (C.vit_txt || [])[i] || '×' + reg.vit);
   }
-  function ancre() {            // #m=<graine>.<palette>[.<couleurs si ce ne sont pas celles de la palette>]-<forme>
-    var o = reg.m[mt(reg.mode)], l = deLaPalette(o.pal);
-    return '#m=' + o.graine.toString(36) + '.' + o.pal + (l.join() === o.coul.join() ? '' : '.' + masqueCoul(o.coul)) + '-' + o.fam;
+  function ancre() {            // #m=<graine>.<palette>[.<couleurs si ce ne sont pas celles de la palette>]-<forme>[~<couleurs déplacées par la métamorphose>]
+    var o = reg.m[mt(reg.mode)], l = deLaPalette(o.pal), r = rotEvo();
+    return '#m=' + o.graine.toString(36) + '.' + o.pal + (l.join() === o.coul.join() ? '' : '.' + masqueCoul(o.coul)) + '-' + o.fam + (r ? '~' + r : '');
   }
   function lien() { if (reg.mode === 'dessin') return; try { history.replaceState(null, '', location.pathname + location.search + ancre()); } catch (e) {} }
   // les couleurs choisies du mode : pastilles pressées ou non, compteur, grisées à 10 ; le mandala se refait juste après
@@ -3080,7 +3083,7 @@
     nuUI(true); garde(); if (/^#m=/.test(location.hash)) lien(); aria();
     clearTimeout(tCoul);
     if (reg.mode === 'dessin') { construitBarre(); return; }   // le dessin : la barre des couleurs suit tout de suite
-    tCoul = setTimeout(function () { instantane(); regenere(); demande(); }, 140);
+    tCoul = setTimeout(function () { evoRaz(true); instantane(); regenere(); demande(); }, 140);
   }
   function basculeCouleur(k) {
     var o = cur(), i = o.coul.indexOf(k);
@@ -3099,7 +3102,7 @@
     var o;
     if (nom === 'mode') {
       if (v === reg.mode) return;
-      instantane(); reg.mode = v; kT = v === 'transe' ? 1 : 0;   // le fondu enchaîné fait la transition d'un mandala à l'autre
+      evoRaz(); instantane(); reg.mode = v; kT = v === 'transe' ? 1 : 0;   // le fondu enchaîné fait la transition d'un mandala à l'autre
       regenere(); modeUI(); if (/^#m=/.test(location.hash)) lien();
     }
     else if (nom === 'pal') { o = cur(); if (o.pal === v) return; o.pal = v; o.coul = deLaPalette(v); couleurs(); couleursChangent(); return; }
@@ -3126,7 +3129,7 @@
       dire(M.t('tech_dire', { t: (T.techs || {})[v] || v }));
       setTimeout(peintPastilles, 40);
       if (reg.mode === 'dessin') { refaitCouche(); if (pkB.length) construitBarre(); demande(); return; }
-      instantane(); regenere(); demande(); return;
+      evoRaz(); instantane(); regenere(); demande(); return;
     }
     else return;
     garde(); demande();
@@ -3134,6 +3137,7 @@
   root.addEventListener('change', function (e) {
     var t = e.target;
     if (t === el.miroir) { reg.miroir = t.checked; garde(); return; }
+    if (t === el.evo) { reg.evol = t.checked; garde(); evoUI(true); return; }
     if (t === el.csym) { reg.csym = t.checked; garde(); return; }
     if (t.name && t.name.indexOf('md-') === 0) change(t.name.slice(3), t.value);
   });
@@ -3145,7 +3149,7 @@
   if (el.vit) el.vit.addEventListener('input', function () { reg.vit = VITS[+el.vit.value] || 1; vitUI(); garde(); demande(); });
   function nouveau() {          // une variante neuve de la forme choisie (au hasard : une autre forme du même mode)
     if (reg.mode === 'dessin') return;
-    instantane();
+    evoRaz(); instantane();
     var md = mt(reg.mode), o = reg.m[md], fam = o.style === 'hasard' ? autreFam(md, o.fam) : o.style, s = tire(), essai = 0;
     TYPES = papiersDe(pal(md), fam);                // dans le même style, la variante neuve prend aussi un autre papier (s'il y a le choix)
     var t0 = fam === o.fam && TYPES.length > 1 ? typeDe(o.graine, fam) : null;
@@ -3163,7 +3167,7 @@
       x.drawImage(toileDeFond(Z, null, reg.papier, true, [], 'dessin', 0), 0, 0); x.save(); x.translate(Z / 2, Z / 2); x.rotate(angD);
       var e = etatGab(); if (e.fam) { var gb = rendGabarit(e.fam, e.rempli, Z, true); x.drawImage(gb, -gb.width / 2, -gb.width / 2); }
       var P = papierDessin(); traits.forEach(function (tr) { peintTrait(x, tr, Z / 2 * U, Z / 800, P); }); x.restore();
-    } else { var o = reg.m[mt(reg.mode)]; compose(x, Z, tb, construit(Z, o.graine, o.fam, pal(), kT > 0.01, true), angs, angS, kT); }
+    } else { var o = reg.m[mt(reg.mode)]; compose(x, Z, tb, construit(Z, o.graine, o.fam, palVue(), kT > 0.01, true), angs, angS, kT); }
     var nom = (reg.mode === 'dessin' ? 'kaleidoscope' : 'mandala-' + cur().fam + '-' + cur().graine.toString(36)) + '-meditadream.jpg';
     cv.toBlob(function (b) {
       cv.width = cv.height = 1;
@@ -3201,10 +3205,84 @@
   if ('ResizeObserver' in window) new ResizeObserver(function () { taille(); }).observe(el.scene);
   else window.addEventListener('resize', taille);
 
+  // ───────────── la métamorphose (12-12, Edouard : « option où forme et couleur changent automatiquement ») ─────────────
+  // Tour à tour, une forme neuve (même style, même papier) puis des couleurs qui glissent d'un cran : chaque couleur prend la place
+  // de sa voisine dans l'ordre des teintes. Chaque pas se fond lentement dans le suivant, et les deux mandalas tournent pendant le fondu.
+  // Un pas toutes les 36 s (×1) ; au plus vite (×20), toutes les 12 s, avec un fondu de 5 s au moins : jamais d'éclair.
+  var EVO = { meditatif: { r: 0, n: 0 }, transe: { r: 0, n: 0 } }, tEvo = 0, evoA = null, evo0 = 0, evoD = 0, voile = null, tEvoR = 0, evoKn = 0, evoDt = 1 / 60;
+  if (ROT0 && EVO[ROT0.md]) EVO[ROT0.md].r = ROT0.r;      // un lien partagé pendant une métamorphose
+  function periodeEvo() { return Math.max(12, 36 / Math.sqrt(reg.vit || 1)); }
+  function palEvo(p, r) {                // la même palette, chaque couleur remplacée r fois par sa voisine (dans l'ordre des teintes)
+    var n = p.ordre.length; r = ((r % n) + n) % n; if (!r) return p;
+    var cle = p.cle + '|e' + r; if (PALS[cle]) return PALS[cle];
+    var q = {}, k; for (k in p) q[k] = p[k];
+    q.cle = cle;
+    q.teintes = p.teintes.map(function (c) { var j = p.ordre.indexOf(c); return p.ordre[((j < 0 ? 0 : j) + r) % n]; });
+    q.ordre = p.ordre.map(function (c, j) { return p.ordre[(j + r) % n]; });
+    return (PALS[cle] = q);
+  }
+  function palVue(md) { md = mt(md || reg.mode); var e = EVO ? EVO[md] : null; return palEvo(pal(md), e ? e.r : 0); }   // la palette telle qu'on la voit
+  function rotEvo() {                    // le déplacement des couleurs du mode, pour le lien (0 : les couleurs à leur place)
+    var md = mt(reg.mode), e = EVO ? EVO[md] : null, n = e ? pal(md).ordre.length : 0;
+    return n > 1 ? ((e.r % n) + n) % n : 0;
+  }
+  function evolue() {                    // un pas de la métamorphose
+    if (reg.mode === 'dessin' || !mand || !S) return;
+    var md = mt(reg.mode), o = reg.m[md], e = EVO[md];
+    e.n++;
+    if (e.n % 2 || pal(md).ordre.length < 2) {   // une forme neuve : le même style (au hasard : une autre forme), le même papier si le style le permet
+      var fam = o.style === 'hasard' ? autreFam(md, o.fam) : o.fam, s = tire(), essai = 0;
+      TYPES = papiersDe(pal(md), o.fam); var t0 = typeDe(o.graine, o.fam);
+      TYPES = papiersDe(pal(md), fam);
+      if (TYPES.indexOf(t0) >= 0) while (typeDe(s, fam) !== t0 && ++essai < 16) s = tire();
+      o.fam = fam; o.graine = s; garde();
+    } else e.r++;                        // les couleurs glissent d'un cran
+    if (!M.reduit) { evoA = mand; evo0 = performance.now(); evoD = Math.min(14, Math.max(5, periodeEvo() * 0.4)) * 1000; }
+    regenere(); if (/^#m=/.test(location.hash)) lien(); demande();
+  }
+  function evoRaz(couleurs) {            // un choix de la personne : la métamorphose repart de là (et ses couleurs, si elle vient de les choisir)
+    tEvo = 0; evoA = null; libereVoile();
+    if (couleurs && EVO[mt(reg.mode)]) EVO[mt(reg.mode)].r = 0;
+  }
+  function libereVoile() { if (voile) { voile.width = voile.height = 1; voile = null; } }
+  function evoPas(dt) {                  // à chaque image : le temps file seulement quand la métamorphose est choisie
+    if (dt > 0) evoDt = dt;
+    if (!reg.evol || reg.mode === 'dessin') return;
+    tEvo += dt;
+    if (tEvo >= periodeEvo() && !evoA) { tEvo = 0; evolue(); }
+  }
+  function evoDessine() {                // pendant le fondu : l'ancien mandala, qui tourne encore, s'efface sur le nouveau
+    if (!evoA) return;
+    var f = (performance.now() - evo0) / evoD;
+    if (f >= 1 || reg.mode === 'dessin' || M.reduit) { evoA = null; libereVoile(); return; }
+    var neuf = !voile || voile.width !== S;
+    if (neuf) { libereVoile(); voile = toile0(S); }
+    if (neuf || ++evoKn >= pasVoile()) {   // l'ancien mandala n'est redessiné que lorsqu'il a bougé d'un demi-pixel
+      evoKn = 0;
+      var vx = voile.getContext('2d');
+      vx.setTransform(1, 0, 0, 1, 0, 0); vx.globalCompositeOperation = 'source-over'; vx.globalAlpha = 1; vx.clearRect(0, 0, S, S);
+      compose(vx, S, tb, evoA, angs, angS, kT);
+    }
+    g.globalAlpha = 1 - f * f * (3 - 2 * f); g.drawImage(voile, 0, 0); g.globalAlpha = 1;
+  }
+  function pasVoile() {                 // combien d'images l'ancien mandala peut servir tel quel : en méditation lente, jusqu'à 4
+    if (kT > 0.01) return 1;            // en transe, la spirale tourne trop vite
+    var r = S / 2 * U, px = (TAU / 240 * reg.vit * 0.8 + 0.0063) * r * evoDt;   // la couronne la plus rapide, plus la respiration
+    return Math.max(1, Math.min(4, Math.floor(0.5 / Math.max(1e-6, px))));
+  }
+  function evoUI(dit) {                  // la case, le temps qui repart ; sans mouvement (réglage du système), un changement net toutes les 45 s
+    if (el.evo) el.evo.checked = reg.evol;
+    root.setAttribute('data-evo', reg.evol ? '1' : '0');
+    clearInterval(tEvoR); tEvoR = 0; tEvo = 0;
+    if (!reg.evol) { evoA = null; libereVoile(); }
+    else if (M.reduit) tEvoR = setInterval(function () { if (!document.hidden && visible && reg.mode !== 'dessin') { evolue(); dessine(); } }, 45000);
+    if (dit) dire(M.t(reg.evol ? 'evo_on' : 'evo_off'));
+  }
+
   // ───────────── départ ─────────────
   ['mode', 'duree', 'son', 'sym', 'trait', 'mat', 'papier', 'motif', 'couronne', 'gab'].forEach(function (n) { coche(n, reg[n]); });
   coche('style', reg.m.meditatif.style); coche('styleT', reg.m.transe.style); coche('tech', reg.tech); root.setAttribute('data-tech', reg.tech);
-  el.miroir.checked = reg.miroir; if (el.csym) el.csym.checked = reg.csym;
+  el.miroir.checked = reg.miroir; if (el.csym) el.csym.checked = reg.csym; evoUI(false);
   root.setAttribute('data-mode', reg.mode); root.setAttribute('data-mat', reg.mat);
   palUI(); couleurs(); volUI(); vitUI(); nuUI(false); papierUI(); etatUI('repos'); boutons();
   if (reg.mode === 'dessin') construitBarre();

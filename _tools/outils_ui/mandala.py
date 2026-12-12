@@ -137,6 +137,15 @@ TECH_NOMS = {
     'es': {'titre': 'Técnica', 'aide': 'El mismo mandala, con lápiz de color, pastel o pincel.',
            'crayon': 'Lápiz', 'pastel': 'Pastel', 'peinture': 'Pintura', 'dire': 'Técnica: {t}.'},
 }
+# 12-12 (2a bis, Edouard : « option où forme et couleur changent automatiquement ») : la métamorphose, en Méditation et en Transe
+EVO_TXT = {
+    'fr': {'titre': 'Métamorphose', 'case': 'Le mandala se transforme seul', 'aide': 'Formes et couleurs changent très lentement, en fondu.',
+           'on': 'Métamorphose activée. Le mandala va se transformer lentement.', 'off': 'Métamorphose arrêtée.'},
+    'en': {'titre': 'Metamorphosis', 'case': 'Let the mandala transform', 'aide': 'Shapes and colors change very slowly, in a soft fade.',
+           'on': 'Metamorphosis on. The mandala will slowly transform.', 'off': 'Metamorphosis off.'},
+    'es': {'titre': 'Metamorfosis', 'case': 'El mandala se transforma solo', 'aide': 'Formas y colores cambian muy despacio, en un fundido suave.',
+           'on': 'Metamorfosis activada. El mandala se transformará despacio.', 'off': 'Metamorfosis detenida.'},
+}
 # 12-12 (retour sur la 2a) : en Dessin, « Commencer » dit ce qu'il fait
 GO_DESSIN = {'fr': 'Lancer le son et le minuteur', 'en': 'Start sound and timer', 'es': 'Iniciar sonido y temporizador'}
 FAM_TR8 = ['spirale', 'tourbillon', 'ondes', 'cristal']
@@ -169,23 +178,23 @@ PAP_NOMS = {
 # les outils du dessin : chaque trait se répète en symétrie, à l'encre et au crayon de couleur
 OUTILS = ['encre', 'crayon', 'forme', 'ruban', 'petales', 'points'] + (['motifs', 'couronne', 'colorier'] if T2C else [])
 OUT_NOMS = {
-    'fr': {'titre': 'Outil', 'encre': 'Encre', 'crayon': 'Crayon', 'forme': 'Forme', 'ruban': 'Ruban', 'petales': 'Pétales', 'points': 'Points',
+    'fr': {'titre': 'Outil', 'encre': 'Encre', 'crayon': 'Trait libre', 'forme': 'Forme', 'ruban': 'Ruban', 'petales': 'Pétales', 'points': 'Points',
            'motifs': 'Motifs', 'couronne': 'Couronne', 'colorier': 'Colorier'},
-    'en': {'titre': 'Tool', 'encre': 'Ink', 'crayon': 'Pencil', 'forme': 'Shape', 'ruban': 'Ribbon', 'petales': 'Petals', 'points': 'Dots',
+    'en': {'titre': 'Tool', 'encre': 'Ink', 'crayon': 'Freehand', 'forme': 'Shape', 'ruban': 'Ribbon', 'petales': 'Petals', 'points': 'Dots',
            'motifs': 'Motifs', 'couronne': 'Circle', 'colorier': 'Color in'},
-    'es': {'titre': 'Herramienta', 'encre': 'Tinta', 'crayon': 'Lápiz', 'forme': 'Forma', 'ruban': 'Cinta', 'petales': 'Pétalos', 'points': 'Puntos',
+    'es': {'titre': 'Herramienta', 'encre': 'Tinta', 'crayon': 'Trazo libre', 'forme': 'Forma', 'ruban': 'Cinta', 'petales': 'Pétalos', 'points': 'Puntos',
            'motifs': 'Motivos', 'couronne': 'Corona', 'colorier': 'Colorear'},
 }
 OUT_AIDE = {
-    'fr': {'encre': 'Un trait d’encre qui s’affine aux deux bouts', 'crayon': 'Un trait de crayon de couleur',
+    'fr': {'encre': 'Un trait d’encre qui s’affine aux deux bouts', 'crayon': 'Un trait de couleur à main levée',
            'forme': 'Ta boucle, coloriée et cernée d’encre', 'ruban': 'Une bande coloriée et cernée d’encre',
            'petales': 'Une guirlande de feuilles', 'points': 'Des points qui diminuent',
            'motifs': 'Une forme posée en symétrie', 'couronne': 'Tout un rang d’un seul toucher', 'colorier': 'Un mandala à l’encre à colorier'},
-    'en': {'encre': 'An ink line that tapers at both ends', 'crayon': 'A colored pencil stroke',
+    'en': {'encre': 'An ink line that tapers at both ends', 'crayon': 'A freehand stroke of color',
            'forme': 'Your loop, colored in and outlined in ink', 'ruban': 'A colored band outlined in ink',
            'petales': 'A garland of leaves', 'points': 'Dots that get smaller',
            'motifs': 'A shape placed in symmetry', 'couronne': 'A whole ring in one tap', 'colorier': 'An ink mandala to color in'},
-    'es': {'encre': 'Un trazo de tinta que se afina en los extremos', 'crayon': 'Un trazo de lápiz de color',
+    'es': {'encre': 'Un trazo de tinta que se afina en los extremos', 'crayon': 'Un trazo de color a mano alzada',
            'forme': 'Tu lazo, coloreado y perfilado en tinta', 'ruban': 'Una cinta coloreada y perfilada en tinta',
            'petales': 'Una guirnalda de hojas', 'points': 'Puntos que se hacen pequeños',
            'motifs': 'Una forma colocada en simetría', 'couronne': 'Toda una vuelta de un solo toque', 'colorier': 'Un mandala en tinta para colorear'},
@@ -225,12 +234,12 @@ DES_TXT = {
 }
 # la couleur du crayon (dessin) : toujours visible sous le dessin ; elle ne change que si on en touche une autre
 PC_TXT = {
-    'fr': {'titre': 'Couleur du crayon', 'aide': 'Elle ne change que si tu en touches une autre.',
-           'dire': 'Couleur du crayon : {c}.', 'pk': 'Couleur du crayon : {c}. Aller aux couleurs'},
-    'en': {'titre': 'Pencil color', 'aide': 'It only changes when you tap another one.',
-           'dire': 'Pencil color: {c}.', 'pk': 'Pencil color: {c}. Go to the colors'},
-    'es': {'titre': 'Color del lápiz', 'aide': 'Solo cambia si tocas otro.',
-           'dire': 'Color del lápiz: {c}.', 'pk': 'Color del lápiz: {c}. Ir a los colores'},
+    'fr': {'titre': 'Ta couleur', 'aide': 'Elle ne change que si tu en touches une autre.',
+           'dire': 'Ta couleur : {c}.', 'pk': 'Ta couleur : {c}. Aller aux couleurs'},
+    'en': {'titre': 'Your color', 'aide': 'It only changes when you tap another one.',
+           'dire': 'Your color: {c}.', 'pk': 'Your color: {c}. Go to the colors'},
+    'es': {'titre': 'Tu color', 'aide': 'Solo cambia si tocas otro.',
+           'dire': 'Tu color: {c}.', 'pk': 'Tu color: {c}. Ir a los colores'},
 }
 DUREES = [3, 5, 10]
 SONS = ['aucun', 'bols', 'monocorde', 'aum']
@@ -332,7 +341,7 @@ CSS = """
 .md-mini img,.md-mini svg{width:24px;height:24px;margin:0;border:0;border-radius:0;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .md-mini[disabled] img{filter:grayscale(.7)}
 .md[data-mode=dessin] .md-c,.md:not([data-mode=dessin]) .md-d{display:none!important}
-.md:not([data-mode=meditatif]) .md-cm,.md:not([data-mode=transe]) .md-ct{display:none!important}
+.md:not([data-mode=meditatif]) .md-cm,.md:not([data-mode=transe]) .md-ct,.md[data-mode=dessin] .md-evo{display:none!important}
 .md-r{display:grid;gap:18px;min-width:0}
 .md-r fieldset{border:0;margin:0;padding:0;min-width:0}
 .md-r legend{padding:0;margin:0 0 9px}
@@ -775,6 +784,10 @@ COU_ICONES = {
 }
 OUT_ICONES['motifs'] = _svg('md-ou', f'<path d="{_lotusP(12, 19.4, 10.4, 2.6, -52)}" fill="#f2a52a" {_TR}/><path d="{_lotusP(12, 19.4, 10.4, 2.6, 52)}" fill="#f2a52a" {_TR}/>'
                                      f'<path d="{_lotusP(12, 19.6, 15, 4.2)}" fill="#e0563c" {_TR}/>')
+# 12-12 : l'outil « Trait libre » (ex-Crayon, pour ne plus le confondre avec la technique) : une boucle de couleur à main levée
+OUT_ICONES['crayon'] = _svg('md-ou', '<path d="M4.6 16.6C7.6 15.6 11.6 11.2 11.6 8 11.6 5.7 9 5.9 8.8 8.1 8.5 11.1 11.8 16 15.4 15.3 17.5 14.9 18.9 12.9 19.8 10.8" '
+                             'fill="none" stroke="#ee7a26" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>'
+                             '<path d="M5.6 15.7C7.9 14.7 10.6 11.6 10.9 9" fill="none" stroke="#f6b05a" stroke-width=".8" stroke-linecap="round" opacity=".85"/>')
 OUT_ICONES['couronne'] = _svg('md-ou', f'<circle cx="12" cy="12" r="7.2" fill="none" stroke="{_EN}" stroke-width=".45" opacity=".7"/>' + _PERLES)
 OUT_ICONES['colorier'] = _svg('md-ou', f'<path d="{_lotusP(12, 19.6, 15, 5)}" fill="#fffaf0"/>'
                                        f'<g clip-path="url(#md-ou-cl)"><rect x="5" y="3" width="7" height="18" fill="#2a5ecc" opacity=".85"/>'
@@ -803,7 +816,7 @@ def widget(c):
         for v in PAL_AFF)
     sn, pn, on, oa, pc, dt = STY_NOMS[c.lang], PAP_NOMS[c.lang], OUT_NOMS[c.lang], OUT_AIDE[c.lang], PC_TXT[c.lang], DES_TXT[c.lang]
     styles_m = radios('style', FAMILLES['meditatif'] + ['hasard'], d0['style'], lambda v: STY_ICONES[v] + E(sn[v]))
-    tn = TECH_NOMS[c.lang]
+    tn, ev = TECH_NOMS[c.lang], EVO_TXT[c.lang]
     techs = radios('tech', TECHNIQUES, d0['tech'], lambda v: TECH_ICONES[v] + E(tn[v]))
     styles_t = radios('styleT', FAMILLES['transe'] + ['hasard'], d0['style'] if d0['style'] in FAMILLES['transe'] else 'hasard', lambda v: STY_ICONES['hasardT' if v == 'hasard' and T2B else v] + E(sn[v]))
     papiers = radios('papier', PAPIERS, d0['papier'], lambda v: PAP_ICONES[v] + E(pn[v]))
@@ -876,6 +889,9 @@ def widget(c):
         f'<p class="md-cn">{E(sn["aide"])}</p></fieldset>'
         f'<fieldset class="md-ct"><legend class="ot-k">{E(sn["titre"])}</legend><div class="ot-seg md-styles" role="radiogroup">{styles_t}</div>'
         f'<p class="md-cn">{E(sn["aide"])}</p></fieldset>'
+        f'<fieldset class="md-evo"><legend class="ot-k">{E(ev["titre"])}</legend>'
+        f'<div class="ot-seg"><input type="checkbox" id="md-evo"><label for="md-evo">{E(ev["case"])}</label></div>'
+        f'<p class="md-cn">{E(ev["aide"])}</p></fieldset>'
         f'<fieldset class="md-tech"><legend class="ot-k">{E(tn["titre"])}</legend><div class="ot-seg md-techs" role="radiogroup">{techs}</div>'
         f'<p class="md-cn">{E(tn["aide"])}</p></fieldset>'
         f'<fieldset><legend class="ot-k">{E(ct["palettes"])}</legend><div class="ot-seg md-pals" role="radiogroup">{pals}</div></fieldset>'
@@ -915,6 +931,7 @@ def donnees(c):
                                           'partage_m', 'dire_debut', 'dire_fin', 'dire_pause')},
                       modes=o['modes'], palettes=PAL_NOMS[c.lang], consignes=o['consignes'], commencer_d=GO_DESSIN[c.lang],
                       techs={k: TECH_NOMS[c.lang][k] for k in TECHNIQUES}, tech_dire=TECH_NOMS[c.lang]['dire'],
+                      evo_on=EVO_TXT[c.lang]['on'], evo_off=EVO_TXT[c.lang]['off'],
                       coul_1=ct['un'], coul_n=ct['n'], coul_max=ct['max'], coul_min=ct['min'],
                       styles={f: sn[f] for f in FAM_MED + FAM_TR8 + ['soleil', 'hasard']}, dire_style=sn['dire'],
                       pc_dire=pc['dire'], pk_aria=pc['pk'], gab_dire=dt['gab_dire'],
