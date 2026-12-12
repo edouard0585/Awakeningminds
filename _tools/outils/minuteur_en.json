@@ -35,7 +35,11 @@
   "dire_debut": "The session has started.", "dire_fin": "The session is over.", "dire_pause": "Session paused.",
   "cred_p": "The background sounds and the singing bowl come from Freesound, shared by their authors under free licenses. Thank you to them.",
   "cred_ti": "“{t}”", "cred_par": "by", "cred_by": "CC BY 4.0 license", "cred_modif": "Excerpt looped, level matched.",
-  "cred_cc0_t": "Public domain (CC0)", "cred_cc0": "CC0 1.0 license", "cred_cl_t": "Gongs and bowl", "cred_cl": "The gong and the deep gong were made for MeditaDream."
+  "cred_cc0_t": "Public domain (CC0)", "cred_cc0": "CC0 1.0 license", "cred_cl_t": "Gongs and bowl", "cred_cl": "The gong and the deep gong were made for MeditaDream.",
+  "agenda": "Remind me every day", "stats_suite": "{n} days in a row",
+  "agenda_titre": "Meditation: {m} min", "agenda_fichier": "meditation-reminder",
+  "agenda_ok": "A reminder every day at {h}, the time you started. Open the file to add it to your calendar.",
+  "agenda_desc": "Your meditation is waiting for you on MeditaDream."
  },
  "sections": [
   {"id": "what-is-it", "h2": "What is a meditation timer?", "toc": "Definition",

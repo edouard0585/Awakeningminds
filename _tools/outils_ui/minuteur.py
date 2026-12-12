@@ -19,15 +19,28 @@ travail/minuteur-montre/ (scripts/fabriquer.py refait l'image).
 12-12-2026 : crédits des sons, obligation de la licence CC BY 4.0 des boucles « océan » (Luftrum) et « forêt »
 (klankbeeld). Ils sont posés tout en bas des sections de l'article (section « credits », comme sur la page des sons
 relaxants), à partir de la même liste (sons.CREDITS) : l'écran du minuteur ne change pas. Le gong et le gong grave
-sont faits pour l'app (aucun son extérieur) ; le bol chantant vient de Monkay (Freesound 48325, CC0)."""
+sont faits pour l'app (aucun son extérieur) ; le bol chantant vient de Monkay (Freesound 48325, CC0).
+
+12-12-2026, ajouts en fin de séance seulement (l'écran de séance des vidéos ne change pas) : une pastille « 3 jours
+d'affilée » à côté des deux autres dès 2 jours de suite, et « Me le rappeler chaque jour » à côté de « Partager » : un fichier
+d'agenda fait dans le navigateur (assets/outils/rappel.js, rien n'est envoyé), rappel quotidien à l'heure où la séance a
+commencé. Script : assets/outils/minuteur/suite.js (minuteur.js et montre.js ne changent pas)."""
 import math
 
 from sons import CREDITS, CC_BY, CC_0   # une seule liste des sources des boucles (_tools/outils_ui/sons.py)
 
-JS = ['commun', 'minuteur', 'minuteur/montre']
+JS = ['commun', 'rappel', 'minuteur', 'minuteur/montre', 'minuteur/suite']
 DUREES = [5, 10, 15, 20, 30, 45, 60]
 DEFAUT = 10
 GONGS = ['gong', 'bol', 'gong-grave']
+# « Me le rappeler chaque jour » (fin de séance) : une clochette dorée, dégradé propre à ce bouton
+CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="mi-cloche-or" cx="34%" cy="30%" r="78%">'
+          '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#e3b96a"/><stop offset="1" stop-color="#7d551c"/></radialGradient></defs>'
+          '<circle cx="12" cy="2.9" r="1.2" fill="#e3b96a"/><path d="M12 3.6c-3.3 0-5.6 2.5-5.6 5.9v3.4c0 1.2-.5 2.3-1.4 3.1l-.6.5'
+          'c-.4.4-.1 1.1.4 1.1h14.4c.5 0 .8-.7.4-1.1l-.6-.5c-.9-.8-1.4-1.9-1.4-3.1V9.5c0-3.4-2.3-5.9-5.6-5.9z" fill="url(#mi-cloche-or)"/>'
+          '<path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#a7783a"/>'
+          '<ellipse cx="9.5" cy="8.6" rx="1.3" ry="2.7" fill="#fff" opacity=".38" transform="rotate(18 9.5 8.6)"/></svg>')
+
 RAPPELS = [0, 5, 10]
 FONDS = ['aucun', 'pluie', 'ocean', 'foret', 'feu', 'bols']
 
@@ -317,6 +330,10 @@ CSS = """
 .mi-fin{text-align:center;padding:4px 0 0;outline:0}
 .mi-fin .ot-h{font-size:clamp(28px,3.4vw,36px)}
 .mi-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.mi-stats li[hidden]{display:none}
+.mi-agenda svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.mi-agenda-p{max-width:32em;margin:10px auto 0;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.mi-agenda-p:empty{display:none}
 .mi-stats li{font:500 13px/1 'Avenir Next',sans-serif;color:var(--ink);border:1px solid rgba(212,175,106,.42);background:rgba(212,175,106,.08);border-radius:99px;padding:8px 13px;font-variant-numeric:tabular-nums}
 .mi-fin .ot-r-app{max-width:640px;margin:16px auto 0;text-align:left}
 .mi[data-etat=fin] .mi-r,.mi[data-etat=fin] .mi-g .mi-cmd{display:none}
@@ -395,9 +412,11 @@ def widget(c):
         '</div>'
         f'<div class="mi-fin" tabindex="-1" hidden>'
         f'<p class="ot-k">{E(o["fin_k"])}</p><p class="ot-h">{E(o["fin_t"])}</p>'
-        '<ul class="mi-stats"><li class="mi-s1"></li><li class="mi-s2"></li></ul>'
+        '<ul class="mi-stats"><li class="mi-s1"></li><li class="mi-s2"></li><li class="mi-s3" hidden></li></ul>'
         f'<p class="ot-p">{E(o["fin_p"])}</p><div class="mi-cmd"><button type="button" class="ot-btn2 mi-encore">{E(o["encore"])}</button>'
-        f'<button type="button" class="ot-btn2" data-ot-partage data-texte="{E(o["partage"])}">{E(c.cm["partager"])}</button></div>'
+        f'<button type="button" class="ot-btn2" data-ot-partage data-texte="{E(o["partage"])}">{E(c.cm["partager"])}</button>'
+        f'<button type="button" class="ot-btn2 mi-agenda">{CLOCHE}{E(o["agenda"])}</button></div>'
+        '<p class="mi-agenda-p" aria-live="polite"></p>'
         + c.bloc_app(o['fin_app'], 'fin') + '</div></div>')
 
 
@@ -408,5 +427,6 @@ def donnees(c):
                          'montre': {'piv': list(PIV), 'c': list(CEN), 'u': list(U), 'v': list(V),
                                     'l': {k: round(A[k][6], 2) for k in A}, 'p': PORTEE}},
             't': {k: o[k] for k in ('pret', 'prepare', 'medite', 'pause', 'demarrer', 'reprendre', 'pauser', 'min', 'fin_t',
-                                    'stats_seances', 'stats_minutes', 'dire_debut', 'dire_fin', 'dire_pause', 'fin_etat')}
+                                    'stats_seances', 'stats_minutes', 'dire_debut', 'dire_fin', 'dire_pause', 'fin_etat',
+                                    'stats_suite', 'agenda_ok', 'agenda_titre', 'agenda_desc', 'agenda_fichier')}
                  | {'gong_' + g: o['gongs'][g] for g in GONGS}}

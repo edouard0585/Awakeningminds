@@ -35,7 +35,11 @@
   "dire_debut": "La séance commence.", "dire_fin": "La séance est terminée.", "dire_pause": "Séance en pause.",
   "cred_p": "Les fonds sonores et le bol chantant viennent de Freesound, partagés par leurs auteurs sous licence libre. Merci à eux.",
   "cred_ti": "« {t} »", "cred_par": "par", "cred_by": "licence CC BY 4.0", "cred_modif": "Extrait mis en boucle, niveau harmonisé.",
-  "cred_cc0_t": "Domaine public (CC0)", "cred_cc0": "licence CC0 1.0", "cred_cl_t": "Gongs et bol", "cred_cl": "Le gong et le gong grave sont créés pour MeditaDream."
+  "cred_cc0_t": "Domaine public (CC0)", "cred_cc0": "licence CC0 1.0", "cred_cl_t": "Gongs et bol", "cred_cl": "Le gong et le gong grave sont créés pour MeditaDream.",
+  "agenda": "Me le rappeler chaque jour", "stats_suite": "{n} jours d’affilée",
+  "agenda_titre": "Méditation : {m} min", "agenda_fichier": "rappel-meditation",
+  "agenda_ok": "Rappel chaque jour à {h}, l’heure où tu as commencé. Ouvre le fichier pour l’ajouter à ton agenda.",
+  "agenda_desc": "Ta méditation t’attend sur MeditaDream."
  },
  "sections": [
   {"id": "definition", "h2": "Un minuteur méditation, c’est quoi ?", "toc": "Définition",

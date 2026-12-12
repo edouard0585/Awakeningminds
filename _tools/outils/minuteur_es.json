@@ -35,7 +35,11 @@
   "dire_debut": "La sesión ha empezado.", "dire_fin": "La sesión ha terminado.", "dire_pause": "Sesión en pausa.",
   "cred_p": "Los sonidos de fondo y el cuenco vienen de Freesound, compartidos por sus autores con licencia libre. Gracias a ellos.",
   "cred_ti": "«{t}»", "cred_par": "de", "cred_by": "licencia CC BY 4.0", "cred_modif": "Fragmento en bucle, nivel igualado.",
-  "cred_cc0_t": "Dominio público (CC0)", "cred_cc0": "licencia CC0 1.0", "cred_cl_t": "Gongs y cuenco", "cred_cl": "El gong y el gong grave se crearon para MeditaDream."
+  "cred_cc0_t": "Dominio público (CC0)", "cred_cc0": "licencia CC0 1.0", "cred_cl_t": "Gongs y cuenco", "cred_cl": "El gong y el gong grave se crearon para MeditaDream.",
+  "agenda": "Recordármelo cada día", "stats_suite": "{n} días seguidos",
+  "agenda_titre": "Meditación: {m} min", "agenda_fichier": "recordatorio-meditacion",
+  "agenda_ok": "Un aviso cada día a las {h}, la hora en que empezaste. Abre el archivo para añadirlo a tu calendario.",
+  "agenda_desc": "Tu meditación te espera en MeditaDream."
  },
  "sections": [
   {"id": "que-es", "h2": "¿Qué es un temporizador para meditar?", "toc": "Qué es",
