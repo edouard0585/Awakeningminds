@@ -30,6 +30,12 @@
    Mesure : gtag('event', 'outil_respiration', {technique, etape: 'debut' | 'fin', duree}) au départ et à la fin. Rien d'autre.
    Mémoire : la dernière technique choisie (localStorage, clé md_resp_technique), le son choisi (md_resp_son) et la
      vitesse (mdo_resp_vitesse : avec le préfixe mdo_, l'app la garde aussi quand l'outil s'ouvre dans sa vue web).
+   Tour 2 (12-12) : « Yeux fermés » (assets/outils/ecran-sombre.js, éteint par défaut, mdo_resp_yeux) : pendant l'exercice,
+     l'écran passe au noir après 4 s sans geste, et une note douce marque chaque temps, sous la voix (plus bas) et même
+     en Silence ; le dessin ne se peint plus sous le voile. Ambiance sous la voix (mdo_resp_ambiance, « aucune » par
+     défaut) : boucles CC0 du site (C.ambiances), par window.MDO.boucle (commun.js), muette en pause, éteinte en 6 s à la
+     fin. Jours d'affilée (mdo_resp_jours) : « 3 jours d'affilée » à la fin, dès 2 jours. « Trois rappels par jour » :
+     fichier d'agenda, matin, midi et soir (assets/outils/rappel.js). Sans ces scripts, rien de tout cela.
    Ni cookie ni autre stockage. */
 (function () {
   'use strict';
@@ -46,6 +52,8 @@
   };
   for (var k0 in el) { if (!el[k0]) return; }
   el.vit = q('.resp-vit');                     // le réglage de vitesse (12-12)
+  el.plus = q('.resp-plus'); el.yeux = q('.resp-yeux'); el.amb = q('.resp-amb');   // tour 2 (12-12)
+  el.suite = q('.resp-suite'); el.rap = q('.resp-rap'); el.rapP = q('.resp-rap-p');
 
   var CLE = 'md_resp_technique';
   var NOTES = {inspire: 440, retiens: 554.37, expire: 329.63, pause: 277.18};   // la, do dièse, mi, do dièse grave
@@ -66,6 +74,21 @@
   var verrou = null, verrouDemande = false;
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var calme = function () { return !!(mq && mq.matches); };
+  /* tour 2 (12-12) : yeux fermés, ambiance (mémoire mdo_ comme commun.js : l'app la garde aussi) */
+  var M = window.MDO || null;
+  var relit = function (k, d) { try { var v = localStorage.getItem('mdo_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+  var sauve = function (k, v) { try { localStorage.setItem('mdo_' + k, JSON.stringify(v)); } catch (e) {} };
+  var AMB = C.ambiances || {}, ambiance = relit('resp_ambiance', 'aucune'), fond = null, fondNom = '', essai = 0;
+  if (!AMB[ambiance]) ambiance = 'aucune';
+  var cache = false, cacheT = 0;               // sous le voile, le dessin ne se peint plus (batterie)
+  var sombre = window.MDO_SOMBRE && el.yeux ? window.MDO_SOMBRE({cle: 'resp_yeux', bouton: el.yeux, delai: 4,
+    actif: function () { return etat === 'cours'; },
+    quand: function (c) {
+      clearTimeout(cacheT);
+      if (c) cacheT = setTimeout(function () { cache = true; }, 2600); else { cache = false; animer(); }
+    }}) : null;
+  function yeux() { return !!(sombre && sombre.on()); }
+  function sonore() { return mode !== 'aucun' || yeux(); }   // les yeux fermés, une note marque chaque temps
 
   /* ---------- le rythme ---------- */
   function secondes(t) { return (t.v && t.v[vitesse]) || t.phases.map(function (p) { return p[1]; }); }   // les temps à la vitesse choisie
@@ -143,6 +166,8 @@
     el.re.hidden = etat === 'repos';
     el.son.hidden = etat === 'fin';
     el.fin.hidden = etat !== 'fin';
+    if (el.plus) el.plus.hidden = etat === 'fin';
+    if (sombre) { if (etat === 'fin') sombre.fin(); else sombre.maj(); }
   }
   /* ---------- le dessin : la femme respire ---------- */
   /* Sa boucle d'images est à part : elle relit la même horloge que les textes (aucun décalage possible), tourne aussi au
@@ -167,7 +192,7 @@
     tVie += dt * vie;
     femme.dessine({L: Ld, t: tVie, ruban: ruban});
     el.lueur.style.opacity = Lu.toFixed(3);
-    if (visible && !document.hidden) peint = requestAnimationFrame(peindre);
+    if (visible && !document.hidden && !cache) peint = requestAnimationFrame(peindre);
   }
   function animer() {
     var ok = !!(femme && femme.ok) && !calme();
@@ -215,13 +240,16 @@
     } catch (e) {}
   }
   function demarrer() {
+    if ((etat === 'cours' || etat === 'pause') && ecoule() >= 60000) noteJour();   // « Recommencer » après une minute : le jour compte
     arreter(); taire(true);
     preparer();
     vu = {};
     acquis = 0; caler(); etat = 'cours'; prochain = 0;
     boutons();
     mesurer('debut');
-    if (mode !== 'aucun') debloquer();     // dans le clic : l'iPhone n'ouvre le son qu'ainsi
+    if (sonore()) debloquer();             // dans le clic : l'iPhone n'ouvre le son qu'ainsi
+    fondPart();                            // l'ambiance aussi
+    if (el.rapP) el.rapP.textContent = '';
     verrouiller();
     afficher();                            // programme aussitôt le son de la première phase
     lancer();
@@ -232,6 +260,7 @@
     ecoule();
     etat = 'pause';
     arreter(); taire(false); liberer();
+    if (fond) fond.volume(0);              // l'ambiance se tait, elle revient à la reprise
     boutons(); afficher();
     dire(T.dire_pause);
   }
@@ -240,7 +269,8 @@
     caler(); etat = 'cours';
     var p = position(acquis);
     prochain = p.c * phases.length + p.i + 1;
-    if (mode !== 'aucun' && debloquer()) { taire(true); maintenant(p.i, phases[p.i].ms - p.dans); }   // on sait tout de suite où l'on en est
+    if (sonore() && debloquer()) { taire(true); maintenant(p.i, phases[p.i].ms - p.dans); }   // on sait tout de suite où l'on en est
+    fondPart();
     boutons();
     verrouiller();
     afficher();
@@ -250,6 +280,9 @@
     var dedans = racine.contains(document.activeElement);
     etat = 'fin'; acquis = totalMs;
     arreter(); liberer();
+    fondStop(6);                           // l'ambiance s'éteint doucement
+    var n = noteJour();
+    if (el.suite && T.suite) { el.suite.textContent = n >= 2 ? T.suite.replace('{n}', String(n)) : ''; el.suite.hidden = n < 2; }
     boutons(); afficher();
     dire(T.dire_fin);
     mesurer('fin');
@@ -261,6 +294,8 @@
     } catch (e) {}
   }
   function repos() {
+    if ((etat === 'cours' || etat === 'pause') && ecoule() >= 60000) noteJour();   // arrêté après une minute : le jour compte
+    fondStop(1.5);
     arreter(); taire(true); liberer();
     etat = 'repos'; acquis = 0;
     preparer();
@@ -410,19 +445,19 @@
   function sonner(i, dans, duree) {
     if (voix() && V.etat(consigne(i)) !== 'echec') {
       var h = V.dit(audio, consigne(i), heure(dans), heure(dans + duree), 1);
-      if (h) { prevus.push(h); return; }
+      if (h) { prevus.push(h); if (yeux()) note(NOTES[phases[i].nom], heure(dans), 0.045); return; }   // yeux fermés : la note, plus bas
     }
     note(NOTES[phases[i].nom], heure(dans));
   }
   /* Tout de suite (reprise, son changé en cours d'exercice) : la phase en cours, s'il lui reste assez de temps. */
   function maintenant(i, reste) {
-    if (voix()) { var h = V.dit(audio, consigne(i), heure(0), heure(reste), 1); if (h) prevus.push(h); }
+    if (voix()) { var h = V.dit(audio, consigne(i), heure(0), heure(reste), 1); if (h) prevus.push(h); if (yeux()) note(NOTES[phases[i].nom], heure(0), 0.045); }
     else note(NOTES[phases[i].nom], heure(0));
   }
   /* Les sons des phases qui commencent dans les 1,5 s (70 s quand l'onglet est caché : ses minuteries ralentissent) sont
      programmés sur l'horloge audio : chacun part pile au début de sa phase, même si l'affichage prend du retard. */
   function planifier() {
-    if (etat !== 'cours' || mode === 'aucun' || !audio) return;
+    if (etat !== 'cours' || !sonore() || !audio) return;
     var e = ecoule(), n = phases.length, total = nCycles * n, avance = document.hidden ? 70000 : 1500, garde = 0;
     while (prochain <= total && garde++ < 800) {
       var debut = prochain < total ? Math.floor(prochain / n) * cycleMs + phases[prochain % n].debut : totalMs;
@@ -454,7 +489,7 @@
     try { localStorage.setItem(CLE_SON, m); } catch (e) {}
     taire(true);
     vu.dire = null;
-    if (m === 'aucun') return;
+    if (!sonore()) return;                 // Silence, sauf les yeux fermés : la note continue
     var a = debloquer();
     if (!a) return;
     if (etat === 'cours') {
@@ -462,7 +497,7 @@
       prochain = p.c * phases.length + p.i + 1;
       maintenant(p.i, phases[p.i].ms - p.dans);
       planifier();
-    } else if (etat !== 'fin') {
+    } else if (etat !== 'fin' && m !== 'aucun') {
       if (voix()) { var h = V.dit(a, 'inspire', heure(0), a.currentTime + 6, 1, null, 3); if (h) prevus.push(h); }
       else note(NOTES.inspire, heure(0));
     }
@@ -470,6 +505,55 @@
   function cocherSon() {
     var r = document.getElementById('resp-s-' + mode);
     if (r) r.checked = true;
+  }
+
+  /* ---------- tour 2 (12-12) : ambiance, jours d'affilée, rappels ---------- */
+  /* L'ambiance passe par window.MDO.boucle (commun.js) : à lancer dans un geste (Démarrer, Reprendre, choix), iOS n'ouvre
+     le son qu'ainsi. Pendant l'exercice, un autre choix remplace la boucle en fondu ; au repos, on l'entend 4 s. */
+  function fondPart() {
+    clearTimeout(essai);
+    if (!M || !AMB[ambiance]) { fondStop(1.5); return; }
+    M.debloque();
+    if (fond && fondNom === ambiance) { fond.volume(AMB[ambiance][1]); return; }
+    fondStop(1.5);
+    fond = M.boucle(AMB[ambiance][0], AMB[ambiance][1]); fondNom = ambiance;
+  }
+  function fondStop(f) {
+    clearTimeout(essai);
+    if (fond) { fond.stop(f); fond = null; fondNom = ''; }
+  }
+  function changerAmbiance(a) {
+    if (a !== 'aucune' && !AMB[a]) return;
+    ambiance = a; sauve('resp_ambiance', a);
+    if (etat === 'cours') { fondPart(); return; }
+    if (etat === 'pause') { if (fondNom !== a) fondStop(1.5); return; }   // la nouvelle part à la reprise
+    fondStop(0.8);
+    if (!M || !AMB[a]) return;
+    M.debloque();
+    fond = M.boucle(AMB[a][0], AMB[a][1]); fondNom = a;
+    essai = setTimeout(function () { if (etat !== 'cours') fondStop(1.2); }, 4000);
+  }
+  /* Jours d'affilée : une séance finie, ou arrêtée après une minute, note le jour (400 jours au plus). */
+  function jour(d) { return d.getFullYear() + '-' + (d.getMonth() < 9 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); }
+  function noteJour() {
+    var J = relit('resp_jours', []), d = new Date(), n = 0;
+    if (!Array.isArray(J)) J = [];
+    if (J.indexOf(jour(d)) < 0) J.push(jour(d));
+    J = J.slice(-400); sauve('resp_jours', J);
+    while (J.indexOf(jour(d)) >= 0) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  /* « Trois rappels par jour », matin, midi et soir (C.rappels, minutes depuis minuit) : un fichier
+     d'agenda fait ici (assets/outils/rappel.js) ; le lien rouvre la même technique. Rien n'est envoyé. */
+  function rappeler() {
+    var R = window.MDO_RAPPEL, H = C.rappels || [];
+    if (!R || H.length < 3) return;
+    var m = Math.max(1, Math.round(totalMs / 60000));
+    R.ics({min: H, duree: m, titre: T.rappel_titre.replace('{nom}', TECH[tech].nom).replace('{m}', String(m)), texte: T.rappel_desc,
+      fichier: T.rappel_fichier, url: location.origin + location.pathname + '#' + tech});
+    if (!el.rapP) return;
+    el.rapP.textContent = '';
+    setTimeout(function () { el.rapP.textContent = T.rappel_ok.replace('{h1}', R.heure(H[0])).replace('{h2}', R.heure(H[1])).replace('{h3}', R.heure(H[2])); }, 60);
   }
 
   /* ---------- l'écran reste allumé ---------- */
@@ -503,13 +587,27 @@
   el.son.addEventListener('change', function (ev) {
     if (ev.target && ev.target.name === 'resp-son') changerSon(ev.target.value);
   });
+  if (el.amb) el.amb.addEventListener('change', function (ev) {
+    if (ev.target && ev.target.name === 'resp-amb') changerAmbiance(ev.target.value);
+  });
+  /* Yeux fermés cochés ou décochés pendant l'exercice : les notes suivent dès la phase suivante. */
+  if (el.yeux) el.yeux.addEventListener('change', function () {
+    if (etat !== 'cours') return;
+    if (yeux() && !debloquer()) return;
+    if (!audio) return;
+    taire(false);
+    var p = position(ecoule());
+    prochain = p.c * phases.length + p.i + 1;
+    planifier();
+  });
+  if (el.rap) { if (!window.MDO_RAPPEL) el.rap.hidden = true; el.rap.addEventListener('click', rappeler); }
   /* Les consignes sont prêtes avant le premier clic : chargées quand la page est au calme, ou dès que l'on touche l'outil.
      À la souris, le son s'ouvre dès que le bouton s'enfonce : l'appareil audio a démarré au moment du clic, la première
      consigne part à l'heure (sinon elle a 40 à 50 ms de retard, le temps qu'il démarre). Au doigt, le son ne peut
      s'ouvrir qu'au clic. */
   racine.addEventListener('pointerdown', function (ev) {
     precharger();
-    if (ev.pointerType === 'mouse' && mode !== 'aucun' && etat !== 'fin') reveillerSon();
+    if (ev.pointerType === 'mouse' && sonore() && etat !== 'fin') reveillerSon();
   }, {passive: true});
   racine.addEventListener('keydown', precharger);
   var auCalme = function () { if ('requestIdleCallback' in window) requestIdleCallback(precharger, {timeout: 4000}); else setTimeout(precharger, 1500); };
@@ -547,7 +645,7 @@
     if (document.hidden) { planifier(); return; }
     afficher();
     if (etat !== 'cours') return;
-    if (audio && mode !== 'aucun') {
+    if (audio && sonore()) {
       reveillerSon(); taire(false);
       var p = position(ecoule());
       prochain = p.c * phases.length + p.i + 1;
@@ -569,6 +667,7 @@
   choisir(tech, false);
   cocherSon();
   cocherVitesse();
+  var ra = document.getElementById('resp-a-' + ambiance); if (ra) ra.checked = true;   // tour 2 (12-12)
   window.addEventListener('hashchange', function () {
     var x = (location.hash || '').slice(1);
     if (TECH[x] && (x !== tech || etat === 'fin')) { choisir(x, true); try { racine.scrollIntoView({block: 'start'}); } catch (e) {} }

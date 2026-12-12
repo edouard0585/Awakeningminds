@@ -87,17 +87,38 @@
   ['meditatif', 'transe'].forEach(function (md) {          // chaque visite : une variante neuve de la forme choisie (au hasard : une autre forme du mode)
     var o = reg.m[md]; o.graine = tire(); o.fam = o.style === 'hasard' ? autreFam(md, o.fam) : o.style;
   });
+  var LIEN = null;               // 2d : ce qu'un lien partagé a posé (mode, style, palette, couleurs) n'est pas une préférence du visiteur
   if (h0) {                      // un lien partagé : exactement le même mandala ; sa palette (sinon sa forme) dit le mode
     var fam0 = famDe(h0[4] || 'lotus'), pk0 = h0[2] ? ANC[h0[2]] || h0[2] : '';
     var aT = function (l, v) { return (l || []).indexOf(v) >= 0; };        // à la transe seule (palette, sinon forme)
     var md0 = (aT(PM.transe, pk0) && !aT(PM.meditatif, pk0)) || (!aT(PM.meditatif, pk0) && !aT(FAMS.meditatif, fam0) && aT(FAMS.transe, fam0)) ? 'transe' : 'meditatif', o0 = reg.m[md0];
+    LIEN = { md: md0, mode: true, style: true, fam: true, pal: true, coul: true,
+             p: { mode: reg.mode, style: o0.style, fam: o0.fam, pal: o0.pal, coul: o0.coul.slice() } };   // ce qu'il avait choisi avant
     o0.graine = parseInt(h0[1], 36) >>> 0; o0.fam = parmi(fam0, FAMS[md0], FAMS[md0][0]);
     if (h0[2]) { o0.pal = palDe(md0, h0[2]); o0.coul = deLaPalette(o0.pal); }
     var hc = h0[3] ? demasque(h0[3]) : []; if (hc.length) o0.coul = hc;
     if (h0[5]) ROT0 = { md: md0, r: +h0[5] };          // les couleurs déplacées par la métamorphose (« ~2 ») : le même dessin, exactement
+    o0.style = o0.fam;           // 2d : le style coché est celui du mandala affiché ; « Nouveau mandala » le suit
     reg.mode = md0;
   }
-  function garde() { M.garde('mandala', reg); }
+  function garde() {             // 2d : tant que le visiteur n'y touche pas, le mode, le style et la palette du lien ne sont pas gardés :
+    var r = reg, k, o, o2;       // à leur place, ceux qu'il avait avant d'ouvrir le lien
+    if (LIEN) {
+      r = {}; for (k in reg) r[k] = reg[k];
+      r.m = {}; for (k in reg.m) r.m[k] = reg.m[k];
+      o = reg.m[LIEN.md]; o2 = {}; for (k in o) o2[k] = o[k];
+      ['style', 'fam', 'pal', 'coul'].forEach(function (c) { if (LIEN[c]) o2[c] = LIEN.p[c]; });
+      if (LIEN.mode) r.mode = LIEN.p.mode;
+      r.m[LIEN.md] = o2;
+    }
+    M.garde('mandala', r);
+  }
+  function choisi(c, md) {       // 2d : le visiteur a touché lui-même à ce réglage : il redevient sa préférence
+    if (!LIEN || (md && md !== LIEN.md)) return;
+    if (c === 'mode') LIEN.mode = false;
+    else if (c === 'style') LIEN.style = LIEN.fam = false;
+    else LIEN.pal = LIEN.coul = false;   // la palette et ses couleurs vont ensemble
+  }
 
   // ───────────── outils ─────────────
   function alea(s) {
@@ -3158,7 +3179,7 @@
     var o = cur(), i = o.coul.indexOf(k);
     if (i >= 0) { if (o.coul.length <= 1) { M.bulle(M.t('coul_min')); return; } o.coul = o.coul.filter(function (q) { return q !== k; }); }
     else { if (o.coul.length >= MAXC) { M.bulle(M.t('coul_max')); return; } o.coul = nettoie(o.coul.concat([k])); }
-    couleursChangent();
+    choisi('coul', reg.mode); couleursChangent();
   }
   function focusCouleur(j) { nuB.forEach(function (b, i) { b.tabIndex = i === j ? 0 : -1; }); if (nuB[j]) nuB[j].focus(); }
   if (el.nu) el.nu.addEventListener('keydown', function (e) {   // les flèches passent d'une couleur à l'autre (une seule étape de tabulation)
@@ -3171,11 +3192,12 @@
     var o;
     if (nom === 'mode') {
       if (v === reg.mode) return;
+      choisi('mode');
       if (TRK && v === 'dessin') trkFin(true);
       evoRaz(); instantane(); reg.mode = v; kT = v === 'transe' ? 1 : 0;   // le fondu enchaîné fait la transition d'un mandala à l'autre
       regenere(); modeUI(); if (/^#m=/.test(location.hash)) lien();
     }
-    else if (nom === 'pal') { o = cur(); if (o.pal === v) return; o.pal = v; o.coul = deLaPalette(v); couleurs(); couleursChangent(); return; }
+    else if (nom === 'pal') { o = cur(); if (o.pal === v) return; choisi('pal', reg.mode); o.pal = v; o.coul = deLaPalette(v); couleurs(); couleursChangent(); return; }
     else if (nom === 'duree') { reg.duree = +v; tic(); }
     else if (nom === 'son') { reg.son = v; volUI(); if (etat === 'cours') son(true); }
     else if (nom === 'sym') { reg.sym = +v; aria(); }
@@ -3188,7 +3210,7 @@
       dire(M.t('gab_dire', { f: nomStyle(v) }));
     }
     else if (nom === 'style' || nom === 'styleT') {   // un style déjà à l'écran reste tel quel
-      var md = nom === 'style' ? 'meditatif' : 'transe'; o = reg.m[md]; o.style = v; garde();
+      var md = nom === 'style' ? 'meditatif' : 'transe'; choisi('style', md); o = reg.m[md]; o.style = v; garde();
       if (md === reg.mode && v !== o.fam) nouveau();
       return;
     }
@@ -3215,7 +3237,7 @@
   });
   root.addEventListener('click', function (e) {   // toucher la palette déjà choisie remet toutes ses couleurs
     var t = e.target, o = cur();
-    if (t && t.name === 'md-pal' && t.value === o.pal && deLaPalette(o.pal).join() !== o.coul.join()) { o.coul = deLaPalette(o.pal); couleursChangent(); }
+    if (t && t.name === 'md-pal' && t.value === o.pal && deLaPalette(o.pal).join() !== o.coul.join()) { choisi('pal', reg.mode); o.coul = deLaPalette(o.pal); couleursChangent(); }
   });
   el.vol.addEventListener('input', function () { reg.vol = el.vol.value / 100; el.vol.style.setProperty('--v', el.vol.value + '%'); if (loop) loop.volume(reg.vol * 0.9); garde(); });
   if (el.vit) el.vit.addEventListener('input', function () { reg.vit = VITS[+el.vit.value] || 1; vitUI(); garde(); demande(); });

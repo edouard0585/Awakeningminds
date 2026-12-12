@@ -16,6 +16,8 @@ une fonction de l'app : il se cache en ajoutant "fonctions": ["gong"] à _tools/
 Rythmes et durées : TECHNIQUES ci-dessous, seule source (affichés dans la page ET envoyés au script).
 Script : assets/outils/respiration.js, dessin animé par assets/outils/respiration/femme.js (aucune dépendance, aucun fichier audio). Style : CSS ci-dessous, mis dans
 l'en-tête de la page (aucune requête de plus, aucun décalage à l'affichage).
+12-12 (tour 2) : avant lui, les scripts communs (COMMUN_JS) ; sous le son, l'ambiance et « Yeux fermés » ; à la fin, les
+jours d'affilée et « Trois rappels par jour », matin, midi et soir (RAPPELS).
 Même enveloppe que les pages thématiques : app_pages.page(), fil d'Ariane, encadré « cta », FAQ, données structurées
 (WebPage + Thing décrit + BreadcrumbList + FAQPage, et la liste des séances de l'app citées ; pas de HowTo).
 
@@ -36,6 +38,25 @@ SCRIPT = 'assets/outils/respiration.js'
 FEMME_JS = 'assets/outils/respiration/femme.js'
 VOIX_JS = 'assets/outils/respiration/voix.js'     # 11-12 : consignes dites par la voix de l'app (module commun avec « inspirer expirer »)
 SONS = ('voix', 'note', 'aucun')                  # choix du son du guide, la voix par défaut (demande d'Edouard du 11-12)
+# 12-12 (tour 2) : réglages en plus sous le son. Ambiance sous la voix : trois boucles CC0 de « Inspirer, expirer »
+# (_tools/outils_ui/sphere.py), jamais Océan ni Forêt (CC BY), « aucune » par défaut. Pas les bols : un son tenu et
+# accordé brouillerait la note de chaque temps (et le choix tient sur une ligne à 360 px dans les trois langues). Trois rappels par jour dans l'agenda
+# (minutes depuis minuit : 8 h, 12 h, 19 h), sans rien promettre. Scripts communs chargés avant respiration.js : commun.js
+# (dans l'app MeditaDream, le texte dit « dans l'app »), ecran-sombre.js (« Yeux fermés »), rappel.js (fichier d'agenda).
+AMBIANCES = ('aucune', 'pluie', 'riviere', 'feu')
+NIV_AMB = {'pluie': 0.1, 'riviere': -1.0, 'feu': 8.2}   # correction de niveau (dB), celle de sons.py (NIV)
+GAIN_AMB = 0.22                                                       # sous la voix, comme dans « Inspirer, expirer »
+RAPPELS = (480, 720, 1140)
+COMMUN_JS = ('assets/outils/commun.js', 'assets/outils/ecran-sombre.js', 'assets/outils/rappel.js')
+ICONE_AMB = ('<svg class="resp-son-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0'
+             ' 3-1.6 4.5 0 3 1.6 4.5 0M3 13c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0M3 17.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0'
+             ' 3-1.6 4.5 0 3 1.6 4.5 0" fill="none"/></svg>')
+CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="resp-cloche-or" cx="34%" cy="30%" r="78%">'
+          '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#e3b96a"/><stop offset="1" stop-color="#7d551c"/></radialGradient></defs>'
+          '<circle cx="12" cy="2.9" r="1.2" fill="#e3b96a"/><path d="M12 3.6c-3.3 0-5.6 2.5-5.6 5.9v3.4c0 1.2-.5 2.3-1.4 3.1l-.6.5'
+          'c-.4.4-.1 1.1.4 1.1h14.4c.5 0 .8-.7.4-1.1l-.6-.5c-.9-.8-1.4-1.9-1.4-3.1V9.5c0-3.4-2.3-5.9-5.6-5.9z" fill="url(#resp-cloche-or)"/>'
+          '<path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#a7783a"/>'
+          '<ellipse cx="9.5" cy="8.6" rx="1.3" ry="2.7" fill="#fff" opacity=".38" transform="rotate(18 9.5 8.6)"/></svg>')
 FEMME_IMG = ('assets/outils/respiration/femme-qui-respire-680.webp', 680, 754)
 FEMME_ATLAS = 'assets/outils/respiration/souffle.webp'
 FEMME_GEO = {"img": [1191, 1320], "atlas": [656, 161], "ruban": {"b": [763, 163, 1089, 324], "a": [0, 0, 326, 161], "s": [330, 0, 326, 161]}}
@@ -174,6 +195,31 @@ html:not(.js) .resp-sansjs{display:block}
  .resp-phase{display:block}
  .resp[data-etat=repos] .resp-phase,.resp[data-etat=fin] .resp-phase{visibility:hidden}
 }
+/* 12-12 (tour 2) : ambiance, yeux fermés, jours d'affilée, trois rappels par jour */
+.resp-plus{max-width:340px;margin:0 auto}
+.resp-amb{display:flex;align-items:center;gap:8px;margin:12px 0 0}
+.resp-amb .resp-sons label{padding:0 6px}
+.resp-yx{display:flex;align-items:flex-start;gap:11px;margin:14px 0 0;padding:0 4px;text-wrap:balance;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.resp-yx input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#D4AF6A;cursor:pointer}
+.resp-yx b{display:block;font-size:14.5px;font-weight:500;color:var(--ink)}
+.resp-suite{display:flex;align-items:center;gap:8px;width:fit-content;margin:-4px auto 16px;padding:6px 14px 6px 8px;border:1px solid rgba(212,175,106,.45);
+ border-radius:99px;background:linear-gradient(180deg,rgba(212,175,106,.14),rgba(212,175,106,.05));font-size:13.5px;font-weight:500;line-height:1;color:var(--ink);
+ font-variant-numeric:tabular-nums}
+.resp-suite::before{content:"";flex:none;width:20px;height:20px;background:url(/assets/outils/defis/flamme-sur-lotus-48.webp) center/contain no-repeat;
+ filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.resp-rap{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;min-height:46px;margin:12px auto 0;padding:0 20px;
+ border:1px solid rgba(212,175,106,.6);border-radius:99px;background:transparent;color:var(--ink);font-size:15px;line-height:1.2}
+.resp-rap:hover{border-color:var(--gold);color:var(--gold)}
+.resp-rap svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.resp-rap-p{max-width:32em;margin:10px auto 0;font-size:13.5px;line-height:1.5;color:var(--dim);text-wrap:balance}
+.resp-rap-p:empty{display:none}
+.resp-app{text-wrap:balance}
+@media(max-width:349px){.resp-amb .resp-son-i{display:none}.resp-amb .resp-sons label{padding:0 2px;font-size:13px}}
+@media(min-width:760px){
+ .resp-ui{grid-template-areas:"scene a" "scene b" "scene fin" "scene cmd" "scene son" "scene plus"}
+ .resp-plus{grid-area:plus;width:100%;max-width:360px;margin:0}
+ .resp-suite,.resp-rap,.resp-rap-p{margin-left:0}
+}
 """
 
 _C = {}
@@ -298,9 +344,12 @@ def donnees(o):
                    'choix': [{'t': o[g].replace('{n}', str(n)), 'c': cycles(k, g, n, VITESSE), 'cv': {v: cycles(k, g, n, v) for v, _ in VITESSES},
                               'min': n if g == 'min' else 0}      # une durée en minutes garde son temps restant quand la vitesse change
                              for g, n in t['choix']]}
-    libelles = {k: o[k] for k in ('phases', 'pret', 'demarrer', 'pause', 'reprendre', 'en_pause', 'cycle', 'dire_pause', 'dire_fin')}
+    libelles = {k: o[k] for k in ('phases', 'pret', 'demarrer', 'pause', 'reprendre', 'en_pause', 'cycle', 'dire_pause', 'dire_fin',
+                                  'suite', 'rappel_ok', 'rappel_titre', 'rappel_desc', 'rappel_fichier')}   # 12-12 : les cinq derniers
     return {'ordre': ordre(o), 'techniques': tech, 't': libelles, 'vitesses': [v for v, _ in VITESSES], 'vitesse': VITESSE,
             'decimale': o.get('decimale', ','),
+            'ambiances': {k: [f'/assets/outils/sons/{k}.mp3', round(GAIN_AMB * 10 ** (NIV_AMB[k] / 20), 3)] for k in AMBIANCES[1:]},   # 12-12
+            'rappels': list(RAPPELS),
             'femme': {'atlas': f'/{FEMME_ATLAS}?v={version(FEMME_ATLAS)}', 'geo': FEMME_GEO}}
 
 
@@ -355,12 +404,20 @@ def outil_html(o):
         + ''.join(f'<input type="radio" name="resp-son" id="resp-s-{k}" value="{k}"' + (' checked' if k == SONS[0] else '')
                   + f'><label for="resp-s-{k}">{E(o["sons"][k])}</label>' for k in SONS)
         + '</span></div>'
+        # 12-12 (tour 2) : l'ambiance (« aucune » par défaut) et « Yeux fermés » (éteint par défaut, ecran-sombre.js)
+        f'<div class="resp-plus"><div class="resp-amb" role="radiogroup" aria-label="{E(o["ambiance"])}">{ICONE_AMB}<span class="resp-sons">'
+        + ''.join(f'<input type="radio" name="resp-amb" id="resp-a-{k}" value="{k}"' + (' checked' if k == AMBIANCES[0] else '')
+                  + f'><label for="resp-a-{k}">{E(o["ambiances"][k])}</label>' for k in AMBIANCES)
+        + f'</span></div><label class="resp-yx"><input type="checkbox" class="resp-yeux"><span><b>{E(o["yeux"])}</b> {E(o["yeux_l"])}</span></label></div>'
         f'<div class="resp-fin" tabindex="-1" hidden><strong>{E(o["fin_t"])}</strong><span>{E(o["fin_p"])}</span>'
-        f'<a class="resp-app" href="/app/" title="{E(o["fin_b"])}"><span aria-hidden="true">✦</span>{E(o["fin_b"])}</a></div>'   # 29-11 : lien lisible même quand le bloc de fin est masqué
+        '<div class="resp-suite" hidden></div>'   # 12-12 : « 3 jours d'affilée », dès 2 jours
+        f'<a class="resp-app" href="/app/" title="{E(o["fin_b"])}"><span aria-hidden="true">✦</span>{E(o["fin_b"])}</a>'   # 29-11 : lien lisible même quand le bloc de fin est masqué
+        f'<button type="button" class="resp-rap">{CLOCHE}{E(o["rappel"])}</button><div class="resp-rap-p" aria-live="polite"></div></div>'   # 12-12
         '<span class="resp-sr resp-dire" role="status" aria-live="polite" aria-atomic="true"></span></div>'
         + sansjs
         + '<script type="application/json" id="resp-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
         + f'<link rel="preload" as="image" href="/{FEMME_ATLAS}?v={version(FEMME_ATLAS)}">'
+        + ''.join(f'<script src="/{s}?v={version(s)}" defer></script>' for s in COMMUN_JS)   # 12-12 : avant respiration.js
         + f'<script src="/{FEMME_JS}?v={version(FEMME_JS)}" defer></script>'
         + f'<script src="/{VOIX_JS}?v={version(VOIX_JS)}" defer></script>'
         + f'<script src="/{SCRIPT}?v={version()}" defer onerror="document.documentElement.classList.remove(\'js\')"></script></section>')

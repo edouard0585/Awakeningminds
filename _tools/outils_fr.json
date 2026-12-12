@@ -105,7 +105,22 @@
    "fin_b": "Continuer avec l’app gratuite",
    "dire_pause": "Exercice en pause",
    "dire_fin": "Séance terminée",
-   "sansjs": "Le guide animé a besoin de JavaScript. En attendant, voici les rythmes à compter toi-même."
+   "sansjs": "Le guide animé a besoin de JavaScript. En attendant, voici les rythmes à compter toi-même.",
+   "yeux": "Yeux fermés",
+   "yeux_l": "L’écran passe au noir. Une note douce marque chaque temps du souffle.",
+   "ambiance": "Ambiance",
+   "ambiances": {
+    "aucune": "Aucune",
+    "pluie": "Pluie",
+    "riviere": "Rivière",
+    "feu": "Feu"
+   },
+   "suite": "{n} jours d’affilée",
+   "rappel": "Trois rappels par jour",
+   "rappel_ok": "Chaque jour à {h1}, {h2} et {h3}. Ouvre le fichier pour les ajouter à ton agenda.",
+   "rappel_titre": "{nom} : {m} min",
+   "rappel_desc": "Ton moment pour respirer t’attend sur MeditaDream.",
+   "rappel_fichier": "rappels-respiration"
   },
   "sections": [
    {

@@ -113,7 +113,22 @@
    "fin_b": "Keep going with the free app",
    "dire_pause": "Exercise paused",
    "dire_fin": "Session complete",
-   "sansjs": "The animated guide needs JavaScript. In the meantime, here are the rhythms to count for yourself."
+   "sansjs": "The animated guide needs JavaScript. In the meantime, here are the rhythms to count for yourself.",
+   "yeux": "Eyes closed",
+   "yeux_l": "The screen goes dark. A soft tone marks each phase of the breath.",
+   "ambiance": "Background sound",
+   "ambiances": {
+    "aucune": "None",
+    "pluie": "Rain",
+    "riviere": "Stream",
+    "feu": "Fire"
+   },
+   "suite": "{n} days in a row",
+   "rappel": "Three reminders a day",
+   "rappel_ok": "Every day at {h1}, {h2} and {h3}. Open the file to add them to your calendar.",
+   "rappel_titre": "{nom}: {m} min",
+   "rappel_desc": "Your breathing break is waiting for you on MeditaDream.",
+   "rappel_fichier": "breathing-reminders"
   },
   "sections": [
    {
