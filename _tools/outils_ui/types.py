@@ -17,6 +17,10 @@ Refonte du 11-12 (Edouard : « plus de questions, pour donner des conseils plus 
   sertis des images de l'app, constellation lumineuse aux pointes en étoile, barres du classement dorées avec médaillons,
   petites icônes peintes du bilan et des cartes « Les huit styles ». Images : assets/outils/types/ (générées par
   ~/Documents/outils-meditadream-0812/travail/quiz-types/images.py). Rien ne bouge en mouvement réduit.
+Tour 3 (12-12) : « Tout de suite », une carte « Essayer ton style » en haut du résultat (l'outil du site qui lui va, déjà
+réglé quand il le peut : minuteur 3 min, bulle 4-6, sons de nature) ; « Comparer deux styles » sous le classement : tes deux
+premiers côte à côte (ton accord, l'astuce, le premier pas), deux listes pour en choisir d'autres (modèle <template
+data-ty-cmp>, posé par types.js).
 ATTENTION : « types » est aussi un module de Python ; outils.ui() ne trouve ce fichier que grâce au contournement installé
 par test.py et programme.py (_charge_types)."""
 import math, random, sys
@@ -157,6 +161,11 @@ MEDAILLONS = {'attention': 'medaillon-feuille-rosee', 'zen': 'medaillon-jardin-z
               'coeur': 'medaillon-coeur-quartz', 'visualisation': 'medaillon-sphere-cristal', 'voyage': 'medaillon-portail-etoile',
               'corps': 'medaillon-mains-lumiere', 'souffle': 'medaillon-plume-galet'}
 PETITES = {'conseils': 'carnet-cuir-dore', 'traditions': 'parchemin-mandala-peint', 'soir': 'lanterne-lune-etoiles'}
+# tour 3 (12-12) : « Essayer ton style » : l'outil du site et son réglage. Dans l'app, une ancre avec « = » ne passe pas :
+# les sons s'ouvrent alors sans mélange choisi
+ESSAI = {'attention': ('minuteur', '#3'), 'zen': ('minuteur', '#3'), 'mantra': ('minuteur', '#3'), 'coeur': ('minuteur', '#3'),
+         'visualisation': ('sons', '#oiseaux=55,riviere=35'), 'voyage': ('mandala', ''), 'corps': ('bodyscan', ''), 'souffle': ('sphere', '#46')}
+ACC_ESSAI = {'minuteur': '212,175,106', 'sons': '110,200,230', 'mandala': '214,140,222', 'bodyscan': '160,140,255', 'sphere': '120,190,235'}
 _DISQUE = f"image-set(url({IMG}ciel-galaxie-spirale-256.webp) 1x,url({IMG}ciel-galaxie-spirale-512.webp) 2x)"
 _ANNEAU = f"image-set(url({IMG}anneau-astrolabe-dore-320.webp) 1x,url({IMG}anneau-astrolabe-dore-640.webp) 2x)"
 
@@ -271,6 +280,43 @@ _CSS = """
 §CARTES§
 .ty-r .ot-med a>span:first-child:empty{width:50px;height:50px;background:center/100% 100% no-repeat;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
 §SANSICONE§
+/* tour 3 (12-12) : « Essayer ton style » et « Comparer deux styles » */
+.ty-essai{list-style:none;padding:0;margin:0 0 6px}
+.ty-essai a{display:flex;align-items:center;gap:12px;box-sizing:border-box;padding:12px 14px;border-radius:16px;text-decoration:none;
+ border:1px solid rgba(var(--o),.4);background:linear-gradient(180deg,rgba(var(--o),.1),rgba(255,255,255,.01));transition:border-color .15s,background .15s}
+.ty-essai a:hover{border-color:rgba(var(--o),.8);background:rgba(var(--o),.14)}
+.ty-ei{flex:0 0 46px;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+ border:1px solid rgba(var(--o),.5);background:radial-gradient(circle at 50% 35%,rgba(var(--o),.26),rgba(var(--o),.03) 70%)}
+.ty-ei img.ot-ic{width:40px;height:40px}
+.ty-essai b{display:block;font:600 19px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.ty-essai em{display:block;margin-top:3px;font:normal 13.5px/1.4 'Avenir Next',sans-serif;color:var(--muted)}
+.ty-essai a>span:last-child{flex:1;min-width:0}
+.ty-cmp{margin:22px 0 6px;padding:16px 16px 14px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.ty-cmp>.ot-r-t{margin:0 0 4px}
+.ty-cmp-p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ty-cmp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ty-cmp-ch{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;box-sizing:border-box;padding:0 12px;
+ border-radius:12px;border:1px dashed rgba(212,175,106,.5);background:rgba(212,175,106,.05);color:var(--gold,#D4AF6A);
+ font:600 13px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;transition:border-color .15s,background .15s}
+.ty-cmp-ch::after{content:"";flex:none;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.ty-cmp-ch:hover{border-color:rgba(212,175,106,.85);background:rgba(212,175,106,.1)}
+.ty-cmp-ch:focus-within{outline:2px solid #F3D9A4;outline-offset:2px}
+/* la liste du téléphone ou du navigateur s'ouvre sur toute la pastille ; le style choisi se lit sur la carte (rien de coupé) */
+.ty-cmp-s{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
+.ty-cmp-c{margin-top:10px;padding:12px 12px 12px;border-radius:16px;border:1px solid rgba(var(--acc-rgb),.35);border-top:2px solid rgba(var(--acc-rgb),.8);
+ background:radial-gradient(130% 60% at 50% 0%,rgba(var(--acc-rgb),.14),rgba(var(--acc-rgb),.02) 65%,rgba(10,10,20,.25))}
+.ty-cmp-c>img{display:block;width:48px;height:48px;margin:0 0 6px}
+.ty-cmp-n{margin:0;font:600 18px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.ty-cmp-pc{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font:500 12.5px/1.2 'Avenir Next',sans-serif;color:var(--muted)}
+.ty-cmp-pc b{font-weight:600;color:#fff7e8;font-variant-numeric:tabular-nums}
+.ty-cmp-bar{display:block;height:4px;margin:0 0 10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.ty-cmp-bar i{display:block;height:100%;width:0;border-radius:99px;background:rgb(var(--acc-rgb));box-shadow:0 0 8px rgba(var(--acc-rgb),.7);transition:width .6s ease}
+.ty-cmp-c dl{margin:0;display:grid;gap:8px}
+.ty-cmp-c dt{font:600 10.5px/1.3 'Avenir Next',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgb(var(--acc-rgb))}
+.ty-cmp-c dd{margin:3px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
+@media(max-width:400px){.ty-cmp{padding:14px 12px 12px}.ty-cmp-g{gap:8px}.ty-cmp-c{padding:10px 10px 11px}.ty-cmp-c dd{font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){.ty-cmp-bar i{transition:none}}
 @media(min-width:861px){
  .ty{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:clamp(26px,4vw,48px);align-items:start}
  .ty-ciel{position:sticky;top:92px;padding:4px 0}
@@ -413,6 +459,33 @@ def _lien_li(c, h, texte, img, cond=None):
     return f'<li{_si(c, cond)}><a href="{u}">{img}<b>{c.E(texte)}</b><span aria-hidden="true">→</span></a></li>'
 
 
+def essai_html(c, k):
+    """Tour 3 (12-12) : « Tout de suite » : une carte vers l'outil qui va avec le style, déjà réglé quand il le peut."""
+    o, E = c.o, c.E
+    t, h = ESSAI[k]
+    u = c.chemin(t)
+    if not u: return ''
+    return (f'<p class="ot-r-t">{E(o["suite_t"])}</p><ul class="ty-essai"><li><a href="{u}{h}" style="--o:{ACC_ESSAI.get(t, "212,175,106")}" data-ty-essai="{t}">'
+            f'<span class="ty-ei">{c.icone(t, "", 40, c.lang)}</span><span><b>{E(o["essai_b"])}</b><em>{E(o["essais"][k])}</em></span></a></li></ul>')
+
+
+def comparer_html(c):
+    """Tour 3 (12-12) : « Comparer deux styles », une seule fois dans la page (types.js le pose dans le résultat affiché) :
+    deux listes des huit styles et, pour chacun, sa colonne (médaillon, titre, accord rempli par types.js, astuce, premier
+    pas court)."""
+    o, E, R = c.o, c.E, c.R
+    opts = ''.join(f'<option value="{k}">{E(o["styles"][k]["nom"][:1].upper() + o["styles"][k]["nom"][1:])}</option>' for k in STYLES)
+    sel = ''.join(f'<div><label class="ty-cmp-ch"><span aria-hidden="true">{E(o["cmp_changer"])}</span>'
+                  f'<select class="ty-cmp-s" aria-label="{E(o[a])}">{opts}</select></label><div class="ty-cmp-z"></div></div>' for a in ('cmp_a', 'cmp_b'))
+    cols = ''.join(f'<div class="ty-cmp-c" data-ty-c="{k}" style="--acc-rgb:{COUL[k]}">{medaillon(c, k, 48)}'
+                   f'<p class="ty-cmp-n">{E(o["styles"][k]["titre"])}</p>'
+                   f'<p class="ty-cmp-pc"><span>{E(o["cmp_accord"])}</span><b data-ty-pc></b></p><span class="ty-cmp-bar" aria-hidden="true"><i></i></span>'
+                   f'<dl><div><dt>{E(o["cmp_astuce"])}</dt><dd>{R(o["styles"][k]["astuce"])}</dd></div>'
+                   f'<div><dt>{E(o["cmp_debut"])}</dt><dd>{R(o["styles"][k]["soir_court"])}</dd></div></dl></div>' for k in STYLES)
+    return (f'<template data-ty-cmp><section class="ty-cmp" aria-labelledby="ty-cmp-t"><p class="ot-r-t" id="ty-cmp-t">{E(o["cmp_t"])}</p>'
+            f'<p class="ty-cmp-p">{E(o["cmp_p"])}</p><div class="ty-cmp-g">{sel}</div>{cols}</section></template>')
+
+
 def resultat(c, k):
     o, E, R = c.o, c.E, c.R
     s = o['styles'][k]
@@ -432,12 +505,14 @@ def resultat(c, k):
             f'<p data-sinon>{R(s["soir"])}</p></section></div>')
     se = ''.join(_seance(c, m, cond) for m, cond in seances_de(k))
     seances = f'<p class="ot-r-t">{E(o["seances_t"])}</p><ul class="ot-med" data-garde="4">{se}</ul>' if se else ''
-    base = [h for _, h in s['liens']]
-    ls = ''.join(_lien_li(c, h, t, c.icone(h[6:], '', 38, c.lang) if h.startswith('outil:') else medaillon(c, k, 38)) for t, h in s['liens'])
+    essai = 'outil:' + ESSAI[k][0]   # tour 3 : l'outil de « Essayer ton style » n'est pas répété ici
+    base = [h for _, h in s['liens']] + [essai]
+    ls = ''.join(_lien_li(c, h, t, c.icone(h[6:], '', 38, c.lang) if h.startswith('outil:') else medaillon(c, k, 38)) for t, h in s['liens'] if h != essai)
     ls += ''.join(_lien_li(c, 'outil:' + tk, o['outils_t'][tk], c.icone(tk, '', 38, c.lang), cond)
                   for cond, tk in LIENS_SI if 'outil:' + tk not in base)
     liens = f'<p class="ot-r-t">{E(o["liens_t"])}</p><ul class="ty-liens" data-garde="4">{ls}</ul>' if ls else ''
-    extra = f'{pq}<p class="ot-r-t">{E(o["cl_t"])}</p><div data-classement></div>{duo}{trio}<div data-appris hidden></div>{seances}{liens}'
+    extra = (f'{essai_html(c, k)}{pq}<p class="ot-r-t">{E(o["cl_t"])}</p><div data-classement></div>{duo}<div data-ty-cmp></div>'
+             f'{trio}<div data-appris hidden></div>{seances}{liens}')
     h = c.resultat(f'<em>{E(s["titre"])}</em>', R(s['portrait']), (), (), None, app_texte=o['app'], extra=extra, eyebrow=o['res_k'])
     return f'<div class="ty-r" data-ty-r="{k}" style="--acc-rgb:{COUL[k]};--accc:rgb({COUL[k]})">{h}</div>'
 
@@ -447,7 +522,7 @@ def widget(c):
     html = c.parcours(o['intro_t'], o['intro_p'], o['commencer'], {k: resultat(c, k) for k in STYLES}, o['meta'])
     ciel = (f'<div class="ty-ciel" aria-hidden="true"><div class="ty-halo"></div>{carte(c)}'
             f'<p class="ty-cap"><span class="ty-cap-k">{E(o["cap"][0])}</span><b class="ty-cap-n">{E(o["cap"][1])}</b></p></div>')
-    return f'<div class="ty" data-etat="intro">{ciel}{html}</div>'
+    return f'<div class="ty" data-etat="intro">{ciel}{html}{comparer_html(c)}</div>'
 
 
 

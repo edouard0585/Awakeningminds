@@ -426,7 +426,19 @@
       "nature": "Puis {n} min de sons de la nature dans l’app.",
       "bols": "Puis {n} min de bols chantants dans l’app.",
       "frequences": "Puis {n} min de fréquences douces dans l’app."
-    }
+    },
+    "apres_t": "Et après le jour 7 ?",
+    "suite_t": "Une deuxième semaine",
+    "suite_p": "Le même but, un peu plus long : {min} min par jour.",
+    "suite_pn": "Le même but, avec des séances un peu plus avancées.",
+    "defi_t": "Défi de 14 jours : {th}",
+    "defi_p": "{min} min par jour, pour ancrer ton nouveau rythme.",
+    "defi_th": {"calme": "Calme", "sommeil": "Sommeil", "gratitude": "Gratitude", "concentration": "Concentration", "confiance": "Confiance", "energie": "Énergie"},
+    "ail_b": "Continuer sur un autre appareil",
+    "ail_p": "Le lien emporte ton plan et tes jours faits.",
+    "ail_texte": "Mon programme de 7 jours, à reprendre ici.",
+    "ail_ok": "Lien copié. Ouvre-le sur ton autre appareil.",
+    "repris": "Programme repris, avec tes jours faits."
   },
   "sections": [
     {

@@ -447,7 +447,18 @@
     "partage": "Mi estilo de meditación: {resultat}. ¿Y el tuyo? Descúbrelo con este test gratis.",
     "cap": ["Ocho estilos de meditación", "¿Cuál es el tuyo?", "Tu constelación despierta", "Responde para dibujarla", "Tu constelación se inclina hacia", "Tu estilo"],
     "voir_resultat": "Ver mi estilo",
-    "revoir": "Volver a verlo"
+    "revoir": "Volver a verlo",
+    "suite_t": "Ahora mismo",
+    "essai_b": "Prueba tu estilo",
+    "essais": {"attention": "Tres minutos con el temporizador. Observa tu respiración, luego los sonidos a tu alrededor, sin juzgar.", "zen": "Tres minutos de silencio con el temporizador. Siéntate y quédate ahí, sin más.", "mantra": "Tres minutos con el temporizador. Repite una palabra suave al ritmo de tu respiración.", "coeur": "Tres minutos con el temporizador. Desea el bien a un ser querido, luego a ti.", "visualisation": "Escucha sonidos de la naturaleza con los ojos cerrados. Deja que aparezca un paisaje.", "voyage": "Posa la mirada en el centro del mandala animado. Deja que las formas te lleven.", "corps": "Body scan guiado: una voz suave recorre tu cuerpo, zona por zona.", "souffle": "Respira con la burbuja: 4 tiempos para inhalar, 6 para exhalar."},
+    "cmp_t": "Comparar dos estilos",
+    "cmp_p": "Tus dos primeros, uno junto al otro. Elige otros si quieres.",
+    "cmp_a": "Primer estilo comparado",
+    "cmp_b": "Segundo estilo comparado",
+    "cmp_accord": "Tu afinidad",
+    "cmp_astuce": "El truco",
+    "cmp_debut": "Para empezar",
+    "cmp_changer": "Cambiar"
   },
   "sections": [
     {"id": "el-test", "h2": "¿Qué tipo de meditación te conviene?", "toc": "El test",

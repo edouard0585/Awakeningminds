@@ -5,7 +5,9 @@
    Un toucher passe à l'étape suivante ; au clavier, les flèches choisissent, Entrée ou « Continuer » avance.
    Historique dans ce navigateur seulement : mdo_humeur = [{d:'2026-12-11', c:'pluie', e:'tristesse', f:6, b:'reconforter', co:'poitrine', de:'relation', en:'basse',
    nu:'courte', au:'personne', tp:'5', ai:'ecrire'}] (60 jours au plus).
-   Mesure : MDO.mesure('debut' | 'fin' | 'souffle' | 'lien') ; aucune réponse (ciel, mot, besoin) n'est envoyée. */
+   Mesure : MDO.mesure('debut' | 'fin' | 'souffle' | 'lien') ; aucune réponse (ciel, mot, besoin) n'est envoyée.
+   Tour 3 (12-12) : sous la semaine du bilan, « Me le rappeler chaque soir » : un rappel chaque jour (rappel.js, RRULE:FREQ=DAILY),
+   à l'heure de maintenant si c'est le soir (18 h à 22 h 30, arrondie à 5 min), sinon à 21 h. Aucune mesure de plus. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -283,6 +285,21 @@
       + E(n === 0 ? M.t('semaine_0') : n === 1 ? M.t('semaine_1') : M.t('semaine_n', { n: n })) + '</span></div><ol class="hu-fixe">' + li + '</ol>'
       + '<p>' + E(M.t('semaine_aide')) + ' <button type="button" class="hu-eff">' + E(M.t('effacer')) + '</button></p>';
     $$('li[data-d]', box).forEach(function (el) { var x = par[el.getAttribute('data-d')]; if (x) el.insertBefore(dessin(x.c, niveau(x.f)), el.children[1]); });
+    if (box.classList.contains('hu-sem1') && window.MDO_RAPPEL) {   // tour 3 : le rappel du soir, au bilan seulement
+      var z = document.createElement('div'); z.className = 'hu-rap-z';
+      z.innerHTML = '<button type="button" class="ot-btn2 hu-rap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
+        + 'stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 3.5v3M15.5 5h3"/></svg>'
+        + E(M.t('rap_b')) + '</button><p class="hu-rap-p" aria-live="polite"></p>';
+      box.appendChild(z);
+    }
+  }
+  function rappel(b) {
+    var R = window.MDO_RAPPEL; if (!R || !R.ics) return;
+    var d = new Date(), v = Math.round((d.getHours() * 60 + d.getMinutes()) / 5) * 5;
+    if (v < 1080 || v > 1350) v = 1260;   // le soir (18 h à 22 h 30) : l'heure de maintenant ; sinon 21 h
+    R.ics({ min: v, duree: 5, titre: M.t('rap_titre'), texte: M.t('rap_desc'), fichier: M.t('rap_fichier') });
+    var p = b.parentNode && b.parentNode.querySelector('.hu-rap-p');
+    if (p) p.textContent = M.t('rap_ok', { h: R.heure(v) });
   }
   function accueil() {   // en revenant : la météo déjà notée aujourd'hui et la semaine
     var x = duJour(), p = $('.hu-deja');
@@ -351,6 +368,7 @@
     else if (b.classList.contains('hu-refaire')) refaire();
     else if (b.classList.contains('hu-eff')) efface(b);
     else if (b.classList.contains('hu-revoir')) revoir();
+    else if (b.classList.contains('hu-rap')) rappel(b);
   });
   root.addEventListener('keydown', function (ev) {
     var t = ev.target;

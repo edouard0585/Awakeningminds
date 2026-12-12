@@ -23,7 +23,7 @@ et second outil d'« aujourd'hui », séances et outil du soir ; deux phrases «
 Icônes peintes de l'app : assets/outils/icones/q-*.webp (144 px ; travail/humeur/icones/faire_icones.py). Les météos notées
 avant ce jour (sans ces réponses) se relisent comme avant."""
 
-JS = ['commun', 'humeur', 'humeur/ciel-vivant']
+JS = ['commun', 'rappel', 'humeur', 'humeur/ciel-vivant']   # rappel : tour 3 (12-12), le rappel du soir
 
 CIELS = ['soleil', 'eclaircies', 'arcenciel', 'nuages', 'brouillard', 'pluie', 'orage', 'vent']
 
@@ -297,6 +297,12 @@ CSS = """
 .hu-sem li.auj{border-radius:12px;background:rgba(var(--acc-rgb),.08);box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.35);padding:6px 0 4px}
 .hu-sem p{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--dim)}
 .hu-sem p button{border:0;background:none;padding:0 0 0 4px;min-height:32px;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* tour 3 (12-12) : « Me le rappeler chaque soir », sous la semaine du bilan */
+.hu-rap-z{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.hu-rap{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 16px;border-radius:23px;line-height:1.25;text-align:center}
+.hu-rap svg{flex:none;width:18px;height:18px}
+.hu-sem p.hu-rap-p{margin:8px 0 0;font-size:13.5px;color:var(--ink)}
+.hu-sem p.hu-rap-p:empty{display:none}
 .hu-deja{margin:12px auto 0;max-width:56ch;text-align:center;font-size:14px;color:var(--dim)}
 .hu-act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
 .hu .ot-r-app{margin-top:24px}
@@ -670,7 +676,8 @@ def donnees(c):
         't': {k: o[k] for k in ('etape', 'force_v', 'res_k', 'res_force', 'oracle_cite', 'lourd', 'lourd2', 'prog_t', 'p_now', 'p_now_d', 'p_day',
                                 'p_day_d', 'p_eve', 'p_eve_d', 'p_eve_t', 'p_eve_p', 'souffle_b', 'souffle_stop', 'inspire', 'expire',
                                 'souffle_fin', 'souffle_encore', 'semaine_t', 'semaine_0', 'semaine_1', 'semaine_n', 'semaine_aide', 'effacer', 'effacer_ok', 'efface', 'jour_ciel', 'revoir',
-                                'deja', 'partage', 'autres_mots', 'moins_mots', 'q_mot_aide', 'dire_res', 'ouvrir', 'vide_j', 'pq_t', 'now_1', 'now_15')},
+                                'deja', 'partage', 'autres_mots', 'moins_mots', 'q_mot_aide', 'dire_res', 'ouvrir', 'vide_j', 'pq_t', 'now_1', 'now_15',
+                                'rap_b', 'rap_titre', 'rap_desc', 'rap_fichier', 'rap_ok')},
     }
 
 

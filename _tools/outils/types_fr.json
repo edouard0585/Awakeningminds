@@ -447,7 +447,18 @@
     "partage": "Mon style de méditation : {resultat}. Et toi ? Découvre le tien avec ce test gratuit.",
     "cap": ["Huit styles de méditation", "Lequel te ressemble ?", "Ta constellation s’éveille", "Réponds pour la dessiner", "Ta constellation penche vers", "Ton style"],
     "voir_resultat": "Voir mon style",
-    "revoir": "Revoir"
+    "revoir": "Revoir",
+    "suite_t": "Tout de suite",
+    "essai_b": "Essayer ton style",
+    "essais": {"attention": "Trois minutes au minuteur. Observe ton souffle, puis les sons autour de toi, sans juger.", "zen": "Trois minutes de silence au minuteur. Assieds-toi et sois là, simplement.", "mantra": "Trois minutes au minuteur. Répète un mot doux, au rythme de ton souffle.", "coeur": "Trois minutes au minuteur. Souhaite du bien à un proche, puis à toi.", "visualisation": "Écoute des sons de nature, les yeux fermés. Laisse un paysage se dessiner.", "voyage": "Pose ton regard au centre du mandala animé. Laisse les formes t’emporter.", "corps": "Le body scan guidé : une voix douce parcourt ton corps, zone par zone.", "souffle": "Respire avec la bulle : 4 temps pour inspirer, 6 pour expirer."},
+    "cmp_t": "Comparer deux styles",
+    "cmp_p": "Tes deux premiers, côte à côte. Choisis-en d’autres si tu veux.",
+    "cmp_a": "Premier style comparé",
+    "cmp_b": "Second style comparé",
+    "cmp_accord": "Ton affinité",
+    "cmp_astuce": "L’astuce",
+    "cmp_debut": "Pour commencer",
+    "cmp_changer": "Changer"
   },
   "sections": [
     {"id": "le-test", "h2": "Quel type de méditation es-tu ?", "toc": "Le test",

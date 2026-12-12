@@ -665,7 +665,11 @@
    "r-trois-cartes": "Tres cartas decoradas con flores de loto",
    "r-vague-rocher": "Ola que rompe contra una roca",
    "r-yin-yang": "Símbolo del yin y el yang en relieve"
-  }
+  },
+    "jour_t": "Símbolo del día",
+    "jour_b": "Leer su significado",
+    "jour_moins": "Ocultar su significado",
+    "jour_bib": "Ver su ficha"
  },
  "sections": [
   {

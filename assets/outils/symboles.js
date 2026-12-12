@@ -9,8 +9,11 @@
      remontent sous la fiche, deux symboles proches (et une phrase quand le deuxième est tout près du premier).
    - Accueil : la ronde des 12 symboles ; au centre, chacun apparaît à son tour (seulement quand on le voit).
    - Bibliothèque de l'article : chaque image s'éclaire quand elle arrive à l'écran.
+   - Tour 3 (12-12) : « Symbole du jour » sous « Commencer » : un symbole par jour (date du téléphone, les 12 reviennent
+     tous les 12 jours, jamais le même deux jours de suite), son intention ; « Lire son sens » ouvre son sens et, sur le
+     site seulement, le lien vers sa fiche (dans l'app, la bibliothèque de l'article n'est pas montrée).
    « Réduire les animations » : tout reste immobile et visible. Données : MDO.D.symboles {ordre, titres, images, alts,
-   proche, seuil, perles}. */
+   proche, seuil, perles, trads, sens, intentions}. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -209,6 +212,34 @@
     });
   }
 
-  function init() { accueil(); bibliotheque(); }
+  // ───── tour 3 : « Symbole du jour » ─────
+  function jour() {
+    var intro = document.querySelector('.sy [data-ecran="intro"]'), SENS = D.sens || {}, INT = D.intentions || {}, TR = D.trads || {};
+    if (!intro || !ORDRE.length || intro.querySelector('.sy-jour')) return;
+    var d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    var k = ORDRE[((n * 7) % ORDRE.length + ORDRE.length) % ORDRE.length];   // 7 et 12 sans diviseur commun : les 12 tour à tour
+    if (!IMG[k] || !TIT[k]) return;
+    var q = M.lang === 'fr' ? ['«\u00a0', '\u00a0»'] : M.lang === 'es' ? ['«', '»'] : ['“', '”'];
+    var a = document.createElement('aside');
+    a.className = 'sy-jour'; a.setAttribute('aria-labelledby', 'sy-jour-k');
+    a.innerHTML = '<span class="sy-jour-i"><img src="' + E(src(k, true)) + '" width="58" height="58" alt="' + E(ALT[k] || '') + '" loading="lazy" decoding="async"></span>'
+      + '<div class="sy-jour-x"><p class="sy-jour-k" id="sy-jour-k">' + E(M.t('jour_t')) + '</p>'
+      + '<p class="sy-jour-n">' + E(TIT[k]) + (TR[k] ? '<span class="sy-jour-t">' + E(TR[k]) + '</span>' : '') + '</p>'
+      + (INT[k] ? '<p class="sy-jour-in">' + q[0] + INT[k] + q[1] + '</p>' : '')
+      + (SENS[k] ? '<button type="button" class="sy-jour-b" aria-expanded="false" aria-controls="sy-jour-s">' + E(M.t('jour_b')) + '</button>'
+        + '<div class="sy-jour-s" id="sy-jour-s" hidden><p>' + SENS[k] + '</p>'
+        + (document.getElementById('sy-' + k) ? '<a href="#sy-' + E(k) + '">' + E(M.t('jour_bib')) + ' →</a>' : '') + '</div>' : '')
+      + '</div>';
+    intro.appendChild(a);
+    var b = a.querySelector('.sy-jour-b'), s = a.querySelector('.sy-jour-s'), l = s && s.querySelector('a');
+    if (b && s) b.addEventListener('click', function () {
+      var ouvre = s.hidden;
+      s.hidden = !ouvre; b.setAttribute('aria-expanded', ouvre ? 'true' : 'false');
+      b.textContent = M.t(ouvre ? 'jour_moins' : 'jour_b');
+      if (l) l.hidden = !!M.app;   // dans l'app, la bibliothèque de l'article n'est pas montrée
+    });
+  }
+
+  function init() { accueil(); bibliotheque(); jour(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

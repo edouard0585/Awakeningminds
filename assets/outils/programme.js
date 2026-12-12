@@ -10,7 +10,12 @@
    écartées, séance du jour 7, mini-pratiques, suite de la séance, conseil du jour, lignes « pourquoi ce plan ». Un plan
    d'avant (cinq champs) se relit et se redessine exactement comme avant.
    12-12 (tour 3) : l'adresse peut aussi s'écrire #pg-… (le test méditation l'envoie ainsi : l'app ne laisse passer une
-   ancre que faite de lettres, de chiffres et de tirets). */
+   ancre que faite de lettres, de chiffres et de tirets).
+   12-12 (tour 3) : « Et après le jour 7 ? » sous les sept jours : une deuxième semaine (#pg-… du même plan, un temps de
+   plus, ou au temps le plus long un niveau de plus) et le défi de 14 jours du thème voisin (#calme-14-10). « Continuer sur
+   un autre appareil » : #pg-<plan>-r<aaaammjj>f<jours faits, sept 0 ou 1> ; à l'ouverture, ce lien reprend le plan, sa date
+   et ses jours faits (ajoutés à ceux déjà gardés pour le même plan et la même date), puis l'adresse redevient #pg=<plan>.
+   Partage du téléphone (ou de l'app), sinon lien copié ; aucune mesure d'audience pour ces deux ajouts. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -282,6 +287,40 @@
     p.ids.forEach(function (id, d) { ol.querySelector('[data-j="' + d + '"] .pg-med').appendChild(S[id].li.cloneNode(true)); });
     [].forEach.call(lunes, function (l, d) { l.classList.toggle('auj', iso(jour(p.debut, d)) === auj); });
     etat();
+    apres();
+  }
+  // ----- tour 3 : « Et après le jour 7 ? » -----
+  function apres() {
+    var box = vue.querySelector('[data-pg-apres]'); if (!box || !cur) return;
+    var li1 = box.querySelector('[data-pg-suite]'), li2 = box.querySelector('[data-pg-defi]');
+    var mi = D.minutes || [], i = mi.indexOf(cur.m), v2 = null;
+    if (i >= 0 && i < mi.length - 1) v2 = { o: cur.o, m: mi[i + 1], n: cur.n, mo: cur.mo, h: cur.h, x: cur.x };
+    else if (cur.n < 2) v2 = { o: cur.o, m: cur.m, n: cur.n + 1, mo: cur.mo, h: cur.h, x: cur.x };
+    if (li1) {
+      li1.hidden = !v2;
+      if (v2) {
+        li1.querySelector('a').setAttribute('href', '#pg-' + code(v2));
+        li1.querySelector('em').textContent = v2.m !== cur.m ? t('pg_suite_p', { min: v2.m }) : t('pg_suite_pn');
+      }
+    }
+    var th = (D.defi_th || {})[cur.o], dm = (D.defi_min || {})[String(cur.m)], a2 = li2 && li2.querySelector('a');
+    if (li2) {
+      li2.hidden = !(th && dm && a2 && a2.getAttribute('href'));
+      if (!li2.hidden) {
+        a2.setAttribute('href', a2.getAttribute('href').split('#')[0] + '#' + th + '-14-' + dm);
+        li2.querySelector('b').textContent = t('pg_defi_t', { th: (D.defi_noms || {})[th] || th });
+        li2.querySelector('em').textContent = t('pg_defi_p', { min: dm });
+      }
+    }
+    box.hidden = li1 && li2 ? li1.hidden && li2.hidden : false;
+  }
+  // ----- tour 3 : « Continuer sur un autre appareil » (sans mesure d'audience) -----
+  function ailleurs() {
+    if (!cur) return;
+    var u = base() + '#pg-' + cur.code + '-r' + cur.debut.replace(/-/g, '') + 'f' + cur.fait.map(function (f) { return f ? 1 : 0; }).join('');
+    var tact = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    if (navigator.share && (tact || M.app)) { navigator.share({ title: document.title, text: t('pg_ail_texte'), url: u }).catch(function () {}); return; }
+    M.copie(u).then(function (ok) { M.bulle(ok ? t('pg_ail_ok') : u); });
   }
   function etat(pop) {
     var n = 0, lunes = vue.querySelectorAll('[data-pg-lunes] .pg-lune');
@@ -337,6 +376,8 @@
       M.partage({ titre: document.title, texte: t('pg_partage', { obj: (D.noms || {})[cur.o] || '', min: cur.m }), url: base() + '#pg=' + cur.code });
     } else if (b.hasAttribute('data-pg-modifier')) {
       remplis(cur); ecran(0, false); montre('form', true);
+    } else if (b.hasAttribute('data-pg-ailleurs')) {
+      ailleurs();
     }
   });
 
@@ -385,7 +426,21 @@
 
   // ----- au chargement : un plan partagé (#pg=…), sinon le plan gardé, sinon le formulaire -----
   function demarre() {
-    var hm = /^#pg[=-]([a-z0-9-]+)$/.exec(location.hash || ''), v = hm ? lis(hm[1]) : null, st = M.lit('programme', null);
+    var hm = /^#pg[=-]([a-z0-9-]+)$/.exec(location.hash || ''), st = M.lit('programme', null);
+    var brut = hm ? hm[1] : '', rp = /-r(\d{4})(\d{2})(\d{2})f([01]{7})$/.exec(brut);
+    if (rp) brut = brut.slice(0, rp.index);
+    var v = brut ? lis(brut) : null;
+    if (v && rp && iso(jour(rp[1] + '-' + rp[2] + '-' + rp[3])) === rp[1] + '-' + rp[2] + '-' + rp[3]) {
+      // tour 3 : un plan repris d'un autre appareil : sa date et ses jours faits (plus ceux déjà gardés ici pour ce plan)
+      var dr = rp[1] + '-' + rp[2] + '-' + rp[3], meme = st && st.code === code(v) && st.debut === dr && st.fait;
+      remplis(v);
+      cree(v, dr, rp[4].split('').map(function (f, d) { return +f || (meme && st.fait[d]) ? 1 : 0; }));
+      sauve();
+      try { history.replaceState(null, '', '#pg=' + cur.code); } catch (err) { /* adresse inchangée */ }
+      montre('plan', false);
+      setTimeout(function () { vers(pg.closest('.ot-card') || pg); M.bulle(t('pg_repris')); }, 60);
+      return;
+    }
     if (v) {
       var memo = st && st.code === code(v) && /^\d{4}-\d{2}-\d{2}$/.test(st.debut || '');
       remplis(v); cree(v, memo ? st.debut : iso(new Date()), memo ? st.fait : []);

@@ -669,7 +669,11 @@
    "r-trois-cartes": "Trois cartes ornées de fleurs de lotus",
    "r-vague-rocher": "Vague qui se brise sur un rocher",
    "r-yin-yang": "Symbole du yin et du yang en relief"
-  }
+  },
+    "jour_t": "Symbole du jour",
+    "jour_b": "Lire son sens",
+    "jour_moins": "Masquer son sens",
+    "jour_bib": "Voir sa fiche"
  },
  "sections": [
   {

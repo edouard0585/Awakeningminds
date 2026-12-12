@@ -669,7 +669,11 @@
    "r-trois-cartes": "Three cards decorated with lotus flowers",
    "r-vague-rocher": "Wave breaking over a rock",
    "r-yin-yang": "Yin-yang symbol in relief"
-  }
+  },
+    "jour_t": "Symbol of the day",
+    "jour_b": "Read its meaning",
+    "jour_moins": "Hide its meaning",
+    "jour_bib": "See its card"
  },
  "sections": [
   {

@@ -7,7 +7,11 @@ Script : assets/outils/symboles.js. Textes : _tools/outils/symboles_<langue>.jso
 
 Images (11-12) : assets/outils/symboles/<nom>.webp (220 px) et <nom>-96.webp. Six icônes peintes de l'app (lotus, roue,
 nœud, mandala, arbre, lune) et six rendus faits dans le même style (ensō sur papier, unalome, om, fleur de vie, hamsa,
-triskèle) : scripts dans ~/Documents/outils-meditadream-0812/travail/quiz-symboles/rendu/ (exporte.py les recrée)."""
+triskèle) : scripts dans ~/Documents/outils-meditadream-0812/travail/quiz-symboles/rendu/ (exporte.py les recrée).
+
+Tour 3 (12-12) : « Symbole du jour », une petite carte sous « Commencer » : le symbole change chaque jour (date du
+téléphone), avec son intention ; « Lire son sens » ouvre son sens et, sur le site, le lien vers sa fiche de la
+bibliothèque (symboles.js ; données : MDO.D.symboles.trads, sens, intentions)."""
 
 # ───────────────────────────── l'outil ─────────────────────────────
 JS = ['commun', 'symboles', 'parcours']
@@ -201,6 +205,26 @@ CSS = """
 .pl-art .sy-bib .sy-trad{margin:0 0 10px}
 .pl-art .sy-bib p{font-size:15px;line-height:1.6;margin:0 0 8px}
 .pl-art .sy-bib p b{color:var(--ink);font-weight:600}
+/* tour 3 (12-12) : « Symbole du jour » sous « Commencer » */
+.sy-jour{display:flex;align-items:flex-start;gap:14px;max-width:470px;margin:20px auto 0;padding:13px 16px 12px 13px;box-sizing:border-box;text-align:left;
+ border-radius:18px;border:1px solid rgba(212,175,106,.3);background:radial-gradient(120% 90% at 0% 0%,rgba(243,217,164,.09),rgba(255,255,255,.015) 65%)}
+.sy-jour-i{flex:none;position:relative;width:58px;height:58px}
+.sy-jour-i::before{content:"";position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(circle,rgba(243,217,164,.26),rgba(10,10,20,0) 68%)}
+.sy-jour-i img{position:relative;display:block;width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.sy-jour-x{flex:1;min-width:0}
+.sy-jour-k{margin:0;font:600 10.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#D4AF6A)}
+.sy-jour-n{margin:3px 0 0;font:600 20px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.sy-jour-t{display:block;margin:2px 0 0;font:normal 12.5px/1.35 'Avenir Next',sans-serif;color:var(--muted)}
+.sy-jour-in{margin:8px 0 0;font:italic 500 16.5px/1.4 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+.sy-jour-b{margin:9px 0 0;padding:4px 0;border:0;background:none;color:var(--gold,#D4AF6A);font:600 13px/1.3 'Avenir Next',sans-serif;cursor:pointer;
+ display:inline-flex;align-items:center;gap:6px}
+.sy-jour-b::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sy-jour-b[aria-expanded=true]::after{transform:translateY(1px) rotate(-135deg)}
+.sy-jour-b:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px;border-radius:4px}
+.sy-jour-s p{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.sy-jour-s a{display:inline-block;margin-top:6px;font-size:13.5px;color:var(--gold,#D4AF6A)}
+@media(max-width:420px){.sy-jour{gap:11px;padding:12px 13px 11px 11px}.sy-jour-i,.sy-jour-i img{width:48px;height:48px}.sy-jour-n{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.sy-jour-b::after{transition:none}}
 @media(max-width:700px){.sy-r-tete{grid-template-columns:1fr;justify-items:center;text-align:center}.sy-r-img{width:min(64vw,230px)}
  .sy-fiche{grid-template-columns:1fr}.sy-r .ot-pc-fin{justify-content:center}.sy-fili{right:50%;transform:translateX(50%);top:70px;width:74%;opacity:.1}
 }
@@ -347,8 +371,11 @@ def donnees(c):
                          'icones': descriptions_icones(c, qs, sy),
                          'partage': o['partage'], 'n_classement': 3},
             'symboles': {'ordre': ORDRE, 'titres': {k: S[k]['titre'] for k in ORDRE}, 'images': {k: BASE + IMAGES[k] for k in ORDRE}, 'alts': {k: S[k]['alt'] for k in ORDRE},
-                         'proche': {k: S[k]['proche'] for k in ORDRE if S[k].get('proche')}, 'seuil': PROCHE, 'perles': PERLES},
-            't': {**{k: o[k] for k in ('voir_resultat', 'revoir') if k in o}, **libelles_savais(o)}}
+                         'proche': {k: S[k]['proche'] for k in ORDRE if S[k].get('proche')}, 'seuil': PROCHE, 'perles': PERLES,
+                         # tour 3 : « Symbole du jour » (HTML déjà échappé, typographie de la langue)
+                         'trads': {k: S[k]['trad'] for k in ORDRE}, 'sens': {k: c.R(S[k]['sens']) for k in ORDRE},
+                         'intentions': {k: c.E(S[k]['intention']) for k in ORDRE}},
+            't': {**{k: o[k] for k in ('voir_resultat', 'revoir', 'jour_t', 'jour_b', 'jour_moins', 'jour_bib') if k in o}, **libelles_savais(o)}}
 
 
 def libelles_savais(o):

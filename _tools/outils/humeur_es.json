@@ -768,7 +768,12 @@
       "programme": "Crear mi programa de 7 días",
       "calcsommeil": "Calcular mi hora de dormir",
       "sommeil": "Hacer el test de sueño"
-    }
+    },
+    "rap_b": "Recuérdamelo cada noche",
+    "rap_titre": "Cómo me siento hoy",
+    "rap_desc": "¿Qué tiempo hace dentro de ti esta noche?",
+    "rap_fichier": "aviso-como-me-siento",
+    "rap_ok": "Un aviso cada noche a las {h}. Abre el archivo para añadirlo a tu calendario."
   },
   "sections": [
     {

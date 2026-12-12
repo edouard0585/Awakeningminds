@@ -1578,7 +1578,19 @@
    "r-trois-joyaux": "Golden ornament set with jewels",
    "r-vase-cloisonne": "Blue and gold cloisonné vase",
    "r-vase-du-tresor": "Golden treasure vase"
-  }
+  },
+    "rap_b": "Remind me every Monday",
+    "rap_titre": "Chakra quiz: 20 new questions",
+    "rap_desc": "This week’s quiz is waiting for you.",
+    "rap_fichier": "chakra-quiz-reminders",
+    "rap_ok": "8 reminders, one every Monday at {h}. Open the file to add them to your calendar.",
+    "mes_b": "My weeks",
+    "sv_p": "This week’s facts, one card per question.",
+    "sv_b": "See the {n} cards again",
+    "sv_moins": "Hide the cards",
+    "sv_aria": "This week’s “Did you know?” cards",
+    "sv_prec": "Previous card",
+    "sv_suiv": "Next card"
  },
  "sections": [
   {

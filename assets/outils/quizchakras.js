@@ -16,6 +16,11 @@
      « Revoir mon score » n'ajoute rien (info.revoir). Une semaine jouée sur 10 puis sur 20 garde le meilleur taux.
    Rien de coloré pendant les questions : une rangée aux couleurs des chakras donnerait la réponse des questions de couleur.
    Accueil : « Quiz de la semaine n° 50 » et les dates de la semaine.
+   Tour 3 (12-12) : « Me le rappeler chaque lundi » à côté de Recommencer / Partager (MDO_RAPPEL.ics, les 8 prochains lundis,
+     datés, à l'heure de maintenant entre 8 h et 21 h 30, sinon 19 h) ; « Mes semaines » à l'accueil, seulement si une semaine
+     est gardée : une perle par semaine (les 8 dernières, plus claire quand le score est haut), « Ta progression » en dépliant ;
+     « Le savais-tu ? » dans le résultat : les faits des 20 questions en cartes, de la racine à la couronne puis l'histoire et le
+     yoga, repliées au départ.
    Données : MDO.D.quizchakras {familles, epoque, couleurs, chakras, notions, total, sur, prog (libellés de la progression)}. */
 (function () {
   'use strict';
@@ -29,6 +34,8 @@
   var fmt = function (s, o) { s = String(s || ''); for (var c in o) s = s.split('{' + c + '}').join(o[c]); return s; };
   var tx = function (k, o) { return fmt(T[k], o); };
   var ent = function (v) { v = Math.round(+v); return isFinite(v) && v > 0 ? v : 0; };
+  var riche = function (s) { return E(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); };   // comme le moteur : **gras**
+  var rgbv = function (hex) { var n = parseInt(String(hex).slice(1), 16); return (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255); };
 
   // ───── la semaine (lundi → dimanche, heure locale) ─────
   function lundi(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; }
@@ -146,7 +153,105 @@
     ficheEtat = etat;
     setTimeout(etat, 0);   // le résultat s'affiche juste après ce crochet : on mesure une fois visible
   }
-  window.addEventListener('resize', function () { if (ficheEtat) ficheEtat(); });
+  window.addEventListener('resize', function () { if (ficheEtat) ficheEtat(); if (svEtat) svEtat(); });
+
+  // ───── tour 3 (12-12) : « Me le rappeler chaque lundi » : les 8 prochains lundis, datés (l'app sait les reprendre) ─────
+  function rappel(el) {
+    var fin = el.querySelector('.ot-pc-fin'), tr = document.querySelector('template[data-qc-rap]'), R = window.MDO_RAPPEL;
+    if (!fin || !tr || !tr.content || !R || !R.dans || fin.querySelector('.qc-rap')) return;
+    var fr = tr.content.cloneNode(true), bt = fr.querySelector('.qc-rap'), pp = fr.querySelector('.qc-rap-p');
+    if (!bt || !pp) return;
+    fin.appendChild(bt); fin.parentNode.insertBefore(pp, fin.nextSibling);
+    bt.addEventListener('click', function () {
+      var h = R.dans(0), ds = [];
+      for (var k = 1; k <= 8; k++) ds.push(new Date(L0.getFullYear(), L0.getMonth(), L0.getDate() + 7 * k, h.getHours(), h.getMinutes()));
+      R.ics({ dates: ds, duree: 10, titre: M.t('rap_titre'), texte: M.t('rap_desc'), fichier: M.t('rap_fichier') });
+      pp.textContent = M.t('rap_ok', { h: R.heure(h.getHours() * 60 + h.getMinutes()) });
+    });
+  }
+
+  // ───── tour 3 (12-12) : « Le savais-tu ? » de la semaine, des cartes à faire défiler (repliées au départ) ─────
+  var svEtat = null;
+  function savais(res, QQ) {
+    var tpl = document.querySelector('template[data-qc-sv]');
+    if (!tpl || !tpl.content || res.querySelector('.qc-sv')) return;
+    var xs = QQ.map(function (q, n) { return { q: q, c: q && q.ch != null && COUL[q.ch] ? q.ch : COUL.length, n: n }; })
+      .filter(function (x) { return x.q && x.q.savais; })
+      .sort(function (a, b) { return a.c - b.c || a.n - b.n; });   // de la racine à la couronne, puis l'histoire et le yoga
+    if (!xs.length) return;
+    var cfg = M.D.parcours || {}, AX = cfg.axes || {}, DSC = cfg.icones || {}, N = xs.length;
+    var fr = document.importNode(tpl.content, true), sec = fr.querySelector('.qc-sv');
+    var b = sec.querySelector('.qc-sv-b'), l = sec.querySelector('.qc-sv-l'), nav = sec.querySelector('.qc-sv-nav'), bs = sec.querySelectorAll('[data-qc-sd]');
+    l.querySelector('ol').innerHTML = xs.map(function (x, i) {
+      var q = x.q, col = x.c < COUL.length ? COUL[x.c] : OR, nom = (AX[q.axe] || {}).nom || '', d = E(DSC[q.ic] || '');
+      var src = q.ic ? (String(q.ic).indexOf('/') >= 0 ? q.ic : '/assets/outils/icones/' + q.ic + '.webp') : '';
+      return '<li class="qc-svc" style="--qc:' + col + ';--qcr:' + rgbv(col) + '">'
+        + (src ? '<img src="' + E(src) + '" alt="' + d + '"' + (d ? ' title="' + d + '"' : '') + ' width="56" height="56" loading="lazy" decoding="async">' : '')
+        + '<p class="qc-svc-k"><span><i class="qc-fc-pt" aria-hidden="true"></i>' + E(nom) + '</span>'
+        + '<b><span aria-hidden="true">' + (i + 1) + '/' + N + '</span><span class="ot-sr">' + E((i + 1) + ' ' + (D.sur || '/') + ' ' + N) + '</span></b></p>'
+        + '<p class="qc-svc-x">' + riche(q.savais) + '</p></li>';
+    }).join('');
+    function etat() {   // flèches : seulement quand les cartes défilent
+      if (l.hidden) return;
+      var defile = l.scrollWidth > l.clientWidth + 2, max = l.scrollWidth - l.clientWidth - 6;
+      if (defile) l.setAttribute('tabindex', '0'); else l.removeAttribute('tabindex');
+      nav.hidden = !defile;
+      chaque(bs, function (x) { var d = +x.getAttribute('data-qc-sd'); x.setAttribute('aria-disabled', String(!defile || (d < 0 ? l.scrollLeft <= 6 : l.scrollLeft >= max))); });
+    }
+    function pose(ouvert) {
+      b.setAttribute('aria-expanded', String(ouvert));
+      b.textContent = ouvert ? tx('sv_moins') : tx('sv_b', { n: N });
+      l.hidden = !ouvert;
+      if (ouvert) setTimeout(etat, 0); else nav.hidden = true;
+    }
+    b.addEventListener('click', function () { pose(b.getAttribute('aria-expanded') !== 'true'); });
+    chaque(bs, function (x) {
+      x.addEventListener('click', function () {
+        if (x.getAttribute('aria-disabled') === 'true') return;
+        var li = l.querySelector('li'), d = +x.getAttribute('data-qc-sd') * ((li ? li.getBoundingClientRect().width : l.clientWidth * 0.8) + 12);
+        try { l.scrollBy({ left: d, behavior: reduit ? 'auto' : 'smooth' }); } catch (e) { l.scrollLeft += d; }
+        setTimeout(etat, reduit ? 30 : 480);
+      });
+    });
+    var t = 0;
+    l.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(etat, 90); }, { passive: true });
+    pose(false);
+    svEtat = etat;
+    var ap = res.querySelector('.qc-ap');   // juste avant « Ce que tu as appris »
+    if (ap && ap.parentNode) ap.parentNode.insertBefore(fr, ap); else res.appendChild(fr);
+  }
+
+  // ───── tour 3 (12-12) : « Mes semaines », à l'accueil, seulement pour qui a déjà joué ─────
+  function mes() {
+    var intro = document.querySelector('.qc [data-ecran="intro"]'); if (!intro || !T.mes_b || !P.t) return;
+    var p = progLit(), ks = Object.keys(p.s).filter(function (k) { var x = p.s[k]; return /^\d{6}$/.test(k) && x && ent(x.m) > 0; }).sort();
+    var box = intro.querySelector('.qc-mes');
+    if (!ks.length) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = document.createElement('div'); box.className = 'qc-mes';
+      box.innerHTML = '<button type="button" class="qc-mes-b" aria-expanded="false" aria-controls="qc-mes-p"><span>' + E(T.mes_b) + '</span>'
+        + '<span class="qc-mes-pl" aria-hidden="true"></span></button><section class="qc-prog qc-mes-p" id="qc-mes-p" hidden></section>';
+      var dr = intro.querySelector('[data-dernier]');
+      intro.insertBefore(box, dr ? dr.nextSibling : null);
+      var bt = box.querySelector('.qc-mes-b'), sec = box.querySelector('.qc-mes-p');
+      bt.addEventListener('click', function () {
+        var ouvert = bt.getAttribute('aria-expanded') !== 'true';
+        bt.setAttribute('aria-expanded', String(ouvert));
+        if (ouvert) {   // « Ta progression », la même que dans le résultat (un autre identifiant pour son titre)
+          sec.innerHTML = progHtml(progLit()).replace('id="qc-prog-t"', 'id="qc-mes-t"');
+          sec.setAttribute('aria-labelledby', 'qc-mes-t');
+          var ol = sec.querySelector('.qc-barres.pousse');
+          if (ol) setTimeout(function () { ol.classList.remove('pousse'); }, 80);
+        }
+        sec.hidden = !ouvert;
+      });
+    }
+    box.hidden = false;
+    box.querySelector('.qc-mes-pl').innerHTML = ks.slice(-8).map(function (k) {   // une perle par semaine, plus claire quand le score est haut
+      var x = p.s[k], m = ent(x.m), v = Math.min(ent(x.b), m) / m;
+      return '<i' + (k === CLE ? ' class="on"' : '') + ' style="opacity:' + (0.3 + 0.7 * v).toFixed(2) + '"></i>';
+    }).join('');
+  }
 
   // ───── le mala du score : une perle par question, rangées de la racine à la couronne puis l'histoire et le yoga (or) ─────
   function sombre(hex, k) {   // la couleur assombrie, pour le bord de la perle
@@ -208,6 +313,7 @@
       var lu = res.querySelector('[data-qc-lundi]'), d = prochain(); if (lu && d && T.lundi) lu.textContent = tx('lundi', { date: d });
       var fin = el.querySelector('.ot-pc-fin'), tete = res.querySelector('.qc-tete');
       if (fin && tete) tete.parentNode.insertBefore(fin, tete.nextSibling);
+      rappel(el);
       // le bilan : « 1/2 » au bout de chaque barre (dessinée par le moteur), l'emblème éteint quand rien n'est juste
       chaque(res.querySelectorAll('[data-axes] li[data-axe]'), function (li) {
         var a = (r.axes || {})[li.getAttribute('data-axe')], em = li.querySelector('em'); if (!a) return;
@@ -221,6 +327,8 @@
         if (q && q.ch != null && COUL[q.ch]) li.style.setProperty('--qc', COUL[q.ch]);
       });
       progression(res, r, QQ, info);
+      mes();   // la semaine qui vient d'être jouée a sa perle, pour un retour à l'accueil
+      savais(res, QQ);
       fiche(res);
       // score qui monte, perles qui s'allument une à une, lotus qui éclot
       var nb = res.querySelector('[data-qc-nb]'), med = res.querySelector('.qc-med'), fini = false, parti = false;
@@ -249,6 +357,7 @@
     var p = plage();
     s.innerHTML = '<b>' + E(tx('semaine', { n: NUM })) + '</b>' + (p ? '<span>' + E(p) + '</span>' : '');
     s.hidden = false;
+    mes();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', accueil); else accueil();
 })();

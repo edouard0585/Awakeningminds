@@ -772,7 +772,12 @@
       "programme": "Créer mon programme de 7 jours",
       "calcsommeil": "Trouver mon heure de coucher",
       "sommeil": "Faire le test sommeil"
-    }
+    },
+    "rap_b": "Me le rappeler chaque soir",
+    "rap_titre": "Météo des émotions",
+    "rap_desc": "Quel temps fait-il en toi ce soir ?",
+    "rap_fichier": "rappel-meteo-des-emotions",
+    "rap_ok": "Un rappel chaque soir à {h}. Ouvre le fichier pour l’ajouter à ton agenda."
   },
   "sections": [
     {

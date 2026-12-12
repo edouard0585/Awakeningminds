@@ -1578,7 +1578,19 @@
    "r-trois-joyaux": "Ornement doré serti de joyaux",
    "r-vase-cloisonne": "Vase cloisonné bleu et or",
    "r-vase-du-tresor": "Vase du trésor doré"
-  }
+  },
+    "rap_b": "Me le rappeler chaque lundi",
+    "rap_titre": "Quiz chakras : 20 nouvelles questions",
+    "rap_desc": "Le quiz de la semaine t’attend.",
+    "rap_fichier": "rappels-quiz-chakras",
+    "rap_ok": "8 rappels, un chaque lundi à {h}. Ouvre le fichier pour les ajouter à ton agenda.",
+    "mes_b": "Mes semaines",
+    "sv_p": "Les faits de la semaine, une carte par question.",
+    "sv_b": "Revoir les {n} cartes",
+    "sv_moins": "Masquer les cartes",
+    "sv_aria": "Les « Le savais-tu ? » de la semaine",
+    "sv_prec": "Carte précédente",
+    "sv_suiv": "Carte suivante"
  },
  "sections": [
   {

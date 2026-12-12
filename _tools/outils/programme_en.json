@@ -426,7 +426,19 @@
       "nature": "Then {n} min of nature sounds in the app.",
       "bols": "Then {n} min of singing bowls in the app.",
       "frequences": "Then {n} min of soft frequencies in the app."
-    }
+    },
+    "apres_t": "And after day 7?",
+    "suite_t": "A second week",
+    "suite_p": "Same goal, a little longer: {min} min a day.",
+    "suite_pn": "Same goal, with slightly more advanced sessions.",
+    "defi_t": "14-day challenge: {th}",
+    "defi_p": "{min} min a day, to anchor your new rhythm.",
+    "defi_th": {"calme": "Calm", "sommeil": "Sleep", "gratitude": "Gratitude", "concentration": "Focus", "confiance": "Confidence", "energie": "Energy"},
+    "ail_b": "Continue on another device",
+    "ail_p": "The link carries your plan and the days you’ve done.",
+    "ail_texte": "My 7-day program, to pick up here.",
+    "ail_ok": "Link copied. Open it on your other device.",
+    "repris": "Program picked up, with the days you’ve done."
   },
   "sections": [
     {

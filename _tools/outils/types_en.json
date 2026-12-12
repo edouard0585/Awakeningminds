@@ -447,7 +447,18 @@
     "partage": "My meditation style: {resultat}. What’s yours? Find out with this free quiz.",
     "cap": ["Eight meditation styles", "Which one is yours?", "Your constellation awakens", "Answer to draw it", "Your constellation leans toward", "Your style"],
     "voir_resultat": "See my style",
-    "revoir": "See it again"
+    "revoir": "See it again",
+    "suite_t": "Right now",
+    "essai_b": "Try your style",
+    "essais": {"attention": "Three minutes on the timer. Notice your breath, then the sounds around you, without judging.", "zen": "Three minutes of silence on the timer. Sit down and simply be there.", "mantra": "Three minutes on the timer. Repeat a soft word in time with your breath.", "coeur": "Three minutes on the timer. Wish someone close to you well, then yourself.", "visualisation": "Listen to the sounds of nature with your eyes closed. Let a landscape take shape.", "voyage": "Rest your gaze on the center of the animated mandala. Let the shapes carry you.", "corps": "Guided body scan: a gentle voice moves through your body, area by area.", "souffle": "Breathe with the bubble: in for 4 counts, out for 6."},
+    "cmp_t": "Compare two styles",
+    "cmp_p": "Your top two, side by side. Pick others if you like.",
+    "cmp_a": "First style to compare",
+    "cmp_b": "Second style to compare",
+    "cmp_accord": "Your match",
+    "cmp_astuce": "The tip",
+    "cmp_debut": "To begin",
+    "cmp_changer": "Change"
   },
   "sections": [
     {"id": "the-quiz", "h2": "Find your meditation style in 22 questions", "toc": "The quiz",

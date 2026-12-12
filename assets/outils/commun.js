@@ -141,9 +141,10 @@
   var bulleEl = null, bulleT = null;
   // 12-12 : une page sans style .ot-bulle (l'exercice de respiration guidé) montrait la bulle en texte brut, en bas de la
   // page, sans jamais l'effacer ; l'app y affiche pourtant ses messages par MDO.bulle. Si rien ne place la bulle, ce style
-  // par défaut est posé une fois : les deux règles des pages d'outils (_tools/outils.py), à l'identique.
+  // par défaut est posé une fois : les deux règles des pages d'outils (_tools/outils.py), à l'identique. Largeur : celle du
+  // texte, 90 % de l'écran au plus (avant, left:50 % la bornait à la moitié droite : 180 px, 4 lignes sur téléphone).
   var BULLE_CSS = '.ot-bulle{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,16px);opacity:0;pointer-events:none;'
-    + 'max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;border:1px solid rgba(212,175,106,.5);background:#1d1b33;'
+    + 'box-sizing:border-box;width:max-content;max-width:90vw;padding:12px 18px;border-radius:14px;border:1px solid rgba(212,175,106,.5);background:#1d1b33;'
     + 'color:#fff7e8;font:500 14.5px/1.4 \'Avenir Next\',\'Segoe UI\',system-ui,sans-serif;box-shadow:0 20px 40px -18px #000;'
     + 'transition:opacity .25s,transform .25s}.ot-bulle.on{opacity:1;transform:translate(-50%,0)}';
   function bulle(txt) {

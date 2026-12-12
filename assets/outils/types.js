@@ -4,7 +4,10 @@
    et le médaillon du style en tête s'allume. Au résultat, chaque branche vaut ton accord avec le style (comme parcours.js,
    pourcent « accord »), la couleur du style gagnant baigne la carte, chaque barre du classement reçoit son médaillon, et
    la phrase du style complémentaire ne reste que s'il talonne le premier (MDO.D.ty.proche). Sur téléphone, la carte se
-   glisse dans l'écran affiché. Rien n'est envoyé ailleurs ; rien ne bouge en mouvement réduit. */
+   glisse dans l'écran affiché. Rien n'est envoyé ailleurs ; rien ne bouge en mouvement réduit.
+   Tour 3 (12-12) : « Comparer deux styles » (template[data-ty-cmp] de la page, posé à la place de [data-ty-cmp] du
+   résultat) : tes deux premiers côte à côte, ton accord avec chacun ; deux listes pour en choisir d'autres (jamais le même
+   style des deux côtés : les deux s'échangent). */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -98,6 +101,39 @@
       + '" height="' + t + '" alt="' + esc(x[2]) + '" title="' + esc(x[3]) + '" loading="lazy" decoding="async">';
   }
 
+  // « Comparer deux styles » : colonnes du modèle, accord de r.pc (en %, comme le classement)
+  var PCT = M.lang === 'en' ? '%' : '\u00a0%';
+  function compare(el, r) {
+    var ph = el.querySelector('[data-ty-cmp]'), tpl = document.querySelector('template[data-ty-cmp]');
+    if (!ph || !tpl || !tpl.content || !ph.parentNode) return;
+    var fr = document.importNode(tpl.content, true), sec = fr.querySelector('.ty-cmp'), cols = {};
+    [].forEach.call(fr.querySelectorAll('[data-ty-c]'), function (c) { cols[c.getAttribute('data-ty-c')] = c; c.parentNode.removeChild(c); });
+    var sel = [].slice.call(sec.querySelectorAll('.ty-cmp-s')), zones = [].slice.call(sec.querySelectorAll('.ty-cmp-z')), pc = r.pc || {};
+    var o = (r.ordre || []).filter(function (k) { return cols[k]; }).concat(S.filter(function (k) { return cols[k]; }));
+    var choix = [o[0], o.filter(function (k) { return k !== o[0]; })[0]];
+    if (sel.length < 2 || zones.length < 2 || !choix[0] || !choix[1]) return;
+    function montre() {
+      choix.forEach(function (k, i) {
+        var c = cols[k].cloneNode(true), v = Math.max(0, Math.min(100, Math.round(+pc[k] || 0)));
+        var b = c.querySelector('[data-ty-pc]'); if (b) b.textContent = v + PCT;
+        var bar = c.querySelector('.ty-cmp-bar i');
+        zones[i].innerHTML = ''; zones[i].appendChild(c);
+        sel[i].value = k;
+        if (bar) { if (M.reduit) bar.style.width = v + '%'; else setTimeout(function () { bar.style.width = v + '%'; }, 40); }
+      });
+    }
+    sel.forEach(function (x, i) {
+      x.addEventListener('change', function () {
+        var k = x.value, j = 1 - i;
+        if (!cols[k]) return;
+        if (k === choix[j]) choix[j] = choix[i];   // le même style des deux côtés : les deux s'échangent
+        choix[i] = k; montre();
+      });
+    });
+    montre();
+    ph.parentNode.replaceChild(fr, ph);
+  }
+
   window.MDO_PC = {
     etape: function (i, rep, Q) {
       passe('q');
@@ -127,6 +163,7 @@
           if (x && !x.querySelector('img')) x.innerHTML = icone(s, 30, 'ty-cl-ic') + '<span class="ty-cl-n">' + esc(t.charAt(0).toUpperCase() + t.slice(1)) + '</span>';
         });
       });
+      compare(el, r);
     }
   };
   place();

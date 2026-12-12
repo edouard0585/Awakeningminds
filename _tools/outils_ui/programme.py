@@ -14,7 +14,12 @@ rend la pratique difficile, lieu, posture, voix ou silence, sons, sommeil, ce qu
 changent le plan : séances préférées ou écartées (BONUS, MALUS), séance du jour 7 (FIN_IDS), mini-pratiques, suite de la
 séance, un « conseil du jour » par réponse et de courtes lignes « pourquoi ce plan ». L'adresse d'un plan garde ses cinq
 premiers champs et reçoit sept chiffres de plus (calme-10-0-soir-1900-2013120) : un plan d'avant se relit et se redessine
-à l'identique. Icônes : assets/outils/icones/q-*.webp (travail/humeur/icones/faire_icones.py)."""
+à l'identique. Icônes : assets/outils/icones/q-*.webp (travail/humeur/icones/faire_icones.py).
+
+Tour 3 (12-12) : « Et après le jour 7 ? » sous les sept jours : une deuxième semaine (le même but, un temps de plus, ou des
+séances un peu plus avancées au temps le plus long) et le défi de 14 jours du thème voisin (DEFI_TH, DEFI_MIN : #calme-14-10).
+« Continuer sur un autre appareil » : un lien qui emporte le plan, sa date de départ et les jours faits
+(#pg-<plan>-r<aaaammjj>f<sept 0 ou 1>), partagé par le téléphone ou copié sur ordinateur, sans mesure d'audience."""
 import importlib.util, math, os, sys
 
 JS = ['commun', 'programme', 'defis/lumieres']   # 11-12 (soir) : lumières partagées avec les défis (braises, lanternes)
@@ -364,6 +369,27 @@ CSS = """
 .pg-go .ot-btn>span{display:inline-block;width:18px;height:18px;font-size:0;background:var(--pg-et) center/contain no-repeat;
  filter:drop-shadow(0 0 3px rgba(255,255,255,.8))}
 .pg-note{margin:10px 0 0;text-align:center;font-size:13.5px;color:var(--muted)}
+/* tour 3 (12-12) : « Et après le jour 7 ? » et « Continuer sur un autre appareil » */
+.pg-apres{margin:22px 0 0}
+.pg-apres>.ot-k{margin:0 0 10px;text-align:center}
+.pg-apres-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pg-apres-l li[hidden]{display:none}
+.pg-apres-l a{display:flex;align-items:center;gap:12px;height:100%;box-sizing:border-box;padding:11px 14px 11px 11px;border-radius:16px;text-decoration:none;
+ border:1px solid rgba(212,175,106,.32);background:linear-gradient(180deg,rgba(212,175,106,.07),rgba(255,255,255,.01));transition:border-color .15s,background .15s}
+.pg-apres-l a:hover{border-color:rgba(212,175,106,.75);background:rgba(212,175,106,.11)}
+.pg-ai{flex:0 0 46px;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+ border:1px solid rgba(212,175,106,.42);background:radial-gradient(circle at 50% 35%,rgba(243,220,166,.2),rgba(243,220,166,.02) 70%)}
+.pg-ai .pg-lune{width:34px;height:auto}
+.pg-ai img.ot-ic{width:38px;height:38px}
+.pg-apres-l b{display:block;font:600 18px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.pg-apres-l em{display:block;margin-top:3px;font:normal 13px/1.4 'Avenir Next',sans-serif;color:var(--muted)}
+.pg-apres-l a>span:last-child{flex:1;min-width:0}
+.pg-ail{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;margin:6px 0 0;text-align:center;font-size:13px;color:var(--dim,var(--muted))}
+.pg-ail-b{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--gold);
+ font:600 13.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pg-ail-b svg{flex:none;width:17px;height:17px}
+.pg-ail-b:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+@media (max-width:560px){.pg-apres-l{grid-template-columns:1fr}}
 .pg-app{margin:26px 0 0}
 .pg-app .ot-k{margin-bottom:0;text-align:center}
 .pg-pop{animation:pg-pop .6s ease-out}
@@ -488,6 +514,15 @@ def _ic(c, k, titre):
     return peint(c, PEINT[k], 32, 64, 36, 36, titre)
 
 
+# tour 3 (12-12) : « Et après le jour 7 ? » : le thème du défi voisin de chaque intention, et ses minutes (défis : 3, 5, 10, 15)
+DEFI_TH = {'calme': 'calme', 'stress': 'calme', 'sommeil': 'sommeil', 'concentration': 'concentration', 'emotions': 'gratitude',
+           'energie': 'energie', 'explorer': 'confiance'}
+DEFI_MIN = {5: 5, 10: 10, 15: 15, 20: 15, 30: 15}
+LIEN_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" '
+            'aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'
+            '<path d="M2.5 9.5l2 2-2 2M21.5 9.5l-2 2 2 2"/></svg>')
+
+
 def widget(c):
     o, E = c.o, c.E
     L = c.lang
@@ -550,10 +585,15 @@ def widget(c):
             f'<ol class="pg-jours" data-pg-jours></ol>'
             f'<div class="pg-fini" data-pg-fini hidden>{lune(1.0)}<b>{E(o["fini_t"])}</b><p>{E(o["fini_p"])} '
             f'<a href="{E(lien(c, "defis") or "")}">{E(o["fini_a"])}</a></p></div>'
+            f'<section class="pg-apres" data-pg-apres aria-labelledby="pg-apres-t"><p class="ot-k" id="pg-apres-t">{E(o["apres_t"])}</p>'
+            f'<ul class="pg-apres-l"><li data-pg-suite><a href="#"><span class="pg-ai">{lune(0.42)}</span><span><b>{E(o["suite_t"])}</b><em></em></span></a></li>'
+            f'<li data-pg-defi><a href="{E(lien(c, "defis") or "")}"><span class="pg-ai">{c.icone("defis", "", 38, c.lang)}</span><span><b></b><em></em></span></a></li>'
+            f'</ul></section>'
             f'<div class="pg-actions"><button type="button" class="ot-btn" data-pg-ics>{cal}{E(o["ics"])}</button>'
             f'<button type="button" class="ot-btn2" data-pg-partage>{par}{E(o["partager"])}</button>'
             f'<button type="button" class="ot-btn2" data-pg-modifier>{E(o["modifier"])}</button></div>'
             f'<p class="pg-note">{E(o["ics_note"])}</p>'
+            f'<p class="pg-ail"><button type="button" class="pg-ail-b" data-pg-ailleurs>{LIEN_SVG}{E(o["ail_b"])}</button><span>{E(o["ail_p"])}</span></p>'
             f'<div class="pg-app"><p class="ot-k">{E(o["app_t"])}</p>{c.bloc_app(o["app"], "plan")}</div></div>')
     tpl = '<template data-pg-t><ul>' + ''.join(li_seance(c, m) for m in ids()) + '</ul></template>'
     return f'<div class="pg" aria-label="{E(o["aria"])}">{form}{plan}{tpl}</div>'
@@ -568,12 +608,15 @@ def donnees(c):
                    'micro': {k: {'t': o['micro'][k], 'h': lien(c, k)} for k in ks},
                    'ordre': ORDRE, 'q': {k: [v for v, _ in opts] for k, _, opts in QUESTIONS},
                    'bonus': BONUS, 'malus': MALUS, 'fin': FIN_IDS,
-                   'tips': o['tips'], 'pq': o['pq'], 'micro_sons': o['micro_sons'], 'plus_sons': o['plus_sons']},
+                   'tips': o['tips'], 'pq': o['pq'], 'micro_sons': o['micro_sons'], 'plus_sons': o['plus_sons'],
+                   # tour 3 : « Et après le jour 7 ? »
+                   'defi_th': DEFI_TH, 'defi_min': {str(k): v for k, v in DEFI_MIN.items()}, 'defi_noms': o['defi_th']},
             't': {'pg_plan_t': o['plan_t'], 'pg_plan_s': o['plan_s'], 'pg_jour': o['jour'], 'pg_auj': o['auj'], 'pg_fait': o['fait'],
                   'pg_fait_ok': o['fait_ok'], 'pg_prog0': o['prog0'], 'pg_prog1': o['prog1'], 'pg_progN': o['progN'],
                   'pg_micro_k': o['micro_k'], 'pg_plus': o['plus'], 'pg_plus_nuit': o['plus_nuit'], 'pg_ics_fichier': o['ics_fichier'],
                   'pg_ics_titre': o['ics_titre'], 'pg_ics_micro': o['ics_micro'], 'pg_ics_plan': o['ics_plan'], 'pg_partage': o['partage'],
-                  'pg_dern': o['dern'], 'pg_reprendre': o['reprendre'], 'pg_etape': o['etape'], 'pg_tip_k': o['tip_k'], 'pg_pq_k': o['pq_k'], 'pg_ics_tip': o['ics_tip']}}
+                  'pg_dern': o['dern'], 'pg_reprendre': o['reprendre'], 'pg_etape': o['etape'], 'pg_tip_k': o['tip_k'], 'pg_pq_k': o['pq_k'], 'pg_ics_tip': o['ics_tip'],
+                  **{'pg_' + k: o[k] for k in ('suite_p', 'suite_pn', 'defi_t', 'defi_p', 'ail_texte', 'ail_ok', 'repris')}}}
 
 
 def ld(c):

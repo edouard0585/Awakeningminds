@@ -9,6 +9,9 @@ trois conseils choisis par data-si (la notion à revoir, une pratique pour le ch
 la fiche des 7 chakras (un seul <template data-qc-fiche>, posé dans le résultat par le script) et des séances de l'app.
 Images peintes dans assets/outils/quizchakras/ (webp 1x et 2x). Script : assets/outils/quizchakras.js.
 Textes : _tools/outils/quizchakras_<langue>.json (clé « outil », questions par identifiant).
+Tour 3 (12-12) : « Me le rappeler chaque lundi » sous le score (les 8 prochains lundis, datés : rappel.js) ; « Mes semaines » à
+l'accueil, seulement pour qui a déjà joué (une perle par semaine, et « Ta progression » en dépliant) ; « Le savais-tu ? » dans le
+résultat : les faits de la semaine en cartes à faire défiler, repliés au départ (modèles <template data-qc-rap> et data-qc-sv).
 
 Tirage : une question par famille (20 familles : deux par chakra, six pour l'histoire et le yoga), à tour de rôle d'une
 semaine à l'autre (semaine 0 = lundi 7 décembre 2026) : 6 semaines pour faire le tour des questions de chakras, 3 pour
@@ -19,7 +22,7 @@ lui-même."""
 import random
 import re
 
-JS = ['commun', 'quizchakras', 'parcours']
+JS = ['commun', 'rappel', 'quizchakras', 'parcours']   # rappel.js : le rappel du lundi (12-12)
 EPOQUE = [2026, 12, 7]
 CHAKRAS = ['racine', 'sacre', 'plexus', 'coeur', 'gorge', 'oeil', 'couronne']
 # notions des questions : l'ordre départage deux notions aussi mal réussies pour le conseil « à revoir »
@@ -207,6 +210,13 @@ ETOILE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path f
           'd="M12 1.8l2.1 7.1 7.1 2.1-7.1 2.1L12 20.2l-2.1-7.1L2.8 11l7.1-2.1z"/></svg>')
 FLECHE = {-1: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>',
           1: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>'}
+# cloche dorée du rappel du lundi (la même que celle du test de stress)
+CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="qc-cloche-or" cx="34%" cy="30%" r="78%">'
+          '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#e3b96a"/><stop offset="1" stop-color="#7d551c"/></radialGradient></defs>'
+          '<circle cx="12" cy="2.9" r="1.2" fill="#e3b96a"/><path d="M12 3.6c-3.3 0-5.6 2.5-5.6 5.9v3.4c0 1.2-.5 2.3-1.4 3.1l-.6.5'
+          'c-.4.4-.1 1.1.4 1.1h14.4c.5 0 .8-.7.4-1.1l-.6-.5c-.9-.8-1.4-1.9-1.4-3.1V9.5c0-3.4-2.3-5.9-5.6-5.9z" fill="url(#qc-cloche-or)"/>'
+          '<path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#a7783a"/>'
+          '<ellipse cx="9.5" cy="8.6" rx="1.3" ry="2.7" fill="#fff" opacity=".38" transform="rotate(18 9.5 8.6)"/></svg>')
 
 
 def rgb(col):
@@ -362,6 +372,46 @@ CSS = """
  .qc-co{align-items:center;gap:6px 12px}.qc-co>div{display:contents}.qc-co-k{margin:0}.qc-co-t,.qc-co .ot-med{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.qc-fig::before,.qc-pt,.qc-fil::after{animation:none}.qc-fil{display:none}
  .qc-eclot .qc-pl,.qc-eclot .qc-lotus{animation:none}.qc-barres i{transition:none}}
+/* tour 3 (12-12) : rappel du lundi, « Mes semaines » à l'accueil, « Le savais-tu ? » de la semaine */
+.qc-rap{max-width:100%;padding:8px 18px;border-radius:23px;line-height:1.25;text-align:center}   /* sur deux lignes à 320 px, sans pilule écrasée */
+.qc-rap svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.qc-rap-p{max-width:34em;margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.qc-rap-p:empty{display:none}
+.qc-mes{margin:16px 0 0;text-align:center}
+.qc-mes[hidden]{display:none}
+.qc-mes-b{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(212,175,106,.35);
+ background:rgba(212,175,106,.05);color:var(--gold);font:600 11.5px/1 'Avenir Next',sans-serif;letter-spacing:.13em;text-transform:uppercase;
+ cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qc-mes-b:hover{background:rgba(212,175,106,.12)}
+.qc-mes-b:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
+.qc-mes-b::after{content:"";width:6px;height:6px;margin:-3px 0 0 2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.qc-mes-b[aria-expanded=true]::after{margin:3px 0 0 2px;transform:rotate(225deg)}
+.qc-mes-pl{display:inline-flex;align-items:center;gap:5px}
+.qc-mes-pl i{display:block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fffaf0,#e3b96a 45%,#7d551c)}
+.qc-mes-pl i.on{box-shadow:0 0 0 1.5px rgba(243,217,164,.85),0 0 8px rgba(243,217,164,.65)}
+.qc-mes-p{text-align:left}
+.qc-sv{margin:26px 0 4px}
+.qc-sv-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.qc-sv-h .ot-r-t{display:flex;align-items:center;gap:9px;margin:0 0 6px}
+.qc-sv-h .ot-r-t svg{flex:none;width:16px;height:16px}
+.qc-sv-nav[hidden]{display:none}
+.qc-sv-l{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 4px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;scrollbar-color:rgba(212,175,106,.4) transparent;margin:14px -4px 0;padding:4px 4px 12px;border-radius:20px}
+.qc-sv-l[hidden]{display:none}
+.qc-sv-l:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
+.qc-sv-l ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:max(218px,80%);gap:12px}
+.qc-svc{scroll-snap-align:start;position:relative;margin:0;padding:14px 16px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.09);
+ border-top:2px solid rgba(var(--qcr),.75);background:radial-gradient(130% 70% at 50% 0%,rgba(var(--qcr),.17),rgba(var(--qcr),.03) 62%,rgba(10,10,20,.32))}
+.qc-svc::before{display:none}
+.qc-svc img{display:block;width:56px;height:56px;margin:0 0 10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.qc-svc-k{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;font:600 10.5px/1.3 'Avenir Next',sans-serif;
+ letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qc-svc-k b{font-weight:600;letter-spacing:.04em;color:var(--dim)}
+.qc-svc-x{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+.qc-svc-x strong{color:#fff7e8}
+@media(min-width:560px){.qc-sv-l ol{grid-auto-columns:max(218px,42%)}}
+@media(min-width:900px){.qc-sv-l ol{grid-auto-columns:calc((100% - 24px) / 3)}}
+@media(max-width:700px){.qc-rap-p{margin:10px auto 0;text-align:center}}
 """ + ''.join(f".qc-ax .ot-cl li[data-axe={k}]{{--qc:{col};--qcr:{rgb(col)};--qce:url({B}{IMG[k][0]}.webp)}}\n"
               for k, col in zip(CHAKRAS, COULEURS)) \
     + f".qc-ax .ot-cl li[data-axe=tradition]{{--qc:{OR};--qcr:{rgb(OR)};--qce:url({B}{IMG['revoir'][0]}-2x.webp)}}\n"
@@ -455,6 +505,23 @@ def fiche_html(c):
             f'<div class="qc-fiche-l" id="qc-fiche-l" role="region" aria-label="{E(F["aria"])}"><ol>{lis}</ol></div></section></template>')
 
 
+def suite_html(c):
+    """Tour 3 (12-12) : deux modèles posés par quizchakras.js dans le résultat. Le bouton « Me le rappeler chaque lundi » (les 8
+    prochains lundis, datés : l'app ne reprend que des dates fixes ou un rappel de chaque jour) et la pile des « Le savais-tu ? »
+    de la semaine, repliée au départ."""
+    o, E = c.o, c.E
+    rap = (f'<template data-qc-rap><button type="button" class="ot-btn2 qc-rap">{CLOCHE}{E(o["rap_b"])}</button>'
+           '<p class="qc-rap-p" aria-live="polite"></p></template>')
+    nav = ''.join(f'<button type="button" data-qc-sd="{d}" aria-label="{E(o[l])}" aria-controls="qc-sv-l">{FLECHE[d]}</button>'
+                  for d, l in ((-1, 'sv_prec'), (1, 'sv_suiv')))
+    sv = (f'<template data-qc-sv><section class="qc-sv" aria-labelledby="qc-sv-t">'
+          f'<div class="qc-sv-h"><div><p class="ot-r-t" id="qc-sv-t">{ETOILE}<span>{E(libelle(c, "savais_t"))}</span></p>'
+          f'<p class="qc-fiche-p">{E(o["sv_p"])}</p></div><div class="qc-fiche-nav qc-sv-nav" hidden>{nav}</div></div>'
+          f'<button type="button" class="ot-btn2 qc-sv-b" aria-expanded="false" aria-controls="qc-sv-l"></button>'
+          f'<div class="qc-sv-l" id="qc-sv-l" role="region" aria-label="{E(o["sv_aria"])}" hidden><ol></ol></div></section></template>')
+    return rap + sv
+
+
 def widget(c):
     o = c.o
     pts = ''.join(f'<span class="qc-pt" style="--x:{x}%;--y:{y}%;--c:{COULEURS[k]};--cr:{rgb(COULEURS[k])};--i:{k}"></span>'
@@ -464,7 +531,7 @@ def widget(c):
     pc = c.parcours(o['intro_t'], o['intro_p'], o['go'], {k: resultat(c, k) for k, _ in RANGS}, o.get('meta', ()))
     marque = 'data-ecran="intro">'
     pc = pc.replace(marque, marque + art, 1) if marque in pc else art + pc
-    return f'<div class="qc">{pc}{fiche_html(c)}</div>'
+    return f'<div class="qc">{pc}{fiche_html(c)}{suite_html(c)}</div>'
 
 
 def questions(c):
@@ -506,7 +573,8 @@ def donnees(c):
             'quizchakras': {'familles': FAMILLES, 'epoque': EPOQUE, 'couleurs': COULEURS, 'chakras': CHAKRAS, 'notions': NOTIONS,
                             'total': len(BANQUE), 'sur': o.get('sur', '/'), 'prog': o.get('prog', {})},
             't': {k: o[k] for k in ('valider', 'voir_resultat', 'revoir', 'semaine', 'lundi', 'ta_rep', 'bonne_rep', 'resultat_court',
-                                    'savais_t', 'appris_t', 'appris_p', 'appris_plus', 'appris_moins') if o.get(k)}}
+                                    'savais_t', 'appris_t', 'appris_p', 'appris_plus', 'appris_moins',
+                                    'rap_titre', 'rap_desc', 'rap_fichier', 'rap_ok', 'mes_b', 'sv_b', 'sv_moins') if o.get(k)}}
 
 
 def ld(c):

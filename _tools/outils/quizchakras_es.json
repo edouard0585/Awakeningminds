@@ -1578,7 +1578,19 @@
    "r-trois-joyaux": "Adorno dorado con joyas engastadas",
    "r-vase-cloisonne": "Jarrón cloisonné azul y dorado",
    "r-vase-du-tresor": "Jarrón del tesoro dorado"
-  }
+  },
+    "rap_b": "Recuérdamelo cada lunes",
+    "rap_titre": "Test de chakras: 20 preguntas nuevas",
+    "rap_desc": "El test de la semana te espera.",
+    "rap_fichier": "recordatorios-test-chakras",
+    "rap_ok": "8 avisos, uno cada lunes a las {h}. Abre el archivo para añadirlos a tu calendario.",
+    "mes_b": "Mis semanas",
+    "sv_p": "Los datos de la semana, una tarjeta por pregunta.",
+    "sv_b": "Volver a ver las {n} tarjetas",
+    "sv_moins": "Ocultar las tarjetas",
+    "sv_aria": "Las tarjetas «¿Lo sabías?» de la semana",
+    "sv_prec": "Tarjeta anterior",
+    "sv_suiv": "Tarjeta siguiente"
  },
  "sections": [
   {
