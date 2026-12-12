@@ -22,6 +22,13 @@
      Signal de l'app à la reprise : window.dispatchEvent(new Event('mdo-reprise')).
      MDO.app                            vrai dans l'app MeditaDream (window.__mdApp, relu jusqu'à 1 s après load) : le texte
                                         y dit « l’app », pas « ce navigateur »
+     « Arrêter mes rappels »            dans l'app seulement, sous le bouton de rappel des outils (12-12, voir plus bas)
+     Pont v2 avec l'app (12-12, travail/contrat-pont-v2/CONTRAT.md) :
+     MDO.seancesApp()                   copie des séances terminées dans l'app, {id, t, c, min, d}, la plus récente
+                                        d'abord ; [] sur le site ou dans une app sans pont v2
+     MDO.surSeancesApp(fn)              fn(liste) à chaque « mdo-seances » ; au chargement, la page lit MDO.seancesApp()
+     MDO.seanceOuverte(id)              true ou false selon __mdApp.ouvertes, null si l'app ne le dit pas
+     MDO.jourLocal(iso)                 'AAAA-MM-JJ' à l'heure du téléphone (sans argument : aujourd'hui ; illisible : '')
 */
 (function () {
   'use strict';
@@ -386,16 +393,109 @@
   function appDemarre() {   // une seule fois : tout le body, puis ce qui s'ajoute
     if (appParti || !document.body) return;
     appParti = true;
-    appArbre(document.body);
+    appArbre(document.body); arrets(document.body);
     try {
       new MutationObserver(function (ms) {
         for (var i = 0; i < ms.length; i++) {
           if (ms[i].type === 'characterData') appNoeudTexte(ms[i].target);
-          else for (var j = 0; j < ms[i].addedNodes.length; j++) appArbre(ms[i].addedNodes[j]);
+          else for (var j = 0; j < ms[i].addedNodes.length; j++) { appArbre(ms[i].addedNodes[j]); arrets(ms[i].addedNodes[j]); }
         }
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
   }
+
+  // « Arrêter mes rappels » (12-12) : dans l'app seulement, sous le bouton de rappel des outils qui posent un rappel quotidien
+  // (respiration, minuteur, sphère, body scan, Jacobson, météo des émotions, calculateur de sommeil). Il demande à l'app
+  // d'annuler les rappels de cet outil (window.__mdApp.annuleRappels : nombre annulé, ou null sans réponse en 5 s), puis le
+  // dit par la bulle. Le petit texte « Rappel… à 8 h » de l'outil s'efface. App sans cette fonction (plus ancienne) : rien.
+  // Les Réglages de l'app ont leur propre section : ce bouton la complète. Sur le site : rien ne change.
+  var RAPPELS = [['.resp-rap', '.resp-rap-p'], ['.mi-agenda', '.mi-agenda-p'], ['.sp-rap', '.sp-rap-p'], ['.ga-rap', '.ga-rap-p'],
+    ['.hu-rap', '.hu-rap-p'], ['.cs-rapb', '.cs-rap-p']];   // [bouton de rappel, petit texte qui le confirme]
+  var ARRET = {   // bouton, rappels annulés, aucun rappel, pas de réponse
+    fr: ['Arrêter mes rappels', 'Tes rappels de cet outil sont arrêtés.', 'Aucun rappel à arrêter pour cet outil.',
+      'L’app n’a pas répondu. Réessaie dans un instant.'],
+    en: ['Turn off my reminders', 'Your reminders for this tool are off.', 'No reminders to turn off for this tool.',
+      'The app didn’t respond. Try again in a moment.'],
+    es: ['Desactivar mis recordatorios', 'Tus recordatorios de esta herramienta están desactivados.',
+      'No hay recordatorios que desactivar en esta herramienta.', 'La app no respondió. Inténtalo de nuevo en un momento.']
+  };
+  var ARRET_CSS = '.ot-arret{display:block;margin:6px auto 0;min-height:44px;padding:0 14px;background:none;border:0;'
+    + 'color:var(--dim,currentColor);font:inherit;font-size:13.5px;line-height:1.3;text-decoration:underline;'
+    + 'text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + '.ot-arret:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}'
+    + '.ot-arret[disabled]{opacity:.55;cursor:default}'
+    + '.hu-rap-z .ot-arret{margin-left:0}';   // météo des émotions : son bouton de rappel est à gauche
+  function arrets(r) {
+    var A = window.__mdApp;
+    if (!A || typeof A.annuleRappels !== 'function' || !r || r.nodeType !== 1 || r.className === 'ot-arret') return;
+    for (var k = 0; k < RAPPELS.length; k++) {
+      var l = r.matches && r.matches(RAPPELS[k][0]) ? [r] : r.querySelectorAll(RAPPELS[k][0]);
+      for (var i = 0; i < l.length; i++) arret(l[i], RAPPELS[k][1]);
+    }
+  }
+  function arret(b, sel) {
+    if (b.__mdArret || !b.parentNode) return;
+    b.__mdArret = true;
+    var X = ARRET[lang] || ARRET.fr, p = null, e = b.parentNode;
+    for (var n = 0; e && e.querySelector && n < 3 && !p; n++, e = e.parentNode) p = e.querySelector(sel);   // le petit texte, tout près
+    if (!document.getElementById('ot-arret-css')) {
+      var st = document.createElement('style'); st.id = 'ot-arret-css'; st.textContent = ARRET_CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'ot-arret'; x.textContent = X[0];
+    var la = p || b;
+    la.parentNode.insertBefore(x, la.nextSibling);
+    var voit = function () { x.hidden = !!b.hidden; };   // caché avec le bouton de rappel (outil sans rappel possible)
+    voit();
+    try { new MutationObserver(voit).observe(b, { attributes: true, attributeFilter: ['hidden'] }); } catch (er) {}
+    x.addEventListener('click', function () {
+      var A = window.__mdApp;
+      if (x.disabled || !A || typeof A.annuleRappels !== 'function') return;
+      x.disabled = true;
+      var fin = function (n) {
+        x.disabled = false;
+        if (typeof n === 'number' && p) p.textContent = '';   // le rappel annoncé n'existe plus
+        var M = window.MDO;   // celle de l'app quand elle l'a remplacée
+        (M && typeof M.bulle === 'function' ? M.bulle : bulle)(typeof n !== 'number' ? X[3] : n > 0 ? X[1] : X[2]);
+      };
+      try { Promise.resolve(A.annuleRappels()).then(fin, function () { fin(null); }); } catch (er) { fin(null); }
+    });
+  }
+  // ───────────── pont v2 avec l'app (12-12-2026, travail/contrat-pont-v2/CONTRAT.md, qui fait foi) ─────────────
+  // L'app pose window.__mdApp.seances (séances terminées, de la plus récente à la plus ancienne, 400 jours et 500 séances au
+  // plus : {id, t, c, min, d}) et __mdApp.ouvertes (id du catalogue ouverts pour cette personne). Au retour sur l'outil, ou
+  // quand une séance se termine dessous, elle les remplace puis envoie « mdo-seances » (après « mdo-reprise »).
+  // Rien n'est gardé ici : chaque appel relit window.__mdApp (posé parfois après les scripts sur Android).
+  function seancesApp() {   // une copie : la page peut la trier ou la couper sans toucher à celle de l'app
+    var A = window.__mdApp, s = A && Array.isArray(A.seances) ? A.seances : [], r = [];
+    for (var i = 0; i < s.length; i++) {
+      var x = s[i], y = {};
+      if (!x || typeof x !== 'object') continue;
+      for (var k in x) if (Object.prototype.hasOwnProperty.call(x, k)) y[k] = x[k];
+      r.push(y);
+    }
+    return r;
+  }
+  var abonnesSeances = [];
+  function surSeancesApp(fn) { if (typeof fn === 'function') abonnesSeances.push(fn); }
+  window.addEventListener('mdo-seances', function () {
+    for (var i = 0; i < abonnesSeances.length; i++) { try { abonnesSeances[i](seancesApp()); } catch (e) {} }
+  });
+  function seanceOuverte(id) {   // null : l'app ne le dit pas (site, ou app sans pont v2)
+    var A = window.__mdApp;
+    if (!A || !Array.isArray(A.ouvertes)) return null;
+    for (var i = 0; i < A.ouvertes.length; i++) if (String(A.ouvertes[i]) === String(id)) return true;
+    return false;
+  }
+  function jourLocal(iso) {   // 'AAAA-MM-JJ' à l'heure du téléphone
+    if (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;   // déjà un jour (sinon lu en UTC)
+    var d = iso == null ? new Date() : new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var m = d.getMonth() + 1, j = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (j < 10 ? '0' : '') + j;
+  }
+
   appVoit();
   document.addEventListener('DOMContentLoaded', appVoit);
   if (document.readyState === 'complete') setTimeout(appVoit, 1000);
@@ -417,7 +517,8 @@
   window.MDO = {
     D: D, lang: lang, ac: ac, debloque: debloque, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
     eveil: eveil, garde: garde, lit: lit, bulle: bulle, copie: copie, partage: partage, mesure: mesure,
-    horloge: horloge, t: t, melange: melange, reduit: reduit, base: base, surReprise: surReprise, suit: suit
+    horloge: horloge, t: t, melange: melange, reduit: reduit, base: base, surReprise: surReprise, suit: suit,
+    seancesApp: seancesApp, surSeancesApp: surSeancesApp, seanceOuverte: seanceOuverte, jourLocal: jourLocal
   };
   try { Object.defineProperty(window.MDO, 'app', { get: appVoit, enumerable: true }); } catch (e) { window.MDO.app = appVoit(); }
 })();
