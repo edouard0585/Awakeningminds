@@ -10,10 +10,14 @@ Jours à venir lisibles mais pas cochables. Bilans : fin du défi (et mi-parcour
 partage, carte image (canvas), « recommencer » en deux touchers. Ce navigateur seulement : mdo_<clé> (aucun compte).
 Textes : _tools/outils/<clé>_<langue>.json (clé « outil », dont « jours » : un objet par jour, même ordre que PROG).
 Images : assets/outils/defi7/ (arc, papier des cartes), assets/outils/defi7/icones/ (icônes d'Edouard, communes aux deux
-défis), assets/outils/defi14/ (carte). Racine de l'outil : id stable « <clé>-outil » (vue web de l'app)."""
+défis), assets/outils/defi14/ (carte). Racine de l'outil : id stable « <clé>-outil » (vue web de l'app).
+
+12-12-2026 : jour de grâce (une fois par semaine, un oubli ne casse pas la série ; une ligne discrète le dit sous la
+progression) ; « Écran sombre pendant le minuteur » sous le bol (éteinte par défaut, mémorisée : assets/outils/
+ecran-sombre.js) ; liens « pour t'aider » vers l'outil déjà réglé (REGLAGE)."""
 import json
 
-JS = ['commun', 'defi7']
+JS = ['commun', 'ecran-sombre', 'defi7']
 IMG = '/assets/outils/defi7/'
 ICO = '/assets/outils/defi7/icones/'
 LANGS = ('fr', 'en', 'es')
@@ -108,6 +112,12 @@ def nom_outil(c, k):
         return None
 
 
+# 12-12 : adresses qui règlent l'outil du jour (le temps du jour pour le minuteur ; 5-5 comme le disent les jours du souffle ;
+# la pluie, un son CC0, pour « Pluie, forêt ou bruit blanc en fond »)
+REGLAGE = {'minuteur': lambda p: f"#{p['min']}", 'sphere': lambda p: '#55', 'respiration': lambda p: '#coherence',
+           'sons': lambda p: '#pluie=60'}
+
+
 def jours(c, cle):
     """Programme complet : structure (PROG) + textes de la langue ; liens vérifiés (outil publié, séance du catalogue)."""
     o = c.o; T = o.get('jours') or []
@@ -116,6 +126,7 @@ def jours(c, cle):
         t = T[i] if i < len(T) else {}
         x = dict(p, j=i + 1, t=t.get('t', ''), c=t.get('c', ''), f=t.get('f', []), pq=t.get('pq', ''), lien_t=t.get('lien_t', ''), court=t.get('court', ''))
         x['h'] = c.chemin(p['outil']) if p.get('outil') else PAGES.get(p.get('page'), {}).get(c.lang)
+        if x['h'] and p.get('outil') in REGLAGE: x['h'] += REGLAGE[p['outil']](p)   # 12-12 : l'outil déjà réglé pour ce jour
         x['s'] = c.seance(p['seance']) if p.get('seance') else None
         out.append(x)
     return out
@@ -195,7 +206,9 @@ def rendu(c, cfg):
             f'<div class="dj-chrono" hidden><svg class="dj-anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="dj-av" cx="60" cy="60" r="52"/></svg>'
             f'<span class="dj-temps" aria-hidden="true">0:00</span><span class="dj-cb"><button type="button" class="dj-btn2 dj-pause">{E(o["pause"])}</button>'
             f'<button type="button" class="dj-btn2 dj-stop">{E(o["arreter"])}</button></span></div>'
-            f'<label class="dj-son"><input type="checkbox" class="dj-sonc" checked> <span>{E(o["son_l"])}</span></label></div>'
+            f'<label class="dj-son"><input type="checkbox" class="dj-sonc" checked> <span>{E(o["son_l"])}</span></label>'
+            + (f'<label class="dj-son dj-noir"><input type="checkbox" class="dj-noirc"> <span>{E(o["sombre"])}</span></label>' if o.get('sombre') else '')
+            + '</div>'
             f'<div class="dj-fin"><button type="button" class="dj-fait" aria-pressed="false">{E(o["c_fait"])}</button><small class="dj-fs"></small></div></div>')
     note = (f'<div class="dj-note"><label class="dj-nl" for="{cle}-nt">{E(o["note_l"])} <span>({E(o["note_f"])})</span></label>'
             f'<textarea id="{cle}-nt" class="dj-nt" rows="2" maxlength="140" placeholder="{E(o["note_ph"])}" aria-describedby="{cle}-na"></textarea>'
@@ -218,7 +231,8 @@ def rendu(c, cfg):
             f'<section class="dj-bilan" hidden tabindex="-1"></section></div>')
     tete = (f'<div class="dj-tete"><div class="dj-tt"><p class="ot-k dj-k">{E(o["intro_k"])}</p><h2 class="dj-titre">{E(o["intro_h"])}</h2>'
             f'<p class="dj-sous">{E(o["intro_p"])}</p></div><p class="dj-serie" hidden><b class="dj-sn">0</b><span class="dj-sl"></span></p></div>'
-            f'<div class="dj-prog" hidden><div class="ot-barre" aria-hidden="true"><i></i></div><span class="dj-pc"></span></div>')
+            f'<div class="dj-prog" hidden><div class="ot-barre" aria-hidden="true"><i></i></div><span class="dj-pc"></span></div>'
+            '<p class="dj-grace" hidden></p>')
     act = (f'<div class="dj-fin2" hidden><div class="dj-act"><button type="button" class="ot-btn2 dj-partage">{E(o["partager"])}</button>'
            f'<button type="button" class="ot-btn2 dj-carteb">{E(o["carte_b"])}</button>'
            f'<button type="button" class="ot-btn2 dj-changer">{E(o["changer"])}</button></div>'
@@ -270,6 +284,8 @@ CSS = """
  background:radial-gradient(circle at 38% 34%,#fff3d0,#f1c979 58%,#c48d3a);box-shadow:0 0 18px -2px rgba(255,196,110,.65)}
 .dj-serie.zero b{color:var(--muted);background:rgba(255,255,255,.06);box-shadow:none}
 .dj-prog{display:flex;align-items:center;gap:14px;margin:16px 0 0}
+.dj-grace{margin:8px 0 0;white-space:pre-line;font-size:13.5px;line-height:1.45;color:rgba(243,217,164,.82)}
+.dj-noir{margin-top:-6px}
 .dj-prog .ot-barre{flex:1;height:6px}
 .dj-prog span{flex:none;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 /* illustration */

@@ -42,7 +42,7 @@
     "partage_fin": "He terminado mi reto 21 días: {theme}, {m} min al día. ¿Te animas?",
     "ics_nom": "reto 21 dias {theme}",
     "suite_defis_t": "El reto 30 días",
-    "suite_defis_d": "Elige 7, 14, 21 o 30 días y un tema nuevo.",
+    "suite_defis_d": "Mismo tema, mismo tiempo al día, durante 30 días.",
     "habitudes": [
       ["Tu momento fijo", "Practica a la hora y en el lugar que mejor te vayan. Mantén ese mismo momento los días siguientes.", "En el estudio de Phillippa Lally, el gesto se volvía automático al repetirse en el mismo contexto. La hora y el lugar dan la señal.", "Elegir tu momento"],
       ["Tu versión mínima", "Decide tu versión mínima para los días con prisa: tres respiraciones o una línea escrita. Pruébala hoy.", "Para BJ Fogg, investigador de Stanford, un gesto muy fácil se repite incluso los días sin ganas. El hilo no se rompe.", "No perder el hilo"],
@@ -174,7 +174,7 @@
     ["¿Cuántos días se necesitan para crear un hábito?", "Depende del gesto y de la persona. Un gesto sencillo, como beber un vaso de agua, se asienta antes que correr cada día."],
     ["¿Quién inventó la regla de los 21 días?", "La idea viene del libro Psycho-Cybernetics de Maxwell Maltz, publicado en 1960. Maltz hablaba de al menos 21 días para adaptarse a un cambio."],
     ["¿Se puede cambiar de vida en 21 días?", "No de golpe. En 21 días, en cambio, puedes empezar un hábito y notar sus primeros efectos. Los grandes cambios suelen empezar así."],
-    ["¿Qué pasa si me salto un día?", "Nada grave. Tu racha vuelve a cero, pero tu cuadrícula guarda todos los días hechos. En el estudio de Lally, un olvido aislado casi no cambió nada."],
+    ["¿Qué pasa si me salto un día?", "Nada grave. Un olvido por semana no rompe tu racha: es tu día de gracia. Tu cuadrícula guarda todos los días hechos. En el estudio de Lally, un olvido aislado casi no cambió nada."],
     ["¿Y si quiero seguir más tiempo?", "El reto 30 días te deja elegir tu duración, hasta un mes, y un tema nuevo. También puedes mantener tu versión mínima a tu ritmo."],
     ["¿Este reto es gratis?", "Sí, del todo. Sin registro ni anuncios, y nada que instalar. Tu cuadrícula y tus notas se quedan en este navegador."]
   ]

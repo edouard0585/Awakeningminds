@@ -127,7 +127,7 @@
     "final_notes_t": "Your journey in two notes",
     "final_honnete": "A habit often takes longer to settle than a challenge lasts. In Phillippa Lally’s study, the median was 66 days. Keep your simplest step and carry on.",
     "suite_t": "What next?",
-    "carte_k_ok": "Challenge complete",
+    "carte_k_ok": "Challenge finished",
     "carte_acq": "What I trained",
     "carte_plus": "+{n}",
     "carte_ok": "Card downloaded",
@@ -267,7 +267,15 @@
         "jacobson": ["Release your muscles", "Follow the site’s progressive muscle relaxation. Tense, then release, one area after another.", "Alternating tension and release, area by area, creates a clear contrast. It teaches you to recognize relaxation.", "Release tension"],
         "humeur": ["Your inner weather", "Do a mood check in on the site. Pick your sky, then follow the short program it suggests.", "A 2007 UCLA study found that naming an emotion helps calm it. Researchers call this affect labeling.", "Name your emotions"]
       }
-    }
+    },
+    "grace_ok": "Grace day used this week: your streak lives on.",
+    "carte_k_reussi": "{n} day challenge complete",
+    "suite_defi14_t": "The 14 day challenge",
+    "suite_defi14_d": "Two weeks to make meditation part of your life, 5 to 12 minutes a day.",
+    "suite_defis30_t": "The 30 day challenge",
+    "suite_defis30_d": "Same theme, same time each day, over 30 days.",
+    "suite_nouveau_t": "A new theme",
+    "suite_nouveau_d": "Another 30 days, with a different theme."
   },
   "sections": [
     {
@@ -289,7 +297,7 @@
         ["Choose the length", "7, 14, 21 or 30 days. One week to try it, one month to make it stick."],
         ["Choose a theme", "Six themes, from calm to energy. Each one has its own bank of small daily steps."],
         ["Set your daily time", "From 3 to 15 minutes a day. The first days are a little shorter, so you can start gently."],
-        ["Tick each day", "Your streak grows day by day. Your grid stays in this browser, no account needed."], ["Review each week", "Each card explains why the step works and what it trains. A weekly review gathers your skills and notes."]
+        ["Tick each day", "Your streak grows day by day. One missed day a week won’t break it. Your grid stays in this browser, no account needed."], ["Review each week", "Each card explains why the step works and what it trains. A weekly review gathers your skills and notes."]
       ],
       "p2": [
         "You can also add a daily reminder to your calendar. The file is created right here on your device, and you open it in one tap."
@@ -386,7 +394,7 @@
   "faq": [
     ["How does a 30 day challenge work?", "You take one small step every day for 30 days. Here, each day has its own card and you tick your grid as you go."],
     ["Is this challenge free?", "Yes, completely. No sign-up, no ads and nothing to install. Your grid stays in this browser."],
-    ["What if I miss a day?", "Nothing bad happens. Your streak starts again from zero, but your grid keeps every day you did. Just pick up the next day."],
+    ["What if I miss a day?", "Nothing bad happens. One missed day a week won’t break your streak: that’s your grace day. Your grid keeps every day you did. Just pick up the next day."],
     ["How do I get a daily reminder?", "Pick a time, then download the reminders file. Open it and your calendar adds a reminder for each day of the challenge."],
     ["Can I do the same challenge as a friend?", "Yes. The same choices always give the same challenge. Share your link and you will both get the same cards."],
     ["Do I need the app for this challenge?", "No, everything works on the site. Some days suggest a session in the free app, with {meds} guided meditations."]

@@ -266,7 +266,15 @@
         "jacobson": ["Soltar los músculos", "Sigue la relajación muscular progresiva de la web. Tensa y luego suelta, zona por zona.", "Alternar tensión y relajación, zona por zona, crea un contraste claro. Enseña a reconocer la relajación.", "Soltar tensiones"],
         "humeur": ["Tu tiempo interior", "Responde a «cómo me siento hoy» en la web. Elige tu cielo y sigue el pequeño programa que te propone.", "Un estudio de UCLA (2007) lo mostró: nombrar una emoción ayuda a calmarla. Se llama «etiquetado afectivo».", "Nombrar tus emociones"]
       }
-    }
+    },
+    "grace_ok": "Día de gracia usado esta semana: tu racha sigue.",
+    "carte_k_reussi": "Reto {n} días superado",
+    "suite_defi14_t": "El reto 14 días",
+    "suite_defi14_d": "Dos semanas para hacer de la meditación un hábito, de 5 a 12 minutos al día.",
+    "suite_defis30_t": "El reto 30 días",
+    "suite_defis30_d": "Mismo tema, mismo tiempo al día, durante 30 días.",
+    "suite_nouveau_t": "Un tema nuevo",
+    "suite_nouveau_d": "Otros 30 días, con otro tema."
   },
   "sections": [
     {
@@ -288,7 +296,7 @@
         ["Elige la duración", "7, 14, 21 o 30 días. Una semana para probar y un mes para afianzar."],
         ["Elige un tema", "Seis temas, de la calma a la energía. Cada uno tiene su propio banco de mini retos."],
         ["Ajusta tu tiempo diario", "De 3 a 15 minutos al día. Los primeros días son algo más cortos, para empezar con suavidad."],
-        ["Marca cada día", "Tu racha crece día tras día. Tu cuadrícula se queda en este navegador, sin cuenta."], ["Haz balance cada semana", "Cada tarjeta explica por qué funciona el gesto y lo que entrena. Un balance semanal reúne tus habilidades y tus notas."]
+        ["Marca cada día", "Tu racha crece día tras día. Un olvido por semana no la rompe. Tu cuadrícula se queda en este navegador, sin cuenta."], ["Haz balance cada semana", "Cada tarjeta explica por qué funciona el gesto y lo que entrena. Un balance semanal reúne tus habilidades y tus notas."]
       ],
       "p2": [
         "También puedes añadir un recordatorio diario a tu calendario. El archivo se crea aquí, en tu dispositivo, y lo abres con un toque."
@@ -385,7 +393,7 @@
   "faq": [
     ["¿Cómo funciona un reto de 30 días?", "Haces un pequeño gesto cada día durante 30 días. Aquí, cada día tiene su tarjeta y marcas tu cuadrícula a medida que avanzas."],
     ["¿Este reto es gratis?", "Sí, del todo. Sin registro, sin publicidad y sin nada que instalar. Tu cuadrícula se queda en este navegador."],
-    ["¿Qué pasa si me salto un día?", "Nada grave. Tu racha vuelve a cero, pero tu cuadrícula guarda todos los días hechos. Retoma al día siguiente."],
+    ["¿Qué pasa si me salto un día?", "Nada grave. Un olvido por semana no rompe tu racha: es tu día de gracia. Tu cuadrícula guarda todos los días hechos. Retoma al día siguiente."],
     ["¿Cómo recibo un recordatorio cada día?", "Elige una hora y descarga el archivo de recordatorios. Ábrelo y tu calendario añadirá un aviso para cada día del reto."],
     ["¿Puedo hacer el mismo reto que otra persona?", "Sí. Las mismas elecciones dan siempre el mismo reto. Comparte tu enlace: quien lo abra tendrá las mismas tarjetas."],
     ["¿Necesito la app para hacer el reto?", "No, todo funciona en la web. Algunos días proponen una sesión de la app, gratuita y con {meds} meditaciones guiadas."]

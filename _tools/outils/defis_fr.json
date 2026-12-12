@@ -266,7 +266,15 @@
         "jacobson": ["Relâcher les muscles", "Suis la relaxation musculaire progressive du site. Contracte puis relâche, zone après zone.", "Alterner tension et relâchement, zone après zone, crée un contraste net. Il apprend à reconnaître la détente.", "Relâcher les tensions"],
         "humeur": ["Ta météo intérieure", "Fais ta météo des émotions sur le site. Choisis ton ciel, puis suis le petit programme proposé.", "Une étude menée à UCLA en 2007 l’a montré : nommer une émotion aide à l’apaiser. On parle d’« affect labeling ».", "Nommer tes émotions"]
       }
-    }
+    },
+    "grace_ok": "Jour de grâce utilisé cette semaine : ta série continue.",
+    "carte_k_reussi": "Défi {n} jours réussi",
+    "suite_defi14_t": "Le défi 14 jours",
+    "suite_defi14_d": "Deux semaines pour installer la méditation, de 5 à 12 minutes.",
+    "suite_defis30_t": "Le défi 30 jours",
+    "suite_defis30_d": "Même thème, même temps par jour, sur 30 jours.",
+    "suite_nouveau_t": "Un nouveau thème",
+    "suite_nouveau_d": "Encore 30 jours, avec un autre thème."
   },
   "sections": [
     {
@@ -288,7 +296,7 @@
         ["Choisis la durée", "7, 14, 21 ou 30 jours. Une semaine pour essayer, un mois pour ancrer."],
         ["Choisis un thème", "Six thèmes au choix, du calme à l’énergie. Chacun a sa propre banque de mini-défis."],
         ["Règle ton temps par jour", "De 3 à 15 minutes par jour. Les premiers jours sont un peu plus courts, pour démarrer en douceur."],
-        ["Coche chaque jour", "Ta série grandit au fil des jours. Ta grille reste dans ce navigateur, sans compte."], ["Fais le point chaque semaine", "Chaque carte dit pourquoi le geste marche et ce qu’il entraîne. Un bilan chaque semaine rassemble tes compétences et tes notes."]
+        ["Coche chaque jour", "Ta série grandit au fil des jours. Un oubli par semaine ne la casse pas. Ta grille reste dans ce navigateur, sans compte."], ["Fais le point chaque semaine", "Chaque carte dit pourquoi le geste marche et ce qu’il entraîne. Un bilan chaque semaine rassemble tes compétences et tes notes."]
       ],
       "p2": [
         "Tu peux aussi ajouter un rappel par jour à ton agenda. Le fichier se crée ici, sur ton appareil, et tu l’ouvres d’un geste."
@@ -385,7 +393,7 @@
   "faq": [
     ["Comment fonctionne un défi 30 jours ?", "Tu fais un petit geste chaque jour pendant 30 jours. Ici, chaque jour a sa carte et tu coches ta grille au fur et à mesure."],
     ["Ce défi est-il gratuit ?", "Oui, entièrement. Pas d’inscription ni de publicité, et rien à installer. Ta grille reste dans ce navigateur."],
-    ["Que se passe-t-il si je rate un jour ?", "Rien de grave. Ta série repart de zéro, mais ta grille garde tous les jours faits. Reprends simplement le lendemain."],
+    ["Que se passe-t-il si je rate un jour ?", "Rien de grave. Un oubli par semaine ne casse pas ta série : c’est ton jour de grâce. Ta grille garde tous les jours faits. Reprends simplement le lendemain."],
     ["Comment recevoir un rappel chaque jour ?", "Choisis une heure, puis télécharge le fichier de rappels. Ouvre-le : ton agenda ajoute un rappel pour chaque jour du défi."],
     ["Puis-je faire le même défi qu’une autre personne ?", "Oui. Les mêmes choix donnent toujours le même défi. Partage ton lien et vous aurez les mêmes cartes."],
     ["Faut-il l’app pour faire le défi ?", "Non, tout marche sur le site. Certains jours proposent une séance de l’app, gratuite, avec {meds} méditations guidées."]

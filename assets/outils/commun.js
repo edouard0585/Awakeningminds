@@ -16,6 +16,7 @@
      MDO.horloge(s)                     « 4:05 » ou « 1:02:03 »
      MDO.t(cle, {n: 3})                 libellé commun de la page, avec ses variables
      MDO.melange(tableau, graine)       ordre pseudo-aléatoire reproductible
+     MDO.app                            vrai dans l'app MeditaDream (window.__mdApp) : le texte y dit « l’app », pas « ce navigateur »
 */
 (function () {
   'use strict';
@@ -190,7 +191,7 @@
   function t(cle, v) {
     var s = T[cle] == null ? cle : String(T[cle]);
     if (v) for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) s = s.split('{' + k + '}').join(v[k]);
-    return s;
+    return APP ? appTexte(s) : s;
   }
   function melange(a, graine) {   // Fisher-Yates avec un générateur à graine (mulberry32)
     var g = graine >>> 0, r = a.slice();
@@ -199,6 +200,63 @@
     return r;
   }
   var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ───────────── dans l'app (12-12-2026) ─────────────
+  // L'app MeditaDream pose window.__mdApp avant la page. Le texte affiché n'y parle plus du navigateur :
+  // « dans ce navigateur » → « dans l’app », "in this browser" → "in the app", « en este navegador » → « en la app »,
+  // avec leurs variantes (ton / your / tu, par / by / por). Textes de la page, modèles <template>, libellés MDO.t,
+  // puis tout ce que les outils ajoutent ensuite (MutationObserver). Scripts, styles et champs de saisie : jamais.
+  // Sur le site (pas de window.__mdApp), rien ne change.
+  var APP = !!window.__mdApp;
+  var RA = APP ? ({
+    fr: [[/\b([Dd])ans (?:ce|ton) navigateur\b/g, '$1ans l’app'], [/\bsur (?:ce|ton) navigateur\b/g, 'dans l’app'],
+      [/\bpar ton navigateur\b/g, 'par l’app'], [/\bdans le navigateur de\b/g, 'dans l’app de'],
+      [/\bCe navigateur\b/g, 'L’app'], [/\bce navigateur\b/g, 'l’app']],
+    en: [[/\b([Ii])n (?:this|your) browser\b/g, '$1n the app'], [/\bon (?:this|your) browser\b/g, 'in the app'],
+      [/\bby your browser\b/g, 'by the app'], [/\bin each person’s own browser\b/g, 'in each person’s own app'],
+      [/\bThis browser\b/g, 'The app'], [/\bthis browser\b/g, 'the app']],
+    es: [[/\b([Ee])n (?:este|tu) navegador\b/g, '$1n la app'], [/\bpor tu navegador\b/g, 'por la app'],
+      [/\ben el navegador de\b/g, 'en la app de'], [/\bEste navegador\b/g, 'La app'], [/\beste navegador\b/g, 'la app']]
+  }[lang] || []) : [];
+  function appTexte(s) {
+    if (!APP || !s || !/navigateur|browser|navegador/i.test(s)) return s;
+    for (var i = 0; i < RA.length; i++) s = s.replace(RA[i][0], RA[i][1]);
+    return s;
+  }
+  var HORS = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|INPUT|SELECT)$/, ATTR = ['title', 'aria-label', 'placeholder', 'alt'];
+  function appNoeudTexte(n) {
+    if (HORS.test((n.parentNode && n.parentNode.nodeName) || '')) return;
+    var v = appTexte(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v;
+  }
+  function appAttr(e) {
+    for (var i = 0; i < ATTR.length; i++) {
+      var a = e.getAttribute(ATTR[i]), v = a && appTexte(a);
+      if (a && v !== a) e.setAttribute(ATTR[i], v);
+    }
+  }
+  function appArbre(r) {   // élément, fragment (contenu d'un <template>) ou nœud texte
+    if (r.nodeType === 3) { appNoeudTexte(r); return; }
+    if ((r.nodeType !== 1 && r.nodeType !== 11) || (r.nodeType === 1 && HORS.test(r.nodeName))) return;
+    var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT, null), n, l, i;
+    while ((n = w.nextNode())) appNoeudTexte(n);
+    if (r.nodeType === 1) appAttr(r);
+    l = r.querySelectorAll('[title],[aria-label],[placeholder],[alt]');
+    for (i = 0; i < l.length; i++) appAttr(l[i]);
+    l = r.querySelectorAll('template');
+    for (i = 0; i < l.length; i++) appArbre(l[i].content);
+  }
+  function appDemarre() {
+    appArbre(document.body);
+    try {
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) {
+          if (ms[i].type === 'characterData') appNoeudTexte(ms[i].target);
+          else for (var j = 0; j < ms[i].addedNodes.length; j++) appArbre(ms[i].addedNodes[j]);
+        }
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    } catch (e) {}
+  }
+  if (APP) { if (document.body) appDemarre(); else document.addEventListener('DOMContentLoaded', appDemarre); }
 
   // Boutons « Partager » génériques : <button data-ot-partage data-texte="…">
   document.addEventListener('click', function (e) {
@@ -216,6 +274,6 @@
   window.MDO = {
     D: D, lang: lang, ac: ac, debloque: debloque, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
     eveil: eveil, garde: garde, lit: lit, bulle: bulle, copie: copie, partage: partage, mesure: mesure,
-    horloge: horloge, t: t, melange: melange, reduit: reduit, base: base
+    horloge: horloge, t: t, melange: melange, reduit: reduit, base: base, app: APP
   };
 })();

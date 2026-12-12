@@ -8,6 +8,9 @@
    L'adresse #calme-30-5 prépare ce défi-là.
    Ce navigateur seulement : mdo_<cle> = {th, n, m, debut:'2026-12-11', faits:[1,2,4], notes:{'2':'…'}} ; mdo_<cle>_choix = dernier choix.
    Mesure : MDO.mesure('debut' | 'jour' | 'fin' | 'ics' | 'carte' | 'note' | 'lien', {jours, theme, minutes}).
+   12-12 : jour de grâce (une fois par semaine, un oubli ne casse pas la série : chaine) ; défi suivant à la fin
+   (suiteChoix : 7 → 14, 14 → 21, 21 → 30 même thème, 30 → un autre thème ; #thème-30-min aussi sans recharger la page) ;
+   carte « Défi 21 jours réussi » quand tout est fait ; liens d'outils déjà réglés (reglage).
    11-12 (soir) : dessins peints (images dans les <template> de la page, alt et titres dans sa langue) ; cases en lanternes de
    papier qui s'allument ; plante en calques (rocher fixe, plante qui grandit) ; carte à partager peinte avec ces images.
    Les lumières (braises, pollen, lanternes célestes) sont dans defis/lumieres.js : événement « df:allume » sur la racine. */
@@ -105,7 +108,21 @@
     for (var j = de; j <= a; j++) if ((etat.notes || {})[j]) out.push({ j: j, t: etat.notes[j] });
     return out;
   }
-  function record() { var r = 0, c = 0; for (var j = 1; j <= etat.n; j++) { c = fait(j) ? c + 1 : 0; r = Math.max(r, c); } return r; }
+  // 12-12 : un jour de grâce par semaine du défi (jours 1-7, 8-14…) : un seul oubli dans la semaine ne casse pas la série,
+  // deux oublis de suite si. Le jour de grâce ne compte pas comme fait. chaine(a) remonte depuis le jour a :
+  // {s : jours faits de la série, g : jour de grâce qui la relie, le plus récent}.
+  function chaine(a) {
+    var s = 0, pris = {}, att = 0, g = 0;
+    for (var j = a; j >= 1; j--) {
+      if (fait(j)) { s++; if (att && !g) g = att; att = 0; continue; }
+      var w = Math.floor((j - 1) / 7);
+      if (pris[w] || att) break;
+      pris[w] = 1; att = j;
+    }
+    return { s: s, g: g };
+  }
+  function depart(n) { var a = Math.min(jourAuj(), n); return fait(a) ? a : a - 1; }
+  function record() { var r = 0; for (var j = 1; j <= etat.n; j++) if (fait(j)) r = Math.max(r, chaine(j).s); return r; }
   function stade() { var f = etat.faits.length; return f >= etat.n ? 3 : Math.floor(f * 3 / etat.n); }
   function kLib(x) {
     return x.k === 'app' ? M.t('k_app') : x.k === 'outil' ? M.t('k_outil') : x.k === 'habitude' ? tt('k_habitude', null, M.t('k_pratique')) : M.t('k_pratique');
@@ -162,10 +179,10 @@
       try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
     }
   }
-  function serie() {
-    var a = Math.min(jourAuj(), etat.n), s = 0, j = fait(a) ? a : a - 1;
-    while (j >= 1 && fait(j)) { s++; j--; }
-    return s;
+  function serie() { return chaine(depart(etat.n)).s; }
+  function grace() {   // le jour de grâce de cette semaine tient la série en cours
+    var c = chaine(depart(etat.n)), a = Math.min(jourAuj(), etat.n);
+    return c.s > 0 && c.g > 0 && Math.floor((c.g - 1) / 7) === Math.floor((a - 1) / 7);
   }
   function maj() {   // en-tête, progression, carte du jour, grille, compétences
     var auj = jourAuj(), f = etat.faits.length, s = serie();
@@ -173,6 +190,7 @@
     $('.df-sn').textContent = s;
     $('.df-sl').textContent = s === 0 ? M.t('serie_0') : s === 1 ? M.t('serie_1') : M.t('serie_n', { n: s });
     $('.df-serie').classList.toggle('zero', s === 0);
+    var gr = $('.df-grace'); if (gr) { gr.hidden = !(auj >= 1 && auj <= etat.n && grace()); gr.textContent = gr.hidden ? '' : tt('grace_ok').replace(/:\s+/, ':\n'); }
     $('.df-prog .ot-barre i').style.width = (f / etat.n * 100).toFixed(1) + '%';
     root.style.setProperty('--df-f', (f / etat.n).toFixed(3)); root.classList.toggle('df-gagne', f >= etat.n);
     $('.df-pc').textContent = M.t('pc', { f: f, n: etat.n });
@@ -221,6 +239,26 @@
   }
   function noteLi(n) { return '<li><b>' + E(M.t('note_jour', { n: n.j })) + '</b>' + E(n.t) + '</li>'; }
   function question(q) { return q ? '<div class="df-blq"><p class="df-blt">' + E(M.t('bilan_q')) + '</p><p>' + E(q) + '</p></div>' : ''; }
+  // 12-12 : l'outil déjà réglé pour la carte du jour (adresses comprises par chaque outil)
+  var SPH = { calme: '46', sommeil: '478', gratitude: '55', concentration: '4444', confiance: '55', energie: '44' };
+  var SONS = { sommeil: 'pluie=60,nuit=25', calme: 'riviere=60', gratitude: 'oiseaux=45,riviere=35' };
+  function reglage(o, min) {
+    if (o === 'minuteur') return '#' + min;
+    if (o === 'respiration') return '#coherence';
+    if (o === 'sphere') return '#' + (SPH[etat.th] || '46');
+    if (o === 'sons') return '#' + (SONS[etat.th] || 'pluie=60');
+    return '#outil';
+  }
+  function suiteChoix(bl) {   // 12-12 : le défi suivant selon la durée faite, avec le même thème et le même temps
+    var ul = bl.querySelector('.df-suite'); if (!ul) return;
+    var veut = { 7: 'defi14', 14: 'defi21', 21: 'defis30', 30: 'nouveau' }[etat.n], T = Object.keys(B.themes || {});
+    $$('li[data-k]', ul).forEach(function (li) {
+      var k = li.getAttribute('data-k'), a = li.querySelector('a'), base = a ? a.getAttribute('href').split('#')[0] : '';
+      if (/^(defi14|defi21|defis30|nouveau)$/.test(k) && !FIXE && k !== veut) { li.parentNode.removeChild(li); return; }
+      if (a && (k === 'defis30' || k === 'defis')) a.setAttribute('href', base + '#' + etat.th + '-30-' + etat.m);
+      if (a && k === 'nouveau') a.setAttribute('href', base + '#' + (T[(T.indexOf(etat.th) + 1) % T.length] || etat.th) + '-30-' + etat.m);
+    });
+  }
   function bilan() {   // bilan de la semaine (jours 7, 14, 21) ou bilan final (dernier jour), sous la carte du jour
     var bl = $('.df-bilan'), bs = bilans(etat.n), i = bs.indexOf(sel);
     if (i < 0 || !ET.length) { bl.hidden = true; bl.innerHTML = ''; return; }
@@ -259,6 +297,7 @@
         + '<button type="button" class="ot-btn2 df-partage">' + E(bp ? bp.textContent : '') + '</button></div>';
     }
     bl.innerHTML = h;
+    if (fin) suiteChoix(bl);
   }
   function compte() { var n = $('.df-nt').value.length; $('.df-nn').textContent = n + '/140'; }
   function noteSauve(rendu) {   // note du jour : gardée dans ce navigateur
@@ -285,7 +324,7 @@
       var li = $('template[data-s="' + x.s.id + '"]').content.querySelector('li'), ul = document.createElement('ul');
       ul.className = 'ot-med'; if (li) ul.appendChild(li.cloneNode(true)); jx.appendChild(ul);
     } else if (x.k === 'outil') {
-      var u = D.outils[x.o] + (x.o === 'minuteur' ? '#' + x.min : '#outil');
+      var u = D.outils[x.o] + reglage(x.o, x.min);
       jx.innerHTML = '<p class="df-lien"><a class="ot-btn2" href="' + E(u) + '">' + E(M.t('ouvrir_outil')) + ' →</a></p>';
     }
     var p = pq(x), a = aq(x);
@@ -401,7 +440,8 @@
     x.globalAlpha = 1;
     x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     if ('letterSpacing' in x) x.letterSpacing = '8px';
-    x.fillStyle = '#F3D9A4'; x.font = '600 30px ' + sans; x.fillText((fini ? tt('carte_k_ok', null, M.t('carte_k')) : M.t('carte_k')).toUpperCase(), W / 2, T + 50);
+    x.fillStyle = '#F3D9A4'; x.font = '600 30px ' + sans; x.fillText((etat.faits.length >= etat.n && tt('carte_k_reussi') ? M.t('carte_k_reussi', { n: etat.n })
+      : fini ? tt('carte_k_ok', null, M.t('carte_k')) : M.t('carte_k')).toUpperCase(), W / 2, T + 50);
     if ('letterSpacing' in x) x.letterSpacing = '0px';
     x.save(); x.shadowColor = 'rgba(255,200,130,.45)'; x.shadowBlur = 40;
     x.fillStyle = '#fff7e8'; x.font = '600 150px ' + serif; x.fillText(M.t('carte_nom', { n: etat.n }), W / 2, T + 210); x.restore();
@@ -492,6 +532,7 @@
     noteSauve(false); noteJ = 0;
     coche('df-n', etat.n); coche('df-th', etat.th); coche('df-m', etat.m);
     etat = null; M.garde(KEY, null);
+    try { if (window.__mdApp && window.__mdApp.annuleRappels) window.__mdApp.annuleRappels(); } catch (e) {}   // 12-12 : dans l'app, les rappels déjà programmés partent avec le défi
     $('.df-debut').value = iso(new Date());
     compo(false); versHaut();
   }
@@ -502,6 +543,9 @@
     var n = FIXE || +val('df-n'), th = val('df-th'), m = +val('df-m'), d = $('.df-debut').value || iso(new Date());
     if (!/^\d{4}-\d\d-\d\d$/.test(d)) d = iso(new Date());
     var meme = etat && etat.th === th && etat.n === n && etat.m === m && etat.debut === d;
+    if (etat && !meme) {   // un autre défi remplace celui-ci (lien « défi suivant ») : comme « Changer de défi »
+      try { if (window.__mdApp && window.__mdApp.annuleRappels) window.__mdApp.annuleRappels(); } catch (e) {}   // 12-12 : dans l'app, les rappels déjà programmés partent avec le défi
+    }
     etat = { th: th, n: n, m: m, debut: d, faits: meme ? etat.faits : [], notes: meme ? etat.notes || {} : {} };
     if (!valide(etat)) return;
     garde(); M.garde(KEY + '_choix', { th: th, n: n, m: m });
@@ -546,4 +590,8 @@
   if (h && (B.themes || {})[h[1]]) { coche('df-th', h[1]); coche('df-n', h[2]); coche('df-m', h[3]); compo(true); }
   else if (etat) afficheDefi(false);
   else { var ch = M.lit(KEY + '_choix', null); if (ch) { coche('df-th', ch.th); coche('df-n', ch.n); coche('df-m', ch.m); } compo(false); }
+  window.addEventListener('hashchange', function () {   // 12-12 : lien « défi suivant » vers cette même page
+    var x = (location.hash || '').match(rx);
+    if (x && (B.themes || {})[x[1]]) { coche('df-th', x[1]); coche('df-n', x[2]); coche('df-m', x[3]); compo(true); versHaut(); }
+  });
 })();

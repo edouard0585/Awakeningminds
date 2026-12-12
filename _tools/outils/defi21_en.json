@@ -43,7 +43,7 @@
     "partage_fin": "I finished my 21 day challenge: {theme}, {m} min a day. Your turn?",
     "ics_nom": "21 day challenge {theme}",
     "suite_defis_t": "The 30 day challenge",
-    "suite_defis_d": "Pick 7, 14, 21 or 30 days and a new theme.",
+    "suite_defis_d": "Same theme, same time each day, over 30 days.",
     "habitudes": [
       ["Your set time", "Practice at the time and place that suit you best. Keep that same moment for the days ahead.", "In Phillippa Lally’s study, a behavior became automatic when repeated in the same context. Time and place give the cue.", "Choose your moment"],
       ["Your tiny version", "Decide on your tiny version for busy days: three breaths or one written line. Try it today.", "For BJ Fogg, a Stanford researcher, a very easy behavior gets repeated even on low days. The thread never breaks.", "Keep the thread"],
@@ -175,7 +175,7 @@
     ["How many days does it take to form a habit?", "It depends on the behavior and the person. A simple one, like drinking a glass of water, settles faster than a daily run."],
     ["Who came up with the 21 day rule?", "The idea comes from Maxwell Maltz’s book Psycho-Cybernetics, published in 1960. Maltz spoke of at least 21 days to get used to a change."],
     ["Can a 21 day challenge change my life?", "Not overnight. In 21 days, though, you can start a habit and feel its first effects. Big changes often begin that way."],
-    ["What if I miss a day?", "Nothing serious. Your streak starts over, but your grid keeps every day you completed. In Lally’s study, a single missed day made almost no difference."],
+    ["What if I miss a day?", "Nothing serious. One missed day a week won’t break your streak: that’s your grace day. Your grid keeps every day you completed. In Lally’s study, a single missed day made almost no difference."],
     ["What if I want to keep going longer?", "The 30 day challenge lets you pick your length, up to a month, and a new theme. You can also keep your tiny version going at your own pace."],
     ["Is this challenge free?", "Yes, completely. No sign-up, no ads and nothing to install. Your grid and notes stay in this browser."]
   ]

@@ -8,7 +8,9 @@
    marcheur en SVG. MDO.reduit : aucune animation (état final dessiné d'un coup).
    Ce navigateur seulement : mdo_<clé> = {debut:'2026-12-11', faits:[1,2], notes:{'2':'…'}, porte:3}.
    Adresse #jour-3 : ouvre le jour 3 d'un défi commencé.
-   Mesure : MDO.mesure('debut' | 'jour' | 'fin' | 'minuteur' | 'ics' | 'carte' | 'note' | 'lien', {jour}). */
+   Mesure : MDO.mesure('debut' | 'jour' | 'fin' | 'minuteur' | 'ics' | 'carte' | 'note' | 'lien', {jour}).
+   12-12 : jour de grâce (une fois par semaine, un oubli ne casse pas la série : chaine) ; écran sombre pendant le
+   minuteur intégré (case « Écran sombre pendant le minuteur », éteinte par défaut : window.MDO_SOMBRE, ecran-sombre.js). */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -38,8 +40,23 @@
   function pop(el) { if (M.reduit || !el) return; el.classList.remove('dj-pop'); void el.offsetWidth; el.classList.add('dj-pop'); }
   function jx(j) { return J[j - 1] || { j: j, min: 5, t: '', c: '', f: [] }; }
   function minutes() { return etat.faits.reduce(function (s, j) { return s + (jx(j).min || 0); }, 0); }
-  function serie() { var a = Math.min(jourAuj(), N), s = 0, j = fait(a) ? a : a - 1; while (j >= 1 && fait(j)) { s++; j--; } return s; }
-  function record() { var r = 0, c = 0; for (var j = 1; j <= N; j++) { c = fait(j) ? c + 1 : 0; r = Math.max(r, c); } return r; }
+  // 12-12 : un jour de grâce par semaine du défi (jours 1-7, 8-14…) : un seul oubli dans la semaine ne casse pas la série,
+  // deux oublis de suite si. Le jour de grâce ne compte pas comme fait. chaine(a) remonte depuis le jour a :
+  // {s : jours faits de la série, g : jour de grâce qui la relie, le plus récent}.
+  function chaine(a) {
+    var s = 0, pris = {}, att = 0, g = 0;
+    for (var j = a; j >= 1; j--) {
+      if (fait(j)) { s++; if (att && !g) g = att; att = 0; continue; }
+      var w = Math.floor((j - 1) / 7);
+      if (pris[w] || att) break;
+      pris[w] = 1; att = j;
+    }
+    return { s: s, g: g };
+  }
+  function depart(n) { var a = Math.min(jourAuj(), n); return fait(a) ? a : a - 1; }
+  function serie() { return chaine(depart(N)).s; }
+  function grace() { var c = chaine(depart(N)), a = Math.min(jourAuj(), N); return c.s > 0 && c.g > 0 && Math.floor((c.g - 1) / 7) === Math.floor((a - 1) / 7); }
+  function record() { var r = 0; for (var j = 1; j <= N; j++) if (fait(j)) r = Math.max(r, chaine(j).s); return r; }
   function fini() { return etat.faits.length >= N || jourAuj() > N; }
   function slug(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function telecharge(blob, nom) {
@@ -60,6 +77,7 @@
     root.setAttribute('data-v', v);
     var d = v === 'defi';
     $('.dj-depart').hidden = d; $('.dj-encours').hidden = !d; $('.dj-fin2').hidden = !d; $('.dj-serie').hidden = !d; $('.dj-prog').hidden = !d;
+    if (!d && $('.dj-grace')) $('.dj-grace').hidden = true;
     if (!d) { $('.dj-k').textContent = INTRO.k; $('.dj-titre').textContent = INTRO.h; $('.dj-sous').textContent = INTRO.p; }
     if (!M.reduit) { var m = d ? $('.dj-encours') : $('.dj-depart'); m.classList.remove('dj-v'); void m.offsetWidth; m.classList.add('dj-v'); }
   }
@@ -73,6 +91,7 @@
     $('.dj-sn').textContent = s; $('.dj-sl').textContent = s ? M.t(s > 1 ? 'serie_n' : 'serie_1') : M.t('serie_0');
     $('.dj-prog .ot-barre i').style.width = Math.round(f / N * 100) + '%';
     $('.dj-pc').textContent = M.t('pc', { f: f, n: N });
+    var gr = $('.dj-grace'); if (gr) { gr.hidden = !(a >= 1 && a <= N && grace()); gr.textContent = gr.hidden ? '' : tt('grace_ok').replace(/:\s+/, ':\n'); }
     root.classList.toggle('dj-complet', f >= N);
   }
   function etatJ(j) { return fait(j) ? 'ok' : j === jourAuj() ? 'auj' : j < jourAuj() ? 'passe' : 'futur'; }
@@ -136,6 +155,8 @@
   }
 
   // ───────────── minuteur intégré ─────────────
+  var sombre = window.MDO_SOMBRE ? MDO_SOMBRE({ cle: 'dj_sombre', bouton: $('.dj-noirc'), actif: function () { return !!ch && ch.pause == null; } })
+    : { maj: function () {}, fin: function () {} };
   var CIRC = 326.7;
   function montre() {
     var r = Math.max(0, ch.pause != null ? ch.pause : (ch.fin - Date.now()) / 1000);
@@ -152,7 +173,7 @@
     M.eveil(true);
     $('.dj-lance').hidden = true; $('.dj-chrono').hidden = false; $('.dj-pause').textContent = M.t('pause');
     $('.dj-av').style.transition = 'none'; $('.dj-av').style.strokeDashoffset = CIRC; void $('.dj-av').getBoundingClientRect(); $('.dj-av').style.transition = '';
-    ch.t = setInterval(montre, 250); montre();
+    ch.t = setInterval(montre, 250); montre(); sombre.maj();
     dire(M.t('dire_lance', { m: jx(j).min }));
     M.mesure('minuteur', { jour: j, jours: N });
   }
@@ -160,16 +181,16 @@
     if (!ch) return;
     if (ch.pause == null) { ch.pause = Math.max(0, (ch.fin - Date.now()) / 1000); $('.dj-pause').textContent = M.t('reprendre'); M.eveil(false); }
     else { ch.fin = Date.now() + ch.pause * 1000; ch.pause = null; $('.dj-pause').textContent = M.t('pause'); M.eveil(true); }
-    montre();
+    montre(); sombre.maj();
   }
   function arrete() {
     if (!ch) return;
-    clearInterval(ch.t); ch = null; M.eveil(false);
+    clearInterval(ch.t); ch = null; M.eveil(false); sombre.maj();
     $('.dj-chrono').hidden = true; $('.dj-lance').hidden = false; btns();
   }
   function termine() {
     var j = ch.j, son = ch.son;
-    clearInterval(ch.t); ch = null; M.eveil(false);
+    clearInterval(ch.t); ch = null; M.eveil(false); sombre.fin();
     if (son) M.gong('bol', 0.9);
     $('.dj-chrono').hidden = true; $('.dj-lance').hidden = false;
     if (!fait(j)) marque(j, true); else btns();
@@ -240,7 +261,7 @@
     b.innerHTML = h;
     if (final && MODE === 'arc') porteTexte();
   }
-  function record7() { var r = 0, c = 0; for (var j = 1; j <= Math.min(7, N); j++) { c = fait(j) ? c + 1 : 0; r = Math.max(r, c); } return r; }
+  function record7() { var r = 0; for (var j = 1; j <= Math.min(7, N); j++) if (fait(j)) r = Math.max(r, chaine(j).s); return r; }
   function porteTexte() {
     var p = $('.dj-pok'); if (!p) return;
     var x = etat.porte ? jx(etat.porte) : null;
@@ -501,6 +522,7 @@
     clearTimeout(chgT); chgT = 0; b.textContent = M.t('changer');
     arrete(); noteSauve(false); noteJ = 0;
     etat = null; M.garde(KEY, null);
+    try { if (window.__mdApp && window.__mdApp.annuleRappels) window.__mdApp.annuleRappels(); } catch (e) {}   // 12-12 : dans l'app, les rappels déjà programmés partent avec le défi
     $('.dj-debut').value = iso(new Date());
     root.classList.remove('dj-complet');
     if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);

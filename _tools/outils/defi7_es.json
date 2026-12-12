@@ -226,7 +226,9 @@
     "pq": "Sin consignas, tu atención se posa sola. Descubres todo lo que has aprendido en seis días.",
     "lien_t": "Gong o cuenco tibetano, tú eliges"
    }
-  ]
+  ],
+  "grace_ok": "Día de gracia usado esta semana: tu racha sigue.",
+  "sombre": "Pantalla oscura"
  },
  "sections": [
   {

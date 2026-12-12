@@ -10,7 +10,12 @@ du Passeport Zen (série de 3, 7 et 30 jours, src/lib/passport.ts) et dragon com
 (une compétence en 2 à 4 mots) ; note du jour facultative (140 signes, ce navigateur) ; bilans aux jours 7, 14, 21 et au
 dernier jour (compétences, notes, question pour la suite) ; bilan final (chemin parcouru, comment continuer) ; carte de
 réussite. Le même dessin sert au défi 21 jours (_tools/outils_ui/defi21.py) : rendu(c, o, cfg) et config(c, o, cfg).
-Script : assets/outils/defis.js. Textes et banque : _tools/outils/defis_<langue>.json (clé « outil »)."""
+Script : assets/outils/defis.js. Textes et banque : _tools/outils/defis_<langue>.json (clé « outil »).
+
+12-12-2026 : jour de grâce (une fois par semaine, un oubli ne casse pas la série ; une ligne discrète le dit sous la
+progression) ; défi suivant à la fin selon la durée faite (7 → 14, 14 → 21, 21 → 30 même thème, 30 → un autre thème) ;
+carte « Défi 21 jours réussi » quand tous les jours sont faits ; liens d'outils déjà réglés (minuteur, sphère,
+respiration, sons). Code : assets/outils/defis.js (chaine, grace, reglage, suiteChoix)."""
 import json
 
 JS = ['commun', 'defis', 'defis/lumieres']   # 11-12 (soir) : lumières (braises, pollen, lanternes célestes)
@@ -189,6 +194,7 @@ CSS = """
 .df-pop{animation:df-pop .6s ease}
 @keyframes df-pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 .df-prog{display:flex;align-items:center;gap:14px;margin:18px 0 0}
+.df-grace{margin:8px 0 0;white-space:pre-line;font-size:13.5px;line-height:1.45;color:rgba(243,217,164,.82)}
 .df-prog .ot-barre{flex:1;height:6px;overflow:visible;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.55)}
 .df-prog .ot-barre i{position:relative;background:linear-gradient(90deg,#9a5a24,#e3a45a 45%,#f8d79a 85%,#fff3d2);box-shadow:0 0 10px rgba(255,190,110,.5)}
 .df-prog .ot-barre i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;
@@ -431,24 +437,28 @@ LIBELLES = ('titre_defi', 'sous', 'jour_x', 'jour_k', 'k_pratique', 'k_outil', '
             'etape_k', 'semaine', 'pq_t', 'note_ok', 'note_jour', 'acq_1', 'acq_n', 'bilan_k', 'bilan_h', 'bilan_jours',
             'bilan_notes', 'bilan_sans_note', 'bilan_q', 'bilan_futur', 'bilan_rattraper', 'final_k', 'final_h', 'final_futur',
             'final_faits', 'final_record', 'final_notes', 'final_acq', 'final_toutes', 'final_notes_t', 'final_honnete',
-            'suite_t', 'carte_ok', 'ics_pq')
+            'suite_t', 'carte_ok', 'ics_pq', 'grace_ok', 'carte_k_reussi')
 
 
 def suite(c, o, cles):
     """« Et maintenant ? » du bilan final : autres outils (défi, programme) puis l'app ; [{t, d, h, ico, app}]."""
     out = []
     for k in cles:
+        if k in ('defis30', 'nouveau'):   # 12-12 : même page, réglée par le script (#thème-30-minutes)
+            if o.get(f'suite_{k}_t'):
+                out.append({'t': o[f'suite_{k}_t'], 'd': o[f'suite_{k}_d'], 'h': c.chemin(c.cle) or '#', 'ico': c.icone(c.cle, 'df-sic', 40, c.lang), 'k': k})
+            continue
         if k == 'app':
             ico = (f'<img class="df-sic" src="{IMG}dragon-hatchling.webp" width="40" height="40" alt="{c.E(ALT_DRAGON[c.lang]["hatchling"])}" '
                    f'title="{c.E(o["suite_app_t"])}" loading="lazy" decoding="async" data-nosm>')
-            out.append({'t': o['suite_app_t'], 'd': o['suite_app_d'], 'h': '/app/', 'ico': ico, 'app': f'{c.cle}-final'})
+            out.append({'t': o['suite_app_t'], 'd': o['suite_app_d'], 'h': '/app/', 'ico': ico, 'app': f'{c.cle}-final', 'k': k})
             continue
         h = c.chemin(k)
-        if h: out.append({'t': o[f'suite_{k}_t'], 'd': o[f'suite_{k}_d'], 'h': h, 'ico': c.icone(k, 'df-sic', 40, c.lang)})
+        if h and o.get(f'suite_{k}_t'): out.append({'t': o[f'suite_{k}_t'], 'd': o[f'suite_{k}_d'], 'h': h, 'ico': c.icone(k, 'df-sic', 40, c.lang), 'k': k})
     return out
 
 
-CFG = {'durees': DUREES, 'defaut': 30, 'cle': 'defis', 'suite': ['defi21', 'programme', 'app']}
+CFG = {'durees': DUREES, 'defaut': 30, 'cle': 'defis', 'suite': ['defi14', 'defi21', 'defis30', 'nouveau', 'programme', 'app']}
 
 
 def rendu(c, o, cfg):
@@ -483,7 +493,7 @@ def rendu(c, o, cfg):
     if fixe and o.get('leg_habitude'): leg += f'<span><i class="h"></i>{E(o["leg_habitude"])}</span>'
     leg += f'<span><i class="b"></i>{E(o["leg_bilan"])}</span>'
     suite_h = ''.join(
-        f'<li><a href="{E(s["h"])}"' + (f' data-ot-app="{E(s["app"])}"' if s.get('app') else '') + f'>{s["ico"]}<span><b>{E(s["t"])}</b>'
+        f'<li data-k="{E(s["k"])}"><a href="{E(s["h"])}"' + (f' data-ot-app="{E(s["app"])}"' if s.get('app') else '') + f'>{s["ico"]}<span><b>{E(s["t"])}</b>'
         f'<small>{E(s["d"])}</small></span></a></li>' for s in suite(c, o, cfg.get('suite', [])))
     dz = DESSIN.get(c.lang, DESSIN['en'])
     noms_p = list(o['etapes'][:3]) + [(o.get('plantes') or [''] * 4)[3] or o['etapes'][2]]
@@ -514,6 +524,7 @@ def rendu(c, o, cfg):
         f'<div class="df-tete"><div class="df-medaille" aria-hidden="true"></div><div class="df-tt"><p class="ot-k df-k"></p><h2 class="ot-r-h df-titre"></h2><p class="df-sous"></p></div>'
         f'<div class="df-serie zero">{flamme(c)}<b class="df-sn">0</b><span class="df-sl"></span></div></div>'
         '<div class="df-prog"><div class="ot-barre" aria-hidden="true"><i></i></div><span class="df-pc"></span></div>'
+        '<p class="df-grace" hidden></p>'
         f'<article class="df-jour"><div class="df-jh"><button type="button" class="df-nav df-prec" aria-label="{E(o["prec"])}">‹</button>'
         f'<p class="df-jk"></p><button type="button" class="df-nav df-suiv" aria-label="{E(o["suiv"])}">›</button></div>'
         '<p class="df-et"></p><h3 class="df-jt"></h3><p class="df-jc"></p><div class="df-jx"></div>'

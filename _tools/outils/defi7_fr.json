@@ -226,7 +226,9 @@
     "pq": "Sans consigne, ton attention se pose d’elle-même. Tu découvres tout ce que tu as appris en six jours.",
     "lien_t": "Gong ou bol tibétain, à toi de choisir"
    }
-  ]
+  ],
+  "grace_ok": "Jour de grâce utilisé cette semaine : ta série continue.",
+  "sombre": "Écran sombre"
  },
  "sections": [
   {

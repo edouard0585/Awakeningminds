@@ -42,7 +42,7 @@
     "partage_fin": "J’ai terminé mon défi 21 jours : {theme}, {m} min par jour. Et toi, tu te lances ?",
     "ics_nom": "defi 21 jours {theme}",
     "suite_defis_t": "Le défi 30 jours",
-    "suite_defis_d": "Choisis 7, 14, 21 ou 30 jours et un nouveau thème.",
+    "suite_defis_d": "Même thème, même temps par jour, sur 30 jours.",
     "habitudes": [
       ["Ton moment fixe", "Fais ta pratique à l’heure et au lieu qui te vont le mieux. Garde ce même moment pour les jours suivants.", "Dans l’étude de Phillippa Lally, le geste devenait automatique en se répétant dans le même contexte. L’heure et le lieu donnent le signal.", "Choisir ton moment"],
       ["Ta version minimale", "Décide de ta version minimale pour les jours chargés : trois souffles ou une ligne écrite. Essaie-la aujourd’hui.", "Pour BJ Fogg, chercheur à Stanford, un geste très facile se répète même les jours sans envie. Le fil ne se casse pas.", "Garder le fil"],
@@ -173,7 +173,7 @@
     ["Combien de jours pour prendre une habitude ?", "Cela dépend du geste et de la personne. Un geste simple, comme boire un verre d’eau, s’installe plus vite qu’un footing quotidien."],
     ["Qu’est-ce que la règle des 21 jours ?", "C’est une idée tirée du livre Psycho-Cybernetics de Maxwell Maltz, paru en 1960. Il parlait d’au moins 21 jours pour s’habituer à un changement."],
     ["Peut-on changer sa vie en 21 jours ?", "Pas d’un coup. En 21 jours, tu peux en revanche lancer une habitude et sentir ses premiers effets. Les grands changements commencent souvent ainsi."],
-    ["Que se passe-t-il si je rate un jour ?", "Rien de grave. Ta série repart de zéro, mais ta grille garde tous les jours faits. Dans l’étude de Lally, un oubli isolé n’a presque rien changé."],
+    ["Que se passe-t-il si je rate un jour ?", "Rien de grave. Un oubli par semaine ne casse pas ta série : c’est ton jour de grâce. Ta grille garde tous les jours faits. Dans l’étude de Lally, un oubli isolé n’a presque rien changé."],
     ["Et si je veux continuer plus longtemps ?", "Le défi 30 jours te laisse choisir ta durée, jusqu’à un mois, et un nouveau thème. Tu peux aussi garder ta version minimale, à ton rythme."],
     ["Ce défi est-il gratuit ?", "Oui, entièrement. Pas d’inscription ni de publicité, et rien à installer. Ta grille et tes notes restent dans ce navigateur."]
   ]
