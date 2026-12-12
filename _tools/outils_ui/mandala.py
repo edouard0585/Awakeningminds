@@ -17,6 +17,10 @@ Deuxième tour (12-12-2026, demande d'Edouard), livré en trois étapes (ETAPE c
        toucher une couleur du nuancier la prend pour dessiner. La Métamorphose marche dans les trois modes, au même endroit
        (juste sous le Mode), sans jamais changer de style ; en Dessin, elle ne change que l'affichage, et ton dessin revient
        tel quel dès que tu le touches.
+  2f : la Métamorphose activée d'office (sa clé à elle : mdo_mandala_evo), bien plus rapide, pendant que le mandala tourne :
+       forme et couleurs changent à chaque pas, toutes les 5,5 s à ×1 et 2,4 s à ×20, en fondus de 1,5 à 2,5 s ; le premier
+       pas 1,5 s après « Commencer » ou la case (en Dessin, 1,5 s après ton dernier geste). « Enregistrer » garde ton dessin
+       tel que tu l'as fait.
   En plus (12-12) : la Technique (crayon, pastel ou peinture) ; l'outil « Trait libre » (ex-Crayon) ; la Métamorphose (formes et
   couleurs qui changent seules, en fondus lents) ; les aides « Approfondir » : trataka guidé (1 min sur le centre, 45 s les yeux
   fermés sur un écran noir), respiration 5-5 avec le mandala, point au centre.
@@ -27,7 +31,7 @@ Script : assets/outils/mandala/mandala-peint.js. Atelier : ~/Documents/outils-me
 (js/ : les blocs neufs, assemble.py les réunit avec les parties gardées de l'ancien script).
 Textes : _tools/outils/mandala_<langue>.json (clé « outil ») ; les libellés de l'outil ajoutés depuis le 11-12 sont ici."""
 
-ETAPE = '2e'
+ETAPE = '2f'
 T2B = ETAPE >= '2b'                                   # les formes de la transe
 T2C = ETAPE >= '2c'                                   # motifs, couronne, colorier
 
@@ -153,20 +157,20 @@ TECH_NOMS = {
 # 12-12 (2a bis, Edouard : « option où forme et couleur changent automatiquement ») : la métamorphose, en Méditation et en Transe
 EVO_TXT = {     # 2e : la même case dans les trois modes, juste sous le Mode ; l'aide dit ce qui se passe en Dessin
     'fr': {'titre': 'Métamorphose', 'case': 'Le mandala se transforme seul',
-           'aide': 'Formes et couleurs changent très lentement en fondu, sans quitter le style choisi.',
-           'aide_d': 'Quand tu ne dessines pas, ton dessin change lentement de formes et de couleurs. Touche-le et il revient tel quel.',
-           'on': 'Métamorphose activée. Le mandala va se transformer lentement.',
-           'on_d': 'Métamorphose activée. Ton dessin changera quand tu ne dessines pas.', 'off': 'Métamorphose arrêtée.'},
+           'aide': 'Formes et couleurs changent en fondu pendant que le mandala tourne, sans quitter le style choisi.',
+           'aide_d': 'Dès que tu t’arrêtes, ton dessin change de formes et de couleurs. Touche-le et il revient tel quel.',
+           'on': 'Métamorphose activée. Le mandala va se transformer en tournant.',
+           'on_d': 'Métamorphose activée. Ton dessin changera dès que tu t’arrêtes.', 'off': 'Métamorphose arrêtée.'},
     'en': {'titre': 'Metamorphosis', 'case': 'Let the mandala transform',
-           'aide': 'Shapes and colors change very slowly in a soft fade, always in the style you chose.',
-           'aide_d': 'While you are not drawing, your drawing slowly changes its shapes and colors. Touch it and it comes back as it was.',
-           'on': 'Metamorphosis on. The mandala will slowly transform.',
-           'on_d': 'Metamorphosis on. Your drawing will change while you are not drawing.', 'off': 'Metamorphosis off.'},
+           'aide': 'Shapes and colors fade into new ones as the mandala turns, always in the style you chose.',
+           'aide_d': 'As soon as you stop, your drawing changes its shapes and colors. Touch it and it comes back as it was.',
+           'on': 'Metamorphosis on. The mandala will transform as it turns.',
+           'on_d': 'Metamorphosis on. Your drawing will change as soon as you stop.', 'off': 'Metamorphosis off.'},
     'es': {'titre': 'Metamorfosis', 'case': 'El mandala se transforma solo',
-           'aide': 'Formas y colores cambian muy despacio en un fundido suave, sin salir del estilo elegido.',
-           'aide_d': 'Cuando no dibujas, tu dibujo cambia despacio de formas y colores. Tócalo y vuelve tal como era.',
-           'on': 'Metamorfosis activada. El mandala se transformará despacio.',
-           'on_d': 'Metamorfosis activada. Tu dibujo cambiará cuando no estés dibujando.', 'off': 'Metamorfosis detenida.'},
+           'aide': 'Formas y colores cambian en un fundido mientras el mandala gira, sin salir del estilo elegido.',
+           'aide_d': 'En cuanto paras, tu dibujo cambia de formas y colores. Tócalo y vuelve tal como era.',
+           'on': 'Metamorfosis activada. El mandala se transformará mientras gira.',
+           'on_d': 'Metamorfosis activada. Tu dibujo cambiará en cuanto pares.', 'off': 'Metamorfosis detenida.'},
 }
 # 12-12 (2a ter, Edouard : « fonctionnalité mandala pour intensifier transe et méditation ») : les trois aides les plus fortes.
 # Le trataka guidé (1 min sur le centre, 45 s les yeux fermés sur un écran noir, un retour doux), la respiration 5-5, le point au centre.
@@ -960,7 +964,7 @@ def widget(c):
         f'<fieldset><legend class="ot-k">{E(o["mode"])}</legend><div class="ot-seg md-modes" role="radiogroup">{modes}</div>'
         f'<p class="md-prudence">{E(o["prudence"])}</p></fieldset>'
         f'<fieldset class="md-evo"><legend class="ot-k">{E(ev["titre"])}</legend>'       # 2e : la même case dans les trois modes, juste sous le Mode
-        f'<div class="ot-seg md-evos"><input type="checkbox" id="md-evo"><label for="md-evo">{E(ev["case"])}</label></div>'
+        f'<div class="ot-seg md-evos"><input type="checkbox" id="md-evo" checked><label for="md-evo">{E(ev["case"])}</label></div>'
         f'<p class="md-cn md-c">{E(ev["aide"])}</p><p class="md-cn md-d">{E(ev["aide_d"])}</p></fieldset>'
         f'<fieldset class="md-apf"><legend class="ot-k">{E(ap["apf_titre"])}</legend><div class="ot-seg md-aides">'
         f'<input type="checkbox" id="md-souf"><label for="md-souf">{E(ap["apf_souf"])}</label>'

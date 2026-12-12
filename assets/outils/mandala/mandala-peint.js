@@ -39,6 +39,7 @@
   // ───────────── réglages (gardés dans ce navigateur) ─────────────
   // Chaque mode garde sa palette et ses couleurs ; méditation et transe gardent aussi leur forme et leur graine.
   var R0 = M.lit('mandala', {}) || {};
+  var EVO0 = M.lit('mandala_evo', null);   // 2f : la métamorphose a sa clé à elle : un ancien « éteint » (2a bis à 2e) ne compte plus
   function parmi(v, l, d) { return l.indexOf(v) >= 0 ? v : d; }
   function nettoie(l) {          // des couleurs connues, sans doublon, dans l'ordre du nuancier, 10 au plus
     var vu = {}; (Array.isArray(l) ? l : []).forEach(function (k) { vu[k] = 1; });
@@ -59,7 +60,7 @@
     motif: parmi(R0.motif, MOTIFS, D0.motif), couronne: parmi(R0.couronne, COURS, D0.couronne), gab: parmi(R0.gab, GABS, D0.gab),
     csym: R0.csym !== false, pk: typeof R0.pk === 'string' ? R0.pk : '', m: {},
     tech: parmi(R0.tech, C.techniques || ['crayon'], D0.tech || 'crayon'),  // crayon, pastel ou peinture : gardée d'une visite à l'autre
-    evol: R0.evol === true,               // la métamorphose (2a bis) : éteinte tant qu'on ne l'a pas choisie
+    evol: EVO0 === null ? !M.reduit : EVO0 === true,   // 2f : la métamorphose est là d'office (sauf mouvement réduit : image fixe)
     souffle: R0.souffle === true, bindu: R0.bindu === true   // les aides (2a ter) : respirer avec le mandala, le point au centre
   };
   TECH = reg.tech;
@@ -3009,7 +3010,7 @@
       angS += TAU / 40 * dt * Math.min(vit, 80 / Math.max(8, mand ? mand.bras : 8)) * kR;
       tb += dt * Math.sqrt(vit);                // la respiration suit la vitesse, plus doucement
       evoPas(dt);                               // la métamorphose, si elle est choisie
-      if (reg.mode === 'dessin' && !enCours && (reg.mat !== 'colorier' ? traits.length && t - geste > 1.2 : reg.evol && t - geste > 4 && aDessin())) angD += TAU / 150 * dt * vit;   // 2e : le mandala colorié tourne aussi pendant la métamorphose (pas pendant qu'on colorie)
+      if (reg.mode === 'dessin' && !enCours && (reg.mat !== 'colorier' ? traits.length && t - geste > 1.2 : reg.evol && t - geste > EVO_1 && aDessin())) angD += TAU / 150 * dt * vit;   // 2e : le mandala colorié tourne aussi pendant la métamorphose (pas pendant qu'on colorie)
     }
     dessine();
     if (actif()) raf = requestAnimationFrame(image);
@@ -3020,7 +3021,7 @@
     if (reg.mode === 'dessin') composeDessin(g, S, true); else { compose(g, S, tb, mand, angs, angS, kT); evoDessine(); }
     if (ancien) {
       var f = (performance.now() - fondu0) / 900;
-      if (f >= 1 || M.reduit) ancien = null; else { g.globalAlpha = 1 - f * f * (3 - 2 * f); g.drawImage(ancien, 0, 0, S, S); g.globalAlpha = 1; }
+      if (f >= 1 || M.reduit) { ancien.width = ancien.height = 1; ancien = null; } else { g.globalAlpha = 1 - f * f * (3 - 2 * f); g.drawImage(ancien, 0, 0, S, S); g.globalAlpha = 1; }
     }
     if (reg.mode !== 'dessin') aideDessine();
   }
@@ -3029,12 +3030,16 @@
   function instantane() {        // l'image d'avant, pour un fondu enchaîné
     if (M.reduit || !S) return;
     var c = document.createElement('canvas'); c.width = c.height = S; c.getContext('2d').drawImage(el.cv, 0, 0);
+    if (ancien) ancien.width = ancien.height = 1;   // 2f : l'image d'avant rend sa mémoire tout de suite
     ancien = c; fondu0 = performance.now();
   }
   function mandDe(md) {          // le mandala d'un mode, refait seulement si sa forme, sa graine, sa palette ou la taille ont changé
     md = mt(md);
     var o = reg.m[md], p = palVue(md), cle = S + '|' + o.fam + '|' + o.graine + '|' + p.cle + '|' + reg.tech, m = mands[md];
-    if (!m || m.cle !== cle) { m = construit(S, o.graine, o.fam, p, md === 'transe'); m.cle = cle; mands[md] = m; }
+    if (!m || m.cle !== cle) {
+      var vieux = m; m = construit(S, o.graine, o.fam, p, md === 'transe'); m.cle = cle; mands[md] = m;
+      if (vieux && vieux !== evoA) libereMand(vieux);   // 2f : l'ancien mandala rend sa mémoire tout de suite (sauf pendant son fondu)
+    }
     return m;
   }
   function regenere() { if (!S) return; if (reg.mode !== 'dessin') mand = mandDe(reg.mode); aria(); }
@@ -3084,7 +3089,7 @@
   function famEnCours() { return reg.mode === 'dessin' ? 'dessin' : cur().fam; }
   function demarre() {
     M.debloque(); t0 = performance.now(); etatUI('cours'); son(true); M.eveil(true); M.prepare([M.base + 'gongs/bol.mp3']);
-    clearInterval(minut); minut = setInterval(tic, 500); tic(); dire(M.t('dire_debut')); demande();
+    clearInterval(minut); minut = setInterval(tic, 500); tic(); dire(M.t('dire_debut')); evoBientot(); demande();
     M.mesure('debut', { mode: reg.mode, son: reg.son, duree: reg.duree, style: famEnCours() });
   }
   function pause() { pauseA = performance.now(); etatUI('pause'); son(false); M.eveil(false); clearInterval(minut); minut = 0; dire(M.t('dire_pause')); }
@@ -3263,7 +3268,7 @@
     var t = e.target;
     if (t === el.miroir || t === el.csym || /^md-(mat|gab|sym|trait|motif|couronne)$/.test(t.name || '')) evoTouche();   // 2e
     if (t === el.miroir) { reg.miroir = t.checked; garde(); return; }
-    if (t === el.evo) { reg.evol = t.checked; garde(); evoUI(true); return; }
+    if (t === el.evo) { reg.evol = t.checked; M.garde('mandala_evo', reg.evol); garde(); evoUI(true); return; }
     if (t === el.souf) { reg.souffle = t.checked; if (reg.souffle && kS < 0.01) souf0 = performance.now(); garde(); aidesUI('souf'); return; }
     if (t === el.bindu) { reg.bindu = t.checked; garde(); aidesUI('bindu'); return; }
     if (t === el.csym) { reg.csym = t.checked; garde(); return; }
@@ -3289,11 +3294,12 @@
   }
   function enregistre() {       // une image JPEG de 2048 px (qualité 0,92), créée seulement maintenant, à la demande
     if (reg.mode === 'dessin' && !traits.length) { M.bulle(M.t('rien')); return; }
+    if (reg.mode === 'dessin') evoTouche();   // 2f : un toucher : la métamorphose s'arrête et ton dessin revient tel quel
     var Z = 2048, cv = toile0(Z), x = cv.getContext('2d');
     x.fillStyle = '#08070f'; x.fillRect(0, 0, Z, Z);
     if (reg.mode === 'dessin') {
       x.drawImage(toileDeFond(Z, null, reg.papier, true, [], 'dessin', 0), 0, 0); x.save(); x.translate(Z / 2, Z / 2); x.rotate(angD);
-      var e = etatGab(), et = EVD.cv ? EVD.et : { n: 0 };     // 2e : l'image telle qu'elle est à l'écran, la métamorphose comprise
+      var e = etatGab(), et = { n: 0 };     // 2f : ton dessin tel que tu l'as fait (la métamorphose ne change que l'affichage)
       if (e.fam) { var gb = rendGabarit(e.fam, vueRempli(e, et), Z, true); x.drawImage(gb, -gb.width / 2, -gb.width / 2); }
       var P = papierDessin(); vueTraits(et).forEach(function (tr) { peintTrait(x, tr, Z / 2 * U, Z / 800, P); }); x.restore();
     } else { var o = reg.m[mt(reg.mode)]; compose(x, Z, tb, construit(Z, o.graine, o.fam, palVue(), kT > 0.01, true), angs, angS, kT); }
@@ -3342,15 +3348,22 @@
   // hasard »), le même papier, la même technique et les mêmes couleurs. Chaque pas se fond lentement dans le suivant pendant que
   // le mandala tourne : un pas toutes les 24 s (×1), toutes les 10 s au plus vite (×20), un fondu de 5 s au moins, jamais
   // d'éclair. Le premier pas vient 6 s après avoir coché la case : on voit tout de suite qu'elle marche.
-  // En Dessin, ton dessin change quand tu ne dessines pas (4 s sans geste) : ses branches (6, 8, 12 ou 16), puis ses couleurs ;
+  // 2f (12-12, Edouard : « qu'il se transforme plus rapidement en changeant de couleur et de forme pendant qu'il tourne ») :
+  // chaque pas change la forme ET les couleurs, toutes les 6 s à ×1 et toutes les 2,4 s à ×20, en fondus de 1,5 à 3 s, sans
+  // que le mandala cesse de tourner. Le premier pas vient 1,5 s après la case ; en Dessin, 1,5 s après ton dernier geste.
+  // 2f bis (Edouard : « quand le mandala tourne, il doit pouvoir changer seul ses couleurs et ses formes ») : activée d'office,
+  // sauf « mouvement réduit » (image fixe). Sa clé à elle (mdo_mandala_evo) : un ancien « éteint » ne cache pas ce défaut.
+  // Le premier pas vient 1,5 s après que le mandala se met à tourner, et 1,5 s après « Commencer » ; puis toutes les 5,5 s à ×1.
+  // En Dessin, ton dessin change quand tu ne dessines pas (1,5 s sans geste depuis 2f) : ses branches (6, 8, 12 ou 16) et ses couleurs ;
   // un mandala colorié fait passer ses couleurs d'une couronne à l'autre. Ce n'est que l'affichage : les traits, les motifs et
   // les zones coloriées ne changent jamais. Dès que tu touches le dessin (ou décoches la case), il revient tel que tu l'as fait.
-  // « Enregistrer » garde l'image telle qu'elle est à l'écran ; le lien partagé (méditation, transe) donne le mandala affiché.
+  // « Enregistrer » garde ton dessin tel que tu l'as fait, et le fait revenir à l'écran (2f) ; le lien partagé (méditation,
+  // transe) donne le mandala affiché.
   var EVO = { meditatif: { r: 0, n: 0 }, transe: { r: 0, n: 0 } }, tEvo = 0, evoA = null, evo0 = 0, evoD = 0, voile = null, tEvoR = 0, tEvoR1 = 0, evoKn = 0, evoDt = 1 / 60;
-  var EVO_1 = 6;                         // le premier pas, en secondes après avoir coché la case
+  var EVO_1 = 1.5;                       // le premier pas, en secondes après avoir coché la case (2f)
   if (ROT0 && EVO[ROT0.md]) EVO[ROT0.md].r = ROT0.r;      // un lien partagé pendant une métamorphose
-  function periodeEvo() { return Math.max(10, 24 / Math.sqrt(reg.vit || 1)); }
-  function fonduEvo() { return Math.min(14, Math.max(5, periodeEvo() * 0.55)) * 1000; }
+  function periodeEvo() { return Math.max(2.4, 5.5 / Math.pow(reg.vit || 1, 0.3)); }        // 2f : ×1 5,5 s, ×4 3,6 s, ×20 2,4 s
+  function fonduEvo() { return Math.min(3, Math.max(1.5, periodeEvo() * 0.45)) * 1000; }    // 2f : ×1 2,5 s, ×20 1,5 s
   function palEvo(p, r) {                // la même palette, chaque couleur remplacée r fois par sa voisine (dans l'ordre des teintes)
     var n = p.ordre.length; r = ((r % n) + n) % n; if (!r) return p;
     var cle = p.cle + '|e' + r; if (PALS[cle]) return PALS[cle];
@@ -3370,20 +3383,44 @@
     if (!mand || !S) return;
     var md = mt(reg.mode), o = reg.m[md], e = EVO[md];
     e.n++;
-    if (e.n % 2 || pal(md).ordre.length < 2) {   // une forme neuve du même style (jamais un autre, même « Au hasard »), sur le même papier
-      var fam = o.fam, s = tire(), essai = 0;
-      TYPES = papiersDe(pal(md), fam); var t0 = typeDe(o.graine, fam);
-      while (typeDe(s, fam) !== t0 && ++essai < 40) s = tire();
-      o.graine = s; garde();
-    } else e.r++;                        // les couleurs glissent d'un cran
+    var fam = o.fam, s = tire(), essai = 0;   // une forme neuve du même style (jamais un autre, même « Au hasard »), sur le même papier
+    TYPES = papiersDe(pal(md), fam); var t0 = typeDe(o.graine, fam);
+    while (typeDe(s, fam) !== t0 && ++essai < 40) s = tire();
+    o.graine = s; garde();
+    if (pal(md).ordre.length > 1) e.r++;      // 2f : et, dans le même pas, les couleurs glissent d'un cran
+    if (evoA) finEvoA();
     if (!M.reduit) { evoA = mand; evo0 = performance.now(); evoD = fonduEvo(); }
     regenere(); if (/^#m=/.test(location.hash)) lien(); demande();
   }
   function evoRaz(couleurs) {            // un choix de la personne : la métamorphose repart de là (et ses couleurs, si elle vient de les choisir)
-    tEvo = 0; evoA = null; libereVoile();
+    tEvo = 0; finEvoA();
     if (couleurs && EVO[mt(reg.mode)]) EVO[mt(reg.mode)].r = 0;
   }
   function libereVoile() { if (voile) { voile.width = voile.height = 1; voile = null; } }
+  // 2f : un pas toutes les 2 à 6 s. Chaque mandala remplacé rend aussitôt la mémoire de ses toiles, au lieu d'attendre le
+  // ramasse-miettes : sans cela, sur un téléphone, les toiles s'accumulent et l'animation ralentit (iPhone : plafond des toiles).
+  function finEvoA() {                   // le fondu fini (ou arrêté) : l'ancien mandala n'est plus dessiné
+    var a = evoA; evoA = null; libereVoile();
+    if (a && a !== mands.meditatif && a !== mands.transe) libereMand(a);
+  }
+  function libereMand(m) {               // ses toiles, sauf celles qui servent encore (mandalas gardés, papiers, textures)
+    var garde = [], l = [], k;
+    for (k in mands) toilesDe(mands[k], garde);
+    if (evoA && evoA !== m) toilesDe(evoA, garde);
+    for (k in fonds) garde.push(fonds[k]);
+    for (k in TUI) garde.push(TUI[k]);
+    toilesDe(m, l);
+    l.forEach(function (cv) { if (garde.indexOf(cv) < 0) cv.width = cv.height = 1; });
+  }
+  function toilesDe(m, l, d) {           // les toiles d'un mandala : ses couronnes, leurs lueurs, sa spirale
+    d = d || 0;
+    for (var k in m) {
+      var v = m[k];
+      if (!v || typeof v !== 'object') continue;
+      if (v instanceof HTMLCanvasElement) { if (l.indexOf(v) < 0) l.push(v); }
+      else if (d < 3 && (Array.isArray(v) || Object.getPrototypeOf(v) === Object.prototype)) toilesDe(v, l, d + 1);
+    }
+  }
   function evoPas(dt) {                  // à chaque image : le temps file seulement quand la métamorphose est choisie
     if (dt > 0) evoDt = dt;
     if (!reg.evol || TRK) return;        // pendant le trataka, le mandala ne change pas
@@ -3394,7 +3431,7 @@
   function evoDessine() {                // pendant le fondu : l'ancien mandala, qui tourne encore, s'efface sur le nouveau
     if (!evoA) return;
     var f = (performance.now() - evo0) / evoD;
-    if (f >= 1 || reg.mode === 'dessin' || M.reduit) { evoA = null; libereVoile(); return; }
+    if (f >= 1 || reg.mode === 'dessin' || M.reduit) { finEvoA(); return; }
     var neuf = !voile || voile.width !== S;
     if (neuf) { libereVoile(); voile = toile0(S); }
     if (neuf || ++evoKn >= pasVoile()) {   // l'ancien mandala n'est redessiné que lorsqu'il a bougé d'un demi-pixel
@@ -3410,15 +3447,19 @@
     var r = S / 2 * U, px = (TAU / 240 * reg.vit * 0.8 + 0.0063) * r * evoDt;   // la couronne la plus rapide, plus la respiration
     return Math.max(1, Math.min(4, Math.floor(0.5 / Math.max(1e-6, px))));
   }
+  function evoBientot() {                // 2f : « Commencer » : le premier changement vient 1,5 s après (méditation et transe)
+    if (reg.evol && reg.mode !== 'dessin') tEvo = Math.max(tEvo, periodeEvo() - EVO_1);
+  }
   function evoUI(dit) {                  // la case, le temps qui repart ; sans mouvement (réglage du système), un changement net toutes les 45 s
     if (el.evo) el.evo.checked = reg.evol;
     root.setAttribute('data-evo', reg.evol ? '1' : '0');
     clearInterval(tEvoR); clearTimeout(tEvoR1); tEvoR = tEvoR1 = 0;
-    tEvo = dit && reg.evol ? Math.max(0, periodeEvo() - EVO_1) : 0; tEvoD = 0;
-    if (!reg.evol) { evoA = null; libereVoile(); evoRazD(1200); }
+    tEvo = reg.evol ? Math.max(0, periodeEvo() - EVO_1) : 0; tEvoD = 0;   // 2f : 1,5 s après la case, ou dès que le mandala tourne
+    if (dit && reg.evol) evoCase = performance.now() / 1000;
+    if (!reg.evol) { finEvoA(); evoRazD(1200); }
     else if (M.reduit) {
       var pas = function () { if (!document.hidden && visible && !TRK && (reg.mode !== 'dessin' || pretD())) { evolue(); dessine(); } };
-      if (dit) tEvoR1 = setTimeout(pas, EVO_1 * 1000);
+      if (dit) tEvoR1 = setTimeout(pas, EVO_1 * 1000 + 60);
       tEvoR = setInterval(pas, 45000);
     }
     if (dit) dire(M.t(!reg.evol ? 'evo_off' : reg.mode === 'dessin' && T.evo_on_d ? 'evo_on_d' : 'evo_on'));
@@ -3435,12 +3476,13 @@
     if (reg.mode !== 'dessin') return;
     geste = performance.now() / 1000; evoRazD(600);
   }
-  function pretD() { return reg.mode === 'dessin' && !enCours && aDessin() && performance.now() / 1000 - geste > 4; }
-  function evoPasD(dt) {                 // le temps file quand tu ne dessines pas depuis 4 s : le premier pas 2 s plus tard, puis un pas par période
+  var evoCase = 0;                       // 2f : quand la case a été cochée (le premier pas attend 1,5 s, sans arrêter la rotation)
+  function pretD() { return reg.mode === 'dessin' && !enCours && aDessin() && performance.now() / 1000 - Math.max(geste, evoCase) > EVO_1; }
+  function evoPasD(dt) {                 // 2f : le premier pas 1,5 s après ton dernier geste (ou après la case), puis un pas par période
     if (EVJ) { chantierD(false); return; }
     if (!pretD()) { tEvoD = 0; return; }
     tEvoD += dt;
-    if (tEvoD >= (etD.n ? periodeEvo() : 2) && !EVD.cvA) { tEvoD = 0; evolueD(); }
+    if ((!etD.n || tEvoD >= periodeEvo()) && !EVD.cvA) { tEvoD = 0; evolueD(); }   // 2f : le premier pas tout de suite
   }
   function ordreD() {                    // tes couleurs dans l'ordre des teintes (les très claires à la fin), comme pour les mandalas
     var rang = function (k) { var q = tsl(rgbCoul(k)); return q[2] > 0.8 ? 2 : (q[0] + 0.04) % 1; };
@@ -3478,7 +3520,7 @@
   function evolueD() {                   // un pas en Dessin : les branches (et les couronnes coloriées), puis les couleurs
     if (!S || !aDessin()) return;
     var O = ordreD(), n = etD.n + 1;
-    etD = { n: n, s: etD.s + (n % 2 || O.length < 2 ? 1 : 0), r: etD.r + (n % 2 || O.length < 2 ? 0 : 1) };
+    etD = { n: n, s: etD.s + 1, r: etD.r + (O.length > 1 ? 1 : 0) };   // 2f : les branches et les couleurs à chaque pas
     if (EVJ) EVJ.cv.width = EVJ.cv.height = 1;
     var e = etatGab(); if (!e.fam) e = { fam: famGab(), rempli: {} };   // le mandala à colorier affiché sans zone coloriée (aperçu) reste visible
     EVJ = { cv: toile0(S), l: vueTraits(etD), i: -1, e: e, et: etD };
