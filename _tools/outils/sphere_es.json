@@ -142,7 +142,7 @@
   "yeux": "Ojos cerrados",
   "yeux_l": "La pantalla se queda en negro. Una nota suave marca cada fase de la respiración.",
   "ambiance": "Sonido de fondo",
-  "ambiances": {"aucune": "Ninguno", "pluie": "Lluvia", "riviere": "Arroyo", "feu": "Fuego", "bols": "Cuencos"},
+  "ambiances": {"aucune": "Ninguno", "pluie": "Lluvia", "riviere": "Arroyo", "feu": "Fuego"},
   "stats_suite": "{n} días seguidos",
   "rappel": "Recordármelo cada día",
   "rappel_titre": "Inhala, exhala: {m} min",

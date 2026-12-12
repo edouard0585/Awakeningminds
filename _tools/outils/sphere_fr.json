@@ -146,7 +146,7 @@
   "yeux": "Yeux fermés",
   "yeux_l": "L’écran passe au noir. Une note douce marque chaque temps du souffle.",
   "ambiance": "Ambiance",
-  "ambiances": {"aucune": "Aucune", "pluie": "Pluie", "riviere": "Rivière", "feu": "Feu", "bols": "Bols"},
+  "ambiances": {"aucune": "Aucune", "pluie": "Pluie", "riviere": "Rivière", "feu": "Feu"},
   "stats_suite": "{n} jours d’affilée",
   "rappel": "Me le rappeler chaque jour",
   "rappel_titre": "Inspirer, expirer : {m} min",

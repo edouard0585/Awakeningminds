@@ -38,7 +38,7 @@ la voix et la fin suivent aussitôt. La pause poumons vides s'écrit comme elle 
 12-12-2026, tour 2 : « Yeux fermés » (case éteinte par défaut, mémorisée : mdo_sphere_yeux) : pendant la séance, l'écran
 passe au noir après 4 s sans geste (assets/outils/ecran-sombre.js) et une note douce marque chaque temps du souffle, même
 en silence, plus bas sous la voix. « Ambiance » sous la voix : boucles CC0 du site seulement (AMBIANCES : pluie, rivière,
-feu, bols ; jamais Océan ni Forêt, sous CC BY), au niveau de la page des sons (NIV) mais plus bas ; aucune par défaut.
+feu ; jamais Océan ni Forêt, sous CC BY), au niveau de la page des sons (NIV) mais plus bas ; aucune par défaut.
 Fin de séance : pastille « jours d'affilée » et bouton « Me le rappeler chaque jour » (assets/outils/sphere/suite.js,
 assets/outils/rappel.js : fichier d'agenda fait dans le navigateur, rien n'est envoyé)."""
 
@@ -63,8 +63,8 @@ TEMPS = ['inspire', 'retiens', 'expire', 'pause']
 DUREES = [1, 3, 5, 10, 0]                                # minutes ; 0 = sans fin
 GUIDES = ['voix', 'note', 'aucun']
 # 12-12 : ambiance sous la voix, boucles CC0 de la page des sons (assets/outils/sons/<nom>.mp3) ; jamais Océan ni Forêt (CC BY)
-AMBIANCES = ['aucune', 'pluie', 'riviere', 'feu', 'bols']
-NIV_AMB = {'pluie': 0.1, 'riviere': -1.0, 'feu': 8.2, 'bols': -0.1}   # correction de niveau (dB), celle de sons.py (NIV)
+AMBIANCES = ['aucune', 'pluie', 'riviere', 'feu']   # 12-12, tour 3 : plus les bols, un son tenu et accordé brouillait la note de chaque temps
+NIV_AMB = {'pluie': 0.1, 'riviere': -1.0, 'feu': 8.2}   # correction de niveau (dB), celle de sons.py (NIV)
 GAIN_AMB = 0.22                                                       # sous la voix : bien plus bas que la page des sons
 # thèmes : clair, milieu, profond, halo, éclat (r, g, b) — le même dessin, quatre lumières ; l'éclat (lumière chaude des
 # reflets, de la comète et de quelques poussières) relie chaque thème à l'or du site

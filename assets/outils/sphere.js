@@ -31,7 +31,7 @@
    12-12, tour 2 : « Yeux fermés » (case .sp-yeux, éteinte par défaut, mémorisée par ecran-sombre.js : mdo_sphere_yeux) :
    pendant la séance, l'écran passe au noir après 4 s sans geste (window.MDO_SOMBRE), et une note douce marque chaque temps
    du souffle (sonore() : même avec « Silence » ; sous la voix, la note est plus basse). « Ambiance » : une boucle CC0 du
-   site sous la voix (C.ambiances : pluie, rivière, feu, bols ; MDO.boucle), aucune par défaut ; elle part avec la séance,
+   site sous la voix (C.ambiances : pluie, rivière, feu ; MDO.boucle), aucune par défaut ; elle part avec la séance,
    se tait en pause, s'éteint en 6 s à la fin ; au repos, choisir une ambiance la fait entendre 4 s. Jours d'affilée et
    rappel : assets/outils/sphere/suite.js.
    Mesure : MDO.mesure('debut' | 'fin' | 'stop', {rythme, minutes}). */

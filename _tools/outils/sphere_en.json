@@ -52,7 +52,7 @@
   "yeux": "Eyes closed",
   "yeux_l": "The screen goes dark. A soft tone marks each phase of the breath.",
   "ambiance": "Background sound",
-  "ambiances": {"aucune": "None", "pluie": "Rain", "riviere": "Stream", "feu": "Fire", "bols": "Bowls"},
+  "ambiances": {"aucune": "None", "pluie": "Rain", "riviere": "Stream", "feu": "Fire"},
   "stats_suite": "{n} days in a row",
   "rappel": "Remind me every day",
   "rappel_titre": "Breathing bubble: {m} min",
