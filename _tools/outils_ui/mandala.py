@@ -23,6 +23,9 @@ Deuxième tour (12-12-2026, demande d'Edouard), livré en trois étapes (ETAPE c
        tel que tu l'as fait.
   2g : Annuler et Rétablir sur le dessin même (en bas à gauche, comme le plein écran à droite), visibles en plein écran et
        dans l'app ; Ctrl/⌘+Z et Maj+Ctrl/⌘+Z ; chaque geste se défait et se refait pas à pas, « Effacer » compris.
+  2h : la place sert (Edouard : « beaucoup d'espace vide sur le côté »). Sur ordinateur, le mandala grand à gauche, entier à
+       l'écran avec ses boutons, les réglages en deux colonnes à droite ; sur tablette debout, deux colonnes sous le mandala ;
+       le téléphone ne change pas. Toutes les cibles font au moins 44 px.
   En plus (12-12) : la Technique (crayon, pastel ou peinture) ; l'outil « Trait libre » (ex-Crayon) ; la Métamorphose (formes et
   couleurs qui changent seules, en fondus lents) ; les aides « Approfondir » : trataka guidé (1 min sur le centre, 45 s les yeux
   fermés sur un écran noir), respiration 5-5 avec le mandala, point au centre.
@@ -33,7 +36,7 @@ Script : assets/outils/mandala/mandala-peint.js. Atelier : ~/Documents/outils-me
 (js/ : les blocs neufs, assemble.py les réunit avec les parties gardées de l'ancien script).
 Textes : _tools/outils/mandala_<langue>.json (clé « outil ») ; les libellés de l'outil ajoutés depuis le 11-12 sont ici."""
 
-ETAPE = '2g'
+ETAPE = '2h'
 T2B = ETAPE >= '2b'                                   # les formes de la transe
 T2C = ETAPE >= '2c'                                   # motifs, couronne, colorier
 
@@ -524,6 +527,27 @@ html.md-fs-on .ot-card.ot-mandala{z-index:150}
 .md-noir-x:hover{border-color:rgba(255,255,255,.45);color:#cfc8bb}
 .md-noir-x:focus-visible{outline:2px solid #a39d92;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.md-souffle{transition:none}}
+/* 2h (12-12) : la place sert. Ordinateur : le mandala grand à gauche, entier à l'écran avec ses boutons (même taille dans les
+   trois modes : rien ne bouge quand on change de mode) ; les réglages en deux colonnes à droite (Mode, puis la Métamorphose
+   juste dessous). Tablette debout : deux colonnes sous le mandala. Téléphone : la même page, les couleurs du crayon en deux
+   rangées égales. Toutes les cibles font au moins 44 px. */
+.md .ot-seg>label{min-height:44px;min-width:44px}
+.md-mini{min-height:44px}
+.md-co,.md-pk{width:44px;height:44px}
+.md-pk canvas{inset:5px;width:34px;height:34px}
+@media(min-width:601px){
+ .md-r{display:block;columns:2 250px;column-gap:32px}
+ .md-r fieldset{break-inside:avoid;margin:0 0 18px}
+ .md-dessin{display:contents}
+}
+@media(min-width:601px) and (max-width:820px){.md-scene{width:clamp(300px,min(92vw,100vh - 220px),560px)}}
+@media(min-width:821px){
+ #outil.ot-stage{max-width:1680px}
+ .md{--md-s:clamp(380px,min(100vh - 315px,46vw),820px);grid-template-columns:var(--md-s) minmax(0,1fr);align-items:start;gap:26px 44px}
+ .md-g{gap:10px}
+ .md-g .md-scene{width:100%}
+}
+@media(max-width:600px){.md-pcl{max-width:230px}}
 """
 
 # icônes dessinées (plein écran, annuler) : or en dégradé, cerné d'encre, un reflet
