@@ -31,10 +31,16 @@ l'original (à 2 px par unité, ce script redonne l'ancienne image à l'octet pr
 Vrai iPhone, barres de Safari déployées (environ 664 px utiles) : sur téléphone, le bouton de lancement (au repos) puis le bloc
 sous-titre + boutons de lecture (.ga-bas, en séance) restent collés au bas de l'écran (position: sticky) tant que leur place est
 plus bas, sur un fond sombre doux ; le minimum du corps (380 px) ne baisse pas. Quand ce bloc recouvre le nom de la zone,
-bodyscan.js efface ce nom (classe .sous) : jamais un mot à moitié caché."""
+bodyscan.js efface ce nom (classe .sous) : jamais un mot à moitié caché.
+
+12-12-2026 : à la fin de la séance, « Me le rappeler chaque jour » (lecteur commun, donc aussi pour Jacobson) propose un
+fichier d'agenda fait dans le navigateur (assets/outils/rappel.js, rien n'est envoyé) : un rappel quotidien à l'heure où
+la séance a commencé, arrondie à 5 minutes.
+« Écran sombre pendant la séance » (interrupteur sous « Sous-titres », éteint par défaut, mémorisé) : en séance, après 8 s
+sans geste, un voile noir couvre la page ; la voix continue, le premier toucher le retire (assets/outils/bodyscan/sombre.js)."""
 import hashlib, json, os, re
 
-JS = ['commun', 'guide-audio', 'bodyscan', 'bodyscan/veille']
+JS = ['commun', 'rappel', 'guide-audio', 'bodyscan', 'bodyscan/veille', 'bodyscan/sombre']
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))
 SONS = ['pluie', 'riviere', 'bols', 'f432']          # boucles CC0 (et 432 Hz d'Edouard) : aucun crédit obligatoire
@@ -363,6 +369,9 @@ GA_CSS = """
 .ga.ga-tout .ga-zt{fill-opacity:.1}.ga.ga-tout .ga-halo{opacity:.45}
 .ga-fin .ot-h{font-size:clamp(27px,3.2vw,35px)}
 .ga-fin .ga-cmd{margin:4px 0 0}
+.ga-rap svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.ga-rap-p{max-width:32em;margin:10px auto 0;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.ga-rap-p:empty{display:none}
 .ga-fin .ot-r-app{margin:20px 0 0;text-align:left}
 .ga-fin .ot-r-t{text-align:left;margin-top:22px}
 .ga-stats{display:flex;justify-content:center;margin:0 0 14px;padding:0;list-style:none}
@@ -370,6 +379,13 @@ GA_CSS = """
  background:linear-gradient(180deg,rgba(255,230,180,.12),rgba(212,175,106,.05));border-radius:99px;padding:6px 14px 6px 8px;font-variant-numeric:tabular-nums;box-shadow:0 0 18px -10px rgba(243,217,164,.6)}
 .ga-stats li::before{content:"";flex:none;width:20px;height:20px;background:url(/assets/outils/bodyscan/lotus-dore-36.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 .ga-veille .ga-scene,.ga-veille .ga-scene *,.ga-veille .ga-scene::before,.ga-veille .ga-scene::after{animation-play-state:paused!important}
+.ga-voilee .ga-scene,.ga-voilee .ga-scene *,.ga-voilee .ga-scene::before,.ga-voilee .ga-scene::after{animation-play-state:paused!important}
+.ga-sws{display:flex;flex-wrap:wrap;gap:0 22px}
+.ga-voile{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:flex-end;justify-content:center;padding:0 24px 18vh;background:#000;opacity:0;pointer-events:none;touch-action:none;transition:opacity .45s ease}
+.ga-voile.on{opacity:1;pointer-events:auto;transition:opacity 2.5s ease}
+.ga-voile.part{pointer-events:auto}
+.ga-voile p{max-width:30em;margin:0;text-align:center;white-space:pre-line;font-size:15px;line-height:1.6;color:rgba(243,217,164,.5);transition:opacity 2.5s ease}
+.ga-voile.vu p{opacity:0}
 @media(min-width:821px) and (max-width:1023px){.ga{--h:clamp(440px,74vh,660px)}}
 @media(max-width:820px){.ga{--h:clamp(460px,100vh - 240px,600px);grid-template-columns:minmax(0,1fr);gap:16px}
  .ga-pan{display:contents}.ga-tete{order:-1}.ga[data-etat=fin] .ga-pan>*{opacity:0;transition:opacity 1.4s ease}
@@ -460,18 +476,30 @@ def lecteur(c, cle, chap, duree, scene_plus='', defs='', dessous='', dedans='', 
         f'<div class="ga-tps"><span class="ga-t">0:00</span><span class="ga-son">{E(o["charge"])}</span><span>{horloge(duree)}</span></div></div>'
         f'<div class="ga-chs"><p class="ot-k" id="ga-chs-t">{E(o["chapitres"])}</p><ol class="ga-chap" aria-labelledby="ga-chs-t">{chapitres_html(c, chap, images, cle)}</ol></div>'
         '<div class="ga-opts">'
-        f'<button type="button" class="ot-switch ga-sst" role="switch" aria-checked="true"><i aria-hidden="true"></i>{E(o["soustitres"])}</button>'
+        f'<div class="ga-sws"><button type="button" class="ot-switch ga-sst" role="switch" aria-checked="true"><i aria-hidden="true"></i>{E(o["soustitres"])}</button>'
+        f'<button type="button" class="ot-switch ga-sombre" role="switch" aria-checked="false"><i aria-hidden="true"></i>{E(o["sombre"])}</button></div>'
         f'<fieldset><legend class="ot-k">{E(o["ambiance"])}</legend><div class="ot-seg ga-amb">{sons}</div>'
         f'<label class="ga-vol" hidden><span>{E(o["volume"])}</span><input class="ot-range ga-volr" type="range" min="0" max="100" value="{VOL}" style="--v:{VOL}%"></label></fieldset></div>'
         '</div>'
         f'<div class="ga-fin" tabindex="-1" hidden><p class="ot-k">{E(o["fin_k"])}</p><p class="ot-h">{E(o["fin_t"])}</p>'
         f'<p class="ot-p">{E(o["fin_p"])}</p><ul class="ga-stats"><li class="ga-n"></li></ul>'
         f'<div class="ga-cmd"><button type="button" class="ot-btn2 ga-encore">{E(o["encore"])}</button>'
-        f'<button type="button" class="ot-btn2" data-ot-partage data-texte="{E(o["partage"])}">{E(c.cm["partager"])}</button></div>'
+        f'<button type="button" class="ot-btn2" data-ot-partage data-texte="{E(o["partage"])}">{E(c.cm["partager"])}</button>'
+        f'<button type="button" class="ot-btn2 ga-rap">{CLOCHE}{E(o["rappel"])}</button></div>'
+        '<p class="ga-rap-p" aria-live="polite"></p>'
         + c.bloc_app(o['fin_app'], 'fin')
         + f'<p class="ot-r-t">{E(o["seances_t"])}</p>' + c.seances(c.d['app']['seances'], c.d['app'].get('pourquoi')) + '</div>'
         '<span class="ot-sr ga-dire" role="status" aria-live="polite" aria-atomic="true"></span>'
         f'<audio class="ga-audio" preload="metadata" src="{src}"></audio></div>')
+
+
+# « Me le rappeler chaque jour » (fin de séance) : une clochette dorée, dégradé propre à ce bouton
+CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ga-cloche-or" cx="34%" cy="30%" r="78%">'
+          '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#e3b96a"/><stop offset="1" stop-color="#7d551c"/></radialGradient></defs>'
+          '<circle cx="12" cy="2.9" r="1.2" fill="#e3b96a"/><path d="M12 3.6c-3.3 0-5.6 2.5-5.6 5.9v3.4c0 1.2-.5 2.3-1.4 3.1l-.6.5'
+          'c-.4.4-.1 1.1.4 1.1h14.4c.5 0 .8-.7.4-1.1l-.6-.5c-.9-.8-1.4-1.9-1.4-3.1V9.5c0-3.4-2.3-5.9-5.6-5.9z" fill="url(#ga-cloche-or)"/>'
+          '<path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#a7783a"/>'
+          '<ellipse cx="9.5" cy="8.6" rx="1.3" ry="2.7" fill="#fff" opacity=".38" transform="rotate(18 9.5 8.6)"/></svg>')
 
 
 def donnees_lecteur(c, cle, C, chap, groupes, cible, plus_t=()):
@@ -481,8 +509,8 @@ def donnees_lecteur(c, cle, C, chap, groupes, cible, plus_t=()):
     # l'anglais écrit « Hold... » en trois points : même traitement (11-12 au soir)
     lignes = [[x[0], x[1], c.ty(re.sub(r'\s*(…|\.\.\.)\s*$', '.', x[2]).replace('…', '.').replace('...', '.'))] + x[3:] for x in C['carte']]
     t = {k: o[k] for k in ('commencer', 'reprendre', 'debut', 'lecture', 'pause', 'chapitre', 'sur', 'charge', 'dire_lecture', 'dire_pause',
-                           'dire_chap', 'dire_fin', 'stats') + tuple(plus_t)}
-    return {'ga': {'cle': cle, 'titre': c.d['h1'], 'src': f'{c.audio}/{c.lang}/{cle}.mp3', 'duree': C['duree'], 'carte': lignes,
+                           'dire_chap', 'dire_fin', 'stats', 'rappel_ok', 'rappel_titre', 'rappel_desc', 'rappel_fichier', 'sombre_t', 'sombre_s') + tuple(plus_t)}
+    return {'ga': {'cle': cle, 'titre': c.d['h1'], 'court': c.d.get('court') or c.d['h1'], 'src': f'{c.audio}/{c.lang}/{cle}.mp3', 'duree': C['duree'], 'carte': lignes,
                    'chap': [[t0, k, o['chap'][k]] for t0, k in chap], 'groupes': groupes, 'cible': cible, 'sons': SONS, 'vol': VOL}, 't': t}
 
 

@@ -17,10 +17,13 @@ est un thermomètre de verre (bulbe, reflet, ménisque lumineux) ; chapitres ill
 (--scw), la jauge grandit avec le corps (34 % de --h) ; sur téléphone la hauteur du corps est aussi bornée par la largeur pour
 que corps et jauge tiennent côte à côte jusqu'à 320 px ; jusqu'à 600 px de large, même règle que bodyscan.py
 (bouton de lancement, jauge, sous-titre et boutons de lecture à l'écran ; --hx sans le nom de zone). Barres de Safari
-déployées : boutons collés au bas de l'écran comme dans bodyscan.py ; la jauge est à côté du corps, hors de la rangée collante."""
+déployées : boutons collés au bas de l'écran comme dans bodyscan.py ; la jauge est à côté du corps, hors de la rangée collante.
+
+12-12-2026 : « Me le rappeler chaque jour » en fin de séance vient du lecteur commun (bodyscan.py, assets/outils/rappel.js).
+« Écran sombre pendant la séance » aussi (assets/outils/bodyscan/sombre.js, lecteur commun)."""
 import bodyscan as ga
 
-JS = ['commun', 'guide-audio', 'jacobson', 'bodyscan/veille']
+JS = ['commun', 'rappel', 'guide-audio', 'jacobson', 'bodyscan/veille', 'bodyscan/sombre']
 # les étapes de la séance, illustrées par les images de l'app (textes alternatifs : ga.ALTS)
 IMAGES = {'installation': 'meditant-assis', 'souffle': 'souffle-expire', 'pieds': 'empreintes-de-pas', 'jambes': 'homme-qui-marche',
           'ventre': 'main-sur-le-ventre', 'mains': 'mains-au-repos', 'bras': 'etirement-du-cote', 'machoire': 'visage-serein',

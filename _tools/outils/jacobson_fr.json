@@ -128,7 +128,13 @@
   },
   "jauge": "Tension",
   "legere": "légère",
-  "sec": "{n} s"
+  "sec": "{n} s",
+  "rappel": "Me le rappeler chaque jour", "rappel_titre": "Ta séance : {s}", "rappel_fichier": "rappel-seance",
+  "rappel_ok": "Rappel chaque jour à {h}, l’heure où tu as commencé. Ouvre le fichier pour l’ajouter à ton agenda.",
+  "rappel_desc": "Ta séance t’attend sur MeditaDream.",
+  "sombre": "Écran sombre pendant la séance",
+  "sombre_t": "La voix continue. Touche l’écran pour le rallumer.",
+  "sombre_s": "La voix continue. Clique ou appuie sur une touche pour revenir."
  },
  "sections": [
   {

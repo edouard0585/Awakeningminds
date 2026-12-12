@@ -6,7 +6,9 @@
    window.MDO_GA(H) branche le lecteur. Crochets facultatifs : H.init(P), H.ligne(i, ligne, P), H.temps(t, i, P), H.etat(etat, P) ;
    H.exclu = {groupe: 1} : groupes qui ne laissent pas de trace « déjà parcouru ».
    Mémoire : mdo_ga_<clé>_<langue> (position), mdo_ga_<clé>_n (séances finies), mdo_ga_st (sous-titres), mdo_ga_amb (ambiance).
-   Mesure : MDO.mesure('debut' | 'fin'). */
+   Mesure : MDO.mesure('debut' | 'fin').
+   12-12-2026 : fin de séance, « Me le rappeler chaque jour » (window.MDO_RAPPEL, assets/outils/rappel.js) : rappel quotidien
+   à l'heure où la séance a commencé, arrondie à 5 minutes. Aucune mesure nouvelle. */
 (function () {
   'use strict';
   window.MDO_GA = function (H) {
@@ -21,14 +23,15 @@
       go: $('.ga-go'), goTxt: $('.ga-go span'), zero: $('.ga-zero'), ctl: $('.ga-ctl'), play: $('.ga-play'), prec: $('.ga-prec'),
       suiv: $('.ga-suiv'), rec: $('.ga-rec'), av: $('.ga-av'), err: $('.ga-err'), errb: $('.ga-encore-son'), rail: $('.ga-rail i'),
       pos: $('.ga-pos'), t: $('.ga-t'), son: $('.ga-son'), chs: $$('.ga-chap button'), sst: $('.ga-sst'), vol: $('.ga-vol'),
-      volr: $('.ga-volr'), dire: $('.ga-dire'), fin: $('.ga-fin'), n: $('.ga-n'), encore: $('.ga-encore'), svg: $('.ga-svg')
+      volr: $('.ga-volr'), dire: $('.ga-dire'), fin: $('.ga-fin'), n: $('.ga-n'), encore: $('.ga-encore'), svg: $('.ga-svg'),
+      rap: $('.ga-rap'), rapP: $('.ga-rap-p')
     };
     var A = $('.ga-audio'), ZT = {}, ZG = {};
     $$('.ga-zt').forEach(function (p) { ZT[p.getAttribute('data-z')] = p; });
     $$('.ga-g').forEach(function (e) { ZG[e.getAttribute('data-g')] = e; });
 
     var etat = 'repos', i = -2, ch = -1, sec = -1, raf = 0, boucle = null, voulu = null, glisse = false, dernier = 0, tDer = 0,
-        attT = 0, finT = 0, mesure = false, depart = '', vu = 0;
+        attT = 0, finT = 0, mesure = false, depart = '', vu = 0, debutMin = null;
     var amb = M.lit('ga_amb', null) || {};
     if (G.sons.indexOf(amb.son) < 0) amb.son = 'aucun';
     if (!(amb.vol >= 0 && amb.vol <= 100)) amb.vol = G.vol;
@@ -137,7 +140,11 @@
         el.cmd.hidden = true; el.ctl.hidden = false;
         el.play.setAttribute('aria-label', M.t('pause'));
         ambiance(true); M.eveil(true);
-        if (avant === 'repos' || avant === 'fin') { ch = -1; i = -2; }
+        if (avant === 'repos' || avant === 'fin') {
+          ch = -1; i = -2;
+          var dd = new Date(); debutMin = Math.round((dd.getHours() * 60 + dd.getMinutes()) / 5) * 5;   // l'heure du rappel
+          if (el.rapP) el.rapP.textContent = '';
+        }
         if (!raf) raf = requestAnimationFrame(image);
         if (!mesure) { mesure = true; M.mesure('debut', { depart: depart }); }
       } else if (e === 'pause') {
@@ -236,6 +243,15 @@
     el.suiv.addEventListener('click', function () { versChap(chapA(A.currentTime || tDer) + 1); });
     el.chs.forEach(function (b, n) { b.addEventListener('click', function () { depart = depart || 'chapitre'; versChap(n, true); }); });
     el.encore.addEventListener('click', function () { depart = 'encore'; M.garde(CLE, 0); lance(0); });
+    if (el.rap && !window.MDO_RAPPEL) el.rap.hidden = true;
+    if (el.rap) el.rap.addEventListener('click', function () {   // un rappel chaque jour, à l'heure où la séance a commencé
+      var R = window.MDO_RAPPEL; if (!R) return;
+      var d = new Date(), v = debutMin == null ? Math.round((d.getHours() * 60 + d.getMinutes()) / 5) * 5 : debutMin;
+      R.ics({ min: v, duree: Math.ceil(DUR / 300) * 5, titre: M.t('rappel_titre', { s: G.court || G.titre }), texte: M.t('rappel_desc'),
+        fichier: M.t('rappel_fichier') });
+      el.rapP.textContent = '';
+      setTimeout(function () { el.rapP.textContent = M.t('rappel_ok', { h: R.heure(v) }); }, 60);
+    });
     el.errb.addEventListener('click', function () {
       el.err.hidden = true;
       var t = A.currentTime || tDer || 0;

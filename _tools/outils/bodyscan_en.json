@@ -129,7 +129,13 @@
    "bras": "Both arms",
    "torse": "Torso",
    "tete": "Head"
-  }
+  },
+  "rappel": "Remind me every day", "rappel_titre": "Your session: {s}", "rappel_fichier": "session-reminder",
+  "rappel_ok": "A reminder every day at {h}, the time you started. Open the file to add it to your calendar.",
+  "rappel_desc": "Your session is waiting for you on MeditaDream.",
+  "sombre": "Dark screen during the session",
+  "sombre_t": "The voice goes on. Tap the screen to light it up again.",
+  "sombre_s": "The voice goes on. Click or press a key to come back."
  },
  "sections": [
   {

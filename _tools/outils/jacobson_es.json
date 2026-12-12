@@ -128,7 +128,13 @@
   },
   "jauge": "Tensión",
   "legere": "suave",
-  "sec": "{n} s"
+  "sec": "{n} s",
+  "rappel": "Recordármelo cada día", "rappel_titre": "Tu sesión: {s}", "rappel_fichier": "recordatorio-sesion",
+  "rappel_ok": "Un aviso cada día a las {h}, la hora en que empezaste. Abre el archivo para añadirlo a tu calendario.",
+  "rappel_desc": "Tu sesión te espera en MeditaDream.",
+  "sombre": "Pantalla oscura durante la sesión",
+  "sombre_t": "La voz sigue. Toca la pantalla para volver a encenderla.",
+  "sombre_s": "La voz sigue. Haz clic o pulsa una tecla para volver."
  },
  "sections": [
   {
