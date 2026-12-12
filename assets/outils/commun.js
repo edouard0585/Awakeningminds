@@ -80,7 +80,11 @@
   // (les boucles sont déjà cousues à la fabrication ; ce fondu efface en plus le silence qu'ajoute le format MP3)
   // 11-12 : une boucle décodée pèse ~23 Mo ; elle quitte la mémoire quand plus aucune boucle ne la joue (13 sons essayés
   // l'un après l'autre ne s'accumulent plus sur un téléphone). Les gongs et voix, courts, restent gardés.
-  var usage = {};
+  // 12-12 : les passages sont programmés au moins AVANCE s à l'avance (2 à 4 passages). Une minuterie freinée (onglet caché,
+  // écran éteint, retour d'une autre app, temps virtuel d'un tournage) ne fait plus de trou. Un passage qui arrive quand même
+  // en retard repart de maintenant, en fondu, au lieu d'une date passée : les deux courbes ne se chevauchent plus, et une
+  // courbe refusée par le navigateur laisse ce passage à plein volume au lieu d'arrêter la boucle.
+  var usage = {}, AVANCE = 150;
   function libere(url) { usage[url] = (usage[url] || 1) - 1; if (usage[url] <= 0) { delete usage[url]; delete memo[url]; } }
   function boucle(url, volume) {
     var c = ac();
@@ -91,21 +95,31 @@
     out.gain.value = 0; out.connect(sortie);
     out.gain.setTargetAtTime(volume == null ? 0.7 : volume, c.currentTime, 0.5);
     var pret = tampon(url).then(function (b) {
-      if (!actif) return false;
-      var d = b.duration, premier = true;
-      function lance(t) {
+      var d = b.duration, premier = true, prochain = 0;
+      if (!actif || !(d > 1)) return false;   // arrêtée entre-temps, ou fichier vide
+      X = Math.min(X, d / 4);   // une boucle très courte garde ses deux fondus séparés
+      function lance(t) {   // programme un passage à t (ou maintenant s'il est en retard) → début du passage suivant
+        var mtn = c.currentTime;
+        if (!(t >= mtn + 0.02)) t = mtn + 0.05;
         var s = c.createBufferSource(), g = c.createGain();
         s.buffer = b; s.connect(g); g.connect(out);
-        if (premier) { g.gain.setValueAtTime(1, t); premier = false; }
-        else g.gain.setValueCurveAtTime(MONTE, t, X);
-        g.gain.setValueCurveAtTime(DESCEND, t + d - X, X);
+        try {
+          if (premier) g.gain.setValueAtTime(1, t);
+          else g.gain.setValueCurveAtTime(MONTE, t, X);
+          g.gain.setValueCurveAtTime(DESCEND, t + d - X, X);
+        } catch (e) { try { g.gain.cancelScheduledValues(0); g.gain.value = 1; } catch (e2) {} }
+        premier = false;
         s.start(t); s.stop(t + d + 0.05);
         sources.push(s);
         s.onended = function () { var i = sources.indexOf(s); if (i >= 0) sources.splice(i, 1); try { g.disconnect(); } catch (e) {} };
-        var suivant = t + d - X;
-        minuterie = setTimeout(function () { if (actif) lance(suivant); }, Math.max(0, (suivant - c.currentTime - 6) * 1000));
+        return t + d - X;
       }
-      lance(c.currentTime + 0.05);
+      function suite() {   // complète la file, puis se réveille quand il ne reste que AVANCE s programmées
+        if (!actif) return;
+        for (var n = 0; n < 12 && prochain < c.currentTime + AVANCE + d - X; n++) prochain = lance(prochain);
+        minuterie = setTimeout(suite, Math.max(1, prochain - AVANCE - c.currentTime) * 1000);
+      }
+      suite();
       return true;
     }).catch(function () { return false; });
     return {
