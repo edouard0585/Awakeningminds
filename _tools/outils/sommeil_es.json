@@ -384,7 +384,14 @@
     "pt": "punto",
     "pts": "puntos",
     "voir_resultat": "Ver mi mapa del sueño",
-    "revoir": "Volver a verlo"
+    "revoir": "Volver a verlo",
+    "routine_t": "Tu rutina de esta noche",
+    "routine": {"calcsommeil": ["Elige tu hora de acostarte", "La calculadora de sueño puede recordártela cada noche."], "jacobson": ["Antes de dormir, suelta tus músculos", "La relajación muscular, con la pantalla oscura."], "bodyscan": ["En la cama, el body scan", "Túmbate y deja que una voz suave recorra tu cuerpo."]},
+    "rap_b": "Repetir en dos semanas",
+    "rap_titre": "Tu test del sueño, dos semanas después",
+    "rap_desc": "Repite el test para ver qué ha cambiado en tus noches.",
+    "rap_fichier": "recordatorio-test-del-sueno",
+    "rap_ok": "Aviso el {date} a las {h}. Abre el archivo para añadirlo a tu calendario."
   },
   "sections": [
     {

@@ -8,7 +8,9 @@
    11-12 (soir) : douze questions posées une par une. Les sept nouvelles (frein, lieu, posture, voix, sons, sommeil, jour 7)
    voyagent dans l'adresse en sept chiffres de plus (calme-10-0-soir-1900-2013120) et changent le plan : séances préférées ou
    écartées, séance du jour 7, mini-pratiques, suite de la séance, conseil du jour, lignes « pourquoi ce plan ». Un plan
-   d'avant (cinq champs) se relit et se redessine exactement comme avant. */
+   d'avant (cinq champs) se relit et se redessine exactement comme avant.
+   12-12 (tour 3) : l'adresse peut aussi s'écrire #pg-… (le test méditation l'envoie ainsi : l'app ne laisse passer une
+   ancre que faite de lettres, de chiffres et de tirets). */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -383,7 +385,7 @@
 
   // ----- au chargement : un plan partagé (#pg=…), sinon le plan gardé, sinon le formulaire -----
   function demarre() {
-    var hm = /^#pg=([a-z0-9-]+)$/.exec(location.hash || ''), v = hm ? lis(hm[1]) : null, st = M.lit('programme', null);
+    var hm = /^#pg[=-]([a-z0-9-]+)$/.exec(location.hash || ''), v = hm ? lis(hm[1]) : null, st = M.lit('programme', null);
     if (v) {
       var memo = st && st.code === code(v) && /^\d{4}-\d{2}-\d{2}$/.test(st.debut || '');
       remplis(v); cree(v, memo ? st.debut : iso(new Date()), memo ? st.fait : []);
@@ -395,7 +397,7 @@
     if (v && /^\d{4}-\d{2}-\d{2}$/.test(st.debut || '')) { remplis(v); cree(v, st.debut, st.fait); montre('plan', false); return; }
     marque(); ecran(0, false); montre('form', false);
   }
-  window.addEventListener('hashchange', function () { if (/^#pg=/.test(location.hash)) demarre(); });
+  window.addEventListener('hashchange', function () { if (/^#pg[=-]/.test(location.hash)) demarre(); });
   ecran(0, false);
   demarre();
   pg.classList.add('pret');

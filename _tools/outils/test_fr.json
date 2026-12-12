@@ -271,7 +271,14 @@
     "partage": "Ma méditation idéale : {resultat}. Et toi ? Fais le test, il est gratuit.",
     "cap": ["Six familles de méditation", "Laquelle est la tienne ?", "Ta boussole s’éveille", "Réponds pour l’orienter", "Ta boussole penche vers", "Ta boussole pointe vers"],
     "voir_resultat": "Voir ma méditation",
-    "revoir": "Revoir"
+    "revoir": "Revoir",
+    "suite_t": "Tout de suite",
+    "essai": "Essayer maintenant",
+    "essais": {"souffle": "Respire avec la bulle : 4 temps pour inspirer, 6 pour expirer.", "corps": "Le body scan guidé : une voix douce parcourt ton corps, zone par zone.", "images": "Ferme les yeux sur des sons de nature. Laisse un paysage se dessiner.", "voyage": "Le mandala animé en mode Transe : garde les yeux sur le point lumineux.", "coeur": "Accueille ce que tu ressens aujourd’hui. Puis respire une minute avec.", "attention": "Cinq minutes de silence au minuteur. Un gong t’annonce la fin."},
+    "plan": "Ton plan 7 jours",
+    "plan_l0": "Une séance par jour, réglée sur tes réponses.",
+    "plan_l": "{obj} · {min} min · {moment}",
+    "cap_dernier": "La dernière fois, ta boussole pointait vers"
   },
   "sections": [
     {"id": "definition", "h2": "Un test méditation, à quoi ça sert ?", "toc": "Définition",

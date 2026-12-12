@@ -363,7 +363,21 @@
       "q-tambour-taiko": "Tambor taiko japonés en su soporte",
       "q-theiere": "Tetera turquesa con flores y su taza de té",
       "q-vague-rocher": "Ola que rompe contra una roca"
-    }
+    },
+    "souffle_t": "Un minuto para respirar",
+    "souffle_p": "Inhala 4 segundos, exhala 6. Una exhalación más larga invita al cuerpo a frenar.",
+    "souffle_b": "Respirar un minuto aquí",
+    "souffle_stop": "Parar",
+    "inspire": "Inhala",
+    "expire": "Exhala",
+    "souffle_fin": "Hecho. Un minuto para ti.",
+    "souffle_encore": "Un minuto más",
+    "defi_l": "Para seguir: el reto de 7 días de calma, cinco minutos al día.",
+    "rap_b": "Repetir en dos semanas",
+    "rap_titre": "Tu test de estrés, dos semanas después",
+    "rap_desc": "Repite el test para compararlo con tu último resultado.",
+    "rap_fichier": "recordatorio-test-de-estres",
+    "rap_ok": "Aviso el {date} a las {h}. Abre el archivo para añadirlo a tu calendario."
   },
   "sections": [
     {

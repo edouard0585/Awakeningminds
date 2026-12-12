@@ -9,6 +9,9 @@
      l'icône peinte de chaque question est posée par le moteur au-dessus du titre).
    - apres : la jauge peinte s'allume jusqu'au score, la perle roule, le chiffre monte ; rappel du résultat précédent
      gardé dans ce navigateur (mdo_stress_dernier), muet quand on « revoit » ce même résultat ou si le test a changé.
+   12-12 (tour 3) : « Une minute pour souffler » juste après le bilan (4 s pour inspirer, 6 pour expirer, six souffles, sans
+   son, lancée par son bouton, arrêtée si l'on refait le test) ; « Refaire dans deux semaines » rejoint les boutons de fin :
+   un rendez-vous daté dans quatorze jours (rappel.js, sans RRULE), et la comparaison ci-dessus fera le reste.
    Rien n'est envoyé ailleurs. Animations coupées avec « réduire les animations ». */
 (function () {
   'use strict';
@@ -59,6 +62,55 @@
     x.hidden = false;
   }
 
+  // ───── tour 3 : une minute pour souffler, juste après le bilan ─────
+  var sf = null, RYTHME = [4, 6], TOTAL = 60;
+  function stopSouffle(fin) {
+    if (!sf) return;
+    clearTimeout(sf.tm); clearInterval(sf.iv);
+    var b = sf.box, btn = b.querySelector('.st-sf-go'), h = b.querySelector('.st-sf-h'), bar = b.querySelector('.ot-barre i');
+    sf = null;
+    if (M.eveil) M.eveil(false);
+    btn.textContent = M.t(fin ? 'souffle_encore' : 'souffle_b'); btn.setAttribute('aria-pressed', 'false');
+    b.querySelector('.st-sf-ph').textContent = fin ? M.t('souffle_fin') : '1:00';
+    if (bar) bar.style.width = fin ? '100%' : '0';
+    if (h) { h.style.transitionDuration = '1.2s'; h.style.removeProperty('--s'); }
+  }
+  function souffle(box) {
+    if (sf) { var meme = sf.box === box; stopSouffle(false); if (meme) return; }
+    var btn = box.querySelector('.st-sf-go'), ph = box.querySelector('.st-sf-ph'), bar = box.querySelector('.ot-barre i'), h = box.querySelector('.st-sf-h');
+    sf = { box: box, t0: Date.now(), tm: 0, iv: 0 };
+    btn.textContent = M.t('souffle_stop'); btn.setAttribute('aria-pressed', 'true');
+    if (bar) bar.style.width = '0';
+    if (M.eveil) M.eveil(true);
+    (function phase(i) {
+      if (!sf || sf.box !== box) return;
+      if (!box.offsetParent) { stopSouffle(false); return; }   // écran du résultat caché entre-temps
+      if ((Date.now() - sf.t0) / 1000 >= TOTAL - 0.3) { stopSouffle(true); return; }
+      var ins = i % 2 === 0, d = RYTHME[ins ? 0 : 1];
+      ph.textContent = M.t(ins ? 'inspire' : 'expire');
+      if (h && !M.reduit) { h.style.transitionDuration = d + 's'; h.style.setProperty('--s', ins ? '1.06' : '.78'); }
+      sf.tm = setTimeout(function () { phase(i + 1); }, d * 1000);
+    })(0);
+    sf.iv = setInterval(function () { if (sf && bar) bar.style.width = Math.min(100, (Date.now() - sf.t0) / 10 / TOTAL) + '%'; }, 250);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.st .st-sf-go');
+    if (b && b.closest('.st-sf')) souffle(b.closest('.st-sf'));
+  });
+  // ───── tour 3 : « Refaire dans deux semaines » (un rendez-vous daté, le fichier reste dans ce navigateur) ─────
+  function rappel(el) {
+    var fin = el.querySelector('.ot-pc-fin'), tr = document.querySelector('template[data-st-rap]'), R = window.MDO_RAPPEL;
+    if (!fin || !tr || !tr.content || !R || fin.querySelector('.st-rap')) return;
+    var fr = tr.content.cloneNode(true), bt = fr.querySelector('.st-rap'), pp = fr.querySelector('.st-rap-p');
+    if (!bt || !pp) return;
+    fin.appendChild(bt); fin.parentNode.insertBefore(pp, fin.nextSibling);
+    bt.addEventListener('click', function () {
+      var d = R.dans(14);
+      R.ics({ dates: [d], duree: 10, titre: M.t('rap_titre'), texte: M.t('rap_desc'), fichier: M.t('rap_fichier') });
+      pp.textContent = M.t('rap_ok', { date: R.date(d), h: R.heure(d.getHours() * 60 + d.getMinutes()) });
+    });
+  }
+
   var zone = null;
   window.MDO_PC = {
     resultat: function (R, cfg, Q) {
@@ -81,6 +133,7 @@
       return { cle: pal.cle, resultat: pal.nom || (score + '/' + max), score: score, max: max, axes: axes, ordre: ordre, pc: pc, classement: [] };
     },
     etape: function (i, R, Q) {
+      stopSouffle(false);
       var q = Q[i], el = document.querySelector('.st [data-ecran=q]');
       if (!q || !el) return;
       el.setAttribute('data-axe', q.axe || '');
@@ -88,6 +141,8 @@
       zone = q.axe;
     },
     apres: function (el, r, R, Q, info) {
+      stopSouffle(false);
+      rappel(el);
       var av = el.querySelector('.st-avant'); if (av) av.hidden = true;
       if (!(info && info.revoir)) avant(el, r, M.lit((M.D.cle || 'stress') + '_dernier', null));
       zone = null;

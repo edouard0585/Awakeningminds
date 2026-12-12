@@ -13,10 +13,13 @@ Images peintes (tirées des illustrations de l'app) : assets/outils/sommeil/ (1x
 ~/Documents/outils-meditadream-0812/travail/quiz-sommeil/images.py.
 Classement envoyé par sommeil.js (r.ordre) : les 4 axes du plus faible au plus fort (rang 1 = le frein), puis les
 habitudes à travailler (réponse ≤ 2), de la plus basse à la moins basse → rang 5 = le premier pas, rangs 5 à 7 = les
-trois conseils. Un ancien passage à 10 questions (max 30) garde son profil : le total est ramené au barème de 60."""
+trois conseils. Un ancien passage à 10 questions (max 30) garde son profil : le total est ramené au barème de 60.
+12-12 (tour 3) : après le premier pas du soir, « Ta routine de ce soir » (calculateur de sommeil et son rappel, relaxation
+Jacobson avec l'écran sombre déjà allumé par #sombre, body scan au lit ; ces trois outils quittent la liste des outils) ;
+parmi les boutons de fin, « Refaire dans deux semaines » (un rendez-vous daté, rappel.js), qui ramène à la comparaison."""
 import re
 
-JS = ['commun', 'sommeil', 'parcours']
+JS = ['commun', 'rappel', 'sommeil', 'parcours']   # 12-12 (tour 3) : rappel.js pour « Refaire dans deux semaines »
 # Habitudes dans l'ordre du quiz ; dans chaque question, les quatre réponses vont de la plus favorable (3) à la moins (0)
 QUESTIONS = ['horaires', 'duree', 'endormir', 'reveils', 'matin_tot', 'forme', 'lumiere', 'mouvement', 'siestes', 'cafeine',
              'repas', 'lumiere_soir', 'ecrans', 'rituel', 'tension', 'pensees', 'horloge', 'chambre', 'bruit', 'chaleur']
@@ -50,6 +53,14 @@ PLAN = {'bodyscan': {'fr': '/fr/outils/body-scan-guide.html', 'en': '/en/tools/g
         'jacobson': {'fr': '/fr/outils/relaxation-musculaire-progressive.html', 'en': '/en/tools/progressive-muscle-relaxation.html',
                      'es': '/es/herramientas/relajacion-muscular-progresiva.html'}}
 ACC = {'bodyscan': '160,140,255', 'sons': '110,200,230', 'calcsommeil': '142,167,255', 'sphere': '120,190,235', 'jacobson': '232,168,130'}
+# 12-12 (tour 3) : « Ta routine de ce soir », dans l'ordre de la soirée (outil, ancre : #sombre allume l'écran sombre du lecteur)
+ROUTINE = [('calcsommeil', ''), ('jacobson', '#sombre'), ('bodyscan', '')]
+CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="sm-cloche-or" cx="34%" cy="30%" r="78%">'
+          '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#e3b96a"/><stop offset="1" stop-color="#7d551c"/></radialGradient></defs>'
+          '<circle cx="12" cy="2.9" r="1.2" fill="#e3b96a"/><path d="M12 3.6c-3.3 0-5.6 2.5-5.6 5.9v3.4c0 1.2-.5 2.3-1.4 3.1l-.6.5'
+          'c-.4.4-.1 1.1.4 1.1h14.4c.5 0 .8-.7.4-1.1l-.6-.5c-.9-.8-1.4-1.9-1.4-3.1V9.5c0-3.4-2.3-5.9-5.6-5.9z" fill="url(#sm-cloche-or)"/>'
+          '<path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#a7783a"/>'
+          '<ellipse cx="9.5" cy="8.6" rx="1.3" ry="2.7" fill="#fff" opacity=".38" transform="rotate(18 9.5 8.6)"/></svg>')
 # Couleur de chaque temps (barres, carte, encadré du frein) et son illustration
 COULEUR = {'endormissement': '183,162,255', 'continuite': '127,208,240', 'rythme': '243,217,164', 'jour': '255,172,140'}
 ICONE_AXE = {'endormissement': 'endormir', 'continuite': 'reveils', 'rythme': 'horaires', 'jour': 'lumiere'}
@@ -230,7 +241,7 @@ CSS = """
 .sm-note img{flex:none;width:40px;height:40px;filter:drop-shadow(0 0 8px rgba(255,222,150,.45))}
 .sm-note.sm-forte{border-color:rgba(255,186,150,.55);background:linear-gradient(135deg,rgba(255,170,130,.13),rgba(255,170,130,.03))}
 /* outils du site */
-.sm-outils{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sm-outils{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}   /* tour 3 : deux outils au plus */
 .sm-outils a{display:flex;align-items:center;gap:11px;height:100%;box-sizing:border-box;padding:11px 12px;border-radius:16px;text-decoration:none;
  border:1px solid rgba(var(--acc-rgb),.32);background:linear-gradient(180deg,rgba(var(--acc-rgb),.08),rgba(255,255,255,.01));transition:border-color .15s,background .15s}
 .sm-outils a:hover{border-color:rgba(var(--acc-rgb),.75);background:rgba(var(--acc-rgb),.12)}
@@ -240,6 +251,19 @@ CSS = """
 .sm-outils b{display:block;font:600 17.5px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .sm-outils em{display:block;margin-top:2px;font:normal 12.5px/1.35 'Avenir Next',sans-serif;color:var(--muted)}
 @media(max-width:760px){.sm-outils,.sm-fp{grid-template-columns:1fr}}
+/* tour 3 : ta routine de ce soir (trois étapes numérotées), bouton de rappel des boutons de fin */
+.sm-rt{list-style:none;counter-reset:rt;display:grid;gap:10px;padding:0;margin:0 0 22px}
+.sm-rt li{counter-increment:rt;margin:0;padding:0}
+.sm-rt a{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 12px;border-radius:16px;text-decoration:none;
+ border:1px solid rgba(var(--acc-rgb),.32);background:linear-gradient(180deg,rgba(var(--acc-rgb),.08),rgba(255,255,255,.01));transition:border-color .15s,background .15s}
+.sm-rt a:hover{border-color:rgba(var(--acc-rgb),.75);background:rgba(var(--acc-rgb),.12)}
+.sm-rt a::before{content:counter(rt);flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+ font:600 13px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;color:#1d1733;background:linear-gradient(180deg,#f6e2b0,#c99a4c);box-shadow:0 0 10px rgba(243,217,164,.35)}
+.sm-rt b{display:block;font:600 17.5px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.sm-rt em{display:block;margin-top:2px;font:normal 13px/1.4 'Avenir Next',sans-serif;color:var(--muted)}
+.sm-rap svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.sm-rap-p{max-width:32em;margin:10px auto 0;text-align:center;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.sm-rap-p:empty{display:none}
 @media(max-width:560px){
  .sm-deco{height:136px}
  .sm-jauge{gap:14px;padding:14px 16px}.sm-jl,.sm-jl img{width:76px;height:76px}.sm-jn b{font-size:38px}
@@ -343,16 +367,31 @@ def note_html(c):
             f'<p class="sm-note" data-sinon>{ic}<span>{E(o["note"])}</span></p></div>')
 
 
+def routine_html(c):
+    """Tour 3 : « Ta routine de ce soir » : l'heure du coucher (et son rappel), Jacobson écran sombre, le body scan au lit."""
+    o, E = c.o, c.E
+    out = ''
+    for k, ancre in ROUTINE:
+        h = c.chemin(k) or PLAN.get(k, {}).get(c.lang)
+        if not h: continue
+        b, em = o['routine'][k]
+        out += (f'<li><a href="{h}{ancre}" style="--acc-rgb:{ACC[k]}"><span class="sm-oi">{c.icone(k, taille=38, lang=c.lang)}</span>'
+                f'<span><b>{E(b)}</b><em>{E(em)}</em></span></a></li>')
+    return f'<p class="ot-r-t">{E(o["routine_t"])}</p><ol class="sm-rt">{out}</ol>' if out else ''
+
+
 def outils_html(c):
-    """Un outil par temps, pour les trois temps les plus bas (sommeil.js les range du plus bas au plus haut)."""
+    """Un outil par temps, pour les trois temps les plus bas (sommeil.js les range du plus bas au plus haut). Tour 3 : sans
+    les outils de la routine ; le bloc disparaît quand aucun ne reste (data-si-bloc)."""
     o = c.o; out = ''
     for k, a, cond in OUTILS:
+        if k in dict(ROUTINE): continue
         h = c.chemin(k) or PLAN.get(k, {}).get(c.lang)
         if not h: continue
         nom, ligne = o['outils'][k]
         out += (f'<li data-axe="{a}"{si(c, f"rang:{a}<=3" + (f" & {cond}" if cond else ""))}><a href="{h}" style="--acc-rgb:{ACC[k]}">'
                 f'<span class="sm-oi">{c.icone(k, taille=38, lang=c.lang)}</span><span><b>{c.E(nom)}</b><em>{c.E(ligne)}</em></span></a></li>')
-    return f'<p class="ot-r-t">{c.E(o["outils_t"])}</p><ul class="sm-outils" data-outils>{out}</ul>' if out else ''
+    return f'<div data-si-bloc><p class="ot-r-t">{c.E(o["outils_t"])}</p><ul class="sm-outils" data-outils>{out}</ul></div>' if out else ''
 
 
 def seances_html(c):
@@ -373,7 +412,7 @@ def resultat(c, k):
     P = o['profils'][k]
     axes = f'<div class="sm-axes"><p class="ot-r-t">{E(o["axes_t"])}</p><div data-axes hidden></div></div>'
     extra = (f'<p class="ot-r-p">{c.R(P["texte"])}</p>' + jauge_html(c) + frein_html(c) + axes + carte_html(c) + fp_html(c) + soir_html(c)
-             + note_html(c) + '<div data-appris hidden></div>' + outils_html(c) + seances_html(c))
+             + routine_html(c) + note_html(c) + '<div data-appris hidden></div>' + outils_html(c) + seances_html(c))
     return c.resultat(titre_html(c, P['titre']), '', (), (), None, app_texte=o['app'], extra=extra)
 
 
@@ -383,7 +422,10 @@ def widget(c):
     ico = ''.join(icone(c, h, 48, cls='sm-qi', attrs=f' data-h="{h}"') for h in QUESTIONS)
     qd = f'<div class="sm-qd" aria-hidden="true"><span class="sm-qdisc">{ico}</span><span class="sm-ql"></span></div>'
     html = html.replace('data-ecran="intro">', 'data-ecran="intro">' + deco_html(), 1).replace('<fieldset>', qd + '<fieldset>', 1)
-    return '<div class="sm">' + html + '</div>'
+    # tour 3 : « Refaire dans deux semaines », que sommeil.js ajoute aux boutons de fin du résultat (un rendez-vous daté)
+    rap = (f'<template data-sm-rap><button type="button" class="ot-btn2 sm-rap">{CLOCHE}{c.E(o["rap_b"])}</button>'
+           '<p class="sm-rap-p" aria-live="polite"></p></template>')
+    return '<div class="sm">' + html + rap + '</div>'
 
 
 def donnees(c):
@@ -399,7 +441,8 @@ def donnees(c):
                         'icones': {q: icone(c, q, 38) for q in QUESTIONS},
                         'lunes': [lune(c, v, 44, alt=o['etats'][v]) for v in range(4)],
                         'vide_forts': o['vide_forts'], 'priorite': PRIORITE},
-            't': {**{k: o[k] for k in ('avant', 'auj', 'hier', 'jours', 'baisse', 'hausse', 'egal', 'pt', 'pts', 'voir_resultat', 'revoir')},
+            't': {**{k: o[k] for k in ('avant', 'auj', 'hier', 'jours', 'baisse', 'hausse', 'egal', 'pt', 'pts', 'voir_resultat', 'revoir',
+                                       'rap_titre', 'rap_desc', 'rap_fichier', 'rap_ok')},
                   **libelles_savais(o)}}
 
 

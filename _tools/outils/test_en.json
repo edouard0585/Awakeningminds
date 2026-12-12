@@ -271,7 +271,14 @@
     "partage": "My ideal meditation: {resultat}. What’s yours? Take the free quiz.",
     "cap": ["Six families of meditation", "Which one is yours?", "Your compass is waking up", "Answer to guide it", "Your compass leans toward", "Your compass points to"],
     "voir_resultat": "See my meditation",
-    "revoir": "See it again"
+    "revoir": "See it again",
+    "suite_t": "Right now",
+    "essai": "Try it now",
+    "essais": {"souffle": "Breathe with the bubble: in for 4 counts, out for 6.", "corps": "Guided body scan: a gentle voice moves through your body, area by area.", "images": "Close your eyes to the sounds of nature. Let a landscape take shape.", "voyage": "The animated mandala in Trance mode: keep your eyes on the point of light.", "coeur": "Welcome what you feel today. Then breathe with it for a minute.", "attention": "Five minutes of silence on the timer. A gong tells you when it’s over."},
+    "plan": "Your 7-day plan",
+    "plan_l0": "One session a day, set to your answers.",
+    "plan_l": "{obj} · {min} min · {moment}",
+    "cap_dernier": "Last time, your compass pointed to"
   },
   "sections": [
     {"id": "definition", "h2": "What is a meditation quiz?", "toc": "Definition",

@@ -4,12 +4,14 @@
    éveillé (MDO.eveil) mais n'éclaire plus la pièce, et les lueurs de la scène se mettent en pause (classe ga-voilee).
    Un toucher, un clic, la molette ou une touche retire le voile : ce premier geste ne fait rien d'autre (il est gardé par
    le voile 600 ms, la touche n'atteint pas la page). La pause et la fin de séance le retirent aussi, en douceur.
-   Suit l'état du lecteur par l'attribut data-etat de .ga (posé par guide-audio.js). Rien n'est envoyé. */
+   Suit l'état du lecteur par l'attribut data-etat de .ga (posé par guide-audio.js). Rien n'est envoyé.
+   12-12 (tour 3) : l'adresse #sombre (« Ta routine de ce soir » du test sommeil) allume l'interrupteur pour cette visite,
+   sans changer la préférence gardée. */
 (function () {
   'use strict';
   var M = window.MDO, r = document.querySelector('.ga'), b = r && r.querySelector('.ga-sombre');
   if (!M || !b) return;
-  var on = M.lit('ga_sombre', false) === true, T = 0, P = 0, H = 0, v = null;
+  var on = M.lit('ga_sombre', false) === true || location.hash === '#sombre', T = 0, P = 0, H = 0, v = null;
   var tactile = window.matchMedia && matchMedia('(hover: none)').matches;
   function lecture() { return r.getAttribute('data-etat') === 'lecture'; }
   function couvert() { return !!v && v.classList.contains('on'); }

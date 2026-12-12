@@ -7,7 +7,9 @@
    Au résultat (crochet « apres ») : la lune-jauge qui s'éclaire selon le score, la carte du sommeil (une lune peinte par
    habitude, rangée par temps), trois points forts, les conseils et le premier pas avec leur illustration, les outils du
    temps le plus bas d'abord, et le rappel du passage précédent (mdo_sommeil_dernier, écrit par parcours.js juste après ;
-   muet quand on « revoit » ce même résultat). Rien n'est envoyé ailleurs. */
+   muet quand on « revoit » ce même résultat). Rien n'est envoyé ailleurs.
+   12-12 (tour 3) : « Refaire dans deux semaines » rejoint les boutons de fin : un rendez-vous daté dans quatorze jours
+   (rappel.js, sans RRULE) ; au retour, la comparaison ci-dessus fait le reste. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -70,6 +72,20 @@
     setTimeout(pas, 380);
   }
 
+  // tour 3 : « Refaire dans deux semaines » (le fichier d'agenda est fait ici, rien n'est envoyé)
+  function rappel(el) {
+    var fin = el.querySelector('.ot-pc-fin'), tr = document.querySelector('template[data-sm-rap]'), R = window.MDO_RAPPEL;
+    if (!fin || !tr || !tr.content || !R || fin.querySelector('.sm-rap')) return;
+    var fr = tr.content.cloneNode(true), bt = fr.querySelector('.sm-rap'), pp = fr.querySelector('.sm-rap-p');
+    if (!bt || !pp) return;
+    fin.appendChild(bt); fin.parentNode.insertBefore(pp, fin.nextSibling);
+    bt.addEventListener('click', function () {
+      var d = R.dans(14);
+      R.ics({ dates: [d], duree: 10, titre: M.t('rap_titre'), texte: M.t('rap_desc'), fichier: M.t('rap_fichier') });
+      pp.textContent = M.t('rap_ok', { date: R.date(d), h: R.heure(d.getHours() * 60 + d.getMinutes()) });
+    });
+  }
+
   window.MDO_PC = {
     resultat: function (R, cfg, Q) {
       var A = cfg.axes || {}, cles = Object.keys(A), ax = {}, faibles = {}, its = [], score = 0, max = 0, plein = 0;
@@ -113,6 +129,7 @@
       var l = d.querySelector('.sm-ql'); if (l) l.textContent = q.court || (H[q.id] || {}).court || '';
     },
     apres: function (el, r, R, Q, info) {
+      rappel(el);
       var O = r.ordre || [];
       var rang = function (k) { var i = O.indexOf(k); return i < 0 ? 99 : i + 1; };
       var its = (Q || []).map(function (q, n) { return { id: q.id, v: valeur(q, R[n]), n: n, axe: q.axe }; });

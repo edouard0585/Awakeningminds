@@ -383,7 +383,14 @@
     "pt": "point",
     "pts": "points",
     "voir_resultat": "Voir ma carte du sommeil",
-    "revoir": "La revoir"
+    "revoir": "La revoir",
+    "routine_t": "Ta routine de ce soir",
+    "routine": {"calcsommeil": ["Choisis ton heure de coucher", "Le calculateur de sommeil peut te la rappeler chaque soir."], "jacobson": ["Avant de dormir, relâche tes muscles", "La relaxation Jacobson, avec l’écran sombre."], "bodyscan": ["Au lit, le body scan", "Allonge-toi et laisse une voix douce parcourir ton corps."]},
+    "rap_b": "Refaire dans deux semaines",
+    "rap_titre": "Ton test sommeil, deux semaines après",
+    "rap_desc": "Refais le test pour voir ce qui a changé dans tes nuits.",
+    "rap_fichier": "rappel-test-sommeil",
+    "rap_ok": "Rappel le {date} à {h}. Ouvre le fichier pour l’ajouter à ton agenda."
   },
   "sections": [
     {

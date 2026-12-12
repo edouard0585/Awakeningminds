@@ -9,10 +9,13 @@ Moteur : assets/outils/parcours.js (mode « score », sous-scores par axe, data-
 du résultat précédent : assets/outils/stress.js (MDO_PC). Les blocs communs aux quatre paliers (portrait, conseils, premier
 pas, outils, séances des zones) sont écrits une fois dans <template data-st-commun> ; stress.js les recopie dans chaque
 modèle de résultat au chargement. Images peintes (style de l'app) : assets/outils/stress/.
-Textes : _tools/outils/stress_<langue>.json (clé « outil »)."""
+Textes : _tools/outils/stress_<langue>.json (clé « outil »).
+12-12 (tour 3) : juste après le bilan, « Une minute pour souffler » (4-6, sans son, lancée par un bouton) et le défi 7 jours
+calme déjà réglé ; parmi les boutons de fin, « Refaire dans deux semaines » (un rendez-vous daté, rappel.js), qui ramène à
+la comparaison avec ce résultat."""
 import math, re
 
-JS = ['commun', 'stress', 'parcours']
+JS = ['commun', 'rappel', 'stress', 'parcours']   # 12-12 (tour 3) : rappel.js pour « Refaire dans deux semaines »
 # Zones (axes) et leurs questions, de la plus parlante à la moins parlante : cet ordre classe les conseils
 AXES = {
     'corps': ['souffle', 'coeur', 'corps', 'detente'],
@@ -211,10 +214,30 @@ _CSS = """
 .st-outils b{display:block;font:600 17.5px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .st-outils em{display:block;margin-top:2px;font:normal 12.5px/1.35 'Avenir Next',sans-serif;color:var(--muted)}
 @media(max-width:760px){.st-outils{grid-template-columns:1fr}}
+/* tour 3 : une minute pour souffler, juste après le bilan (le halo suit le souffle) ; le défi 7 jours calme ; le rappel */
+.st-sf{display:grid;grid-template-columns:112px minmax(0,1fr);gap:6px 16px;align-items:center;margin:2px 0 20px;padding:14px 16px;border-radius:18px;
+ border:1px solid rgba(var(--z),.4);background:radial-gradient(120% 140% at 0 0,rgba(var(--z),.13),rgba(var(--z),.02) 60%)}
+.st-sf-v{position:relative;width:112px;height:112px;display:flex;align-items:center;justify-content:center}
+.st-sf-h{position:absolute;inset:4px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(closest-side,rgba(var(--z),.55),rgba(var(--z),.16) 62%,rgba(var(--z),0));transform:scale(var(--s,.84));transition:transform 1.2s ease-in-out}
+.st .st-sf-v img{position:relative;width:84px;height:84px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.st-sf .ot-r-t{margin:0 0 4px}
+.st-sf-p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+.st-sf-ph{margin:10px 0 7px;min-height:1.25em;font:600 15px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;color:#fff7e8;font-variant-numeric:tabular-nums}
+.st-sf .ot-barre{max-width:260px;margin:0 0 12px}
+.st-sf-defi{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);
+ font-size:14px;line-height:1.45;color:var(--gold);text-decoration:none}
+.st .st-sf-defi img.ot-ic{flex:none;width:30px;height:30px}
+.st-sf-defi:hover span{text-decoration:underline;text-underline-offset:3px}
+.st-rap svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.st-rap-p{max-width:32em;margin:10px auto 0;text-align:center;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.st-rap-p:empty{display:none}
+@media(max-width:560px){.st-sf{grid-template-columns:84px minmax(0,1fr);gap:6px 12px;padding:12px 13px}.st-sf-v{width:84px;height:84px}
+ .st .st-sf-v img{width:64px;height:64px}}
 @media(max-width:560px){.st .ot-pc-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.st .ot-pc-opts label{min-height:116px}
  .st .ot-cl li{grid-template-columns:30px minmax(0,1fr) 64px 42px;gap:8px}.st .ot-cl li::before{width:30px;height:30px}
  .st-por img{width:54px;height:54px}.st-pas img{width:52px;height:52px}}
-@media(prefers-reduced-motion:reduce){.st-halo,.st-orb img{animation:none}.st-g-vif,.st-pt{transition:none}
+@media(prefers-reduced-motion:reduce){.st-halo,.st-orb img{animation:none}.st-g-vif,.st-pt,.st-sf-h{transition:none}
  .st .ot-pc-opts label::after{transition:none}.st .ot-pc-opts input:checked+label::after,.st .ot-pc-q.st-zone .ot-pc-aide{animation:none}}
 """
 
@@ -299,10 +322,32 @@ def seance_li(c, mid, cond=None):
     return h.replace('<li>', f'<li{si(c, cond)}>', 1) if cond else h
 
 
+# 12-12 (tour 3) : petite cloche dorée des boutons de rappel (la même que la sphère et le minuteur)
+CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="st-cloche-or" cx="34%" cy="30%" r="78%">'
+          '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#e3b96a"/><stop offset="1" stop-color="#7d551c"/></radialGradient></defs>'
+          '<circle cx="12" cy="2.9" r="1.2" fill="#e3b96a"/><path d="M12 3.6c-3.3 0-5.6 2.5-5.6 5.9v3.4c0 1.2-.5 2.3-1.4 3.1l-.6.5'
+          'c-.4.4-.1 1.1.4 1.1h14.4c.5 0 .8-.7.4-1.1l-.6-.5c-.9-.8-1.4-1.9-1.4-3.1V9.5c0-3.4-2.3-5.9-5.6-5.9z" fill="url(#st-cloche-or)"/>'
+          '<path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#a7783a"/>'
+          '<ellipse cx="9.5" cy="8.6" rx="1.3" ry="2.7" fill="#fff" opacity=".38" transform="rotate(18 9.5 8.6)"/></svg>')
+
+
+def souffle_html(c):
+    """Tour 3 : une minute pour souffler, juste après le bilan (4-6, sans son, lancée par le bouton ; stress.js), puis le
+    défi 7 jours calme déjà réglé (page des défis, #calme-7-5 : thème, durée, minutes)."""
+    o, E = c.o, c.E
+    d = c.chemin('defis')
+    defi = (f'<a class="st-sf-defi" href="{d}#calme-7-5">{c.icone("defis", taille=30, lang=c.lang)}<span>{E(o["defi_l"])}</span></a>'
+            if d else '')
+    return (f'<div data-st="souffle"><div class="st-sf"><div class="st-sf-v" aria-hidden="true"><span class="st-sf-h"></span>{img(c, "galets", 84)}</div>'
+            f'<div><p class="ot-r-t">{E(o["souffle_t"])}</p><p class="st-sf-p">{E(o["souffle_p"])}</p>'
+            '<p class="st-sf-ph" aria-live="polite">1:00</p><div class="ot-barre" aria-hidden="true"><i></i></div>'
+            f'<button type="button" class="ot-btn2 st-sf-go" aria-pressed="false">{E(o["souffle_b"])}</button></div>{defi}</div></div>')
+
+
 def commun_html(c):
     """Blocs identiques pour les quatre paliers, écrits une fois : stress.js les recopie dans chaque modèle (data-st)."""
     sa = ''.join(seance_li(c, m, f'rang:{a}=1 & axe:{a}>={SEUIL}') for a in ORDRE_AXES for m in SEANCES_AXE[a])
-    return ('<template data-st-commun>' + portrait_html(c)
+    return ('<template data-st-commun>' + souffle_html(c) + portrait_html(c)
             + f'<ul data-st="conseils-a">{conseils_lis(c, 1)}</ul><ul data-st="conseils-b">{conseils_lis(c, 2)}</ul>'
             + premier_html(c) + outils_html(c) + f'<ul data-st="seances">{sa}</ul></template>')
 
@@ -330,7 +375,7 @@ def resultat(c, k):
     # séances du palier en complément : jamais une séance déjà proposée pour la zone dominante
     sp = ''.join(seance_li(c, m, ''.join(f'!rang:{a}=1 | !axe:{a}>={SEUIL}' for a in ORDRE_AXES if m in SEANCES_AXE[a]) or None)
                  for m in SEANCES[k])
-    extra = (jauge + f'<p class="ot-r-p">{c.R(P["texte"])}</p><div data-st="portrait"></div>'
+    extra = (jauge + f'<p class="ot-r-p">{c.R(P["texte"])}</p><div data-st="souffle"></div><div data-st="portrait"></div>'
              f'<p class="ot-r-t">{E(o["conseils_t"])}</p>'
              f'<ul class="ot-r-l st-cs" data-st="conseils-a" data-garde="2"><li data-si="score>=0">{c.R(cs[0])}</li><li data-si="score>=0">{c.R(cs[1])}</li></ul>'
              f'<ul class="ot-r-l st-cs" data-st="conseils-b" data-garde="1"><li data-si="score>=0">{c.R(cs[2])}</li></ul>'
@@ -352,7 +397,10 @@ def widget(c):
     o = c.o
     html = c.parcours(o['intro_t'], o['intro_p'], o['commencer'], {k: resultat(c, k) for _, _, k in PALIERS}, o['meta'])
     html = html.replace('data-ecran="intro">', 'data-ecran="intro">' + deco_html(c), 1)
-    return '<div class="st">' + html + commun_html(c) + '</div>'
+    # tour 3 : « Refaire dans deux semaines », que stress.js ajoute aux boutons de fin du résultat (un rendez-vous daté)
+    rap = (f'<template data-st-rap><button type="button" class="ot-btn2 st-rap">{CLOCHE}{c.E(o["rap_b"])}</button>'
+           '<p class="st-rap-p" aria-live="polite"></p></template>')
+    return '<div class="st">' + html + commun_html(c) + rap + '</div>'
 
 
 
@@ -380,7 +428,9 @@ def donnees(c):
                          'icones': descriptions_icones(c, qs),
                          'paliers': [{'max': hi, 'cle': k, 'nom': o['paliers'][k]['nom']} for _, hi, k in PALIERS]},
             'stress': {'zones': [[lo, hi] for lo, hi, _ in PALIERS], 'max': MAXI},
-            't': {**{k: o[k] for k in ('avant', 'auj', 'hier', 'jours', 'baisse', 'hausse', 'egal', 'pt', 'pts', 'voir_resultat', 'revoir')},
+            't': {**{k: o[k] for k in ('avant', 'auj', 'hier', 'jours', 'baisse', 'hausse', 'egal', 'pt', 'pts', 'voir_resultat', 'revoir',
+                                       'souffle_b', 'souffle_stop', 'inspire', 'expire', 'souffle_fin', 'souffle_encore',
+                                       'rap_titre', 'rap_desc', 'rap_fichier', 'rap_ok')},
                   **libelles_savais(o)}}
 
 

@@ -5,7 +5,10 @@
    animations ». Le résultat : la première phrase du « pourquoi » reprend tes réponses, le classement prend l'icône et la
    couleur de chaque famille, et cinq séances sont choisies parmi celles de la famille selon ton temps, ton expérience et
    tes réponses (étiquettes communes ; pas de séance qui réveille pour qui cherche le sommeil) ; une ligne dit pour quoi
-   elles ont été choisies. Sur téléphone, la boussole se glisse dans l'écran affiché. Rien n'est envoyé ailleurs. */
+   elles ont été choisies. Sur téléphone, la boussole se glisse dans l'écran affiché. Rien n'est envoyé ailleurs.
+   12-12 (tour 3) : « Ton plan 7 jours » prend l'adresse du programme réglée sur tes réponses (#pg-intention-minutes-
+   expérience-moment-heure) et sa ligne (« Moins de stress · 10 min · le soir ») ; au retour sur la page, l'aiguille se
+   pose sur la famille de ton dernier résultat (gardé par parcours.js) au lieu de chercher. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -48,7 +51,7 @@
   }
   // reprend l'angle de l'aiguille qui tournait sur l'accueil, pour partir de là sans saut
   function fige() {
-    if (!ai || !ai2) return;
+    if (!ai || !ai2 || te.hasAttribute('data-te-dernier')) return;   // posée sur la famille d'avant : elle part de là
     angle = lu(ai2);
     ai.style.transform = 'rotate(' + angle.toFixed(1) + 'deg)';
   }
@@ -187,7 +190,25 @@
         sl.textContent = M.t('te_sl', { temps: D.temps_f[tc], moment: D.moment_f[mc], niveau: D.niveau_f[nc] });
         sl.hidden = false;
       }
+      // tour 3 : « Ton plan 7 jours » réglé sur tes réponses (intention, temps, expérience, moment et son heure)
+      var pl = D.plan || {}, pa = el.querySelector('[data-te-plan]');
+      if (pa && pl.o && b >= 0 && tc >= 0 && nc >= 0 && mc >= 0) {
+        var po = pl.o[b], pm = (D.temps || [])[tc], pn = (D.niveaux || [])[nc], pmo = (pl.mo || [])[mc], ph = (pl.h || {})[pmo];
+        if (po && pm && pn != null && pmo && ph) {
+          pa.setAttribute('href', pa.getAttribute('href').split('#')[0] + '#pg-' + [po, pm, pn, pmo, ph].join('-'));
+          var pe = pa.querySelector('em');
+          if (pe) pe.textContent = M.t('te_plan_l', { obj: (pl.noms || {})[po] || '', min: pm, moment: (pl.moments || {})[pmo] || '' });
+        }
+      }
     }
   };
+  // tour 3 : résultat gardé. Au retour, l'aiguille se pose sur la famille de la dernière fois et frémit, son médaillon
+  // brille, la légende le dit ; « Commencer » repart de là
+  var dern = M.lit((M.D.cle || 'test') + '_dernier', null), dk = dern && F.indexOf(dern.cle) >= 0 ? dern.cle : null;
+  if (dk && ai && nom(dk)) {
+    te.setAttribute('data-te-dernier', '');
+    angle = cap(dk); ai.style.transform = 'rotate(' + angle.toFixed(1) + 'deg)';
+    allume(dk); legende(M.t('te_kd'), nom(dk));
+  }
   place();
 })();

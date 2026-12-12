@@ -375,7 +375,21 @@
       "q-tambour-taiko": "Tambour taiko japonais sur son support",
       "q-theiere": "Théière turquoise fleurie et sa tasse de thé",
       "q-vague-rocher": "Vague qui se brise sur un rocher"
-    }
+    },
+    "souffle_t": "Une minute pour souffler",
+    "souffle_p": "Inspire 4 secondes, expire 6. Une expiration plus longue invite le corps à ralentir.",
+    "souffle_b": "Respirer une minute ici",
+    "souffle_stop": "Arrêter",
+    "inspire": "Inspire",
+    "expire": "Expire",
+    "souffle_fin": "C’est fait. Une minute rien que pour toi.",
+    "souffle_encore": "Encore une minute",
+    "defi_l": "Pour continuer : le défi 7 jours calme, cinq minutes par jour.",
+    "rap_b": "Refaire dans deux semaines",
+    "rap_titre": "Ton test de stress, deux semaines après",
+    "rap_desc": "Refais le test pour le comparer avec ton dernier résultat.",
+    "rap_fichier": "rappel-test-de-stress",
+    "rap_ok": "Rappel le {date} à {h}. Ouvre le fichier pour l’ajouter à ton agenda."
   },
   "sections": [
     {

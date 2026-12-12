@@ -139,11 +139,25 @@
 
   // ───────────── message, copie, partage ─────────────
   var bulleEl = null, bulleT = null;
+  // 12-12 : une page sans style .ot-bulle (l'exercice de respiration guidé) montrait la bulle en texte brut, en bas de la
+  // page, sans jamais l'effacer ; l'app y affiche pourtant ses messages par MDO.bulle. Si rien ne place la bulle, ce style
+  // par défaut est posé une fois : les deux règles des pages d'outils (_tools/outils.py), à l'identique.
+  var BULLE_CSS = '.ot-bulle{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,16px);opacity:0;pointer-events:none;'
+    + 'max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;border:1px solid rgba(212,175,106,.5);background:#1d1b33;'
+    + 'color:#fff7e8;font:500 14.5px/1.4 \'Avenir Next\',\'Segoe UI\',system-ui,sans-serif;box-shadow:0 20px 40px -18px #000;'
+    + 'transition:opacity .25s,transform .25s}.ot-bulle.on{opacity:1;transform:translate(-50%,0)}';
   function bulle(txt) {
     if (!bulleEl) {
       bulleEl = document.createElement('div'); bulleEl.className = 'ot-bulle';
       bulleEl.setAttribute('role', 'status'); bulleEl.setAttribute('aria-live', 'polite');
       document.body.appendChild(bulleEl);
+      try {
+        if (getComputedStyle(bulleEl).position !== 'fixed') {
+          var st = document.createElement('style'); st.id = 'ot-bulle-css'; st.textContent = BULLE_CSS;
+          (document.head || document.documentElement).appendChild(st);
+        }
+        void bulleEl.offsetWidth;   // style lu avant « on » : la bulle arrive en fondu dès la première fois
+      } catch (e) {}
     }
     bulleEl.textContent = txt; bulleEl.classList.add('on');
     clearTimeout(bulleT); bulleT = setTimeout(function () { bulleEl.classList.remove('on'); }, 2600);
@@ -206,7 +220,9 @@
   // L'app MeditaDream pose window.__mdApp : avant la page sur iOS, parfois après les scripts sur Android (evaluateJavascript).
   // Il est donc relu ici, à DOMContentLoaded, à load et 1 s après load (appVoit). Le texte affiché n'y parle plus du navigateur :
   // « dans ce navigateur » → « dans l’app », "in this browser" → "in the app", « en este navegador » → « en la app »,
-  // avec leurs variantes (ton / your / tu, par / by / por). Textes de la page, modèles <template>, libellés MDO.t,
+  // avec leurs variantes (ton / your / tu, par / by / por). Ni fichier ni agenda non plus (12-12) : « Ouvre le fichier pour
+  // l’ajouter à ton agenda. » s'efface, « Télécharger les rappels » devient « Programmer les rappels », « Télécharger ma
+  // carte » « Enregistrer ma carte » (l'app pose les rappels et range les images). Textes de la page, modèles <template>, libellés MDO.t,
   // puis tout ce que les outils ajoutent ensuite (MutationObserver). Scripts, styles et champs de saisie : jamais.
   // Sur le site (pas de window.__mdApp), rien ne change.
   var APP = false, RA = [], appParti = false;
@@ -214,14 +230,40 @@
     fr: [[/\bdans le navigateur de ton téléphone ou de ton ordinateur\b/g, 'dans l’app'],   // exercice de respiration guidé
       [/\b([Dd])ans (?:ce|ton) navigateur\b/g, '$1ans l’app'], [/\bsur (?:ce|ton) navigateur\b/g, 'dans l’app'],
       [/\bpar ton navigateur\b/g, 'par l’app'], [/\bdans le navigateur de\b/g, 'dans l’app de'],
-      [/\bCe navigateur\b/g, 'L’app'], [/\bce navigateur\b/g, 'l’app']],
+      [/\bCe navigateur\b/g, 'L’app'], [/\bce navigateur\b/g, 'l’app'],
+      // 12-12 : dans l'app, ni fichier ni agenda. L'app pose elle-même les rappels du fichier .ics et range les images :
+      // les phrases qui disent d'ouvrir le fichier s'effacent, les boutons « Télécharger » et « agenda » changent de nom
+      [/\s*Ouvre le fichier pour (?:l’|l'|les )ajouter à ton agenda\./g, ''],
+      [/\s*:\s*ouvre le fichier pour les ajouter à ton agenda\./g, '.'],   // « Rappels prêts. » (défis)
+      [/Choisis l’heure, puis ouvre le fichier téléchargé\.\s+Ton agenda ajoute un rappel pour/g, 'Choisis l’heure. L’app t’envoie un rappel pour'],
+      [/\bTélécharger les rappels\b/g, 'Programmer les rappels'], [/\bAjouter à mon agenda\b/g, 'Programmer les rappels'],
+      [/\bUn rappel par jour dans ton agenda\b/g, 'Un rappel par jour sur ton téléphone'],
+      [/\bSept rendez[-‑]vous dans ton agenda, avec un rappel doux à l’heure choisie\./g, 'Sept rappels doux sur ton téléphone, à l’heure choisie.'],
+      [/\bTélécharger ma carte\b/g, 'Enregistrer ma carte'], [/\bCarte téléchargée\b/g, 'Carte prête'],
+      [/\s*:\s*regarde dans tes téléchargements\./g, '.']],   // « Image créée. » (mandala)
     en: [[/\bin the browser on your phone or (?:on )?your computer\b/g, 'in the app'],
       [/\b([Ii])n (?:this|your) browser\b/g, '$1n the app'], [/\bon (?:this|your) browser\b/g, 'in the app'],
       [/\bby your browser\b/g, 'by the app'], [/\bin each person’s own browser\b/g, 'in each person’s own app'],
-      [/\bThis browser\b/g, 'The app'], [/\bthis browser\b/g, 'the app']],
+      [/\bThis browser\b/g, 'The app'], [/\bthis browser\b/g, 'the app'],
+      [/\s*Open the file to add (?:it|them) to your calendar\./g, ''],
+      [/:\s*open the file to add them to your calendar\./g, '.'],
+      [/Pick a time, then open the downloaded file\.\s+Your calendar adds a reminder for/g, 'Pick a time. The app sends you a reminder for'],
+      [/\bDownload (the )?reminders\b/g, 'Schedule $1reminders'], [/\bAdd to my calendar\b/g, 'Schedule reminders'],
+      [/\bA daily reminder in your calendar\b/g, 'A daily reminder on your phone'],
+      [/\bSeven events in your calendar, each with a gentle reminder at your chosen time\./g, 'Seven gentle reminders on your phone, at your chosen time.'],
+      [/\bDownload my card\b/g, 'Save my card'], [/\bCard downloaded\b/g, 'Card ready'],
+      [/:\s*check your downloads\./g, '.']],
     es: [[/\ben el navegador de (?:tu teléfono o de cualquier otro dispositivo|cualquier dispositivo)\b/g, 'en la app'],
       [/\b([Ee])n (?:este|tu) navegador\b/g, '$1n la app'], [/\bpor tu navegador\b/g, 'por la app'],
-      [/\ben el navegador de\b/g, 'en la app de'], [/\bEste navegador\b/g, 'La app'], [/\beste navegador\b/g, 'la app']]
+      [/\ben el navegador de\b/g, 'en la app de'], [/\bEste navegador\b/g, 'La app'], [/\beste navegador\b/g, 'la app'],
+      [/\s*Abre el archivo para añadir(?:lo|los) a tu calendario\./g, ''],
+      [/:\s*abre el archivo para añadirlos a tu calendario\./g, '.'],
+      [/Elige la hora y abre el archivo descargado\.\s+Tu calendario añade un recordatorio para/g, 'Elige la hora. La app te envía un recordatorio para'],
+      [/\bDescargar los recordatorios\b/g, 'Programar recordatorios'], [/\bAñadir a mi calendario\b/g, 'Programar recordatorios'],
+      [/\bUn recordatorio al día en tu calendario\b/g, 'Un recordatorio al día en tu móvil'],
+      [/\bSiete citas en tu calendario, con un recordatorio suave a la hora elegida\./g, 'Siete recordatorios suaves en tu móvil, a la hora elegida.'],
+      [/\bDescargar mi tarjeta\b/g, 'Guardar mi tarjeta'], [/\bTarjeta descargada\b/g, 'Tarjeta lista'],
+      [/:\s*mira en tus descargas\./g, '.']]
   };
   function appVoit() {   // vrai dans l'app ; la première fois, le texte de la page change aussitôt
     if (!APP && window.__mdApp) {
@@ -231,7 +273,7 @@
     return APP;
   }
   function appTexte(s) {
-    if (!APP || !s || !/navigateur|browser|navegador/i.test(s)) return s;
+    if (!APP || !s || !/navigateur|browser|navegador|fichier|file|archivo|agenda|calendar|charg|download|descarg/i.test(s)) return s;
     for (var i = 0; i < RA.length; i++) s = s.replace(RA[i][0], RA[i][1]);
     return s;
   }

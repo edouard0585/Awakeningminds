@@ -9,8 +9,11 @@ et trois outils du site choisis selon tes réponses.
 Moteur : assets/outils/parcours.js (mode « profil », pourcent « accord ») ; boussole, première phrase du pourquoi, ligne et
 choix des séances : assets/outils/test.js (window.MDO_PC). Textes : _tools/outils/test_<langue>.json (clé « outil »).
 Images : assets/outils/test/ (cadran de laiton rendu à part, icônes peintes de l'app recadrées pour les médaillons).
-Ce module installe aussi le contournement du nom « types » (voir _charge_types)."""
-import os, sys, math, re, importlib.util
+Ce module installe aussi le contournement du nom « types » (voir _charge_types).
+12-12 (tour 3) : en haut du résultat, « Tout de suite » : essayer l'outil du site le plus proche de ta famille (ESSAI) et
+ton plan de 7 jours déjà réglé sur tes réponses (programme, adresse #pg-…) ; au retour sur la page, l'aiguille se pose
+sur la famille de la dernière fois."""
+import os, sys, math, re, json, importlib.util
 
 JS = ['commun', 'test', 'parcours']
 
@@ -215,9 +218,21 @@ OUTILS_SI = [
     ('mandala', 'o:imagination=0'),
     ('types', 'o:curiosite=0'),
 ]
-OUTILS_F = {'souffle': ['respiration', 'sphere', 'stress'], 'corps': ['bodyscan', 'jacobson', 'sons'],
-            'images': ['mandala', 'sons', 'symboles'], 'voyage': ['types', 'symboles', 'quizchakras'],
-            'coeur': ['humeur', 'sphere', 'types'], 'attention': ['minuteur', 'programme', 'chrono']}
+# 12-12 (tour 3) : l'outil de « Essayer maintenant » et le programme (« Ton plan 7 jours ») ne reviennent pas dans cette
+# liste ; chaque famille garde trois outils à elle.
+OUTILS_F = {'souffle': ['respiration', 'stress', 'humeur'], 'corps': ['jacobson', 'sons', 'sommeil'],
+            'images': ['mandala', 'symboles', 'bodyscan'], 'voyage': ['types', 'symboles', 'quizchakras'],
+            'coeur': ['sphere', 'types', 'stress'], 'attention': ['chrono', 'respiration', 'defi21']}
+# « Essayer maintenant » : l'outil du site le plus proche de chaque famille, réglé par l'adresse quand il le permet (sphère
+# 4-6, sons de l'aube, minuteur de 5 minutes). Dans l'app, seule une ancre [\w-]{1,40} passe (src/lib/outilsSite.ts) :
+# le mélange des sons y est perdu, les sons s'ouvrent quand même.
+ESSAI = {'souffle': ('sphere', '#46'), 'corps': ('bodyscan', ''), 'images': ('sons', '#oiseaux=55,riviere=35'),
+         'voyage': ('mandala', ''), 'coeur': ('humeur', ''), 'attention': ('minuteur', '#5')}
+# « Ton plan 7 jours » : réponses du test → choix du programme (assets/outils/programme.js, adresse #pg-o-m-n-mo-hhmm ;
+# « #pg- » plutôt que « #pg= » : l'app ne laisse passer que [\w-]). Temps et expérience : TEMPS et NIVEAUX ci-dessous.
+PLAN_O = ['stress', 'sommeil', 'concentration', 'emotions', 'explorer', 'explorer']   # but (« Me calmer vite » : stress, comme TAGS)
+PLAN_MO = ['matin', 'midi', 'soir', 'coucher', 'midi']                                 # moment (« Dès que la tension monte » : le midi)
+PLAN_H = {'matin': '0730', 'midi': '1230', 'soir': '1900', 'coucher': '2230'}         # les heures de programme.py (MOMENTS)
 DOSSIER = {'fr': 'outils', 'en': 'tools', 'es': 'herramientas'}
 PLAN = {'minuteur': ('minuteur-en-ligne', 'meditation-timer-online', 'temporizador-online'),
         'chrono': ('chronometre-en-ligne', 'online-stopwatch', 'cronometro-online'),
@@ -332,6 +347,12 @@ CSS = """
 .te-oi img.ot-ic{width:38px;height:38px}
 .te-outils b{display:block;font:600 17.5px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .te-outils em{display:block;margin-top:2px;font:normal 12.5px/1.35 'Avenir Next',sans-serif;color:var(--muted)}
+/* tour 3 : « Tout de suite » (deux cartes) ; au retour, l'aiguille frémit sur la famille de la dernière fois */
+.te-suite{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:6px}
+.te-suite em{font-size:13px}
+.te[data-etat=intro][data-te-dernier] .te-ai2{animation:te-vibre 2.8s ease-in-out infinite}
+.te[data-etat=intro][data-te-dernier] .te-md::before{animation:none}
+.te[data-etat=intro][data-te-dernier] .te-md.on::before{animation:te-pouls 2.6s ease-in-out infinite}
 @media(min-width:861px){
  .te{display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);gap:clamp(26px,4vw,48px);align-items:start}
  .te-bo{position:sticky;top:92px;width:100%;padding:8px 0}
@@ -354,6 +375,7 @@ CSS = """
 }
 @media(prefers-reduced-motion:reduce){
  .te-b::before,.te-sc path,.te-eclat,.te[data-etat] .te-ai2,.te[data-etat] .te-md::before{animation:none}
+ .te[data-etat=intro][data-te-dernier] .te-ai2,.te[data-etat=intro][data-te-dernier] .te-md.on::before{animation:none}
  .te-md,.te-b{transition:none}
 }
 """
@@ -517,16 +539,31 @@ def outils_html(c, k):
         return (f'<li' + (f' data-si="{c.E(si)}"' if si else '') + f'><a href="{h}" style="--o:{acc(t)}"><span class="te-oi">'
                 f'{c.icone(t, taille=38, lang=c.lang)}</span><span><b>{c.E(nom)}</b><em>{c.E(ligne)}</em></span></a></li>')
     si = dict(OUTILS_SI)
-    out = ''.join(li(t, s) for t, s in OUTILS_SI)
+    out = ''.join(li(t, s) for t, s in OUTILS_SI if t not in (ESSAI[k][0], 'programme'))
     out += ''.join(li(t, non(si[t]) if t in si else None) for t in OUTILS_F[k])
     return f'<p class="ot-r-t">{c.E(c.o["outils_t"])}</p><ul class="te-outils" data-garde="3">{out}</ul>' if out else ''
+
+
+def suite_html(c, k):
+    """Tour 3 : « Tout de suite » : essayer l'outil du site le plus proche de la famille, ou ouvrir ton plan de 7 jours
+    (test.js règle son adresse et sa ligne sur tes réponses)."""
+    o, E = c.o, c.E
+    t, ancre = ESSAI[k]
+
+    def li(cle, h, b, em, attr):
+        return (f'<li><a href="{h}" style="--o:{acc(cle)}" {attr}><span class="te-oi">{c.icone(cle, taille=38, lang=c.lang)}</span>'
+                f'<span><b>{E(b)}</b><em>{E(em)}</em></span></a></li>')
+    out = ''
+    if lien_outil(c, t): out += li(t, lien_outil(c, t) + ancre, o['essai'], o['essais'][k], f'data-te-essai="{t}"')
+    if lien_outil(c, 'programme'): out += li('programme', lien_outil(c, 'programme'), o['plan'], o['plan_l0'], 'data-te-plan')
+    return f'<p class="ot-r-t">{E(o["suite_t"])}</p><ul class="te-outils te-suite">{out}</ul>' if out else ''
 
 
 def resultat(c, k):
     o, E = c.o, c.E
     f = o['familles'][k]
     lanterne = _img(c, LANTERNE, 56, o['images']['soir'], o['soir_t'], sizes='54px')
-    extra = (conseils_html(c, k)
+    extra = (suite_html(c, k) + conseils_html(c, k)
              + f'<p class="ot-r-t">{E(o["cl_t"])}</p><div data-classement></div>'
              f'<p class="ot-r-t">{E(o["seances_t"])}</p><p class="te-sl" data-te-sl hidden></p>{seances_html(c, SEANCES[k])}'
              f'<div class="te-soir">{lanterne}<div><b>{E(o["soir_t"])}</b><p>{c.R(f["soir"])}</p></div></div>'
@@ -576,13 +613,18 @@ def donnees(c):
             if q.get(cle): x[cle] = q[cle]
         qs.append(x)
     cap = o['cap']
+    pg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outils', f'programme_{c.lang}.json'),
+                        encoding='utf-8'))['outil']
+    plan = {'o': PLAN_O, 'mo': PLAN_MO, 'h': PLAN_H, 'noms': {x: pg['objectifs'][x]['nom'] for x in sorted(set(PLAN_O))},
+            'moments': {x: pg['moments'][x][:1].lower() + pg['moments'][x][1:] for x in PLAN_H}}
     return {'parcours': {'mode': 'profil', 'pourcent': 'accord', 'n_classement': 3, 'questions': qs, 'partage': o['partage'],
                          'icones': descriptions_icones(c, qs),
                          'profils': {k: {'nom': o['familles'][k]['nom']} for k in FAMILLES}},
             'te': {'familles': FAMILLES, 'couleurs': COUL, 'temps': TEMPS, 'niveaux': NIVEAUX, 'but': o['but_frag'], 'aide': o['aide_frag'],
-                   'temps_f': o['temps_frag'], 'moment_f': o['moment_frag'], 'niveau_f': o['niveau_frag']},
+                   'temps_f': o['temps_frag'], 'moment_f': o['moment_frag'], 'niveau_f': o['niveau_frag'], 'plan': plan},
             't': {'voir_resultat': o['voir_resultat'], 'revoir': o['revoir'], 'te_pq': o['pq'], 'te_sl': o['seances_l'], 'te_k0': cap[0],
-                  'te_n0': cap[1], 'te_k1': cap[2], 'te_n1': cap[3], 'te_kq': cap[4], 'te_kr': cap[5], **libelles_savais(o)}}
+                  'te_n0': cap[1], 'te_k1': cap[2], 'te_n1': cap[3], 'te_kq': cap[4], 'te_kr': cap[5], 'te_kd': o['cap_dernier'],
+                  'te_plan_l': o['plan_l'], **libelles_savais(o)}}
 
 
 def libelles_savais(o):

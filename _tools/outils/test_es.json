@@ -271,7 +271,14 @@
     "partage": "Mi meditación ideal: {resultat}. ¿Y la tuya? Haz el test gratis.",
     "cap": ["Seis familias de meditación", "¿Cuál es la tuya?", "Tu brújula despierta", "Responde para orientarla", "Tu brújula se inclina hacia", "Tu brújula apunta a"],
     "voir_resultat": "Ver mi meditación",
-    "revoir": "Volver a verlo"
+    "revoir": "Volver a verlo",
+    "suite_t": "Ahora mismo",
+    "essai": "Probar ahora",
+    "essais": {"souffle": "Respira con la burbuja: 4 tiempos para inhalar, 6 para exhalar.", "corps": "Body scan guiado: una voz suave recorre tu cuerpo, zona por zona.", "images": "Cierra los ojos con sonidos de la naturaleza. Deja que aparezca un paisaje.", "voyage": "El mandala animado en modo Trance: mantén los ojos en el punto de luz.", "coeur": "Acoge lo que sientes hoy. Luego respira un minuto con ello.", "attention": "Cinco minutos de silencio con el temporizador. Un gong te avisa del final."},
+    "plan": "Tu plan de 7 días",
+    "plan_l0": "Una sesión al día, ajustada a tus respuestas.",
+    "plan_l": "{obj} · {min} min · {moment}",
+    "cap_dernier": "La última vez, tu brújula apuntaba a"
   },
   "sections": [
     {"id": "definicion", "h2": "¿Para qué sirve un test de meditación?", "toc": "Definición",

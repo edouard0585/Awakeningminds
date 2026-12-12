@@ -384,7 +384,14 @@
     "pt": "point",
     "pts": "points",
     "voir_resultat": "See my sleep map",
-    "revoir": "See it again"
+    "revoir": "See it again",
+    "routine_t": "Your routine for tonight",
+    "routine": {"calcsommeil": ["Pick your bedtime", "The sleep calculator can remind you every night."], "jacobson": ["Before sleep, release your muscles", "Muscle relaxation, with the dark screen on."], "bodyscan": ["In bed, the body scan", "Lie down and let a gentle voice move through your body."]},
+    "rap_b": "Retake in two weeks",
+    "rap_titre": "Your sleep quiz, two weeks on",
+    "rap_desc": "Retake the quiz to see what has changed in your nights.",
+    "rap_fichier": "sleep-quiz-reminder",
+    "rap_ok": "Reminder on {date} at {h}. Open the file to add it to your calendar."
   },
   "sections": [
     {

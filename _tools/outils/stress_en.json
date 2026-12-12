@@ -371,7 +371,21 @@
       "q-tambour-taiko": "Japanese taiko drum on its stand",
       "q-theiere": "Flowered teal teapot with a cup of tea",
       "q-vague-rocher": "Wave breaking over a rock"
-    }
+    },
+    "souffle_t": "A minute to breathe",
+    "souffle_p": "Breathe in for 4 seconds, out for 6. A longer out-breath invites the body to slow down.",
+    "souffle_b": "Breathe for one minute here",
+    "souffle_stop": "Stop",
+    "inspire": "Breathe in",
+    "expire": "Breathe out",
+    "souffle_fin": "Done. One minute just for you.",
+    "souffle_encore": "One more minute",
+    "defi_l": "To keep going: the 7-day calm challenge, five minutes a day.",
+    "rap_b": "Retake in two weeks",
+    "rap_titre": "Your stress test, two weeks on",
+    "rap_desc": "Retake the test to compare it with your last result.",
+    "rap_fichier": "stress-test-reminder",
+    "rap_ok": "Reminder on {date} at {h}. Open the file to add it to your calendar."
   },
   "sections": [
     {
