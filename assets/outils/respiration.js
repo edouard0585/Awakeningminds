@@ -69,6 +69,7 @@
   try { var m0 = localStorage.getItem(CLE_SON); if (MODES.indexOf(m0) >= 0) mode = m0; } catch (e) {}
   var V = window.MDVoix ? window.MDVoix((document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)) : null;
   var audio = null, sortie = null, prevus = [], prochain = 0;   // contexte audio ; sons programmés ; rang de la prochaine phase à sonner
+  var gesteA = -1e9;                           // 12-12 (B3) : dernier geste qui ouvre le son (son horloge repart alors)
   var VITS = C.vitesses || [], CLE_VIT = 'mdo_resp_vitesse', vitesse = C.vitesse || 'classique';   // très lent, lent (par défaut), classique
   try { var v0 = localStorage.getItem(CLE_VIT); if (VITS.indexOf(v0) >= 0) vitesse = v0; } catch (e) {}
   var verrou = null, verrouDemande = false;
@@ -280,6 +281,8 @@
     var dedans = racine.contains(document.activeElement);
     etat = 'fin'; acquis = totalMs;
     arreter(); liberer();
+    // 12-12 (revue B3) : ce qui n'est pas encore parti ne partira plus. L'accord final reste s'il part à l'heure, son en marche.
+    if (audio && audio.state === 'running') taire(false, 0.35); else toutTaire();
     fondStop(6);                           // l'ambiance s'éteint doucement
     var n = noteJour();
     if (el.suite && T.suite) { el.suite.textContent = n >= 2 ? T.suite.replace('{n}', String(n)) : ''; el.suite.hidden = n < 2; }
@@ -397,6 +400,7 @@
         sortie.gain.value = 0.9;
         sortie.connect(audio.destination);
       } catch (e) { audio = null; return null; }
+      if (M && M.suit) M.suit(audio);      // 12-12 (B3) : commun.js voit quand son horloge s'arrête et repart
     }
     try { if (audio.state !== 'running') audio.resume(); } catch (e) {}
     return audio;
@@ -405,6 +409,7 @@
   function debloquer() {
     var a = reveillerSon();
     if (!a) return null;
+    gesteA = tic();
     try { var b = a.createBuffer(1, 1, 22050), s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(0); } catch (e) {}
     if (voix()) V.prepare(a);
     return a;
@@ -458,6 +463,9 @@
      programmés sur l'horloge audio : chacun part pile au début de sa phase, même si l'affichage prend du retard. */
   function planifier() {
     if (etat !== 'cours' || !sonore() || !audio) return;
+    // 12-12 (revue B3) : horloge audio arrêtée (app en pause, téléphone verrouillé) : rien n'est programmé, sinon tout partirait
+    // d'un coup au retour (recaler s'en charge). Avant son tout premier départ, ou juste après un geste, elle repart : on programme.
+    if (audio.state !== 'running' && audio.currentTime > 0 && tic() - gesteA > 1500) return;
     var e = ecoule(), n = phases.length, total = nCycles * n, avance = document.hidden ? 70000 : 1500, garde = 0;
     while (prochain <= total && garde++ < 800) {
       var debut = prochain < total ? Math.floor(prochain / n) * cycleMs + phases[prochain % n].debut : totalMs;
@@ -473,14 +481,31 @@
   /* Les sons programmés mais pas encore partis sont retirés (pause, arrêt, son changé), comme une consigne qui attend
      encore son fichier. Ceux qui jouent finissent seuls, sauf avec « coupe » (départ, reprise, technique ou son changé) :
      une voix en cours s'éteint alors en 40 ms. */
-  function taire(coupe) {
+  function taire(coupe, marge) {          // marge (12-12) : un son qui part dans moins de « marge » s est gardé
     if (!audio) { prevus = []; return; }
-    var m = audio.currentTime;
+    var m = audio.currentTime, a = marge || 0.01;
     prevus = prevus.filter(function (x) {
-      if (x.t > m + 0.01 || (x.nom && (coupe || !x.src))) { x.stop(); return false; }
+      if (x.t > m + a || (x.nom && (coupe || !x.src))) { x.stop(); return false; }
       return x.fin > m;
     });
   }
+  function toutTaire() { prevus.forEach(function (x) { x.stop(); }); prevus = []; }   // 12-12 (B3) : tout, même ce qui joue
+  /* 12-12 (revue B3) : au retour (app qui reprend la main, onglet rendu, son qui repart), les sons se recalent sur l'horloge
+     réelle. Si l'horloge audio a perdu du temps (x.tard), tout ce qui était programmé partirait en retard : tout est retiré,
+     même la voix en cours. Un son dépassé de plus de 250 ms est abandonné. Un exercice fini ne sonne plus. */
+  function recaler(x) {
+    if (x.tard) toutTaire();
+    if (etat !== 'cours' || !audio || !sonore()) return;
+    if (ecoule() >= totalMs) { afficher(); return; }   // fini pendant l'absence : la fin, sans un son
+    if (!x.marche) return;                             // le son n'a pas encore repris : un nouvel appel suivra
+    if (x.tard || x.cause === 'visible') {
+      if (!x.tard) taire(false);                       // onglet rendu : les sons à venir sont reprogrammés, ceux qui jouent finissent
+      var p = position(ecoule());
+      prochain = p.c * phases.length + p.i + (x.tard ? 0 : 1);   // après une coupure : la phase en cours, si elle vient de commencer
+    }
+    planifier();
+  }
+  if (M && M.surReprise) M.surReprise(recaler, function () { return audio; });
   /* Le choix du son (voix, note douce, silence), gardé pour la prochaine visite. En cours d'exercice, le nouveau son
      prend la phase en cours ; au repos, on l'entend une fois (« Inspire » ou sa note) pour savoir à quoi s'attendre. */
   function changerSon(m) {
@@ -646,10 +671,13 @@
     afficher();
     if (etat !== 'cours') return;
     if (audio && sonore()) {
-      reveillerSon(); taire(false);
-      var p = position(ecoule());
-      prochain = p.c * phases.length + p.i + 1;
-      planifier();
+      reveillerSon();                      // 12-12 : le son repart s'il le peut, et commun.js appelle alors recaler()
+      if (!(M && M.surReprise)) {
+        taire(false);
+        var p = position(ecoule());
+        prochain = p.c * phases.length + p.i + 1;
+        planifier();
+      }
     }
     verrouiller();
     lancer();

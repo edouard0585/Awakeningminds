@@ -92,11 +92,12 @@
   function anime() { if (!raf && !M.reduit) raf = requestAnimationFrame(boucle); }
 
   // ───── cloche (horloge audio) ─────
-  var ouvert = false, prevues = {}, sources = [];
+  var ouvert = false, prevues = {}, sources = [], depart = null;   // depart (12-12) : la cloche du départ
   function urlCloche() { return M.base + 'gongs/' + reg.s + '.mp3'; }
   function eteins(x) {   // 12-12 : fondu de 0,3 s au lieu d'un arrêt net (une cloche coupée en plein son claquait)
     try {
-      var t = x.gain.context.currentTime, g = x.gain.gain;
+      var c = x.gain.context, t = c.currentTime, g = x.gain.gain;
+      if (c.state !== 'running') { x.source.stop(); return; }   // horloge audio arrêtée (app en pause) : rien ne repartira au retour
       g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.3);
       x.source.stop(t + 0.32);
     } catch (e) { try { x.source.stop(); } catch (e2) {} }
@@ -105,18 +106,27 @@
     sources.forEach(function (p) { if (p && p.then) p.then(function (x) { if (x && x.source) { eteins(x); } }); });
     sources = []; prevues = {};
   }
-  function cloches() {
+  function cloches(tol) {   // tol (12-12) : une cloche dépassée de moins de tol s sonne aussitôt (retour d'une pause)
     if (etat !== 'cours' || !reg.c || !ouvert) return;
     var c = M.ac(); if (!c || c.state !== 'running') return;
     var pas = reg.c * 60000, ms = ecoule();
-    for (var k = Math.floor(ms / pas) + 1; k * pas <= ms + 150000; k++) {
+    for (var k = Math.max(1, Math.floor((ms - (tol || 0) * 1000) / pas) + 1); k * pas <= ms + 150000; k++) {
       if (prevues[k]) continue;
       prevues[k] = 1;
-      sources.push(M.son(urlCloche(), { gain: reg.s === 'gong' ? 0.72 : 0.62, quand: c.currentTime + (k * pas - ms) / 1000 }));
+      sources.push(M.son(urlCloche(), { gain: reg.s === 'gong' ? 0.72 : 0.62, quand: c.currentTime + Math.max(0, k * pas - ms) / 1000 }));
     }
     if (sources.length > 30) sources = sources.slice(-12);   // les plus anciennes ont sonné depuis longtemps
   }
   function ouvre() { if (ouvert) return; ouvert = true; M.debloque(); setTimeout(cloches, 60); }
+  // 12-12 (revue B3) : au retour (app qui reprend la main, onglet rendu, son qui repart), si l'horloge audio a perdu du temps,
+  // les cloches programmées partiraient en retard : retirées, comme celles qui jouaient. Les suivantes sont reprogrammées
+  // sur l'horloge réelle. Une cloche dépassée de plus de 0,35 s est abandonnée.
+  if (M.surReprise) M.surReprise(function (x) {
+    if (!x.tard) return;
+    if (depart) { depart.then(function (s) { if (s && s.source) eteins(s); }); depart = null; }
+    annule();
+    if (x.marche) cloches(x.tol); else if (etat === 'cours') M.ac();   // le son repart (s'il le peut) : un nouvel appel suivra
+  });
   ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { document.addEventListener(ev, ouvre, { passive: true }); });
 
   // ───── fond sonore (boucles du site, même origine : MDO.boucle) ─────
@@ -185,7 +195,7 @@
     if (etat === 'repos') {
       cumul = 0; tours = []; rendTours();
       if (!mesure) { mesure = true; M.mesure('debut', { cloche: reg.c }); }
-      if (reg.d) M.son(urlCloche(), { gain: reg.s === 'gong' ? 0.72 : 0.62 });   // la cloche du départ
+      if (reg.d) depart = M.son(urlCloche(), { gain: reg.s === 'gong' ? 0.72 : 0.62 });   // la cloche du départ
     }
     dire(M.t(etat === 'repos' ? 'dire_debut' : 'reprendre'));
     etat = 'cours'; debut = Date.now();

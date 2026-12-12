@@ -104,7 +104,7 @@
   function pluriel(n) { return M.lang === 'fr' ? n > 1 : n !== 1; }
 
   // ───────────── son : consignes et note douce, sur l'horloge audio ─────────────
-  var prevus = [], prochain = -1, bolPrevu = false, apercu = null;
+  var prevus = [], prochain = -1, bolPrevu = false, apercu = null, gesteA = -1e9;
   var V = window.MDVoix ? window.MDVoix(M.lang) : null;   // les consignes, communes avec l'exercice de respiration
   // 12-12 : yeux fermés (écran noir pendant la séance, une note à chaque temps)
   var sombre = window.MDO_SOMBRE && el.yeux ? window.MDO_SOMBRE({ cle: 'sphere_yeux', bouton: el.yeux, actif: function () { return etat === 'cours'; }, delai: 4 })
@@ -142,7 +142,8 @@
   }
   function eteins(x) {   // 12-12 : fondu de 0,3 s au lieu d'un arrêt net (une cloche coupée en plein son claquait)
     try {
-      var t = x.gain.context.currentTime, g = x.gain.gain;
+      var c = x.gain.context, t = c.currentTime, g = x.gain.gain;
+      if (c.state !== 'running') { x.source.stop(); return; }   // horloge audio arrêtée (app en pause) : rien ne repartira au retour
       g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.3);
       x.source.stop(t + 0.32);
     } catch (e) { try { x.source.stop(); } catch (e2) {} }
@@ -158,6 +159,36 @@
     });
     prevus = garde;
   }
+  // 12-12 (revue B3) : séance finie, ce qui n'est pas encore parti ne partira plus. Seul reste ce qui part à l'heure (le bol
+  // final), et seulement si l'horloge audio tourne.
+  function finSons() {
+    if (!prevus.length) return;
+    var c = M.ac(), ok = c && c.state === 'running', m = c ? c.currentTime : 0, garde = [];
+    prevus.forEach(function (x) {
+      if (ok && x.t <= m + 0.35 && !(x.h && !x.h.src)) { garde.push(x); return; }
+      if (x.h) x.h.stop();
+      if (x.p) x.p.then(function (s) { if (s && s.source) { eteins(s); } });
+      if (x.n) x.n.stop();
+    });
+    prevus = garde;
+  }
+  // 12-12 (revue B3) : au retour (app qui reprend la main, onglet rendu, son qui repart), les consignes se recalent sur
+  // l'horloge réelle. Si l'horloge audio a perdu du temps (x.tard), tout ce qui était programmé partirait en retard : tout
+  // est retiré, même ce qui jouait. Une consigne dépassée de plus de 0,25 s est abandonnée. Une séance finie ne sonne plus.
+  function recale(x) {
+    if (x.tard) annule(true);
+    if (etat !== 'cours' || !sonore()) return;
+    var now = performance.now(), e = ecoule(now);
+    if (e >= total) { tic(now); return; }        // finie pendant l'absence : la fin, sans un son
+    if (!x.marche) return;                       // le son n'a pas encore repris : un nouvel appel suivra
+    if (x.tard || x.cause === 'visible') {
+      if (!x.tard) annule(false);                // onglet rendu : les sons à venir sont reprogrammés, celui qui joue finit
+      prochain = position(e).k + (x.tard ? 0 : 1);   // après une coupure : la consigne en cours, si elle vient de partir
+      bolPrevu = prevus.some(function (y) { return !!y.p; });
+    }
+    programme(now);
+  }
+  if (M.surReprise) M.surReprise(recale);
   function tais() { if (apercu) { apercu.stop(); apercu = null; } }   // l'essai du guide sonore (au repos)
   // 12-12 : ambiance sous la voix (boucles CC0 du site), sur l'horloge de commun.js (MDO.boucle : fondu enchaîné sans coupure)
   var amb = null, essaiA = null, essaiT = 0;
@@ -184,6 +215,9 @@
     var ot = null; try { ot = c.getOutputTimestamp ? c.getOutputTimestamp() : null; } catch (er) { ot = null; }
     // le son de l'appareil démarre encore (40 ms environ) : son horloge n'est pas encore calée sur celle de la page
     if (!c.currentTime || (c.currentTime < 0.3 && ot && !(ot.contextTime > 0 && ot.performanceTime > 0))) return;
+    // 12-12 (revue B3) : horloge audio arrêtée (app en pause, téléphone verrouillé) : rien n'est programmé, sinon tout partirait
+    // d'un coup au retour. Le retour recale les consignes (recale). Juste après un geste, elle repart : on programme.
+    if (c.state !== 'running' && now - gesteA > 1500) return;
     var e = ecoule(now), avance = document.hidden ? 70 : 2.2, n = 0;
     var heure = function (x) {   // heure audio où un son s'entend à l'instant x de la séance (latence de sortie comptée)
       return V ? V.heure(c, now + (x - e) * 1000) : c.currentTime + Math.max(0, x - e);
@@ -310,7 +344,7 @@
   }
   var kFin = 1;
   function bruitPop(dans) {       // un petit « pop » (seulement si un guide sonore est choisi)
-    var c = M.ac(); if (!c || !sonore()) return;
+    var c = M.ac(); if (!c || !sonore() || c.state !== 'running') return;   // 12-12 (B3) : jamais au retour d'une pause
     try {
       var q0 = c.currentTime + dans, o = c.createOscillator(), a = c.createGain();
       o.type = 'sine'; o.frequency.setValueAtTime(540, q0); o.frequency.exponentialRampToValueAtTime(70, q0 + 0.09);
@@ -380,7 +414,7 @@
     lance();
   }
   function demarre() {
-    M.debloque(); tais(); ambiance('part');
+    M.debloque(); tais(); ambiance('part'); gesteA = performance.now();
     if (reg.guide === 'voix' && V) V.prepare(M.ac());
     if (sonore()) M.prepare([M.base + 'gongs/bol.mp3']);
     construit();
@@ -401,7 +435,7 @@
   }
   function pause() { pauseA = performance.now(); annule(false); bolPrevu = false; ambiance('pause'); mode('pause'); dire(M.t('dire_pause')); }
   function reprend() {
-    M.debloque(); ambiance('reprend');
+    M.debloque(); ambiance('reprend'); gesteA = performance.now();
     var now = performance.now(); t0 += now - pauseA;
     etat = 'cours'; var e = ecoule(now);
     prochain = e < 0 ? 0 : position(e).k + 1;
@@ -416,7 +450,8 @@
   function termine() {
     var n = Math.round(total / cycle), S = M.lit('sphere_stats', { n: 0, m: 0 }) || { n: 0, m: 0 };
     S.n += 1; S.m += Math.round(total / 60); M.garde('sphere_stats', S);
-    prevus = []; M.eveil(false); document.title = titre0; eVis = total; ambiance('fin');
+    var tardif = ecoule(performance.now()) - total > 1;   // 12-12 (B3) : finie pendant une absence
+    finSons(); M.eveil(false); document.title = titre0; eVis = total; ambiance('fin');
     el.finT.textContent = M.t(pluriel(n) ? 'fin_tn' : 'fin_t1', { n: n });
     el.s1.textContent = M.t('stats_min', { n: Math.max(1, Math.round(total / 60)) });
     el.s2.textContent = M.t('stats_rythme', { r: code() });
@@ -426,7 +461,7 @@
     ecrit('i1', el.i1, ''); ecrit('i2', el.i2, '');
     kFin = KMIN + (KMAX - KMIN) * (1 - Ld); popDit = false;
     popA = M.reduit ? 0 : performance.now() / 1000 + ENFLE;      // la bulle enfle 0,45 s puis éclate
-    if (popA) bruitPop(ENFLE);
+    if (popA && !tardif) bruitPop(ENFLE);
     mode('fin');
     var montre = function () {
       if (etat !== 'fin') return;
@@ -583,12 +618,12 @@
   var auCalme = function () { if ('requestIdleCallback' in window) requestIdleCallback(precharge, { timeout: 4000 }); else setTimeout(precharge, 1500); };
   if (document.readyState === 'complete') auCalme(); else window.addEventListener('load', auCalme);
   // retour au premier plan : les sons à venir sont reprogrammés (l'iPhone met en sommeil l'horloge audio d'un téléphone
-  // verrouillé, elle a pu prendre du retard)
+  // verrouillé, elle a pu prendre du retard). 12-12 : c'est recale() qui le fait, appelée par commun.js. M.ac() relance le son.
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) {
       if (etat === 'cours') {
         var now = performance.now();
-        if (sonore() && M.ac()) { annule(false); var e = ecoule(now); prochain = e < 0 ? 0 : position(e).k + 1; bolPrevu = false; }
+        if (sonore() && M.ac() && !M.surReprise) { annule(false); var e = ecoule(now); prochain = e < 0 ? 0 : position(e).k + 1; bolPrevu = false; }
         tic(now); M.eveil(true);
       }
       lance();

@@ -16,6 +16,10 @@
      MDO.horloge(s)                     « 4:05 » ou « 1:02:03 »
      MDO.t(cle, {n: 3})                 libellé commun de la page, avec ses variables
      MDO.melange(tableau, graine)       ordre pseudo-aléatoire reproductible
+     MDO.surReprise(fn, ctxFn)          au retour (onglet rendu, signal de l'app, son qui repart) : fn({retard, tard, marche,
+                                        cause, tol}) ; l'outil y recale ses sons sur l'horloge réelle (12-12, voir plus bas)
+     MDO.suit(ctx)                      un contexte audio propre à l'outil, suivi comme celui de MDO.ac (respiration.js)
+     Signal de l'app à la reprise : window.dispatchEvent(new Event('mdo-reprise')).
      MDO.app                            vrai dans l'app MeditaDream (window.__mdApp, relu jusqu'à 1 s après load) : le texte
                                         y dit « l’app », pas « ce navigateur »
 */
@@ -35,12 +39,16 @@
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // iPhone : le son passe même en mode silencieux
       ctx = new C();
       sortie = ctx.createGain(); sortie.connect(ctx.destination);
+      suit(ctx);
     }
     if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    releve(ctx);
     return ctx;
   }
+  var geste = -1e9;   // 12-12 (B3) : heure du dernier geste qui ouvre le son
   function debloque() {   // à appeler dans un geste (clic) : iOS n'ouvre le son qu'ainsi
     var c = ac(); if (!c) return;
+    geste = performance.now();
     try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {}
   }
   function tampon(url) {
@@ -55,18 +63,77 @@
   function son(url, o) {
     o = o || {};
     var c = ac(); if (!c) return Promise.resolve(null);
+    // 12-12 (revue B3) : un son « tout de suite » demandé quand l'horloge audio est arrêtée (app en pause, téléphone
+    // verrouillé), hors d'un geste, partirait au retour, en retard : par exemple le bol de fin d'un exercice fini pendant
+    // l'absence. Il est abandonné. Juste après un geste, ou avant le tout premier départ du son, il joue.
+    if (!o.quand && c.state !== 'running' && c.currentTime > 0 && performance.now() - geste > 1500) return Promise.resolve(null);
     return tampon(url).then(function (b) {
-      var s = c.createBufferSource(), g = c.createGain();
+      var s = c.createBufferSource(), g = c.createGain(), q = Math.max(o.quand || 0, c.currentTime);
       s.buffer = b; g.gain.value = o.gain == null ? 1 : o.gain;
       s.connect(g); g.connect(o.vers || sortie);
       s.start(o.quand || 0);
-      return { source: s, gain: g, duree: b.duration };
+      return { source: s, gain: g, duree: b.duration, quand: q };   // quand : heure audio où il part (12-12)
     }).catch(function () { return null; });
   }
   var base = '/assets/outils/';
   function gong(nom, gain) { return son(base + 'gongs/' + (nom || 'gong') + '.mp3', { gain: gain == null ? 0.9 : gain }); }
   function voix(nom, gain) { return son(base + 'voix/' + lang + '/' + nom + '.mp3', { gain: gain == null ? 1 : gain }); }
   function prepare(urls) { if (ac()) urls.forEach(function (u) { tampon(u).catch(function () {}); }); }
+
+  // ───────────── retour après une pause (12-12, revue B3) ─────────────
+  // L'app met l'outil en pause (un écran par-dessus), ou l'onglet est caché : l'horloge audio peut s'arrêter, celle de la
+  // page continue. Au retour, les sons déjà programmés partiraient en retard, ou tous ensemble. L'écart entre l'horloge de la
+  // page et celle du son grandit du temps où le son est resté arrêté : c'est le retard. Deux horloges de la page, le plus
+  // grand des deux écarts : performance.now (elle s'arrête quand l'appareil dort) et Date.now (elle continue).
+  // Trois déclencheurs : l'onglet rendu (visibilitychange), le signal de l'app (événement « mdo-reprise » sur window) et le
+  // son qui repart (statechange). Le dernier suffit sans le signal : l'app suspend l'horloge audio, puis la relance.
+  // MDO.surReprise(fn, ctxFn) : fn({retard, tard, marche, cause, tol}) à chaque retour.
+  //   retard : secondes perdues par l'horloge audio depuis l'appel précédent. tard : retard > tol (0,35 s).
+  //   marche : l'horloge audio tourne. Sinon, un nouvel appel suivra quand elle repartira.
+  //   cause : 'visible', 'app' ou 'son'. ctxFn : le contexte audio propre à l'outil, sinon celui de MDO.ac.
+  // L'outil retire alors ses sons programmés et reprogramme ses repères à venir sur l'horloge réelle.
+  var TOL = 0.35, reprises = [], suivis = [];
+  function ecart(c) { var t = c.currentTime; return { m: performance.now() / 1000 - t, w: Date.now() / 1000 - t }; }
+  function releve(c) {   // premier repère, pris dès que l'horloge audio tourne
+    if (c && !c.__mdoBase && c.state === 'running' && c.currentTime > 0) c.__mdoBase = ecart(c);
+  }
+  function suit(c) {
+    if (!c || c.__mdoSuivi) return c;
+    c.__mdoSuivi = true; suivis.push(c); releve(c);
+    try {
+      c.addEventListener('statechange', function () {
+        if (c.state === 'running') reprise('son');
+        else if (!c.__mdoBase && c.currentTime > 0) c.__mdoBase = ecart(c);   // le son s'arrête avant le premier repère
+      });
+    } catch (e) {}
+    return c;
+  }
+  function reprise(cause) {
+    var vus = [], infos = [];
+    function info(c) {
+      var i = vus.indexOf(c);
+      if (i < 0) {
+        releve(c);
+        var b = c.__mdoBase, e = ecart(c), r = b ? Math.max(e.m - b.m, e.w - b.w) : 0;
+        vus.push(c); infos.push({ retard: r, tard: r > TOL, marche: c.state === 'running', cause: cause, tol: TOL });
+        i = vus.length - 1;
+      }
+      return infos[i];
+    }
+    reprises.forEach(function (x) {
+      var c = x.ctx ? x.ctx() : ctx;
+      if (c && c.state !== 'closed') { try { x.fn(info(c)); } catch (e) {} }
+    });
+    vus.forEach(function (c) { if (c.state === 'running' && c.currentTime > 0) c.__mdoBase = ecart(c); });   // nouveau repère
+  }
+  function surReprise(fn, ctxFn) { if (typeof fn === 'function') reprises.push({ fn: fn, ctx: ctxFn || null }); }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') reprise('visible');
+    else suivis.forEach(function (c) {   // la page se cache : nouveau repère si le son tourne (l'écart d'avant ne compte plus)
+      if (c.state === 'running' && c.currentTime > 0) c.__mdoBase = ecart(c);
+    });
+  });
+  window.addEventListener('mdo-reprise', function () { reprise('app'); });
 
   // Courbes de fondu à puissance constante (aucun creux au milieu du fondu enchaîné)
   function courbe(monte) {
@@ -128,9 +195,11 @@
       stop: function (fondu) {
         if (!actif) return; actif = false; clearTimeout(minuterie);
         var f = fondu == null ? 1.2 : fondu;
+        function fin() { sources.forEach(function (s) { try { s.stop(); } catch (e) {} }); sources = []; try { out.disconnect(); } catch (e) {} libere(url); }
+        if (c.state !== 'running') { fin(); return; }   // 12-12 (B3) : horloge audio arrêtée (app en pause) : rien ne repartira au retour
         out.gain.cancelScheduledValues(c.currentTime);
         out.gain.setTargetAtTime(0, c.currentTime, Math.max(0.02, f / 4));
-        setTimeout(function () { sources.forEach(function (s) { try { s.stop(); } catch (e) {} }); sources = []; try { out.disconnect(); } catch (e) {} libere(url); }, f * 1000 + 300);
+        setTimeout(fin, f * 1000 + 300);
       }
     };
   }
@@ -348,7 +417,7 @@
   window.MDO = {
     D: D, lang: lang, ac: ac, debloque: debloque, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
     eveil: eveil, garde: garde, lit: lit, bulle: bulle, copie: copie, partage: partage, mesure: mesure,
-    horloge: horloge, t: t, melange: melange, reduit: reduit, base: base
+    horloge: horloge, t: t, melange: melange, reduit: reduit, base: base, surReprise: surReprise, suit: suit
   };
   try { Object.defineProperty(window.MDO, 'app', { get: appVoit, enumerable: true }); } catch (e) { window.MDO.app = appVoit(); }
 })();

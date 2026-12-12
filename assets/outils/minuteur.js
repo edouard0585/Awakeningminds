@@ -27,6 +27,7 @@
   if (h && +h[1] >= 1 && +h[1] <= 180) reg.min = +h[1];
 
   var etat = 'repos', total = 0, restant = 0, t0 = 0, prepFin = 0, boucle = null, prevus = [], tic = null, raf = 0;
+  var joues = [];   // 12-12 (revue B3) : gongs déjà partis à l'heure (départ, fin), coupés si l'horloge audio perd du temps
   var urlGong = function (n) { return M.base + 'gongs/' + n + '.mp3'; };
 
   function garde() { M.garde('minuteur', reg); }
@@ -52,26 +53,27 @@
   function dire(t) { el.dire.textContent = ''; setTimeout(function () { el.dire.textContent = t; }, 60); }
   function eteins(x) {   // 12-12 : fondu de 0,3 s au lieu d'un arrêt net (une cloche coupée en plein son claquait)
     try {
-      var t = x.gain.context.currentTime, g = x.gain.gain;
+      var c = x.gain.context, t = c.currentTime, g = x.gain.gain;
+      if (c.state !== 'running') { x.source.stop(); return; }   // horloge audio arrêtée (app en pause) : rien ne repartira au retour
       g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.3);
       x.source.stop(t + 0.32);
     } catch (e) { try { x.source.stop(); } catch (e2) {} }
   }
   function annule() { prevus.forEach(function (p) { p.then(function (x) { if (x && x.source) { eteins(x); } }); }); prevus = []; }
-  function programme() {   // gongs de rappel et de fin sur l'horloge audio
+  function programme(tol) {   // gongs de rappel et de fin sur l'horloge audio (tol, 12-12 : un rappel dépassé de moins de tol s sonne aussitôt)
     annule();
     var c = M.ac(); if (!c) return;
     var maintenant = c.currentTime;
     if (reg.rappel) {
       var pas = reg.rappel * 60, ecoule = total - restant;
-      for (var k = Math.floor(ecoule / pas) + 1; k * pas < total - 1; k++) {
-        prevus.push(M.son(urlGong('bol'), { gain: 0.55, quand: maintenant + (k * pas - ecoule) }));
+      for (var k = Math.max(1, Math.floor((ecoule - (tol || 0)) / pas) + 1); k * pas < total - 1; k++) {
+        prevus.push(M.son(urlGong('bol'), { gain: 0.55, quand: maintenant + Math.max(0, k * pas - ecoule) }));
       }
     }
     prevus.push(M.son(urlGong(reg.gong), { gain: 0.95, quand: maintenant + restant }));
   }
-  function fond(on) {
-    if (on && reg.fond !== 'aucun') {
+  function fond(on) {   // 12-12 : 'fin' éteint l'ambiance en 8 s (avant, 'fin' comptait comme « allumé » : elle jouait encore après « Terminé »)
+    if (on && on !== 'fin' && reg.fond !== 'aucun') {
       if (!boucle) boucle = M.boucle(M.base + 'sons/' + reg.fond + '.mp3', reg.vol / 100 * 0.9);
     } else if (boucle) { boucle.stop(on === 'fin' ? 8 : 1.2); boucle = null; }
   }
@@ -113,7 +115,7 @@
   }
   function lance() {
     mode('cours'); t0 = performance.now() - (total - restant) * 1000;
-    if (reg.debut && restant === total) M.gong(reg.gong, 0.85);
+    if (reg.debut && restant === total) joues = [M.gong(reg.gong, 0.85)];   // 12-12 (B3) : gardé, coupé si l'horloge perd du temps
     fond(true); programme(); dire(M.t('dire_debut')); demarreBoucle();
   }
   function pause() {
@@ -133,8 +135,20 @@
     if (mesure) M.mesure('stop', { minutes: Math.round((total - restant) / 60) });
     document.title = titre0; mode('repos'); restant = 0; affiche(reg.min * 60);
   }
+  // 12-12 (revue B3) : séance finie, un gong qui n'est pas encore parti ne partira plus. Seul reste celui qui part à l'heure
+  // (le gong de fin), et seulement si l'horloge audio tourne. Avant, le gong sonnait après « Terminé » au retour d'une pause.
+  function finSons() {
+    var c = M.ac(), ok = c && c.state === 'running', m = c ? c.currentTime : 0;
+    prevus.forEach(function (p) {
+      p.then(function (x) {
+        if (!x || !x.source) return;
+        if (ok && !(x.quand > m + 0.35)) joues.push(p); else eteins(x);
+      });
+    });
+    prevus = [];
+  }
   function termine() {
-    arreteBoucle(); prevus = []; fond('fin'); M.eveil(false);
+    arreteBoucle(); finSons(); fond('fin'); M.eveil(false);
     document.title = titre0; restant = 0; affiche(0);
     var S = M.lit('minuteur_stats', { n: 0, m: 0 }) || { n: 0, m: 0 };
     S.n += 1; S.m += reg.min; M.garde('minuteur_stats', S);
@@ -145,6 +159,19 @@
     dire(M.t('dire_fin'));
     M.mesure('fin', { minutes: reg.min });
   }
+
+  // 12-12 (revue B3) : au retour (app qui reprend la main, onglet rendu, son qui repart), si l'horloge audio a perdu du temps,
+  // les gongs programmés partiraient en retard : retirés, comme ceux qui jouaient. Ceux à venir sont reprogrammés sur
+  // l'horloge réelle. Un rappel dépassé de plus de 0,35 s est abandonné. Une séance finie ne sonne plus.
+  if (M.surReprise) M.surReprise(function (x) {
+    if (!x.tard) return;                          // l'horloge audio a suivi : les gongs restent à leur heure
+    joues.forEach(function (p) { p.then(function (s) { if (s && s.source) eteins(s); }); }); joues = [];
+    annule();
+    if (etat !== 'cours') return;                 // séance finie, en pause ou en préparation
+    if (!x.marche) { M.ac(); return; }            // le son repart (s'il le peut) : un nouvel appel suivra
+    boucleTemps();                                // l'heure réelle : la séance a pu finir pendant l'absence
+    if (etat === 'cours') programme(x.tol);
+  });
 
   // état lu par la montre (minuteur/montre.js) : secondes écoulées de la séance, durée prévue
   M.minuteur = {

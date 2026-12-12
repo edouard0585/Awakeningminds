@@ -102,6 +102,8 @@
         if (n >= h.fin) return;
         if (h.x) h.x.arrete = n < h.t ? 'avant de partir' : 'coupée en cours';   // trace dans le journal
         try {
+          // 12-12 (revue B3) : horloge audio arrêtée (app en pause) : arrêt net, la voix ne repartira pas au retour
+          if (ctx.state !== 'running') { h.src.stop(); h.fin = n; return; }
           if (gg.cancelAndHoldAtTime) gg.cancelAndHoldAtTime(n); else gg.cancelScheduledValues(n);
           gg.setTargetAtTime(0, n, 0.012);
           h.src.stop(n + 0.08);
