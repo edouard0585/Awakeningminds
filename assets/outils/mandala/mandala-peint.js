@@ -2253,12 +2253,13 @@
     }
     x.restore();
   }
-  function peintRond(cv, c, P) {         // un rond colorié au crayon, sur un bout de papier, cerné d'encre
+  function peintRond(cv, c, P, plein) {  // un rond colorié au crayon, sur un bout de papier, cerné d'encre (plein : l'encre elle-même)
     var n = cv.width, x = cv.getContext('2d'), u = n * 0.46, rt = alea(hash(String(c)) + n), ch = new Path2D();
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, n, n); x.translate(n / 2, n / 2); x.scale(u, u);
     x.fillStyle = rgba(P.fond, 1); x.beginPath(); x.arc(0, 0, 1.06, 0, TAU); x.fill();
     ch.arc(0, 0, 0.8, 0, TAU);
-    remplit(x, ch, c, P, 1 / u, rt, 'nonzero', 0.6, 0);
+    if (plein) { x.fillStyle = rgba(c, P.ea); x.fill(ch); }
+    else remplit(x, ch, c, P, 1 / u, rt, 'nonzero', 0.6, 0);
     x.lineWidth = Math.max(1, n / 42) / u; x.strokeStyle = rgba(P.encre, 0.9 * P.ea); x.stroke(ch);
     x.setTransform(1, 0, 0, 1, 0, 0);
   }
@@ -2270,12 +2271,16 @@
   }
 
   // ───────────── la couleur du dessin : elle reste celle qu'on a touchée, jusqu'à ce qu'on en touche une autre ─────────────
-  var pkB = [];
-  function nomCoul(k) { var q = NU[NK.indexOf(k)]; return q ? String(q.n) : String(k); }
-  function rgbCoul(k) { var q = NU[NK.indexOf(k)]; return q ? q.c : [128, 128, 128]; }
+  // 2e (12-12, Edouard : « certains outils ne marchent pas avec le changement de couleur ») : tous les outils prennent ta couleur,
+  // l'encre comprise. L'encre du papier est une couleur de plus, la première du panneau : elle garde le trait d'encre d'avant et
+  // vaut pour tous les outils. En Dessin, toucher une couleur du nuancier la prend pour dessiner (elle entre dans le panneau).
+  var pkB = [], ENC = 'encre', recents = [];
+  function nomCoul(k) { if (k === ENC) return String(T.encre || 'Encre'); var q = NU[NK.indexOf(k)]; return q ? String(q.n) : String(k); }
+  function rgbCoul(k) { if (k === ENC) return papierDessin().encre; var q = NU[NK.indexOf(k)]; return q ? q.c : [128, 128, 128]; }
+  function coulDe(tr) { return tr.k === ENC ? papierDessin().encre : tr.col; }   // l'encre suit le papier (même s'il change après)
   function coulD() { return reg.m.dessin.coul; }
   function pkValide() {                  // si la couleur touchée n'est plus parmi tes couleurs (autre palette), la plus proche d'elle
-    var l = coulD(); if (l.indexOf(reg.pk) >= 0) return;
+    var l = coulD(); if (reg.pk === ENC || l.indexOf(reg.pk) >= 0) return;
     var c0 = NK.indexOf(reg.pk) >= 0 ? rgbCoul(reg.pk) : null, best = l[0], bd = Infinity;
     if (c0) l.forEach(function (k) { var c = rgbCoul(k), d = 0.3 * Math.pow(c[0] - c0[0], 2) + 0.59 * Math.pow(c[1] - c0[1], 2) + 0.11 * Math.pow(c[2] - c0[2], 2); if (d < bd) { bd = d; best = k; } });
     reg.pk = best;
@@ -2283,12 +2288,12 @@
   function construitBarre() {            // un rond par couleur choisie ; toucher l'un en fait la couleur du dessin
     if (!el.pcl) return;
     pkValide(); el.pcl.textContent = '';
-    pkB = coulD().map(function (k) {
+    pkB = [ENC].concat(coulD()).map(function (k) {
       var b = document.createElement('button'), cv = document.createElement('canvas');
       b.type = 'button'; b.className = 'md-pk'; b.setAttribute('role', 'radio'); b.setAttribute('data-c', k);
       b.setAttribute('aria-label', nomCoul(k)); b.title = nomCoul(k);
       cv.width = cv.height = 80; cv.setAttribute('aria-hidden', 'true'); b.appendChild(cv); el.pcl.appendChild(b);
-      peintRond(cv, rgbCoul(k), papierDessin());
+      peintRond(cv, rgbCoul(k), papierDessin(), k === ENC);
       return b;
     });
     barreUI(false);
@@ -2298,14 +2303,31 @@
     pkB.forEach(function (b) { var on = b.getAttribute('data-c') === reg.pk; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     var c = rgbCoul(reg.pk), P = papierDessin(), nom = nomCoul(reg.pk);
     if (el.pcn) ecrit(el.pcn, nom);
-    if (el.pcg) peintRond(el.pcg, c, P);
-    if (el.pk0c) peintRond(el.pk0c, c, P);
+    if (el.pcg) peintRond(el.pcg, c, P, reg.pk === ENC);
+    if (el.pk0c) peintRond(el.pk0c, c, P, reg.pk === ENC);
     if (el.pk0) { var l = M.t('pk_aria', { c: nom }); el.pk0.setAttribute('aria-label', l); el.pk0.title = l; }
     if (!dit) return;
     if (el.pdire) { el.pdire.textContent = ''; setTimeout(function () { el.pdire.textContent = M.t('pc_dire', { c: nom }); }, 60); }
     if (el.pcb && !M.reduit) { el.pcb.classList.remove('md-pulse'); void el.pcb.offsetWidth; el.pcb.classList.add('md-pulse'); }
   }
-  function choisitCouleur(k) { if (coulD().indexOf(k) < 0) return; reg.pk = k; garde(); barreUI(true); }
+  function choisitCouleur(k) {
+    if (k !== ENC && coulD().indexOf(k) < 0) return;
+    var i = recents.indexOf(k); if (i >= 0) recents.splice(i, 1); recents.push(k);
+    reg.pk = k; garde(); barreUI(true); evoTouche();
+  }
+  function prendCouleur(k) {             // en Dessin, une couleur du nuancier devient ta couleur ; absente du panneau, elle y entre
+    var o = reg.m.dessin, l = o.coul.slice();
+    if (NK.indexOf(k) < 0) return;
+    if (l.indexOf(k) < 0) {
+      if (l.length >= MAXC) {            // panneau plein : la couleur touchée il y a le plus longtemps laisse sa place (jamais celle en cours)
+        var part = l.filter(function (q) { return q !== reg.pk && recents.indexOf(q) < 0; })[0] ||
+                   recents.filter(function (q) { return q !== reg.pk && l.indexOf(q) >= 0; })[0];
+        l = l.filter(function (q) { return q !== part; });
+      }
+      o.coul = nettoie(l.concat([k])); nuUI(false); construitBarre();
+    }
+    choisitCouleur(k);
+  }
   function versBarre() {                 // le petit rond du coin mène à la barre des couleurs, la couleur en cours prête au clavier
     if (!el.pcb) return;
     var b = pkB.filter(function (q) { return q.getAttribute('aria-checked') === 'true'; })[0];
@@ -2409,9 +2431,9 @@
     while (s <= en.tot + 1e-9 && j < 400) { var q = en(s), dd = d0 * 1.15 * tc(j); res.push({ x: q[0], y: q[1], d: dd, j: j }); s += (dd + d0 * 1.15 * tc(j + 1)) / 2 * 1.3; j++; }
     return res;
   }
-  function geoTrait(tr, mat, d0, q) {    // les opérations d'un trait, dans l'ordre : gommer dessous, colorier, encrer
-    var t = adoucit(tr.p), c0 = tr.col, cl = mix(c0, BLANC, 0.26), ch, A, Bp, V, H, tout;
-    if (mat === 'encre') return [{ op: 'plein', ch: plume(t, d0, false), c: 'encre' }];
+  function geoTrait(tr, mat, d0, q, c0) {   // les opérations d'un trait, dans l'ordre : gommer dessous, colorier, encrer
+    var t = adoucit(tr.p), cl = mix(c0, BLANC, 0.26), ch, A, Bp, V, H, tout;
+    if (mat === 'encre') return [{ op: 'plein', ch: plume(t, d0, false), c: tr.k === ENC ? 'encre' : c0 }];   // 2e : la plume prend ta couleur
     if (mat === 'crayon') return [{ op: 'raye', ch: chemin(t), c: c0, w: d0 }];
     if (mat === 'forme') { ch = boucleFermee(t, d0); return [{ op: 'gomme', ch: ch }, { op: 'remplit', ch: ch, c: c0, lw: 0.012 }, { op: 'encre', ch: ch, w: d0 }]; }
     if (mat === 'ruban') {
@@ -2452,8 +2474,8 @@
   function peintTrait(x, tr, u, k, P) {  // x est centré ; le trait est en unités du mandala
     if (tr.mat === 'motifs' || tr.mat === 'couronne') { peintPose(x, tr, u); return; }
     if (!TAILLES[tr.mat]) return;        // le dessin à colorier et ses zones ne sont pas des traits (voir plus bas)
-    var mat = tr.mat, iw = Math.max(0, C.traits.indexOf(tr.w)), d0 = TAILLES[mat][iw] * k / u, q = k / u;
-    if (!tr.geo || tr.geoN !== tr.p.length || tr.geoD !== d0) { tr.geo = geoTrait(tr, mat, d0, q); tr.geoN = tr.p.length; tr.geoD = d0; }
+    var mat = tr.mat, iw = Math.max(0, C.traits.indexOf(tr.w)), d0 = TAILLES[mat][iw] * k / u, q = k / u, c0 = coulDe(tr), cc = String(c0);
+    if (!tr.geo || tr.geoN !== tr.p.length || tr.geoD !== d0 || tr.geoC !== cc) { tr.geo = geoTrait(tr, mat, d0, q, c0); tr.geoN = tr.p.length; tr.geoD = d0; tr.geoC = cc; }
     var Z = Math.max(0.8, 2 * u / U / 1000) / u, base = hash('t' + tr.id), j, mi;
     x.save(); x.scale(u, u); x.lineJoin = 'round'; x.lineCap = 'round';
     tr.geo.forEach(function (o, i) {
@@ -2475,6 +2497,7 @@
     x.setTransform(1, 0, 0, 1, S2 / 2, S2 / 2); peintTrait(x, tr, S2 / 2 * U, Math.max(0.6, S2 / 800), papierDessin()); x.setTransform(1, 0, 0, 1, 0, 0);
   }
   function refaitCouche() {
+    evoRazD(0);                          // le dessin change (annuler, effacer, papier, technique, taille) : la métamorphose repart de lui
     if (!couche) return;
     var x = couche.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, couche.width, couche.height);
     traits.forEach(function (tr) { rendTrait(x, tr, couche.width); });
@@ -2492,26 +2515,34 @@
     var u = S / 2 * U, k = Math.max(0.6, S / 800), P = papierDessin();
     x.drawImage(toileDeFond(S, null, reg.papier, unique, [], 'dessin', 0), 0, 0, S, S);
     x.save(); x.translate(S / 2, S / 2); x.rotate(angD);
-    var gb = gabarit();                    // le dessin à colorier, sous tout le reste
-    if (gb) { var gw = gb.width * S / gb.S0; x.drawImage(gb, -gw / 2, -gw / 2, gw, gw); }
-    if (avecReperes && !gb) {              // les axes de symétrie, au crayon, à peine marqués
+    var gb = gabarit(), fv = fonduD();     // le dessin à colorier, sous tout le reste ; fv : l'image d'avant, pendant un fondu
+    if (avecReperes && !gb) {              // les axes de symétrie, au crayon, à peine marqués (sous le dessin, qu'il soit transformé ou non)
       var vide = !traits.length && !enCours;
       x.strokeStyle = rgba(P.guide, vide ? 0.36 : 0.14); x.lineWidth = k; x.setLineDash([2 * k, 7 * k]); x.beginPath(); x.arc(0, 0, u, 0, TAU);
       for (var i = 0; i < reg.sym; i++) { var a = i * TAU / reg.sym; x.moveTo(0, 0); x.lineTo(Math.cos(a) * u, Math.sin(a) * u); }
       x.stroke(); x.setLineDash([]);
     }
+    // 2e : un vrai fondu enchaîné. Les images sont transparentes hors des traits : l'image de maintenant vient (1 - fv) pendant que
+    // celle d'avant s'en va (fv). Sinon les traits nouveaux paraîtraient d'un coup entre les anciens. Un trait en cours se voit tout de suite.
+    if (EVD.cv && !enCours) { x.globalAlpha = 1 - fv; x.drawImage(EVD.cv, -S / 2, -S / 2, S, S); x.globalAlpha = 1; finitFondu(x, S, fv); x.restore(); return; }   // la métamorphose
+    var av = enCours ? 1 : 1 - fv;
+    x.globalAlpha = av;
+    if (gb) { var gw = gb.width * S / gb.S0; x.drawImage(gb, -gw / 2, -gw / 2, gw, gw); }
     if (enCours) { if (vifSale || !vif) refaitVif(); x.drawImage(vif, -S / 2, -S / 2, S, S); }
     else if (couche) x.drawImage(couche, -S / 2, -S / 2, S, S);
+    x.globalAlpha = 1;
+    finitFondu(x, S, fv);
     x.restore();
   }
   function point(e) {
     var b = el.cv.getBoundingClientRect(), x = ((e.clientX - b.left) / b.width * 2 - 1) / U, y = ((e.clientY - b.top) / b.height * 2 - 1) / U;
     var c = Math.cos(-angD), s = Math.sin(-angD); return [x * c - y * s, x * s + y * c];
   }
-  function ajoute(tr) { traits.push(tr); gardeEfface = null; }
+  function ajoute(tr) { evoRazD(0); traits.push(tr); gardeEfface = null; }
   el.cv.addEventListener('pointerdown', function (e) {
     if (reg.mode !== 'dessin' || e.button > 0) return;
     e.preventDefault(); try { el.cv.setPointerCapture(e.pointerId); } catch (er) {}
+    evoRazD(600);                        // 2e : pendant la métamorphose, toucher le dessin le fait revenir tel que tu l'as fait
     pkValide(); geste = performance.now() / 1000;
     var p = point(e), col = rgbCoul(reg.pk);
     if (reg.mat === 'colorier') { colorieZone(p, e); return; }
@@ -2627,7 +2658,7 @@
   }
   var TRF = { fin: 0.78, moyen: 1, large: 1.3 };
   function peintPose(x, tr, u) {         // un motif posé en symétrie, ou toute une couronne ; x est centré, en pixels
-    var sv = CR, Lp = { c: x, t: x }, p = tr.p[tr.p.length - 1], rho = Math.hypot(p[0], p[1]), th = Math.atan2(p[1], p[0]), f = TRF[tr.w] || 1, i, n;
+    var sv = CR, Lp = { c: x, t: x }, p = tr.p[tr.p.length - 1], rho = Math.hypot(p[0], p[1]), th = Math.atan2(p[1], p[0]), f = TRF[tr.w] || 1, i, n, c0 = coulDe(tr);
     CR = crayonDessin(u);
     x.save(); x.scale(u, u); x.lineJoin = 'round'; x.lineCap = 'round';
     if (tr.mat === 'motifs') {           // la taille suit la distance au centre (et le réglage Trait) ; pointé vers le bord
@@ -2636,11 +2667,11 @@
       for (i = 0; i < tr.s * mm; i++) {
         x.save(); x.rotate(Math.floor(i / mm) * TAU / tr.s); if (i % mm) x.scale(1, -1); x.rotate(th);
         var rt = alea(hash('m' + tr.id + '.' + i));
-        Z.forEach(function (z, zi) { peintZone(Lp, z, zi ? mix(tr.col, BLANC, 0.3) : tr.col, rt); });   // la petite pièce d'un motif : un ton plus clair
+        Z.forEach(function (z, zi) { peintZone(Lp, z, zi ? mix(c0, BLANC, 0.3) : c0, rt); });   // la petite pièce d'un motif : un ton plus clair
         x.restore();
       }
     } else {                             // une couronne au rayon touché : perles, pétales ou anneaux entrelacés
-      var R = Math.max(0.07, Math.min(rho, 0.965)), c = tr.col, cl = mix(c, BLANC, 0.3);
+      var R = Math.max(0.07, Math.min(rho, 0.965)), c = c0, cl = mix(c, BLANC, 0.3);
       if (tr.type === 'perles') {
         var rb = Math.min(0.045, 0.016 + 0.024 * R) * f; n = Math.max(6, Math.round(TAU * R / (rb * 2.7)));
         rb = Math.min(rb, R * Math.sin(Math.PI / n) * 0.9);
@@ -2692,7 +2723,7 @@
       var fam = famGab(), S2 = Math.min(S, GABMAX);
       if (!fam || !S) { gabCv = null; gabCle = ''; }
       else {
-        var r = ETAT.fam ? ETAT.rempli : {}, cle = fam + '|' + S2 + '|' + reg.papier + '|' + JSON.stringify(r);
+        var r = ETAT.fam ? ETAT.rempli : {}, cle = fam + '|' + S2 + '|' + reg.papier + '|' + TECH + '|' + JSON.stringify(r);   // 2e : la technique aussi
         if (cle !== gabCle) { gabCv = rendGabarit(fam, r, S2, false); gabCle = cle; }
       }
     }
@@ -2978,7 +3009,7 @@
       angS += TAU / 40 * dt * Math.min(vit, 80 / Math.max(8, mand ? mand.bras : 8)) * kR;
       tb += dt * Math.sqrt(vit);                // la respiration suit la vitesse, plus doucement
       evoPas(dt);                               // la métamorphose, si elle est choisie
-      if (reg.mode === 'dessin' && traits.length && !enCours && reg.mat !== 'colorier' && t - geste > 1.2) angD += TAU / 150 * dt * vit;
+      if (reg.mode === 'dessin' && !enCours && (reg.mat !== 'colorier' ? traits.length && t - geste > 1.2 : reg.evol && t - geste > 4 && aDessin())) angD += TAU / 150 * dt * vit;   // 2e : le mandala colorié tourne aussi pendant la métamorphose (pas pendant qu'on colorie)
     }
     dessine();
     if (actif()) raf = requestAnimationFrame(image);
@@ -3141,6 +3172,7 @@
   }
   function modeUI() {
     root.setAttribute('data-mode', reg.mode); palUI(); nuUI(false); couleurs(); boutons(); aria(); calmeFs(); goTxt();
+    if (el.nu && document.getElementById('md-cn-d')) el.nu.setAttribute('aria-describedby', reg.mode === 'dessin' ? 'md-cn-d' : 'md-cn');   // l'aide du nuancier selon le mode
     if (reg.mode === 'dessin') { if (!pkB.length) construitBarre(); else barreUI(false); outilsUI(); }
     ajusteFs(); consigne();
   }
@@ -3159,8 +3191,8 @@
   function lien() { if (reg.mode === 'dessin') return; try { history.replaceState(null, '', location.pathname + location.search + ancre()); } catch (e) {} }
   // les couleurs choisies du mode : pastilles pressées ou non, compteur, grisées à 10 ; le mandala se refait juste après
   var tCoul = 0;
-  function nuUI(dit) {
-    var l = cur().coul, n = l.length, plein = n >= MAXC;
+  function nuUI(dit) {                   // en Dessin, aucune couleur n'est grisée : toucher une couleur la prend (2e)
+    var l = cur().coul, n = l.length, plein = n >= MAXC && reg.mode !== 'dessin';
     nuB.forEach(function (b) {
       var on = l.indexOf(b.getAttribute('data-c')) >= 0;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -3176,6 +3208,7 @@
     tCoul = setTimeout(function () { evoRaz(true); instantane(); regenere(); demande(); }, 140);
   }
   function basculeCouleur(k) {
+    if (reg.mode === 'dessin') { prendCouleur(k); return; }   // 2e : en Dessin, toucher une couleur la prend pour dessiner
     var o = cur(), i = o.coul.indexOf(k);
     if (i >= 0) { if (o.coul.length <= 1) { M.bulle(M.t('coul_min')); return; } o.coul = o.coul.filter(function (q) { return q !== k; }); }
     else { if (o.coul.length >= MAXC) { M.bulle(M.t('coul_max')); return; } o.coul = nettoie(o.coul.concat([k])); }
@@ -3194,7 +3227,7 @@
       if (v === reg.mode) return;
       choisi('mode');
       if (TRK && v === 'dessin') trkFin(true);
-      evoRaz(); instantane(); reg.mode = v; kT = v === 'transe' ? 1 : 0;   // le fondu enchaîné fait la transition d'un mandala à l'autre
+      evoRaz(); evoRazD(0); libereD(); instantane(); reg.mode = v; kT = v === 'transe' ? 1 : 0;   // le fondu enchaîné fait la transition d'un mandala à l'autre
       regenere(); modeUI(); if (/^#m=/.test(location.hash)) lien();
     }
     else if (nom === 'pal') { o = cur(); if (o.pal === v) return; choisi('pal', reg.mode); o.pal = v; o.coul = deLaPalette(v); couleurs(); couleursChangent(); return; }
@@ -3228,6 +3261,7 @@
   }
   root.addEventListener('change', function (e) {
     var t = e.target;
+    if (t === el.miroir || t === el.csym || /^md-(mat|gab|sym|trait|motif|couronne)$/.test(t.name || '')) evoTouche();   // 2e
     if (t === el.miroir) { reg.miroir = t.checked; garde(); return; }
     if (t === el.evo) { reg.evol = t.checked; garde(); evoUI(true); return; }
     if (t === el.souf) { reg.souffle = t.checked; if (reg.souffle && kS < 0.01) souf0 = performance.now(); garde(); aidesUI('souf'); return; }
@@ -3259,8 +3293,9 @@
     x.fillStyle = '#08070f'; x.fillRect(0, 0, Z, Z);
     if (reg.mode === 'dessin') {
       x.drawImage(toileDeFond(Z, null, reg.papier, true, [], 'dessin', 0), 0, 0); x.save(); x.translate(Z / 2, Z / 2); x.rotate(angD);
-      var e = etatGab(); if (e.fam) { var gb = rendGabarit(e.fam, e.rempli, Z, true); x.drawImage(gb, -gb.width / 2, -gb.width / 2); }
-      var P = papierDessin(); traits.forEach(function (tr) { peintTrait(x, tr, Z / 2 * U, Z / 800, P); }); x.restore();
+      var e = etatGab(), et = EVD.cv ? EVD.et : { n: 0 };     // 2e : l'image telle qu'elle est à l'écran, la métamorphose comprise
+      if (e.fam) { var gb = rendGabarit(e.fam, vueRempli(e, et), Z, true); x.drawImage(gb, -gb.width / 2, -gb.width / 2); }
+      var P = papierDessin(); vueTraits(et).forEach(function (tr) { peintTrait(x, tr, Z / 2 * U, Z / 800, P); }); x.restore();
     } else { var o = reg.m[mt(reg.mode)]; compose(x, Z, tb, construit(Z, o.graine, o.fam, palVue(), kT > 0.01, true), angs, angS, kT); }
     var nom = (reg.mode === 'dessin' ? 'kaleidoscope' : 'mandala-' + cur().fam + '-' + cur().graine.toString(36)) + '-meditadream.jpg';
     cv.toBlob(function (b) {
@@ -3301,12 +3336,21 @@
   else window.addEventListener('resize', taille);
 
   // ───────────── la métamorphose (12-12, Edouard : « option où forme et couleur changent automatiquement ») ─────────────
-  // Tour à tour, une forme neuve (même style, même papier) puis des couleurs qui glissent d'un cran : chaque couleur prend la place
-  // de sa voisine dans l'ordre des teintes. Chaque pas se fond lentement dans le suivant, et les deux mandalas tournent pendant le fondu.
-  // Un pas toutes les 36 s (×1) ; au plus vite (×20), toutes les 12 s, avec un fondu de 5 s au moins : jamais d'éclair.
-  var EVO = { meditatif: { r: 0, n: 0 }, transe: { r: 0, n: 0 } }, tEvo = 0, evoA = null, evo0 = 0, evoD = 0, voile = null, tEvoR = 0, evoKn = 0, evoDt = 1 / 60;
+  // 2e (12-12, Edouard : « que le mandala évolue tout en bougeant, en méditation, en transe ou en dessin, en restant dans le même
+  // style ») : la même case, au même endroit, dans les trois modes. Tour à tour, une forme neuve puis des couleurs qui glissent
+  // d'un cran : chaque couleur prend la place de sa voisine dans l'ordre des teintes. Toujours le même style (même avec « Au
+  // hasard »), le même papier, la même technique et les mêmes couleurs. Chaque pas se fond lentement dans le suivant pendant que
+  // le mandala tourne : un pas toutes les 24 s (×1), toutes les 10 s au plus vite (×20), un fondu de 5 s au moins, jamais
+  // d'éclair. Le premier pas vient 6 s après avoir coché la case : on voit tout de suite qu'elle marche.
+  // En Dessin, ton dessin change quand tu ne dessines pas (4 s sans geste) : ses branches (6, 8, 12 ou 16), puis ses couleurs ;
+  // un mandala colorié fait passer ses couleurs d'une couronne à l'autre. Ce n'est que l'affichage : les traits, les motifs et
+  // les zones coloriées ne changent jamais. Dès que tu touches le dessin (ou décoches la case), il revient tel que tu l'as fait.
+  // « Enregistrer » garde l'image telle qu'elle est à l'écran ; le lien partagé (méditation, transe) donne le mandala affiché.
+  var EVO = { meditatif: { r: 0, n: 0 }, transe: { r: 0, n: 0 } }, tEvo = 0, evoA = null, evo0 = 0, evoD = 0, voile = null, tEvoR = 0, tEvoR1 = 0, evoKn = 0, evoDt = 1 / 60;
+  var EVO_1 = 6;                         // le premier pas, en secondes après avoir coché la case
   if (ROT0 && EVO[ROT0.md]) EVO[ROT0.md].r = ROT0.r;      // un lien partagé pendant une métamorphose
-  function periodeEvo() { return Math.max(12, 36 / Math.sqrt(reg.vit || 1)); }
+  function periodeEvo() { return Math.max(10, 24 / Math.sqrt(reg.vit || 1)); }
+  function fonduEvo() { return Math.min(14, Math.max(5, periodeEvo() * 0.55)) * 1000; }
   function palEvo(p, r) {                // la même palette, chaque couleur remplacée r fois par sa voisine (dans l'ordre des teintes)
     var n = p.ordre.length; r = ((r % n) + n) % n; if (!r) return p;
     var cle = p.cle + '|e' + r; if (PALS[cle]) return PALS[cle];
@@ -3322,17 +3366,17 @@
     return n > 1 ? ((e.r % n) + n) % n : 0;
   }
   function evolue() {                    // un pas de la métamorphose
-    if (reg.mode === 'dessin' || !mand || !S) return;
+    if (reg.mode === 'dessin') { evolueD(); return; }
+    if (!mand || !S) return;
     var md = mt(reg.mode), o = reg.m[md], e = EVO[md];
     e.n++;
-    if (e.n % 2 || pal(md).ordre.length < 2) {   // une forme neuve : le même style (au hasard : une autre forme), le même papier si le style le permet
-      var fam = o.style === 'hasard' ? autreFam(md, o.fam) : o.fam, s = tire(), essai = 0;
-      TYPES = papiersDe(pal(md), o.fam); var t0 = typeDe(o.graine, o.fam);
-      TYPES = papiersDe(pal(md), fam);
-      if (TYPES.indexOf(t0) >= 0) while (typeDe(s, fam) !== t0 && ++essai < 16) s = tire();
-      o.fam = fam; o.graine = s; garde();
+    if (e.n % 2 || pal(md).ordre.length < 2) {   // une forme neuve du même style (jamais un autre, même « Au hasard »), sur le même papier
+      var fam = o.fam, s = tire(), essai = 0;
+      TYPES = papiersDe(pal(md), fam); var t0 = typeDe(o.graine, fam);
+      while (typeDe(s, fam) !== t0 && ++essai < 40) s = tire();
+      o.graine = s; garde();
     } else e.r++;                        // les couleurs glissent d'un cran
-    if (!M.reduit) { evoA = mand; evo0 = performance.now(); evoD = Math.min(14, Math.max(5, periodeEvo() * 0.4)) * 1000; }
+    if (!M.reduit) { evoA = mand; evo0 = performance.now(); evoD = fonduEvo(); }
     regenere(); if (/^#m=/.test(location.hash)) lien(); demande();
   }
   function evoRaz(couleurs) {            // un choix de la personne : la métamorphose repart de là (et ses couleurs, si elle vient de les choisir)
@@ -3342,7 +3386,8 @@
   function libereVoile() { if (voile) { voile.width = voile.height = 1; voile = null; } }
   function evoPas(dt) {                  // à chaque image : le temps file seulement quand la métamorphose est choisie
     if (dt > 0) evoDt = dt;
-    if (!reg.evol || reg.mode === 'dessin' || TRK) return;     // pendant le trataka, le mandala ne change pas
+    if (!reg.evol || TRK) return;        // pendant le trataka, le mandala ne change pas
+    if (reg.mode === 'dessin') { evoPasD(dt); return; }
     tEvo += dt;
     if (tEvo >= periodeEvo() && !evoA) { tEvo = 0; evolue(); }
   }
@@ -3368,10 +3413,118 @@
   function evoUI(dit) {                  // la case, le temps qui repart ; sans mouvement (réglage du système), un changement net toutes les 45 s
     if (el.evo) el.evo.checked = reg.evol;
     root.setAttribute('data-evo', reg.evol ? '1' : '0');
-    clearInterval(tEvoR); tEvoR = 0; tEvo = 0;
-    if (!reg.evol) { evoA = null; libereVoile(); }
-    else if (M.reduit) tEvoR = setInterval(function () { if (!document.hidden && visible && reg.mode !== 'dessin' && !TRK) { evolue(); dessine(); } }, 45000);
-    if (dit) dire(M.t(reg.evol ? 'evo_on' : 'evo_off'));
+    clearInterval(tEvoR); clearTimeout(tEvoR1); tEvoR = tEvoR1 = 0;
+    tEvo = dit && reg.evol ? Math.max(0, periodeEvo() - EVO_1) : 0; tEvoD = 0;
+    if (!reg.evol) { evoA = null; libereVoile(); evoRazD(1200); }
+    else if (M.reduit) {
+      var pas = function () { if (!document.hidden && visible && !TRK && (reg.mode !== 'dessin' || pretD())) { evolue(); dessine(); } };
+      if (dit) tEvoR1 = setTimeout(pas, EVO_1 * 1000);
+      tEvoR = setInterval(pas, 45000);
+    }
+    if (dit) dire(M.t(!reg.evol ? 'evo_off' : reg.mode === 'dessin' && T.evo_on_d ? 'evo_on_d' : 'evo_on'));
+  }
+
+  // ── en Dessin : seul l'affichage se transforme ; les traits, les motifs et le mandala colorié restent tels quels ──
+  var EVD = { cv: null, cvA: null, f0: 0, fD: 1, et: { n: 0, r: 0, s: 0 } }, EVJ = null, tEvoD = 0, etD = { n: 0, r: 0, s: 0 };
+  function aDessin() {                   // quelque chose à transformer : un trait, un motif, une couronne ou une zone coloriée
+    for (var i = 0; i < traits.length; i++) { var m = traits[i].mat; if (TAILLES[m] || m === 'motifs' || m === 'couronne') return true; }
+    var r = ETAT.fam ? ETAT.rempli : {}; for (var k in r) return true;   // ETAT : l'état du mandala colorié, à jour à chaque image
+    return false;
+  }
+  function evoTouche() {                 // régler un outil du dessin, c'est s'apprêter à dessiner : le dessin revient tel quel
+    if (reg.mode !== 'dessin') return;
+    geste = performance.now() / 1000; evoRazD(600);
+  }
+  function pretD() { return reg.mode === 'dessin' && !enCours && aDessin() && performance.now() / 1000 - geste > 4; }
+  function evoPasD(dt) {                 // le temps file quand tu ne dessines pas depuis 4 s : le premier pas 2 s plus tard, puis un pas par période
+    if (EVJ) { chantierD(false); return; }
+    if (!pretD()) { tEvoD = 0; return; }
+    tEvoD += dt;
+    if (tEvoD >= (etD.n ? periodeEvo() : 2) && !EVD.cvA) { tEvoD = 0; evolueD(); }
+  }
+  function ordreD() {                    // tes couleurs dans l'ordre des teintes (les très claires à la fin), comme pour les mandalas
+    var rang = function (k) { var q = tsl(rgbCoul(k)); return q[2] > 0.8 ? 2 : (q[0] + 0.04) % 1; };
+    return coulD().slice().sort(function (a, b) { return rang(a) - rang(b); });
+  }
+  function coulEvo(k, O, r) {            // la couleur k, r crans plus loin dans l'ordre des teintes (l'encre reste l'encre)
+    if (k === ENC || O.length < 2 || !r) return k;
+    var i = O.indexOf(k);
+    if (i < 0) { var c0 = rgbCoul(k), bd = Infinity; O.forEach(function (q, j) { var d = vDist(rgbCoul(q), c0); if (d < bd) { bd = d; i = j; } }); }
+    return O[(i + r) % O.length];
+  }
+  function symEvo(s, n) { var l = C.syms || [s], i = l.indexOf(s); return i < 0 || !n ? s : l[(i + n) % l.length]; }   // 6, 8, 12, 16
+  function vueTraits(et) {               // les traits tels qu'on les voit : des copies (l'original ne change jamais)
+    if (!et.n) return traits;
+    var O = ordreD();
+    return traits.map(function (tr) {
+      if (!TAILLES[tr.mat] && tr.mat !== 'motifs' && tr.mat !== 'couronne') return tr;
+      var q = {}, k; for (k in tr) q[k] = tr[k];
+      q.geo = null; q.k = coulEvo(tr.k, O, et.r); q.col = rgbCoul(q.k); q.s = symEvo(tr.s, et.s);
+      return q;
+    });
+  }
+  function vueRempli(e, et) {            // le mandala colorié tel qu'on le voit : les couleurs passent d'une couronne à l'autre, puis glissent d'un cran
+    if (!et.n || !e.fam) return e.rempli;
+    var G = geoGab(e.fam), O = ordreD(), un = {}, noms = [], r = {}, k;
+    for (k in e.rempli) { var p = k.split('.'), u = p[0] + '.' + p[1]; if (!un[u]) { un[u] = {}; noms.push(u); } un[u][p[2]] = e.rempli[k]; }
+    noms.sort(function (a, b) { var A = a.split('.'), B = b.split('.'); return (A[0] - B[0]) || (A[1] - B[1]); });
+    var nb = function (u) { var p = u.split('.'), it = G.elems[+p[0]]; return it.rb ? it.rb.filter(function (q) { return q.g === +p[1]; }).length : it.n; };
+    noms.forEach(function (u, i) {       // chaque couronne prend les couleurs de celle d'avant (s crans), ramenées à son nombre de zones
+      var src = noms[((i - et.s) % noms.length + noms.length) % noms.length], ns = nb(src), nd = nb(u), cs = un[src];
+      for (var j = 0; j < nd; j++) { var kc = cs[Math.floor(j * ns / nd)]; if (kc) r[u + '.' + j] = coulEvo(kc, O, et.r); }
+    });
+    return r;
+  }
+  function evolueD() {                   // un pas en Dessin : les branches (et les couronnes coloriées), puis les couleurs
+    if (!S || !aDessin()) return;
+    var O = ordreD(), n = etD.n + 1;
+    etD = { n: n, s: etD.s + (n % 2 || O.length < 2 ? 1 : 0), r: etD.r + (n % 2 || O.length < 2 ? 0 : 1) };
+    if (EVJ) EVJ.cv.width = EVJ.cv.height = 1;
+    var e = etatGab(); if (!e.fam) e = { fam: famGab(), rempli: {} };   // le mandala à colorier affiché sans zone coloriée (aperçu) reste visible
+    EVJ = { cv: toile0(S), l: vueTraits(etD), i: -1, e: e, et: etD };
+    if (M.reduit) chantierD(true);       // sans mouvement : tout de suite, sans fondu
+  }
+  function chantierD(tout) {             // le dessin transformé, peint par morceaux (10 ms par image au plus) : l'animation reste fluide
+    var J = EVJ, t0 = performance.now(), x = J.cv.getContext('2d');
+    while (EVJ === J && (tout || performance.now() - t0 < 10)) {
+      if (J.i < 0) {                     // d'abord le mandala colorié, s'il y en a un
+        J.i = 0;
+        if (J.e.fam) { var gb = rendGabarit(J.e.fam, vueRempli(J.e, J.et), Math.min(S, GABMAX), true), gw = gb.width * S / gb.S0; x.drawImage(gb, (S - gw) / 2, (S - gw) / 2, gw, gw); gb.width = gb.height = 1; }
+      } else if (J.i < J.l.length) { try { rendTrait(x, J.l[J.i], S); } catch (er) {} J.i++; }   // un trait qui échoue ne bloque jamais la suite
+      else {                             // fini : l'image d'avant s'efface lentement sur la nouvelle
+        EVJ = null; libereD();
+        if (!M.reduit) { EVD.cvA = EVD.cv || imageD(); EVD.f0 = performance.now(); EVD.fD = fonduEvo(); }
+        else if (EVD.cv) EVD.cv.width = EVD.cv.height = 1;
+        EVD.cv = J.cv; EVD.et = J.et; demande();
+      }
+    }
+  }
+  function imageD() {                    // le dessin tel que tu l'as fait (le mandala colorié, puis les traits), pour le fondu
+    var cv = toile0(S), x = cv.getContext('2d'), gb = gabarit();
+    if (gb) { var gw = gb.width * S / gb.S0; x.drawImage(gb, (S - gw) / 2, (S - gw) / 2, gw, gw); }
+    if (couche) x.drawImage(couche, 0, 0, S, S);
+    return cv;
+  }
+  function libereD() { if (EVD.cvA) { EVD.cvA.width = EVD.cvA.height = 1; EVD.cvA = null; } }
+  function fonduD() {                    // la part de l'image d'avant qui reste (0 : le fondu est fini)
+    if (!EVD.cvA) return 0;
+    var f = (performance.now() - EVD.f0) / EVD.fD;
+    if (f >= 1 || M.reduit || EVD.cvA.width !== S) { libereD(); return 0; }
+    return 1 - f * f * (3 - 2 * f);
+  }
+  function finitFondu(x, S2, f) { if (f > 0 && EVD.cvA) { x.globalAlpha = f; x.drawImage(EVD.cvA, -S2 / 2, -S2 / 2, S2, S2); x.globalAlpha = 1; } }
+  function evoRazD(fondu) {              // le dessin revient tel que tu l'as fait (en fondu de « fondu » ms) ; la métamorphose repartira de lui
+    if (EVJ) { EVJ.cv.width = EVJ.cv.height = 1; EVJ = null; }
+    tEvoD = 0; etD = { n: 0, r: 0, s: 0 };
+    var vu = EVD.cv, f = fonduD(); EVD.cv = null; EVD.et = etD;
+    if (!vu) return;
+    if (f > 0 && EVD.cvA && vu.width === S) {   // en plein fondu : le retour part de l'image vue à cet instant (aucun saut)
+      var xv = vu.getContext('2d'); xv.setTransform(1, 0, 0, 1, 0, 0); xv.globalAlpha = f; xv.drawImage(EVD.cvA, 0, 0, S, S); xv.globalAlpha = 1;
+    }
+    libereD();
+    if (fondu && !M.reduit && vu.width === S) { EVD.cvA = vu; EVD.f0 = performance.now(); EVD.fD = fondu; }
+    else vu.width = vu.height = 1;
+    demande();
   }
 
   // ───────────── les aides (12-12, 2a ter) : le trataka guidé, la respiration 5-5, le point au centre ─────────────
@@ -3506,6 +3659,7 @@
   el.miroir.checked = reg.miroir; if (el.csym) el.csym.checked = reg.csym; evoUI(false); souf0 = performance.now(); aidesUI(false);
   root.setAttribute('data-mode', reg.mode); root.setAttribute('data-mat', reg.mat);
   palUI(); couleurs(); volUI(); vitUI(); nuUI(false); papierUI(); etatUI('repos'); boutons();
+  if (el.nu && document.getElementById('md-cn-d')) el.nu.setAttribute('aria-describedby', reg.mode === 'dessin' ? 'md-cn-d' : 'md-cn');
   if (reg.mode === 'dessin') construitBarre();
   taille(); demande();
   setTimeout(peintPastilles, 40);        // les pastilles coloriées viennent juste après le premier mandala
