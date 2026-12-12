@@ -22,7 +22,8 @@
   var el = {
     scene: $('.md-scene'), cv: $('.md-cv'), aide: $('.md-aide'), i1: $('.md-i1'), go: $('.md-go'), stop: $('.md-stop'),
     pe: $('.md-pe'), fin: $('.md-fin'), dire: $('.md-dire'), vol: $('.md-vol input'), volb: $('.md-vol'),
-    annuler: $('.md-annuler'), effacer: $('.md-effacer'), miroir: $('#md-miroir'), csym: $('#md-csym'), evo: $('#md-evo'), vit: $('.md-vitr'), vitv: $('.md-vit-v'),
+    annuler: $('.md-annuler'), effacer: $('.md-effacer'), miroir: $('#md-miroir'), csym: $('#md-csym'), evo: $('#md-evo'), souf: $('#md-souf'), bindu: $('#md-bindu'), souf2: $('.md-souffle'),
+    trk: $('.md-trk'), trkT: $('.md-trk-t'), i2: $('.md-i2'), noir: $('.md-noir'), noirT: $('.md-noir-t'), noirX: $('.md-noir-x'), vit: $('.md-vitr'), vitv: $('.md-vit-v'),
     cpt: $('.md-cpt'), cdire: $('.md-cdire'), nu: $('.md-nu'),
     pcb: $('.md-pc'), pcg: $('.md-pcg'), pcn: $('.md-pcn'), pcl: $('.md-pcl'), pdire: $('.md-pdire'), pk0: $('.md-pk0'), pk0c: $('.md-pk0 canvas')
   };
@@ -58,7 +59,8 @@
     motif: parmi(R0.motif, MOTIFS, D0.motif), couronne: parmi(R0.couronne, COURS, D0.couronne), gab: parmi(R0.gab, GABS, D0.gab),
     csym: R0.csym !== false, pk: typeof R0.pk === 'string' ? R0.pk : '', m: {},
     tech: parmi(R0.tech, C.techniques || ['crayon'], D0.tech || 'crayon'),  // crayon, pastel ou peinture : gardée d'une visite à l'autre
-    evol: R0.evol === true                // la métamorphose (2a bis) : éteinte tant qu'on ne l'a pas choisie
+    evol: R0.evol === true,               // la métamorphose (2a bis) : éteinte tant qu'on ne l'a pas choisie
+    souffle: R0.souffle === true, bindu: R0.bindu === true   // les aides (2a ter) : respirer avec le mandala, le point au centre
   };
   TECH = reg.tech;
   ['meditatif', 'transe', 'dessin'].forEach(function (md) {
@@ -2178,7 +2180,7 @@
   // ───────────── une image ─────────────
   function compose(x, S, t, m, an, aS, kt) {
     var u = S / 2 * U, k = Math.max(0.6, S / 800), z = S / m.S, calme = M.reduit, L3 = m.lu || OR, i, w;
-    var amp = calme ? 0 : 0.011 + 0.01 * kt, per = 11 - 2 * kt;
+    var amp = calme ? 0 : 0.011 + 0.01 * kt, per = 11 - 2 * kt, ks = calme ? 0 : kS;   // ks : la respiration 5-5 (2a ter) remplace le souffle ordinaire
     x.drawImage(m.fond, 0, 0, S, S);
     x.save(); x.translate(S / 2, S / 2);
     if (kt > 0.01) {                             // en transe, la lumière de la palette monte du fond
@@ -2186,7 +2188,7 @@
       x.fillStyle = lt; x.fillRect(-S / 2, -S / 2, S, S);
     }
     for (i = m.c.length - 1; i >= 0; i--) {    // de l'extérieur vers le cœur ; chaque couronne respire avec un léger retard
-      var c = m.c[i], s = 1 + amp * Math.sin(TAU * t / per - i * 0.9);
+      var c = m.c[i], s = 1 + (1 - ks) * amp * Math.sin(TAU * t / per - i * 0.9) + 0.05 * ks * bSouf;
       w = c.cv.width * z * s; x.save(); x.rotate(an[i]);
       x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.drawImage(c.cv, -w / 2, -w / 2, w, w);
       x.restore();
@@ -2884,9 +2886,10 @@
     kT = M.reduit ? cible : kT + (cible - kT) * (1 - Math.exp(-dt / 1.6));
     if (kT > 0.01 && mand && !mand.spi && reg.mode === 'transe') spirale(mand, palVue('transe'));
     if (!M.reduit) {
-      var vit = reg.vit, v = TAU / 240 * (1 + 1.3 * kT) * vit;
+      aidesPas(dt);                             // le point au centre, le ralenti du trataka, le souffle
+      var vit = reg.vit, v = TAU / 240 * (1 + 1.3 * kT) * vit * kR;
       for (var i = 0; i < 4; i++) angs[i] += mand ? mand.c[i].v * v * dt : 0;
-      angS += TAU / 40 * dt * Math.min(vit, 80 / Math.max(8, mand ? mand.bras : 8));
+      angS += TAU / 40 * dt * Math.min(vit, 80 / Math.max(8, mand ? mand.bras : 8)) * kR;
       tb += dt * Math.sqrt(vit);                // la respiration suit la vitesse, plus doucement
       evoPas(dt);                               // la métamorphose, si elle est choisie
       if (reg.mode === 'dessin' && traits.length && !enCours && reg.mat !== 'colorier' && t - geste > 1.2) angD += TAU / 150 * dt * vit;
@@ -2902,8 +2905,9 @@
       var f = (performance.now() - fondu0) / 900;
       if (f >= 1 || M.reduit) ancien = null; else { g.globalAlpha = 1 - f * f * (3 - 2 * f); g.drawImage(ancien, 0, 0, S, S); g.globalAlpha = 1; }
     }
+    if (reg.mode !== 'dessin') aideDessine();
   }
-  function actif() { return !M.reduit && !document.hidden && visible; }
+  function actif() { return !M.reduit && !document.hidden && visible && !noirPlein; }
   function demande() { if (!raf) raf = requestAnimationFrame(image); }
   function instantane() {        // l'image d'avant, pour un fondu enchaîné
     if (M.reduit || !S) return;
@@ -3102,6 +3106,7 @@
     var o;
     if (nom === 'mode') {
       if (v === reg.mode) return;
+      if (TRK && v === 'dessin') trkFin(true);
       evoRaz(); instantane(); reg.mode = v; kT = v === 'transe' ? 1 : 0;   // le fondu enchaîné fait la transition d'un mandala à l'autre
       regenere(); modeUI(); if (/^#m=/.test(location.hash)) lien();
     }
@@ -3138,6 +3143,8 @@
     var t = e.target;
     if (t === el.miroir) { reg.miroir = t.checked; garde(); return; }
     if (t === el.evo) { reg.evol = t.checked; garde(); evoUI(true); return; }
+    if (t === el.souf) { reg.souffle = t.checked; if (reg.souffle && kS < 0.01) souf0 = performance.now(); garde(); aidesUI('souf'); return; }
+    if (t === el.bindu) { reg.bindu = t.checked; garde(); aidesUI('bindu'); return; }
     if (t === el.csym) { reg.csym = t.checked; garde(); return; }
     if (t.name && t.name.indexOf('md-') === 0) change(t.name.slice(3), t.value);
   });
@@ -3182,6 +3189,7 @@
     var b = e.target.closest && e.target.closest('button'); if (!b || !root.contains(b)) return;
     if (b === el.go) { if (etat === 'cours') pause(); else if (etat === 'pause') reprend(); else demarre(); }
     else if (b === el.stop) arrete();
+    else if (b === el.trk) trataka();
     else if (b === el.pe) pleinEcran(!root.classList.contains('md-fs'));
     else if (b === el.pk0) versBarre();
     else if (b.classList.contains('md-co')) { nuB.forEach(function (q) { q.tabIndex = q === b ? 0 : -1; }); basculeCouleur(b.getAttribute('data-c')); }
@@ -3247,7 +3255,7 @@
   function libereVoile() { if (voile) { voile.width = voile.height = 1; voile = null; } }
   function evoPas(dt) {                  // à chaque image : le temps file seulement quand la métamorphose est choisie
     if (dt > 0) evoDt = dt;
-    if (!reg.evol || reg.mode === 'dessin') return;
+    if (!reg.evol || reg.mode === 'dessin' || TRK) return;     // pendant le trataka, le mandala ne change pas
     tEvo += dt;
     if (tEvo >= periodeEvo() && !evoA) { tEvo = 0; evolue(); }
   }
@@ -3275,14 +3283,140 @@
     root.setAttribute('data-evo', reg.evol ? '1' : '0');
     clearInterval(tEvoR); tEvoR = 0; tEvo = 0;
     if (!reg.evol) { evoA = null; libereVoile(); }
-    else if (M.reduit) tEvoR = setInterval(function () { if (!document.hidden && visible && reg.mode !== 'dessin') { evolue(); dessine(); } }, 45000);
+    else if (M.reduit) tEvoR = setInterval(function () { if (!document.hidden && visible && reg.mode !== 'dessin' && !TRK) { evolue(); dessine(); } }, 45000);
     if (dit) dire(M.t(reg.evol ? 'evo_on' : 'evo_off'));
   }
+
+  // ───────────── les aides (12-12, 2a ter) : le trataka guidé, la respiration 5-5, le point au centre ─────────────
+  // Le trataka : 1 min le regard posé sur le point du centre (le mandala ralentit), une cloche, 45 s les yeux fermés sur un écran
+  // noir qui vient en 3 s, une cloche, puis le retour en 8 s. La respiration : le mandala grandit 5 s puis revient 5 s, en temps réel
+  // (la vitesse choisie n'y change rien) ; les trois premiers souffles sont nommés sous le cercle. Le point au centre : un bindu et des
+  // bords plus sombres. La cloche passe par une balise audio. Rien ne clignote : chaque changement est un fondu lent.
+  var TRK = null, TRK_D = [60, 45, 10], kB = 0, kR = 1, kS = 0, souf0 = 0, bSouf = 0, aideCv = null, aideCle = '', cloche = null,
+      tSoufR = 0, soufTxt = null, noirPlein = false, tNoir = 0;
+  function phSouffle() { return (((performance.now() - souf0) / 10000) % 1 + 1) % 1; }   // de 0 à 0,5 : inspire ; de 0,5 à 1 : expire
+  function aidesPas(dt) {                // à chaque image : les fondus du point, du ralenti et du souffle
+    var vers = function (k, c, tau) { return k + (c - k) * (1 - Math.exp(-dt / tau)); };
+    kB = vers(kB, reg.bindu || TRK ? 1 : 0, 0.8);
+    kR = vers(kR, TRK && TRK.ph < 2 ? 0.35 : 1, 2.5);
+    kS = vers(kS, reg.souffle ? 1 : 0, 0.9);
+    if (reg.souffle || kS > 0.001) { var ph = phSouffle(); bSouf = (1 - Math.cos(TAU * ph)) / 2; legende(ph); }
+  }
+  function legende(ph) {                 // « Inspire », « Expire » : les trois premiers souffles (toujours, sans mouvement)
+    if (!el.souf2) return;
+    var vu = reg.souffle && reg.mode !== 'dessin' && !(TRK && TRK.ph === 1) && (M.reduit || performance.now() - souf0 < 30000);
+    var w = vu ? M.t(ph < 0.5 ? 'souf_in' : 'souf_out') : '';
+    if (w === soufTxt) return;
+    soufTxt = w;
+    if (w) el.souf2.textContent = w;
+    el.souf2.classList.toggle('on', !!w);
+  }
+  function aideImage() {                 // le point au centre et les bords plus sombres, dessinés une fois pour cette taille et ce papier
+    var clair = !!mand.clair, L = mand.lu || OR, cle = S + '|' + clair + '|' + L[1].join() + '|' + L[2].join();
+    if (aideCv && aideCle === cle) return aideCv;
+    if (!aideCv) aideCv = toile0(S); else if (aideCv.width !== S) aideCv.width = aideCv.height = S;
+    var x = aideCv.getContext('2d'), m = S / 2, sombre = clair ? [44, 26, 12] : [0, 0, 0], v, h, rb = Math.max(2.5, m * 0.018);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, S, S); x.translate(m, m);
+    v = x.createRadialGradient(0, 0, m * 0.4, 0, 0, m);
+    v.addColorStop(0, rgba(sombre, 0)); v.addColorStop(0.6, rgba(sombre, clair ? 0.1 : 0.16)); v.addColorStop(1, rgba(sombre, clair ? 0.38 : 0.55));
+    x.fillStyle = v; x.beginPath(); x.arc(0, 0, m, 0, TAU); x.fill();
+    h = x.createRadialGradient(0, 0, 0, 0, 0, rb * 6);
+    if (clair) { h.addColorStop(0, rgba([255, 249, 235], 0.85)); h.addColorStop(0.4, rgba(L[1], 0.25)); h.addColorStop(1, rgba(L[1], 0)); }
+    else { h.addColorStop(0, rgba(L[2], 0.8)); h.addColorStop(0.35, rgba(L[1], 0.28)); h.addColorStop(1, rgba(L[1], 0)); }
+    x.fillStyle = h; x.beginPath(); x.arc(0, 0, rb * 6, 0, TAU); x.fill();
+    if (clair) { x.strokeStyle = rgba([255, 248, 230], 0.8); x.lineWidth = rb * 0.35; x.beginPath(); x.arc(0, 0, rb * 1.25, 0, TAU); x.stroke(); }
+    x.fillStyle = clair ? rgba([36, 16, 8], 0.92) : rgba([255, 250, 236], 0.97); x.beginPath(); x.arc(0, 0, rb, 0, TAU); x.fill();
+    aideCle = cle; return aideCv;
+  }
+  function aideDessine() {               // par-dessus tout le reste : le point ne bouge jamais
+    if (kB < 0.004 || reg.mode === 'dessin' || !mand || !S) return;
+    g.globalAlpha = Math.min(1, kB); g.drawImage(aideImage(), 0, 0); g.globalAlpha = 1;
+  }
+  function aidesUI(dit) {                // les deux cases ; sans mouvement (réglage du système), le souffle est nommé à chaque fois
+    if (el.souf) el.souf.checked = reg.souffle;
+    if (el.bindu) el.bindu.checked = reg.bindu;
+    clearInterval(tSoufR); tSoufR = 0;
+    if (reg.souffle && M.reduit) { legende(phSouffle()); tSoufR = setInterval(function () { legende(phSouffle()); }, 250); }
+    if (!reg.souffle) legende(0);
+    if (M.reduit) { kB = reg.bindu || TRK ? 1 : 0; kS = 0; dessine(); }
+    if (dit) dire(M.t(dit === 'souf' ? (reg.souffle ? 'souf_on' : 'souf_off') : (reg.bindu ? 'bindu_on' : 'bindu_off')));
+    last = 0; demande();
+  }
+  function prepareCloche() {             // la cloche du trataka : une balise audio, ouverte par le clic (iOS ne la laisse jouer qu'ainsi)
+    try {
+      if (!cloche) { cloche = new Audio(M.base + 'gongs/bol.mp3'); cloche.preload = 'auto'; }
+      cloche.muted = true;
+      var p = cloche.play(), fin = function () { cloche.pause(); cloche.currentTime = 0; cloche.muted = false; };
+      if (p && p.then) p.then(fin).catch(function () { cloche.muted = false; }); else fin();
+    } catch (e) {}
+  }
+  function sonne() {
+    if (!cloche) return;
+    try {
+      cloche.pause(); cloche.currentTime = 0; cloche.muted = false; cloche.volume = Math.max(0.3, Math.min(0.8, reg.vol * 0.75));
+      var p = cloche.play(); if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  function noir(on, duree) {             // l'écran noir des yeux fermés : il vient en 3 s, repart en 8 s
+    var n = el.noir; if (!n) return;
+    clearTimeout(tNoir); noirPlein = false;
+    var d = duree || (on ? (M.reduit ? 1.2 : 3) : (M.reduit ? 2 : 8));
+    n.style.transitionDuration = d + 's';
+    if (on) {                            // posé au plus haut de la page (ou dans le plein écran) : rien ne passe par-dessus, pas même l'en-tête
+      var hote = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+      if (n.parentNode !== hote) hote.appendChild(n);
+      n.hidden = false; void n.offsetWidth; n.classList.add('on');
+      tNoir = setTimeout(function () { noirPlein = true; }, d * 1000 + 300);          // tout noir : le mandala cesse de se dessiner
+    } else {
+      n.classList.remove('on'); last = 0; demande();
+      tNoir = setTimeout(function () { n.hidden = true; ecrit(el.noirT, ''); }, d * 1000 + 100);
+    }
+  }
+  function trataka() {                   // le bouton : commence le trataka, ou l'arrête
+    if (TRK) { trkFin(true); return; }
+    if (reg.mode === 'dessin') return;
+    evoRaz(); prepareCloche(); M.eveil(true);
+    TRK = { ph: 0, t0: performance.now(), iv: 0 };
+    ecrit(el.trkT, M.t('trk_arreter'));
+    dire(M.t('trk_debut'));
+    if (el.scene.scrollIntoView) el.scene.scrollIntoView({ block: 'center', behavior: M.reduit ? 'auto' : 'smooth' });
+    if (M.reduit) { kB = 1; dessine(); }
+    TRK.iv = setInterval(trkTic, 250); trkTic();
+    last = 0; demande();
+    M.mesure('trataka', { mode: reg.mode });
+  }
+  function trkTic() {                    // les trois temps, et ce qu'il reste sous le cercle (et sur l'écran noir)
+    if (!TRK) return;
+    M.eveil(true);                       // l'écran reste allumé jusqu'au bout, même si une séance finit pendant le trataka
+    var e = (performance.now() - TRK.t0) / 1000, d0 = TRK_D[0], d1 = d0 + TRK_D[1], d2 = d1 + TRK_D[2], txt;
+    if (TRK.ph === 0 && e >= d0) { TRK.ph = 1; sonne(); dire(M.t('trk_ferme')); noir(true); legende(phSouffle()); }
+    if (TRK.ph === 1 && e >= d1) { TRK.ph = 2; sonne(); dire(M.t('trk_ouvre')); noir(false); ecrit(el.noirT, ''); }
+    if (TRK.ph === 2 && e >= d2) { trkFin(false); return; }
+    txt = TRK.ph === 0 ? M.t('trk_i_fixe', { t: M.horloge(Math.max(0, Math.ceil(d0 - e))) })
+        : TRK.ph === 1 ? M.t('trk_i_yeux', { t: M.horloge(Math.max(0, Math.ceil(d1 - e))) }) : M.t('trk_i_ouvre');
+    el.i2.hidden = false; ecrit(el.i2, txt);
+    if (TRK.ph === 1) ecrit(el.noirT, txt);
+  }
+  function trkFin(arret) {               // la fin, ou l'arrêt (bouton, Échap, passage au Dessin) : le retour reste un fondu
+    if (!TRK) return;
+    var ph = TRK.ph;
+    clearInterval(TRK.iv); TRK = null;
+    if (ph === 1 || (el.noir && !el.noir.hidden && el.noir.classList.contains('on'))) noir(false, arret ? 1.5 : null);
+    ecrit(el.trkT, M.t('trk_bouton'));
+    el.i2.hidden = true; ecrit(el.i2, '');
+    if (etat !== 'cours') M.eveil(false);
+    dire(M.t(arret ? 'trk_stop' : 'trk_finit'));
+    if (M.reduit) { kB = reg.bindu ? 1 : 0; dessine(); }
+    if (reg.souffle) legende(phSouffle());
+    tEvo = 0; last = 0; demande();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && TRK) trkFin(true); });
+  if (el.noirX) el.noirX.addEventListener('click', function () { trkFin(true); });   // l'écran noir peut quitter la page du mandala
 
   // ───────────── départ ─────────────
   ['mode', 'duree', 'son', 'sym', 'trait', 'mat', 'papier', 'motif', 'couronne', 'gab'].forEach(function (n) { coche(n, reg[n]); });
   coche('style', reg.m.meditatif.style); coche('styleT', reg.m.transe.style); coche('tech', reg.tech); root.setAttribute('data-tech', reg.tech);
-  el.miroir.checked = reg.miroir; if (el.csym) el.csym.checked = reg.csym; evoUI(false);
+  el.miroir.checked = reg.miroir; if (el.csym) el.csym.checked = reg.csym; evoUI(false); souf0 = performance.now(); aidesUI(false);
   root.setAttribute('data-mode', reg.mode); root.setAttribute('data-mat', reg.mat);
   palUI(); couleurs(); volUI(); vitUI(); nuUI(false); papierUI(); etatUI('repos'); boutons();
   if (reg.mode === 'dessin') construitBarre();

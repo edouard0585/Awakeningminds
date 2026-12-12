@@ -10,6 +10,9 @@ Deuxième tour (12-12-2026, demande d'Edouard), livré en trois étapes (ETAPE c
   2b : la transe a ses quatre formes (Spirale, Tourbillon, Ondes, Cristal) et ses palettes sur papier noir teinté, avec
        leur lueur (Feu, Aurore boréale, Cosmos, Néon) ; « Au hasard » choisit parmi celles du mode.
   2c : trois outils de plus pour créer dans le même style : Motifs, Couronne, Colorier.
+  En plus (12-12) : la Technique (crayon, pastel ou peinture) ; l'outil « Trait libre » (ex-Crayon) ; la Métamorphose (formes et
+  couleurs qui changent seules, en fondus lents) ; les aides « Approfondir » : trataka guidé (1 min sur le centre, 45 s les yeux
+  fermés sur un écran noir), respiration 5-5 avec le mandala, point au centre.
 Les anciens liens restent bons : leurs palettes sont toujours là (ANCIENNES sert si l'une d'elles change un jour).
 Lien #m=<graine>.<palette>[.<couleurs>]-<forme> ; la palette (sinon la forme) dit le mode.
 Minuterie 3, 5 ou 10 min avec bols, monocorde ou aum en boucle (MDO.boucle) ; plein écran ; mouvement réduit : image fixe.
@@ -145,6 +148,40 @@ EVO_TXT = {
            'on': 'Metamorphosis on. The mandala will slowly transform.', 'off': 'Metamorphosis off.'},
     'es': {'titre': 'Metamorfosis', 'case': 'El mandala se transforma solo', 'aide': 'Formas y colores cambian muy despacio, en un fundido suave.',
            'on': 'Metamorfosis activada. El mandala se transformará despacio.', 'off': 'Metamorfosis detenida.'},
+}
+# 12-12 (2a ter, Edouard : « fonctionnalité mandala pour intensifier transe et méditation ») : les trois aides les plus fortes.
+# Le trataka guidé (1 min sur le centre, 45 s les yeux fermés sur un écran noir, un retour doux), la respiration 5-5, le point au centre.
+AIDES_TXT = {
+    'fr': {'apf_titre': 'Approfondir', 'apf_souf': 'Respirer avec le mandala', 'apf_bindu': 'Point au centre',
+           'apf_aide': 'Le mandala s’ouvre 5 s quand tu inspires et se referme 5 s quand tu expires. Le point au centre retient le regard.',
+           'trk_bouton': 'Trataka guidé', 'trk_arreter': 'Arrêter le trataka', 'trk_x': 'Arrêter',
+           'trk_debut': 'Trataka : fixe le point au centre, sans forcer. Cligne des yeux si besoin.',
+           'trk_ferme': 'Ferme les yeux. Garde l’image du mandala en toi.', 'trk_ouvre': 'Ouvre doucement les yeux.',
+           'trk_finit': 'Trataka terminé.', 'trk_stop': 'Trataka arrêté.',
+           'trk_i_fixe': 'Fixe le centre · {t}', 'trk_i_yeux': 'Yeux fermés · {t}', 'trk_i_ouvre': 'Ouvre doucement les yeux',
+           'souf_in': 'Inspire', 'souf_out': 'Expire',
+           'souf_on': 'Respiration guidée : inspire quand le mandala s’ouvre, expire quand il se referme.', 'souf_off': 'Respiration guidée arrêtée.',
+           'bindu_on': 'Point au centre affiché.', 'bindu_off': 'Point au centre retiré.'},
+    'en': {'apf_titre': 'Go deeper', 'apf_souf': 'Breathe with the mandala', 'apf_bindu': 'Center point',
+           'apf_aide': 'The mandala opens for 5 s as you breathe in and closes for 5 s as you breathe out. The center point holds your gaze.',
+           'trk_bouton': 'Guided trataka', 'trk_arreter': 'Stop the trataka', 'trk_x': 'Stop',
+           'trk_debut': 'Trataka: rest your gaze on the center point, without strain. Blink whenever you need.',
+           'trk_ferme': 'Close your eyes. Keep the image of the mandala within you.', 'trk_ouvre': 'Gently open your eyes.',
+           'trk_finit': 'Trataka complete.', 'trk_stop': 'Trataka stopped.',
+           'trk_i_fixe': 'Gaze at the center · {t}', 'trk_i_yeux': 'Eyes closed · {t}', 'trk_i_ouvre': 'Gently open your eyes',
+           'souf_in': 'Breathe in', 'souf_out': 'Breathe out',
+           'souf_on': 'Guided breathing: breathe in as the mandala opens, breathe out as it closes.', 'souf_off': 'Guided breathing off.',
+           'bindu_on': 'Center point on.', 'bindu_off': 'Center point off.'},
+    'es': {'apf_titre': 'Profundizar', 'apf_souf': 'Respirar con el mandala', 'apf_bindu': 'Punto central',
+           'apf_aide': 'El mandala se abre 5 s cuando inhalas y se cierra 5 s cuando exhalas. El punto central sostiene la mirada.',
+           'trk_bouton': 'Trataka guiado', 'trk_arreter': 'Detener el trataka', 'trk_x': 'Detener',
+           'trk_debut': 'Trataka: posa la mirada en el punto central, sin forzar. Parpadea cuando lo necesites.',
+           'trk_ferme': 'Cierra los ojos. Guarda dentro de ti la imagen del mandala.', 'trk_ouvre': 'Abre los ojos con suavidad.',
+           'trk_finit': 'Trataka terminado.', 'trk_stop': 'Trataka detenido.',
+           'trk_i_fixe': 'Mira el centro · {t}', 'trk_i_yeux': 'Ojos cerrados · {t}', 'trk_i_ouvre': 'Abre los ojos con suavidad',
+           'souf_in': 'Inhala', 'souf_out': 'Exhala',
+           'souf_on': 'Respiración guiada: inhala cuando el mandala se abre, exhala cuando se cierra.', 'souf_off': 'Respiración guiada detenida.',
+           'bindu_on': 'Punto central activado.', 'bindu_off': 'Punto central desactivado.'},
 }
 # 12-12 (retour sur la 2a) : en Dessin, « Commencer » dit ce qu'il fait
 GO_DESSIN = {'fr': 'Lancer le son et le minuteur', 'en': 'Start sound and timer', 'es': 'Iniciar sonido y temporizador'}
@@ -341,7 +378,7 @@ CSS = """
 .md-mini img,.md-mini svg{width:24px;height:24px;margin:0;border:0;border-radius:0;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .md-mini[disabled] img{filter:grayscale(.7)}
 .md[data-mode=dessin] .md-c,.md:not([data-mode=dessin]) .md-d{display:none!important}
-.md:not([data-mode=meditatif]) .md-cm,.md:not([data-mode=transe]) .md-ct,.md[data-mode=dessin] .md-evo{display:none!important}
+.md:not([data-mode=meditatif]) .md-cm,.md:not([data-mode=transe]) .md-ct,.md[data-mode=dessin] .md-evo,.md[data-mode=dessin] .md-apf,.md[data-mode=dessin] .md-trk{display:none!important}
 .md-r{display:grid;gap:18px;min-width:0}
 .md-r fieldset{border:0;margin:0;padding:0;min-width:0}
 .md-r legend{padding:0;margin:0 0 9px}
@@ -355,7 +392,7 @@ CSS = """
 .md-pals [hidden]{display:none!important}
 .md-st,.md-pp,.md-ou,.md-mo,.md-cr{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .md-r input:checked+label .md-st,.md-paps input:checked+label svg,.md-outs input:checked+label svg,.md-mots input:checked+label svg,.md-cous input:checked+label svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(var(--md-h),.6))}
-.md-styles+.md-cn,.md-techs+.md-cn{margin:9px 0 0}
+.md-styles+.md-cn,.md-techs+.md-cn,.md-aides+.md-cn{margin:9px 0 0}
 .md-pt{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .md-pals input:checked+label .md-pt{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(var(--md-h),.6))}
 .md-cpt{display:inline-block;margin-left:6px;padding:3px 8px;border:1px solid rgba(var(--md-h),.45);border-radius:99px;background:rgba(var(--md-h),.1);
@@ -431,6 +468,23 @@ html.md-fs-on .ot-card.ot-mandala{z-index:150}
 @media(max-width:820px){.md{grid-template-columns:1fr;gap:22px}.md-scene,.md-pc{width:min(92vw,430px)}.md-fin{grid-column:1;grid-row:auto}}
 @media(max-width:380px){.md-mini{padding:0 12px 0 8px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.md.md-fs .md-cmd,.md.md-fs .md-act,.md.md-fs .md-info,.md.md-fs .md-pe{transition:none}.md-vit{display:none}.md-pulse .md-pk canvas{animation:none}.md-pk canvas,.md-co canvas{transition:none}}
+.md-i2{display:block;color:var(--gold);font-weight:600}
+.md-i1:empty+.md-i2{margin-top:0}
+.md-souffle{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);margin:0;padding:5px 15px;border-radius:999px;background:rgba(12,9,22,.62);border:1px solid rgba(243,217,164,.28);
+ color:#f6e7c6;font:600 12.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .8s;pointer-events:none}
+.md-souffle.on{opacity:1}
+.md-noir{position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;transition:opacity 3s ease;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;
+ padding:0 16px max(28px,env(safe-area-inset-bottom))}
+.md-noir.on{opacity:1}
+.md-noir:not(.on){pointer-events:none}
+.md-noir>*{opacity:0;transition:opacity .4s}
+.md-noir.on>*{opacity:1;transition:opacity 1s 2.4s}
+.md-noir[hidden]{display:none}
+.md-noir-t{margin:0;min-height:20px;color:#8a847a;font:14px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.md-noir-x{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:transparent;color:#a39d92;font:600 14px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;cursor:pointer}
+.md-noir-x:hover{border-color:rgba(255,255,255,.45);color:#cfc8bb}
+.md-noir-x:focus-visible{outline:2px solid #a39d92;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.md-souffle{transition:none}}
 """
 
 # icônes dessinées (plein écran, annuler) : or en dégradé, cerné d'encre, un reflet
@@ -816,7 +870,7 @@ def widget(c):
         for v in PAL_AFF)
     sn, pn, on, oa, pc, dt = STY_NOMS[c.lang], PAP_NOMS[c.lang], OUT_NOMS[c.lang], OUT_AIDE[c.lang], PC_TXT[c.lang], DES_TXT[c.lang]
     styles_m = radios('style', FAMILLES['meditatif'] + ['hasard'], d0['style'], lambda v: STY_ICONES[v] + E(sn[v]))
-    tn, ev = TECH_NOMS[c.lang], EVO_TXT[c.lang]
+    tn, ev, ap = TECH_NOMS[c.lang], EVO_TXT[c.lang], AIDES_TXT[c.lang]
     techs = radios('tech', TECHNIQUES, d0['tech'], lambda v: TECH_ICONES[v] + E(tn[v]))
     styles_t = radios('styleT', FAMILLES['transe'] + ['hasard'], d0['style'] if d0['style'] in FAMILLES['transe'] else 'hasard', lambda v: STY_ICONES['hasardT' if v == 'hasard' and T2B else v] + E(sn[v]))
     papiers = radios('papier', PAPIERS, d0['papier'], lambda v: PAP_ICONES[v] + E(pn[v]))
@@ -869,11 +923,12 @@ def widget(c):
         '<div class="md-pcl" role="radiogroup" aria-labelledby="md-pc-k" aria-describedby="md-pc-a"></div>'
         '<span class="ot-sr md-pdire" aria-live="polite" aria-atomic="true"></span></div>'
         f'<div class="md-scene"><canvas class="md-cv" role="img" aria-label="{E(o["aria"])}"></canvas>'
-        f'<p class="md-aide" hidden>{E(o["aide_dessin"])}</p>'
+        f'<p class="md-aide" hidden>{E(o["aide_dessin"])}</p><p class="md-souffle" aria-hidden="true"></p>'
         f'<button type="button" class="md-pe" aria-pressed="false" aria-label="{E(o["plein"])}" title="{E(o["plein"])}">{PE}</button></div>'
-        '<p class="md-info"><span class="md-i1"></span></p>'
+        '<p class="md-info"><span class="md-i1"></span><span class="md-i2" hidden></span></p>'
         f'<div class="md-cmd"><button type="button" class="ot-btn md-go">{E(o["commencer"])}</button>'
-        f'<button type="button" class="ot-btn2 md-stop" hidden>{E(o["arreter"])}</button></div>'
+        f'<button type="button" class="ot-btn2 md-stop" hidden>{E(o["arreter"])}</button>'
+        f'<button type="button" class="ot-btn2 md-trk"><span class="md-trk-t">{E(ap["trk_bouton"])}</span></button></div>'
         '<div class="md-act">'
         + mini('md-nouveau md-c', 'nouveau', o['nouveau'])
         + mini('md-annuler md-d', 'annuler', o['annuler'], ' disabled')
@@ -885,6 +940,10 @@ def widget(c):
         '<div class="md-r">'
         f'<fieldset><legend class="ot-k">{E(o["mode"])}</legend><div class="ot-seg md-modes" role="radiogroup">{modes}</div>'
         f'<p class="md-prudence">{E(o["prudence"])}</p></fieldset>'
+        f'<fieldset class="md-apf"><legend class="ot-k">{E(ap["apf_titre"])}</legend><div class="ot-seg md-aides">'
+        f'<input type="checkbox" id="md-souf"><label for="md-souf">{E(ap["apf_souf"])}</label>'
+        f'<input type="checkbox" id="md-bindu"><label for="md-bindu">{E(ap["apf_bindu"])}</label></div>'
+        f'<p class="md-cn">{E(ap["apf_aide"])}</p></fieldset>'
         f'<fieldset class="md-cm"><legend class="ot-k">{E(sn["titre"])}</legend><div class="ot-seg md-styles" role="radiogroup">{styles_m}</div>'
         f'<p class="md-cn">{E(sn["aide"])}</p></fieldset>'
         f'<fieldset class="md-ct"><legend class="ot-k">{E(sn["titre"])}</legend><div class="ot-seg md-styles" role="radiogroup">{styles_t}</div>'
@@ -912,7 +971,8 @@ def widget(c):
         '<ul class="md-stats"><li class="md-s1"></li><li class="md-s2"></li><li class="md-s3"></li></ul>'
         f'<p class="ot-p">{E(o["fin_p"])}</p><div class="md-cmd"><button type="button" class="ot-btn2 md-encore">{E(o["encore"])}</button>'
         f'<button type="button" class="ot-btn2" data-ot-partage data-texte="{E(o["partage"])}">{E(c.cm["partager"])}</button></div>'
-        + meds + c.bloc_app(o['fin_app'], 'fin') + '</div></div>')
+        + meds + c.bloc_app(o['fin_app'], 'fin') + '</div>'
+        f'<div class="md-noir" hidden><p class="md-noir-t" aria-hidden="true"></p><button type="button" class="md-noir-x">{E(ap["trk_x"])}</button></div></div>')
 
 
 def donnees(c):
@@ -932,6 +992,7 @@ def donnees(c):
                       modes=o['modes'], palettes=PAL_NOMS[c.lang], consignes=o['consignes'], commencer_d=GO_DESSIN[c.lang],
                       techs={k: TECH_NOMS[c.lang][k] for k in TECHNIQUES}, tech_dire=TECH_NOMS[c.lang]['dire'],
                       evo_on=EVO_TXT[c.lang]['on'], evo_off=EVO_TXT[c.lang]['off'],
+                      **{k: v for k, v in AIDES_TXT[c.lang].items() if k.startswith(('trk_', 'souf_', 'bindu_'))},
                       coul_1=ct['un'], coul_n=ct['n'], coul_max=ct['max'], coul_min=ct['min'],
                       styles={f: sn[f] for f in FAM_MED + FAM_TR8 + ['soleil', 'hasard']}, dire_style=sn['dire'],
                       pc_dire=pc['dire'], pk_aria=pc['pk'], gab_dire=dt['gab_dire'],
