@@ -91,7 +91,7 @@
          "Tu dibujo toma el estilo de los mandalas animados: tinta fina, luego lápiz, pastel o pintura. Elige entre nueve herramientas, de los pétalos a la cinta, y tres papeles. Un solo toque coloca un motivo o toda una corona.",
          "Tu color sigue siendo el que tocaste, encima del dibujo o en tus colores. Sirve para todas las herramientas, también la tinta.",
          "El caleidoscopio lo inventó en 1816 el científico escocés David Brewster. Su nombre viene del griego y significa «observar formas bellas»."],
-   "ul": ["**Deshacer** quita el último trazo. Después de «Borrar», también recupera todo el dibujo.",
+   "ul": ["**Deshacer y Rehacer**, abajo a la izquierda del dibujo, quitan o recuperan tu último paso. Incluso «Borrar» se puede deshacer. Con teclado, Ctrl+Z deshace y Mayús+Ctrl+Z rehace (⌘ en Mac).",
           "**Guardar imagen** crea una imagen JPEG cuadrada de 2048 píxeles, sin logotipo ni marca de agua.",
           "**Cuando te detienes**, tu dibujo gira despacio sobre sí mismo. Con la metamorfosis, también cambia de formas y colores, y vuelve en cuanto lo tocas."],
    "p2": ["¿No te apetece dibujar? Colorea un mandala ya hecho, zona por zona. «Nuevo mandala» también crea otro cada vez, siempre único."],

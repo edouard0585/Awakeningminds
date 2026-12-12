@@ -22,7 +22,7 @@
   var el = {
     scene: $('.md-scene'), cv: $('.md-cv'), aide: $('.md-aide'), i1: $('.md-i1'), go: $('.md-go'), stop: $('.md-stop'),
     pe: $('.md-pe'), fin: $('.md-fin'), dire: $('.md-dire'), vol: $('.md-vol input'), volb: $('.md-vol'),
-    annuler: $('.md-annuler'), effacer: $('.md-effacer'), miroir: $('#md-miroir'), csym: $('#md-csym'), evo: $('#md-evo'), souf: $('#md-souf'), bindu: $('#md-bindu'), souf2: $('.md-souffle'),
+    annuler: $('.md-annuler'), retablir: $('.md-retablir'), effacer: $('.md-effacer'), miroir: $('#md-miroir'), csym: $('#md-csym'), evo: $('#md-evo'), souf: $('#md-souf'), bindu: $('#md-bindu'), souf2: $('.md-souffle'),
     trk: $('.md-trk'), trkT: $('.md-trk-t'), i2: $('.md-i2'), noir: $('.md-noir'), noirT: $('.md-noir-t'), noirX: $('.md-noir-x'), vit: $('.md-vitr'), vitv: $('.md-vit-v'),
     cpt: $('.md-cpt'), cdire: $('.md-cdire'), nu: $('.md-nu'),
     pcb: $('.md-pc'), pcg: $('.md-pcg'), pcn: $('.md-pcn'), pcl: $('.md-pcl'), pdire: $('.md-pdire'), pk0: $('.md-pk0'), pk0c: $('.md-pk0 canvas')
@@ -2348,7 +2348,9 @@
   // de plus : motifs, couronne, colorier (plus bas). Ce qui est posé cache ce qui est dessous ; le grain du papier reste visible.
   // L'historique garde tout dans l'ordre (traits, motifs, couronnes, dessin à colorier, zones coloriées) : « Annuler » retire
   // toujours le dernier geste.
-  var traits = [], gardeEfface = null, enCours = null, couche = null, vif = null, vifSale = true, angD = 0, geste = 0, nTr = 0;
+  // 2g : l'historique. Chaque geste (un trait, un motif, une couronne, une zone coloriée, un autre dessin à colorier) et chaque
+  // « Effacer » y entre ; « Annuler » le défait pas à pas, « Rétablir » le refait. Un geste neuf efface ce qui restait à rétablir.
+  var traits = [], histo = [], refaire = [], enCours = null, couche = null, vif = null, vifSale = true, angD = 0, geste = 0, nTr = 0;
   var TAILLES = { encre: [2.4, 4.2, 6.6], crayon: [8, 13, 20], forme: [1.5, 2.2, 3.2], ruban: [9, 14, 21], petales: [12, 17, 24], points: [7, 11, 17] };
   var ADD = !!(window.DOMMatrix && Path2D.prototype.addPath), MATS = {}, REMPLIT = { gomme: 1, remplit: 1, plein: 1 };
   function matrices(s, m) {              // les copies : tournées (d) et, avec l'effet miroir, retournées (m)
@@ -2539,7 +2541,7 @@
     var b = el.cv.getBoundingClientRect(), x = ((e.clientX - b.left) / b.width * 2 - 1) / U, y = ((e.clientY - b.top) / b.height * 2 - 1) / U;
     var c = Math.cos(-angD), s = Math.sin(-angD); return [x * c - y * s, x * s + y * c];
   }
-  function ajoute(tr) { evoRazD(0); traits.push(tr); gardeEfface = null; }
+  function ajoute(tr) { evoRazD(0); traits.push(tr); histo.push({ tr: tr }); refaire = []; }
   el.cv.addEventListener('pointerdown', function (e) {
     if (reg.mode !== 'dessin' || e.button > 0) return;
     e.preventDefault(); try { el.cv.setPointerCapture(e.pointerId); } catch (er) {}
@@ -2569,13 +2571,30 @@
     geste = performance.now() / 1000; boutons(); demande();
   }
   el.cv.addEventListener('pointerup', lache); el.cv.addEventListener('pointercancel', lache);
-  function annule() {
-    if (traits.length) traits.pop(); else if (gardeEfface) { traits = gardeEfface; gardeEfface = null; }
-    refaitCouche(); outilsUI(); boutons(); demande();
+  function annule() {                    // 2g : défait le dernier geste, ou « Effacer » (le dessin revient)
+    if (enCours) return;
+    var op = histo.pop() || (traits.length ? { tr: traits[traits.length - 1] } : null);
+    if (!op) return;
+    evoTouche();                         // pendant la métamorphose : le dessin revient en fondu, sans le geste défait
+    if (op.efface) traits = op.efface; else traits.pop();
+    refaire.push(op); apresHisto('annule_dire');
   }
-  function efface() { if (!traits.length) return; gardeEfface = traits; traits = []; refaitCouche(); outilsUI(); boutons(); M.bulle(M.t('efface_ok')); demande(); }
+  function retablit() {                  // 2g : refait le dernier geste défait
+    if (enCours || !refaire.length) return;
+    var op = refaire.pop();
+    evoTouche();
+    if (op.efface) { op.efface = traits; traits = []; } else traits.push(op.tr);
+    histo.push(op); apresHisto('retabli_dire');
+  }
+  function apresHisto(cle) {
+    refaitCouche();
+    var e = etatGab();                   // le dessin à colorier revenu par « Annuler » : le choix du panneau le suit
+    if (e.fam && e.fam !== reg.gab) { reg.gab = e.fam; var r = $('#md-gab-' + e.fam); if (r) r.checked = true; garde(); }
+    outilsUI(); boutons(); dire(M.t(cle)); demande();
+  }
+  function efface() { if (!traits.length) return; histo.push({ efface: traits }); refaire = []; traits = []; refaitCouche(); outilsUI(); boutons(); M.bulle(M.t('efface_ok')); demande(); }
   function boutons() {
-    el.annuler.disabled = !traits.length && !gardeEfface; el.effacer.disabled = !traits.length;
+    el.annuler.disabled = !traits.length && !histo.length; if (el.retablir) el.retablir.disabled = !refaire.length; el.effacer.disabled = !traits.length;
     var vide = !traits.length && !enCours;
     el.aide.hidden = !(reg.mode === 'dessin' && vide && reg.mat !== 'colorier');
     var a = (T.aides || {})[reg.mat === 'motifs' || reg.mat === 'couronne' ? reg.mat : 'trait']; if (a) ecrit(el.aide, a);
@@ -3326,9 +3345,24 @@
     else if (b.classList.contains('md-enr')) enregistre();
     else if (b.classList.contains('md-part')) M.partage({ titre: document.title, texte: M.t('partage_m'), url: location.origin + location.pathname + ancre() });
     else if (b === el.annuler) annule();
+    else if (b === el.retablir) retablit();
     else if (b === el.effacer) efface();
     else if (b.classList.contains('md-encore')) { etatUI('repos'); el.go.focus(); }
   });
+  // 2g : au clavier, Ctrl+Z (⌘Z sur Mac) annule, Maj+Ctrl+Z ou Ctrl+Y rétablit, en Dessin (jamais dans un champ de texte)
+  document.addEventListener('keydown', function (e) {
+    if (reg.mode !== 'dessin' || !visible || !(e.ctrlKey || e.metaKey) || e.altKey) return;   // seulement quand l'outil est à l'écran
+    var k = String(e.key || '').toLowerCase(), c = e.target || {};
+    if (k !== 'z' && k !== 'y') return;
+    if (c.isContentEditable || /^(TEXTAREA|SELECT)$/.test(c.tagName || '') || (c.tagName === 'INPUT' && !/^(checkbox|radio|range|button|submit)$/.test(c.type))) return;
+    e.preventDefault();
+    if (k === 'y' || e.shiftKey) retablit(); else annule();
+  });
+  (function () {                 // 2g : le raccourci dans l'infobulle des deux boutons
+    var mac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '');
+    if (el.annuler) el.annuler.title = M.t('annuler') + ' (' + (mac ? '⌘Z' : 'Ctrl+Z') + ')';
+    if (el.retablir) el.retablir.title = M.t('retablir') + ' (' + (mac ? '⇧⌘Z' : M.t('maj') + '+Ctrl+Z') + ')';
+  })();
   // liens du texte de la page : « essayer le mode transe », « dessiner un mandala »…
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-ot]'); if (!a) return;
@@ -3561,7 +3595,9 @@
     var vu = EVD.cv, f = fonduD(); EVD.cv = null; EVD.et = etD;
     if (!vu) return;
     if (f > 0 && EVD.cvA && vu.width === S) {   // en plein fondu : le retour part de l'image vue à cet instant (aucun saut)
-      var xv = vu.getContext('2d'); xv.setTransform(1, 0, 0, 1, 0, 0); xv.globalAlpha = f; xv.drawImage(EVD.cvA, 0, 0, S, S); xv.globalAlpha = 1;
+      var xv = vu.getContext('2d'); xv.setTransform(1, 0, 0, 1, 0, 0);
+      xv.globalCompositeOperation = 'destination-in'; xv.fillStyle = 'rgba(0,0,0,' + (1 - f) + ')'; xv.fillRect(0, 0, S, S);   // 2f : l'image neuve telle
+      xv.globalCompositeOperation = 'source-over'; xv.globalAlpha = f; xv.drawImage(EVD.cvA, 0, 0, S, S); xv.globalAlpha = 1;   // qu'elle se voyait (1 - f), puis l'ancienne (f)
     }
     libereD();
     if (fondu && !M.reduit && vu.width === S) { EVD.cvA = vu; EVD.f0 = performance.now(); EVD.fD = fondu; }

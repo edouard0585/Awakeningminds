@@ -91,7 +91,7 @@
          "Ton dessin prend le style des mandalas animés : encre fine, puis crayon, pastel ou peinture. Choisis parmi neuf outils, des pétales au ruban, et trois papiers. Un seul toucher pose un motif ou toute une couronne.",
          "Ta couleur reste celle que tu as touchée, au-dessus du dessin ou dans tes couleurs. Elle vaut pour tous les outils, même l’encre.",
          "Le kaléidoscope a été inventé en 1816 par l’Écossais David Brewster. Son nom vient du grec et veut dire « observer de belles formes »."],
-   "ul": ["**Annuler** retire le dernier trait. Après « Effacer », il fait aussi revenir tout le dessin.",
+   "ul": ["**Annuler et Rétablir**, en bas à gauche du dessin, défont puis refont ton dernier geste. Même « Effacer » se défait. Au clavier, Ctrl+Z annule et Maj+Ctrl+Z rétablit (⌘ sur Mac).",
           "**Enregistrer l’image** crée une image JPEG carrée de 2048 pixels, sans logo ni filigrane.",
           "**Quand tu t’arrêtes**, ton dessin tourne doucement sur lui-même. Avec la métamorphose, il change aussi de formes et de couleurs, puis revient dès que tu le touches."],
    "p2": ["Pas envie de dessiner ? Colorie un mandala tout prêt, zone par zone. « Nouveau mandala » en crée aussi un autre à chaque fois, toujours unique."],

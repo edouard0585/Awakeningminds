@@ -21,6 +21,8 @@ Deuxième tour (12-12-2026, demande d'Edouard), livré en trois étapes (ETAPE c
        forme et couleurs changent à chaque pas, toutes les 5,5 s à ×1 et 2,4 s à ×20, en fondus de 1,5 à 2,5 s ; le premier
        pas 1,5 s après « Commencer » ou la case (en Dessin, 1,5 s après ton dernier geste). « Enregistrer » garde ton dessin
        tel que tu l'as fait.
+  2g : Annuler et Rétablir sur le dessin même (en bas à gauche, comme le plein écran à droite), visibles en plein écran et
+       dans l'app ; Ctrl/⌘+Z et Maj+Ctrl/⌘+Z ; chaque geste se défait et se refait pas à pas, « Effacer » compris.
   En plus (12-12) : la Technique (crayon, pastel ou peinture) ; l'outil « Trait libre » (ex-Crayon) ; la Métamorphose (formes et
   couleurs qui changent seules, en fondus lents) ; les aides « Approfondir » : trataka guidé (1 min sur le centre, 45 s les yeux
   fermés sur un écran noir), respiration 5-5 avec le mandala, point au centre.
@@ -31,7 +33,7 @@ Script : assets/outils/mandala/mandala-peint.js. Atelier : ~/Documents/outils-me
 (js/ : les blocs neufs, assemble.py les réunit avec les parties gardées de l'ancien script).
 Textes : _tools/outils/mandala_<langue>.json (clé « outil ») ; les libellés de l'outil ajoutés depuis le 11-12 sont ici."""
 
-ETAPE = '2f'
+ETAPE = '2g'
 T2B = ETAPE >= '2b'                                   # les formes de la transe
 T2C = ETAPE >= '2c'                                   # motifs, couronne, colorier
 
@@ -153,6 +155,12 @@ TECH_NOMS = {
            'crayon': 'Pencil', 'pastel': 'Pastel', 'peinture': 'Paint', 'dire': 'Technique: {t}.'},
     'es': {'titre': 'Técnica', 'aide': 'El mismo mandala, con lápiz de color, pastel o pincel.',
            'crayon': 'Lápiz', 'pastel': 'Pastel', 'peinture': 'Pintura', 'dire': 'Técnica: {t}.'},
+}
+# 12-12 (2g, Edouard : « qu'il puisse revenir en arrière s'il fait une erreur ») : annuler et rétablir, sur le dessin même
+HIST_TXT = {
+    'fr': {'groupe': 'Annuler ou rétablir', 'retablir': 'Rétablir', 'maj': 'Maj', 'annule': 'Dernier geste annulé.', 'retabli': 'Geste rétabli.'},
+    'en': {'groupe': 'Undo or redo', 'retablir': 'Redo', 'maj': 'Shift', 'annule': 'Last step undone.', 'retabli': 'Step redone.'},
+    'es': {'groupe': 'Deshacer o rehacer', 'retablir': 'Rehacer', 'maj': 'Mayús', 'annule': 'Último paso deshecho.', 'retabli': 'Paso rehecho.'},
 }
 # 12-12 (2a bis, Edouard : « option où forme et couleur changent automatiquement ») : la métamorphose, en Méditation et en Transe
 EVO_TXT = {     # 2e : la même case dans les trois modes, juste sous le Mode ; l'aide dit ce qui se passe en Dessin
@@ -389,6 +397,14 @@ CSS = """
 .md-pe:hover{border-color:var(--gold);background:radial-gradient(circle at 40% 30%,rgba(255,236,196,.26),rgba(40,30,20,.66) 62%)}
 .md-pe svg{width:21px;height:21px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}.md-pe .q{display:none}
 .md.md-fs .md-pe .o{display:none}.md.md-fs .md-pe .q{display:block}
+.md-ur{position:absolute;left:2%;bottom:2%;display:flex;gap:8px}
+.md-ur button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;
+ border:1px solid rgba(243,217,164,.38);background:radial-gradient(circle at 40% 30%,rgba(255,236,196,.14),rgba(12,11,26,.62) 62%);color:#fff7e8;
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,206,.14);transition:border-color .15s,background .15s,opacity .15s}
+.md-ur button:hover:not(:disabled){border-color:var(--gold);background:radial-gradient(circle at 40% 30%,rgba(255,236,196,.26),rgba(40,30,20,.66) 62%)}
+.md-ur button:disabled{opacity:.45;cursor:default;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.md-ur svg{width:22px;height:22px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.md-ur button:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
 .md-info{margin:0;min-height:21px;text-align:center;font:14px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums;text-wrap:balance}
 .md-cmd{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .md-cmd .ot-btn{min-width:178px}
@@ -481,16 +497,16 @@ CSS = """
 .md.md-fs .md-pc{margin:0}
 @media(max-width:600px){.md.md-fs[data-mode=dessin] .md-enr{width:44px;min-height:44px;padding:0;gap:0;justify-content:center;font-size:0}}
 .md.md-fs .md-pe{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;bottom:auto}
-.md.md-fs.md-calme .md-cmd,.md.md-fs.md-calme .md-act,.md.md-fs.md-calme .md-info,.md.md-fs.md-calme .md-pe{opacity:0;pointer-events:none}
+.md.md-fs.md-calme .md-cmd,.md.md-fs.md-calme .md-act,.md.md-fs.md-calme .md-info,.md.md-fs.md-calme .md-pe,.md.md-fs.md-calme .md-ur{opacity:0;pointer-events:none}
 .md.md-fs.md-calme{cursor:none}
-.md.md-fs .md-cmd,.md.md-fs .md-act,.md.md-fs .md-info,.md.md-fs .md-pe{transition:opacity .6s}
+.md.md-fs .md-cmd,.md.md-fs .md-act,.md.md-fs .md-info,.md.md-fs .md-pe,.md.md-fs .md-ur{transition:opacity .6s}
 html.md-fs-on{overflow:hidden}
 html.md-fs-on .ot-card.ot-mandala{z-index:150}
 .md:fullscreen{width:100%;height:100%}
 @media(min-width:821px){.md-g{position:sticky;top:76px}.md.md-fs .md-g{position:static}}
 @media(max-width:820px){.md{grid-template-columns:1fr;gap:22px}.md-scene,.md-pc{width:min(92vw,430px)}.md-fin{grid-column:1;grid-row:auto}}
 @media(max-width:380px){.md-mini{padding:0 12px 0 8px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.md.md-fs .md-cmd,.md.md-fs .md-act,.md.md-fs .md-info,.md.md-fs .md-pe{transition:none}.md-vit{display:none}.md-pulse .md-pk canvas{animation:none}.md-pk canvas,.md-co canvas{transition:none}}
+@media(prefers-reduced-motion:reduce){.md.md-fs .md-cmd,.md.md-fs .md-act,.md.md-fs .md-info,.md.md-fs .md-pe,.md.md-fs .md-ur{transition:none}.md-vit{display:none}.md-pulse .md-pk canvas{animation:none}.md-pk canvas,.md-co canvas{transition:none}}
 .md-i2{display:block;color:var(--gold);font-weight:600}
 .md-i1:empty+.md-i2{margin-top:0}
 .md-souffle{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);margin:0;padding:5px 15px;border-radius:999px;background:rgba(12,9,22,.62);border:1px solid rgba(243,217,164,.28);
@@ -528,6 +544,8 @@ CADENAS = (_riche('M7.6 10.6V7.2a4.4 4.4 0 0 1 8.5-1.6l-1.9.8A2.4 2.4 0 0 0 9.6 
            + _riche('M7.6 10.6V7.6a4.4 4.4 0 0 1 8.8 0v3h-2v-3a2.4 2.4 0 0 0-4.8 0v3zM5.4 10.6h13.2v10H5.4z', 'md-or-lk2', 'q', 'M6.6 12v7.4'))
 ANNULER = _riche('M9.5 4.5 3.5 10l6 5.5V12h4.1c2.3 0 4 1.5 4 3.5s-1.7 3.5-4 3.5H11v3h2.6c4.1 0 7.2-2.8 7.2-6.5S17.7 9 13.6 9H9.5z',
                  'md-or-an', reflet='M5 10l3.6-3.3M10.6 10h3')
+# 2g : rétablir, la même flèche tournée vers la droite (le dégradé est vertical : le miroir ne le change pas)
+RETABLIR = ANNULER.replace('md-or-an', 'md-or-re').replace('<path d=', '<path transform="matrix(-1 0 0 1 24 0)" d=')
 
 
 # les petites images des styles, des papiers et des outils : encre et couleurs franches sur un rond de papier crème, 22 px
@@ -947,14 +965,17 @@ def widget(c):
         '<span class="ot-sr md-pdire" aria-live="polite" aria-atomic="true"></span></div>'
         f'<div class="md-scene"><canvas class="md-cv" role="img" aria-label="{E(o["aria"])}"></canvas>'
         f'<p class="md-aide" hidden>{E(o["aide_dessin"])}</p><p class="md-souffle" aria-hidden="true"></p>'
-        f'<button type="button" class="md-pe" aria-pressed="false" aria-label="{E(o["plein"])}" title="{E(o["plein"])}">{PE}</button></div>'
+        f'<button type="button" class="md-pe" aria-pressed="false" aria-label="{E(o["plein"])}" title="{E(o["plein"])}">{PE}</button>'
+        # 2g : annuler et rétablir sur le dessin même, en bas à gauche (visibles en plein écran et dans l'app)
+        f'<div class="md-ur md-d" role="group" aria-label="{E(HIST_TXT[c.lang]["groupe"])}">'
+        f'<button type="button" class="md-annuler" aria-label="{E(o["annuler"])}" title="{E(o["annuler"])}" disabled>{ANNULER}</button>'
+        f'<button type="button" class="md-retablir" aria-label="{E(HIST_TXT[c.lang]["retablir"])}" title="{E(HIST_TXT[c.lang]["retablir"])}" disabled>{RETABLIR}</button></div></div>'
         '<p class="md-info"><span class="md-i1"></span><span class="md-i2" hidden></span></p>'
         f'<div class="md-cmd"><button type="button" class="ot-btn md-go">{E(o["commencer"])}</button>'
         f'<button type="button" class="ot-btn2 md-stop" hidden>{E(o["arreter"])}</button>'
         f'<button type="button" class="ot-btn2 md-trk"><span class="md-trk-t">{E(ap["trk_bouton"])}</span></button></div>'
         '<div class="md-act">'
         + mini('md-nouveau md-c', 'nouveau', o['nouveau'])
-        + mini('md-annuler md-d', 'annuler', o['annuler'], ' disabled')
         + mini('md-effacer md-d', 'effacer', o['effacer'], ' disabled')
         + mini('md-enr', 'enr', o['enregistrer'])
         + mini('md-part md-c', 'part', o['partager_m']) +
@@ -1014,6 +1035,8 @@ def donnees(c):
                                           'partage_m', 'dire_debut', 'dire_fin', 'dire_pause')},
                       modes=o['modes'], palettes=PAL_NOMS[c.lang], consignes=o['consignes'], commencer_d=GO_DESSIN[c.lang],
                       techs={k: TECH_NOMS[c.lang][k] for k in TECHNIQUES}, tech_dire=TECH_NOMS[c.lang]['dire'],
+                      annuler=o['annuler'], retablir=HIST_TXT[c.lang]['retablir'], maj=HIST_TXT[c.lang]['maj'],
+                      annule_dire=HIST_TXT[c.lang]['annule'], retabli_dire=HIST_TXT[c.lang]['retabli'],
                       evo_on=EVO_TXT[c.lang]['on'], evo_on_d=EVO_TXT[c.lang]['on_d'], evo_off=EVO_TXT[c.lang]['off'], encre=pc['encre'],
                       **{k: v for k, v in AIDES_TXT[c.lang].items() if k.startswith(('trk_', 'souf_', 'bindu_'))},
                       coul_1=ct['un'], coul_n=ct['n'], coul_max=ct['max'], coul_min=ct['min'],

@@ -91,7 +91,7 @@
          "Your drawing takes the look of the animated mandalas: fine ink, then pencil, pastel or paint. Pick one of nine tools, from petals to ribbons, and one of three papers. A single tap places a motif or a whole ring.",
          "Your color stays the one you tapped, above the drawing or in your colors. It works with every tool, ink included.",
          "The kaleidoscope was invented in 1816 by the Scottish scientist David Brewster. Its name comes from Greek and means “observer of beautiful forms.”"],
-   "ul": ["**Undo** removes the last stroke. After “Clear,” it brings the whole drawing back.",
+   "ul": ["**Undo and Redo**, at the bottom left of the drawing, take back or bring back your last step. Even “Clear” can be undone. On a keyboard, Ctrl+Z undoes and Shift+Ctrl+Z redoes (⌘ on a Mac).",
           "**Save image** creates a square JPEG picture of 2048 pixels, with no logo or watermark.",
           "**When you pause**, your drawing slowly turns on itself. With Metamorphosis, it also changes shapes and colors, and comes back when you touch it."],
    "p2": ["Not in the mood to draw? Color a ready-made mandala, one area at a time. “New mandala” also works like a mandala generator: one tap, one new design."],
