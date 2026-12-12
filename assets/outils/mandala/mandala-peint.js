@@ -34,7 +34,7 @@
   var FAMS = C.familles || { meditatif: ['lotus', 'etoile', 'entrelacs', 'soleil'], transe: ['spirale', 'tourbillon', 'ondes', 'cristal'] };
   var PM = C.pal_modes || {}, ANC = C.anciennes || {}, CD = C.coul_defaut || {};
   var OUTILS = C.outils || ['encre', 'crayon', 'forme', 'ruban', 'petales', 'points'], PAPS = C.papiers || ['creme', 'blanc', 'noir'];
-  var MOTIFS = C.motifs || ['lotus'], COURS = C.couronnes || ['perles'], GABS = FAMS.meditatif.concat(FAMS.transe);
+  var MOTIFS = C.motifs || ['lotus'], COURS = C.couronnes || ['perles'], GABS = C.gabarits || ['lotus'];   // 2c : la liste des dessins à colorier (avant : les formes des deux modes)
 
   // ───────────── réglages (gardés dans ce navigateur) ─────────────
   // Chaque mode garde sa palette et ses couleurs ; méditation et transe gardent aussi leur forme et leur graine.
@@ -2645,7 +2645,7 @@
     x.restore(); CR = sv;
   }
 
-  // ───────────── colorier : le dessin à l'encre d'un des huit mandalas, zone par zone ─────────────
+  // ───────────── colorier : le dessin à l'encre d'un des dix mandalas, zone par zone ─────────────
   // Chaque dessin à colorier reprend les formes de son mandala (méditation ou transe), en plus grand : chaque zone se
   // touche du doigt sur un téléphone. Toucher une zone la colorie au crayon, dans la couleur choisie ; en symétrie, toutes
   // les zones pareilles du même rang se colorient ensemble. Le rendu passe par le même chemin que les mandalas animés
@@ -2758,7 +2758,7 @@
     ajoute({ id: ++nTr, mat: 'remplir', fam: e.fam ? null : fam, cles: cles, k: reg.pk }); gabSale = true; boutons(); demande();
   }
 
-  // ── les huit dessins à colorier (en unités : le cercle a un rayon de 1) ──
+  // ── les dix dessins à colorier (en unités : le cercle a un rayon de 1) ; 2c : Joyau, Tibétain et Rangoli à la place du Soleil ──
   function zn(ch, o, w, det, pts) { return { ch: ch, o: o || {}, w: w, det: det, pts: pts }; }
   function geoGab(fam) {
     if (GEO[fam]) return GEO[fam];
@@ -2807,18 +2807,83 @@
         { rb: rb1, w: 0.068 }, { rb: rb2, w: 0.075 }, { rb: rb3, w: 0.07 }, { rb: rb4, w: 0.062 }
       ] };
     },
-    soleil: function () {
-      var wr = largeur(0.36, 12, 0.62), A = [[0.36, wr], [0.62, 0], [0.36, -wr]], B = rotP([[0.36, wr * 0.82], [0.52, 0], [0.36, -wr * 0.82]], Math.PI / 12), wt = 0.885 * Math.sin(Math.PI / 16);
-      var lame = pLame(0.63, 0.865, largeur(0.74, 8, 1.0), 0.62);
+    joyau: function () {           // le Joyau à colorier : rangs de pétales pointus qui se chevauchent, bandes de perles, la pierre au cœur
+      var w1 = largeur(0.9, 16, 0.86), w2 = largeur(0.83, 16, 0.84), w4 = largeur(0.61, 16, 0.92), w5 = largeur(0.545, 16, 0.86);
+      var w7 = largeur(0.355, 12, 0.92), w8 = largeur(0.31, 12, 0.9), w0 = largeur(0.135, 8, 0.95);
       return { elems: [
-        { n: 8, dec: 0, z: [zn(pFlamme(0.085, 0.335, largeur(0.2, 8, 0.95), 1), { c2: 'c', a: 0.085, b: 0.335, vers: 'pointe', lw: 0.01, ang: 0.6 }, 2, [pFlamme(0.115, 0.29, largeur(0.2, 8, 0.4), 1)])] },
-        { n: 1, dec: 0, z: [zn(cercleP(0.11), { c2: 'f', a: 0, b: 0.11, vers: 'base', lw: 0.01, ang: 0.4, lum: [-0.03, -0.035, 0.05] }, 2.2, [spiraleP(0, 0, 0.075, 2.4, 1)], [[-0.03, -0.034, 0.009]])] },
-        { n: 12, dec: 0, z: [zn(pPoly(A), { c2: 'c', a: 0.36, b: 0.62, vers: 'pointe', lw: 0.008, ang: 0.3, lum: [0.42, 0, wr * 0.8] }, 1.9, [chemin([[0.38, 0], [0.57, 0]])]),
-                             zn(pPoly(B), { c2: 'c', a: 0.36, b: 0.52, vers: 'pointe', lw: 0.008, ang: 0.4 }, 1.7)] },
-        { n: 8, dec: 0, z: [zn(lame.ch, { c2: 'f', a: 0.63, b: 0.865, vers: 'base', lw: 0.012, ang: 0.7, lum: [0.69, 0, 0.05] }, 2.1, [lame.mi])] },
-        { n: 16, dec: TAU / 32, z: [zn(pPoly([[0.885, -wt], [0.995, 0], [0.885, wt]]), { c2: 'c', a: 0.885, b: 0.995, vers: 'pointe', lw: 0.007, ang: 0.6, lum: [0.92, 0, 0.04] }, 1.9,
-                                     [pPoly([[0.9, -wt * 0.45], [0.96, 0], [0.9, wt * 0.45]])])] }
-      ], cercles: [[0.345, 1.6], [0.62, 1.6], [0.875, 1.7]] };
+        { n: 16, dec: 0, z: [zn(pLotus(0.8, 0.995, w1, 0.5), { c2: 'c', a: 0.8, b: 0.995, vers: 'pointe', lw: 0.01, ang: 0.6 }, 1.9, [pLotus(0.845, 0.955, w1 * 0.4, 0.5)])] },
+        { n: 16, dec: TAU / 32, z: [
+          zn(pLotus(0.74, 0.915, w2, 0.55), { c2: 'f', a: 0.74, b: 0.915, vers: 'base', lw: 0.011, ang: 0.4, lum: [0.85, -w2 * 0.3, w2 * 0.5] }, 2),
+          zn(pGoutte(0.77, 0.865, w2 * 0.34), { c2: 'c', a: 0.77, b: 0.865, vers: 'pointe', lw: 0.006, ang: 1.1, cache: 1 }, 1.4, null, [[0.795, -0.012, 0.0065]])] },
+        { n: 1, dec: 0, z: [zn(anneauP(0.7, 0.74), { regle: 'evenodd', lw: 0.006, ang: 0.3 }, 1.5)] },
+        { n: 16, dec: 0, z: [zn(pLotus(0.52, 0.7, w4, 0.5), { c2: 'c', a: 0.52, b: 0.7, vers: 'pointe', lw: 0.01, ang: 0.8 }, 1.9, [pLotus(0.555, 0.67, w4 * 0.44, 0.5)])] },
+        { n: 16, dec: TAU / 32, z: [zn(pLotus(0.47, 0.625, w5, 0.55), { c2: 'f', a: 0.47, b: 0.625, vers: 'base', lw: 0.01, ang: 0.3, lum: [0.56, -w5 * 0.3, w5 * 0.5] }, 1.9,
+                                      [chemin([[0.49, 0], [0.59, 0]])], [[0.6, 0, 0.0055]])] },
+        { n: 1, dec: 0, z: [zn(anneauP(0.43, 0.47), { regle: 'evenodd', lw: 0.006, ang: 1.0 }, 1.5)] },
+        { n: 12, dec: TAU / 24, z: [zn(pLotus(0.28, 0.43, w7, 0.45), { c2: 'c', a: 0.28, b: 0.43, vers: 'pointe', lw: 0.01, ang: 0.5 }, 1.9, [pLotus(0.31, 0.405, w7 * 0.42, 0.45)])] },
+        { n: 12, dec: 0, z: [zn(pRond(0.235, 0.385, w8), { c2: 'f', a: 0.235, b: 0.385, vers: 'base', lw: 0.011, ang: 0.7, lum: [0.33, -w8 * 0.3, w8 * 0.6] }, 2,
+                               [pRond(0.255, 0.35, w8 * 0.5)])] },
+        { n: 1, dec: 0, z: [zn(anneauP(0.2, 0.235), { regle: 'evenodd', lw: 0.006, ang: 0.4 }, 1.5)] },
+        { n: 8, dec: TAU / 16, z: [zn(pLotus(0.07, 0.2, w0, 0.55), { c2: 'f', a: 0.07, b: 0.2, vers: 'base', lw: 0.011, ang: 0.6 }, 1.9, [pLotus(0.095, 0.175, w0 * 0.42, 0.55)])] },
+        { n: 1, dec: 0, z: [zn(cercleP(0.07), { c2: 'f', a: 0, b: 0.07, vers: 'base', lw: 0.012, ang: 0.6, lum: [-0.02, -0.022, 0.04] }, 2.2, [cercleP(0.045)], [[-0.02, -0.022, 0.009]])] }
+      ], points: cercleDe(0.72, 48, 0).concat(cercleDe(0.45, 40, 0.5), cercleDe(0.2175, 24, 0.5)).map(function (q, i) { return [q[0], q[1], i < 48 ? 0.0048 : i < 88 ? 0.0044 : 0.0038]; }) };
+    },
+    rangoli: function () {         // le Rangoli à colorier : ogives et feuilles, éventails et festons, lobes à cachemire, la rosace au cœur
+      var wo = largeur(0.87, 12, 0.8), we = largeur(0.62, 12, 0.9), ws = largeur(0.56, 24, 0.98), wl = largeur(0.37, 8, 0.72), wp = largeur(0.36, 8, 0.34), wc = largeur(0.16, 8, 0.8);
+      var fe = new Path2D(), ev = new Path2D(), k;
+      feuilleP(fe, 0.79, 0, 0, 0.165, largeur(0.86, 12, 0.42));
+      for (k = -3; k <= 3; k++) { ev.moveTo(0.63, 0); ev.lineTo(0.63 + 0.08 * Math.cos(k * 0.12), 0.08 * Math.sin(k * 0.12)); }
+      return { elems: [
+        { n: 12, dec: TAU / 24, z: [zn(fe, { c2: 'f', a: 0.79, b: 0.955, vers: 'base', lw: 0.008, ang: 0.5 }, 1.6, [chemin([[0.8, 0], [0.94, 0]])])] },
+        { n: 12, dec: 0, z: [
+          zn(pLotus(0.775, 0.99, wo, 0.3), { lw: 0.009, ang: 0.4 }, 2.2),
+          zn(pLotus(0.8, 0.935, wo * 0.62, 0.3), { lw: 0.006, ang: 1.2, cache: 1 }, 1.4),
+          zn(pGoutte(0.83, 0.9, wo * 0.22), { lw: 0.005, ang: 0.2, cache: 1 }, 1.2, null, [[0.85, -0.008, 0.006]])] },
+        { n: 1, dec: 0, z: [zn(anneauP(0.745, 0.775), { regle: 'evenodd', lw: 0.006, ang: 0.3 }, 1.5)] },
+        { n: 12, dec: TAU / 24, z: [zn(pLotus(0.495, 0.745, we, 0.3), { c2: 'c', a: 0.495, b: 0.745, vers: 'pointe', lw: 0.009, ang: 0.7 }, 2.1, [ev], [[0.63, 0, 0.0065]])] },
+        { n: 24, dec: 0, z: [zn(pRond(0.495, 0.64, ws), { lw: 0.006, ang: 0.4 }, 1.9, [pRond(0.495, 0.612, ws * 0.74), pRond(0.495, 0.582, ws * 0.5)])] },
+        { n: 1, dec: 0, z: [zn(anneauP(0.475, 0.495), { regle: 'evenodd', lw: 0.006, ang: 0.9 }, 1.4)] },
+        { n: 8, dec: TAU / 16, z: [
+          zn(pRond(0.255, 0.47, wl), { c2: 'f', a: 0.255, b: 0.47, vers: 'base', lw: 0.01, ang: 0.5 }, 2.1),
+          zn(pVirgule(0.29, 0.435, wl * 0.42, 0.15), { lw: 0.006, ang: 1.0, cache: 1 }, 1.4, null, [[0.31, -0.008, 0.0065]])] },
+        { n: 8, dec: 0, z: [zn(pLotus(0.27, 0.46, wp, 0.3), { c2: 'c', a: 0.27, b: 0.46, vers: 'pointe', lw: 0.007, ang: 0.2 }, 1.8, [pLotus(0.3, 0.42, wp * 0.45, 0.3)])] },
+        { n: 1, dec: 0, z: [zn(anneauP(0.235, 0.255), { regle: 'evenodd', lw: 0.006, ang: 0.6 }, 1.4)] },
+        { n: 8, dec: TAU / 16, z: [zn(pRond(0.09, 0.18, largeur(0.14, 8, 0.62)), { lw: 0.008, ang: 0.8 }, 1.6)] },
+        { n: 8, dec: 0, z: [
+          zn(pLotus(0.09, 0.235, wc, 0.4), { c2: 'f', a: 0.09, b: 0.235, vers: 'base', lw: 0.01, ang: 0.5 }, 2),
+          zn(pGoutte(0.115, 0.19, wc * 0.45), { lw: 0.005, ang: 1.2, cache: 1 }, 1.2)] },
+        { n: 1, dec: 0, z: [zn(cercleP(0.09), { c2: 'f', a: 0, b: 0.09, vers: 'base', lw: 0.01, ang: 0.4, lum: [-0.025, -0.03, 0.045] }, 2.1,
+                              [polyReg(8, 0.062, TAU / 16), cercleP(0.032)], [[-0.022, -0.026, 0.008]])] }
+      ], points: cercleDe(0.76, 36, 0.5).concat(cercleDe(0.485, 48, 0), cercleDe(0.245, 24, 0.5)).map(function (q, i) { return [q[0], q[1], i < 36 ? 0.0048 : i < 84 ? 0.004 : 0.0036]; }) };
+    },
+    tibetain: function () {        // le palais carré du mandala tibétain (2c, à la place du Soleil retiré) : quatre portes en T, la cour,
+      // un cercle de lotus, l'anneau des vajras, un cercle de feu. Au cœur : un lotus à huit pétales et le bindu.
+      var s0 = 0.28, sm = 0.34, s1 = 0.4, g0 = 0.11, g1 = 0.16, gx = 0.46, gy = 0.53, rc = 0.62, ri = 0.235, rj = 0.19, d45 = Math.PI / 4;
+      var cour = new Path2D();
+      cour.moveTo(s1, -s1); cour.lineTo(s1, -g0); cour.lineTo(gx, -g0); cour.lineTo(gx, -g1); cour.lineTo(gy, -g1); cour.lineTo(gy, g1);
+      cour.lineTo(gx, g1); cour.lineTo(gx, g0); cour.lineTo(s1, g0); cour.lineTo(s1, s1); cour.lineTo(rc * Math.cos(d45), rc * Math.sin(d45));
+      cour.arc(0, 0, rc, d45, -d45, true); cour.closePath();
+      var porte = pPoly([[s1, -g0], [gx, -g0], [gx, -g1], [gy, -g1], [gy, g1], [gx, g1], [gx, g0], [s1, g0]]);
+      var sol = new Path2D();
+      sol.moveTo(ri * Math.cos(d45), -ri * Math.sin(d45)); sol.lineTo(s0, -s0); sol.lineTo(s0, s0); sol.lineTo(ri * Math.cos(d45), ri * Math.sin(d45));
+      sol.arc(0, 0, ri, d45, -d45, true); sol.closePath();
+      var anneau = anneauP(rj, ri), wc = largeur(0.14, 8, 0.95), wl = largeur(0.69, 24, 0.95), wd = largeur(0.8135, 24, 0.42);
+      return { elems: [
+        { n: 1, dec: 0, z: [zn(cercleP(0.08), { c2: 'f', a: 0, b: 0.08, vers: 'base', lw: 0.01, ang: 0.4, lum: [-0.024, -0.028, 0.045] }, 2.1, [cercleP(0.042)], [[-0.02, -0.024, 0.008]])] },
+        { n: 8, dec: TAU / 16, z: [zn(pLotus(0.08, 0.185, wc, 0.9), { c2: 'f', a: 0.08, b: 0.185, vers: 'base', lw: 0.011, ang: 0.6 }, 1.9, [pLotus(0.1, 0.165, wc * 0.42, 0.9)])] },
+        { n: 1, dec: 0, z: [zn(anneau, { regle: 'evenodd', lw: 0.007, ang: 1.1 }, 1.6)] },
+        { n: 4, dec: 0, z: [zn(sol, { c2: 'c', a: ri, b: s0, vers: 'pointe', lw: 0.01, ang: 0.35, lum: [0.26, 0, 0.03] }, 1.9)] },
+        { n: 4, dec: 0, z: [
+          zn(pPoly([[s0, -s0], [sm, -sm], [sm, sm], [s0, s0]]), { lw: 0.007, ang: 0.9 }, 1.7),
+          zn(pPoly([[sm, -sm], [s1, -s1], [s1, s1], [sm, sm]]), { lw: 0.007, ang: 0.2 }, 1.9)] },
+        { n: 4, dec: 0, z: [zn(porte, { c2: 'f', a: s1, b: gy, vers: 'base', lw: 0.009, ang: 0.5, lum: [0.5, -0.1, 0.03] }, 2,
+                               [chemin([[s1, -0.06], [gx - 0.015, -0.06], [gx - 0.015, 0.06], [s1, 0.06]])], [[gy - 0.035, 0, 0.007]])] },
+        { n: 4, dec: 0, z: [zn(cour, { c2: 'f', a: s1, b: rc, vers: 'pointe', lw: 0.012, ang: 0.75 }, 1.9)] },
+        { n: 24, dec: TAU / 48, z: [zn(pLotus(0.635, 0.75, wl, 0.55), { c2: 'c', a: 0.635, b: 0.75, vers: 'pointe', lw: 0.009, ang: 0.55 }, 1.8, [chemin([[0.655, 0], [0.72, 0]])])] },
+        { n: 1, dec: 0, z: [zn(anneauP(0.76, 0.872), { regle: 'evenodd', lw: 0.007, ang: 0.9 }, 1.6)] },   // l'anneau des vajras : une bande, les vajras devant
+        { n: 24, dec: 0, z: [zoneFacette(0.775, 0.8135, Math.atan2(wd, 0.8135), 0.858, 0, 1.7)] },
+        { n: 24, dec: TAU / 48, z: [zn(pFlamme(0.872, 0.995, largeur(0.94, 24, 0.95), 1), { c2: 'f', a: 0.872, b: 0.995, vers: 'base', lw: 0.007, ang: 0.5 }, 1.6)] }
+      ], cercles: [[rj, 1.4], [ri, 1.6], [rc, 1.8]] };
     },
     spirale: function () {
       var b1 = bandeSp(4, 0, 0.078, 0.31, 0.85, 1), b2 = bandeSp(8, 0, 0.33, 0.56, 0.3, 1), b3 = bandeSp(12, 0, 0.58, 0.8, 0.2, 1), vo = new Path2D(); vo.arc(0.9, 0, 0.074, 0, TAU);

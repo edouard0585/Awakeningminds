@@ -7,9 +7,12 @@ Deuxième tour (12-12-2026, demande d'Edouard), livré en trois étapes (ETAPE c
   2a : en dessin, la couleur ne change jamais seule : elle reste celle qu'on a touchée, dans un petit panneau juste
        au-dessus du mandala (visible avec lui sans défiler, même sur 360 × 640). Vitesse ×0,5 à ×20, toujours 60
        images/s, jamais plus de 3 éclairs par seconde. L'image enregistrée est un JPEG de 2048 px (qualité 0,92).
-  2b : la transe a ses quatre formes (Spirale, Tourbillon, Ondes, Cristal) et ses palettes sur papier noir teinté, avec
-       leur lueur (Feu, Aurore boréale, Cosmos, Néon) ; « Au hasard » choisit parmi celles du mode.
-  2c : trois outils de plus pour créer dans le même style : Motifs, Couronne, Colorier.
+  2b : la transe a les quatre vrais mandalas (Joyau, Tibétain, Rangoli, Henné), ses quatre formes (Spirale, Tourbillon,
+       Ondes, Cristal) et ses palettes sur papier noir teinté, avec leur lueur (Feu, Aurore boréale, Cosmos, Néon) ;
+       « Au hasard » choisit parmi les formes du mode.
+  2c : trois outils de plus pour créer dans le même style : Motifs, Couronne, Colorier. Dix mandalas à colorier : Joyau,
+       Tibétain et Rangoli (à la place du Soleil), Lotus, Étoile, Entrelacs, et les quatre de la transe. Le Henné n'y est
+       pas : tout en traits fins, il ne se colorie pas zone par zone au doigt.
   En plus (12-12) : la Technique (crayon, pastel ou peinture) ; l'outil « Trait libre » (ex-Crayon) ; la Métamorphose (formes et
   couleurs qui changent seules, en fondus lents) ; les aides « Approfondir » : trataka guidé (1 min sur le centre, 45 s les yeux
   fermés sur un écran noir), respiration 5-5 avec le mandala, point au centre.
@@ -20,7 +23,7 @@ Script : assets/outils/mandala/mandala-peint.js. Atelier : ~/Documents/outils-me
 (js/ : les blocs neufs, assemble.py les réunit avec les parties gardées de l'ancien script).
 Textes : _tools/outils/mandala_<langue>.json (clé « outil ») ; les libellés de l'outil ajoutés depuis le 11-12 sont ici."""
 
-ETAPE = '2b'
+ETAPE = '2c'
 T2B = ETAPE >= '2b'                                   # les formes de la transe
 T2C = ETAPE >= '2c'                                   # motifs, couronne, colorier
 
@@ -187,7 +190,7 @@ AIDES_TXT = {
 GO_DESSIN = {'fr': 'Lancer le son et le minuteur', 'en': 'Start sound and timer', 'es': 'Iniciar sonido y temporizador'}
 FAM_TR8 = ['spirale', 'tourbillon', 'ondes', 'cristal']
 FAMILLES = {'meditatif': FAM_MED, 'transe': FAM_VRAIS + FAM_TR8 if T2B else FAM_MED}   # 2b : les quatre vrais mandalas, puis les quatre formes de la transe
-GABARITS = ['lotus', 'etoile', 'entrelacs', 'soleil'] + FAM_TR8   # les huit mandalas à colorier (2c)
+GABARITS = ['joyau', 'tibetain', 'rangoli', 'lotus', 'etoile', 'entrelacs'] + FAM_TR8   # les dix mandalas à colorier (2c)
 STY_NOMS = {
     'fr': {'titre': 'Style', 'aide': 'Chaque nouveau mandala est une variante neuve du style choisi.',
            'joyau': 'Joyau', 'tibetain': 'Tibétain', 'rangoli': 'Rangoli', 'henne': 'Henné',
@@ -285,7 +288,7 @@ TRAITS = ['fin', 'moyen', 'large']
 VITESSES = [0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 10, 15, 20]
 DEFAUT = {'mode': 'meditatif', 'duree': 5, 'son': 'bols', 'sym': 8, 'trait': 'moyen', 'mat': 'petales', 'papier': 'creme',
           'pals': {'meditatif': 'aurore', 'transe': 'cosmos' if T2B else 'aurore', 'dessin': 'aurore'}, 'style': 'joyau',
-          'motif': 'lotus', 'couronne': 'perles', 'gab': 'lotus', 'tech': 'crayon'}
+          'motif': 'lotus', 'couronne': 'perles', 'gab': 'joyau', 'tech': 'crayon'}
 # la sélection de la première visite (premier tour) : l'Arc-en-ciel sans safran ni violet, les deux teintes les plus
 # proches de leurs voisines à l'œil ; 8 couleurs sur 10. Le bouton « Arc-en-ciel » remplit toujours ses 10 couleurs.
 # La transe (2b) prend toutes les couleurs de sa palette.
@@ -983,7 +986,7 @@ def donnees(c):
     return {'mandala': {'modes': MODES, 'palettes': pals, 'pal_modes': PAL_MODES, 'anciennes': ANCIENNES, 'coul_defaut': COUL_DEFAUT,
                         'fam_anciennes': FAM_ANCIENNES, 'techniques': TECHNIQUES, 'durees': DUREES,
                         'sons': SONS, 'syms': SYMS, 'traits': TRAITS, 'defaut': DEFAUT, 'vitesses': VITESSES, 'familles': FAMILLES,
-                        'outils': OUTILS, 'papiers': PAPIERS, 'motifs': MOTIFS, 'couronnes': COURONNES, 'max_couleurs': MAX_COUL,
+                        'outils': OUTILS, 'papiers': PAPIERS, 'motifs': MOTIFS, 'couronnes': COURONNES, 'gabarits': GABARITS, 'max_couleurs': MAX_COUL,
                         'nuancier': [{'k': k, 'c': rgb, 'n': nm[c.lang]} for k, rgb, nm in (NUANCIER if T2B else NUANCIER[:20])],
                         'vit_txt': vt['txt'], 'vit_dire': vt['dire']},
             't': dict({k: o[k] for k in ('commencer', 'reprendre', 'pauser', 'en_pause', 'reste', 'plein', 'quitter', 'fin_tn',
@@ -994,6 +997,6 @@ def donnees(c):
                       evo_on=EVO_TXT[c.lang]['on'], evo_off=EVO_TXT[c.lang]['off'],
                       **{k: v for k, v in AIDES_TXT[c.lang].items() if k.startswith(('trk_', 'souf_', 'bindu_'))},
                       coul_1=ct['un'], coul_n=ct['n'], coul_max=ct['max'], coul_min=ct['min'],
-                      styles={f: sn[f] for f in FAM_MED + FAM_TR8 + ['soleil', 'hasard']}, dire_style=sn['dire'],
+                      styles={f: sn[f] for f in FAM_MED + FAM_TR8 + ['hasard']}, dire_style=sn['dire'],
                       pc_dire=pc['dire'], pk_aria=pc['pk'], gab_dire=dt['gab_dire'],
                       aides={'trait': o['aide_dessin'], 'motifs': dt['aide_motifs'], 'couronne': dt['aide_couronne'], 'colorier': dt['aide_colorier']})}
