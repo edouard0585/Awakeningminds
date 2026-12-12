@@ -170,7 +170,7 @@
     touche = { mo: true, h: v.h !== (D.heures || {})[v.mo] };   // heure restée celle du moment : elle suit encore le moment choisi
   }
   // ----- douze écrans, un par question -----
-  var ECR = [].slice.call(form.querySelectorAll('fieldset[data-pg-q]')), pas = 0, tPointeur = 0, tSuite = 0;
+  var ECR = [].slice.call(form.querySelectorAll('fieldset[data-pg-q]')), pas = 0, tPointeur = 0, tSuite = 0, tPre = 0;
   var intro = form.querySelector('[data-pg-intro]'), bRet = form.querySelector('[data-pg-ret]'), bSuiv = form.querySelector('[data-pg-suiv]'),
     bCreer = form.querySelector('[data-pg-creer]'), msg = form.querySelector('[data-pg-msg]'), nTxt = form.querySelector('[data-pg-n]');
   function repondu(i) { return !!ECR[i].querySelector('input[type=radio]:checked'); }
@@ -185,6 +185,10 @@
     if (msg) msg.hidden = true;
     [].forEach.call(form.querySelectorAll('.pg-pas li'), function (li, j) { li.classList.toggle('on', j <= pas); });
     if (nTxt) nTxt.textContent = t('pg_etape', { n: pas + 1, t: ECR.length });
+    clearTimeout(tPre);   // les icônes peintes de l'écran suivant chargées d'avance (12-12) : il s'ouvre avec ses images
+    tPre = setTimeout(function () {
+      var n = ECR[pas + 1]; if (n) [].forEach.call(n.querySelectorAll('img[loading="lazy"]'), function (im) { im.loading = 'eager'; });
+    }, 150);
     if (aller) {
       vers(pg.closest('.ot-card') || pg);
       try { ECR[pas].querySelector('legend').focus({ preventScroll: true }); } catch (e) { /* rien */ }

@@ -61,8 +61,10 @@ QUESTIONS = [
     ('niveau', [{}, {}, {}, {}]),              # jamais, quelques fois, de temps en temps, presque chaque jour
 ]
 
-# Icônes peintes (11-12 soir, assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question, et
-# une par réponse quand elle nomme une chose (objectif, lieu, son) ; aucune ne reprend un médaillon de la constellation.
+# Icônes peintes (assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question (q-*, 11-12 soir)
+# et, depuis le 12-12 (demande d'Edouard), une par réponse (r-*, choisie pour son sens ; durée en lunes, expérience de la
+# pousse à l'arbre) ; aucune ne reprend un médaillon de la constellation (feuille rosée, jardin zen, mala, cœur de quartz,
+# mains de lumière, plume). Table et planches : ~/Documents/outils-meditadream-0812/travail/quiz-icones-reponses/.
 ICONES = {'dimanche': 'q-soleil-dore', 'attente': 'q-boussole', 'avant': 'q-tourbillon-eau', 'lieu': 'q-ile-pagode',
           'voix': 'q-mains-bol-chantant', 'ancre': 'q-empreintes-bouddha', 'yeux': 'q-buste-serein', 'son': 'q-carillon',
           'emotion': 'q-mains-sur-coeur', 'plage': 'q-coquillage-nacre', 'developper': 'q-bonsai', 'obstacle': 'q-pousse-sur-rocher',
@@ -70,10 +72,38 @@ ICONES = {'dimanche': 'q-soleil-dore', 'attente': 'q-boussole', 'avant': 'q-tour
           'explorer': 'q-montgolfiere-lotus', 'sacre': 'q-pagode-doree', 'rythme': 'q-roue-du-dharma', 'temps': 'q-sablier',
           'endroit': 'q-porte-de-lune', 'niveau': 'q-escalier-lanternes'}
 ICONES_OPTIONS = {
-    'attente': ['q-galets', 'q-lune-sur-nuage', 'q-grues-en-coeur', 'q-etoile-sur-lotus', 'q-bougie-etoilee', 'q-cle-lotus'],
-    'lieu': ['q-pavillon', 'q-cerf', 'q-temple-montagne', 'q-globe-mer-couchant', 'q-feu-de-pierre', 'q-chat-endormi'],
-    'son': ['q-moineau-cerisier', 'q-conque', 'q-boite-a-musique', 'q-tambour-chamane', 'q-enso', 'q-vague-rocher'],
-    'endroit': ['q-masque-de-nuit', 'q-coussin-zafu', 'q-sac-de-voyage', 'q-ruisseau', 'q-marcheur'],
+    'dimanche': ['r-empreintes-bouddha', 'r-fenetre-pleine-lune', 'r-conque', 'r-grues-en-coeur', 'r-montgolfiere-lotus',
+                 'r-etirement'],
+    'attente': ['r-galets', 'r-lune-sur-nuage', 'r-grues-en-coeur', 'r-etoile-sur-lotus', 'r-bougie-etoilee',
+                'r-cle-lotus'],
+    'avant': ['r-souffle-profil', 'r-hibou', 'r-mains-mala', 'r-carte-pleine-lune', 'r-mains-feuille-envol',
+              'r-mains-sur-coeur'],
+    'lieu': ['r-jardin-zen-lanterne', 'r-cerf', 'r-grotte-bouddha', 'r-globe-mer-couchant', 'r-feu-de-pierre',
+             'r-coussin-bleu-nuit'],
+    'voix': ['r-lanterne-allumee', 'r-yin-yang', 'r-enso', 'r-mains-mala', 'r-etirement'],
+    'ancre': ['r-souffle-profil', 'r-miroir-orne', 'r-mains-mala', 'r-carte-pleine-lune', 'r-corps-allonge',
+              'r-grues-en-coeur'],
+    'yeux': ['r-souffle-profil', 'r-main-effleure-lotus', 'r-carte-pleine-lune', 'r-carillon', 'r-tourbillon-eau',
+             'r-planete-anneaux'],
+    'son': ['r-moineau-cerisier', 'r-conque', 'r-boite-a-musique', 'r-tambour-chamane', 'r-enso', 'r-vague-rocher'],
+    'emotion': ['r-hibou', 'r-souffle-profil', 'r-mains-jointes', 'r-marcheur', 'r-pinceau-encre', 'r-parchemin'],
+    'plage': ['r-montgolfiere-lotus', 'r-mains-mala', 'r-empreintes-bouddha', 'r-souffle-profil', 'r-plume-encrier',
+              'r-vague-rocher'],
+    'developper': ['r-clochette', 'r-colombe', 'r-grues-en-coeur', 'r-papillon-lotus', 'r-flamme-sur-lotus',
+                   'r-bougie-etoilee'],
+    'obstacle': ['r-tourbillon-eau', 'r-chat-endormi', 'r-libellule', 'r-labyrinthe', 'r-sablier', 'r-escalier-lanternes'],
+    'figure': ['r-moine-robe-grise', 'r-personne-debout', 'r-tambour-chamane', 'r-doigt-sur-narine',
+               'r-femme-mains-jointes', 'r-deux-meditants'],
+    'immobile': ['r-femme-en-blanc', 'r-souffle-profil', 'r-marcheur', 'r-montgolfiere-lotus'],
+    'repetition': ['r-vague-rocher', 'r-souffle-profil', 'r-trois-cartes', 'r-enso', 'r-clochette'],
+    'parole': ['r-colombe', 'r-oeil-amulette', 'r-souffle-profil', 'r-main-sur-ventre', 'r-porte-nuit-de-lune',
+               'r-mains-mala'],
+    'explorer': ['r-porte-nuit-de-lune', 'r-lanterne-allumee', 'r-main-touche-la-terre', 'r-enso'],
+    'sacre': ['r-mains-jointes', 'r-brule-encens-fumant', 'r-souffle-profil', 'r-theiere-fonte', 'r-temple-montagne'],
+    'rythme': ['r-clochette', 'r-coussin-zafu', 'r-marcheur', 'r-lanterne-papier', 'r-montgolfiere-lotus', 'r-mains-mala'],
+    'temps': ['r-lune-1', 'r-lune-3', 'r-lune-5', 'r-lune-7'],
+    'endroit': ['r-masque-de-nuit', 'r-pavillon', 'r-sac-de-voyage', 'r-ruisseau', 'r-chemin-de-pierre'],
+    'niveau': ['r-pousse-debut', 'r-boule-de-mousse', 'r-bonsai', 'r-arbre'],
 }
 
 # ───── bilan sur mesure (conditions du moteur ; les textes sont dans le JSON, même ordre) ─────
@@ -444,7 +474,7 @@ def donnees(c):
         if len(q['options']) != len(pts): raise ValueError(f'types : question {qid} ({c.lang}) : {len(q["options"])} réponses, {len(pts)} ici')
         ops = [{'t': t, 'p': p} for t, p in zip(q['options'], pts)]
         for j, op in enumerate(ops):
-            if qid in ICONES_OPTIONS: op['ic'] = ICONES_OPTIONS[qid][j]
+            op['ic'] = ICONES_OPTIONS[qid][j]
         x = {'id': qid, 'q': q['q'], 'ic': ICONES[qid], 'options': ops}
         for cle in ('aide', 'savais', 'court'):
             if q.get(cle): x[cle] = q[cle]

@@ -81,19 +81,31 @@ MOMENTS = {'matin': '07:30', 'midi': '12:30', 'soir': '19:00', 'coucher': '22:30
 ARC = ['sphere', 'humeur', 'bodyscan', 'sons', 'mandala', 'minuteur', 'defis']
 OVR = {'stress': {1: 'stress', 3: 'jacobson'}, 'sommeil': {1: 'calcsommeil', 4: 'jacobson'}, 'concentration': {3: 'chrono'},
        'explorer': {4: 'types', 5: 'quizchakras'}}
-# 11-12 (soir) : les sept nouvelles questions. (clé du formulaire, icône de la question, [(valeur, icône ou None)]) ;
-# jamais d'icône sur une échelle (voix, sommeil). L'ordre des valeurs est celui des chiffres de l'adresse : ne pas le changer.
+# 11-12 (soir) : les sept nouvelles questions. (clé du formulaire, icône de la question (q-*), [(valeur, icône de la réponse)]).
+# L'ordre des valeurs est celui des chiffres de l'adresse : ne pas le changer.
+# 12-12 (demande d'Edouard : une petite icône à côté de chaque réponse, en lien avec elle) : une icône r-* par réponse
+# (assets/outils/icones/, présentation commune de parcours.js), échelles comprises, avec les séries du site : lunes (durée,
+# sommeil : plus pleine = plus), pousse → arbre (expérience). « ql » prend une autre icône de question (la personne face à
+# la montagne) : le pavillon montre maintenant la réponse « À la maison ». Table et planches :
+# ~/Documents/outils-meditadream-0812/travail/quiz-icones-reponses/.
 QUESTIONS = [
-    ('qf', 'pousse-sur-rocher', [('temps', 'sablier'), ('pensees', 'tourbillon-eau'), ('oubli', 'cloche-bronze'), ('endors', 'chat-endormi'),
-                                 ('agite', 'papillon-lotus'), ('rien', 'galets')]),
-    ('ql', 'pavillon', [('maison', 'pavillon'), ('travail', 'livre-et-plume'), ('dehors', 'arbre'), ('partout', 'chemin-de-pierre')]),
-    ('qp', 'meditant', [('assise', 'coussin-zafu'), ('dos', 'corps-allonge'), ('marche', 'marcheur'), ('nesais', 'boussole')]),
-    ('qv', 'conque', [('guidee', None), ('mixte', None), ('silence', None)]),
-    ('qs', 'carillon', [('nature', 'cascade'), ('bols', 'bol-chantant'), ('frequences', 'diapason'), ('sans', 'plume-blanche')]),
-    ('qd', 'lune-sur-nuage', [('bien', None), ('moyen', None), ('mal', None)]),
-    ('qe', 'lotus-dore', [('calme', 'jardin-zen'), ('clarte', 'cristal'), ('energie', 'soleil-dore'), ('douceur', 'coeur-quartz'),
-                          ('fierte', 'etoile-cristal')]),
+    ('qf', 'pousse-sur-rocher', [('temps', 'r-sablier'), ('pensees', 'r-tourbillon-eau'), ('oubli', 'r-cloche-bronze'),
+                                 ('endors', 'r-chat-endormi'), ('agite', 'r-libellule'), ('rien', 'r-galets')]),
+    ('ql', 'face-a-la-montagne', [('maison', 'r-pavillon'), ('travail', 'r-livre-et-plume'), ('dehors', 'r-arbre'),
+                                  ('partout', 'r-chemin-de-pierre')]),
+    ('qp', 'meditant', [('assise', 'r-coussin-zafu'), ('dos', 'r-corps-allonge'), ('marche', 'r-marcheur'), ('nesais', 'r-boussole')]),
+    ('qv', 'conque', [('guidee', 'r-lanterne-allumee'), ('mixte', 'r-yin-yang'), ('silence', 'r-enso')]),
+    ('qs', 'carillon', [('nature', 'r-cascade'), ('bols', 'r-bol-chantant'), ('frequences', 'r-diapason'),
+                        ('sans', 'r-plume-blanche')]),
+    ('qd', 'lune-sur-nuage', [('bien', 'r-lune-7'), ('moyen', 'r-lune-4'), ('mal', 'r-lune-1')]),
+    ('qe', 'lotus-dore', [('calme', 'r-jardin-zen'), ('clarte', 'r-cristal'), ('energie', 'r-soleil-dore'), ('douceur', 'r-coeur-quartz'),
+                          ('fierte', 'r-etoile-cristal')]),
 ]
+ECHELLES = {'qv', 'qd'}   # une seule colonne, dans l'ordre de l'échelle
+# Icônes des réponses des écrans « minutes » (MINUTES), « niveau » (o['niveaux']) et « début » (o['debuts']), dans leur ordre
+ICONES_M = ['r-lune-2', 'r-lune-3', 'r-lune-4', 'r-lune-5', 'r-lune-7']
+ICONES_N = ['r-pousse-debut', 'r-boule-de-mousse', 'r-arbre']
+ICONES_D = ['r-sandales', 'r-marque-page']
 Q_ICONE = {'o': 'etoile-sur-lotus', 'm': 'sablier', 'n': 'escalier-lanternes', 'mo': 'clochette', 'd': 'porte-ouverte'}
 ORDRE = ['o', 'm', 'n', 'qf', 'mo', 'ql', 'qp', 'qv', 'qs', 'qd', 'qe', 'd']   # ordre des douze écrans
 # Séances préférées (toutes déjà dans POOLS ou SECOURS, donc ouvertes) ou écartées selon les réponses ; séance du jour 7
@@ -124,6 +136,19 @@ def q_img(c, nom, px, paresseux=True):
     d = c.E(ICONES_ALT[nom][c.lang])
     return (f'<img src="{ICONES}{nom}.webp" width="{px}" height="{px}" alt="{d}" title="{d}"'
             + (' loading="lazy"' if paresseux else '') + ' decoding="async" data-nosm>')
+
+
+R_ICONES = '/assets/outils/icones/'
+
+
+def r_img(c, nom, px):
+    """Icône d'une réponse (r-*, présentation commune de parcours.js) : 72 px en 1x et 2x, 96 px en 3x ; description de
+    l'objet peint (outil.icones du JSON de la langue) en alt et en title ; aria-hidden : la réponse garde son texte pour nom."""
+    d = (c.o.get('icones') or {}).get(nom)
+    if not d: raise ValueError(f'icône sans description ({c.lang}) : {nom}')
+    d = c.E(d)
+    return (f'<img class="pg-ri" src="{R_ICONES}{nom}.webp" srcset="{R_ICONES}{nom}.webp 2x, {R_ICONES}{nom}-3x.webp 3x" '
+            f'width="{px}" height="{px}" alt="{d}" title="{d}" aria-hidden="true" loading="lazy" decoding="async" data-nosm>')
 PHASES = [0.14, 0.28, 0.42, 0.56, 0.7, 0.85, 1.0]   # lune éclairée chaque jour, du croissant à la pleine lune
 DOSSIER = {'fr': 'outils', 'en': 'tools', 'es': 'herramientas'}
 PLAN = {'minuteur': ('minuteur-en-ligne', 'meditation-timer-online', 'temporizador-online'),
@@ -223,7 +248,6 @@ CSS = """
 .pg-aide{margin:0 auto 18px;max-width:50ch;text-align:center;font-size:15px;line-height:1.5;color:var(--muted)}
 .pg-ch-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pg-ch-1{grid-template-columns:minmax(0,1fr);max-width:460px;margin:0 auto}
-.pg-ch-1 .pg-c{justify-content:center;text-align:center}
 .pg-c-t small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
 .pg-seg{max-width:520px;margin:0 auto}
 .pg-heure{justify-content:center}
@@ -249,6 +273,7 @@ CSS = """
  transition:box-shadow .3s,background .3s}
 .pg-c-i img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));transition:transform .3s}
 .pg-c:hover .pg-c-i img,.pg-c.on .pg-c-i img{transform:scale(1.1)}
+.pg-c-i img.pg-ri{width:36px;height:36px}
 .pg-c.on{border-color:rgba(212,175,106,.85);background:linear-gradient(135deg,rgba(212,175,106,.15),rgba(var(--acc-rgb),.07));
  box-shadow:0 0 0 1px rgba(212,175,106,.3) inset,0 12px 28px -18px rgba(212,175,106,.9)}
 .pg-c.on .pg-c-i{background:radial-gradient(circle at 50% 45%,rgba(255,226,170,.42),rgba(212,175,106,.18) 58%,rgba(10,20,24,.2) 74%);
@@ -261,6 +286,10 @@ CSS = """
 .pg-seg label span{white-space:nowrap}
 .pg-seg b{font:600 20px/1 'Cormorant Garamond',Georgia,serif}
 .pg-seg label.on{background:linear-gradient(135deg,#E2C285,#b8934f);color:#161122;box-shadow:0 8px 20px -10px rgba(212,175,106,.95)}
+/* 12-12 : une icône à gauche de chaque réponse (lunes des minutes, début) ; sur téléphone, la lune passe au-dessus des minutes */
+.pg-seg.pg-ic label{grid-auto-flow:column;gap:8px;min-height:50px;padding:0 6px}
+.pg-seg .pg-ri{display:block;width:36px;height:36px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.pg-seg label.on .pg-ri{filter:drop-shadow(0 1px 2px rgba(22,17,34,.55))}
 .pg-heure{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 0;color:var(--muted);font-size:14.5px}
 .pg-heure label{display:inline-flex;align-items:center;min-height:40px}
 .pg-heure input{min-height:44px;padding:0 14px;box-sizing:border-box;border-radius:12px;border:1px solid rgba(212,175,106,.5);background:rgba(0,0,0,.25);
@@ -345,6 +374,10 @@ CSS = """
  .pg-ch-mom{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pg-c{gap:10px;padding:10px 11px;font-size:14.5px}
  .pg-c-i,.pg-c-i img{width:36px;height:36px}
+ .pg-c-i img.pg-ri{width:32px;height:32px}
+ .pg-seg .pg-ri{width:32px;height:32px}
+ .pg-seg.pg-ic:not(.pg-seg-2){border-radius:30px}
+ .pg-seg.pg-ic:not(.pg-seg-2) label{grid-auto-flow:row;gap:3px;min-height:66px;padding:6px 0;border-radius:24px}
  .pg-ch-2{grid-template-columns:minmax(0,1fr)}
  .pg-nav{margin-top:8px}
  .pg-seg label{font-size:13px}
@@ -358,6 +391,13 @@ CSS = """
  .pg-actions .ot-btn,.pg-actions .ot-btn2{width:100%}
 }
 @media (max-width:480px){.pg-qi{width:90px;height:90px}.pg-qi img{width:60px;height:60px}}
+/* 12-12 : intentions en tuiles (icône au-dessus) sur les petits téléphones : « Concentrarme » tient entier dans sa carte */
+@media (max-width:400px){.pg-ch-obj .pg-c{flex-direction:column;gap:6px;padding:12px 8px 11px;text-align:center}}
+/* 12-12 : moments du jour et jour de début, texte toujours dans sa carte (« Al acostarme », « Aujourd’hui ») :
+   deux colonnes jusqu'à 720 px, tuiles et pastilles resserrées sur les tout petits écrans */
+@media (max-width:720px){.pg-ch-mom{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:360px){.pg-ch-mom .pg-c{flex-direction:column;gap:6px;padding:12px 8px 11px;text-align:center}
+ .pg-seg.pg-seg-2.pg-ic label{gap:5px;padding:0 3px}}
 @media (prefers-reduced-motion:reduce){.pg *{animation:none!important;transition:none!important}}
 """
 
@@ -454,13 +494,14 @@ def widget(c):
     obj = ''.join(f'<label class="pg-c"><input type="radio" name="pg-o-{L}" value="{k}"><span class="pg-c-i">{_ic(c, k, o["objectifs"][k]["nom"])}</span>'
                   f'<span class="pg-c-t">{E(o["objectifs"][k]["nom"])}</span></label>' for k in OBJECTIFS)
     mins = ''.join(f'<label{" class=on" if m == 10 else ""}><input type="radio" name="pg-m-{L}" value="{m}"{" checked" if m == 10 else ""}>'
-                   f'<span><b>{m}</b> {E(o["min"])}</span></label>' for m in MINUTES)
+                   f'{r_img(c, ICONES_M[j], 36)}<span><b>{m}</b> {E(o["min"])}</span></label>' for j, m in enumerate(MINUTES))
     nivs = ''.join(f'<label class="pg-c{" on" if n == 0 else ""}"><input type="radio" name="pg-n-{L}" value="{n}"{" checked" if n == 0 else ""}>'
-                   f'<span class="pg-c-t">{E(t)}</span></label>' for n, t in enumerate(o['niveaux']))
+                   f'<span class="pg-c-i">{r_img(c, ICONES_N[n], 36)}</span><span class="pg-c-t">{E(t)}</span></label>'
+                   for n, t in enumerate(o['niveaux']))
     moms = ''.join(f'<label class="pg-c{" on" if k == "soir" else ""}"><input type="radio" name="pg-mo-{L}" value="{k}"{" checked" if k == "soir" else ""}>'
                    f'<span class="pg-c-i">{_ic(c, k, o["moments"][k])}</span><span class="pg-c-t">{E(o["moments"][k])}</span></label>' for k in MOMENTS)
     debs = ''.join(f'<label{" class=on" if n == 0 else ""}><input type="radio" name="pg-d-{L}" value="{n}"{" checked" if n == 0 else ""}>'
-                   f'<span>{E(t)}</span></label>' for n, t in enumerate(o['debuts']))
+                   f'{r_img(c, ICONES_D[n], 36)}<span>{E(t)}</span></label>' for n, t in enumerate(o['debuts']))
     def ecran(cle, corps, aide=None):
         """Un écran du formulaire : icône de la question sur son halo, titre, ligne d'aide (ce que la réponse change), choix."""
         q = o['q'][cle]
@@ -470,25 +511,24 @@ def widget(c):
                 f'{E(q["q"])}</legend><p class="pg-aide">{E(q["aide"])}</p>{corps}</fieldset>')
 
     def choix(cle, opts):
-        """Options d'une nouvelle question : cartes avec icône peinte (catégories) ou cartes simples (échelle)."""
-        q, peint = o['q'][cle], any(i for _, i in opts)
+        """Options d'une nouvelle question : cartes avec l'icône peinte de chaque réponse (une colonne pour une échelle)."""
+        q = o['q'][cle]
         out = ''
         for n, (val, ico) in enumerate(opts):
             t = q['o'][val]
             t = t if isinstance(t, list) else [t]
-            im = (f'<span class="pg-c-i">{q_img(c, ico, 40)}</span>'
-                  if ico else '')
+            im = f'<span class="pg-c-i">{r_img(c, ico, 36)}</span>'
             out += (f'<label class="pg-c"><input type="radio" name="pg-{cle}-{L}" value="{n}">{im}<span class="pg-c-t">{E(t[0])}'
                     + (f'<small>{E(t[1])}</small>' if len(t) > 1 and t[1] else '') + '</span></label>')
-        return f'<div class="pg-ch {"pg-ch-2" if peint else "pg-ch-1"}">{out}</div>'
+        return f'<div class="pg-ch {"pg-ch-1" if cle in ECHELLES else "pg-ch-2"}">{out}</div>'
 
     corps = {
         'o': f'<div class="pg-ch pg-ch-obj">{obj}</div>',
-        'm': f'<div class="pg-seg">{mins}</div>',
+        'm': f'<div class="pg-seg pg-ic">{mins}</div>',
         'n': f'<div class="pg-ch pg-ch-1">{nivs}</div>',
         'mo': (f'<div class="pg-ch pg-ch-mom">{moms}</div><p class="pg-heure"><label for="pg-h-{L}">{E(o["f_heure"])}</label>'
                f'<input type="time" id="pg-h-{L}" value="19:00" step="300" required></p>'),
-        'd': f'<div class="pg-seg pg-seg-2">{debs}</div>',
+        'd': f'<div class="pg-seg pg-seg-2 pg-ic">{debs}</div>',
     }
     for cle, _, opts in QUESTIONS: corps[cle] = choix(cle, opts)
     nq = len(ORDRE)

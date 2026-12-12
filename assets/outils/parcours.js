@@ -56,11 +56,15 @@
      icône de question : 72 px (60 px sous 480 px de large), centrée au-dessus du titre, sur un halo doré doux
        (radial-gradient de rgba(226,194,133,.18) vers transparent), sans bordure, dans un bloc aria-hidden,
        width/height posés, loading="lazy" sauf la première ; l'icône de la question suivante est chargée d'avance ;
-     icône d'option : 40 px (36 px sur téléphone), à gauche du texte, juste après la pastille de choix, aria-hidden ;
-       seulement quand l'option nomme une chose (moment, lieu, objectif, élément, symbole), jamais sur une échelle de
-       fréquence ou d'accord ;
-     une même icône ne sert qu'une fois par questionnaire (sauf raison claire), et jamais une icône qui souffle la réponse
-       d'un quiz.
+     icône d'option (12-12, demande d'Edouard : une petite icône à côté de CHAQUE réponse, en lien avec elle) : 36 px
+       (32 px sur téléphone), à gauche du texte, juste après la pastille de choix, aria-hidden ; fichier r-<nom>.webp
+       72 × 72 et r-<nom>-3x.webp 96 × 96 (srcset 2x et 3x, posé ici pour tout nom r-*), un seul fichier par tableau
+       quelle que soit la réponse qui l'emploie ;
+     une échelle prend une série graduée, la même sur tout le site : galets empilés r-galets-1…4 (fréquence : jamais →
+       très souvent), lunes r-lune-0…7 (quantité, durée, rang : nouvelle lune → pleine lune), pousse → arbre
+       (expérience), petite bougie → grande flamme (énergie) ;
+     dans une question, jamais deux fois la même icône ni l'icône de la question ; jamais une icône qui souffle la réponse
+       d'un quiz (si le sens d'une réponse ne peut pas être montré, toute la question prend une famille neutre).
    « qc » sur une question : son libellé court, repris dans les pastilles de réponse du bilan (sinon « Ta réponse »).
    data-echo="N" dans un résultat : pose en tête de l'élément (ou dans son [data-echo-ici]) les réponses qui l'ont décidé,
    N au plus (2 par défaut). Sur un élément data-si : les réponses de sa propre condition ; sur un autre élément : celles
@@ -147,8 +151,9 @@
     '.ot-pc-ic img{position:relative;display:block;width:72px;height:72px;margin:0;border:0;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}',
     '@media(max-width:479.98px){.ot-pc-ic{margin-top:14px}.ot-pc-ic::before{width:108px;height:108px;margin:-54px 0 0 -54px}.ot-pc-ic img{width:60px;height:60px}}',
     /* icône d'option : après la pastille de choix, à gauche du texte */
-    '.ot-pc-opts .ot-pc-oi{flex:none;display:block;width:40px;height:40px;margin:-4px 0;border:0;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}',
-    '@media(max-width:479.98px){.ot-pc-opts .ot-pc-oi{width:36px;height:36px}}',
+    '.ot-pc-opts .ot-pc-oi{flex:none;display:block;width:36px;height:36px;margin:-4px 0;border:0;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}',
+    '.ot-pc-opts.ic label{gap:12px}',
+    '@media(max-width:479.98px){.ot-pc-opts .ot-pc-oi{width:32px;height:32px}.ot-pc-opts.ic label{gap:10px}}',
     /* pastilles de réponse dans le bilan (data-echo) */
     '.ot-pc-ecos{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 9px;padding:0;text-indent:0}',
     '.ot-pc-eco{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:34px;box-sizing:border-box;padding:3px 14px 3px 4px;border-radius:20px;',
@@ -199,6 +204,9 @@
     };
     // icônes peintes (« ic ») : nom court → /assets/outils/icones/<nom>.webp ; un chemin complet reste tel quel
     var src = function (s) { s = String(s || ''); return !s ? '' : s.indexOf('/') >= 0 ? s : '/assets/outils/icones/' + s + (/\.[a-z0-9]+$/i.test(s) ? '' : '.webp'); };
+    // icônes de réponse r-* : le fichier de 72 px sert en 1x et 2x, celui de 96 px (-3x) en 3x (32 px × 3 sur téléphone)
+    var jeu = function (s) { s = String(s || ''); return /^r-[a-z0-9-]+$/.test(s) ? src(s) + ' 2x, ' + src(s + '-3x') + ' 3x' : ''; };
+    var srcset = function (s) { var j = jeu(s); return j ? ' srcset="' + E(j) + '"' : ''; };
     var guillemets = function (s) { return LANG === 'en' ? '“' + s + '”' : LANG === 'es' ? '«' + s + '»' : '« ' + s + ' »'; };
     // description de l'objet peint (cfg.icones, dans la langue de la page) : en alt et en title, règle des images du site
     var DSC = cfg.icones || {};
@@ -210,7 +218,7 @@
       if (!q) return;
       [q.ic].concat((q.options || []).map(function (o) { return o && o.ic; })).forEach(function (s) {
         if (!s) return;
-        var im = new Image(); im.decoding = 'async'; im.src = src(s);
+        var im = new Image(); im.decoding = 'async'; if (jeu(s)) im.srcset = jeu(s); im.src = src(s);
       });
     }
 
@@ -320,7 +328,7 @@
         var id = nom + '-' + j, coche = deja.indexOf(j) >= 0 ? ' checked' : '';
         return '<input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + nom + '" id="' + id + '" value="' + j + '"' + coche + '>'
           + '<label for="' + id + '"><span class="ot-pc-c" aria-hidden="true"></span>'
-          + (o.ic ? '<img class="ot-pc-oi" src="' + E(src(o.ic)) + '"' + decrit(o.ic) + ' aria-hidden="true" width="40" height="40" decoding="async">' : '')
+          + (o.ic ? '<img class="ot-pc-oi" src="' + E(src(o.ic)) + '"' + srcset(o.ic) + decrit(o.ic) + ' aria-hidden="true" width="36" height="36" decoding="async">' : '')
           + '<span>' + E(o.t) + '</span></label>';
       }).join('');
       // deux colonnes quand les réponses sont courtes (un peu plus courtes quand elles portent une icône)
@@ -550,7 +558,7 @@
     function pastille(q, j) {   // icône (de l'option, sinon de la question) + libellé court + la réponse entre guillemets
       var o = (q && q.options[j]) || {}, ic = o.ic || q.ic;
       return '<span class="ot-pc-eco' + (ic ? '' : ' sans') + '">'
-        + (ic ? '<img src="' + E(src(ic)) + '"' + decrit(ic) + ' aria-hidden="true" width="28" height="28" loading="lazy" decoding="async">' : '')
+        + (ic ? '<img src="' + E(src(ic)) + '"' + srcset(ic) + decrit(ic) + ' aria-hidden="true" width="28" height="28" loading="lazy" decoding="async">' : '')
         + '<span><i>' + E(q.qc || lib('eco')) + '</i><wbr>' + E(guillemets(o.t || '')) + '</span></span>';   // <wbr> : sans lui, « Tu respuesta«Ningún » ne se coupe qu'entre « Tu » et « respuesta »
     }
     function echo(x, r, R, QQ) {

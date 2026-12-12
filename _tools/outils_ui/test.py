@@ -75,15 +75,32 @@ QUESTIONS = [
                {'voyage': 2, 'images': 1}, {}]),
     ('apres', [{'corps': 3}, {'attention': 3}, {'coeur': 3}, {'souffle': 2, 'corps': 1}, {'images': 3}, {'voyage': 3}]),
 ]
-# Icônes peintes (11-12 soir, assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question,
-# et une par option quand l'option nomme une chose (objectif, moment) ; jamais deux fois la même dans le test.
+# Icônes peintes (assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question (q-*, 11-12 soir)
+# et, depuis le 12-12 (demande d'Edouard), une par réponse (r-*, choisie pour son sens ; échelles en séries graduées :
+# lunes pour la durée et l'intérêt, pousse → arbre pour l'expérience). Table et planches de relecture :
+# ~/Documents/outils-meditadream-0812/travail/quiz-icones-reponses/ (table.md).
 ICONES = {'but': 'q-porte-ouverte', 'niveau': 'q-meditant', 'temps': 'q-sablier', 'moment': 'q-clochette', 'posture': 'q-coussin-zafu',
           'esprit': 'q-buste-serein', 'ressenti': 'q-etirement', 'respiration': 'q-souffle-profil', 'emotions': 'q-mains-sur-coeur',
           'imagination': 'q-globe-mer-couchant', 'aide': 'q-mains-feuille-envol', 'curiosite': 'q-livre-escalier-nuit',
           'frein': 'q-pousse-sur-rocher', 'apres': 'q-lotus-cristal-lumineux'}
 ICONES_OPTIONS = {
-    'but': ['q-galets', 'q-lune-sur-nuage', 'q-bougie-etoilee', 'q-lotus-coupe-eau', 'q-montgolfiere-lotus', 'q-etoile-sur-lotus'],
-    'moment': ['q-soleil-dore', 'q-theiere', 'q-lanterne-allumee', 'q-masque-de-nuit', 'q-vague-rocher'],
+    'but': ['r-galets', 'r-lune-sur-nuage', 'r-bougie-etoilee', 'r-lotus-coupe-eau', 'r-montgolfiere-lotus',
+            'r-etoile-sur-lotus'],
+    'niveau': ['r-pousse-debut', 'r-boule-de-mousse', 'r-pousse-sur-rocher', 'r-arbre'],
+    'temps': ['r-lune-2', 'r-lune-3', 'r-lune-5', 'r-lune-7'],
+    'moment': ['r-moineau-cerisier', 'r-theiere', 'r-lanterne-papier', 'r-fenetre-pleine-lune', 'r-vague-rocher'],
+    'posture': ['r-homme-sur-un-banc', 'r-femme-coussin-bleu', 'r-corps-allonge', 'r-marcheur', 'r-sac-de-voyage'],
+    'esprit': ['r-singe-medite', 'r-tourbillon-eau', 'r-carpe-qui-saute', 'r-papillon-lotus', 'r-cygne'],
+    'ressenti': ['r-noeud-sans-fin', 'r-libellule', 'r-petite-bougie', 'r-fleur-magnolia', 'r-plume-blanche'],
+    'respiration': ['r-mains-sur-coeur', 'r-ruisseau', 'r-faon-lotus', 'r-tortue'],
+    'emotions': ['r-medaillon-montagne', 'r-globe-brume', 'r-vague-rocher', 'r-lion-de-pierre', 'r-feuille-goutte'],
+    'imagination': ['r-oeil-amulette', 'r-coquillage-nacre', 'r-empreintes-bouddha', 'r-cone-encens',
+                    'r-bol-cristal-blanc'],
+    'aide': ['r-lanterne-allumee', 'r-enso', 'r-souffle-profil', 'r-main-effleure-lotus', 'r-carte-pleine-lune',
+             'r-colombe'],
+    'curiosite': ['r-lune-7', 'r-lune-3', 'r-lune-0'],
+    'frein': ['r-sablier', 'r-labyrinthe', 'r-chat-endormi', 'r-escalier-lanternes', 'r-libellule', 'r-sandales'],
+    'apres': ['r-corps-allonge', 'r-cristal', 'r-coeur-quartz', 'r-souffle-profil', 'r-papillon-lotus', 'r-aurore-boreale'],
 }
 
 # Étiquettes des réponses (une liste par option, même ordre) : conditions « tag:… » et choix des séances dans test.js
@@ -552,7 +569,7 @@ def donnees(c):
         for j, (t, p, tg) in enumerate(zip(q['options'], pts, TAGS[qid])):
             x = {'t': t, 'p': p}
             if tg: x['tags'] = tg
-            if qid in ICONES_OPTIONS: x['ic'] = ICONES_OPTIONS[qid][j]
+            x['ic'] = ICONES_OPTIONS[qid][j]
             ops.append(x)
         x = {'id': qid, 'q': q['q'], 'ic': ICONES[qid], 'options': ops}
         for cle in ('aide', 'savais', 'court'):

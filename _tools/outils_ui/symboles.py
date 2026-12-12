@@ -55,16 +55,30 @@ QUESTIONS = [
     ('phrase', [{'hamsa': 2.5}, {'lune': 1.5, 'triskele': 0.5}, {'roue': 2.5, 'unalome': 0.5}, {'noeud': 2.5, 'fleur': 1},
                 {'lotus': 2}, {'om': 1.5, 'mandala': 1.5}, {'unalome': 2.5}, {'enso': 2}]),
 ]
-# Icônes peintes (11-12 soir, assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question, et
-# une par réponse quand elle nomme une chose (lieu, élément) ; « image » et « forme » montrent le symbole peint lui-même
-# (son image en 96 px). Aucune ne reprend l'image d'un des douze symboles ailleurs que dans ces deux questions.
+# Icônes peintes (assets/outils/icones/, présentation commune décrite dans parcours.js) : une par question (q-*, 11-12
+# soir) et, depuis le 12-12 (demande d'Edouard), une par réponse (r-*, choisie pour son sens) ; « image » et « forme »
+# montrent le symbole peint lui-même (son image en 96 px), « couleur » sa perle. Aucune ne reprend l'image d'un des
+# douze symboles (ni un sosie : lotus, roue, nœud, ensō, arbre, lune…) ailleurs que dans ces deux questions.
+# Table et planches : ~/Documents/outils-meditadream-0812/travail/quiz-icones-reponses/.
 ICONES = {'besoin': 'q-mains-jointes', 'moment': 'q-chemin-de-pierre', 'quete': 'q-cle-lotus', 'apaise': 'q-cygne',
           'lieu': 'q-pont-lanternes', 'image': 'q-trois-cartes', 'forme': 'q-pinceau-encre', 'couleur': 'q-cristal',
           'element': 'q-yin-yang', 'pratique': 'q-meditant', 'obstacle': 'q-libellule', 'phrase': 'q-colombe'}
 ICONES_OPTIONS = {
-    'lieu': ['q-pavillon-lotus', 'q-arbre-de-conscience', 'q-vague-rocher', 'q-monastere-himalaya', 'q-jardin-zen',
-             'q-aurore-boreale', 'q-oasis-desert', 'q-pagode-doree'],
-    'element': ['q-mousse-pousse', 'q-cascade', 'q-feu-de-pierre', 'q-plume-blanche', 'q-planete-anneaux'],
+    'besoin': ['r-galets', 'r-carpe-qui-saute', 'r-parasol', 'r-lanterne-allumee', 'r-grues-en-coeur',
+               'r-main-touche-la-terre', 'r-pousse-sur-rocher', 'r-mains-feuille-envol'],
+    'moment': ['r-porte-ouverte', 'r-globe-mer-couchant', 'r-escalier-lanternes', 'r-trois-cartes', 'r-cerf',
+               'r-papillon-lotus'],
+    'quete': ['r-lion-gardien-blanc', 'r-boussole', 'r-medaillon-montagne', 'r-phenix-dore', 'r-porte-de-lune',
+              'r-miroir-orne', 'r-deux-meditants', 'r-yin-yang'],
+    'apaise': ['r-fouet-matcha', 'r-marcheur', 'r-fenetre-pleine-lune', 'r-grues-en-coeur', 'r-fleur-magnolia',
+               'r-pinceau-repose', 'r-livre-turquoise', 'r-cascade'],
+    'lieu': ['r-pavillon-lotus', 'r-arbre-de-conscience', 'r-vague-rocher', 'r-monastere-himalaya', 'r-jardin-zen',
+             'r-aurore-boreale', 'r-oasis-desert', 'r-pagode-doree'],
+    'element': ['r-mousse-pousse', 'r-cascade', 'r-feu-de-pierre', 'r-plume-blanche', 'r-planete-anneaux'],
+    'pratique': ['r-carte-pleine-lune', 'r-souffle-profil', 'r-conque', 'r-marcheur', 'r-plume-encrier', 'r-pousse-debut'],
+    'obstacle': ['r-tourbillon-eau', 'r-coeur-quartz', 'r-etirement', 'r-chat-endormi', 'r-sablier'],
+    'phrase': ['r-parasol', 'r-vague-rocher', 'r-empreintes-bouddha', 'r-mala-brun', 'r-pousse-sur-rocher', 'r-galets',
+               'r-labyrinthe', 'r-bol-a-matcha'],
 }
 # Conseil « façon de méditer » déjà donné par le conseil du symbole (rang d'option de « pratique ») : on ne le répète pas.
 DOUBLONS = {'triskele': 3, 'enso': 4, 'om': 2, 'mandala': 0, 'fleur': 0, 'roue': 1}
@@ -138,8 +152,9 @@ CSS = """
 .sy .ot-pc-q{position:relative;isolation:isolate}
 .sy-fili{position:absolute;z-index:-1;right:-8px;top:34px;width:min(42%,230px);aspect-ratio:1;object-fit:contain;opacity:.16;pointer-events:none;filter:saturate(.8);transition:opacity .7s}
 .sy-fili.vide{opacity:0}
-.sy .ot-pc-opts label .sy-oi{flex:0 0 40px;width:40px;height:40px;margin:-8px -2px -8px 0;display:flex;align-items:center;justify-content:center}
-.sy-oi img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.sy .ot-pc-opts label .sy-oi{flex:0 0 36px;width:36px;height:36px;margin:-4px -2px;display:flex;align-items:center;justify-content:center}
+.sy-oi img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+@media(max-width:479.98px){.sy .ot-pc-opts label .sy-oi{flex-basis:32px;width:32px;height:32px}.sy-oi img{width:32px;height:32px}}
 .sy-perle{display:block;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9) 0 7%,rgba(255,255,255,.25) 18%,rgba(255,255,255,0) 40%),radial-gradient(circle at 50% 55%,var(--c) 42%,var(--d) 100%);box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 -2px 4px rgba(0,0,0,.35)}
 .sy-perle.encre{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9) 0 7%,rgba(255,255,255,0) 30%),linear-gradient(135deg,#f3ede2 0 47%,#121214 53%)}
 .sy-r{max-width:820px}

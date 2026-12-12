@@ -64,6 +64,33 @@ FICHIER = {'horaires': 'yin-yang-jour-et-nuit', 'duree': 'croissant-de-lune-arge
            'bruit': 'cloche-de-bronze-ciselee', 'chaleur': 'flamme-sur-un-lotus-dore', 'note': 'lanterne-et-lune-doree'}
 # Lune de chaque valeur : 0 nouvelle lune (lumière cendrée) → 3 pleine lune
 LUNES = ['lune-nouvelle-cendree', 'premier-croissant-dore', 'lune-doree-gibbeuse', 'pleine-lune-doree']
+# Icône de chaque réponse (12-12, demande d'Edouard : une petite icône à côté de chaque réponse, en lien avec elle), dans
+# l'ordre des options ; présentation commune dans parcours.js (assets/outils/icones/r-*.webp). Séries du site : galets
+# empilés = fréquence (1 galet « jamais » → 4 « presque toujours »), lunes = durée ou quantité (plus pleine = plus long,
+# plus tôt), petite bougie → flamme = énergie ; lapin → escargot = vite → lentement. Table et planches :
+# ~/Documents/outils-meditadream-0812/travail/quiz-icones-reponses/.
+ICONES_OPTIONS = {
+    'horaires': ['r-galets-4', 'r-galets-3', 'r-galets-2', 'r-galets-1'],
+    'duree': ['r-lune-7', 'r-lune-5', 'r-lune-3', 'r-lune-1'],
+    'endormir': ['r-lapin-pleine-lune', 'r-cygne', 'r-tortue', 'r-escargot'],
+    'reveils': ['r-galets-1', 'r-galets-2', 'r-galets-3', 'r-galets-4'],
+    'matin_tot': ['r-galets-1', 'r-galets-2', 'r-galets-3', 'r-galets-4'],
+    'forme': ['r-flamme-sur-lotus', 'r-bougie-dans-un-verre', 'r-lampe-a-beurre', 'r-petite-bougie'],
+    'lumiere': ['r-galets-4', 'r-galets-3', 'r-galets-2', 'r-galets-1'],
+    'mouvement': ['r-galets-4', 'r-galets-3', 'r-galets-2', 'r-galets-1'],
+    'siestes': ['r-plume-blanche', 'r-coussin-bleu-nuit', 'r-renard-endormi', 'r-globe-mer-couchant'],
+    'cafeine': ['r-moineau-cerisier', 'r-soleil-dore', 'r-globe-mer-couchant', 'r-lanterne-papier'],
+    'repas': ['r-lune-7', 'r-lune-5', 'r-lune-3', 'r-lune-0'],
+    'lumiere_soir': ['r-petite-bougie', 'r-lanterne-papier', 'r-lanterne-lune-doree', 'r-soleil-dore'],
+    'ecrans': ['r-lune-7', 'r-lune-4', 'r-lune-1', 'r-lune-0'],
+    'rituel': ['r-galets-4', 'r-galets-3', 'r-galets-2', 'r-galets-1'],
+    'tension': ['r-galets-1', 'r-galets-2', 'r-galets-3', 'r-galets-4'],
+    'pensees': ['r-galets-1', 'r-galets-2', 'r-galets-3', 'r-galets-4'],
+    'horloge': ['r-galets-1', 'r-galets-2', 'r-galets-3', 'r-galets-4'],
+    'chambre': ['r-lune-7', 'r-lune-5', 'r-lune-3', 'r-lune-0'],
+    'bruit': ['r-galets-1', 'r-galets-2', 'r-galets-3', 'r-galets-4'],
+    'chaleur': ['r-galets-1', 'r-galets-2', 'r-galets-3', 'r-galets-4'],
+}
 # Accueil : sept phases peintes sur un arc (x %, y px, taille px, phase, décroissante) et des étincelles (x %, y px, taille px)
 ARC = [(8, 104, 26, 0, False), (22, 80, 32, 1, False), (36, 64, 40, 2, False), (50, 58, 64, 3, False),
        (64, 64, 40, 2, True), (78, 80, 32, 1, True), (92, 104, 26, 0, True)]
@@ -363,16 +390,28 @@ def donnees(c):
     o = c.o
     H = o['habitudes']
     qs = [{'id': q, 'q': H[q]['q'], 'court': H[q]['court'], 'axe': AXE[q], **({'savais': H[q]['savais']} if H[q].get('savais') else {}),
-           'options': [{'t': t, 'v': 3 - i} for i, t in enumerate(H[q]['options'])]} for q in QUESTIONS]
+           'options': [{'t': t, 'v': 3 - i, 'ic': ICONES_OPTIONS[q][i]} for i, t in enumerate(H[q]['options'])]} for q in QUESTIONS]
     return {'parcours': {'mode': 'score', 'questions': qs, 'partage': o['partage'],
                          'axes': {a: {'nom': o['axes'][a]['nom']} for a in AXES},
-                         'paliers': [{'max': hi, 'cle': k, 'nom': o['profils'][k]['nom']} for hi, k in PALIERS]},
+                         'paliers': [{'max': hi, 'cle': k, 'nom': o['profils'][k]['nom']} for hi, k in PALIERS],
+                         'icones': descriptions_icones(c)},
             'sommeil': {'habitudes': {q: {k: H[q][k] for k in ('court', 'fort')} for q in QUESTIONS},
                         'icones': {q: icone(c, q, 38) for q in QUESTIONS},
                         'lunes': [lune(c, v, 44, alt=o['etats'][v]) for v in range(4)],
                         'vide_forts': o['vide_forts'], 'priorite': PRIORITE},
             't': {**{k: o[k] for k in ('avant', 'auj', 'hier', 'jours', 'baisse', 'hausse', 'egal', 'pt', 'pts', 'voir_resultat', 'revoir')},
                   **libelles_savais(o)}}
+
+
+def descriptions_icones(c):
+    """alt et title des icônes de réponse (parcours.js les lit dans « icones ») : outil.icones du JSON de la langue, une
+    courte description de l'objet peint. Une icône sans description arrête la construction."""
+    D = c.o.get('icones') or {}
+    out = {}
+    for n in sorted({n for v in ICONES_OPTIONS.values() for n in v}):
+        if not D.get(n): raise ValueError(f'icône sans description ({c.lang}) : {n}')
+        out[n] = D[n]
+    return out
 
 
 def libelles_savais(o):

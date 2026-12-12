@@ -74,6 +74,18 @@ EMOS = {
     'agitation': ('pensees', 0, 0, 'respiration', ['4minut04', 'appren05', 'chi03', 'buddhi03']),
 }
 
+# Icône de chaque mot (12-12), dans l'ordre d'EMOS
+ICONES_EMOS = {'joie': 'r-soleil-dore', 'serenite': 'r-cygne', 'gratitude': 'r-mains-jointes',
+               'enthousiasme': 'r-carpe-qui-saute', 'fierte': 'r-paon', 'tendresse': 'r-lapin-pleine-lune',
+               'soulagement': 'r-mains-feuille-envol', 'espoir': 'r-pousse-sur-rocher', 'curiosite': 'r-cle-lotus',
+               'emerveillement': 'r-aurore-boreale', 'fatigue': 'r-chat-endormi', 'ennui': 'r-sablier',
+               'nostalgie': 'r-boite-a-musique', 'doute': 'r-globe-brume', 'confusion': 'r-labyrinthe',
+               'vide': 'r-bol-cristal-blanc', 'decouragement': 'r-posture-enfant', 'tristesse': 'r-feuille-goutte',
+               'chagrin': 'r-feuilles-ginkgo', 'deception': 'r-porte-rouge-fermee', 'solitude': 'r-grue-seule',
+               'culpabilite': 'r-escargot', 'inquietude': 'r-tourbillon-eau', 'stress': 'r-vague-rocher',
+               'tropplein': 'r-cascade', 'angoisse': 'r-noeud-sans-fin', 'peur': 'r-faon-lotus', 'colere': 'r-braises',
+               'frustration': 'r-lion-de-pierre', 'agitation': 'r-libellule'}
+
 # Besoins : outil du site pour « maintenant », rythme de la minute de souffle (inspire, expire en s), séances de l'app
 BESOINS = {
     'calmer': ('respiration', [4, 6], ['4minut04', '4minut05', 'corps01', 'corps07', '4minut06', 'lieux02']),
@@ -84,20 +96,25 @@ BESOINS = {
 }
 
 # 11-12 (soir) : les sept questions ajoutées, dans l'ordre du parcours.
-# (étape, clé du stockage, icône de la question, [(valeur, icône de l'option ou None : jamais d'icône sur une échelle)])
+# (étape, clé du stockage, icône de la question (q-*), [(valeur, icône de la réponse)]). 12-12 (demande d'Edouard : une petite
+# icône à côté de chaque réponse, en lien avec elle) : chaque réponse a son icône r-* (assets/outils/icones/, présentation
+# commune de parcours.js), les échelles comprises, avec les séries du site : petite bougie → flamme (énergie), lunes (nuit,
+# temps : plus pleine = plus). Table et planches : ~/Documents/outils-meditadream-0812/travail/quiz-icones-reponses/.
 QUESTIONS = [
-    ('corps', 'co', 'mains-lumiere', [('tete', 'buste-serein'), ('gorge', 'souffle-profil'), ('poitrine', 'mains-sur-coeur'),
-                                      ('ventre', 'main-sur-ventre'), ('epaules', 'etirement'), ('partout', 'corps-allonge')]),
-    ('decl', 'de', 'vague-rocher', [('travail', 'livre-et-plume'), ('relation', 'anneaux-lies'), ('corps', 'personne-debout'),
-                                    ('nouvelle', 'parchemin'), ('pensees', 'tourbillon-eau'), ('flou', 'labyrinthe')]),
-    ('energie', 'en', 'feu-de-pierre', [('plat', None), ('basse', None), ('bonne', None), ('vive', None)]),
-    ('nuit', 'nu', 'masque-de-nuit', [('bonne', None), ('correcte', None), ('courte', None), ('agitee', None)]),
-    ('autour', 'au', 'carpes-koi', [('personne', 'face-a-la-montagne'), ('proches', 'grues-en-coeur'), ('monde', 'village-montagne'),
-                                    ('dehors', 'chemin-de-pierre')]),
-    ('temps', 'tp', 'sablier', [('1', None), ('5', None), ('15', None)]),
-    ('aide', 'ai', 'coffre-tresors', [('respirer', 'souffle-profil'), ('bouger', 'marcheur'), ('son', 'bol-chantant'),
-                                      ('ecrire', 'plume-encrier'), ('parler', 'colombe'), ('silence', 'coussin-zafu')]),
+    ('corps', 'co', 'mains-lumiere', [('tete', 'r-buste-serein'), ('gorge', 'r-souffle-profil'), ('poitrine', 'r-mains-sur-coeur'),
+                                      ('ventre', 'r-main-sur-ventre'), ('epaules', 'r-etirement'), ('partout', 'r-corps-allonge')]),
+    ('decl', 'de', 'vague-rocher', [('travail', 'r-livre-et-plume'), ('relation', 'r-anneaux-lies'), ('corps', 'r-personne-debout'),
+                                    ('nouvelle', 'r-parchemin'), ('pensees', 'r-tourbillon-eau'), ('flou', 'r-labyrinthe')]),
+    ('energie', 'en', 'feu-de-pierre', [('plat', 'r-petite-bougie'), ('basse', 'r-lampe-a-beurre'), ('bonne', 'r-bougie-dans-un-verre'),
+                                        ('vive', 'r-flamme-sur-lotus')]),
+    ('nuit', 'nu', 'masque-de-nuit', [('bonne', 'r-lune-7'), ('correcte', 'r-lune-5'), ('courte', 'r-lune-2'), ('agitee', 'r-hibou')]),
+    ('autour', 'au', 'carpes-koi', [('personne', 'r-face-a-la-montagne'), ('proches', 'r-grues-en-coeur'), ('monde', 'r-village-montagne'),
+                                    ('dehors', 'r-chemin-de-pierre')]),
+    ('temps', 'tp', 'sablier', [('1', 'r-lune-1'), ('5', 'r-lune-2'), ('15', 'r-lune-4')]),
+    ('aide', 'ai', 'coffre-tresors', [('respirer', 'r-souffle-profil'), ('bouger', 'r-marcheur'), ('son', 'r-bol-chantant'),
+                                      ('ecrire', 'r-plume-encrier'), ('parler', 'r-colombe'), ('silence', 'r-coussin-zafu')]),
 ]
+ECHELLES = {'energie', 'nuit', 'temps'}   # une seule colonne, dans l'ordre de l'échelle
 ETAPES = ['ciel', 'emo', 'force'] + [q[0] for q in QUESTIONS] + ['besoin', 'res']
 Q_BESOIN = 'boussole'   # icône de la dernière question
 # Ce que les réponses changent (une seule source pour les trois langues ; les textes sont dans outil.*)
@@ -128,6 +145,18 @@ def q_img(c, nom, px, paresseux=True):
     d = c.E(ICONES_ALT[nom][c.lang])
     return (f'<img src="{ICONES}{nom}.webp" width="{px}" height="{px}" alt="{d}" title="{d}"'
             + (' loading="lazy"' if paresseux else '') + ' decoding="async" data-nosm>')
+
+R_ICONES = '/assets/outils/icones/'
+
+
+def r_img(c, nom, px):
+    """Icône d'une réponse (r-*, présentation commune de parcours.js) : 72 px en 1x et 2x, 96 px en 3x ; description de
+    l'objet peint (outil.icones du JSON de la langue) en alt et en title ; aria-hidden : la réponse garde son texte pour nom."""
+    d = (c.o.get('icones') or {}).get(nom)
+    if not d: raise ValueError(f'icône sans description ({c.lang}) : {nom}')
+    d = c.E(d)
+    return (f'<img src="{R_ICONES}{nom}.webp" srcset="{R_ICONES}{nom}.webp 2x, {R_ICONES}{nom}-3x.webp 3x" width="{px}" height="{px}" '
+            f'alt="{d}" title="{d}" aria-hidden="true" loading="lazy" decoding="async" data-nosm>')
 
 # Adresses des autres outils (plan.json, clé « url ») : servent tant que l'outil n'est pas encore construit
 PLAN = {
@@ -183,10 +212,11 @@ CSS = """
  background:rgba(255,255,255,.03);color:var(--ink);font:500 16px/1.1 'Avenir Next','Segoe UI',system-ui,sans-serif;transition:border-color .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
 .hu-mots label:hover{border-color:rgba(var(--acc-rgb),.6);color:#fff7e8}
 .hu-mots .s+label{min-height:50px;padding:0 20px;font-size:17px;border-color:rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.07)}
+.hu-mots label>img{flex:none;display:block;width:32px;height:32px;max-width:none;margin:-4px 8px -4px -8px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .hu-mots input:checked+label{border-color:var(--accc);background:rgba(var(--acc-rgb),.2);color:#fff7e8}
 .hu-autres{display:block;margin:16px auto 0;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--gold);font:600 14.5px/1 'Avenir Next',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .hu-mots2{margin-top:10px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.12)}
-.hu-mots2 label{min-height:42px;font-size:15px}
+.hu-mots2 label{min-height:44px;font-size:15px}
 /* intensité */
 .hu-scene{position:relative;width:min(100%,300px);margin:8px auto 0;isolation:isolate}
 .hu-scene::before{content:"";position:absolute;inset:4% 10%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(var(--acc-rgb),.18),rgba(10,10,20,0) 70%)}
@@ -212,16 +242,16 @@ CSS = """
  background:radial-gradient(circle,rgba(226,194,133,.18),rgba(226,194,133,0) 70%)}
 .hu-qi img{display:block;width:72px;height:72px;max-width:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 .hu-choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px auto 0;max-width:700px}
-.hu-choix label{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;height:100%;box-sizing:border-box;min-height:64px;padding:10px 14px;
+.hu-choix label{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;height:100%;box-sizing:border-box;min-height:64px;padding:10px 14px;
  border:1px solid rgba(255,255,255,.14);border-radius:18px;cursor:pointer;background:rgba(255,255,255,.03);transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
 .hu-choix label:hover{border-color:rgba(var(--acc-rgb),.6);background:rgba(var(--acc-rgb),.06)}
 .hu-choix input:checked+label{border-color:var(--accc);background:rgba(var(--acc-rgb),.15)}
-.hu-choix label>img{display:block;width:40px;height:40px;max-width:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));transition:transform .3s}
+.hu-choix label>img{display:block;width:36px;height:36px;max-width:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));transition:transform .3s}
 .hu-choix label:hover>img,.hu-choix input:checked+label>img{transform:scale(1.08)}
 .hu-choix b{display:block;font:600 19px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .hu-choix small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--muted)}
 .hu-ech{grid-template-columns:minmax(0,1fr);max-width:440px}
-.hu-ech label{grid-template-columns:minmax(0,1fr);min-height:58px;padding:9px 18px;text-align:center}
+.hu-ech label{min-height:58px;padding:9px 18px}
 .hu-pq{margin:0 0 14px;padding:12px 16px;border-radius:16px;border:1px solid rgba(226,194,133,.28);background:rgba(226,194,133,.05);font-size:15px;line-height:1.6;color:var(--ink)}
 .hu-pq b{display:block;margin:0 0 3px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .hu-pt2{display:block;margin:2px 0 4px;font:600 18px/1.25 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
@@ -352,8 +382,9 @@ CSS = """
  .hu-mots .s+label{padding:0 17px;font-size:16.5px}
 }
 @media(max-width:700px){.hu-choix{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px}.hu-choix label{min-height:58px;padding:8px 12px;border-radius:16px}
- .hu-choix label>img{width:36px;height:36px}.hu-choix:not(.hu-ech) label{grid-template-columns:36px minmax(0,1fr)}.hu-choix b{font-size:18px}.hu-choix small{font-size:13px}.hu-pas{gap:3px}}
+ .hu-choix b{font-size:18px}.hu-choix small{font-size:13px}.hu-pas{gap:3px}}
 @media(max-width:480px){.hu-qi{width:90px;height:90px}.hu-qi img{width:60px;height:60px}}
+@media(max-width:479.98px){.hu-choix label{grid-template-columns:32px minmax(0,1fr);gap:10px}.hu-choix label>img{width:32px;height:32px}}
 @media(max-width:380px){.hu-ciels b{font-size:18px}.hu-ciels .hu-ciel{max-width:84px}}
 @media(prefers-reduced-motion:reduce){.hu-e{animation:none}.hu-ciel *{animation:none!important}.hu-souffle .hu-ciel{transition:none}.hu-ciels label:hover{transform:none}}
 """
@@ -558,18 +589,17 @@ def q_icone(c, nom):
 
 
 def etape(c, cle, ico, opts, vers):
-    """Une question à choix : cartes en un geste, icône peinte à gauche quand les options sont des catégories."""
+    """Une question à choix : cartes en un geste, icône peinte à gauche de chaque réponse (une colonne pour une échelle)."""
     E, q = c.E, c.o['qs'][cle]
-    peint = any(i for _, i in opts)
     items = ''
     for v, i in opts:
         t = q['o'][v]
         t = t if isinstance(t, list) else [t]
-        im = q_img(c, i, 40) if i else ''
+        im = r_img(c, i, 36)
         items += (f'<input type="radio" name="hu-{cle}" id="hu-{cle}-{v}" value="{v}"><label for="hu-{cle}-{v}">{im}'
                   f'<span><b>{E(t[0])}</b>' + (f'<small>{E(t[1])}</small>' if len(t) > 1 and t[1] else '') + '</span></label>')
     return (f'<fieldset class="hu-e" data-e="{cle}" tabindex="-1" hidden><legend class="hu-q">{q_icone(c, ico)}<span class="ot-h">{E(q["q"])}</span></legend>'
-            f'<p class="hu-aide">{E(q["aide"])}</p><div class="hu-choix{"" if peint else " hu-ech"}">{items}</div>'
+            f'<p class="hu-aide">{E(q["aide"])}</p><div class="hu-choix{" hu-ech" if cle in ECHELLES else ""}">{items}</div>'
             f'<div class="hu-cmd"><button type="button" class="ot-btn hu-suite" data-vers="{vers}" disabled>{E(c.o["continuer"])}</button></div></fieldset>')
 
 
@@ -578,9 +608,9 @@ def widget(c):
     ciels = ''.join(
         f'<input type="radio" name="hu-ciel" id="hu-c-{k}" value="{k}"><label for="hu-c-{k}" style="--t:{TEINTE[k]}">{ciel(k, "hu-n3")}'
         f'<span><b>{E(o["ciels"][k][0])}</b><small>{E(o["ciels"][k][1])}</small></span></label>' for k in CIELS)
-    mots = ''.join(f'<input type="radio" name="hu-emo" id="hu-m-{k}" value="{k}"><label for="hu-m-{k}">{E(o["emos"][k])}</label>' for k in EMOS)
+    mots = ''.join(f'<input type="radio" name="hu-emo" id="hu-m-{k}" value="{k}"><label for="hu-m-{k}">{r_img(c, ICONES_EMOS[k], 32)}{E(o["emos"][k])}</label>' for k in EMOS)
     besoins = ''.join(
-        f'<input type="radio" name="hu-besoin" id="hu-b-{k}" value="{k}"><label for="hu-b-{k}"><i>{icone(k, c)}</i>'
+        f'<input type="radio" name="hu-besoin" id="hu-b-{k}" value="{k}"><label for="hu-b-{k}"><i aria-hidden="true">{icone(k, c)}</i>'
         f'<span><b>{E(o["besoins"][k][0])}</b><small>{E(o["besoins"][k][1])}</small></span></label>' for k in BESOINS)
     seances = ''.join(f'<template data-s="{m}">{c.seances([m])}</template>' for m in toutes_seances() if c.seance(m))
     dessins = ''.join(f'<template data-c="{k}">{ciel(k)}</template>' for k in CIELS)

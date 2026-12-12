@@ -18,7 +18,7 @@
   var TEINTE = { soleil: '243,200,110', eclaircies: '240,186,120', arcenciel: '206,164,240', nuages: '168,180,204',
     brouillard: '190,186,214', pluie: '118,160,226', orage: '152,118,226', vent: '130,204,190' };
   var lang = M.lang || document.documentElement.lang || 'fr';
-  var S = { c: null, e: null, f: 5, b: null }, ici = 'ciel', parti = false, tPointeur = 0, suite = 0, sf = null, effT = 0, souffleB = null;
+  var S = { c: null, e: null, f: 5, b: null }, ici = 'ciel', parti = false, tPointeur = 0, suite = 0, sf = null, effT = 0, souffleB = null, preT = 0;
   function complet() { return PLUS.length > 0 && PLUS.every(function (k) { return !!S[k]; }); }
   function remplis(gab, o) { return String(gab || '').replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? '' : o[k]; }); }
   if (M.reduit) root.classList.add('hu-fixe');
@@ -54,6 +54,10 @@
     $('.hu-n').textContent = i < NQ ? M.t('etape', { n: i + 1, t: NQ }) : '';
     $('.hu-ret').hidden = i === 0;
     if (cible !== 'res') arreteSouffle();
+    clearTimeout(preT);   // icônes peintes de l'étape suivante chargées d'avance (12-12) : elle s'ouvre nette, sans icône qui arrive après
+    preT = setTimeout(function () {
+      var n = ETAPES[i + 1]; if (n) $$('.hu-e[data-e="' + n + '"] img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; });
+    }, 150);
     if (focus === false) return;
     var el = $('.hu-e[data-e="' + cible + '"]');
     try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
