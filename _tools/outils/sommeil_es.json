@@ -23,6 +23,48 @@
   "eye": "Test gratis · no médico · 4 minutos",
   "lead": "Horarios, pantallas o café: este test repasa veinte **hábitos de sueño** que cuentan. Ves lo que más frena tus noches y te llevas consejos precisos. Este test no es médico.",
   "outil": {
+    "dormir": {
+      "t": "Una meditación para cada tipo de noche",
+      "p": "No todas tus noches se parecen. Elige la frase que habla de esta.",
+      "seances_t": "Sesiones para el final del día",
+      "sr": "sin despertar al final",
+      "plus": "Ver {n} más",
+      "moins": "Ver menos",
+      "mondes_t": "Viajes para dejar atrás el día",
+      "mondes_p": "Cuando los pensamientos dan vueltas, una historia puede ocupar su lugar. Al final, la voz te trae de vuelta con suavidad, salvo si ya duermes.",
+      "prec": "Viajes anteriores",
+      "suiv": "Viajes siguientes",
+      "seances": {
+        "appren05": "Un pensamiento llega como un tren a la estación. Esta noche, tú te quedas en el andén.",
+        "reves02": "¿El sueño se escapa cuando lo esperas? Aquí no hay nada que lograr, ni nada que recordar.",
+        "ombre10": "Para las noches en que la oscuridad incomoda: un pequeño resplandor en el pecho, que mengua sin apagarse.",
+        "corpsc03": "Intentar dormir ya es hacer algo. Esta sesión suelta cada esfuerzo, incluso el de escuchar.",
+        "ombre01": "Una discusión te sigue pesando. Di cuatro frases, suelta cuatro piedras y mira cómo el agua vuelve a la calma.",
+        "corps04": "Tu cabeza sigue encendida. Con cada respiración la luz baja un poco, hasta que solo brillan tus pies.",
+        "lieux06": "¿Ruido en la calle y ruido en la cabeza? En esta cueva azul cae una gota, y luego llega el silencio.",
+        "consci03": "Descansa más que contar ovejas: treinta y tres peldaños en espiral, contados para ti.",
+        "croiss03": "Hasta un día normal tiene su pequeño museo. De él te quedas con una sola cosa, minúscula, en la palma.",
+        "appren01": "Mandíbula, hombros, lengua: algunos músculos siguen de guardia sin avisarte. Los encuentras uno a uno.",
+        "lieux04": "Si el silencio te mantiene alerta, quédate con el viento y el océano. Llenan el oído mientras la voz se retira.",
+        "guides05": "Una mente inquieta se parece al agua removida. Al pie de la escalera, deja de agitarla y mira.",
+        "lieux02": "Se duerme tan bien cuando llueve. Esta lluvia es muy fina, sobre cientos de hojas de loto.",
+        "cons02": "Vaciar la mente cuesta. Subir por siete chakras, desde la base de la espalda hasta la coronilla, cuesta mucho menos.",
+        "corps05": "Nuca rígida después de la pantalla: deja que pase una cascada, primero con unas pocas gotas.",
+        "lieux07": "Un ritual para las noches de invierno: una llanura blanca, un cielo verde y violeta, y después ninguna voz.",
+        "visual04": "Un grifo, un coche, un perro que ladra: dale mejor a tu oído un cuenco cantor a lo lejos.",
+        "reves01": "Si te gusta recordar tus sueños, prepara el próximo desde un pequeño observatorio, en lo alto de una colina."
+      },
+      "mondes": {
+        "zenGarden": "Da de comer a las carpas desde un puentecito de madera. La dorada te roza la mano, suave como la seda.",
+        "atlantis": "Aquí nada tiene prisa. Las medusas se encienden y se apagan, y tu respiración sigue su ritmo.",
+        "mushroomForest": "Un lugar donde nadie espera nada de ti, con hongos como farolillos y un hada como vecina.",
+        "desertOasis": "¿Tienes algo que decir y nadie a quien contárselo? La noche del desierto escucha, y no repite nada.",
+        "galaxy": "Nada que entender: miras las estrellas fugaces como se mira caer la nieve detrás de una ventana.",
+        "skyIsland": "Las voces, los motores y la prisa se quedan abajo, lejos de las nubes. Tú estás aquí, en la hierba tibia.",
+        "cosmicTemple": "Te sientas entre las estrellas, en un gran círculo de luz. Sin un ruido, una de ellas nace bajo tus pies.",
+        "antiqueTemple": "Una campana, niebla y una zorra blanca a la que seguir. La historia se cierra al amanecer."
+      }
+    },
     "icones": {
       "r-bougie-dans-un-verre": "Vela encendida en un vaso",
       "r-coussin-bleu-nuit": "Cojín azul noche bordado con una luna",
@@ -577,25 +619,15 @@
         "Alguien cercano nota que roncas fuerte o que tu respiración se detiene por la noche."
       ],
       "p2": ["Un médico puede escucharte y orientarte. Este test es una simple referencia."]
-    }
+    },
+    {"id": "app", "h2": "En la app: sesiones para deslizarte hacia el sueño", "toc": "En la app",
+     "p": ["En la app MeditaDream, sesiones enteras te acompañan por la noche. Algunas te dejan deslizarte hacia el sueño, sin despertar al final.",
+           "También puedes escuchar un sonido ambiente con temporizador, sin ninguna voz.",
+           "Para elegir por tu cuenta, recorre las [meditaciones para el final del día](/es/herramientas/test-del-sueno.html#pour-dormir): dieciocho sesiones y ocho viajes."]}
   ],
   "app": {
-    "h2": "En la app: sesiones para deslizarte hacia el sueño",
-    "toc": "En la app",
     "t": "Deslízate hacia el sueño con la app MeditaDream",
-    "bandeau": "Sesiones guiadas para la noche, algunas sin despertar al final. En total: {meds} meditaciones guiadas gratis, sin anuncios ni cuenta.",
-    "p": [
-      "En la app MeditaDream, sesiones enteras te acompañan por la noche. Algunas te dejan deslizarte hacia el sueño, sin despertar al final.",
-      "También puedes escuchar un sonido ambiente con temporizador, sin ninguna voz."
-    ],
-    "seances": ["corpsc03", "reves02", "appren01", "corps05", "visual04"],
-    "pourquoi": {
-      "corpsc03": "Soltar todo esfuerzo y dejar que llegue el sueño, sin despertar al final.",
-      "reves02": "Deslizarte hacia el sueño sin retener nada.",
-      "appren01": "Recorrer el cuerpo región por región para soltar el día.",
-      "corps05": "Una cascada imaginaria que se lleva las tensiones.",
-      "visual04": "Un cuenco cantor lejano que sigues con el oído."
-    }
+    "bandeau": "Sesiones guiadas para la noche, algunas sin despertar al final. En total: {meds} meditaciones guiadas gratis, sin anuncios ni cuenta."
   },
   "liens": [
     "/es/objetivos/dormir-mejor.html",

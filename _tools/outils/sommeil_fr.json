@@ -22,6 +22,48 @@
   "eye": "Quiz gratuit · non médical · 4 minutes",
   "lead": "Horaires, écrans ou café : ce **quiz sommeil** passe en revue vingt habitudes. Tu vois ce qui freine le plus tes nuits et tu repars avec des conseils précis. Ce test n’est pas médical.",
   "outil": {
+    "dormir": {
+      "t": "Des méditations pour chacun de tes soirs",
+      "p": "Tes soirs ne se ressemblent pas tous. Choisis la phrase qui parle de celui-ci.",
+      "seances_t": "Séances pour le soir et la nuit",
+      "sr": "sans réveil à la fin",
+      "plus": "Voir les {n} autres",
+      "moins": "Voir moins",
+      "mondes_t": "Voyages pour quitter la journée",
+      "mondes_p": "Quand les pensées tournent, une histoire peut prendre leur place. À la fin, la voix te ramène en douceur, sauf si tu dors déjà.",
+      "prec": "Voyages précédents",
+      "suiv": "Voyages suivants",
+      "seances": {
+        "appren05": "Une pensée arrive comme un train en gare. Ce soir, tu restes sur le quai.",
+        "reves02": "Le sommeil te fuit quand tu l’attends ? Ici, il n’y a rien à réussir, et rien à retenir.",
+        "ombre10": "Pour les soirs où le noir met mal à l’aise : une petite lueur dans la poitrine, qui diminue sans s’éteindre.",
+        "corpsc03": "Essayer de dormir, c’est encore faire quelque chose. Cette séance relâche chaque effort, même celui d’écouter.",
+        "ombre01": "Une dispute te reste sur le cœur. Dis quatre phrases, pose quatre galets, et regarde l’eau redevenir calme.",
+        "corps04": "Ta tête est encore allumée. Souffle après souffle, la lumière descend, et seuls tes pieds brillent dans le noir.",
+        "lieux06": "Du bruit dans la rue, du bruit dans la tête ? Dans cette grotte bleue, une goutte tombe, puis c’est le silence.",
+        "consci03": "Plus reposant que les moutons : trente-trois marches en spirale, comptées pour toi.",
+        "croiss03": "Même une journée ordinaire a son petit musée. Tu en gardes une seule chose, minuscule, au creux de la main.",
+        "appren01": "Mâchoire, épaules, langue : certains muscles veillent encore sans te prévenir. Tu les retrouves un par un.",
+        "lieux04": "Si le silence te garde en alerte, prends le vent et l’océan. Ils occupent l’oreille, et la voix s’efface.",
+        "guides05": "Un esprit agité ressemble à une eau qu’on remue. Arrête de remuer, au bas des marches, et regarde.",
+        "lieux02": "On dort si bien quand il pleut. Cette pluie-là est très fine, sur des centaines de feuilles de lotus.",
+        "cons02": "Faire le vide, c’est difficile. Remonter sept chakras, du bas du dos au sommet de la tête, l’est beaucoup moins.",
+        "corps05": "Nuque raide après l’écran : laisse une cascade y passer, d’abord en simple filet d’eau.",
+        "lieux07": "Un rituel pour les nuits d’hiver : une plaine blanche, un ciel vert et violet, puis plus aucune voix.",
+        "visual04": "Un robinet, une voiture, un chien qui aboie : donne plutôt à ton oreille un bol chantant au loin.",
+        "reves01": "Si tu aimes te souvenir de tes rêves, prépare le prochain depuis un petit observatoire, sur une colline."
+      },
+      "mondes": {
+        "zenGarden": "Nourris les carpes depuis un petit pont de bois. La dorée vient frôler ta main, douce comme de la soie.",
+        "atlantis": "Ici, rien ne va vite. Des méduses s’allument et s’éteignent, et ton souffle prend leur rythme.",
+        "mushroomForest": "Un endroit où personne n’attend rien de toi, avec des champignons pour lanternes et une fée pour voisine.",
+        "desertOasis": "Quelque chose à dire, et personne à qui le confier ? La nuit du désert écoute, et ne répète rien.",
+        "galaxy": "Rien à comprendre : tu regardes les étoiles filantes comme on regarde la neige derrière une fenêtre.",
+        "skyIsland": "Les voix, les moteurs et la hâte restent en bas, loin sous les nuages. Toi, tu es dans l’herbe tiède.",
+        "cosmicTemple": "Tu t’assieds au milieu des étoiles, dans un grand cercle de lumière. Sans un bruit, l’une d’elles naît sous tes pieds.",
+        "antiqueTemple": "Une cloche, de la brume, une renarde blanche à suivre. L’histoire se termine au lever du jour."
+      }
+    },
     "icones": {
       "r-bougie-dans-un-verre": "Bougie allumée dans un verre",
       "r-coussin-bleu-nuit": "Coussin bleu nuit brodé d’une lune",
@@ -576,25 +618,15 @@
         "Une personne proche remarque que tu ronfles fort ou que ta respiration s’arrête la nuit."
       ],
       "p2": ["Un médecin peut t’écouter et t’orienter. Ce quiz reste un simple repère."]
-    }
+    },
+    {"id": "app", "h2": "Dans l’app : des séances pour glisser vers le sommeil", "toc": "Dans l’app",
+     "p": ["Dans l’app MeditaDream, des séances entières accompagnent tes soirées. Certaines te laissent glisser vers le sommeil, sans réveil à la fin.",
+           "Tu peux aussi écouter un son d’ambiance avec un minuteur, sans aucune voix.",
+           "Pour choisir toi-même, parcours les [méditations pour le soir et la nuit](/fr/outils/test-sommeil.html#pour-dormir) : dix-huit séances et huit voyages."]}
   ],
   "app": {
-    "h2": "Dans l’app : des séances pour glisser vers le sommeil",
-    "toc": "Dans l’app",
     "t": "Glisse vers le sommeil avec l’app MeditaDream",
-    "bandeau": "Des séances guidées pour le soir, certaines sans réveil à la fin. En tout : {meds} méditations guidées gratuites, sans publicité ni compte.",
-    "p": [
-      "Dans l’app MeditaDream, des séances entières accompagnent tes soirées. Certaines te laissent glisser vers le sommeil, sans réveil à la fin.",
-      "Tu peux aussi écouter un son d’ambiance avec un minuteur, sans aucune voix."
-    ],
-    "seances": ["corpsc03", "reves02", "appren01", "corps05", "visual04"],
-    "pourquoi": {
-      "corpsc03": "Relâcher tout effort et laisser venir le sommeil, sans réveil à la fin.",
-      "reves02": "Se laisser glisser vers le sommeil, sans rien retenir.",
-      "appren01": "Parcourir le corps région par région, pour relâcher la journée.",
-      "corps05": "Une cascade imaginaire qui emporte les tensions.",
-      "visual04": "Un bol chantant lointain, à suivre de l’oreille."
-    }
+    "bandeau": "Des séances guidées pour le soir, certaines sans réveil à la fin. En tout : {meds} méditations guidées gratuites, sans publicité ni compte."
   },
   "liens": [
     "/fr/objectifs/mieux-dormir.html",

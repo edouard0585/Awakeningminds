@@ -54,18 +54,45 @@
     "sieste_t": "A nap? Aim for 20 minutes",
     "sieste_p": "A short nap recharges you without sinking into deep sleep. Waking up stays easier.",
     "sieste_b": "25-minute timer",
-    "soir_t": "Tonight, fall asleep with a guided meditation",
-    "app_b": "Fall asleep with the MeditaDream app",
-    "pourquoi": {
-      "corpsc03": "Let go of all effort and let sleep come, with no wake-up at the end.",
-      "reves02": "Drift toward sleep, holding on to nothing.",
-      "appren01": "Move through the body region by region to let the day go.",
-      "corps01": "Feel the breath spread through your whole body.",
-      "tradi10": "Review your day without judging yourself, then set it down.",
-      "visual07": "A familiar room where the evening light falls.",
-      "corps05": "An imaginary waterfall that carries tension away.",
-      "visual04": "A distant singing bowl to follow by ear."
+    "dormir": {
+      "t": "Tonight, fall asleep with a guided meditation",
+      "p": "Your bedtime is set. Once you’re in bed, start a meditation and let the night do the rest.",
+      "seances_t": "Meditations to fall asleep",
+      "sr": "no wake-up at the end",
+      "plus": "See {n} more",
+      "moins": "Show less",
+      "mondes_t": "Worlds to visit with your eyes closed",
+      "mondes_p": "Stories full of images, to listen to in bed. At the end, the voice gently brings you back. Already asleep? Even better.",
+      "prec": "Previous worlds",
+      "suiv": "Next worlds",
+      "seances": {
+        "corpsc03": "A night train rolls on through the dark. At the very end, the voice tells you to stop listening.",
+        "reves02": "Going to bed early? Take this long journey: the bed holds you, and your body grows very heavy.",
+        "appren01": "Your attention visits each finger, then each toe. That leaves no room for counting the hours.",
+        "lieux07": "An aurora dances over the snow. Then the voice falls silent, and the sky is all yours.",
+        "cons02": "A task comes back to mind? Put it away for tomorrow, while a soft light moves down through your body.",
+        "lieux02": "A very fine rain falls on the lotus leaves. You’re nice and dry, under the roof of a pagoda.",
+        "tradi10": "Already late? Go over your day in three scenes, then let it rest. It’s the shortest one on the list.",
+        "corps05": "Close your eyes under a waterfall. The water runs down your neck and carries away what was still tight.",
+        "guides05": "Ten steps to walk down, at your own pace. At the bottom waits still water, a lot like your mind.",
+        "lieux04": "Facing the ocean, the wind covers almost everything. A beam of light slides by, then there are no more words to follow.",
+        "visual07": "For an unhurried evening: a room you know by heart, where the daylight slowly fades.",
+        "corps01": "Each breath widens like ripples on a pond. Soon your whole body is breathing.",
+        "reves01": "Hoping for clearer dreams? A small lamp stays lit inside you while sleep comes.",
+        "visual04": "A singing bowl rings in the distance, then farther still. Follow it to the edge of silence."
+      },
+      "mondes": {
+        "galaxy": "Board a train of light, bound for Saturn. A weight flies off through the glass, and you have less to carry.",
+        "zenGarden": "The rain has just stopped. A bamboo fountain keeps time, and the lanterns come on with the evening.",
+        "desertOasis": "A white camel takes you to a glass of mint tea. The evening ends by a small fire, under an enormous moon.",
+        "atlantis": "You sink into a warm sea where breathing is easy. Far away, a whale is singing.",
+        "mushroomForest": "No road to travel: you’re already inside a purple dream, beside a river that chimes.",
+        "skyIsland": "Lean back against a huge old tree. All around you, evening falls over the clouds.",
+        "cosmicTemple": "The dark here is warm and violet. A celestial whale, as big as a hill, carries you on her back.",
+        "antiqueTemple": "Mountain rain outside, hundreds of candles inside. Give yours a weight to carry, and let it rise."
+      }
     },
+    "app_b": "Fall asleep with the MeditaDream app",
     "rappel": "Remind me every night", "rappel_titre": "Bedtime at {h}", "rappel_fichier": "bedtime",
     "rappel_ok": "A reminder every night at {r}, 15 minutes before bedtime. Open the file to add it to your calendar."
   },
@@ -102,20 +129,15 @@
      "ul": ["Put screens away thirty minutes before sleep and dim the lights.",
             "Take a few minutes to [breathe slowly](/en/tools/breathing-bubble.html) or try a [guided body scan](/en/tools/guided-body-scan.html).",
             "Build a simple [bedtime routine](/en/blog/bedtime-routine-15-minutes-before-sleep.html): fifteen minutes is enough."],
-     "p2": ["Curious about your habits? Take our two-minute [sleep quiz](/en/tools/sleep-quiz.html)."]}
+     "p2": ["Curious about your habits? Take our two-minute [sleep quiz](/en/tools/sleep-quiz.html)."]},
+    {"id": "app", "h2": "In the app: sessions to fall asleep gently", "toc": "In the app",
+     "p": ["Once you have chosen your bedtime, let yourself be guided. In the MeditaDream app, some sessions stay with you until sleep, with no wake-up at the end.",
+           "Others help you let go of the day before lights out.",
+           "Would you rather have a story? The worlds take you aboard a train of stars or down into a warm sea. It’s all in the [list of meditations to fall asleep](/en/tools/sleep-calculator.html#pour-dormir)."]}
   ],
   "app": {
-    "h2": "In the app: sessions to fall asleep gently", "toc": "In the app",
     "t": "Fall asleep with the MeditaDream app",
-    "bandeau": "Guided meditations for the evening, some with no wake-up at the end. {meds} guided meditations, free, with no ads and no account.",
-    "p": ["Once you have chosen your bedtime, let yourself be guided. In the MeditaDream app, some sessions stay with you until sleep, with no wake-up at the end.",
-          "Others help you let go of the day before lights out."],
-    "seances": ["corps01", "tradi10", "visual07", "corps05", "visual04"],
-    "pourquoi": {"corps01": "Feel the breath spread through your whole body.",
-                 "tradi10": "Review your day without judging yourself, then set it down.",
-                 "visual07": "A familiar room where the evening light falls.",
-                 "corps05": "An imaginary waterfall that carries tension away.",
-                 "visual04": "A distant singing bowl to follow by ear."}
+    "bandeau": "Guided meditations for the evening, some with no wake-up at the end. {meds} guided meditations, free, with no ads and no account."
   },
   "liens": ["/en/goals/better-sleep.html", "/en/blog/bedtime-routine-15-minutes-before-sleep.html", "/en/blog/sleep-and-dreams.html", "/en/meditations/guided-sleep-meditation.html",
             "/en/sessions/deep-sleep-meditation.html", "/en/blog/best-time-to-meditate-morning-or-evening.html", "/en/sleep-sounds.html"],

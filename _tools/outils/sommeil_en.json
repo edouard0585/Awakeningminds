@@ -23,6 +23,48 @@
   "eye": "Free quiz · not medical · 4 minutes",
   "lead": "Late coffee, screens in bed or irregular hours? This quiz looks at twenty **sleep habits** that matter. You see what holds your nights back most and get clear tips to try. It is not medical.",
   "outil": {
+    "dormir": {
+      "t": "A meditation for every kind of evening",
+      "p": "No two evenings are alike. Pick the line that sounds like this one.",
+      "seances_t": "Sessions for the evening and the night",
+      "sr": "no wake-up at the end",
+      "plus": "See {n} more",
+      "moins": "Show less",
+      "mondes_t": "Journeys to leave the day behind",
+      "mondes_p": "When thoughts keep circling, a story can take their place. At the end, the voice gently brings you back, unless you’re already asleep.",
+      "prec": "Previous journeys",
+      "suiv": "Next journeys",
+      "seances": {
+        "appren05": "A thought pulls in like a train. Tonight, you stay on the platform.",
+        "reves02": "Does sleep run away when you wait for it? Here, there is nothing to achieve and nothing to remember.",
+        "ombre10": "For evenings when the dark feels uneasy: a small glow in your chest, shrinking without going out.",
+        "corpsc03": "Trying to sleep is still doing something. This session lets go of every effort, even the effort of listening.",
+        "ombre01": "An argument still weighs on you. Say four phrases, drop four stones, and watch the water grow still again.",
+        "corps04": "Your head is still switched on. Breath by breath the light moves down, until only your feet glow in the dark.",
+        "lieux06": "Noise in the street, noise in your head? In this blue ice cave, a drop falls, then comes silence.",
+        "consci03": "More restful than counting sheep: thirty-three spiral steps, counted for you.",
+        "croiss03": "Even an ordinary day has its own little museum. You keep just one tiny thing from it, in the palm of your hand.",
+        "appren01": "Jaw, shoulders, tongue: some muscles stay on duty without telling you. You find them one by one.",
+        "lieux04": "If silence keeps you on alert, take the wind and the ocean. They fill your ears while the voice steps back.",
+        "guides05": "A restless mind is like stirred water. At the foot of the stairs, stop stirring and just look.",
+        "lieux02": "Rain makes for such good sleep. This one is very fine, on hundreds of lotus leaves.",
+        "cons02": "Emptying your mind is hard. Climbing seven chakras, from the base of your spine to the top of your head, is far easier.",
+        "corps05": "Stiff neck after a day of screens: let a waterfall run over it, starting with a narrow stream.",
+        "lieux07": "A ritual for winter nights: a white plain, a green and violet sky, then no voice at all.",
+        "visual04": "A tap, a car, a barking dog: give your ears a distant singing bowl to follow instead.",
+        "reves01": "If you like remembering your dreams, prepare the next one from a small observatory on a hill."
+      },
+      "mondes": {
+        "zenGarden": "Feed the koi from a little wooden bridge. The golden one brushes your hand, soft as silk.",
+        "atlantis": "Nothing moves fast down here. Jellyfish glow and fade, and your breath falls in with them.",
+        "mushroomForest": "A place where nothing wants anything from you, with mushrooms for lanterns and a fairy for a neighbor.",
+        "desertOasis": "Something to say, and no one to tell? The desert night listens, and never repeats a word.",
+        "galaxy": "Nothing to understand: you watch the shooting stars the way you watch snow falling past a window.",
+        "skyIsland": "Voices, engines and the rush of the day stay far below the clouds. You’re up here, in the warm grass.",
+        "cosmicTemple": "You sit among the stars, inside a great circle of light. Without a sound, one of them is born beneath your feet.",
+        "antiqueTemple": "One bell, some mist, a white fox to follow. The story closes at daybreak."
+      }
+    },
     "icones": {
       "r-bougie-dans-un-verre": "Candle glowing in a glass",
       "r-coussin-bleu-nuit": "Midnight-blue cushion embroidered with a moon",
@@ -577,25 +619,15 @@
         "Someone close notices loud snoring or pauses in your breathing at night."
       ],
       "p2": ["A doctor can listen and help you find the right support. This quiz remains a simple marker."]
-    }
+    },
+    {"id": "app", "h2": "In the app: sessions to drift off to sleep", "toc": "In the app",
+     "p": ["In the MeditaDream app, whole sessions keep you company in the evening. Some let you drift off to sleep, with no wake-up at the end.",
+           "You can also play an ambient sound on its own, with a timer and no voice.",
+           "To choose for yourself, browse the [meditations for the evening and the night](/en/tools/sleep-quiz.html#pour-dormir): eighteen sessions and eight journeys."]}
   ],
   "app": {
-    "h2": "In the app: sessions to drift off to sleep",
-    "toc": "In the app",
     "t": "Drift off with the MeditaDream app",
-    "bandeau": "Guided sessions for the evening, some with no wake-up at the end. In all: {meds} free guided meditations, with no ads and no account.",
-    "p": [
-      "In the MeditaDream app, whole sessions keep you company in the evening. Some let you drift off to sleep, with no wake-up at the end.",
-      "You can also play an ambient sound on its own, with a timer and no voice."
-    ],
-    "seances": ["corpsc03", "reves02", "appren01", "corps05", "visual04"],
-    "pourquoi": {
-      "corpsc03": "Let go of all effort and let sleep come, with no wake-up at the end.",
-      "reves02": "Drift toward sleep, holding on to nothing.",
-      "appren01": "Move through the body region by region to let the day go.",
-      "corps05": "An imaginary waterfall that carries tension away.",
-      "visual04": "A distant singing bowl to follow by ear."
-    }
+    "bandeau": "Guided sessions for the evening, some with no wake-up at the end. In all: {meds} free guided meditations, with no ads and no account."
   },
   "liens": [
     "/en/goals/better-sleep.html",

@@ -1299,16 +1299,17 @@ def contexte(ap, bb, lang, cle, cat, P, d):
             + (f'<span>{E(ty((pourquoi or {}).get(x["id"], "")))}</span>' if (pourquoi or {}).get(x['id']) else '')
             + '</span></a></li>' for x in xs) + '</ul>'
 
-    def bloc_seances(theme, mids, pourquoi=None, site=False):
+    def bloc_seances(theme, mids, pourquoi=None, site=False, histo=False):
         """18-12 : bas de l'outil, dans l'app : « Méditations sur ce thème » (3 à 5, chacune avec sa phrase de lien), puis « Tes
         séances sur ce thème » (les dernières terminées : date, titre, minutes, lien pour réécouter ; caché s'il n'y en a pas).
         theme : catégories du catalogue (_tools/app_catalog.json) ; un identifiant de méditation est accepté aussi. mids : les
         méditations proposées, dans l'ordre (l'app met d'abord celles qui sont ouvertes, puis celles qui ne sont pas faites).
         commun.js le dessine (blocs), et le redessine à chaque « mdo-seances ». Il doit être DANS la section de l'outil, la seule
         visible dans l'app ; un <template> de résultat convient aussi : il se dessine quand la page l'ajoute. Sur le site il reste
-        caché (l'article montre déjà ces méditations), sauf site=True."""
+        caché (l'article montre déjà ces méditations), sauf site=True. histo=True, sans mids : « Tes séances » seulement (outils
+        du sommeil : pour_dormir.py montre déjà les méditations)."""
         xs = [x for x in (seance(m) for m in mids) if x]
-        if not xs: return ''
+        if not xs and not histo: return ''
         pc = P[lang].get('categories', {}); s = SEA[lang]
         liens = {k: ap.u(lang, 'med', pc[k]['slug']) for k in theme if k in cat['categories'] and k in pc}
         liens.update({x['id']: x['h'] for x in [y for y in (seance(k) for k in theme if k in meds) if y] + xs})
@@ -1495,7 +1496,8 @@ def page_outil(ap, bb, lang, cle, cat, P, alts):
             f'<h1>{E(d["h1"])}</h1><p class="pl-lead">{ap.piliers.rich(d["lead"])}</p></div>' + bandeau_app(lang, cle)
             + f'<section class="ot-stage" id="outil" aria-label="{E(d.get("outil", {}).get("aria") or brut["court"])}"><script>document.documentElement.className+=" js"</script>'
             f'<div class="ot-card ot-{cle}"><div class="ot-ui">{widget}</div><p class="ot-nojs">{E(c["sansjs"])}</p></div>'
-            + (C.bloc_seances(U.SEANCES_THEME, apb.get('seances') or [], apb.get('pourquoi')) if getattr(U, 'SEANCES_THEME', None) else '')   # 18-12
+            + (U.apres(C) if hasattr(U, 'apres') else '')   # 18-12 : sous la carte, dans la section (outils du sommeil)
+            + (C.bloc_seances(U.SEANCES_THEME, apb.get('seances') or [], apb.get('pourquoi'), histo=hasattr(U, 'apres')) if getattr(U, 'SEANCES_THEME', None) else '')   # 18-12
             + '<script type="application/json" id="ot-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>' + js + '</section>'
             + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
             f'<div><b>{E(typo(ap, lang, app_t))}</b><span>{E(typo(ap, lang, app_p))}</span></div>{magasins_badges(lang, cle)}</div></aside><!--pt-ici-->'

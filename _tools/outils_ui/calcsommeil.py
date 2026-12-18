@@ -17,15 +17,15 @@ sieste et sablier de l'app (assets/outils/calcsommeil/, fabrication :
 12-12-2026 : « Me le rappeler chaque soir » fabrique dans le navigateur un fichier d'agenda (.ics, rien n'est envoyé) :
 un rappel quotidien 15 minutes avant l'heure de coucher choisie, avec le résumé de la nuit. « 6 cycles » reste sur une ligne."""
 
-SEANCES_THEME = ['calm', 'appren01', 'tradi10', 'visual07']   # 18-12 : le sommeil et la détente du soir (catégories de l'app, pour « Tes séances sur ce thème »)
-JS = ['commun', 'calcsommeil', 'calcsommeil/ciel-nocturne']
+import pour_dormir as pd
+
+SEANCES_THEME = pd.THEME['calcsommeil']   # 18-12 : le sommeil et la détente du soir (pour « Tes séances sur ce thème »)
+JS = ['commun', 'calcsommeil', 'calcsommeil/ciel-nocturne', 'pour-dormir']
 CYCLE = 90                     # minutes, durée moyenne d'un cycle
 CYCLES = (6, 5, 4)
 LATENCES = (5, 15, 30)         # temps pour s'endormir proposés (minutes)
 AGES = {'ado': (480, 600), 'adulte': (420, 540), 'senior': (420, 480)}   # plage conseillée (minutes de sommeil)
 LEVER = 7 * 60                 # réglage de départ : lever à 7 h 00
-# Séances de l'app pour s'endormir (dans l'outil) ; celles du soir sont dans la section « app » de la page
-SEANCES = ['corpsc03', 'reves02', 'appren01']
 MINUTEUR = {'fr': '/fr/outils/minuteur-en-ligne.html', 'en': '/en/tools/meditation-timer-online.html', 'es': '/es/herramientas/temporizador-online.html'}
 
 CSS = """
@@ -141,7 +141,6 @@ CSS = """
 .cs-sieste a{flex:none;margin-left:auto;padding:9px 14px;border-radius:99px;border:1px solid rgba(245,230,189,.45);color:#f5e6bd;text-decoration:none;
  font:600 13px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;white-space:nowrap}
 .cs-sieste a:hover{background:rgba(245,230,189,.1)}
-.cs-soir{margin:22px 0 0}
 @media(max-width:560px){
  .cs-cartes{grid-template-columns:1fr;gap:8px}
  .cs-c{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"h h b" "cy d d";align-items:center;gap:7px 10px;padding:13px 16px 14px;text-align:left}
@@ -149,7 +148,7 @@ CSS = """
  .cs-fl{width:60px}
  .cs-sieste{flex-wrap:wrap}.cs-sieste a{margin-left:58px}}
 @media(prefers-reduced-motion:reduce){.cs-et{animation:none;opacity:.7}.cs-tab,.cs-c,.cs-seg button,.cs-fl{transition:none}}
-"""
+""" + pd.CSS
 
 # Dégradés partagés (flèches dorées, montre à gousset) : un seul <svg> caché en tête du widget
 DEFS = ('<svg class="cs-defs" aria-hidden="true" focusable="false"><defs>'
@@ -256,8 +255,6 @@ def widget(c):
     tabs = (f'<div class="cs-tabs" role="tablist" aria-label="{E(o["aria"])}">'
             f'<button type="button" class="cs-tab" role="tab" id="cs-t-lever" data-mode="lever" aria-selected="true" aria-controls="cs-p">{E(o["onglets"][0])}</button>'
             f'<button type="button" class="cs-tab" role="tab" id="cs-t-coucher" data-mode="coucher" aria-selected="false" aria-controls="cs-p" tabindex="-1">{E(o["onglets"][1])}</button></div>')
-    soir = (f'<div class="cs-soir"><p class="ot-r-t">{E(o["soir_t"])}</p>' + c.seances(SEANCES, o.get('pourquoi'))
-            + c.bloc_app(o['app_b'], 'outil') + '</div>')
     sieste = (f'<div class="cs-sieste"><span class="cs-si">{image(c, "chat", "chat-sieste-coussin", 44, 88, 50)}</span><div><b>{E(o["sieste_t"])}</b><p>{E(o["sieste_p"])}</p></div>'
               f'<a href="{c.chemin("minuteur") or MINUTEUR[c.lang]}#25">{E(o["sieste_b"])}</a></div>')
     return (f'<div class="cs" data-cs>{DEFS}{tabs}<div class="cs-p" id="cs-p" role="tabpanel" aria-labelledby="cs-t-lever">'
@@ -268,7 +265,12 @@ def widget(c):
             f'<div class="cs-rap"><button type="button" class="ot-btn2 cs-rapb">{CLOCHE}{E(o["rappel"])}</button>'
             '<p class="cs-rap-p" aria-live="polite"></p></div></div>'
             f'<div class="cs-nuit" data-nuit></div><p class="cs-vh" data-resume aria-live="polite"></p>'
-            f'<p class="cs-note">{image(c, "sablier", "sablier-cycles-sommeil", 28, 56, 28)}<span>{E(o["note"])}</span></p>{sieste}</div>{soir}</div>')
+            f'<p class="cs-note">{image(c, "sablier", "sablier-cycles-sommeil", 28, 56, 28)}<span>{E(o["note"])}</span></p>{sieste}</div></div>')
+
+
+def apres(c):
+    """18-12 : sous la carte, dans la section de l'outil : les méditations pour s'endormir et les mondes (pour_dormir.py)."""
+    return pd.html(c, c.bloc_app(c.o['app_b'], 'outil'))
 
 
 def donnees(c):
@@ -283,4 +285,4 @@ def ld(c):
     d = c.d
     return [{'@type': 'WebApplication', 'name': d['h1'], 'applicationCategory': 'LifestyleApplication',
              'operatingSystem': 'Any', 'browserRequirements': 'JavaScript', 'inLanguage': c.lang, 'isAccessibleForFree': True,
-             'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR'}}]
+             'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR'}}, pd.ld(c)]

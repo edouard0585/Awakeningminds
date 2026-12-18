@@ -20,9 +20,11 @@ trois conseils. Un ancien passage à 10 questions (max 30) garde son profil : le
 Jacobson avec l'écran sombre déjà allumé par #sombre, body scan au lit ; ces trois outils quittent la liste des outils) ;
 parmi les boutons de fin, « Refaire dans deux semaines » (un rendez-vous daté, rappel.js), qui ramène à la comparaison."""
 import re
+import pour_dormir as pd
 import seances_quiz as sq
 
-JS = ['commun', 'rappel', 'sommeil', 'parcours']   # 12-12 (tour 3) : rappel.js pour « Refaire dans deux semaines »
+JS = ['commun', 'rappel', 'sommeil', 'parcours', 'pour-dormir']   # 12-12 (tour 3) : rappel.js pour « Refaire dans deux semaines »
+SEANCES_THEME = pd.THEME['sommeil']   # 18-12 : « Tes séances sur ce thème », dans l'app
 # Habitudes dans l'ordre du quiz ; dans chaque question, les quatre réponses vont de la plus favorable (3) à la moins (0)
 QUESTIONS = ['horaires', 'duree', 'endormir', 'reveils', 'matin_tot', 'forme', 'lumiere', 'mouvement', 'siestes', 'cafeine',
              'repas', 'lumiere_soir', 'ecrans', 'rituel', 'tension', 'pensees', 'horloge', 'chambre', 'bruit', 'chaleur']
@@ -347,7 +349,7 @@ CSS = """
  .sm-soir [data-soir] p{font-size:18.5px;gap:12px}}
 @media(prefers-reduced-motion:reduce){.sm-deco i{animation:none!important}.sm-fil{display:none!important}
  .sm-lunes li{animation:none;opacity:1;transform:none}.sm-qi{transition:none}}
-"""
+""" + pd.CSS
 
 
 def img(c, nom, t, t2, taille, alt, titre, cls='', attrs=''):
@@ -495,6 +497,11 @@ def widget(c):
     return '<div class="sm">' + html + sq.liste_html(c, REGLES, BASES) + rap + '</div>'
 
 
+def apres(c):
+    """18-12 : sous la carte, après le bilan et ses cinq séances : une méditation par sorte de soir, et les mondes (pour_dormir.py)."""
+    return pd.html(c)
+
+
 def donnees(c):
     o = c.o
     H = o['habitudes']
@@ -534,4 +541,4 @@ def ld(c):
     d = c.d
     return [{'@type': 'WebApplication', 'name': d['h1'], 'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any',
              'browserRequirements': 'JavaScript', 'inLanguage': c.lang, 'isAccessibleForFree': True,
-             'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR'}}]
+             'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR'}}, pd.ld(c)]

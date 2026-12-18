@@ -52,18 +52,45 @@
     "sieste_t": "¿Una siesta? Apunta a 20 minutos",
     "sieste_p": "Una siesta corta recarga sin hundirte en el sueño profundo. El despertar es más suave.",
     "sieste_b": "Temporizador de 25 minutos",
-    "soir_t": "Esta noche, duérmete con una meditación guiada",
-    "app_b": "Duérmete con la app MeditaDream",
-    "pourquoi": {
-      "corpsc03": "Soltar todo esfuerzo y dejar que llegue el sueño, sin despertar al final.",
-      "reves02": "Deslizarte hacia el sueño sin retener nada.",
-      "appren01": "Recorrer el cuerpo región por región para soltar el día.",
-      "corps01": "Sentir cómo la respiración se extiende por todo el cuerpo.",
-      "tradi10": "Repasar tu día sin juzgarte y luego dejarlo ir.",
-      "visual07": "Una habitación conocida donde cae la luz de la tarde.",
-      "corps05": "Una cascada imaginaria que se lleva las tensiones.",
-      "visual04": "Un cuenco cantor lejano que sigues con el oído."
+    "dormir": {
+      "t": "Esta noche, duérmete con una meditación guiada",
+      "p": "Ya tienes tu hora. Cuando estés en la cama, pon una meditación y deja que la noche haga el resto.",
+      "seances_t": "Meditaciones para dormirte",
+      "sr": "sin despertar al final",
+      "plus": "Ver {n} más",
+      "moins": "Ver menos",
+      "mondes_t": "Mundos para visitar con los ojos cerrados",
+      "mondes_p": "Historias llenas de imágenes para escuchar en la cama. Al final, la voz te trae de vuelta con suavidad. Si ya duermes, mejor aún.",
+      "prec": "Mundos anteriores",
+      "suiv": "Mundos siguientes",
+      "seances": {
+        "corpsc03": "Un tren nocturno avanza en la oscuridad. Al final, la voz te dice que ya puedes dejar de escuchar.",
+        "reves02": "¿Te acuestas temprano? Regálate este viaje largo: la cama te sostiene y el cuerpo se vuelve muy pesado.",
+        "appren01": "Tu atención visita cada dedo de la mano, luego los del pie. Ya no le queda sitio para contar las horas.",
+        "lieux07": "Una aurora baila sobre la nieve. Después la voz se calla, y el cielo es todo tuyo.",
+        "cons02": "¿Vuelve una tarea pendiente? Guárdala para mañana, mientras una luz suave baja por tu cuerpo.",
+        "lieux02": "Una lluvia muy fina cae sobre los lotos. Tú estás a cubierto, bajo el tejado de una pagoda.",
+        "tradi10": "¿Ya es tarde? Repasa tu día en tres escenas y déjalo descansar. Es la más corta de la lista.",
+        "corps05": "Cierra los ojos bajo una cascada. El agua baja por la nuca y se lleva lo que seguía tenso.",
+        "guides05": "Diez peldaños para bajar poco a poco. Abajo te espera un agua tranquila, muy parecida a tu mente.",
+        "lieux04": "Frente al océano, el viento lo cubre casi todo. Pasa un rayo de luz, y ya no hay palabras que seguir.",
+        "visual07": "Para una noche sin prisas: una habitación que conoces de memoria, donde la luz va bajando.",
+        "corps01": "Cada respiración se abre como los círculos de una gota en un estanque. Pronto respira todo el cuerpo.",
+        "reves01": "¿Quieres soñar con más claridad? Una lamparita sigue encendida dentro de ti mientras llega el sueño.",
+        "visual04": "Un cuenco cantor suena a lo lejos, y luego más lejos aún. Síguelo hasta el borde del silencio."
+      },
+      "mondes": {
+        "galaxy": "Sube a un tren de luz, rumbo a Saturno. Un peso sale volando por la ventanilla, y te queda menos que cargar.",
+        "zenGarden": "Acaba de llover. Una fuente de bambú marca el compás, y los faroles se encienden al caer la tarde.",
+        "desertOasis": "Un camello blanco te acerca a un té de menta. La velada termina junto a una hoguera, bajo una luna enorme.",
+        "atlantis": "Bajas a un mar cálido donde respiras sin esfuerzo. A lo lejos canta una ballena.",
+        "mushroomForest": "Sin camino que recorrer: ya estás dentro de un sueño violeta, junto a un río que suena a campanitas.",
+        "skyIsland": "Apoya la espalda en un árbol enorme. A tu alrededor, la tarde cae sobre las nubes.",
+        "cosmicTemple": "Aquí la oscuridad es cálida y violeta. Una ballena celeste, grande como una colina, te lleva en su lomo.",
+        "antiqueTemple": "Fuera, la lluvia de la montaña. Dentro, cientos de velas: confía un peso a la tuya y déjala subir."
+      }
     },
+    "app_b": "Duérmete con la app MeditaDream",
     "rappel": "Recordármelo cada noche", "rappel_titre": "A la cama a las {h}", "rappel_fichier": "hora-de-dormir",
     "rappel_ok": "Un aviso cada noche a las {r}, 15 minutos antes de acostarte. Abre el archivo para añadirlo a tu calendario."
   },
@@ -100,20 +127,15 @@
      "ul": ["Deja las pantallas treinta minutos antes de dormir y baja la luz.",
             "Tómate unos minutos para [respirar despacio](/es/herramientas/inhala-exhala.html) o prueba un [body scan guiado](/es/herramientas/body-scan-guiado.html).",
             "Lee nuestra guía sobre la [higiene del sueño](/es/blog/higiene-del-sueno-rutina-antes-de-dormir.html) para crear tu propio momento de calma."],
-     "p2": ["¿Quieres revisar tus hábitos? Haz nuestro [test del sueño](/es/herramientas/test-del-sueno.html) en dos minutos."]}
+     "p2": ["¿Quieres revisar tus hábitos? Haz nuestro [test del sueño](/es/herramientas/test-del-sueno.html) en dos minutos."]},
+    {"id": "app", "h2": "En la app: sesiones para dormirte con suavidad", "toc": "En la app",
+     "p": ["Cuando elijas tu hora de acostarte, déjate guiar. En la app MeditaDream, algunas sesiones te acompañan hasta el sueño, sin despertar al final.",
+           "Otras te ayudan a soltar el día antes de apagar la luz.",
+           "¿Prefieres una historia? Los mundos te llevan en un tren entre estrellas o al fondo de un mar cálido. Todo está en la [lista de meditaciones para dormirte](/es/herramientas/calculadora-de-sueno.html#pour-dormir)."]}
   ],
   "app": {
-    "h2": "En la app: sesiones para dormirte con suavidad", "toc": "En la app",
     "t": "Duérmete con la app MeditaDream",
-    "bandeau": "Meditaciones guiadas para la noche, algunas sin despertar al final. {meds} meditaciones guiadas, gratis, sin anuncios ni cuenta.",
-    "p": ["Cuando elijas tu hora de acostarte, déjate guiar. En la app MeditaDream, algunas sesiones te acompañan hasta el sueño, sin despertar al final.",
-          "Otras te ayudan a soltar el día antes de apagar la luz."],
-    "seances": ["corps01", "tradi10", "visual07", "corps05", "visual04"],
-    "pourquoi": {"corps01": "Sentir cómo la respiración se extiende por todo el cuerpo.",
-                 "tradi10": "Repasar tu día sin juzgarte y luego dejarlo ir.",
-                 "visual07": "Una habitación conocida donde cae la luz de la tarde.",
-                 "corps05": "Una cascada imaginaria que se lleva las tensiones.",
-                 "visual04": "Un cuenco cantor lejano que sigues con el oído."}
+    "bandeau": "Meditaciones guiadas para la noche, algunas sin despertar al final. {meds} meditaciones guiadas, gratis, sin anuncios ni cuenta."
   },
   "liens": ["/es/objetivos/dormir-mejor.html", "/es/blog/higiene-del-sueno-rutina-antes-de-dormir.html", "/es/blog/sueno-y-suenos.html", "/es/meditaciones/meditacion-guiada-para-dormir.html",
             "/es/sesiones/meditacion-para-dormir-profundamente.html", "/es/blog/mejor-hora-para-meditar.html", "/es/sonidos-para-dormir.html"],
