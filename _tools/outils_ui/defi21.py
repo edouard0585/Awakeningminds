@@ -2,8 +2,8 @@
 """Défi 21 jours (11-12-2026) : trois semaines pour lancer une habitude, en trois étapes (découvrir, approfondir, ancrer).
 Même moteur que le défi 30 jours (assets/outils/defis.js, dessin de _tools/outils_ui/defis.py), réglé pour 21 jours :
 ordre des cartes fixé (MODELE : 10 gestes du thème, 3 séances de l'app, 2 outils du site, 4 cartes d'habitude), grille en
-trois semaines, médaille qui pousse (graine, pousse, jeune arbre, arbre en fleurs), bilans des jours 7, 14 et 21, note du
-jour, carte de réussite. Chaque carte dit pourquoi le geste marche et ce qu'il entraîne.
+trois semaines, arbre qui grandit d'une étape par jour fait (defis_scenes.py), bilans des jours 7, 14 et 21, note du jour,
+carte de réussite. Chaque carte dit pourquoi le geste marche et ce qu'il entraîne.
 Banque des gestes et libellés communs : _tools/outils/defis_<langue>.json ; textes propres : defi21_<langue>.json
 (ils remplacent les libellés du même nom). Ce navigateur seulement : mdo_defi21 (séparé du défi 30 jours)."""
 import json
@@ -17,7 +17,7 @@ TXT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 MODELE = ['intro', 't', 'app', 't', 'outil', 't', 'h0',
           't', 'app', 't', 't', 'outil', 't', 'h1',
           'h2', 't', 'app', 't', 'h3', 't', 'fin']
-CFG = {'durees': [21], 'defaut': 21, 'cle': 'defi21', 'fixe': 21, 'semaines': True, 'plante': True, 'modele': MODELE,
+CFG = {'durees': [21], 'defaut': 21, 'cle': 'defi21', 'fixe': 21, 'semaines': True, 'modele': MODELE,
        'suite': ['defis', 'programme', 'app']}
 
 CSS = defis.CSS + """
@@ -37,7 +37,6 @@ CSS = defis.CSS + """
  .df-chemin::before{left:34px;right:auto;top:34px;bottom:34px;width:1px;height:auto;background:linear-gradient(180deg,rgba(var(--acc-rgb),.75),rgba(243,217,164,.2))}
  .df-chemin li{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:14px;text-align:left}
  .df-chemin small{margin:4px 0 0;max-width:none}}
-@media(prefers-reduced-motion:reduce){.df-pla,.df-pla img{animation:none!important}}
 """
 
 

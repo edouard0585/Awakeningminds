@@ -19,19 +19,21 @@
    MDO_DEFIS.jour(etat, j) / .histoire(etat)   listes de la page (.sv-jour, .sv-hist), cachées si elles sont vides
    MDO_DEFIS.ouverte(id) / .mentions(bloc)  séance pas verrouillée ; « Écoutée le 3 décembre » sous les séances citées
    MDO_DEFIS.archive(etat, fiche, raison)   garde le défi dans les défis passés s'il est fini, terminé ou quitté (raison)
-   MDO_DEFIS.passes(id)                     « Tes défis passés » (.sv-passes), sans le défi affiché (id)
+   MDO_DEFIS.passes(id)                     « Tes défis passés » (.sv-passes), sans le défi affiché (id) ; 18-12 (soir) : un défi
+                                            de 21 jours y montre son arbre (IMAGES), à l'étape de ses jours faits
    MDO_DEFIS.note                           {MAX, propre(texte), compte(champ, compteur), hauteur(champ)}
    MDO_DEFIS.retour(cle, fn)                fn() au retour sur la page, ou quand un autre écran a changé ce défi
    MDO_DEFIS.carteMeds(x, etat, dispo, plus) / .peinsMeds(x, m, cx, y)   toutes les méditations sur la carte à télécharger
    MDO_DEFIS.decor                          dessin de la carte du défi (arbre, jardin…), null tant que personne ne le pose :
         MDO_DEFIS.decor = function (o, rendre) { … rendre(image ou canvas, ou null) ; }
-        o = {cle, faits, jours, theme, largeur, hauteur} : la place réservée, en pixels de la carte (1080 de large). Le dessin
-        garde ses proportions, centré, posé en bas de cette place. Sans réponse au bout de 5 s, la carte se fait sans lui. */
+        o = {cle, faits, jours, theme, largeur, hauteur} : la place réservée, en pixels de la carte (1080 × 600, d'un bord à
+        l'autre, au-dessus de la grille ; posé par defis/scenes.js). Sans réponse au bout de 5 s, la carte se fait sans lui. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M || window.MDO_DEFIS) return;
   var NOTE = 2000, POIDS = 90000, SEANCES = 300, DEFIS = 30, ARCH = 'defis_archive';
   var lang = M.lang || document.documentElement.lang || 'fr', P = (M.D || {}).defisPasses || {}, affiche = '';
+  var IMAGES = { 21: 'arbre' };   // durée du défi → images /assets/outils/defis/<nom>/etape-XX-160.webp, une par jour fait (scenes.js)
 
   // ───────────── petits outils ─────────────
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -222,6 +224,10 @@
     l.sort(function (p, q) { return p.arret < q.arret ? 1 : p.arret > q.arret ? -1 : p.maj < q.maj ? 1 : p.maj > q.maj ? -1 : 0; });
     ecris(l);
   }
+  function vignette(x) {   // petite image du défi, à l'étape atteinte ; décorative : le nom et les jours faits sont écrits à côté
+    var d = IMAGES[x.jours], k = Math.min(x.jours, x.faits.length);
+    return d ? '<img class="sv-pi" src="/assets/outils/defis/' + d + '/etape-' + deux(k) + '-160.webp" width="52" height="65" alt="" loading="lazy" decoding="async">' : '';
+  }
   function passe(x, ouvert) {
     var nom = String((P.noms || {})[x.cle] || x.titre || '').replace('{n}', x.jours).replace('{theme}', (P.themes || {})[x.theme] || x.theme || '');
     var f = x.faits.length, l = seances(x), N = x.notes || {}, h = '', pts = '';
@@ -229,7 +235,7 @@
     var notes = Object.keys(N).filter(function (k) { return +k >= 1 && typeof N[k] === 'string' && N[k]; }).sort(function (a, b) { return a - b; });
     if (l.length) h += '<p class="sv-t">' + E(M.t('sv_meds')) + '</p><p class="sv-tot">' + E(total(l)) + '</p><ul class="sv-l">' + lignes(l, date) + '</ul>';
     if (notes.length) h += '<p class="sv-t">' + E(M.t('sv_notes')) + '</p><ul class="sv-n">' + notes.map(function (k) { return '<li><b>' + E(M.t('sv_jour_k', { n: k })) + '</b><span>' + E(N[k]) + '</span></li>'; }).join('') + '</ul>';
-    return '<details class="sv-p" data-id="' + E(x.id) + '"' + (ouvert ? ' open' : '') + '><summary><span><b>' + E(nom) + '</b><small>' + E(plage(x.debut, x.arret < x.debut ? x.debut : x.arret)) + '</small></span><em>' + f + '/' + x.jours + '</em></summary>'
+    return '<details class="sv-p" data-id="' + E(x.id) + '"' + (ouvert ? ' open' : '') + '><summary>' + vignette(x) + '<span><b>' + E(nom) + '</b><small>' + E(plage(x.debut, x.arret < x.debut ? x.debut : x.arret)) + '</small></span><em>' + f + '/' + x.jours + '</em></summary>'
       + '<div class="sv-pd"><p class="sv-pr">' + E(M.t('sv_r_' + x.raison)) + (x.minutes ? ' · ' + E(M.t('sv_min', { m: x.minutes })) : '') + '</p>'
       + '<p class="sv-pts" role="img" aria-label="' + E(M.t('sv_faits', { f: f, n: x.jours })) + '">' + pts + '</p>' + h
       + '<button type="button" class="sv-x">' + E(M.t('sv_effacer')) + '</button></div></details>';

@@ -36,8 +36,6 @@
     "creer": "Commencer mon défi 21 jours",
     "titre_defi": "Défi 21 jours · {theme}",
     "leg_habitude": "carte d’habitude",
-    "plantes": ["Graine", "Pousse", "Jeune arbre", "Arbre en fleurs"],
-    "plantes_dire": "Ta plante a grandi : {nom}.",
     "partage_txt": "Je me lance dans un défi 21 jours : {theme}, {m} min par jour. Tu viens ?",
     "partage_fin": "J’ai terminé mon défi 21 jours : {theme}, {m} min par jour. Et toi, tu te lances ?",
     "ics_nom": "defi 21 jours {theme}",

@@ -1,6 +1,7 @@
 /* MeditaDream · lumières des défis 30 et 21 jours et du programme de 7 jours (11-12-2026).
-   Défis (defis.js lance « df:allume » sur .df) : un jour fait laisse monter quelques braises de sa lanterne ; quand la plante
-   change d'étape, un peu de pollen doré ; le dernier jour fait, des lanternes célestes montent doucement.
+   Défis (defis.js lance « df:allume » sur .df) : un jour fait laisse monter quelques braises de sa lanterne ; le dernier jour
+   fait, des lanternes célestes montent doucement. Quand la scène grandit (scenes.js lance « df:pousse »), un peu de pollen doré
+   s'élève dans l'image, et des lanternes le dernier jour.
    Programme (programme.js reste tel quel : on regarde ses boutons « fait ») : la lune du jour s'illumine, quelques braises
    montent ; la semaine accomplie fait monter des lanternes (autour de la pleine lune, ou de la carte du jour si elle est hors vue).
    Canvas éphémère posé sur l'élément (requestAnimationFrame) : le temps s'arrête quand l'onglet est caché, et rien ne bouge si
@@ -67,12 +68,12 @@
       x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, r, 0, 7); x.fill();
     });
   }
-  // pollen doré qui s'élève de la plante, en dérivant
+  // pollen doré qui s'élève dans la scène, en dérivant
   function pollen(dans, hote) {
-    scene(dans, hote, [60, 30, 0, 30], function (W, H, m) {
+    scene(dans, hote, [0, 0, 0, 0], function (W, H) {
       var out = [];
-      for (var i = 0; i < 16; i++) out.push({ x: m[3] + hasard(0.3, 0.7) * (W - m[1] - m[3]), y: m[0] + hasard(0.3, 0.75) * (H - m[0] - m[2]),
-        vx: hasard(-6, 6), vy: -hasard(12, 30), ox: hasard(8, 16), fq: hasard(1.2, 2.4), ph: hasard(0, 6), r: hasard(0.8, 1.7), vie: hasard(1.8, 2.8), d: hasard(0, 0.8) });
+      for (var i = 0; i < 26; i++) out.push({ x: hasard(0.14, 0.86) * W, y: hasard(0.35, 0.92) * H,
+        vx: hasard(-7, 7), vy: -hasard(16, 44), ox: hasard(8, 18), fq: hasard(1.2, 2.4), ph: hasard(0, 6), r: hasard(0.8, 1.9), vie: hasard(1.9, 3.2), d: hasard(0, 1.2) });
       return out;
     }, function (x, p, k) {
       var a = fondu(k, 0.2, 0.5) * 0.9, r = p.r * 3.4;
@@ -121,12 +122,16 @@
     if (visible(c)) braises(df, c, 9);
     if (visible(b)) braises(df, b, 7);
     var m = df.querySelector('.df-medaille');
-    if (d.plante && visible(m)) pollen(df, m);
     if (d.fini) {   // dernier jour : des lanternes montent au-dessus de la carte du jour, puis autour de la médaille
       var fin = df.querySelector('.df-fin');
       if (visible(fin)) celestes(df, fin, 9);
       if (visible(m)) setTimeout(function () { celestes(df, m, 4); }, 700);
     }
+  });
+  if (df) df.addEventListener('df:pousse', function (ev) {
+    var d = ev.detail || {}; if (!visible(d.hote)) return;
+    pollen(d.hote, d.hote);
+    if (d.fini) { sprite(); setTimeout(function () { celestes(d.hote, d.hote, 6); }, 900); }
   });
 
   // ───────────── programme de 7 jours ─────────────

@@ -37,8 +37,6 @@
     "creer": "Start my 21 day challenge",
     "titre_defi": "21 day challenge · {theme}",
     "leg_habitude": "habit card",
-    "plantes": ["Seed", "Sprout", "Young tree", "Tree in bloom"],
-    "plantes_dire": "Your plant has grown: {nom}.",
     "partage_txt": "I’m starting a 21 day challenge: {theme}, {m} min a day. Want to join me?",
     "partage_fin": "I finished my 21 day challenge: {theme}, {m} min a day. Your turn?",
     "ics_nom": "21 day challenge {theme}",

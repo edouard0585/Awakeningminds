@@ -36,8 +36,6 @@
     "creer": "Empezar mi reto 21 días",
     "titre_defi": "Reto 21 días · {theme}",
     "leg_habitude": "tarjeta de hábito",
-    "plantes": ["Semilla", "Brote", "Árbol joven", "Árbol en flor"],
-    "plantes_dire": "Tu planta ha crecido: {nom}.",
     "partage_txt": "Empiezo un reto 21 días: {theme}, {m} min al día. ¿Te apuntas?",
     "partage_fin": "He terminado mi reto 21 días: {theme}, {m} min al día. ¿Te animas?",
     "ics_nom": "reto 21 dias {theme}",

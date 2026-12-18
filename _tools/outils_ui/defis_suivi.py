@@ -3,7 +3,7 @@
 (defi7.py, defi14.py). Ce n'est pas un outil : seulement les blocs, les textes et le style qu'elles partagent.
 - méditations faites pendant le défi (l'app les donne) : liste du jour et résumé repliable ;
 - jour coché tout seul après une méditation, avec une petite mention ;
-- « Tes défis passés », repliable : dates, jours faits, méditations, notes ;
+- « Tes défis passés », repliable : dates, jours faits, méditations, notes, et l'arbre d'un défi de 21 jours (defis_scenes.py) ;
 - note du jour : 2 000 signes, le champ grandit avec le texte.
 Tout bloc vide reste caché. Script : assets/outils/defis/suivi.js (MDO_DEFIS), avant celui du défi."""
 import json
@@ -133,6 +133,7 @@ CSS = """
 .sv-p summary b{display:block;font:600 20px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .sv-p summary small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--muted)}
 .sv-p summary em{font-weight:600;color:var(--gold)}
+.sv-pi{flex:none;width:52px;height:65px;margin:-2px 2px -2px -4px;border-radius:12px;object-fit:cover;background:#2a2748;box-shadow:0 0 0 1px rgba(243,217,164,.4)}
 .sv-pd{padding:0 14px 14px}
 .sv-pd .sv-t{margin:18px 0 8px}
 .sv-pr,.sv-tot{margin:0 0 10px;font-size:14.5px;line-height:1.45;color:var(--ink)}

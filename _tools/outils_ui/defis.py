@@ -21,12 +21,17 @@ respiration, sons). Code : assets/outils/defis.js (chaine, grace, reglage, suite
 une méditation terminée coche son jour et rejoint l'historique du défi ; « Reprendre mon défi » tout en haut du composeur,
 « Tes défis passés » en bas (mdo_defis_archive) ; note de 2 000 signes. Chaque jour propose 2 ou 3 méditations du thème et du
 temps choisis (CHOIX, FENETRES), avec 20 et 30 min par jour quand le thème a assez de séances longues ; dans l'app, les
-séances ouvertes passent d'abord et une séance déjà écoutée le dit."""
+séances ouvertes passent d'abord et une séance déjà écoutée le dit.
+
+18-12-2026 (soir) : l'arbre qui grandit (_tools/outils_ui/defis_scenes.py, assets/outils/defis/scenes.js) : en haut d'un défi de
+21 jours, une graine devient un arbre en fleurs, une étape par jour fait. Aussi sur la carte et dans les défis passés. Il
+remplace la médaille à quatre stades du défi 21 jours."""
 import json
 
+import defis_scenes as scenes
 import defis_suivi as suivi
 
-JS = ['commun', 'defis/suivi', 'defis', 'defis/lumieres']   # 11-12 (soir) : lumières (braises, pollen, lanternes célestes)
+JS = ['commun', 'defis/suivi', 'defis/scenes', 'defis', 'defis/lumieres']   # lumières : braises, pollen, lanternes célestes
 DUREES = [7, 14, 21, 30]
 MINUTES = [3, 5, 10, 15, 20, 30]   # 18-12 : 20 et 30 min, selon le thème (minutes_theme)
 THEMES = ['calme', 'sommeil', 'gratitude', 'concentration', 'confiance', 'energie']
@@ -82,15 +87,13 @@ STADES = [('egg', 0, 150), ('hatchling', 10, 200), ('young', 60, 200), ('explore
 
 # 11-12 (soir) : tous les dessins de l'outil refaits dans le style peint de l'app (Edouard : « refais vraiment tous les dessins
 # […] avec du bien plus joli, coloré, réaliste »). Images de l'app reprises et recadrées (thèmes, lampe, lanterne, carnet,
-# feuille de bodhi, flamme sur lotus, étoile de cristal) ou peintes pour l'outil (plante qui grandit sur son rocher, tuiles de
-# lanterne en papier des cases). Fichiers : assets/outils/defis/<nom>-<taille>.webp (1x et 2x), plante : assets/outils/defi21/.
+# feuille de bodhi, flamme sur lotus, étoile de cristal) ou peintes pour l'outil (tuiles de lanterne en papier des cases).
+# Fichiers : assets/outils/defis/<nom>-<taille>.webp (1x et 2x).
 # Décor : texte alternatif et titre pour l'audit des images, aria-hidden (le texte voisin dit déjà tout), hors sitemap (data-nosm).
 IMG = '/assets/outils/defis/'
-IMG21 = '/assets/outils/defi21/'
 THEME_IMG = {'calme': 'bol-de-lotus', 'sommeil': 'lune-sur-nuage', 'gratitude': 'coeur-de-quartz-rose',
              'concentration': 'cristal-de-roche', 'confiance': 'lion-gardien', 'energie': 'soleil-dore'}
-ETAPE_IMG = ['graine-doree', 'jeune-pousse', 'jeune-arbre', 'arbre-en-fleurs']
-PLANTE_IMG = ['plante-graine', 'plante-pousse', 'plante-jeune-arbre', 'plante-arbre-en-fleurs']
+ETAPE_IMG = ['graine-doree', 'jeune-pousse', 'jeune-arbre']
 ALT = {
     'bol-de-lotus': ('Bol de céramique où flotte un lotus rose', 'Ceramic bowl with a floating pink lotus', 'Cuenco de cerámica con un loto rosa flotando'),
     'lune-sur-nuage': ('Croissant de lune doré posé sur un nuage', 'Golden crescent moon resting on a cloud', 'Luna creciente dorada sobre una nube'),
@@ -101,12 +104,6 @@ ALT = {
     'graine-doree': ('Graine dorée qui germe dans la mousse', 'Golden seed sprouting in moss', 'Semilla dorada que germina en el musgo'),
     'jeune-pousse': ('Jeune pousse à deux feuilles dans la mousse', 'Young two-leaf sprout in moss', 'Brote joven de dos hojas en el musgo'),
     'jeune-arbre': ('Jeune arbre aux feuilles vertes', 'Young tree with green leaves', 'Árbol joven de hojas verdes'),
-    'arbre-en-fleurs': ('Petit arbre couvert de fleurs roses', 'Small tree covered in pink blossoms', 'Arbolito cubierto de flores rosas'),
-    'rocher-moussu': ('Rocher fendu couvert de mousse', 'Split rock covered in moss', 'Roca partida cubierta de musgo'),
-    'plante-graine': ('Graine dorée nichée dans la mousse du rocher', 'Golden seed nestled in the moss of a rock', 'Semilla dorada en el musgo de la roca'),
-    'plante-pousse': ('Jeune pousse sortie de la fente du rocher', 'Young sprout growing from a crack in the rock', 'Brote joven que sale de la grieta de la roca'),
-    'plante-jeune-arbre': ('Jeune arbre qui grandit sur le rocher', 'Young tree growing on the rock', 'Árbol joven que crece sobre la roca'),
-    'plante-arbre-en-fleurs': ('Arbre en fleurs sur son rocher moussu', 'Tree in bloom on its mossy rock', 'Árbol en flor sobre su roca con musgo'),
     'flamme-sur-lotus': ('Flamme vive sur un lotus doré', 'Bright flame on a golden lotus', 'Llama viva sobre un loto dorado'),
     'flamme-vive': ('Lueur dansante de la flamme', 'Dancing glow of the flame', 'Brillo danzante de la llama'),
     'lampe-a-huile': ('Lampe à huile dorée allumée', 'Lit golden oil lamp', 'Lámpara de aceite dorada encendida'),
@@ -116,16 +113,16 @@ ALT = {
     'feuille-de-bodhi': ('Feuille de bodhi dorée', 'Golden bodhi leaf', 'Hoja de bodhi dorada'),
 }
 DESSIN = {   # titres des dessins qui n'ont pas déjà un libellé dans les textes de l'outil
-    'fr': {'serie': 'Ta série en cours', 'jour_ok': 'Jour fait', 'jour_non': 'Jour pas encore fait', 'plante': 'Ta plante'},
-    'en': {'serie': 'Your current streak', 'jour_ok': 'Day done', 'jour_non': 'Day not done yet', 'plante': 'Your plant'},
-    'es': {'serie': 'Tu racha actual', 'jour_ok': 'Día hecho', 'jour_non': 'Día aún sin hacer', 'plante': 'Tu planta'},
+    'fr': {'serie': 'Ta série en cours', 'jour_ok': 'Jour fait', 'jour_non': 'Jour pas encore fait'},
+    'en': {'serie': 'Your current streak', 'jour_ok': 'Day done', 'jour_non': 'Day not done yet'},
+    'es': {'serie': 'Tu racha actual', 'jour_ok': 'Día hecho', 'jour_non': 'Día aún sin hacer'},
 }
 
 
-def peint(c, nom, t1, t2, w, h, titre, cls='', dossier=IMG, carte=None):
+def peint(c, nom, t1, t2, w, h, titre, cls='', carte=None):
     """<img> d'un dessin peint (t1 en 1x, t2 en 2x), décoratif : alt et titre dans la langue de la page, aria-hidden.
     carte = taille de l'image que la carte à partager (canvas) dessine (data-c)."""
-    b = dossier + nom
+    b = IMG + nom
     alt = ALT[nom][('fr', 'en', 'es').index(c.lang)] if c.lang in ('fr', 'en', 'es') else ALT[nom][1]
     ss = f' srcset="{b}-{t1}.webp 1x, {b}-{t2}.webp 2x"' if t2 and t2 != t1 else ''
     dc = f' data-c="{b}-{carte}.webp"' if carte else ''
@@ -199,14 +196,6 @@ CSS = """
 .df-medaille>img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(0,0,0,.55))}
 .df-gagne .df-medaille::before{opacity:1;animation:df-aura 5s ease-in-out infinite}
 @keyframes df-aura{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
-/* plante du défi 21 jours : rocher fixe, plante qui se balance et grandit (calques) */
-.df-pl{position:absolute;inset:0;border-radius:50%;overflow:hidden}
-.df-pl img{position:absolute;left:2%;bottom:-27%;width:96%;height:auto}
-.df-pla{position:absolute;inset:0;transform-origin:51% 78%;animation:df-pousse 6.5s ease-in-out infinite}
-.df-pla.df-grandit img{transform-origin:51.5% 59%;animation:df-grandit 1.6s cubic-bezier(.2,.7,.2,1) both}
-.df-pla.df-part{transition:opacity 1.2s;opacity:0}
-@keyframes df-pousse{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.1deg)}}
-@keyframes df-grandit{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:none}}
 .df-tete .ot-k{margin:0 0 4px}
 .df-tete .ot-r-h{margin:0 0 4px}
 .df-sous{margin:0;font-size:15px;color:var(--muted)}
@@ -444,10 +433,10 @@ CSS = """
  .df-go .ot-btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.df-v,.df-pop{animation:none}.df label:hover{transform:none}}
-.df-fixe .df-v,.df-fixe .df-pop,.df-fixe .df-fl-v,.df-fixe .df-fl-h,.df-fixe .df-pla,.df-fixe .df-pla img,.df-fixe .df-cl,.df-fixe .df-cg,.df-fixe .df-blr img,
+.df-fixe .df-v,.df-fixe .df-pop,.df-fixe .df-fl-v,.df-fixe .df-fl-h,.df-fixe .df-cl,.df-fixe .df-cg,.df-fixe .df-blr img,
 .df-fixe .auj::after,.df-fixe .df-medaille::before{animation:none!important}
 .df-fixe .df-cl{transition:none}
-""" + suivi.CSS
+""" + suivi.CSS + scenes.CSS
 
 
 def duree(x):
@@ -524,7 +513,7 @@ CFG = {'durees': DUREES, 'defaut': 30, 'cle': 'defis', 'suite': ['defi14', 'defi
 
 def rendu(c, o, cfg):
     """L'outil complet (composer, défi en cours, carte du jour enrichie, bilans, grille, compétences, rappels, dragon).
-    o = libellés et banque (déjà typographiés) ; cfg = {durees, defaut, cle, fixe, semaines, plante, suite}."""
+    o = libellés et banque (déjà typographiés) ; cfg = {durees, defaut, cle, fixe, semaines, suite}."""
     E = c.E
     fixe = cfg.get('fixe')
     if fixe:   # défi à durée imposée (21 jours) : le chemin des trois semaines remplace le choix de la durée
@@ -557,12 +546,8 @@ def rendu(c, o, cfg):
         f'<li data-k="{E(s["k"])}"><a href="{E(s["h"])}"' + (f' data-ot-app="{E(s["app"])}"' if s.get('app') else '') + f'>{s["ico"]}<span><b>{E(s["t"])}</b>'
         f'<small>{E(s["d"])}</small></span></a></li>' for s in suite(c, o, cfg.get('suite', [])))
     dz = DESSIN.get(c.lang, DESSIN['en'])
-    noms_p = list(o['etapes'][:3]) + [(o.get('plantes') or [''] * 4)[3] or o['etapes'][2]]
     modeles = (seances + ''.join(f'<template data-i="{k}">{peint(c, THEME_IMG[k], 96, 128, 64, 64, o["banque"]["themes"][k]["nom"], "df-mi", carte=128)}</template>' for k in THEMES)
-               + ''.join(f'<template data-p="{i}">{peint(c, ETAPE_IMG[i], 24, 48, 26, 26, noms_p[i], carte=112)}</template>' for i in range(4))
-               + (f'<template data-roc>{peint(c, "rocher-moussu", 88, 176, 80, 99, dz["plante"], "df-roc", IMG21, 176)}</template>'
-                  + ''.join(f'<template data-pl="{i}">{peint(c, PLANTE_IMG[i], 88, 176, 80, 99, (o.get("plantes") or noms_p)[i], "", IMG21, 176)}</template>' for i in range(4))
-                  if cfg.get('plante') else '')
+               + ''.join(f'<template data-p="{i}">{peint(c, ETAPE_IMG[i], 24, 48, 26, 26, o["etapes"][i], carte=112)}</template>' for i in range(3))
                + f'<template data-g="on">{peint(c, "lanterne-allumee", 40, 80, 17, 34, dz["jour_ok"], "on")}</template>'
                + f'<template data-g="off">{peint(c, "lanterne-eteinte", 40, 80, 17, 34, dz["jour_non"], "off")}</template>'
                + f'<template data-g="faits">{peint(c, "lanterne-allumee", 40, 80, 17, 34, o["final_faits"])}</template>'
@@ -580,7 +565,7 @@ def rendu(c, o, cfg):
         f'<div class="df-go"><label class="df-date"><span>{E(o["debut_l"])}</span><input type="date" class="df-debut" required></label>'
         f'<button type="submit" class="ot-btn df-creer">{E(o["creer"])}</button></div></form>'
         # 2. le défi en cours
-        f'<section class="df-defi" hidden aria-label="{E(o["defi_aria"])}">'
+        f'<section class="df-defi" hidden aria-label="{E(o["defi_aria"])}">{scenes.bloc(c)}'
         f'<div class="df-tete"><div class="df-medaille" aria-hidden="true"></div><div class="df-tt"><p class="ot-k df-k"></p><h2 class="ot-r-h df-titre"></h2><p class="df-sous"></p></div>'
         f'<div class="df-serie zero">{flamme(c)}<b class="df-sn">0</b><span class="df-sl"></span></div></div>'
         '<div class="df-prog"><div class="ot-barre" aria-hidden="true"><i></i></div><span class="df-pc"></span></div>'
@@ -616,15 +601,16 @@ def config(c, o, cfg):
     """Réglages et banque envoyés au script (MDO.D.defis) et libellés (MDO.t)."""
     fixe = cfg.get('fixe') or 0
     passes, sv = suivi.config(c)
+    sc, st = scenes.config(c)
     return {
-        'defisPasses': passes,
+        'defisPasses': passes, 'defisScenes': sc,
         'defis': {'durees': cfg['durees'], 'minutes': MINUTES, 'themes': THEMES, 'outilsTheme': OUTILS_THEME, 'seances': {k: liste(c, SEANCES[k]) for k in THEMES},
                   'choix': {k: liste(c, CHOIX[k]) for k in THEMES}, 'fenetres': FENETRES, 'minutesTheme': minutes_theme(c),
                   'outils': outils(c), 'stades': [[k, mn] for k, mn, _ in STADES], 'banque': o['banque'],
-                  'cle': cfg['cle'], 'nFixe': fixe, 'semaines': bool(cfg.get('semaines')), 'plante': bool(cfg.get('plante')),
+                  'cle': cfg['cle'], 'nFixe': fixe, 'semaines': bool(cfg.get('semaines')),
                   'modele': cfg.get('modele'), 'habitudes': o.get('habitudes') if fixe else None,
-                  'etapes': o['etapes'], 'questions': o['questions'], 'plantes': o.get('plantes'), 'plantesDire': o.get('plantes_dire')},
-        't': dict({k: o[k] for k in LIBELLES if k in o}, **sv),
+                  'etapes': o['etapes'], 'questions': o['questions']},
+        't': dict({k: o[k] for k in LIBELLES if k in o}, **sv, **st),
     }
 
 
