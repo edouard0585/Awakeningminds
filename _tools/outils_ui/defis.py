@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Défi 7, 14, 21 ou 30 jours (11-12-2026) : la personne choisit une durée, un thème (calme, sommeil, gratitude, concentration,
-confiance, énergie) et un temps par jour (3, 5, 10 ou 15 min). Elle reçoit un défi complet : une carte par jour (banque de
+confiance, énergie) et un temps par jour (de 3 à 30 min). Elle reçoit un défi complet : une carte par jour (banque de
 mini-défis écrite dans chaque langue, progression douce en trois étapes), une séance de l'app certains jours, un outil du site
 d'autres jours. Grille à cocher et série en cours (flamme) dans ce navigateur, carte à partager (image dessinée dans le
 navigateur), rappels d'agenda (.ics fabriqué dans le navigateur, un rappel par jour), bloc « continuer dans l'app » : badges
 du Passeport Zen (série de 3, 7 et 30 jours, src/lib/passport.ts) et dragon compagnon (paliers de la page dragon du site :
 éclosion à 10 min, jeune dragon à 60, explorateur à 300). Même choix = même défi (tirage à graine).
 11-12 (après-midi) : couche d'apprentissage. Chaque carte dit « pourquoi ça marche » (un fait vrai) et « ce que tu entraînes »
-(une compétence en 2 à 4 mots) ; note du jour facultative (140 signes, ce navigateur) ; bilans aux jours 7, 14, 21 et au
+(une compétence en 2 à 4 mots) ; note du jour facultative (2 000 signes, ce navigateur) ; bilans aux jours 7, 14, 21 et au
 dernier jour (compétences, notes, question pour la suite) ; bilan final (chemin parcouru, comment continuer) ; carte de
 réussite. Le même dessin sert au défi 21 jours (_tools/outils_ui/defi21.py) : rendu(c, o, cfg) et config(c, o, cfg).
 Script : assets/outils/defis.js. Textes et banque : _tools/outils/defis_<langue>.json (clé « outil »).
@@ -15,12 +15,20 @@ Script : assets/outils/defis.js. Textes et banque : _tools/outils/defis_<langue>
 12-12-2026 : jour de grâce (une fois par semaine, un oubli ne casse pas la série ; une ligne discrète le dit sous la
 progression) ; défi suivant à la fin selon la durée faite (7 → 14, 14 → 21, 21 → 30 même thème, 30 → un autre thème) ;
 carte « Défi 21 jours réussi » quand tous les jours sont faits ; liens d'outils déjà réglés (minuteur, sphère,
-respiration, sons). Code : assets/outils/defis.js (chaine, grace, reglage, suiteChoix)."""
+respiration, sons). Code : assets/outils/defis.js (chaine, grace, reglage, suiteChoix).
+
+18-12-2026 : suivi commun aux quatre pages (_tools/outils_ui/defis_suivi.py, assets/outils/defis/suivi.js) : dans l'app,
+une méditation terminée coche son jour et rejoint l'historique du défi ; « Reprendre mon défi » tout en haut du composeur,
+« Tes défis passés » en bas (mdo_defis_archive) ; note de 2 000 signes. Chaque jour propose 2 ou 3 méditations du thème et du
+temps choisis (CHOIX, FENETRES), avec 20 et 30 min par jour quand le thème a assez de séances longues ; dans l'app, les
+séances ouvertes passent d'abord et une séance déjà écoutée le dit."""
 import json
 
-JS = ['commun', 'defis', 'defis/lumieres']   # 11-12 (soir) : lumières (braises, pollen, lanternes célestes)
+import defis_suivi as suivi
+
+JS = ['commun', 'defis/suivi', 'defis', 'defis/lumieres']   # 11-12 (soir) : lumières (braises, pollen, lanternes célestes)
 DUREES = [7, 14, 21, 30]
-MINUTES = [3, 5, 10, 15]
+MINUTES = [3, 5, 10, 15, 20, 30]   # 18-12 : 20 et 30 min, selon le thème (minutes_theme)
 THEMES = ['calme', 'sommeil', 'gratitude', 'concentration', 'confiance', 'energie']
 
 # Outils du site proposés certains jours, par thème (clés du plan) ; séances de l'app par thème (id du catalogue)
@@ -40,6 +48,27 @@ SEANCES = {
     'confiance': ['4minut07', '4minut09', '4minut10', 'croiss09', 'croiss08', 'croiss06', 'croiss02', 'croiss07'],
     'energie': ['4minut10', '4minut01', 'tradi05', 'tradi07', 'corps04', 'chi01', 'chi03', 'corpsc01'],
 }
+# 18-12 (demande d'Edouard) : chaque jour propose 2 ou 3 méditations du thème et du temps choisis. Bassins pris dans tout le
+# catalogue, du plus court au plus long ; la page les range par durée (FENETRES). Les séances des jours « app » des défis de 3 à
+# 15 minutes restent celles de SEANCES : un défi déjà commencé garde ses cartes.
+CHOIX = {
+    'calme': '4minut05 4minut04 4minut01 4minut06 learnFirstSilence tradi02 corps07 tradi07 cons06 corps01 corps04 appren02 lieux04 corps05 '
+             'corps02 lieux02 lieux03 appren05 ombre01 visual04 appren01 cons02 chi01 buddhi03 guides05 consci06 corps06 chi03 guides03 chi04 '
+             'visual07 chakra01 chakra02',
+    'sommeil': '4minut05 4minut03 4minut01 4minut02 learnFirstSilence corps07 tradi07 tradi10 corps01 corps04 ombre10 appren02 corps05 corps02 '
+               'lieux02 corpsc03 visual04 appren01 cons02 guides05 corps06 reves01 consci02 consci03 guides03 reves02 visual07',
+    'gratitude': '4minut03 4minut02 tradi04 tradi03 tradi07 cons06 croiss06 appren06 croiss03 croiss04 croiss02 ombre01 appren07 buddhi02 '
+                 'guides01 miniav01',
+    'concentration': '4minut10 4minut04 learnFirstSilence tradi02 tradi06 appren08 tradi01 appren04 appren02 appren06 appren03 appren05 visual04 '
+                     'visual03 miniav02 visual02 appren07 chi01 buddhi03 consci05 chi02 consci06 corpsc04 corpsc02 visual07 visual06 visual05',
+    'confiance': '4minut09 4minut10 4minut07 4minut11 croiss09 croiss08 ombre09 ombre08 croiss06 lieux04 croiss02 ombre03 trance07 croiss07 '
+                 'ombre04 ombre06 buddhi04 buddhi07 consci07 miniav01 chi03 buddhi08 guides03 guides02 shaman04',
+    'energie': '4minut10 4minut02 4minut01 tradi05 tradi07 appren04 corps04 corps01 lieux05 corps05 lieux03 lieux07 miniav02 appren07 chi01 '
+               'chi02 consci07 chi03 chi04 corpsc02 corpsc01 chakra02',
+}
+CHOIX = {k: v.split() for k, v in CHOIX.items()}
+FENETRES = {3: (3, 4), 5: (3, 7), 10: (7, 13), 15: (12, 18), 20: (16, 24), 30: (24, 34)}   # minutes choisies → durées qui vont avec
+DOUX = {20: 15, 30: 20}   # première étape d'un défi long : un palier plus doux (BAS dans defis.js)
 PLAN = {
     'sphere': {'fr': '/fr/outils/inspirer-expirer.html', 'en': '/en/tools/breathing-bubble.html', 'es': '/es/herramientas/inhala-exhala.html'},
     'sons': {'fr': '/fr/outils/bruit-blanc-sons-relaxants.html', 'en': '/en/tools/white-noise-nature-sounds.html', 'es': '/es/herramientas/ruido-blanco-sonidos-relajantes.html'},
@@ -155,7 +184,10 @@ CSS = """
 .df-date input,.df-heure{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--ink);font:500 15px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;color-scheme:dark}
 .df-date input:focus-visible,.df-heure:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
 .df-go .ot-btn{min-width:210px}
-.df-reprendre{display:block;margin:14px auto 0;min-height:44px;border:0;background:none;color:var(--gold);font:600 14.5px/1 'Avenir Next',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.df-reprendre{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;max-width:560px;min-height:64px;box-sizing:border-box;margin:0 auto 26px;padding:12px 18px;border:1px solid rgba(243,217,164,.5);border-radius:18px;background:radial-gradient(90% 130% at 50% 0%,rgba(243,217,164,.17),rgba(243,217,164,.04) 75%);color:var(--gold);cursor:pointer;transition:border-color .2s}
+.df-reprendre:hover{border-color:#F3D9A4}
+.df-reprendre b{font:600 16px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif}
+.df-reprendre small{font-size:13.5px;line-height:1.4;color:var(--muted)}
 /* le défi */
 .df-tete{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:6px 20px;align-items:center}
 .df-medaille{position:relative;display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;color:#fff2dc;
@@ -216,7 +248,11 @@ CSS = """
 .df-jt{margin:8px 0 8px;text-align:center;font:600 clamp(25px,3vw,31px)/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:balance}
 .df-jc{margin:0 auto;max-width:56ch;text-align:center;font-size:17px;line-height:1.6;color:var(--ink)}
 .df-jx{margin:16px auto 0;max-width:560px}
-.df-jx .ot-med{grid-template-columns:1fr}
+.df-med{max-width:560px;margin:18px auto 0}
+.df-med .ot-med{grid-template-columns:1fr}
+.df-mt{margin:0 0 10px;text-align:center;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.df-med .ot-med+.df-mt{margin-top:16px}
+.df-ma{margin:10px 0 0;text-align:center;font-size:13.5px;line-height:1.45;color:var(--muted);text-wrap:balance}
 .df-jx .df-lien{display:flex;justify-content:center}
 /* pourquoi ça marche, ce que tu entraînes */
 .df-ap{display:grid;gap:12px;max-width:560px;margin:18px auto 0}
@@ -236,7 +272,7 @@ CSS = """
 .df-nl{display:block;margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink)}
 .df-nl span{font-weight:400;color:var(--dim)}
 .df-nt{display:block;width:100%;box-sizing:border-box;min-height:66px;margin:0;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);
- color:var(--ink);font:400 16px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;resize:vertical}
+ color:var(--ink);font:400 16px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;resize:none}
 .df-nt::placeholder{color:var(--dim);opacity:1}
 .df-nt:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
 .df-nm{display:flex;justify-content:space-between;gap:10px;min-height:18px;margin:6px 2px 0;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -260,6 +296,8 @@ CSS = """
 .df-blh{margin:6px 0 14px;font:600 26px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .df-blh:focus{outline:none}
 .df-blf{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.df-blm{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--ink)}
+.df-stats+.df-blm{margin-top:14px;text-align:center}
 .df-blt{margin:18px 0 8px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
 .df-bln ul{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .df-bln li{font-size:15px;line-height:1.5;color:var(--ink)}
@@ -393,7 +431,8 @@ CSS = """
  .df-themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .df-themes label{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:12px 8px}
  .df-themes small{display:none}
- .df-mins label{min-width:0;flex:1 1 0;padding:10px 6px}
+ .df-mins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .df-mins label{min-width:0;padding:10px 6px}
  .df-tete{grid-template-columns:66px minmax(0,1fr) auto;gap:4px 12px}
  .df-medaille{width:66px;height:66px}
  .df-serie{min-width:58px}
@@ -408,7 +447,29 @@ CSS = """
 .df-fixe .df-v,.df-fixe .df-pop,.df-fixe .df-fl-v,.df-fixe .df-fl-h,.df-fixe .df-pla,.df-fixe .df-pla img,.df-fixe .df-cl,.df-fixe .df-cg,.df-fixe .df-blr img,
 .df-fixe .auj::after,.df-fixe .df-medaille::before{animation:none!important}
 .df-fixe .df-cl{transition:none}
-"""
+""" + suivi.CSS
+
+
+def duree(x):
+    """Minutes d'une séance (c.seance)."""
+    try: return int(str(x['min']).split()[0])
+    except ValueError: return 10
+
+
+def liste(c, ids):
+    """[{id, min}] des séances qui ont une page dans la langue."""
+    return [{'id': m, 'min': duree(x)} for m, x in ((m, c.seance(m)) for m in ids) if x]
+
+
+def minutes_theme(c):
+    """Temps par jour offerts pour chaque thème : 20 et 30 min seulement s'il a assez de séances de cette longueur (4), et de
+    la longueur plus douce des premiers jours (3)."""
+    out = {}
+    for th in THEMES:
+        S = liste(c, CHOIX[th])
+        n = lambda m: sum(FENETRES[m][0] <= s['min'] <= FENETRES[m][1] for s in S)
+        out[th] = [m for m in MINUTES if m not in DOUX or (n(m) >= 4 and n(DOUX[m]) >= 3)]
+    return out
 
 
 def outils(c):
@@ -429,7 +490,7 @@ ALT_DRAGON = {
            'young': 'Dragón joven de MeditaDream', 'explorer': 'Dragón explorador de MeditaDream'}}
 
 # Libellés envoyés au script (MDO.t) : ceux qui manquent dans les textes sont simplement ignorés
-LIBELLES = ('titre_defi', 'sous', 'jour_x', 'jour_k', 'k_pratique', 'k_outil', 'k_app', 'k_habitude', 'app_t', 'app_c',
+LIBELLES = ('titre_defi', 'reprendre', 'sous', 'jour_x', 'jour_k', 'k_pratique', 'k_outil', 'k_app', 'k_habitude', 'app_t', 'app_c',
             'c_fait', 'c_defait', 'avenir', 'pc', 'serie_0', 'serie_1', 'serie_n', 'etat_ok', 'etat_auj', 'etat_passe', 'etat_futur',
             'cell', 'cell_bilan', 'partage_txt', 'partage_fin', 'carte_k', 'carte_k_ok', 'carte_serie', 'carte_faits', 'carte_nom',
             'carte_m', 'carte_acq', 'carte_plus', 'ics_nom', 'ics_titre', 'ics_ok', 'changer', 'changer_ok', 'fini', 'dragon_p',
@@ -483,7 +544,7 @@ def rendu(c, o, cfg):
         for m in MINUTES)
     ids = []
     for k in THEMES:
-        for m in SEANCES[k]:
+        for m in SEANCES[k] + CHOIX[k]:
             if m not in ids and c.seance(m): ids.append(m)
     seances = ''.join(f'<template data-s="{m}">{c.seances([m])}</template>' for m in ids)
     stades = ''.join(
@@ -512,13 +573,12 @@ def rendu(c, o, cfg):
     return (
         f'<div class="df" data-v="compo"{" data-mode=" + chr(34) + str(fixe) + chr(34) if fixe else ""}><div class="df-aura" aria-hidden="true"></div>'
         # 1. composer son défi
-        f'<form class="df-compo df-v" novalidate><p class="ot-h">{E(o["titre_compo"])}</p><p class="df-aide">{E(o["aide_compo"])}</p>'
+        f'<form class="df-compo df-v" novalidate><button type="button" class="df-reprendre" hidden></button><p class="ot-h">{E(o["titre_compo"])}</p><p class="df-aide">{E(o["aide_compo"])}</p>'
         + choix_n +
         f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_theme"])}</legend><div class="df-themes">{themes}</div></fieldset>'
         f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_min"])}</legend><div class="df-mins">{mins}</div></fieldset>'
         f'<div class="df-go"><label class="df-date"><span>{E(o["debut_l"])}</span><input type="date" class="df-debut" required></label>'
-        f'<button type="submit" class="ot-btn df-creer">{E(o["creer"])}</button></div>'
-        f'<button type="button" class="df-reprendre" hidden>{E(o["reprendre"])}</button></form>'
+        f'<button type="submit" class="ot-btn df-creer">{E(o["creer"])}</button></div></form>'
         # 2. le défi en cours
         f'<section class="df-defi" hidden aria-label="{E(o["defi_aria"])}">'
         f'<div class="df-tete"><div class="df-medaille" aria-hidden="true"></div><div class="df-tt"><p class="ot-k df-k"></p><h2 class="ot-r-h df-titre"></h2><p class="df-sous"></p></div>'
@@ -527,19 +587,19 @@ def rendu(c, o, cfg):
         '<p class="df-grace" hidden></p>'
         f'<article class="df-jour"><div class="df-jh"><button type="button" class="df-nav df-prec" aria-label="{E(o["prec"])}">‹</button>'
         f'<p class="df-jk"></p><button type="button" class="df-nav df-suiv" aria-label="{E(o["suiv"])}">›</button></div>'
-        '<p class="df-et"></p><h3 class="df-jt"></h3><p class="df-jc"></p><div class="df-jx"></div>'
+        '<p class="df-et"></p><h3 class="df-jt"></h3><p class="df-jc"></p><div class="df-jx"></div><div class="df-med" hidden></div>'
         f'<div class="df-ap"><div class="df-pq">{peint(c, "lampe-a-huile", 28, 56, 30, 30, o["pq_t"])}<b>{E(o["pq_t"])}</b><p class="df-pqt"></p></div>'
         f'<p class="df-aq"><span>{E(o["aq_t"])}</span><b class="df-aqt"></b></p></div>'
-        f'<div class="df-fin"><button type="button" class="ot-btn df-fait" aria-pressed="false">{E(o["c_fait"])}</button><small class="df-fs"></small></div>'
+        f'<div class="df-fin"><button type="button" class="ot-btn df-fait" aria-pressed="false">{E(o["c_fait"])}</button>{suivi.auto(c)}<small class="df-fs"></small></div>{suivi.jour(c)}'
         f'<div class="df-note"><label class="df-nl" for="df-nt">{E(o["note_l"])} <span>({E(o["note_f"])})</span></label>'
-        f'<textarea id="df-nt" class="df-nt" rows="2" maxlength="140" placeholder="{E(o["note_ph"])}" aria-describedby="df-na"></textarea>'
-        '<p class="df-nm"><span class="df-ns" role="status"></span><span class="df-nn" aria-hidden="true">0/140</span></p>'
+        f'<textarea id="df-nt" class="df-nt" rows="2" maxlength="{suivi.NOTE}" placeholder="{E(o["note_ph"])}" aria-describedby="df-na"></textarea>'
+        '<p class="df-nm"><span class="df-ns" role="status"></span><span class="df-nn" aria-hidden="true"></span></p>'
         f'<p class="df-na" id="df-na">{E(o["note_aide"])}</p></div>'
         '<section class="df-bilan" aria-labelledby="df-blh" hidden></section>'
         '<p class="df-fini" hidden></p></article>'
         f'<div class="df-gh"><p class="ot-k">{E(o["grille_t"])}</p><span class="df-leg">{leg}</span></div><ol class="df-grille"></ol>'
         f'<div class="df-acq"><p class="ot-k"><span>{E(o["acq_t"])}</span><span class="df-acqn"></span></p><ul class="df-chips df-acql"></ul>'
-        f'<p class="df-acq0">{E(o["acq_0"])}</p></div>'
+        f'<p class="df-acq0">{E(o["acq_0"])}</p></div>{suivi.histoire(c)}'
         f'<div class="df-act"><button type="button" class="ot-btn2 df-partage">{E(o["partager"])}</button>'
         f'<button type="button" class="ot-btn2 df-carte">{E(o["carte_b"])}</button>'
         f'<button type="button" class="ot-btn2 df-changer">{E(o["changer"])}</button></div>'
@@ -547,30 +607,24 @@ def rendu(c, o, cfg):
         f'<div class="df-rl"><label>{E(o["heure_l"])} <input type="time" class="df-heure" value="08:00"></label>'
         f'<button type="button" class="ot-btn df-ics">{E(o["ics_b"])}</button></div></div>'
         f'<div class="df-bloc df-dragon"><p class="ot-k">{E(o["dragon_t"])}</p><p class="df-dp"></p><ol class="df-stades">{stades}</ol>'
-        f'<p class="df-badges">{E(o["badges_p"])}</p>' + c.bloc_app(o['app_fin'], 'resultat') + '</div></section>'
+        f'<p class="df-badges">{E(o["badges_p"])}</p>' + c.bloc_app(o['app_fin'], 'resultat') + '</div></section>' + suivi.passes(c) +
         '<span class="ot-sr df-dire" role="status" aria-live="polite"></span>'
         f'<div hidden>{modeles}</div></div>')
 
 
 def config(c, o, cfg):
     """Réglages et banque envoyés au script (MDO.D.defis) et libellés (MDO.t)."""
-    S = {}
-    for k in THEMES:
-        S[k] = []
-        for m in SEANCES[k]:
-            x = c.seance(m)
-            if x:
-                try: mn = int(str(x['min']).split()[0])
-                except ValueError: mn = 10
-                S[k].append({'id': m, 'min': mn})
     fixe = cfg.get('fixe') or 0
+    passes, sv = suivi.config(c)
     return {
-        'defis': {'durees': cfg['durees'], 'minutes': MINUTES, 'themes': THEMES, 'outilsTheme': OUTILS_THEME, 'seances': S,
+        'defisPasses': passes,
+        'defis': {'durees': cfg['durees'], 'minutes': MINUTES, 'themes': THEMES, 'outilsTheme': OUTILS_THEME, 'seances': {k: liste(c, SEANCES[k]) for k in THEMES},
+                  'choix': {k: liste(c, CHOIX[k]) for k in THEMES}, 'fenetres': FENETRES, 'minutesTheme': minutes_theme(c),
                   'outils': outils(c), 'stades': [[k, mn] for k, mn, _ in STADES], 'banque': o['banque'],
                   'cle': cfg['cle'], 'nFixe': fixe, 'semaines': bool(cfg.get('semaines')), 'plante': bool(cfg.get('plante')),
                   'modele': cfg.get('modele'), 'habitudes': o.get('habitudes') if fixe else None,
                   'etapes': o['etapes'], 'questions': o['questions'], 'plantes': o.get('plantes'), 'plantesDire': o.get('plantes_dire')},
-        't': {k: o[k] for k in LIBELLES if k in o},
+        't': dict({k: o[k] for k in LIBELLES if k in o}, **sv),
     }
 
 

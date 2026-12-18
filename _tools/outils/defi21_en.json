@@ -58,7 +58,7 @@
       "toc": "Definition",
       "def": "A **21 day challenge** means repeating one small step every day for three weeks. The goal is to start a habit, not to make it perfect.",
       "p": [
-        "Here, each day has its own card: a concrete step, why it works and the skill it trains. You choose a theme and your daily time, from 3 to 15 minutes.",
+        "Here, each day has its own card: a concrete step, why it works and the skill it trains. You choose a theme and your daily time, from 3 to 30 minutes.",
         "The three weeks follow three stages. You discover, then you deepen, and finally you anchor the habit in your life.",
         "Pick calm for a 21 day meditation challenge, or gratitude for a 21 day gratitude challenge. If you pick calm, a free stopwatch can add up your [mindful minutes](/en/tools/online-stopwatch.html) in a private log.", "Never meditated before? The [7 day challenge](/en/tools/7-day-challenge.html) and then the [14 day challenge](/en/tools/14-day-challenge.html) prepare the ground gently."
       ]
@@ -101,9 +101,9 @@
       "howto": true,
       "steps": [
         ["Choose your theme", "Six themes to choose from, from calm to energy. Each one has its own bank of steps."],
-        ["Set your daily time", "From 3 to 15 minutes. The first week is a little shorter, so you can start gently."],
+        ["Set your daily time", "From 3 to 30 minutes, depending on the theme. The first week is a little shorter, so you can start gently."],
         ["Do the step of the day", "Read the card, do the step, then tick the day. Your grid stays in this browser, no account needed."],
-        ["Write what you notice", "One sentence is enough, 140 characters max. Your notes come back in your reviews."],
+        ["Write what you notice", "One sentence is enough, and you have up to 2,000 characters to say more. Your notes come back in your reviews."],
         ["Review each week", "Days 7, 14 and 21 bring a review of your skills and notes. A question helps you plan what comes next."]
       ],
       "p2": [

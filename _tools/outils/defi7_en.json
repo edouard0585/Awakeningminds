@@ -84,7 +84,7 @@
   "partager": "Share my challenge",
   "carte_b": "Download my card",
   "changer": "Restart the challenge",
-  "changer_ok": "Yes, erase everything",
+  "changer_ok": "Yes, start again",
   "rappel_t": "A daily reminder in your calendar",
   "heure_l": "Time",
   "ics_b": "Download the reminders",
@@ -116,7 +116,7 @@
    "violet"
   ],
   "fete_fin": "Your rainbow is complete!",
-  "note_aide": "140 characters max. Your note stays in this browser and comes back in your review.",
+  "note_aide": "2,000 characters max. Your note stays in this browser and comes back in your review.",
   "final_k": "Your week in review",
   "final_h": "Your rainbow is complete",
   "final_h0": "Your week is over: {f} of {n} days",
@@ -316,7 +316,7 @@
     ],
     [
      "Note what you noticed",
-     "One sentence is enough, 140 characters max. Your notes come back in your review."
+     "One sentence is enough, and you have up to 2,000 characters to say more. Your notes come back in your review."
     ],
     [
      "Keep your favorite door",

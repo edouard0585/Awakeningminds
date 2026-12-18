@@ -100,7 +100,7 @@
     "note_l": "Ce que j’ai remarqué",
     "note_f": "facultatif",
     "note_ph": "Une sensation, une pensée ou un petit changement",
-    "note_aide": "140 signes au plus. Ta note reste dans ce navigateur et revient dans tes bilans.",
+    "note_aide": "2 000 signes au plus. Ta note reste dans ce navigateur et revient dans tes bilans.",
     "note_ok": "Note gardée",
     "note_jour": "Jour {n}",
     "acq_t": "Ce que tu as entraîné",
@@ -295,7 +295,7 @@
       "steps": [
         ["Choisis la durée", "7, 14, 21 ou 30 jours. Une semaine pour essayer, un mois pour ancrer."],
         ["Choisis un thème", "Six thèmes au choix, du calme à l’énergie. Chacun a sa propre banque de mini-défis."],
-        ["Règle ton temps par jour", "De 3 à 15 minutes par jour. Les premiers jours sont un peu plus courts, pour démarrer en douceur."],
+        ["Règle ton temps par jour", "De 3 à 30 minutes par jour, selon le thème. Les premiers jours sont un peu plus courts, pour démarrer en douceur."],
         ["Coche chaque jour", "Ta série grandit au fil des jours. Un oubli par semaine ne la casse pas. Ta grille reste dans ce navigateur, sans compte."], ["Fais le point chaque semaine", "Chaque carte dit pourquoi le geste marche et ce qu’il entraîne. Un bilan chaque semaine rassemble tes compétences et tes notes."]
       ],
       "p2": [

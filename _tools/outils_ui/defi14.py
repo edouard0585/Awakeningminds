@@ -8,7 +8,7 @@ Même moteur que le défi 7 jours : _tools/outils_ui/defi7.py (rendu, config, CS
 Textes : _tools/outils/defi14_<langue>.json. Ce navigateur seulement : mdo_defi14."""
 import defi7
 
-JS = ['commun', 'ecran-sombre', 'defi7']
+JS = defi7.JS
 CFG = {'cle': 'defi14', 'mode': 'carte', 'suite': ['defi21', 'defis', 'app'], 'mi': 7,
        'images': ['lanterne-de-pierre', 'medaille-montagne', 'marcheur-pieds-nus', 'drapeaux-de-priere']}
 CSS = defi7.CSS

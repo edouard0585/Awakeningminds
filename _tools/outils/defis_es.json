@@ -100,7 +100,7 @@
     "note_l": "Lo que he notado",
     "note_f": "opcional",
     "note_ph": "Una sensación, un pensamiento o un pequeño cambio",
-    "note_aide": "140 caracteres como máximo. Tu nota se queda en este navegador y vuelve en tus balances.",
+    "note_aide": "2000 caracteres como máximo. Tu nota se queda en este navegador y vuelve en tus balances.",
     "note_ok": "Nota guardada",
     "note_jour": "Día {n}",
     "acq_t": "Lo que has entrenado",
@@ -295,7 +295,7 @@
       "steps": [
         ["Elige la duración", "7, 14, 21 o 30 días. Una semana para probar y un mes para afianzar."],
         ["Elige un tema", "Seis temas, de la calma a la energía. Cada uno tiene su propio banco de mini retos."],
-        ["Ajusta tu tiempo diario", "De 3 a 15 minutos al día. Los primeros días son algo más cortos, para empezar con suavidad."],
+        ["Ajusta tu tiempo diario", "De 3 a 30 minutos al día, según el tema. Los primeros días son algo más cortos, para empezar con suavidad."],
         ["Marca cada día", "Tu racha crece día tras día. Un olvido por semana no la rompe. Tu cuadrícula se queda en este navegador, sin cuenta."], ["Haz balance cada semana", "Cada tarjeta explica por qué funciona el gesto y lo que entrena. Un balance semanal reúne tus habilidades y tus notas."]
       ],
       "p2": [

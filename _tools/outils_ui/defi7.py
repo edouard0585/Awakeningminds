@@ -5,7 +5,7 @@ arc-en-ciel dessiné à l'encre et aux crayons de couleur (papier ancien + calqu
 Ce module porte aussi le moteur commun au défi 14 jours (_tools/outils_ui/defi14.py, carte de la montée) :
 rendu(c, cfg), config(c, cfg), CSS. Script commun : assets/outils/defi7.js (racine .dj[data-dj]).
 Chaque jour : une pratique courte (durée, trois étapes, pourquoi ça marche), un minuteur intégré (bol tibétain au début et à
-la fin, jour coché à la fin), un outil du site ou un article, une séance de l'app (id du catalogue), une note de 140 signes.
+la fin, jour coché à la fin), un outil du site ou un article, une séance de l'app (id du catalogue), une note de 2 000 signes.
 Jours à venir lisibles mais pas cochables. Bilans : fin du défi (et mi-parcours pour 14 jours). Rappels d'agenda (.ics),
 partage, carte image (canvas), « recommencer » en deux touchers. Ce navigateur seulement : mdo_<clé> (aucun compte).
 Textes : _tools/outils/<clé>_<langue>.json (clé « outil », dont « jours » : un objet par jour, même ordre que PROG).
@@ -14,10 +14,15 @@ défis), assets/outils/defi14/ (carte). Racine de l'outil : id stable « <clé>-
 
 12-12-2026 : jour de grâce (une fois par semaine, un oubli ne casse pas la série ; une ligne discrète le dit sous la
 progression) ; « Écran sombre pendant le minuteur » sous le bol (éteinte par défaut, mémorisée : assets/outils/
-ecran-sombre.js) ; liens « pour t'aider » vers l'outil déjà réglé (REGLAGE)."""
+ecran-sombre.js) ; liens « pour t'aider » vers l'outil déjà réglé (REGLAGE).
+
+18-12-2026 : suivi commun aux quatre pages (_tools/outils_ui/defis_suivi.py, assets/outils/defis/suivi.js) : dans l'app,
+une méditation terminée coche son jour et rejoint l'historique du défi ; « Tes défis passés » en bas (mdo_defis_archive)."""
 import json
 
-JS = ['commun', 'ecran-sombre', 'defi7']
+import defis_suivi as suivi
+
+JS = ['commun', 'ecran-sombre', 'defis/suivi', 'defi7']
 IMG = '/assets/outils/defi7/'
 ICO = '/assets/outils/defi7/icones/'
 LANGS = ('fr', 'en', 'es')
@@ -52,29 +57,30 @@ PAGES = {
     'quotidien': {'fr': '/fr/blog/meditation-au-quotidien.html', 'en': '/en/blog/daily-meditation-habit.html', 'es': '/es/blog/meditacion-en-el-dia-a-dia.html'},
     'marche': {'fr': '/fr/blog/meditation-en-marchant.html', 'en': '/en/blog/walking-meditation.html', 'es': '/es/blog/meditacion-caminando.html'},
 }
-# Le programme : minutes, icône, outil du site (clé) ou page (PAGES), séance de l'app (id du catalogue).
+# Le programme : minutes, icône, outil du site (clé) ou page (PAGES), séance de l'app (id du catalogue) ; « long » (18-12) : une
+# séance plus longue du même thème, les jours où la séance est courte (« Si tu as plus de temps »).
 # Les durées montent doucement ; les textes de chaque jour sont dans « outil.jours » des fichiers de langue.
 PROG = {
     'defi7': [
-        {'min': 3, 'ico': 'meditante-coussin', 'outil': 'sphere', 'seance': 'appren08'},
-        {'min': 4, 'ico': 'main-sur-la-terre', 'outil': 'bodyscan', 'seance': '4minut05'},
+        {'min': 3, 'ico': 'meditante-coussin', 'outil': 'sphere', 'seance': 'appren08', 'long': 'appren02'},
+        {'min': 4, 'ico': 'main-sur-la-terre', 'outil': 'bodyscan', 'seance': '4minut05', 'long': 'appren01'},
         {'min': 5, 'ico': 'cymbales-tingsha', 'outil': 'sons', 'seance': 'appren07'},
-        {'min': 5, 'ico': 'coupe-de-fruits', 'page': 'gratitude', 'seance': '4minut03'},
+        {'min': 5, 'ico': 'coupe-de-fruits', 'page': 'gratitude', 'seance': '4minut03', 'long': 'croiss03'},
         {'min': 6, 'ico': 'colombe-en-vol', 'outil': 'minuteur', 'seance': 'appren05'},
-        {'min': 6, 'ico': 'cascade-moussue', 'outil': 'respiration', 'seance': '4minut01'},
-        {'min': 7, 'ico': 'bonsai-en-pot', 'outil': 'minuteur', 'seance': 'learnFirstSilence'},
+        {'min': 6, 'ico': 'cascade-moussue', 'outil': 'respiration', 'seance': '4minut01', 'long': 'corps05'},
+        {'min': 7, 'ico': 'bonsai-en-pot', 'outil': 'minuteur', 'seance': 'learnFirstSilence', 'long': 'appren04'},
     ],
     'defi14': [
-        {'min': 5, 'ico': 'sandales-de-bois', 'outil': 'minuteur', 'seance': 'appren08'},
-        {'min': 5, 'ico': 'meditante-coussin', 'outil': 'sphere', 'seance': 'tradi02'},
+        {'min': 5, 'ico': 'sandales-de-bois', 'outil': 'minuteur', 'seance': 'appren08', 'long': 'appren03'},
+        {'min': 5, 'ico': 'meditante-coussin', 'outil': 'sphere', 'seance': 'tradi02', 'long': 'corps04'},
         {'min': 6, 'ico': 'main-sur-la-terre', 'outil': 'bodyscan', 'seance': 'corps01'},
-        {'min': 6, 'ico': 'carillon-bambou', 'outil': 'sons', 'seance': 'tradi01'},
+        {'min': 6, 'ico': 'carillon-bambou', 'outil': 'sons', 'seance': 'tradi01', 'long': 'visual04'},
         {'min': 7, 'ico': 'escalier-de-pierre', 'outil': 'minuteur', 'seance': 'appren02'},
-        {'min': 7, 'ico': 'ruisseau-fougeres', 'outil': 'respiration', 'seance': '4minut01'},
-        {'min': 8, 'ico': 'lanterne-de-pierre', 'outil': 'test', 'seance': 'learnFirstSilence'},
+        {'min': 7, 'ico': 'ruisseau-fougeres', 'outil': 'respiration', 'seance': '4minut01', 'long': 'corps05'},
+        {'min': 8, 'ico': 'lanterne-de-pierre', 'outil': 'test', 'seance': 'learnFirstSilence', 'long': 'lieux02'},
         {'min': 8, 'ico': 'cascade-moussue', 'outil': 'humeur', 'seance': 'croiss01'},
-        {'min': 9, 'ico': 'grues-en-coeur', 'page': 'metta', 'seance': 'cons06'},
-        {'min': 10, 'ico': 'marcheur-pieds-nus', 'page': 'marche', 'seance': 'tradi05'},
+        {'min': 9, 'ico': 'grues-en-coeur', 'page': 'metta', 'seance': 'cons06', 'long': 'croiss04'},
+        {'min': 10, 'ico': 'marcheur-pieds-nus', 'page': 'marche', 'seance': 'tradi05', 'long': 'chi04'},
         {'min': 10, 'ico': 'colombe-en-vol', 'page': 'pensees', 'seance': 'appren05'},
         {'min': 10, 'ico': 'coupe-de-fruits', 'page': 'quotidien', 'seance': 'appren06'},
         {'min': 12, 'ico': 'bonsai-en-pot', 'outil': 'minuteur', 'seance': 'appren04'},
@@ -194,6 +200,8 @@ def rendu(c, cfg):
         s = c.seances([x['s']['id']]) if x['s'] else ''
         lien = lien_html(c, x)   # « Pour t'aider » seulement quand le jour a un outil ou une page
         aide = (f'<p class="ot-k">{E(o["aide_t"])}</p>{lien}' if lien else '') + (f'<p class="dj-appk">{E(o["aide_app"])}</p>{s}' if s else '')
+        lg = c.seances([x['long']]) if x.get('long') else ''
+        if lg: aide += f'<div class="dj-long" data-s="{x["long"]}"><p class="dj-appk">{E(suivi.texte(c, "long"))}</p>{lg}</div>'
         semk = (f'<p class="dj-jsem">{E(sem[(x["j"] - 1) // 7]["t"])}</p>' if sem and n == 14 else '')
         cartes += (f'<article class="dj-jour" data-j="{x["j"]}" aria-labelledby="{cle}-t{x["j"]}"{st} hidden><div class="dj-fe">{semk}'
                    f'<div class="dj-jh"><span class="dj-ji">{icone(c, x["ico"], 58)}</span><div><p class="dj-jk">'
@@ -209,10 +217,10 @@ def rendu(c, cfg):
             f'<label class="dj-son"><input type="checkbox" class="dj-sonc" checked> <span>{E(o["son_l"])}</span></label>'
             + (f'<label class="dj-son dj-noir"><input type="checkbox" class="dj-noirc"> <span>{E(o["sombre"])}</span></label>' if o.get('sombre') else '')
             + '</div>'
-            f'<div class="dj-fin"><button type="button" class="dj-fait" aria-pressed="false">{E(o["c_fait"])}</button><small class="dj-fs"></small></div></div>')
+            f'<div class="dj-fin"><button type="button" class="dj-fait" aria-pressed="false">{E(o["c_fait"])}</button>{suivi.auto(c)}<small class="dj-fs"></small></div></div>')
     note = (f'<div class="dj-note"><label class="dj-nl" for="{cle}-nt">{E(o["note_l"])} <span>({E(o["note_f"])})</span></label>'
-            f'<textarea id="{cle}-nt" class="dj-nt" rows="2" maxlength="140" placeholder="{E(o["note_ph"])}" aria-describedby="{cle}-na"></textarea>'
-            f'<p class="dj-nm"><span class="dj-ns" role="status"></span><span class="dj-nn" aria-hidden="true">0/140</span></p>'
+            f'<textarea id="{cle}-nt" class="dj-nt" rows="2" maxlength="{suivi.NOTE}" placeholder="{E(o["note_ph"])}" aria-describedby="{cle}-na"></textarea>'
+            f'<p class="dj-nm"><span class="dj-ns" role="status"></span><span class="dj-nn" aria-hidden="true"></span></p>'
             f'<p class="dj-na" id="{cle}-na">{E(o["note_aide"])}</p></div>')
     # suite (bilan final) : les autres défis (ordre des jours), le programme, l'app
     suite = ''
@@ -227,8 +235,8 @@ def rendu(c, cfg):
                       f'<small>{E(o[f"suite_{k}_d"])}</small></span></a></li>')
     modeles = (f'<template class="dj-suite-tpl"><ul class="dj-suite">{suite}</ul></template>'
                + ''.join(f'<template data-i="{k}">{icone(c, k, 96)}</template>' for k in cfg.get('images', [])))
-    defi = (f'<div class="dj-encours" hidden>{bande}<div class="dj-cartes">{cartes}</div>{agir}{note}'
-            f'<section class="dj-bilan" hidden tabindex="-1"></section></div>')
+    defi = (f'<div class="dj-encours" hidden>{bande}<div class="dj-cartes">{cartes}</div>{agir}{suivi.jour(c)}{note}'
+            f'<section class="dj-bilan" hidden tabindex="-1"></section>{suivi.histoire(c)}</div>')
     tete = (f'<div class="dj-tete"><div class="dj-tt"><p class="ot-k dj-k">{E(o["intro_k"])}</p><h2 class="dj-titre">{E(o["intro_h"])}</h2>'
             f'<p class="dj-sous">{E(o["intro_p"])}</p></div><p class="dj-serie" hidden><b class="dj-sn">0</b><span class="dj-sl"></span></p></div>'
             f'<div class="dj-prog" hidden><div class="ot-barre" aria-hidden="true"><i></i></div><span class="dj-pc"></span></div>'
@@ -241,7 +249,7 @@ def rendu(c, cfg):
            f'<button type="button" class="ot-btn dj-ics">{E(o["ics_b"])}</button></div></div>'
            + f'<div class="dj-bloc dj-appb">{c.bloc_app(o["app_fin"], "resultat")}</div></div>')
     return (f'<div class="dj dj-{mode}" id="{E(cle)}-outil" data-dj="{E(cle)}" data-v="intro">{tete}'
-            f'<div class="dj-cols">{fig}<div class="dj-main">{depart}{defi}</div></div>{act}'
+            f'<div class="dj-cols">{fig}<div class="dj-main">{depart}{defi}</div></div>{act}{suivi.passes(c)}'
             f'<span class="ot-sr dj-dire" role="status" aria-live="polite"></span><div hidden>{modeles}</div></div>')
 
 
@@ -259,7 +267,8 @@ def config(c, cfg):
         D['carte'] = dict(CARTE, img=['/assets/outils/defi14/carte-chemin-monastere-600.webp', '/assets/outils/defi14/carte-chemin-monastere-900.webp'])
     # libellés pour le script (MDO.t) : tous les textes courts de l'outil, sauf le programme (déjà dans « jours »)
     t = {k: v for k, v in o.items() if k not in ('jours', 'semaines', 't') and isinstance(v, (str, list))}
-    return {'dj': D, 't': t}
+    passes, sv = suivi.config(c)
+    return {'dj': D, 'defisPasses': passes, 't': dict(t, **sv)}
 
 
 CFG = {'cle': 'defi7', 'mode': 'arc', 'suite': ['defi14', 'defi21', 'app'], 'mi': 0, 'images': ['porte-ouverte']}
@@ -415,7 +424,8 @@ CSS = """
 .dj-temps{grid-area:1/1;align-self:center;font:600 46px/1 'Cormorant Garamond',Georgia,serif;color:#24190f;font-variant-numeric:tabular-nums lining-nums}
 .dj-cb{display:flex;gap:10px}
 .dj-son{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:#5e4936;cursor:pointer}
-.dj-son input{width:20px;height:20px;margin:0;accent-color:#2e2318}
+.dj-son input{flex:none;width:20px;height:20px;margin:0;accent-color:#2e2318}
+.dj-son span{text-align:left}   /* sur deux lignes, le texte reste à côté de sa case */
 .dj-fin{display:grid;justify-items:center;gap:6px}
 .dj-fait{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;min-width:230px;padding:0 24px;border-radius:99px;border:2px solid #2e2318;
  background:rgba(255,255,255,.3);color:#24190f;font:600 16px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
@@ -437,12 +447,13 @@ CSS = """
 .dj-lien small{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--muted)}
 .dj-appk{margin:4px 0 0;font:600 11.5px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .dj-aide .ot-med{grid-template-columns:1fr}
+.dj-long{display:grid;gap:10px}
 /* note du jour */
 .dj-note{margin:18px 0 0}
 .dj-nl{display:block;margin:0 0 6px;font-size:14.5px;font-weight:600;color:var(--ink)}
 .dj-nl span{font-weight:400;color:var(--dim)}
 .dj-nt{display:block;width:100%;box-sizing:border-box;min-height:66px;margin:0;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);
- color:var(--ink);font:400 16px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;resize:vertical}
+ color:var(--ink);font:400 16px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;resize:none}
 .dj-nt::placeholder{color:var(--dim);opacity:1}
 .dj-nt:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
 .dj-nm{display:flex;justify-content:space-between;gap:10px;min-height:18px;margin:6px 2px 0;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -462,6 +473,9 @@ CSS = """
 .dj-stats li{padding:12px 6px;border-radius:14px;border:1px solid rgba(243,217,164,.18);background:radial-gradient(90% 70% at 50% 0%,rgba(255,214,150,.12),rgba(255,255,255,.02) 70%)}
 .dj-stats b{display:block;font:600 32px/1 'Cormorant Garamond',Georgia,serif;color:#fff7e8;font-variant-numeric:lining-nums}
 .dj-stats span{display:block;margin-top:5px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.dj-blm{margin:14px 0 0;text-align:center;font-size:15px;line-height:1.45;color:var(--ink)}
+.dj-fin .sv-auto{color:#8a4a1c}
+.dj .sv-jour{max-width:none}
 .dj-blt{margin:18px 0 8px;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
 .dj-bln{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .dj-bln li{font-size:15px;line-height:1.5;color:var(--ink)}
@@ -527,7 +541,7 @@ CSS = """
 @media(prefers-reduced-motion:reduce){.dj-v,.dj-pop,.dj-complet .dj-feuille,.dj-ol .auj:not(.ok),.dj-sv .auj-b,.dj-sv .halo{animation:none!important}}
 .dj-fixe .dj-v,.dj-fixe .dj-pop,.dj-fixe.dj-complet .dj-feuille,.dj-fixe .dj-ol .auj:not(.ok),.dj-fixe .dj-sv .auj-b,.dj-fixe .dj-sv .halo{animation:none!important}
 .dj-fixe .dj-sv .pas,.dj-fixe .dj-ol button{transition:none}
-"""
+""" + suivi.CSS
 
 
 def ld_cfg(c, cfg):

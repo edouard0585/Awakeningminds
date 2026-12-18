@@ -84,7 +84,7 @@
   "partager": "Compartir mi reto",
   "carte_b": "Descargar mi tarjeta",
   "changer": "Empezar de nuevo",
-  "changer_ok": "Sí, borrarlo todo",
+  "changer_ok": "Sí, empezar de nuevo",
   "rappel_t": "Un recordatorio al día en tu calendario",
   "heure_l": "Hora",
   "ics_b": "Descargar los recordatorios",
@@ -116,7 +116,7 @@
    "violeta"
   ],
   "fete_fin": "¡Tu arcoíris está completo!",
-  "note_aide": "140 caracteres como máximo. Tu nota se queda en este navegador y vuelve en tu balance.",
+  "note_aide": "2000 caracteres como máximo. Tu nota se queda en este navegador y vuelve en tu balance.",
   "final_k": "Balance de tu semana",
   "final_h": "Tu arcoíris está completo",
   "final_h0": "Tu semana ha terminado: {f} de {n} días",
@@ -316,7 +316,7 @@
     ],
     [
      "Apunta lo que notas",
-     "Basta una frase, 140 caracteres como máximo. Tus notas vuelven en tu balance."
+     "Basta una frase, y tienes hasta 2000 caracteres para contar más. Tus notas vuelven en tu balance."
     ],
     [
      "Quédate con tu puerta favorita",

@@ -11,7 +11,7 @@ import os
 
 import defis
 
-JS = ['commun', 'defis', 'defis/lumieres']
+JS = defis.JS
 TXT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'outils')
 # Ordre des 21 jours : semaine 1 (3 gestes), semaine 2 (4 gestes), semaine 3 (3 gestes) ; h0 à h3 = cartes d'habitude
 MODELE = ['intro', 't', 'app', 't', 'outil', 't', 'h0',

@@ -101,7 +101,7 @@
     "note_l": "What I noticed",
     "note_f": "optional",
     "note_ph": "A sensation, a thought or a small change",
-    "note_aide": "140 characters max. Your note stays in this browser and comes back in your reviews.",
+    "note_aide": "2,000 characters max. Your note stays in this browser and comes back in your reviews.",
     "note_ok": "Note saved",
     "note_jour": "Day {n}",
     "acq_t": "What you have trained",
@@ -296,7 +296,7 @@
       "steps": [
         ["Choose the length", "7, 14, 21 or 30 days. One week to try it, one month to make it stick."],
         ["Choose a theme", "Six themes, from calm to energy. Each one has its own bank of small daily steps."],
-        ["Set your daily time", "From 3 to 15 minutes a day. The first days are a little shorter, so you can start gently."],
+        ["Set your daily time", "From 3 to 30 minutes a day, depending on the theme. The first days are a little shorter, so you can start gently."],
         ["Tick each day", "Your streak grows day by day. One missed day a week won’t break it. Your grid stays in this browser, no account needed."], ["Review each week", "Each card explains why the step works and what it trains. A weekly review gathers your skills and notes."]
       ],
       "p2": [
