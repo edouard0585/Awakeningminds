@@ -5,7 +5,7 @@
    Dépend de commun.js (window.MDO), de defis/suivi.js (window.MDO_DEFIS) et de defis/vivant.js. Se charge AVANT le moteur du défi
    (defis.js : racine .df ; defi7.js : racine .dj), pour recevoir son premier « df:maj ». Textes, adresses et style :
    _tools/outils_ui/defis_scenes.py. Aucune donnée lue ni gardée.
-   Réglages : MDO.D.defisScenes = {'arbre-vivant': {n: 21, jours: [21], plante: 'arbre', decor, annonce, vignettes, moine : adresses
+   Réglages : MDO.D.defisScenes = {'arbre-vivant': {n: 21, jours: [21], plante: 'arbre', decor, annonce, vignettes : adresses
    entières, age: ['…', '… 1 jour', '… {n} jours'], p: [une phrase par jour de la plante], revoir, voir : libellés}, …} ; seulement les
    scènes des durées que la page propose.
    Le jour de la plante suit les jours faits, sans arrondi : jours faits ÷ jours du défi × n.
@@ -57,7 +57,7 @@
       p = images(boite, o.petite ? [s.vignettes] : [s.decor.replace('/decor-', '/jours-'), s.vignettes], { n: s.n, jour: j, pret: pret, suit: o.suit });
       if (o.rate) o.rate();
     }
-    if (V && V.cree) p = V.cree(boite, s.plante, { fond: s.decor, dessus: s.moine, jour: o.jour, calme: !!M.reduit, pret: pret, suit: o.suit, rate: secours });
+    if (V && V.cree) p = V.cree(boite, s.plante, { fond: s.decor, jour: o.jour, calme: !!M.reduit, pret: pret, suit: o.suit, rate: secours });
     if (!p) secours();
     return {
       jour: function () { return p.jour(); },

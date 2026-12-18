@@ -13,7 +13,7 @@ Les deux versions précédentes sont refusées (images en relief ; croquis qui s
 Scripts : assets/outils/defis/vivant.js (MDO_VIVANT : les quatre plantes, en WebGL 2, et leur lecteur ; ne se modifie pas à la
 main), puis defis/scenes.js (MDO_SCENES), tous deux avant defis.js et defi7.js.
 Images, dans DOSSIER (adresses entières dans la page : le paquet hors ligne de l'app les trouve là) :
-- decor-<plante>.webp (1080 × 1350), complet dès le premier jour ; moine.webp, quelqu'un qui médite, pour la fin (bambou, arbre, jardin) ;
+- decor-<plante>.webp (1080 × 1350), complet dès le premier jour ; le méditant des derniers jours est dans vivant.js, pour qu'il puisse respirer ;
 - annonce-<plante>.webp : trois jours de la plante (« trois ») côte à côte, 240 × 300 chacun, pour l'annonce et les trois étapes ;
 - vignettes-<plante>.webp : une image de 240 × 300 par jour, six par rangée, pour « Tes défis passés » ;
 - jours-<plante>.webp : la même planche en 480 × 600, pour un appareil sans WebGL 2, qui est seul à la demander. L'app ne l'embarque
@@ -28,9 +28,9 @@ DOSSIER = '/assets/outils/defis/vivant/'
 # n : jours de la plante ; jours : durées de défi qui la montrent ; trois : début, milieu et fin, sur l'image de l'annonce. Les clés
 # finissent par « -vivant » : « arbre » et « jardin » sont les dossiers des premiers dessins, que _tools/paquet_outils.py refuse.
 SCENES = {'lotus-vivant': {'plante': 'lotus', 'n': 7, 'jours': [7], 'trois': [2, 5, 7]},
-          'bambou-vivant': {'plante': 'bambou', 'n': 14, 'jours': [14], 'trois': [2, 7, 14], 'moine': True},
-          'arbre-vivant': {'plante': 'arbre', 'n': 21, 'jours': [21], 'trois': [3, 9, 21], 'moine': True},
-          'jardin-vivant': {'plante': 'jardin', 'n': 30, 'jours': [30], 'trois': [6, 18, 30], 'moine': True}}
+          'bambou-vivant': {'plante': 'bambou', 'n': 14, 'jours': [14], 'trois': [2, 7, 14]},
+          'arbre-vivant': {'plante': 'arbre', 'n': 21, 'jours': [21], 'trois': [3, 9, 21]},
+          'jardin-vivant': {'plante': 'jardin', 'n': 30, 'jours': [30], 'trois': [6, 18, 30]}}
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'outils', 'defis_scenes.json'), encoding='utf-8') as _f:
     TEXTES = json.load(_f)
 
@@ -82,7 +82,6 @@ def config(c, durees):
         assert len(t['p']) == s['n'] + 1 and len(t['age']) == 3, (c.lang, k)
         if set(s['jours']) & set(durees):
             D[k] = {'n': s['n'], 'jours': s['jours'], 'plante': s['plante'], 'decor': image(k, 'decor'), 'annonce': image(k, 'annonce'), 'vignettes': image(k, 'vignettes')}
-            if s.get('moine'): D[k]['moine'] = DOSSIER + 'moine.webp'
             D[k].update(c.ty({x: t[x] for x in ('age', 'revoir', 'voir', 'p')}))
     return D
 
