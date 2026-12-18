@@ -39,7 +39,7 @@ NIV = {'pluie': 0.1, 'ocean': 2.5, 'riviere': -1.0, 'foret': 3.3, 'oiseaux': -2.
 ECHELLE = {'blanc': 0.085, 'rose': 0.0527, 'brun': 1.86}
 DEFAUT = 60          # volume d'un son allumé pour la première fois (0 à 100)
 MAITRE = 80          # volume général de départ
-MINUTERIES = [0, 15, 30, 60, 90]
+MINUTERIES = [0, 15, 20, 30, 60, 90]   # 20 : 12-12 (Edouard : « 15 et 20 minutes »)
 # Mélanges prêts (noms dans chaque langue : clé « melanges » des textes)
 MELANGES = [
     ('pluie-foret', {'pluie': 60, 'foret': 45}),
@@ -168,7 +168,7 @@ CSS = """
 @media(max-width:560px){.so{gap:18px}.so-console{padding:14px 14px 10px;gap:10px 14px}.so-play{width:62px;height:62px}
  .so-tu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.so-m{min-height:56px;padding:8px 10px;gap:9px;font-size:13.5px}
  .so-mi img{width:28px;height:28px}.so-reg{gap:12px}.so-reg fieldset{width:100%}
- .so-reg .ot-seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .so-reg .ot-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  .so-reg .ot-seg label{min-height:40px;padding:0 3px;font-size:13px;white-space:nowrap}
  .so-act{width:100%;display:grid;grid-template-columns:1fr 1fr}.so-act .ot-btn2{justify-content:center;padding:0 10px}}
 /* 12-12 : tes ambiances (mélanges gardés), écran de nuit */

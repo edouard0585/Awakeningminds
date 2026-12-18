@@ -31,7 +31,7 @@ Deuxième tour (12-12-2026, demande d'Edouard), livré en trois étapes (ETAPE c
   fermés sur un écran noir), respiration 5-5 avec le mandala, point au centre.
 Les anciens liens restent bons : leurs palettes sont toujours là (ANCIENNES sert si l'une d'elles change un jour).
 Lien #m=<graine>.<palette>[.<couleurs>]-<forme> ; la palette (sinon la forme) dit le mode.
-Minuterie 3, 5 ou 10 min avec bols, monocorde ou aum en boucle (MDO.boucle) ; plein écran ; mouvement réduit : image fixe.
+Minuterie de 3 à 20 min (3, 5, 10, 15, 20 ; 15 et 20 depuis le 12-12) avec bols, monocorde ou aum en boucle (MDO.boucle) ; plein écran ; mouvement réduit : image fixe.
 Script : assets/outils/mandala/mandala-peint.js. Atelier : ~/Documents/outils-meditadream-0812/travail/mandala-styles
 (js/ : les blocs neufs, assemble.py les réunit avec les parties gardées de l'ancien script).
 Textes : _tools/outils/mandala_<langue>.json (clé « outil ») ; les libellés de l'outil ajoutés depuis le 11-12 sont ici."""
@@ -312,7 +312,7 @@ PC_TXT = {
     'es': {'titre': 'Tu color', 'aide': 'Solo cambia si tocas otro.', 'encre': 'Tinta',
            'dire': 'Tu color: {c}.', 'pk': 'Tu color: {c}. Ir a los colores'},
 }
-DUREES = [3, 5, 10]
+DUREES = [3, 5, 10, 15, 20]   # 12-12 (Edouard) : 15 et 20 min ; 5 min par défaut (DEFAUT)
 SONS = ['aucun', 'bols', 'monocorde', 'aum']
 SYMS = [6, 8, 12, 16]
 TRAITS = ['fin', 'moyen', 'large']
@@ -532,6 +532,11 @@ html.md-fs-on .ot-card.ot-mandala{z-index:150}
    juste dessous). Tablette debout : deux colonnes sous le mandala. Téléphone : la même page, les couleurs du crayon en deux
    rangées égales. Toutes les cibles font au moins 44 px. */
 .md .ot-seg>label{min-height:44px;min-width:44px}
+.md-dur{container-type:inline-size}
+.md .ot-seg.md-durs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:440px}
+.md .ot-seg.md-durs>label{grid-column:span 2;padding:0 2px;white-space:nowrap}
+.md .ot-seg.md-durs>input:nth-of-type(n+4)+label{grid-column:span 3}
+@container (min-width:310px){.md .ot-seg.md-durs{grid-template-columns:repeat(5,minmax(0,1fr))}.md .ot-seg.md-durs>label,.md .ot-seg.md-durs>input:nth-of-type(n+4)+label{grid-column:auto}}
 .md-mini{min-height:44px}
 .md-co,.md-pk{width:44px;height:44px}
 .md-pk canvas{inset:5px;width:34px;height:34px}
@@ -1031,7 +1036,7 @@ def widget(c):
         f'<fieldset class="md-o-tr"><legend class="ot-k">{E(o["trait"])}</legend><div class="ot-seg" role="radiogroup">{traits}</div>'
         f'<div class="ot-seg" style="margin-top:8px"><input type="checkbox" id="md-miroir" checked><label for="md-miroir">{E(o["miroir"])}</label></div></fieldset>'
         '</div>'
-        f'<fieldset><legend class="ot-k">{E(o["duree"])}</legend><div class="ot-seg" role="radiogroup">{durees}</div></fieldset>'
+        f'<fieldset class="md-dur"><legend class="ot-k">{E(o["duree"])}</legend><div class="ot-seg md-durs" role="radiogroup">{durees}</div></fieldset>'
         f'<fieldset><legend class="ot-k">{E(o["son"])}</legend><div class="ot-seg md-sons" role="radiogroup">{sons}</div>'
         f'<label class="md-vol"><span>{E(o["volume"])}</span><input type="range" class="ot-range" min="0" max="100" value="70"></label></fieldset>'
         '</div>'

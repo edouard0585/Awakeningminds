@@ -64,10 +64,13 @@ FEMME_GEO = {"img": [1191, 1320], "atlas": [656, 161], "ruban": {"b": [763, 163,
 # Les trois respirations : temps d'un cycle (nom du temps, secondes) et durées au choix (« min » = minutes, « cycles » =
 # nombre de cycles ; « defaut » = rang du choix présélectionné). Une durée en minutes est arrondie au cycle entier
 # supérieur : l'exercice ne s'arrête jamais au milieu d'une respiration (carrée : 2 min → 8 cycles = 2 min 08).
+# 12-12 (Edouard : « augmenter la possibilité de temps à 15 et 20 minutes ») : 15 et 20 min ajoutés à la fin des choix de
+# la cohérence cardiaque et de la carrée (les rangs et les durées par défaut ne bougent pas). La 4-7-8 garde 4 ou 8 cycles,
+# comme le dit la page (« 4 cycles, deux fois par jour ») : sa rétention longue ne se tient pas 15 minutes.
 TECHNIQUES = {
-    'coherence': {'phases': [('inspire', 5), ('expire', 5)], 'choix': [('min', 3), ('min', 5), ('min', 10)], 'defaut': 1},
+    'coherence': {'phases': [('inspire', 5), ('expire', 5)], 'choix': [('min', 3), ('min', 5), ('min', 10), ('min', 15), ('min', 20)], 'defaut': 1},
     '478': {'phases': [('inspire', 4), ('retiens', 7), ('expire', 8)], 'choix': [('cycles', 4), ('cycles', 8)], 'defaut': 0},
-    'carree': {'phases': [('inspire', 4), ('retiens', 4), ('expire', 4), ('pause', 4)], 'choix': [('min', 2), ('min', 4), ('min', 5)], 'defaut': 1},
+    'carree': {'phases': [('inspire', 4), ('retiens', 4), ('expire', 4), ('pause', 4)], 'choix': [('min', 2), ('min', 4), ('min', 5), ('min', 15), ('min', 20)], 'defaut': 1},
 }
 # 12-12 (Edouard : « Pour exercice respiration que cela ne soit pas trop rapide !! ») : trois vitesses, du plus lent au
 # rythme classique de chaque technique. Chaque temps est multiplié par le facteur puis arrondi à la demi-seconde.
@@ -113,8 +116,8 @@ main.wrap:has(.ol-page){padding-top:24px}
 .resp-tech label small{font-size:12px;letter-spacing:.06em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
 .resp input:checked+label{border-color:var(--gold);background:rgba(212,175,106,.14);color:#fff7e8}
 .resp input:checked+label small{color:var(--gold)}
-.resp-duree{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 0}
-.resp-duree label{display:inline-flex;align-items:center;justify-content:center;min-width:78px;min-height:44px;padding:0 14px;white-space:nowrap;
+.resp-duree{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,92px);justify-content:center;gap:6px;margin:12px 0 0}
+.resp-duree label{display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:0 2px;white-space:nowrap;
  border:1px solid rgba(255,255,255,.16);border-radius:99px;color:var(--muted);font-size:14.5px;font-variant-numeric:tabular-nums}
 .resp-rythme{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .resp-rythme span{white-space:nowrap}
@@ -168,7 +171,8 @@ html:not(.js) .resp-sansjs{display:block}
 .ol-essayer{display:inline-block;margin:4px 0 6px;padding:11px 20px;border:1px solid rgba(212,175,106,.6);border-radius:99px;
  text-decoration:none;font-family:'Avenir Next','Segoe UI',system-ui,sans-serif;font-size:14.5px;font-weight:600;line-height:1.5;color:var(--gold)}
 .ol-essayer:hover{background:rgba(212,175,106,.12)}
-@media(max-width:349px){.resp{padding:12px 10px}.resp-tech{grid-template-columns:1fr}.resp-son-i{display:none}.resp-sons label{padding:0 5px}
+@media(max-width:389px){.resp-duree label{font-size:13.5px}}
+@media(max-width:349px){.resp{padding:12px 10px}.resp-duree{gap:4px}.resp-duree label{font-size:13px}.resp-tech{grid-template-columns:1fr}.resp-son-i{display:none}.resp-sons label{padding:0 5px}
  .resp-tech label{flex-direction:row;justify-content:space-between;min-height:46px;padding:6px 14px;text-align:left}}
 @media(min-width:641px){.ol-page .ap-shot{width:min(32%,190px)}}
 @media(min-width:760px){

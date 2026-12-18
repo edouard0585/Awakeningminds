@@ -60,7 +60,7 @@ LIBRE = [4, 2, 6, 0]                                     # rythme libre proposé
 VITESSES = (('tres_lent', 1.4), ('lent', 1.2), ('classique', 1.0))
 BORNES = [(2, 10), (0, 10), (2, 12), (0, 10)]            # secondes permises pour chaque temps du rythme libre
 TEMPS = ['inspire', 'retiens', 'expire', 'pause']
-DUREES = [1, 3, 5, 10, 0]                                # minutes ; 0 = sans fin
+DUREES = [1, 3, 5, 10, 15, 20, 0]                        # minutes ; 0 = sans fin ; 15 et 20 : 12-12 (Edouard)
 GUIDES = ['voix', 'note', 'aucun']
 # 12-12 : ambiance sous la voix, boucles CC0 de la page des sons (assets/outils/sons/<nom>.mp3) ; jamais Océan ni Forêt (CC BY)
 AMBIANCES = ['aucune', 'pluie', 'riviere', 'feu']   # 12-12, tour 3 : plus les bols, un son tenu et accordé brouillait la note de chaque temps
@@ -140,6 +140,9 @@ CSS = """
 .sp-ic{display:block;flex:none;width:30px;height:30px;margin:0 0 2px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));transition:transform .35s cubic-bezier(.3,.7,.3,1),filter .35s}
 .sp-rythmes label:hover .sp-ic,.sp-rythmes input:checked+label .sp-ic{transform:translateY(-1px) scale(1.07);filter:drop-shadow(0 3px 4px rgba(0,0,0,.6)) drop-shadow(0 0 7px rgba(var(--acc-rgb),.45))}
 .sp-f-guide .ot-seg label{padding-left:7px}
+.sp-f-duree .ot-seg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.sp-f-duree .ot-seg label{padding:0 2px;white-space:nowrap}
+@media(max-width:560px),(min-width:821px) and (max-width:1040px){.sp-f-duree .ot-seg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sp-f-duree .ot-seg label:last-child{grid-column:span 2}}
 .sp-f-guide .sp-ic{width:26px;height:26px;margin:0}
 .sp-f-guide input:checked+label .sp-ic{filter:drop-shadow(0 3px 4px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(243,217,164,.5))}
 .sp-yx{display:flex;align-items:flex-start;gap:11px;text-wrap:balance;cursor:pointer;font:14px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted);-webkit-tap-highlight-color:transparent}

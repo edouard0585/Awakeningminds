@@ -44,7 +44,7 @@
    "steps": [
     ["Toca un sonido", "La tarjeta se ilumina y el sonido entra suavemente. Vuelve a tocarla para apagarlo."],
     ["Ajusta los volúmenes", "Desliza el control bajo cada sonido. El volumen general mueve toda la mezcla a la vez."],
-    ["Añade un temporizador", "15, 30, 60 o 90 minutos: el sonido baja poco a poco durante los últimos 30 segundos y luego se detiene."],
+    ["Añade un temporizador", "De 15 a 90 minutos: el sonido baja poco a poco durante los últimos 30 segundos y luego se detiene."],
     ["Guarda o comparte tu mezcla", "Tu última mezcla te espera en tu próxima visita. El botón Compartir crea un enlace que la reproduce tal cual."]
    ],
    "p2": [
@@ -176,7 +176,7 @@
   "pauser": "Pausa",
   "maitre": "Volumen general",
   "minuterie": "Apagado automático",
-  "minuteries": {"0": "Sin fin", "15": "15 min", "30": "30 min", "60": "60 min", "90": "90 min"},
+  "minuteries": {"0": "Sin fin", "15": "15 min", "20": "20 min", "30": "30 min", "60": "60 min", "90": "90 min"},
   "partager": "Compartir",
   "raz": "Apagar todo",
   "relancer": "Volver a escuchar",
