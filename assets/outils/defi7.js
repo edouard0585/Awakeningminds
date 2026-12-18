@@ -175,6 +175,14 @@
   }
   function seances7() {   // 18-12 : « Écoutée le… » ; une séance plus longue encore verrouillée dans l'app ne se montre pas
     $$('.dj-long').forEach(function (d) { d.hidden = !S.ouverte(d.getAttribute('data-s')); });
+    // la séance du jour attend encore des points : à sa place, une séance ouverte du même thème ; elle revient dès qu'elle s'ouvre
+    $$('template.dj-ouv').forEach(function (m) {
+      var ferme = !S.ouverte(m.getAttribute('data-s')), l = m.parentNode, g;
+      if (ferme && !m.mdoUl) m.mdoUl = l.insertBefore(document.importNode(m.content.firstElementChild, true), m.nextSibling);
+      m.previousElementSibling.hidden = ferme;
+      if (m.mdoUl) m.mdoUl.hidden = !ferme;
+      if (ferme && (g = l.querySelector('.dj-long[data-s="' + m.getAttribute('data-p') + '"]'))) g.hidden = true;
+    });
     S.mentions(root);
   }
   function synchro() {   // 18-12 : méditations terminées dans l'app → gardées avec le défi, et leur jour se coche tout seul

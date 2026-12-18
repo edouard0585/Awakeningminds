@@ -65,15 +65,16 @@ PAGES = {
     'marche': {'fr': '/fr/blog/meditation-en-marchant.html', 'en': '/en/blog/walking-meditation.html', 'es': '/es/blog/meditacion-caminando.html'},
 }
 # Le programme : minutes, icône, outil du site (clé) ou page (PAGES), séance de l'app (id du catalogue) ; « long » (18-12) : une
-# séance plus longue du même thème, les jours où la séance est courte (« Si tu as plus de temps »).
+# séance plus longue du même thème, les jours où la séance est courte (« Si tu as plus de temps ») ; « ouvert » (18-12) : la séance
+# du même thème, ouverte à tous, que l'app montre tant que celle du jour attend des points (elle revient dès qu'elle s'ouvre).
 # Les durées montent doucement ; les textes de chaque jour sont dans « outil.jours » des fichiers de langue.
 PROG = {
     'defi7': [
         {'min': 3, 'ico': 'meditante-coussin', 'outil': 'sphere', 'seance': 'appren08', 'long': 'appren02'},
         {'min': 4, 'ico': 'main-sur-la-terre', 'outil': 'bodyscan', 'seance': '4minut05', 'long': 'appren01'},
-        {'min': 5, 'ico': 'cymbales-tingsha', 'outil': 'sons', 'seance': 'appren07'},
+        {'min': 5, 'ico': 'cymbales-tingsha', 'outil': 'sons', 'seance': 'appren07', 'ouvert': 'visual04'},
         {'min': 5, 'ico': 'coupe-de-fruits', 'page': 'gratitude', 'seance': '4minut03', 'long': 'croiss03'},
-        {'min': 6, 'ico': 'colombe-en-vol', 'outil': 'minuteur', 'seance': 'appren05'},
+        {'min': 6, 'ico': 'colombe-en-vol', 'outil': 'minuteur', 'seance': 'appren05', 'ouvert': 'tradi02'},
         {'min': 6, 'ico': 'cascade-moussue', 'outil': 'respiration', 'seance': '4minut01', 'long': 'corps05'},
         {'min': 7, 'ico': 'bonsai-en-pot', 'outil': 'minuteur', 'seance': 'learnFirstSilence', 'long': 'appren04'},
     ],
@@ -81,17 +82,17 @@ PROG = {
         {'min': 5, 'ico': 'sandales-de-bois', 'outil': 'minuteur', 'seance': 'appren08', 'long': 'appren03'},
         {'min': 5, 'ico': 'meditante-coussin', 'outil': 'sphere', 'seance': 'tradi02', 'long': 'corps04'},
         {'min': 6, 'ico': 'main-sur-la-terre', 'outil': 'bodyscan', 'seance': 'corps01'},
-        {'min': 6, 'ico': 'carillon-bambou', 'outil': 'sons', 'seance': 'tradi01', 'long': 'visual04'},
+        {'min': 6, 'ico': 'carillon-bambou', 'outil': 'sons', 'seance': 'tradi01', 'long': 'visual04', 'ouvert': 'visual04'},
         {'min': 7, 'ico': 'escalier-de-pierre', 'outil': 'minuteur', 'seance': 'appren02'},
         {'min': 7, 'ico': 'ruisseau-fougeres', 'outil': 'respiration', 'seance': '4minut01', 'long': 'corps05'},
         {'min': 8, 'ico': 'lanterne-de-pierre', 'outil': 'test', 'seance': 'learnFirstSilence', 'long': 'lieux02'},
-        {'min': 8, 'ico': 'cascade-moussue', 'outil': 'humeur', 'seance': 'croiss01'},
+        {'min': 8, 'ico': 'cascade-moussue', 'outil': 'humeur', 'seance': 'croiss01', 'ouvert': 'tradi03'},
         {'min': 9, 'ico': 'grues-en-coeur', 'page': 'metta', 'seance': 'cons06', 'long': 'croiss04'},
         {'min': 10, 'ico': 'marcheur-pieds-nus', 'page': 'marche', 'seance': 'tradi05', 'long': 'chi04'},
-        {'min': 10, 'ico': 'colombe-en-vol', 'page': 'pensees', 'seance': 'appren05'},
+        {'min': 10, 'ico': 'colombe-en-vol', 'page': 'pensees', 'seance': 'appren05', 'ouvert': 'buddhi03'},
         {'min': 10, 'ico': 'coupe-de-fruits', 'page': 'quotidien', 'seance': 'appren06'},
         {'min': 12, 'ico': 'bonsai-en-pot', 'outil': 'minuteur', 'seance': 'appren04'},
-        {'min': 12, 'ico': 'monastere-falaise', 'seance': 'lieux03'},
+        {'min': 12, 'ico': 'monastere-falaise', 'seance': 'lieux03', 'ouvert': 'lieux04'},
     ],
 }
 # Arc-en-ciel (défi 7 jours) : couleur de chaque bande (jour 1 = bande extérieure) et couleur du texte posé dessus
@@ -206,6 +207,8 @@ def rendu(c, cfg):
         st = f' style="--c:{COULEURS[x["j"] - 1]}"' if mode == 'arc' else ''
         s = c.seances([x['s']['id']]) if x['s'] else ''
         lien = lien_html(c, x)   # « Pour t'aider » seulement quand le jour a un outil ou une page
+        ouv = c.seances([x['ouvert']]) if s and x.get('ouvert') else ''   # modèle posé par defi7.js, dans l'app seulement
+        if ouv: s += f'<template class="dj-ouv" data-s="{x["seance"]}" data-p="{x["ouvert"]}">{ouv}</template>'
         aide = (f'<p class="ot-k">{E(o["aide_t"])}</p>{lien}' if lien else '') + (f'<p class="dj-appk">{E(o["aide_app"])}</p>{s}' if s else '')
         lg = c.seances([x['long']]) if x.get('long') else ''
         if lg: aide += f'<div class="dj-long" data-s="{x["long"]}"><p class="dj-appk">{E(suivi.texte(c, "long"))}</p>{lg}</div>'
