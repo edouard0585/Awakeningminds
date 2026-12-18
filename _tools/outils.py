@@ -198,6 +198,7 @@ main.wrap:has(.ol-page){padding-top:24px}
 .resp-go{flex:1 1 0;min-width:0;min-height:50px;padding:0 12px;border:0;border-radius:99px;background:linear-gradient(135deg,#E2C285,#b8934f);color:#161122;
  font-size:16.5px;font-weight:600;box-shadow:0 10px 28px -10px rgba(212,175,106,.7)}
 .resp-re{flex:1 1 0;min-width:0;min-height:50px;padding:0 12px;border:1px solid rgba(212,175,106,.6);border-radius:99px;background:transparent;color:var(--ink);font-size:15px}
+@media(max-width:349px){.resp-cmd{gap:8px}.resp-go,.resp-re{flex:1 1 auto;padding:0 8px}}
 .resp-son{display:flex;align-items:center;gap:8px;max-width:340px;margin:12px auto 0}
 .resp-son-i{flex:none;width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--dim)}
 .resp-sons{display:flex;flex:1 1 auto;min-width:0;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.16);border-radius:99px}

@@ -348,6 +348,7 @@ CSS = """
 @media(max-width:349px){.df-bilan{padding:16px 10px 18px}.df-stats{grid-template-columns:minmax(0,1fr);gap:6px}.df-stats li{display:flex;align-items:center;gap:8px;padding:8px 10px;text-align:left}
  .df-stats img{width:26px;height:26px;object-fit:contain;margin:0;flex:none}.df-stats b{flex:none;font-size:22px}.df-stats span{margin:0;min-width:0}.df-chips{display:flex;flex-wrap:wrap}}
 /* petit téléphone : la série passe sous le titre, sur sa ligne ; à côté, les deux se touchaient avec un texte agrandi */
+@media(min-width:380px) and (max-width:419px){.df .df-sl{max-width:8ch}}   /* 19-12 : le nom du thème ne touche plus la série, texte agrandi */
 @media(max-width:379px){.df-tete{grid-template-columns:56px minmax(0,1fr);grid-template-areas:"med k" "med titre" "med serie" "sous sous"}
  .df .df-serie{flex-direction:row;justify-content:flex-start;gap:7px;min-width:0;margin-top:2px;text-align:left}.df-serie b{margin:0;font-size:22px}.df-serie span{max-width:none;font-size:13px}
  .df-fl,.df-fl img{width:22px;height:28px}.df-fl-h{width:34px;height:34px;margin:-17px 0 0 -17px}}

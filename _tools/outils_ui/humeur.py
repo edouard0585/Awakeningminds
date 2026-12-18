@@ -393,6 +393,7 @@ CSS = """
 @media(max-width:480px){.hu-qi{width:90px;height:90px}.hu-qi img{width:60px;height:60px}}
 @media(max-width:479.98px){.hu-choix label{grid-template-columns:32px minmax(0,1fr);gap:10px}.hu-choix label>img{width:32px;height:32px}}
 @media(max-width:380px){.hu-ciels b{font-size:18px}.hu-ciels .hu-ciel{max-width:84px}}
+@media(max-width:419px){.hu-r-tete{grid-template-columns:minmax(0,1fr);text-align:center}.hu-r-tete .hu-scene{max-width:150px;margin:0 auto}}   /* 19-12 : le nom de l'émotion, entier (« émerveillement ») */
 @media(max-width:359.98px){.hu-sem{padding:14px 10px 12px}.hu-sem ol{gap:2px}.hu-sem li span{font-size:11px;letter-spacing:0}}   /* 320 px : les sept jours ne se touchent plus */
 @media(prefers-reduced-motion:reduce){.hu-e{animation:none}.hu-ciel *{animation:none!important}.hu-souffle .hu-ciel{transition:none}.hu-ciels label:hover{transform:none}}
 """

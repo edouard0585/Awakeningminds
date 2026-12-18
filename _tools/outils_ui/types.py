@@ -524,7 +524,6 @@ _CSS = """
  background:radial-gradient(130% 60% at 50% 0%,rgba(var(--acc-rgb),.14),rgba(var(--acc-rgb),.02) 65%,rgba(10,10,20,.25))}
 .ty-cmp-c>img{display:block;width:48px;height:48px;margin:0 0 6px}
 .ty-cmp-n{margin:0;font:600 18px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
-@media(max-width:349px){.ty-cmp-n{font-size:15.5px}}
 .ty-cmp-pc{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font:500 12.5px/1.2 'Avenir Next',sans-serif;color:var(--muted)}
 .ty-cmp-pc b{font-weight:600;color:#fff7e8;font-variant-numeric:tabular-nums}
 .ty-cmp-bar{display:block;height:4px;margin:0 0 10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
@@ -534,6 +533,7 @@ _CSS = """
 .ty-cmp-c dd{margin:3px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
 @media(max-width:400px){.ty-cmp{padding:14px 12px 12px}.ty-cmp-g{gap:8px}.ty-cmp-c{padding:10px 10px 11px}.ty-cmp-c dd{font-size:13.5px}
 }
+@media(max-width:349px){.ty-cmp-c{padding:12px 6px}.ty-cmp-n{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.ty-cmp-bar i{transition:none}}
 @media(min-width:861px){
  .ty{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:clamp(26px,4vw,48px);align-items:start}

@@ -518,16 +518,23 @@
   // Le dessin d'une séance de l'app, devant son titre : l'image d'Edouard pour une séance du dragon (une planche de 4 × 3 cases), sinon
   // un <span> vide, que la feuille de style montre en médaillon « lecture »
   // Sa planche passe par une Image : hors ligne, l'app met à sa place l'adresse gardée dans le téléphone, ce qu'elle ne peut pas faire
-  // pour une adresse écrite dans un fond
+  // pour une adresse écrite dans un fond. 19-12 : une règle pour toutes les cartes, et non un fond posé sur chacune : les défis recopient
+  // leurs cartes en texte, et celle recopiée avant l'arrivée de la planche restait vide.
   var planche = null;
   function dessinApp(id) {
     var s = document.createElement('span'), n = /^dragon(\d\d)$/.test(id) ? +id.slice(6) - 1 : -1;
-    function pose() { s.style.backgroundImage = 'url("' + planche.src + '")'; }
     if (n >= 0 && n < 12) {
       s.className = 'ot-dr';
       s.style.backgroundPosition = n % 4 * 100 / 3 + '% ' + (n >> 2) * 50 + '%';
-      if (!planche) { planche = new Image(); planche.src = '/assets/outils/dragon-vignettes.webp'; }
-      if (planche.complete && planche.naturalWidth) pose(); else planche.addEventListener('load', pose);
+      if (!planche) {
+        planche = new Image();
+        planche.addEventListener('load', function () {
+          var c = document.createElement('style');
+          c.textContent = '.ot-dr{background-image:url("' + planche.src + '")!important}';
+          document.head.appendChild(c);
+        });
+        planche.src = '/assets/outils/dragon-vignettes.webp';
+      }
     }
     return s;
   }

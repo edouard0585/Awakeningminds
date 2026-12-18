@@ -426,6 +426,7 @@ CSS = """
 @media (max-width:720px){.pg-ch-mom{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:360px){.pg-ch-mom .pg-c{flex-direction:column;gap:6px;padding:12px 8px 11px;text-align:center}
  .pg-seg.pg-seg-2.pg-ic label{gap:5px;padding:0 3px}}
+@media(max-width:349px){.pg-med b{font-size:16px}.pg-med a{grid-template-columns:40px minmax(0,1fr);gap:8px}.pg-med img{width:40px;height:40px}}   /* 19-12 : titres longs (« Contemplative Prayer… ») */
 @media (prefers-reduced-motion:reduce){.pg *{animation:none!important;transition:none!important}}
 """
 

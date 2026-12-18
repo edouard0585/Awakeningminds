@@ -382,7 +382,7 @@
     var sans = '"Avenir Next", "Segoe UI", system-ui, sans-serif', r = N > 7 ? 35 : 46, pas = r * 2 + (N > 7 ? 24 : 28), hG = Math.ceil(N / 7) * pas;
     var aMed = S.seances(etat).length > 0, med = null, lg = 0, hd = 0, reste = 0;
     [760, 720, 680, 640, 600, 560, 520, 480, 440, 400].some(function (w) {
-      lg = w; hd = deco ? Math.round(w * deco.height / deco.width) : 0; reste = 1920 - (30 + 214 + hd + 46 + hG + 132 + 130);
+      lg = w; hd = deco ? Math.round(w * deco.height / deco.width) : 0; reste = 1920 - (30 + 214 + hd + 46 + hG + 132 + 70);
       if (aMed) med = S.carteMeds(x, etat, reste - 40, w > 600 ? 0 : 1);
       return !aMed || med && !med.reste;
     });
@@ -399,7 +399,6 @@
     x.fillStyle = '#d9ccb3'; x.font = '500 33px ' + sans; x.fillText(M.t('carte_l2', { m: minutes(), s: record() }), W / 2, y + 48);
     x.fillStyle = 'rgba(255,247,232,.5)'; x.font = '500 29px ' + sans; x.fillText(dateJ(1) + ' – ' + dateJ(N), W / 2, y + 102);
     if (med) S.peinsMeds(x, med, W / 2, y + 138);
-    x.fillStyle = 'rgba(233,207,152,.75)'; x.font = '600 30px "Cormorant Garamond", Georgia, serif'; x.fillText('meditadream.com', W / 2, H - 56);
     fin2(cvx);
   }
   function aVenir() { var a = jourAuj(); return J.filter(function (x) { return !fait(x.j) && x.j >= a; }); }   // jours à rappeler : ni déjà cochés, ni passés
