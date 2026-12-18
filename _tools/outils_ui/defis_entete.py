@@ -6,13 +6,16 @@ defi14.py. Ce n'est pas un outil. Demande d'Edouard : l'image qui évolue « en 
   qui y est déjà (« Continue ton défi dans l'app »), celui du haut ne fait pas doublon.
 - Pas de défi affiché (une première visite, un robot de recherche, le moment de composer) : rien ne change.
 - Sans saut : le petit script de la page (script) lit le défi gardé AVANT que l'en-tête se dessine. La scène prend sa place et
-  son image tout de suite (window.mdScene, appelé par defis_scenes.bloc) ; les textes arrivent avec le moteur du défi.
+  son décor tout de suite (window.mdScene, appelé par defis_scenes.bloc) ; la plante et les textes arrivent avec le moteur du défi.
 - Ensuite, le moteur dit quand un défi s'ouvre ou se quitte : MDO_DEFIS.entete(oui) (defis/suivi.js), appelé par vue() dans
   defis.js et defi7.js. La carte reste à sa place sous le doigt.
 Dans l'app, l'outil est seul à l'écran : l'en-tête et l'article y sont cachés, le repli ne s'y voit pas."""
 import json
 
-# K : clé du défi, N : durée imposée ou 0, S : scène de chaque durée. x : défi gardé, n : ses jours, f : jours faits, a : ancre.
+import defis_scenes
+
+# K : clé du défi, N : durée imposée ou 0, S : scène de chaque durée, I : décor de chaque scène (adresse entière). x : défi gardé,
+# n : ses jours, f : jours faits, a : ancre. S={…},a=/^# : forme lue par _tools/paquet_outils.py, à garder telle quelle.
 # Une ancre #thème-jours-minutes d'un autre défi, ou d'un défi terminé, ouvre le composeur (parLien dans defis.js) : pas de repli.
 JS = """(function(w,d){var h=d.documentElement,K=%s,N=%d,S=%s,a=/^#([a-z]+-\\d+-\\d+)$/.exec(location.hash),x,n,f,p;
 w.mdEntete=function(o){var t=d.querySelector('.pl-lead'),b=d.querySelector(o?'.pl-art':'.ot-hero'),c=h.classList.contains('defi-la')!==o;
@@ -22,16 +25,17 @@ if(!x||!/^\\d{4}-\\d\\d-\\d\\d$/.test(x.debut))return;
 n=N||+x.n;f=(x.faits||[]).length;p=x.debut.split('-');
 if(a&&(a[1]!==[x.th,n,x.m].join('-')||f>=n||new Date>=new Date(p[0],p[1]-1,+p[2]+n)))return;
 w.mdEntete(true);
-w.mdScene=function(){var g=d.querySelector('.df-scene'),r=g.closest('[data-v]'),i=new Image(720,900),k=Math.min(n,f);if(!S[n])return;
+w.mdScene=function(){var g=d.querySelector('.df-scene'),r=g.closest('[data-v]'),i=new Image,I=%s;if(!S[n])return;
 r.setAttribute('data-scene',S[n]);for(var y=g;y!==r;y=y.parentNode)y.hidden=false;
-i.alt='';i.fetchPriority='high';i.src='/assets/outils/defis/'+S[n]+'/etape-'+(k<10?'0':'')+k+'-720.webp';g.querySelector('.df-sc-cadre').appendChild(i)}
+i.alt='';i.fetchPriority='high';i.src=I[S[n]];g.querySelector('.df-sc-cadre').appendChild(i)}
 })(window,document)"""
 
 
 def script(cle, n, scenes):
     """Le petit script, tout en haut du contenu. cle : defis, defi21, defi7 ou defi14 ; n : durée imposée, ou 0 ;
     scenes : {durée: nom de la scène}."""
-    return '<script>' + JS % (json.dumps(cle), n, json.dumps(scenes, separators=(',', ':'))) + '</script>'
+    court = lambda x: json.dumps(x, separators=(',', ':'))
+    return '<script>' + JS % (json.dumps(cle), n, court(scenes), court({k: defis_scenes.image(k, 'decor') for k in scenes.values()})) + '</script>'
 
 
 CSS = """
@@ -48,5 +52,6 @@ CSS = """
 .defi-la .pl-art>.pl-lead{max-width:none;margin:0 0 22px}
 /* en attendant le moteur du défi : jamais le composeur ni le programme, et la place des textes est gardée */
 .defi-la [data-v=compo]>.df-compo,.defi-la [data-v=intro] .dj-depart{display:none}
-.defi-la [data-v=compo] .df-defi>*:not(.df-haut),.defi-la [data-v=compo] .df-haut>*:not(.df-scene),.defi-la [data-v=intro] .dj-tt{visibility:hidden}
+.defi-la [data-v=compo] .df-defi>*:not(.df-haut),.defi-la [data-v=compo] .df-haut>*:not(.df-scene),.defi-la [data-v=intro] .df-haut>*:not(.df-scene){visibility:hidden}
+.defi-la [data-v=intro] .df-haut{min-height:1500px}
 """

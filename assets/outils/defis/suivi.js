@@ -19,24 +19,22 @@
    MDO_DEFIS.jour(etat, j) / .histoire(etat)   listes de la page (.sv-jour, .sv-hist), cachées si elles sont vides
    MDO_DEFIS.ouverte(id) / .mentions(bloc)  séance pas verrouillée ; « Écoutée le 3 décembre » sous les séances citées
    MDO_DEFIS.archive(etat, fiche, raison)   garde le défi dans les défis passés s'il est fini, terminé ou quitté (raison)
-   MDO_DEFIS.passes(id)                     « Tes défis passés » (.sv-passes), sans le défi affiché (id) ; 18-12 (soir) : un défi
-                                            de 21 jours y montre son arbre, un défi de 30 jours son jardin (IMAGES), à
-                                            l'étape de ses jours faits
+   MDO_DEFIS.passes(id)                     « Tes défis passés » (.sv-passes), sans le défi affiché (id) ; 18-12 (soir) : chacun
+                                            montre sa plante au jour de ses jours faits : lotus, bambou, arbre, jardin
    MDO_DEFIS.note                           {MAX, propre(texte), compte(champ, compteur), hauteur(champ)}
    MDO_DEFIS.retour(cle, fn)                fn() au retour sur la page, ou quand un autre écran a changé ce défi
    MDO_DEFIS.entete(oui)                    un défi s'affiche → l'en-tête de la page se replie ; on le quitte → il revient
                                             (_tools/outils_ui/defis_entete.py). La carte reste à sa place à l'écran
    MDO_DEFIS.carteMeds(x, etat, dispo, plus) / .peinsMeds(x, m, cx, y)   toutes les méditations sur la carte à télécharger
-   MDO_DEFIS.decor                          dessin de la carte du défi (arbre, jardin…), null tant que personne ne le pose :
+   MDO_DEFIS.decor                          dessin de la carte du défi (lotus, bambou, arbre, jardin), null tant que personne ne le pose :
         MDO_DEFIS.decor = function (o, rendre) { … rendre(image ou canvas, ou null) ; }
-        o = {cle, faits, jours, theme, largeur, hauteur} : la place réservée, en pixels de la carte (1080 × 600, d'un bord à
-        l'autre, au-dessus de la grille ; posé par defis/scenes.js). Sans réponse au bout de 5 s, la carte se fait sans lui. */
+        o = {cle, faits, jours, theme, largeur, hauteur} : la place réservée, en pixels de la carte (4:5 ; posé par
+        defis/scenes.js : la plante du jour, encadrée d'un filet doré). Sans réponse au bout de 5 s, la carte se fait sans elle. */
 (function () {
   'use strict';
   var M = window.MDO; if (!M || window.MDO_DEFIS) return;
   var NOTE = 2000, POIDS = 90000, SEANCES = 300, DEFIS = 30, ARCH = 'defis_archive';
   var lang = M.lang || document.documentElement.lang || 'fr', P = (M.D || {}).defisPasses || {}, affiche = '';
-  var IMAGES = { 21: 'arbre', 30: 'jardin' };   // durée du défi → images /assets/outils/defis/<nom>/etape-XX-160.webp, une par jour fait (scenes.js)
 
   // ───────────── petits outils ─────────────
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -227,9 +225,10 @@
     l.sort(function (p, q) { return p.arret < q.arret ? 1 : p.arret > q.arret ? -1 : p.maj < q.maj ? 1 : p.maj > q.maj ? -1 : 0; });
     ecris(l);
   }
-  function vignette(x) {   // petite image du défi, à l'étape atteinte ; décorative : le nom et les jours faits sont écrits à côté
-    var d = IMAGES[x.jours], k = Math.min(x.jours, x.faits.length);
-    return d ? '<img class="sv-pi" src="/assets/outils/defis/' + d + '/etape-' + deux(k) + '-160.webp" width="52" height="65" alt="" loading="lazy" decoding="async">' : '';
+  function vignette(x) {   // la plante du défi, au jour atteint ; décorative : le nom et les jours faits sont écrits à côté
+    var d = (P.vignettes || {})[x.jours], k; if (!d) return '';   // d : [jours de la plante, planche : un jour par image, six par rangée]
+    k = Math.round(Math.min(1, x.faits.length / x.jours) * d[0]);
+    return '<i class="sv-pi"><img src="' + E(d[1]) + '" style="width:600%;height:' + Math.ceil((d[0] + 1) / 6) * 100 + '%;left:' + -100 * (k % 6) + '%;top:' + -100 * Math.floor(k / 6) + '%" alt="" loading="lazy" decoding="async"></i>';
   }
   function passe(x, ouvert) {
     var nom = String((P.noms || {})[x.cle] || x.titre || '').replace('{n}', x.jours).replace('{theme}', (P.themes || {})[x.theme] || x.theme || '');

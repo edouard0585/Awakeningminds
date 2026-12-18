@@ -23,18 +23,19 @@ une méditation terminée coche son jour et rejoint l'historique du défi ; « R
 temps choisis (CHOIX, FENETRES), avec 20 et 30 min par jour quand le thème a assez de séances longues ; dans l'app, les
 séances ouvertes passent d'abord et une séance déjà écoutée le dit.
 
-18-12-2026 (soir) : la scène qui grandit, une étape par jour fait (_tools/outils_ui/defis_scenes.py,
-assets/outils/defis/scenes.js). En haut d'un défi de 21 jours, une graine devient un arbre en fleurs ; en haut d'un défi de
-30 jours, une île de terre nue devient un jardin. Aussi sur la carte et dans les défis passés. Elle remplace la médaille à
-quatre stades du défi 21 jours. Au moment de composer, une phrase et trois petites images l'annoncent (scenes.annonce). Dès qu'un
-défi est en cours, l'en-tête de la page se replie et la scène arrive tout en haut (defis_entete.py)."""
+18-12-2026 (soir) : la plante qui pousse un peu plus à chaque jour fait (_tools/outils_ui/defis_scenes.py,
+assets/outils/defis/vivant.js et scenes.js), dans un décor à l'encre et à l'aquarelle : un lotus en 7 jours, un bosquet de bambous
+en 14, un arbre majestueux en 21, un jardin en 30. Aussi sur la carte et dans les défis passés. Au moment de composer, une phrase
+et trois petites images l'annoncent (scenes.annonce). Dès qu'un défi est en cours, l'en-tête de la page se replie et la scène
+arrive tout en haut (defis_entete.py). Les trois étapes (découvrir, approfondir, ancrer) se montrent par leur chiffre (.df-no), et
+par un jour de la plante sur la page du défi 21 jours (.df-ci)."""
 import json
 
 import defis_entete as tete
 import defis_scenes as scenes
 import defis_suivi as suivi
 
-JS = ['commun', 'defis/suivi', 'defis/scenes', 'defis', 'defis/lumieres']   # lumières : braises, pollen, lanternes célestes
+JS = ['commun', 'defis/suivi', 'defis/vivant', 'defis/scenes', 'defis', 'defis/lumieres']   # vivant : les plantes ; lumières : braises, lanternes célestes
 DUREES = [7, 14, 21, 30]
 MINUTES = [3, 5, 10, 15, 20, 30]   # 18-12 : 20 et 30 min, selon le thème (minutes_theme)
 THEMES = ['calme', 'sommeil', 'gratitude', 'concentration', 'confiance', 'energie']
@@ -96,7 +97,6 @@ STADES = [('egg', 0, 150), ('hatchling', 10, 200), ('young', 60, 200), ('explore
 IMG = '/assets/outils/defis/'
 THEME_IMG = {'calme': 'bol-de-lotus', 'sommeil': 'lune-sur-nuage', 'gratitude': 'coeur-de-quartz-rose',
              'concentration': 'cristal-de-roche', 'confiance': 'lion-gardien', 'energie': 'soleil-dore'}
-ETAPE_IMG = ['graine-doree', 'jeune-pousse', 'jeune-arbre']
 ALT = {
     'bol-de-lotus': ('Bol de céramique où flotte un lotus rose', 'Ceramic bowl with a floating pink lotus', 'Cuenco de cerámica con un loto rosa flotando'),
     'lune-sur-nuage': ('Croissant de lune doré posé sur un nuage', 'Golden crescent moon resting on a cloud', 'Luna creciente dorada sobre una nube'),
@@ -104,9 +104,6 @@ ALT = {
     'cristal-de-roche': ('Cristal de roche limpide posé dans la mousse', 'Clear rock crystal resting in moss', 'Cristal de roca transparente sobre el musgo'),
     'lion-gardien': ('Lion gardien sculpté dans la pierre', 'Guardian lion carved in stone', 'León guardián tallado en piedra'),
     'soleil-dore': ('Soleil doré rayonnant', 'Radiant golden sun', 'Sol dorado radiante'),
-    'graine-doree': ('Graine dorée qui germe dans la mousse', 'Golden seed sprouting in moss', 'Semilla dorada que germina en el musgo'),
-    'jeune-pousse': ('Jeune pousse à deux feuilles dans la mousse', 'Young two-leaf sprout in moss', 'Brote joven de dos hojas en el musgo'),
-    'jeune-arbre': ('Jeune arbre aux feuilles vertes', 'Young tree with green leaves', 'Árbol joven de hojas verdes'),
     'flamme-sur-lotus': ('Flamme vive sur un lotus doré', 'Bright flame on a golden lotus', 'Llama viva sobre un loto dorado'),
     'flamme-vive': ('Lueur dansante de la flamme', 'Dancing glow of the flame', 'Brillo danzante de la llama'),
     'lampe-a-huile': ('Lampe à huile dorée allumée', 'Lit golden oil lamp', 'Lámpara de aceite dorada encendida'),
@@ -236,7 +233,8 @@ CSS = """
 .df-jk i{font-style:normal;color:var(--dim);letter-spacing:.06em}
 .df-jk i::before{content:"· "}
 .df-et{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F3D9A4}
-.df-et img{flex:none;width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.df-no{display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:25px;height:25px;padding:0 0 1px;border:1px solid rgba(243,217,164,.7);border-radius:50%;
+ font:600 17px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:0;font-variant-numeric:lining-nums;color:#fff7e8}
 .df-jt{margin:8px 0 8px;text-align:center;font:600 clamp(25px,3vw,31px)/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:balance}
 .df-jc{margin:0 auto;max-width:56ch;text-align:center;font-size:17px;line-height:1.6;color:var(--ink)}
 .df-jx{margin:16px auto 0;max-width:560px}
@@ -315,7 +313,6 @@ CSS = """
 .df-stats span{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--muted)}
 .df-blg{margin:0 0 12px}
 .df-blg>p{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.df-blg img{flex:none;width:26px;height:26px;object-fit:contain}
 .df-blv{margin:18px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink)}
 .df-suite{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .df-suite a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;min-height:44px;padding:12px 14px;border-radius:16px;text-decoration:none;
@@ -337,7 +334,6 @@ CSS = """
 .df-grille{--c:7;--cm:7;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:8px;list-style:none;margin:0 auto;padding:0;max-width:calc(var(--c) * 60px + (var(--c) - 1) * 8px)}
 .df-grille .df-wk{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--muted)}
 .df-grille .df-wk:first-child{margin-top:0}
-.df-wk img{flex:none;width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .df-wk b{font:600 11.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .df-wk i{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .df-wk.plein b,.df-wk.plein i{color:#fff7e8}
@@ -522,7 +518,7 @@ def rendu(c, o, cfg):
     an = scenes.annonce(c, [fixe] if fixe else cfg['durees'], fixe or cfg['defaut'])   # ce qui va grandir : sous la durée, ou près du départ
     if fixe:   # défi à durée imposée (21 jours) : le chemin des trois semaines remplace le choix de la durée
         choix_n = (f'<div class="df-f"><p class="ot-k">{E(o["chemin_t"])}</p><ol class="df-chemin">' + ''.join(
-            f'<li><span class="df-ci">{peint(c, ETAPE_IMG[i], 112, 112, 58, 58, o["etapes"][i])}</span><span><b>{E(o["etape_k"].replace("{n}", str(i + 1)).replace("{nom}", o["etapes"][i]))}</b>'
+            f'<li><span class="df-ci" aria-hidden="true">{i + 1}</span><span><b>{E(o["etape_k"].replace("{n}", str(i + 1)).replace("{nom}", o["etapes"][i]))}</b>'
             f'<small>{E(t)}</small></span></li>' for i, t in enumerate(o['chemin'][:3])) + '</ol></div>')
     else:
         choix_n = (f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_duree"])}</legend><div class="df-durees">' + ''.join(
@@ -551,7 +547,6 @@ def rendu(c, o, cfg):
         f'<small>{E(s["d"])}</small></span></a></li>' for s in suite(c, o, cfg.get('suite', [])))
     dz = DESSIN.get(c.lang, DESSIN['en'])
     modeles = (seances + ''.join(f'<template data-i="{k}">{peint(c, THEME_IMG[k], 96, 128, 64, 64, o["banque"]["themes"][k]["nom"], "df-mi", carte=128)}</template>' for k in THEMES)
-               + ''.join(f'<template data-p="{i}">{peint(c, ETAPE_IMG[i], 24, 48, 26, 26, o["etapes"][i], carte=112)}</template>' for i in range(3))
                + f'<template data-g="on">{peint(c, "lanterne-allumee", 40, 80, 17, 34, dz["jour_ok"], "on")}</template>'
                + f'<template data-g="off">{peint(c, "lanterne-eteinte", 40, 80, 17, 34, dz["jour_non"], "off")}</template>'
                + f'<template data-g="faits">{peint(c, "lanterne-allumee", 40, 80, 17, 34, o["final_faits"])}</template>'
@@ -605,16 +600,15 @@ def config(c, o, cfg):
     """Réglages et banque envoyés au script (MDO.D.defis) et libellés (MDO.t)."""
     fixe = cfg.get('fixe') or 0
     passes, sv = suivi.config(c)
-    sc, st = scenes.config(c, [fixe] if fixe else cfg['durees'])
     return {
-        'defisPasses': passes, 'defisScenes': sc,
+        'defisPasses': passes, 'defisScenes': scenes.config(c, [fixe] if fixe else cfg['durees']),
         'defis': {'durees': cfg['durees'], 'minutes': MINUTES, 'themes': THEMES, 'outilsTheme': OUTILS_THEME, 'seances': {k: liste(c, SEANCES[k]) for k in THEMES},
                   'choix': {k: liste(c, CHOIX[k]) for k in THEMES}, 'fenetres': FENETRES, 'minutesTheme': minutes_theme(c),
                   'outils': outils(c), 'stades': [[k, mn] for k, mn, _ in STADES], 'banque': o['banque'],
                   'cle': cfg['cle'], 'nFixe': fixe, 'semaines': bool(cfg.get('semaines')),
                   'modele': cfg.get('modele'), 'habitudes': o.get('habitudes') if fixe else None,
                   'etapes': o['etapes'], 'questions': o['questions']},
-        't': dict({k: o[k] for k in LIBELLES if k in o}, **sv, **st),
+        't': dict({k: o[k] for k in LIBELLES if k in o}, **sv),
     }
 
 

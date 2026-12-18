@@ -1,0 +1,380 @@
+{
+ "fr": {
+  "lotus": {
+   "annonce": "Un lotus va s’ouvrir avec toi, de la vase à la lumière.",
+   "revoir": "Revoir ton lotus grandir",
+   "voir": "Voir ton lotus",
+   "age": [
+    "Ta graine t’attend",
+    "Ton lotus a 1 jour",
+    "Ton lotus a {n} jours"
+   ],
+   "p": [
+    "Une graine dort dans la vase.",
+    "La graine s’ouvre et une pousse cherche la lumière.",
+    "Trois tiges montent dans l’eau.",
+    "Les premières feuilles touchent la surface.",
+    "Le bouton sort de l’eau.",
+    "Le bouton gonfle et une carpe arrive.",
+    "Les pétales s’écartent doucement.",
+    "Ton lotus est grand ouvert, dans la lumière."
+   ]
+  },
+  "bambou": {
+   "annonce": "Un bosquet de bambous va pousser avec toi, tige après tige.",
+   "revoir": "Revoir ton bambou grandir",
+   "voir": "Voir ton bambou",
+   "age": [
+    "Ta pousse t’attend",
+    "Ton bambou a 1 jour",
+    "Ton bambou a {n} jours"
+   ],
+   "p": [
+    "Une pousse dort sous la terre.",
+    "La pousse perce la terre.",
+    "Elle se dresse dans l’herbe.",
+    "Sa racine s’étire sous la terre.",
+    "Une deuxième pousse la rejoint.",
+    "Une troisième pousse sort à son tour.",
+    "La grande tige monte, segment après segment.",
+    "Un petit bosquet se forme.",
+    "Les premières feuilles s’ouvrent.",
+    "La grande tige passe devant le soleil.",
+    "Ton bambou dépasse les montagnes.",
+    "Un petit abri de bois sort de l’herbe.",
+    "Des moulins à prières tournent dans le vent.",
+    "Deux lampions s’allument entre les tiges.",
+    "Un moine médite à l’ombre de tes bambous."
+   ]
+  },
+  "arbre": {
+   "annonce": "Un arbre va grandir avec toi, de la graine à l’arbre majestueux.",
+   "revoir": "Revoir ton arbre grandir",
+   "voir": "Voir ton arbre",
+   "age": [
+    "Ta graine t’attend",
+    "Ton arbre a 1 jour",
+    "Ton arbre a {n} jours"
+   ],
+   "p": [
+    "Ta graine dort dans la terre.",
+    "La graine se fend, la vie commence.",
+    "Une pousse sort de terre.",
+    "Elle se redresse et ouvre ses premières feuilles.",
+    "Ses racines descendent dans la terre.",
+    "De nouvelles feuilles montent vers la lumière.",
+    "La tige s’allonge encore.",
+    "La tige devient du bois.",
+    "Ton arbre a son premier feuillage.",
+    "Sa couronne s’arrondit.",
+    "Le tronc se divise en branches.",
+    "Une nouvelle branche pointe à gauche.",
+    "Une autre lui répond à droite.",
+    "Des oiseaux passent au-dessus de lui.",
+    "Ses racines s’étendent loin dans la terre.",
+    "Le tronc s’élargit, bien solide.",
+    "Des champignons poussent à son pied.",
+    "Le soleil se lève derrière le feuillage.",
+    "Des fleurs s’ouvrent dans l’herbe.",
+    "Des drapeaux de prière flottent au vent.",
+    "Deux lampions se balancent à la grande branche.",
+    "Ton arbre est majestueux et tu médites à son ombre."
+   ]
+  },
+  "jardin": {
+   "annonce": "Un jardin va s’éveiller avec toi, une graine après l’autre.",
+   "revoir": "Revoir ton jardin grandir",
+   "voir": "Voir ton jardin",
+   "age": [
+    "Ton jardin t’attend",
+    "Ton jardin a 1 jour",
+    "Ton jardin a {n} jours"
+   ],
+   "p": [
+    "Des graines dorment dans la terre.",
+    "La première graine se réveille.",
+    "Ses deux premières feuilles s’ouvrent.",
+    "Un bambou pointe au bord de l’eau.",
+    "Le premier nénuphar touche la surface.",
+    "La première marguerite s’ouvre.",
+    "Le petit arbre prend de la hauteur.",
+    "Un érable sort de terre.",
+    "Une tulipe rouge fleurit.",
+    "Un champignon pousse dans l’herbe.",
+    "Un deuxième bambou pointe.",
+    "La fougère se déroule.",
+    "Les premières branches s’étirent.",
+    "Des iris s’ouvrent au bord du bassin.",
+    "Un petit poisson arrive dans l’eau.",
+    "Un bouton de lotus sort de l’eau.",
+    "Des oiseaux traversent le ciel.",
+    "La lavande fleurit.",
+    "Le cerisier a ses premières fleurs.",
+    "Le grand lotus s’ouvre.",
+    "Une libellule se pose près de l’eau.",
+    "L’érable déploie son feuillage.",
+    "Un papillon entre dans ton jardin.",
+    "Un deuxième lotus sort de l’eau.",
+    "Le cerisier est en pleine fleur.",
+    "Un lampion s’accroche au cerisier.",
+    "Un autre lampion éclaire l’érable.",
+    "Un troisième lotus rejoint les autres.",
+    "Les pétales du cerisier s’envolent.",
+    "Une lumière douce se pose sur la pierre.",
+    "Tu t’assois sur la pierre, ton jardin est complet."
+   ]
+  }
+ },
+ "en": {
+  "lotus": {
+   "annonce": "A lotus will open with you, from the mud to the light.",
+   "revoir": "Watch it grow again",
+   "voir": "See your lotus",
+   "age": [
+    "Your seed is waiting",
+    "Your lotus is 1 day old",
+    "Your lotus is {n} days old"
+   ],
+   "p": [
+    "A seed is asleep in the mud.",
+    "The seed opens and a shoot looks for the light.",
+    "Three stems rise through the water.",
+    "The first leaves reach the surface.",
+    "The bud comes out of the water.",
+    "The bud swells and a koi swims by.",
+    "The petals gently part.",
+    "Your lotus is wide open, in the light."
+   ]
+  },
+  "bambou": {
+   "annonce": "A bamboo grove will rise with you, shoot after shoot.",
+   "revoir": "Watch it grow again",
+   "voir": "See your bamboo",
+   "age": [
+    "Your shoot is waiting",
+    "Your bamboo is 1 day old",
+    "Your bamboo is {n} days old"
+   ],
+   "p": [
+    "A shoot is asleep underground.",
+    "The shoot breaks through the soil.",
+    "It stands up in the grass.",
+    "Its root stretches underground.",
+    "A second shoot joins it.",
+    "A third shoot comes up in turn.",
+    "The tall stem climbs, one section at a time.",
+    "A small grove takes shape.",
+    "The first leaves open.",
+    "The tall stem crosses the sun.",
+    "Your bamboo is taller than the mountains.",
+    "A small wooden shelter rises from the grass.",
+    "Prayer wheels turn in the breeze.",
+    "Two lanterns light up between the stems.",
+    "A monk meditates in the shade of your bamboo."
+   ]
+  },
+  "arbre": {
+   "annonce": "A tree will grow with you, from a seed to a majestic tree.",
+   "revoir": "Watch it grow again",
+   "voir": "See your tree",
+   "age": [
+    "Your seed is waiting",
+    "Your tree is 1 day old",
+    "Your tree is {n} days old"
+   ],
+   "p": [
+    "Your seed is asleep in the earth.",
+    "The seed cracks open and life begins.",
+    "A shoot comes out of the ground.",
+    "It stands up and opens its first leaves.",
+    "Its roots reach down into the earth.",
+    "New leaves climb towards the light.",
+    "The stem keeps stretching.",
+    "The stem turns into wood.",
+    "Your tree has its first crown.",
+    "Its crown fills out.",
+    "The trunk splits into branches.",
+    "A new branch appears on the left.",
+    "Another one answers on the right.",
+    "Birds fly above it.",
+    "Its roots spread far into the earth.",
+    "The trunk grows wide and solid.",
+    "Mushrooms come up at its foot.",
+    "The sun rises behind the leaves.",
+    "Flowers open in the grass.",
+    "Prayer flags float in the wind.",
+    "Two lanterns sway from the big branch.",
+    "Your tree is majestic and you meditate in its shade."
+   ]
+  },
+  "jardin": {
+   "annonce": "A garden will wake up with you, one seed at a time.",
+   "revoir": "Watch it grow again",
+   "voir": "See your garden",
+   "age": [
+    "Your garden is waiting",
+    "Your garden is 1 day old",
+    "Your garden is {n} days old"
+   ],
+   "p": [
+    "Seeds are asleep in the earth.",
+    "The first seed wakes up.",
+    "Its first two leaves open.",
+    "A bamboo shoot appears by the water.",
+    "The first lily pad reaches the surface.",
+    "The first daisy opens.",
+    "The little tree gains height.",
+    "A maple comes out of the ground.",
+    "A red tulip blooms.",
+    "A mushroom comes up in the grass.",
+    "A second bamboo shoot appears.",
+    "The fern uncurls.",
+    "The first branches stretch out.",
+    "Irises open at the edge of the pond.",
+    "A little fish arrives in the water.",
+    "A lotus bud comes out of the water.",
+    "Birds cross the sky.",
+    "The lavender blooms.",
+    "The cherry tree has its first blossoms.",
+    "The big lotus opens.",
+    "A dragonfly settles by the water.",
+    "The maple spreads its leaves.",
+    "A butterfly enters your garden.",
+    "A second lotus comes out of the water.",
+    "The cherry tree is in full bloom.",
+    "A lantern hangs from the cherry tree.",
+    "Another lantern lights up the maple.",
+    "A third lotus joins the others.",
+    "The cherry petals drift away.",
+    "A soft light settles on the stone.",
+    "You sit down on the stone and your garden is complete."
+   ]
+  }
+ },
+ "es": {
+  "lotus": {
+   "annonce": "Un loto se abrirá contigo, del fango a la luz.",
+   "revoir": "Ver de nuevo cómo creció",
+   "voir": "Ver tu loto",
+   "age": [
+    "Tu semilla te espera",
+    "Tu loto tiene 1 día",
+    "Tu loto tiene {n} días"
+   ],
+   "p": [
+    "Una semilla duerme en el fango.",
+    "La semilla se abre y un brote busca la luz.",
+    "Tres tallos suben por el agua.",
+    "Las primeras hojas llegan a la superficie.",
+    "El capullo sale del agua.",
+    "El capullo se hincha y llega una carpa.",
+    "Los pétalos se separan con suavidad.",
+    "Tu loto está abierto del todo, a plena luz."
+   ]
+  },
+  "bambou": {
+   "annonce": "Un bosque de bambú crecerá contigo, brote a brote.",
+   "revoir": "Ver de nuevo cómo creció",
+   "voir": "Ver tu bambú",
+   "age": [
+    "Tu brote te espera",
+    "Tu bambú tiene 1 día",
+    "Tu bambú tiene {n} días"
+   ],
+   "p": [
+    "Un brote duerme bajo la tierra.",
+    "El brote atraviesa la tierra.",
+    "Se levanta entre la hierba.",
+    "Su raíz se estira bajo la tierra.",
+    "Un segundo brote se le une.",
+    "Un tercer brote sale a su vez.",
+    "El tallo grande sube, nudo a nudo.",
+    "Se forma un pequeño bosque.",
+    "Se abren las primeras hojas.",
+    "El tallo grande pasa delante del sol.",
+    "Tu bambú supera las montañas.",
+    "Un pequeño techo de madera se alza en la hierba.",
+    "Los molinos de oración giran con la brisa.",
+    "Dos farolillos se encienden entre los tallos.",
+    "Un monje medita a la sombra de tu bambú."
+   ]
+  },
+  "arbre": {
+   "annonce": "Un árbol crecerá contigo, de la semilla al árbol majestuoso.",
+   "revoir": "Ver de nuevo cómo creció",
+   "voir": "Ver tu árbol",
+   "age": [
+    "Tu semilla te espera",
+    "Tu árbol tiene 1 día",
+    "Tu árbol tiene {n} días"
+   ],
+   "p": [
+    "Tu semilla duerme en la tierra.",
+    "La semilla se abre y empieza la vida.",
+    "Un brote sale de la tierra.",
+    "Se endereza y abre sus primeras hojas.",
+    "Sus raíces bajan por la tierra.",
+    "Nuevas hojas suben hacia la luz.",
+    "El tallo sigue creciendo.",
+    "El tallo se vuelve madera.",
+    "Tu árbol tiene su primera copa.",
+    "Su copa se redondea.",
+    "El tronco se divide en ramas.",
+    "Una rama nueva asoma a la izquierda.",
+    "Otra le responde a la derecha.",
+    "Unos pájaros pasan por encima.",
+    "Sus raíces se extienden lejos en la tierra.",
+    "El tronco se ensancha, bien firme.",
+    "Crecen setas al pie del tronco.",
+    "El sol sale detrás de las hojas.",
+    "Se abren flores en la hierba.",
+    "Banderas de oración ondean al viento.",
+    "Dos farolillos se mecen en la gran rama.",
+    "Tu árbol es majestuoso y meditas a su sombra."
+   ]
+  },
+  "jardin": {
+   "annonce": "Un jardín despertará contigo, semilla a semilla.",
+   "revoir": "Ver de nuevo cómo creció",
+   "voir": "Ver tu jardín",
+   "age": [
+    "Tu jardín te espera",
+    "Tu jardín tiene 1 día",
+    "Tu jardín tiene {n} días"
+   ],
+   "p": [
+    "Unas semillas duermen en la tierra.",
+    "La primera semilla se despierta.",
+    "Se abren sus dos primeras hojas.",
+    "Un bambú asoma junto al agua.",
+    "El primer nenúfar llega a la superficie.",
+    "Se abre la primera margarita.",
+    "El arbolito gana altura.",
+    "Un arce sale de la tierra.",
+    "Florece un tulipán rojo.",
+    "Una seta crece en la hierba.",
+    "Asoma un segundo bambú.",
+    "El helecho se desenrolla.",
+    "Se estiran las primeras ramas.",
+    "Unos lirios se abren al borde del estanque.",
+    "Un pececito llega al agua.",
+    "Un capullo de loto sale del agua.",
+    "Unos pájaros cruzan el cielo.",
+    "Florece la lavanda.",
+    "El cerezo tiene sus primeras flores.",
+    "Se abre el gran loto.",
+    "Una libélula se posa cerca del agua.",
+    "El arce despliega sus hojas.",
+    "Una mariposa entra en tu jardín.",
+    "Un segundo loto sale del agua.",
+    "El cerezo está en plena flor.",
+    "Un farolillo cuelga del cerezo.",
+    "Otro farolillo ilumina el arce.",
+    "Un tercer loto se une a los demás.",
+    "Los pétalos del cerezo echan a volar.",
+    "Una luz suave se posa sobre la piedra.",
+    "Te sientas en la piedra y tu jardín está completo."
+   ]
+  }
+ }
+}

@@ -18,13 +18,18 @@ ecran-sombre.js) ; liens « pour t'aider » vers l'outil déjà réglé (REGLAGE
 
 18-12-2026 : suivi commun aux quatre pages (_tools/outils_ui/defis_suivi.py, assets/outils/defis/suivi.js) : dans l'app,
 une méditation terminée coche son jour et rejoint l'historique du défi ; « Tes défis passés » en bas (mdo_defis_archive).
-Dès qu'un défi est en cours, l'en-tête de la page se replie (defis_entete.py)."""
+Dès qu'un défi est en cours, l'en-tête de la page se replie (defis_entete.py).
+
+18-12-2026 (soir) : la plante qui pousse (defis_scenes.py, assets/outils/defis/vivant.js et scenes.js), en grand, en haut d'un défi
+en cours : un lotus en 7 jours, un bosquet de bambous en 14 jours. L'arc-en-ciel et la carte de la montée passent alors sous le
+jour ; à l'accueil, ils restent en haut et une phrase avec trois petites images annonce la scène, près du bouton de départ."""
 import json
 
 import defis_entete as tete
+import defis_scenes as scenes
 import defis_suivi as suivi
 
-JS = ['commun', 'ecran-sombre', 'defis/suivi', 'defi7']
+JS = ['commun', 'ecran-sombre', 'defis/suivi', 'defis/vivant', 'defis/scenes', 'defi7']   # defis/vivant : les plantes
 IMG = '/assets/outils/defi7/'
 ICO = '/assets/outils/defi7/icones/'
 LANGS = ('fr', 'en', 'es')
@@ -183,9 +188,9 @@ def rendu(c, cfg):
                        + ''.join(ligne(x) for x in J[k * 7:(k + 1) * 7]) + '</ol></div>' for k in range(2))
     else:
         plan = f'<ol class="dj-plan">{"".join(ligne(x) for x in J)}</ol>'
-    depart = (f'<div class="dj-depart"><p class="ot-k dj-pt">{E(o["prog_t"])}</p>{plan}'
+    depart = (f'<div class="dj-depart"><p class="ot-k dj-pt">{E(o["prog_t"])}</p>{plan}{scenes.annonce(c, [n], n)}'
               f'<form class="dj-go" novalidate><label class="dj-date"><span>{E(o["debut_l"])}</span><input type="date" class="dj-debut" required></label>'
-              f'<button type="submit" class="ot-btn dj-creer">{E(o["creer"])}</button></form></div>')
+              f'<button type="submit" class="ot-btn dj-creer"{scenes.decrit(n)}>{E(o["creer"])}</button></form></div>')
     # 3. le défi en cours : bandeau des jours (boutons), cartes des jours, actions communes
     def bouton(x):
         st = f' style="--c:{COULEURS[x["j"] - 1]};--t:{TEXTE_SUR[x["j"] - 1]}"' if mode == 'arc' else ''
@@ -250,8 +255,9 @@ def rendu(c, cfg):
            f'<div class="dj-rl"><label>{E(o["heure_l"])} <input type="time" class="dj-heure" value="08:00"></label>'
            f'<button type="button" class="ot-btn dj-ics">{E(o["ics_b"])}</button></div></div>'
            + f'<div class="dj-bloc dj-appb">{c.bloc_app(o["app_fin"], "resultat")}</div></div>')
-    return (f'<div class="dj dj-{mode}" id="{E(cle)}-outil" data-dj="{E(cle)}" data-v="intro">{tete}'
-            f'<div class="dj-cols">{fig}<div class="dj-main">{depart}{defi}</div></div>{act}{suivi.passes(c)}'
+    # .df-haut : la scène et le jour côte à côte sur ordinateur (defis_scenes.CSS)
+    return (f'<div class="dj dj-{mode}" id="{E(cle)}-outil" data-dj="{E(cle)}" data-v="intro"><div class="df-haut">{scenes.bloc(c)}{tete}'
+            f'<div class="dj-cols">{fig}<div class="dj-main">{depart}{defi}</div></div></div>{act}{suivi.passes(c)}'
             f'<span class="ot-sr dj-dire" role="status" aria-live="polite"></span><div hidden>{modeles}</div></div>')
 
 
@@ -270,7 +276,7 @@ def config(c, cfg):
     # libellés pour le script (MDO.t) : tous les textes courts de l'outil, sauf le programme (déjà dans « jours »)
     t = {k: v for k, v in o.items() if k not in ('jours', 'semaines', 't') and isinstance(v, (str, list))}
     passes, sv = suivi.config(c)
-    return {'dj': D, 'defisPasses': passes, 't': dict(t, **sv)}
+    return {'dj': D, 'defisPasses': passes, 'defisScenes': scenes.config(c, [len(J)]), 't': dict(t, **sv)}
 
 
 CFG = {'cle': 'defi7', 'mode': 'arc', 'suite': ['defi14', 'defi21', 'app'], 'mi': 0, 'images': ['porte-ouverte']}
@@ -540,10 +546,16 @@ CSS = """
  .dj-portes{grid-template-columns:repeat(2,minmax(0,1fr))}
  .dj-serie{padding:6px 12px 6px 8px}
 }
+/* défi en cours : la scène en haut (à gauche sur ordinateur), puis le jour ; l'arc-en-ciel ou la carte de la montée passe dessous */
+[data-scene] .dj-cols{display:flex;flex-direction:column}
+[data-scene] .dj-fig{order:2;margin-top:30px}
+@media(min-width:861px){[data-scene] .dj-cols{margin-top:20px}[data-scene] .dj-main{width:100%}}
+@media(min-width:880px){.dj-carte[data-scene] .dj-cols{display:flex;gap:0}.dj-carte[data-scene] .dj-fig{position:static}
+ .dj-carte .df-an-b{flex-direction:column;gap:14px;text-align:center}}   /* à côté de la carte de la montée, la colonne est étroite : la phrase va sous les trois images */
 @media(prefers-reduced-motion:reduce){.dj-v,.dj-pop,.dj-complet .dj-feuille,.dj-ol .auj:not(.ok),.dj-sv .auj-b,.dj-sv .halo{animation:none!important}}
 .dj-fixe .dj-v,.dj-fixe .dj-pop,.dj-fixe.dj-complet .dj-feuille,.dj-fixe .dj-ol .auj:not(.ok),.dj-fixe .dj-sv .auj-b,.dj-fixe .dj-sv .halo{animation:none!important}
 .dj-fixe .dj-sv .pas,.dj-fixe .dj-ol button{transition:none}
-""" + suivi.CSS + tete.CSS
+""" + suivi.CSS + scenes.CSS + tete.CSS
 
 
 def ld_cfg(c, cfg):
@@ -562,7 +574,7 @@ def widget(c):
 
 
 def entete(c):
-    return tete.script(CFG['cle'], 7, {})
+    return tete.script(CFG['cle'], 7, {7: scenes.de(7)})
 
 
 def donnees(c):

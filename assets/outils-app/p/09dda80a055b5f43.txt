@@ -996,7 +996,8 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .df-jk i{font-style:normal;color:var(--dim);letter-spacing:.06em}
 .df-jk i::before{content:"· "}
 .df-et{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font:600 11.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F3D9A4}
-.df-et img{flex:none;width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.df-no{display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:25px;height:25px;padding:0 0 1px;border:1px solid rgba(243,217,164,.7);border-radius:50%;
+ font:600 17px/1 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;letter-spacing:0;font-variant-numeric:lining-nums;color:#fff7e8}
 .df-jt{margin:8px 0 8px;text-align:center;font:600 clamp(25px,3vw,31px)/1.15 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;color:#fff7e8;text-wrap:balance}
 .df-jc{margin:0 auto;max-width:56ch;text-align:center;font-size:17px;line-height:1.6;color:var(--ink)}
 .df-jx{margin:16px auto 0;max-width:560px}
@@ -1075,7 +1076,6 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .df-stats span{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--muted)}
 .df-blg{margin:0 0 12px}
 .df-blg>p{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.df-blg img{flex:none;width:26px;height:26px;object-fit:contain}
 .df-blv{margin:18px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink)}
 .df-suite{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .df-suite a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;min-height:44px;padding:12px 14px;border-radius:16px;text-decoration:none;
@@ -1097,7 +1097,6 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .df-grille{--c:7;--cm:7;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:8px;list-style:none;margin:0 auto;padding:0;max-width:calc(var(--c) * 60px + (var(--c) - 1) * 8px)}
 .df-grille .df-wk{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--muted)}
 .df-grille .df-wk:first-child{margin-top:0}
-.df-wk img{flex:none;width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .df-wk b{font:600 11.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .df-wk i{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .df-wk.plein b,.df-wk.plein i{color:#fff7e8}
@@ -1228,7 +1227,8 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .sv-p summary b{display:block;font:600 20px/1.2 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;color:#fff7e8}
 .sv-p summary small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--muted)}
 .sv-p summary em{font-weight:600;color:var(--gold)}
-.sv-pi{flex:none;width:52px;height:65px;margin:-2px 2px -2px -4px;border-radius:12px;object-fit:cover;background:#2a2748;box-shadow:0 0 0 1px rgba(243,217,164,.4)}
+.sv-pi{position:relative;display:block;overflow:hidden;flex:none;width:52px;height:65px;margin:-2px 2px -2px -4px;border-radius:12px;background:#FBFAF6;box-shadow:0 0 0 1px rgba(243,217,164,.4)}
+.sv-pi img{position:absolute;max-width:none}   /* la planche des vignettes, glissée sur le bon jour (suivi.js) */
 .sv-pd{padding:0 14px 14px}
 .sv-pd .sv-t{margin:18px 0 8px}
 .sv-pr,.sv-tot{margin:0 0 10px;font-size:14.5px;line-height:1.45;color:var(--ink)}
@@ -1241,12 +1241,11 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
  .sv-pts{display:grid;grid-template-columns:repeat(7,28px);gap:5px}}
 @media(prefers-reduced-motion:reduce){.sv summary::after{transition:none}}
 
-/* 18-12 : la scène qui grandit avec le défi (arbre, jardin) */
+/* 18-12 : la plante qui grandit avec le défi (lotus, bambou, arbre, jardin), une feuille de papier posée sur la page de nuit.
+   data-scene : sur la racine de l'outil (.df ou .dj). Tant que le décor n'est pas là, on voit le papier */
 .df-scene{margin:0 auto 24px;max-width:560px;scroll-margin-top:74px}
-.df-sc-cadre{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:24px;isolation:isolate;
- background:linear-gradient(180deg,#5f8bd8,#b4b3de 42%,#f1d6bd 60%,#9cbf55 74%,#86a83c);
- box-shadow:0 0 0 1px rgba(243,217,164,.5),0 26px 60px -32px rgba(0,0,0,.95),0 0 64px -22px rgba(255,206,130,.6)}
-.df[data-scene=jardin] .df-sc-cadre{background:linear-gradient(180deg,#7ea3e2,#c3bbe6 20%,#f5dde4 33%,#ebe2f0 58%,#c3cdef)}
+.df-sc-cadre,.df-an-i i,.df-ci{background:#FBFAF6;box-shadow:0 0 0 1px rgba(243,217,164,.6),0 18px 30px -20px rgba(0,0,0,.9)}
+.df-sc-cadre{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:20px;isolation:isolate;box-shadow:0 0 0 1px rgba(243,217,164,.6),0 28px 56px -30px rgba(0,0,0,.95)}
 .df-sc-cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .df-scene figcaption{margin:14px 0 0;text-align:center}
 .df-sc-n{margin:0;min-height:1.2em;text-wrap:balance;font:600 25px/1.2 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;color:#fff7e8;font-variant-numeric:lining-nums}
@@ -1254,52 +1253,53 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .df-sc-n,.df-sc-p{transition:opacity .35s}
 .df-sc-change .df-sc-n,.df-sc-change .df-sc-p{opacity:0}
 .df-sc-rv{margin:8px 0 0}
-.df-sc-rv[disabled]{opacity:.6;cursor:default}
-@media(max-width:599px){.df-scene{margin:-10px -10px 22px;max-width:none;scroll-margin-top:68px}.df-sc-cadre{border-radius:22px}}   /* presque d'un bord à l'autre de la carte */
+@media(max-width:599px){.df-scene{margin:-10px -10px 22px;max-width:none;scroll-margin-top:68px}}   /* presque d'un bord à l'autre de la carte */
 /* sur ordinateur : à gauche, la scène reste à l'écran (image et phrase entières) pendant qu'on lit le jour à droite. Safari la
    retient au bloc parent, pas à sa case : .df-haut s'arrête donc avec la carte du jour */
 @media(min-width:861px){
- .defi-la .df[data-scene]{max-width:1000px}
- .df[data-scene] .df-haut{display:grid;grid-template-columns:min(44%,clamp(340px,calc((100vh - 200px)*.8),460px)) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:36px}
- .df[data-scene] .df-haut>*{grid-column:2;min-width:0}
- .df[data-scene] .df-haut>.df-scene{grid-column:1;grid-row:1/span 4;position:sticky;top:84px;align-self:start;width:100%;margin:0}
- .df.df-seul .df-haut>.df-scene{top:20px}}
-.df.df-seul .df-scene{scroll-margin-top:10px}
-/* l'annonce, au moment de composer : trois petites images de la scène et une phrase ; se replie en douceur pour 7 et 14 jours */
+ .defi-la .ot-card [data-scene]{max-width:1000px}
+ [data-scene] .df-haut{display:grid;grid-template-columns:min(44%,clamp(340px,calc((100vh - 200px)*.8),460px)) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:36px}
+ [data-scene] .df-haut>*{grid-column:2;min-width:0}
+ [data-scene] .df-haut>.df-scene{grid-column:1;grid-row:1/span 4;position:sticky;top:84px;align-self:start;width:100%;margin:0}
+ .df-seul .df-haut>.df-scene{top:20px}}
+.df-seul .df-scene{scroll-margin-top:10px}
+.df-haut{scroll-margin-top:84px}.df-seul .df-haut{scroll-margin-top:20px}
+/* l'annonce, au moment de composer : trois petites images de la scène et une phrase ; se replie en douceur pour une durée sans scène */
 .df-an{display:grid;grid-template-rows:0fr}
 .df-an.on{grid-template-rows:1fr}
 .df-an-c{display:grid;min-width:0;min-height:0;overflow:hidden}
-.df-an-b{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;padding:20px 6px 8px;opacity:0;visibility:hidden}
+.df-an-b{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;padding:20px 6px 8px;text-align:center;opacity:0;visibility:hidden}
 .df-an-b.on{opacity:1;visibility:visible}
 .df-an.vif{transition:grid-template-rows .45s ease}
 .df-an.vif .df-an-b{transition:opacity .16s,visibility 0s .16s}
 .df-an.vif .df-an-b.on{transition:opacity .32s .1s,visibility 0s}
 .df-an-i{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:14px;flex:none}
 .df-an-i::before{content:"";position:absolute;left:24px;right:30px;bottom:34px;height:1px;background:linear-gradient(90deg,rgba(243,217,164,.25),rgba(243,217,164,.9))}
-.df-an-i i{position:relative;display:block;overflow:hidden;width:58px;aspect-ratio:4/5;border-radius:14px;background:linear-gradient(180deg,#8fb0e6,#f1d6bd 60%,#8fae4a);box-shadow:0 0 0 1px rgba(243,217,164,.55),0 14px 24px -14px rgba(0,0,0,.9)}
+.df-an-i i{position:relative;display:block;overflow:hidden;width:58px;aspect-ratio:4/5;border-radius:10px}
 .df-an-i i:nth-child(2){width:68px}
-.df-an-i i:nth-child(3){width:80px;box-shadow:0 0 0 1px rgba(243,217,164,.8),0 14px 24px -14px rgba(0,0,0,.9),0 0 30px -6px rgba(255,206,130,.7)}
-.df-an-i img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
-.df-an-i img.vu{opacity:1}
+.df-an-i i:nth-child(3){width:80px}
+.df-an-i img,.df-ci img{position:absolute;top:0;left:0;width:300%;height:100%;max-width:none;opacity:0;transition:opacity .4s}   /* trois jours côte à côte : scenes.js glisse l'image sur le bon */
+.df-an-i img.vu,.df-ci img.vu{opacity:1}
 .df-an-b.on .df-an-i i{animation:df-an .55s cubic-bezier(.2,.8,.2,1) both}
 .df-an-b.on .df-an-i i:nth-child(2){animation-delay:.12s}.df-an-b.on .df-an-i i:nth-child(3){animation-delay:.24s}
 @keyframes df-an{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
 .df-an-p{margin:0;font:600 20px/1.3 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;color:#fff7e8}
-.df-an-p span{display:block}
+.df-an-p span{display:block;text-wrap:balance}
 @media(min-width:701px){.df-an-b{flex-direction:row;justify-content:center;gap:28px;padding-top:24px;text-align:left}.df-an-p{font-size:23px}}
-/* jour coché loin de la scène (téléphone) : la scène pousse dans un petit cadre en bas de l'écran, et on peut aller le voir */
+/* jour coché loin de la scène (téléphone) : la scène grandit dans un petit cadre en bas de l'écran, et on peut aller la voir */
 .df-sc-mini{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:190;display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:14px;box-sizing:border-box;width:min(420px,calc(100vw - 24px));
  margin:0;padding:10px 16px 10px 10px;border:1px solid rgba(243,217,164,.6);border-radius:22px;background:#1c1932;color:#fff7e8;text-align:left;cursor:pointer;
- box-shadow:0 18px 50px -14px rgba(0,0,0,.9),0 0 40px -14px rgba(255,206,130,.6);opacity:0;transform:translate(-50%,24px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+ box-shadow:0 18px 50px -14px rgba(0,0,0,.9);opacity:0;transform:translate(-50%,24px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
 .df-sc-mini.on{opacity:1;transform:translate(-50%,0)}
 .df-sc-mini:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
-.df-sc-mini .df-sc-cadre{width:84px;border-radius:14px;box-shadow:0 0 0 1px rgba(243,217,164,.45)}
+.df-sc-mini .df-sc-cadre{width:84px;border-radius:12px;box-shadow:0 0 0 1px rgba(243,217,164,.45)}
 .df-sc-mini b{display:block;font:600 20px/1.2 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-variant-numeric:lining-nums}
 .df-sc-mini small{display:block;margin:3px 0 0;font:400 14px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif;color:rgba(245,230,200,.78)}
 .df-sc-mini u{display:inline-block;margin:6px 0 0;font:600 13.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;color:#F3D9A4;text-underline-offset:3px}
-.df-fixe .df-sc-n,.df-fixe .df-sc-p,.df-fixe .df-an,.df-fixe .df-an-b,.df-fixe .df-an-i img{transition:none!important}
-.df-fixe .df-an-i i{animation:none!important}
-@media(prefers-reduced-motion:reduce){.df-sc-mini,.df .df-an,.df .df-an-b,.df .df-an-i img{transition:none!important}.df .df-an-i i{animation:none!important}}
+.df-fixe .df-sc-n,.df-fixe .df-sc-p,.df-fixe .df-an,.df-fixe .df-an-b,.df-fixe .df-an-i img,.df-fixe .df-ci img,.dj-fixe .df-sc-n,.dj-fixe .df-sc-p,.dj-fixe .df-an,.dj-fixe .df-an-b,.dj-fixe .df-an-i img{transition:none!important}
+.df-fixe .df-an-i i,.dj-fixe .df-an-i i{animation:none!important}
+.df-mini-la .ot-bulle{bottom:calc(158px + env(safe-area-inset-bottom,0px))}   /* un message passe au-dessus du petit cadre, jamais dessus */
+@media(prefers-reduced-motion:reduce){.df-sc-mini,.ot-card .df-an,.ot-card .df-an-b,.ot-card .df-an-i img,.ot-card .df-ci img{transition:none!important}.ot-card .df-an-i i{animation:none!important}}
 
 .ot-hero h1{padding-bottom:8px;margin-bottom:6px}   /* la lettre dorée n'est plus coupée en bas (y, j, p) */
 /* 18-12 : un défi en cours → l'en-tête se replie, la scène arrive tout en haut (defis_entete.py) */
@@ -1314,21 +1314,5 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .defi-la .pl-art>.pl-lead{max-width:none;margin:0 0 22px}
 /* en attendant le moteur du défi : jamais le composeur ni le programme, et la place des textes est gardée */
 .defi-la [data-v=compo]>.df-compo,.defi-la [data-v=intro] .dj-depart{display:none}
-.defi-la [data-v=compo] .df-defi>*:not(.df-haut),.defi-la [data-v=compo] .df-haut>*:not(.df-scene),.defi-la [data-v=intro] .dj-tt{visibility:hidden}
-
-.df[data-mode="21"]{--df-out:#8ec9ea}
-.df-f>.ot-k{margin:0 0 16px}
-.df-chemin{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:780px;margin:0 auto;padding:0;list-style:none}
-.df-chemin::before{content:"";position:absolute;left:17%;right:17%;top:34px;height:1px;background:linear-gradient(90deg,rgba(243,217,164,.2),rgba(var(--acc-rgb),.75),rgba(243,217,164,.2))}
-.df-chemin li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.df-ci{display:flex;align-items:center;justify-content:center;flex:none;width:68px;height:68px;border-radius:50%;color:#fff2dc;
- background:radial-gradient(circle at 50% 38%,rgba(255,226,170,.3),rgba(var(--acc-rgb),.14) 48%,rgba(16,14,34,.95) 74%);
- box-shadow:0 0 0 1px rgba(243,217,164,.6),0 0 0 4px rgba(243,217,164,.06),0 0 30px -8px rgba(var(--acc-rgb),.8)}
-.df-ci img{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
-.df-chemin b{display:block;font:600 12px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.df-chemin small{display:block;margin:4px auto 0;max-width:27ch;font-size:14px;line-height:1.45;color:var(--muted)}
-@media(max-width:560px){
- .df-chemin{grid-template-columns:1fr;gap:14px;max-width:440px}
- .df-chemin::before{left:34px;right:auto;top:34px;bottom:34px;width:1px;height:auto;background:linear-gradient(180deg,rgba(var(--acc-rgb),.75),rgba(243,217,164,.2))}
- .df-chemin li{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:14px;text-align:left}
- .df-chemin small{margin:4px 0 0;max-width:none}}
+.defi-la [data-v=compo] .df-defi>*:not(.df-haut),.defi-la [data-v=compo] .df-haut>*:not(.df-scene),.defi-la [data-v=intro] .df-haut>*:not(.df-scene){visibility:hidden}
+.defi-la [data-v=intro] .df-haut{min-height:1500px}

@@ -14,18 +14,20 @@
    carte « Défi 21 jours réussi » quand tout est fait ; liens d'outils déjà réglés (reglage).
    11-12 (soir) : dessins peints (images dans les <template> de la page, alt et titres dans sa langue) ; cases en lanternes de
    papier qui s'allument ; carte à partager peinte avec ces images.
-   Les lumières (braises, pollen, lanternes célestes) sont dans defis/lumieres.js : événement « df:allume » sur la racine.
+   Les lumières (braises, lanternes célestes) sont dans defis/lumieres.js : événement « df:allume » sur la racine.
    18-12 : suivi commun (defis/suivi.js, window.MDO_DEFIS, chargé avant ce script).
    - Chaque jour propose 2 ou 3 méditations du thème et du temps choisis (proposees, medits) ; 20 et 30 min selon le thème.
    - Une méditation terminée dans l'app coche son jour (synchro) ; un jour décoché à la main ne se recoche jamais seul.
    - Reprise : l'état gardé est relu au retour sur la page (relire) ; une ancre #thème-jours-min n'efface jamais un défi en cours.
    - Défi fini, terminé, changé ou recommencé → mdo_defis_archive et « Tes défis passés ».
-   - Pour un dessin qui suit le défi (arbre, jardin) : data-faits et data-jours sur la racine, --df-f (de 0 à 1), et l'événement
+   - Pour un dessin qui suit le défi (defis/scenes.js) : data-faits et data-jours sur la racine, --df-f (de 0 à 1), et l'événement
      « df:maj » sur la racine à chaque changement, detail = {faits, jours, jour, cle, theme, id} (jour : le jour d'aujourd'hui, qui
      peut être < 1 ou > jours ; id : celui du défi, autre défi = autre id). Sur la carte à télécharger : MDO_DEFIS.decor, voir
      defis/suivi.js. Au moment de composer : « df:choix » {jours} dès que le composeur s'ouvre, puis à chaque choix.
-   18-12 (soir) : la scène qui grandit, une étape par jour fait : l'arbre de 21 jours, le jardin de 30 jours (defis/scenes.js,
-   window.MDO_SCENES, chargé avant ce script). Elle remplace la médaille à quatre stades du défi 21 jours ; la médaille montre le dessin du thème, comme pour les autres durées. */
+   18-12 (soir) : la plante qui pousse un peu plus à chaque jour fait : le lotus de 7 jours, le bambou de 14 jours, l'arbre de
+   21 jours, le jardin de 30 jours (defis/scenes.js, window.MDO_SCENES, chargé avant ce script). La médaille montre le dessin du
+   thème, pour toutes les durées. Les trois étapes (découvrir, approfondir, ancrer) se montrent par leur chiffre (etapeH). Sur la
+   carte à télécharger, la plante du jour est entière, encadrée, entre le titre et la grille. */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S) return;
@@ -80,8 +82,9 @@
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   }
-  function ico(p) { var t = $('template[data-p="' + p + '"]'); return t ? t.innerHTML : ''; }
-  function etapeK(p) { return ET[p] ? M.t('etape_k', { n: p + 1, nom: ET[p] }) : ''; }
+  function etapeH(p) {   // on voit « 1 Découvrir », un lecteur d'écran dit « Étape 1 · Découvrir »
+    return ET[p] ? '<i class="df-no" aria-hidden="true">' + (p + 1) + '</i><span><span class="ot-sr">' + E(M.t('etape_k', { n: p + 1, nom: '' })) + '</span>' + E(ET[p]) + '</span>' : '';
+  }
 
   // ───────────── le défi : même choix, même défi ─────────────
   function fabrique(th, n, m) {
@@ -186,7 +189,7 @@
   }
   function versHaut() {
     var r = root.getBoundingClientRect();
-    if (r.top < 0 || r.top > window.innerHeight * 0.45) window.scrollTo({ top: Math.max(0, window.pageYOffset + r.top - 76), behavior: M.reduit ? 'auto' : 'smooth' });
+    if (r.top < 60 || r.top > window.innerHeight * 0.45) window.scrollTo({ top: Math.max(0, window.pageYOffset + r.top - 76), behavior: M.reduit ? 'auto' : 'smooth' });
   }
   function majMinutes() {   // 18-12 : 20 et 30 min seulement si le thème a assez de séances de cette longueur
     var ok = (D.minutesTheme || {})[val('df-th')] || D.minutes || [], v = +val('df-m');
@@ -256,7 +259,7 @@
       if (wk && (x.j - 1) % 7 === 0) {   // en-tête de semaine : étape et jours faits
         var w = (x.j - 1) / 7, f = 0, p = Math.min(2, w);
         for (var i = x.j; i < x.j + 7; i++) if (fait(i)) f++;
-        h += '<li class="df-wk' + (f === 7 ? ' plein' : '') + '">' + ico(p) + '<b>' + E(M.t('semaine', { n: w + 1 })) + '</b>'
+        h += '<li class="df-wk' + (f === 7 ? ' plein' : '') + '"><b>' + E(M.t('semaine', { n: w + 1 })) + '</b>'
           + (ET[p] ? '<span>· ' + E(ET[p]) + '</span>' : '') + '<i>' + f + '/7</i></li>';
       }
       var cls = (fait(x.j) ? 'ok' : x.j === auj ? 'auj' : x.j < auj ? 'passe' : 'futur')
@@ -336,7 +339,7 @@
         + '<p class="df-blt">' + E(M.t('final_toutes')) + '</p>'
         + [0, 1, 2].map(function (p) {
           var l = tous.filter(function (c) { return c.ph === p; });
-          return l.length ? '<div class="df-blg"><p>' + ico(p) + E(etapeK(p)) + '</p>' + chips(l) + '</div>' : '';
+          return l.length ? '<div class="df-blg"><p>' + etapeH(p) + '</p>' + chips(l) + '</div>' : '';
         }).join('')
         + (NN.length ? '<div class="df-bln"><p class="df-blt">' + E(M.t('final_notes_t')) + '</p><ul>'
           + (NN.length > 1 ? [NN[0], NN[NN.length - 1]] : NN).map(noteLi).join('') + '</ul></div>' : '')
@@ -365,7 +368,7 @@
     sel = Math.max(1, Math.min(etat.n, j));
     var x = plan[sel - 1], auj = jourAuj(), ok = fait(sel), app = x.k === 'app', k = kLib(x);
     $('.df-jk').innerHTML = E(M.t('jour_k', { n: sel, t: etat.n })) + ' <i>' + E(app ? k : M.t('min_jour', { m: x.min }) + ' · ' + k) + '</i>';
-    var et = $('.df-et'); et.hidden = !ET.length; et.innerHTML = ico(x.ph) + '<span>' + E(etapeK(x.ph)) + '</span>';
+    var et = $('.df-et'); et.hidden = !ET.length; et.innerHTML = etapeH(x.ph);
     $('.df-jt').textContent = app ? M.t('app_t') : x.c[0];
     $('.df-jc').textContent = app ? M.t('app_c') : x.c[1];
     var jx = $('.df-jx'); jx.innerHTML = '';
@@ -403,7 +406,7 @@
     if (sel === etat.n && j === sel && ET.length) t += ' ' + tt('dire_final');   // dernier jour : le bilan final s'ouvre sous la carte
     else if (j === sel && bs.indexOf(sel) >= 0 && ET.length) t += ' ' + tt('dire_bilan');
     else if (tout) t += ' ' + M.t('fini', { n: etat.n });   // dernier jour manqué rattrapé
-    if (sc) t += ' ' + sc;   // l'arbre ou le jardin a grandi : la phrase de sa nouvelle étape
+    if (sc) t += ' ' + sc;   // la plante a poussé : la phrase de son nouveau jour
     dire(t);
     pop($('.df-serie'));
     if (!M.reduit) l.forEach(function (k) { var c = $('.df-grille button[data-j="' + k + '"]'); if (c) c.classList.add('df-allume'); });
@@ -455,22 +458,22 @@
     });
   }
   function src(sel) { var t = $(sel), im = t && t.content.querySelector('img'); return im ? im.getAttribute('data-c') || im.getAttribute('src') : ''; }
-  function carte() {   // carte à partager : 1080 × 1350, sans marque ni adresse, contenu centré verticalement
+  function carte() {   // carte à partager : 1080 de large, 1350 de haut sans dessin, jusqu'à 1920 avec ; sans marque ni adresse
     var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var x = cv.getContext('2d'); if (!x || !cv.toBlob) return;
     var IM = '/assets/outils/defis/', wk = semaines();
     var U = { on: IM + 'lanterne-papier-allumee-128.webp', off: IM + 'lanterne-papier-eteinte-128.webp', etoile: IM + 'etoile-de-cristal-32.webp',
-      flamme: src('template[data-g="record"]'), p0: wk ? src('template[data-p="0"]') : '', p1: wk ? src('template[data-p="1"]') : '', p2: wk ? src('template[data-p="2"]') : '' };
+      flamme: src('template[data-g="record"]') };
     var liste = Object.keys(U).map(function (k) { return U[k]; }).filter(Boolean);
     M.mesure('carte', { jours: etat.n, theme: etat.th, minutes: etat.m });
     decor(function (deco) { images(liste, function (I) { peins(x, cv, W, H, wk, function (k) { return I[U[k]] || null; }, deco); }); });
   }
-  function decor(fin) {   // 18-12 : arbre ou jardin dessiné par un autre script (MDO_DEFIS.decor), facultatif
+  function decor(fin) {   // 18-12 : le dessin du défi, entier et encadré (MDO_DEFIS.decor, posé par defis/scenes.js), facultatif
     var vu = false;
     function go(im) { if (!vu) { vu = true; fin(im && im.width && im.height ? im : null); } }
     if (!S.decor) { go(null); return; }
     setTimeout(go, 5000);
-    try { S.decor({ cle: KEY, faits: etat.faits.length, jours: etat.n, theme: etat.th, largeur: 1080, hauteur: 600 }, go); } catch (e) { go(null); }
+    try { S.decor({ cle: KEY, faits: etat.faits.length, jours: etat.n, theme: etat.th, largeur: 1080, hauteur: 1350 }, go); } catch (e) { go(null); }
   }
   function peins(x, cv, W, H, wk, img, deco) {
     var serif = '"Cormorant Garamond", Georgia, serif', sans = '"Avenir Next", "Segoe UI", system-ui, sans-serif';
@@ -483,17 +486,21 @@
       l.forEach(function (t) { var cw = x.measureText(t).width + 56; if (cur.length && w + 14 + cw > 920) { L.push(cur); cur = []; w = 0; } w += (cur.length ? 14 : 0) + cw; cur.push(t); });
       if (cur.length) L.push(cur); return L;
     }
-    // 18-12 : la place se partage entre le dessin (arbre ou jardin, d'un bord à l'autre ; il prend la place des compétences), la
-    // grille et les méditations faites ; quand tout ne tient pas, la carte grandit, jusqu'au format d'une story (1080 × 1920)
-    var aMed = S.seances(etat).length > 0, hG = rows * (c + gap) - gap, hT = deco ? 366 : 470, hZ = deco ? 564 : 0, hB = deco || aMed ? 160 : 260;
-    var nL = deco ? 0 : aMed ? (rows > 2 ? 1 : 2) : 3, nv = nL ? Math.min(6, acq.length) : 0, L = [], med = null;
+    // 18-12 : la place se partage entre le dessin (entier, encadré ; il prend la place des compétences), la grille et les
+    // méditations faites. Le dessin est le plus grand possible sans que la carte dépasse le format d'une story (1080 × 1920)
+    var aMed = S.seances(etat).length > 0, hG = rows * (c + gap) - gap, hT = deco ? 366 : 470, hZ = 0, hB = deco || aMed ? 160 : 260;
+    var lg = 0, hd = 0, nL = deco ? 0 : aMed ? (rows > 2 ? 1 : 2) : 3, nv = nL ? Math.min(6, acq.length) : 0, L = [], med = null;
     if (!nL) acq = [];
     while (acq.length) {
       var plus = acq.length - nv; L = range(plus ? acq.slice(0, nv).concat(M.t('carte_plus', { n: plus })) : acq.slice(0, nv));
       if (L.length <= nL || nv <= 1) break; nv--;
     }
     var hA = acq.length ? 110 + 70 * L.length : 0, libre = H - 60 - hT - hZ - hG - hB;
-    if (aMed) {   // d'abord toutes les méditations ; les compétences seulement s'il reste de la place
+    if (deco) [760, 720, 680, 640, 600, 560, 520, 480, 440, 400].some(function (w) {   // jusqu'à ce que toutes les méditations tiennent
+      lg = w; hd = Math.round(w * deco.height / deco.width); hZ = hd + 48; libre = H - 60 - hT - hZ - hG - hB;
+      if (aMed) med = S.carteMeds(x, etat, libre + 530, w > 600 ? 0 : 1);
+      return !aMed || med && !med.reste;
+    }); else if (aMed) {   // d'abord toutes les méditations ; les compétences seulement s'il reste de la place
       med = S.carteMeds(x, etat, libre - hA - 40, 0);
       if (!med) { acq = []; hA = 0; med = S.carteMeds(x, etat, libre - 40, 570); }
     }
@@ -522,7 +529,10 @@
     x.fillStyle = '#fff7e8'; x.font = '600 ' + (deco ? 122 : 150) + 'px ' + serif; x.fillText(M.t('carte_nom', { n: etat.n }), W / 2, T + (deco ? 170 : 210)); x.restore();
     x.fillStyle = 'rgb(' + clair.join(',') + ')'; x.font = 'italic 500 ' + (deco ? 76 : 92) + 'px ' + serif; x.fillText(nom(etat.th), W / 2, T + (deco ? 258 : 320));
     x.fillStyle = 'rgba(255,247,232,.78)'; x.font = '500 ' + (deco ? 33 : 36) + 'px ' + sans; x.fillText(M.t('carte_m', { m: etat.m }) + ' · ' + M.t('carte_faits', { f: etat.faits.length, n: etat.n }), W / 2, T + (deco ? 318 : 395));
-    if (deco) { var dh = W * deco.height / deco.width; x.drawImage(deco, 0, gy - 4 - dh, W, dh); }   // l'arbre ou le jardin, bord à bord, au-dessus de la grille
+    if (deco) {   // le dessin du défi, comme une feuille posée sur la nuit
+      x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 54; x.shadowOffsetY = 22; x.imageSmoothingQuality = 'high';
+      x.drawImage(deco, (W - lg) / 2, T + hT, lg, hd); x.restore();
+    }
     // la grille : lanternes en papier, allumées les jours faits
     var on = img('on'), off = img('off');
     for (var j = 1; j <= etat.n; j++) {
@@ -534,10 +544,8 @@
       if (j === auj && !ok) { x.lineWidth = 4; x.strokeStyle = '#F3D9A4'; x.shadowColor = 'rgba(243,217,164,.8)'; x.shadowBlur = 14; arrondi(x, cx - c / 2 + 1, cy - c / 2 + 1, c - 2, c - 2, 15); x.stroke(); x.shadowBlur = 0; }
       x.fillStyle = ok ? '#4a2810' : 'rgba(255,247,232,.72)'; x.font = '600 ' + (deco ? 25 : 28) + 'px ' + serif; x.fillText(String(j), cx, cy + (deco ? 9 : 10));
     }
-    if (wk) for (var w = 0; w < rows; w++) {   // les trois étapes, à gauche de chaque semaine : la plante à chaque étape
-      var ry = gy + w * (c + gap) + c / 2, rx = (W - gw) / 2 - 92, pi = img('p' + Math.min(2, w));
-      if (pi && !deco) x.drawImage(pi, rx - 25, ry - 45, 50, 50);
-      x.fillStyle = 'rgba(255,247,232,.78)'; x.font = '600 21px ' + sans; x.fillText(ET[Math.min(2, w)] || '', rx, ry + (deco ? 8 : 28));
+    if (wk) for (var w = 0; w < rows; w++) {   // les trois étapes, à gauche de chaque semaine
+      x.fillStyle = 'rgba(255,247,232,.78)'; x.font = '600 21px ' + sans; x.fillText(ET[Math.min(2, w)] || '', (W - gw) / 2 - 92, gy + w * (c + gap) + c / 2 + 8);
     }
     if (med) S.peinsMeds(x, med, W / 2, my + 36);   // 18-12 : méditations faites pendant le défi
     if (acq.length) {   // ce que j'ai entraîné

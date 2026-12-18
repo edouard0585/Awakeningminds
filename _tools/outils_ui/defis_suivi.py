@@ -3,12 +3,14 @@
 (defi7.py, defi14.py). Ce n'est pas un outil : seulement les blocs, les textes et le style qu'elles partagent.
 - méditations faites pendant le défi (l'app les donne) : liste du jour et résumé repliable ;
 - jour coché tout seul après une méditation, avec une petite mention ;
-- « Tes défis passés », repliable : dates, jours faits, méditations, notes, et l'arbre d'un défi de
-  21 jours ou le jardin d'un défi de 30 jours (defis_scenes.py) ;
+- « Tes défis passés », repliable : dates, jours faits, méditations, notes, et la plante du défi au
+  jour atteint (lotus, bambou, arbre ou jardin : defis_scenes.py) ;
 - note du jour : 2 000 signes, le champ grandit avec le texte.
 Tout bloc vide reste caché. Script : assets/outils/defis/suivi.js (MDO_DEFIS), avant celui du défi."""
 import json
 import os
+
+import defis_scenes
 
 TXT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'outils')
 NOTE = 2000   # signes d'une note (même valeur dans suivi.js)
@@ -96,12 +98,14 @@ def passes(c):
 
 
 def config(c):
-    """(réglages MDO.D.defisPasses, libellés MDO.t) : noms des défis et des thèmes, repris des textes des quatre pages."""
+    """(réglages MDO.D.defisPasses, libellés MDO.t) : noms des défis et des thèmes, repris des textes des quatre pages, et les
+    vignettes de chaque plante."""
     def o(k):
         with open(os.path.join(TXT, f'{k}_{c.lang}.json'), encoding='utf-8') as f: return json.load(f).get('outil', {})
     d30 = o('defis')
     noms = {'defis': d30['titre_defi'], 'defi21': o('defi21')['titre_defi'], 'defi7': o('defi7')['aria'], 'defi14': o('defi14')['aria']}
     D = c.ty({'noms': noms, 'themes': {k: x['nom'] for k, x in d30['banque']['themes'].items()}})
+    D['vignettes'] = defis_scenes.vignettes()
     return D, {'sv_' + k: c.ty(v) for k, v in TEXTES.get(c.lang, TEXTES['en']).items()}
 
 
@@ -134,7 +138,8 @@ CSS = """
 .sv-p summary b{display:block;font:600 20px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
 .sv-p summary small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--muted)}
 .sv-p summary em{font-weight:600;color:var(--gold)}
-.sv-pi{flex:none;width:52px;height:65px;margin:-2px 2px -2px -4px;border-radius:12px;object-fit:cover;background:#2a2748;box-shadow:0 0 0 1px rgba(243,217,164,.4)}
+.sv-pi{position:relative;display:block;overflow:hidden;flex:none;width:52px;height:65px;margin:-2px 2px -2px -4px;border-radius:12px;background:#FBFAF6;box-shadow:0 0 0 1px rgba(243,217,164,.4)}
+.sv-pi img{position:absolute;max-width:none}   /* la planche des vignettes, glissée sur le bon jour (suivi.js) */
 .sv-pd{padding:0 14px 14px}
 .sv-pd .sv-t{margin:18px 0 8px}
 .sv-pr,.sv-tot{margin:0 0 10px;font-size:14.5px;line-height:1.45;color:var(--ink)}

@@ -1,7 +1,7 @@
 /* MeditaDream · lumières des défis 30 et 21 jours et du programme de 7 jours (11-12-2026).
    Défis (defis.js lance « df:allume » sur .df) : un jour fait laisse monter quelques braises de sa lanterne ; le dernier jour
-   fait, des lanternes célestes montent doucement. Quand la scène grandit (scenes.js lance « df:pousse »), un peu de pollen doré
-   s'élève dans l'image, et des lanternes le dernier jour.
+   fait, des lanternes célestes montent doucement. La plante du défi (scenes.js) n'a pas de lumières : elle pousse, et cela
+   suffit.
    Programme (programme.js reste tel quel : on regarde ses boutons « fait ») : la lune du jour s'illumine, quelques braises
    montent ; la semaine accomplie fait monter des lanternes (autour de la pleine lune, ou de la carte du jour si elle est hors vue).
    Canvas éphémère posé sur l'élément (requestAnimationFrame) : le temps s'arrête quand l'onglet est caché, et rien ne bouge si
@@ -68,20 +68,6 @@
       x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, r, 0, 7); x.fill();
     });
   }
-  // pollen doré qui s'élève dans la scène, en dérivant
-  function pollen(dans, hote) {
-    scene(dans, hote, [0, 0, 0, 0], function (W, H) {
-      var out = [];
-      for (var i = 0; i < 26; i++) out.push({ x: hasard(0.14, 0.86) * W, y: hasard(0.35, 0.92) * H,
-        vx: hasard(-7, 7), vy: -hasard(16, 44), ox: hasard(8, 18), fq: hasard(1.2, 2.4), ph: hasard(0, 6), r: hasard(0.8, 1.9), vie: hasard(1.9, 3.2), d: hasard(0, 1.2) });
-      return out;
-    }, function (x, p, k) {
-      var a = fondu(k, 0.2, 0.5) * 0.9, r = p.r * 3.4;
-      var g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-      g.addColorStop(0, 'rgba(255,246,200,' + a + ')'); g.addColorStop(0.35, 'rgba(236,214,120,' + a * 0.5 + ')'); g.addColorStop(1, 'rgba(220,200,100,0)');
-      x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, r, 0, 7); x.fill();
-    });
-  }
   // lanternes célestes : papier chaud éclairé du dedans, halo, léger balancement ; elles montent puis s'effacent
   function celestes(dans, hote, n) {
     scene(dans, hote, [170, 30, 30, 30], function (W, H, m) {
@@ -127,11 +113,6 @@
       if (visible(fin)) celestes(df, fin, 9);
       if (visible(m)) setTimeout(function () { celestes(df, m, 4); }, 700);
     }
-  });
-  if (df) df.addEventListener('df:pousse', function (ev) {
-    var d = ev.detail || {}; if (!visible(d.hote)) return;
-    pollen(d.hote, d.hote);
-    if (d.fini) { sprite(); setTimeout(function () { celestes(d.hote, d.hote, 6); }, 900); }
   });
 
   // ───────────── programme de 7 jours ─────────────

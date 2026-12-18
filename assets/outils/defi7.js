@@ -13,7 +13,11 @@
    minuteur intégré (case « Écran sombre pendant le minuteur », éteinte par défaut : window.MDO_SOMBRE, ecran-sombre.js).
    18-12 : suivi commun (defis/suivi.js, window.MDO_DEFIS) : une méditation terminée dans l'app coche son jour et rejoint
    l'historique ; un jour décoché à la main ne se recoche jamais seul ; défi fini ou recommencé → « Tes défis passés » ;
-   au retour sur la page, l'état gardé est relu (relire). */
+   au retour sur la page, l'état gardé est relu (relire).
+   18-12 (soir) : la plante qui pousse, en haut d'un défi en cours (defis/scenes.js, chargé avant ce script) : le lotus de 7 jours,
+   le bambou de 14 jours. Elle suit « df:maj » {faits, jours, jour, cle, id}, lancé sur la racine à chaque changement (jours : 0
+   quand aucun défi n'est affiché), et « df:choix » {jours} à l'accueil, pour l'annonce. L'arc-en-ciel et la carte de la montée
+   passent alors sous le jour. La carte à télécharger montre la plante du jour, encadrée (MDO_DEFIS.decor) ; sans elle, l'ancienne carte. */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S) return;
@@ -90,12 +94,13 @@
     if (!d) { $('.dj-k').textContent = INTRO.k; $('.dj-titre').textContent = INTRO.h; $('.dj-sous').textContent = INTRO.p; }
     if (!M.reduit) { var m = d ? $('.dj-encours') : $('.dj-depart'); m.classList.remove('dj-v'); void m.offsetWidth; m.classList.add('dj-v'); }
   }
+  function signale(nom, d) { try { root.dispatchEvent(new CustomEvent(nom, { detail: d })); } catch (e) {} }
   function entete() {
     var a = jourAuj(), f = etat.faits.length, s = serie();
     $('.dj-k').textContent = INTRO.k;
     $('.dj-titre').textContent = M.t('titre');
-    $('.dj-sous').textContent = a < 1 ? M.t('sous_avant', { d: dateJ(1, true) }) : fini() ? M.t('sous_fini', { f: f, n: N })
-      : M.t('sous_encours', { d: dateJ(1), j: a, n: N });
+    $('.dj-sous').textContent = (a < 1 ? M.t('sous_avant', { d: dateJ(1, true) }) : fini() ? M.t('sous_fini', { f: f, n: N })
+      : M.t('sous_encours', { d: dateJ(1), j: a, n: N })).replace(/ · .+$/, function (s) { return '\u00a0· ' + s.slice(3).replace(/ /g, '\u00a0'); });   // « jour 6 sur 14 » reste entier
     var se = $('.dj-serie'); se.classList.toggle('zero', !s);
     $('.dj-sn').textContent = s; $('.dj-sl').textContent = s ? M.t(s > 1 ? 'serie_n' : 'serie_1') : M.t('serie_0');
     $('.dj-prog .ot-barre i').style.width = Math.round(f / N * 100) + '%';
@@ -103,6 +108,7 @@
     var gr = $('.dj-grace'); if (gr) { gr.hidden = !(a >= 1 && a <= N && grace()); gr.textContent = gr.hidden ? '' : tt('grace_ok').replace(/:\s+/, ':\n'); }
     root.classList.toggle('dj-complet', f >= N);
     S.histoire(etat);
+    signale('df:maj', { faits: f, jours: N, jour: a, cle: KEY, id: etat.id });
   }
   function etatJ(j) { return fait(j) ? 'ok' : j === jourAuj() ? 'auj' : j < jourAuj() ? 'passe' : 'futur'; }
   function bandeau() {
@@ -161,7 +167,7 @@
     var tout = etat.faits.length >= N;
     fete(l[l.length - 1]);
     l.forEach(function (j, i) { pop($('.dj-ol button[data-j="' + j + '"]')); M.mesure(tout && i === l.length - 1 ? 'fin' : 'jour', { jour: j, jours: N }); });
-    dire(t);
+    dire(window.MDO_SCENES ? t + ' ' + window.MDO_SCENES.phrase(etat.faits.length, N) : t);   // avec la phrase du nouveau jour de la plante
     if (tout && tt('fete_fin')) M.bulle(M.t('fete_fin'));
   }
   function seances7() {   // 18-12 : « Écoutée le… » ; une séance plus longue encore verrouillée dans l'app ne se montre pas
@@ -454,15 +460,78 @@
     var x = cvx.getContext('2d'), ico = D.img && D.img.ico || '/assets/outils/defi7/icones/';
     var U = MODE === 'arc' ? [(A.papier || [])[1], (A.img || [])[1]] : [(C.img || [])[1], ico + 'marcheur-pieds-nus-160.webp', ico + 'drapeaux-de-priere-160.webp'];
     var polices = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('600 80px "Cormorant Garamond"'), document.fonts.load('600 30px "Avenir Next"')]).catch(function () {}) : Promise.resolve();
-    polices.then(function () { images(U.filter(Boolean), function (I) { peinsCarte(x, cvx, W, H, I, U); }); });
+    polices.then(function () { decor(function (deco) {
+      if (deco) images([papier()], function (I) { peinsScene(x, cvx, W, I[papier()], deco); });
+      else images(U.filter(Boolean), function (I) { peinsCarte(x, cvx, W, H, I, U); });
+    }); });
     M.mesure('carte', { jours: N });
+  }
+  function papier() { return D.img && D.img.papier || '/assets/outils/defi7/papier-carte.webp'; }
+  function decor(fin) {   // le dessin du défi, entier et encadré, ou null
+    var vu = false;
+    function go(im) { if (!vu) { vu = true; fin(im && im.width && im.height ? im : null); } }
+    if (!S.decor) { go(null); return; }
+    setTimeout(go, 5000);
+    try { S.decor({ cle: KEY, faits: etat.faits.length, jours: N, theme: '', largeur: 1080, hauteur: 1350 }, go); } catch (e) { go(null); }
+  }
+  function nuit(x, W, H) {   // le fond de la carte
+    var g = x.createLinearGradient(0, 0, 0, H), h = x.createRadialGradient(W / 2, 0, 40, W / 2, 0, 900);
+    g.addColorStop(0, '#1b1934'); g.addColorStop(1, '#0c0b18'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    h.addColorStop(0, 'rgba(243,217,164,.2)'); h.addColorStop(1, 'rgba(243,217,164,0)'); x.fillStyle = h; x.fillRect(0, 0, W, H);
+  }
+  function surtitre(x, W, y) {   // « Mon défi 7 jours », en lettres espacées
+    x.fillStyle = '#E9CF98'; x.font = '600 26px "Avenir Next", "Segoe UI", system-ui, sans-serif'; x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+    var kt = M.t(etat.faits.length >= N ? 'carte_k_ok' : 'carte_k').toUpperCase(), esp = 7, kw = 0;
+    for (var i = 0; i < kt.length; i++) kw += x.measureText(kt[i]).width + esp;
+    var kx = W / 2 - (kw - esp) / 2;
+    for (var z = 0; z < kt.length; z++) { x.fillText(kt[z], kx, y); kx += x.measureText(kt[z]).width + esp; }
+    x.textAlign = 'center';
+  }
+  function fin2(cvx) {
+    cvx.toBlob(function (b) { if (b) { telecharge(b, slug(M.t('ics_nom')) + '.jpg'); M.bulle(M.t('carte_ok')); } }, 'image/jpeg', 0.92);
+  }
+  function pastille(x, j, cx, cy, r, pap) {   // un jour fait : une touche d'aquarelle sur du papier ; sinon un cercle, doré aujourd'hui
+    var ok = fait(j);
+    x.save(); x.beginPath(); x.arc(cx, cy, ok ? r : r - 1.5, 0, 7);
+    if (ok) {
+      x.fillStyle = COUL[j - 1] || '#DE9A55'; x.fill(); x.clip();
+      if (pap) { x.globalCompositeOperation = 'multiply'; x.drawImage(pap, cx - r, cy - r, r * 2, r * 2); }
+    } else { x.lineWidth = 3; x.strokeStyle = j === jourAuj() ? '#F3D9A4' : 'rgba(255,247,232,.3)'; x.stroke(); }
+    x.restore();
+    x.fillStyle = ok ? ((D.arc || {}).texte || [])[j - 1] || '#2a1d10' : 'rgba(255,247,232,.6)'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '600 ' + Math.round(r * 0.96) + 'px "Cormorant Garamond", Georgia, serif'; x.fillText(String(j), cx, cy + r * 0.04); x.textBaseline = 'alphabetic';
+  }
+  // 18-12 : le dessin entier, encadré, et les jours dessous. Il est le plus grand possible sans que la carte, avec toutes les
+  // méditations faites, dépasse le format d'une story (1080 × 1920)
+  function peinsScene(x, cvx, W, pap, deco) {
+    var sans = '"Avenir Next", "Segoe UI", system-ui, sans-serif', r = N > 7 ? 35 : 46, pas = r * 2 + (N > 7 ? 24 : 28), hG = Math.ceil(N / 7) * pas;
+    var aMed = S.seances(etat).length > 0, med = null, lg = 0, hd = 0, reste = 0;
+    [760, 720, 680, 640, 600, 560, 520, 480, 440, 400].some(function (w) {
+      lg = w; hd = Math.round(w * deco.height / deco.width); reste = 1920 - (30 + 214 + hd + 46 + hG + 132 + 130);
+      if (aMed) med = S.carteMeds(x, etat, reste - 40, w > 600 ? 0 : 1);
+      return !aMed || med && !med.reste;
+    });
+    var H = 1920 - reste + (med ? Math.ceil(med.h) + 40 : 0), y = 30; cvx.height = H;
+    nuit(x, W, H);
+    surtitre(x, W, y + 44);
+    x.save(); x.shadowColor = 'rgba(255,200,130,.4)'; x.shadowBlur = 36; x.fillStyle = '#fff7e8'; x.font = '600 104px "Cormorant Garamond", Georgia, serif';
+    x.fillText(M.t('carte_l1', { f: etat.faits.length, n: N }), W / 2, y + 150); x.restore();
+    x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 54; x.shadowOffsetY = 22; x.imageSmoothingQuality = 'high';
+    x.drawImage(deco, (W - lg) / 2, y + 214, lg, hd); x.restore();
+    y += 214 + hd + 46;
+    for (var j = 1; j <= N; j++) pastille(x, j, W / 2 + ((j - 1) % 7 - 3) * pas, y + r + Math.floor((j - 1) / 7) * pas, r, pap);
+    y += hG;
+    x.fillStyle = '#d9ccb3'; x.font = '500 33px ' + sans; x.fillText(M.t('carte_l2', { m: minutes(), s: record() }), W / 2, y + 48);
+    x.fillStyle = 'rgba(255,247,232,.5)'; x.font = '500 29px ' + sans; x.fillText(dateJ(1) + ' – ' + dateJ(N), W / 2, y + 102);
+    if (med) S.peinsMeds(x, med, W / 2, y + 138);
+    x.fillStyle = 'rgba(233,207,152,.75)'; x.font = '600 30px "Cormorant Garamond", Georgia, serif'; x.fillText('meditadream.com', W / 2, H - 56);
+    fin2(cvx);
   }
   function peinsCarte(x, cvx, W, H, I, U) {
     // 18-12 : avec des méditations, tout remonte un peu ; la carte grandit s'il le faut, jusqu'au format d'une story (1080 × 1920)
     var libre = H - 110 - 238 - (MODE === 'arc' ? 66 + Math.round(960 * A.h / A.w) + 80 : 60 + 670 + 78), med = S.carteMeds(x, etat, libre, 570);
     if (med && med.h > libre) { H += Math.ceil(med.h - libre); cvx.height = H; }
-    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1b1934'); g.addColorStop(1, '#0c0b18'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    var h = x.createRadialGradient(W / 2, 0, 40, W / 2, 0, 900); h.addColorStop(0, 'rgba(243,217,164,.2)'); h.addColorStop(1, 'rgba(243,217,164,0)'); x.fillStyle = h; x.fillRect(0, 0, W, H);
+    nuit(x, W, H);
     var fin = etat.faits.length >= N, bas;
     x.save(); x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 50; x.shadowOffsetY = 24;
     if (MODE === 'arc') {
@@ -499,13 +568,8 @@
       x.restore();
       bas = qy + ch2 + 78;
     }
-    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    x.fillStyle = '#E9CF98'; x.font = '600 26px "Avenir Next", "Segoe UI", system-ui, sans-serif';
-    var kt = M.t(fin ? 'carte_k_ok' : 'carte_k').toUpperCase(), esp = 7, kw = 0;
-    for (var i = 0; i < kt.length; i++) kw += x.measureText(kt[i]).width + esp;
-    var kx = W / 2 - kw / 2; x.textAlign = 'left';
-    for (var z = 0; z < kt.length; z++) { x.fillText(kt[z], kx, bas); kx += x.measureText(kt[z]).width + esp; }
-    x.textAlign = 'center'; x.fillStyle = '#fff7e8'; x.font = '600 84px "Cormorant Garamond", Georgia, serif';
+    surtitre(x, W, bas);
+    x.fillStyle = '#fff7e8'; x.font = '600 84px "Cormorant Garamond", Georgia, serif';
     x.fillText(M.t('carte_l1', { f: etat.faits.length, n: N }), W / 2, bas + 96);
     x.fillStyle = '#d9ccb3'; x.font = '500 32px "Avenir Next", "Segoe UI", system-ui, sans-serif';
     var l2 = M.t('carte_l2', { m: minutes(), s: record() });
@@ -516,7 +580,7 @@
     if (med) S.peinsMeds(x, med, W / 2, bas + 238);
     x.fillStyle = 'rgba(233,207,152,.75)'; x.font = '600 30px "Cormorant Garamond", Georgia, serif';
     x.fillText('meditadream.com', W / 2, H - 56);
-    cvx.toBlob(function (b) { if (b) { telecharge(b, slug(M.t('ics_nom')) + '.jpg'); M.bulle(M.t('carte_ok')); } }, 'image/jpeg', 0.92);
+    fin2(cvx);
   }
   function ics() {
     var hm = ($('.dj-heure').value || '08:00').split(':'), hh = Math.min(23, +hm[0] || 0), mi = Math.min(59, +hm[1] || 0);
@@ -566,6 +630,7 @@
     if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
     if (MODE === 'arc') { if (sv) sv.innerHTML = ''; } else introCarte();
     vue('intro'); S.passes('');
+    signale('df:maj', { faits: 0, jours: 0, jour: 0, cle: KEY, id: '' }); signale('df:choix', { jours: N });
   }
   function afficheDefi(j, focus) {
     vue('defi'); S.passes(etat.id);
@@ -583,7 +648,8 @@
     M.mesure('debut', { jours: N });
     afficheDefi(1, true);
     dire(M.t('dire_cree', { d: dateJ(1, true) }));
-    var t = $('.dj-tete'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'start' });
+    var t = $('.df-scene'); t = t && !t.hidden ? t.parentNode : $('.dj-tete');   // pas la scène elle-même : sur ordinateur elle suit l'écran, la page resterait en bas
+    if (t && t.scrollIntoView) t.scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'start' });
     synchro();   // une méditation déjà faite aujourd'hui compte
   });
   root.addEventListener('click', function (ev) {
