@@ -167,6 +167,7 @@ PLAN = {'minuteur': ('minuteur-en-ligne', 'meditation-timer-online', 'temporizad
         'stress': ('test-de-stress', 'stress-level-test', 'test-de-estres'),
         'calcsommeil': ('calculateur-de-sommeil', 'sleep-calculator', 'calculadora-de-sueno'),
         'defis': ('defi-30-jours', '30-day-challenge', 'reto-30-dias'),
+        'defi21': ('defi-21-jours', '21-day-challenge', 'reto-21-dias'),
         'humeur': ('meteo-des-emotions', 'mood-check-in', 'como-me-siento-hoy'),
         'jacobson': ('relaxation-musculaire-progressive', 'progressive-muscle-relaxation', 'relajacion-muscular-progresiva'),
         'respiration': None,
@@ -596,7 +597,7 @@ def widget(c):
             f'<a href="{E(lien(c, "defis") or "")}">{E(o["fini_a"])}</a></p></div>'
             f'<section class="pg-apres" data-pg-apres aria-labelledby="pg-apres-t"><p class="ot-k" id="pg-apres-t">{E(o["apres_t"])}</p>'
             f'<ul class="pg-apres-l"><li data-pg-suite><a href="#"><span class="pg-ai">{lune(0.42)}</span><span><b>{E(o["suite_t"])}</b><em></em></span></a></li>'
-            f'<li data-pg-defi><a href="{E(lien(c, "defis") or "")}"><span class="pg-ai">{c.icone("defis", "", 38, c.lang)}</span><span><b></b><em></em></span></a></li>'
+            f'<li data-pg-defi><a href="{E(lien(c, "defi21") or "")}"><span class="pg-ai">{c.icone("defi21", "", 38, c.lang)}</span><span><b></b><em></em></span></a></li>'
             f'</ul></section>'
             f'<div class="pg-actions"><button type="button" class="ot-btn" data-pg-ics>{cal}{E(o["ics"])}</button>'
             f'<button type="button" class="ot-btn2" data-pg-partage>{par}{E(o["partager"])}</button>'

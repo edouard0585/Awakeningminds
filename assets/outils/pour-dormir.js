@@ -56,7 +56,7 @@
     if (app && n && !histo && sea && sea.mdoBloc && M.blocs) {   // les séances d'un monde portent l'identifiant world_<monde>
       histo = true;
       MO.forEach(function (li) { if (!li.hidden) sea.mdoBloc.L['world_' + li.getAttribute('data-monde')] = li.querySelector('a').getAttribute('href'); });
-      M.blocs();
+      M.blocs(document.body);   // 18-12 (nuit) : sans rien, il ne refaisait rien, et un monde écouté manquait dans « Tes séances »
     }
     fleches();
   }

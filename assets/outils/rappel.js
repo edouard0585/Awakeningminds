@@ -34,7 +34,7 @@
   function date(x) {
     try {
       var s = x.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
-      return lang === 'es' ? s.replace(', ', ' ') : s;   // « lunes 14 de diciembre », sans virgule
+      return lang === 'es' ? s.replace(', ', ' ') : lang === 'fr' ? s.replace(/\s1(?=\s)/, ' 1er') : s;   // « lunes 14 de diciembre », sans virgule ; « vendredi 1er janvier »
     } catch (e) { return x.toLocaleDateString(); }
   }
   function dans(j) {

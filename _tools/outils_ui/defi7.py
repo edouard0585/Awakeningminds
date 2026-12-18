@@ -286,7 +286,7 @@ CSS = """
 .dj-plan i{display:block;margin-top:2px;font-style:normal;font-size:14px;line-height:1.35;color:var(--muted)}
 .dj-plan em{font-style:normal;font-size:13.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .dj-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin:0}
-.dj-date{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted)}
+.dj-date{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;font-size:14.5px;color:var(--muted)}
 .dj-date input,.dj-heure{min-height:46px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--ink);
  font:500 15px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;color-scheme:dark}
 .dj-date input:focus-visible,.dj-heure:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
@@ -464,12 +464,15 @@ CSS = """
  .dj-et li{font-size:16px}
  .dj-plan li{gap:12px;padding-right:12px}
  .dj-creer{width:100%}
- .dj-stats b{font-size:28px}
+ .dj-stats{gap:6px}.dj-stats b{font-size:28px}.dj-stats li{padding:12px 3px}.dj-stats span{font-size:12px;letter-spacing:-.01em}
  .dj-bilan{padding:16px 14px 18px}
  .dj-blh{font-size:24px}.dj-blh img{width:52px;height:52px}
  .dj-portes{grid-template-columns:repeat(2,minmax(0,1fr))}
  .dj-serie{padding:6px 12px 6px 8px}
 }
+/* 18-12 (nuit) : petit téléphone, texte agrandi : chaque mot reste entier dans sa case */
+@media(max-width:419px){.dj-portes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:349px){.dj-bilan{padding:16px 9px 18px}.dj-stats b{font-size:24px}.dj-stats span{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.dj-v,.dj-pop,.dj-ol .auj:not(.ok){animation:none!important}}
 .dj-fixe .dj-v,.dj-fixe .dj-pop,.dj-fixe .dj-ol .auj:not(.ok){animation:none!important}
 .dj-fixe .dj-ol button{transition:none}

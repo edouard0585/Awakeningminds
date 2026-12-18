@@ -938,7 +938,7 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .df-mins span{font-size:13px;color:var(--muted)}
 .df-mins input:checked+label{border-color:var(--accc);background:rgba(var(--acc-rgb),.2)}
 .df-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin:26px 0 0}
-.df-date{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted)}
+.df-date{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;font-size:14.5px;color:var(--muted)}
 .df-date input,.df-heure{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--ink);font:500 15px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;color-scheme:dark}
 .df-date input:focus-visible,.df-heure:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
 .df-go .ot-btn{min-width:210px}
@@ -1054,7 +1054,7 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .df-blq .df-blt{margin:0 0 4px}
 .df-blq p+p{margin:0;font:italic 500 21px/1.35 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;color:#fff7e8}
 .df-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;text-align:center}
-.df-stats li{padding:10px 6px 12px;border-radius:14px;border:1px solid rgba(243,217,164,.16);
+.df-stats li{margin:0;padding:10px 6px 12px;border-radius:14px;border:1px solid rgba(243,217,164,.16);
  background:radial-gradient(90% 70% at 50% 0%,rgba(255,214,150,.12),rgba(255,255,255,.02) 70%)}
 .df-stats img{display:block;width:auto;height:34px;margin:0 auto 6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .df-stats li:first-child img{filter:drop-shadow(0 0 8px rgba(255,180,90,.55))}
@@ -1096,7 +1096,7 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .df-wk.plein b,.df-wk.plein i{color:#fff7e8}
 @media (max-width:560px){.df-grille{grid-template-columns:repeat(var(--cm),minmax(0,1fr));gap:4px;max-width:none;margin:0 -8px}
  .df-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- .df-chips li{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;padding:6px 8px;font-size:13px}
+ .df-chips li{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;margin:0;padding:6px 8px;font-size:13px}
  .df-tete{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"med k serie" "med titre serie" "sous sous sous";gap:2px 12px}
  .df-tt{display:contents}.df-medaille{grid-area:med}.df-tete .df-k{grid-area:k;margin:0}.df .df-titre{grid-area:titre;margin:0}
  .df .df-sous{grid-area:sous;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.df-serie{grid-area:serie}
@@ -1110,6 +1110,11 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
  .df-jk i{display:block;margin-top:4px;text-transform:none;letter-spacing:.02em;font-size:13px}.df-jk i::before{content:none}
  .df-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .df-bilan{padding:16px 14px 18px}.df-blh{font-size:23px}}
+/* 18-12 (nuit) : « Concentration » passait sous la série quand le texte est agrandi */
+@media(max-width:419px){.df .df-titre{font-size:20px}.df-stats b{font-size:26px}.df-stats li{padding:10px 3px 12px}.df-stats span{font-size:12px;letter-spacing:-.01em}}
+/* le plus petit écran : les chiffres du bilan en lignes, les compétences à leur largeur ; en deux colonnes, « Compétences » et « automatique » sortaient de leur case */
+@media(max-width:349px){.df-bilan{padding:16px 10px 18px}.df-stats{grid-template-columns:minmax(0,1fr);gap:6px}.df-stats li{display:flex;align-items:center;gap:8px;padding:8px 10px;text-align:left}
+ .df-stats img{width:26px;height:26px;object-fit:contain;margin:0;flex:none}.df-stats b{flex:none;font-size:22px}.df-stats span{margin:0;min-width:0}.df-chips{display:flex;flex-wrap:wrap}}
 /* petit téléphone : la série passe sous le titre, sur sa ligne ; à côté, les deux se touchaient avec un texte agrandi */
 @media(max-width:379px){.df-tete{grid-template-columns:56px minmax(0,1fr);grid-template-areas:"med k" "med titre" "med serie" "sous sous"}
  .df .df-serie{flex-direction:row;justify-content:flex-start;gap:7px;min-width:0;margin-top:2px;text-align:left}.df-serie b{margin:0;font-size:22px}.df-serie span{max-width:none;font-size:13px}
@@ -1198,6 +1203,7 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
  .df-stades b{font-size:14.5px}
  .df-go .ot-btn{width:100%}
 }
+@media(max-width:349px){.df-themes b{font-size:15px}.df-themes label{padding:10px 3px}}   /* « Concentration » entier, même avec le texte agrandi */
 @media(prefers-reduced-motion:reduce){.df-v,.df-pop{animation:none}.df label:hover{transform:none}}
 .df-fixe .df-v,.df-fixe .df-pop,.df-fixe .df-fl-v,.df-fixe .df-fl-h,.df-fixe .df-cl,.df-fixe .df-cg,.df-fixe .df-blr img,
 .df-fixe .auj::after,.df-fixe .df-medaille::before{animation:none!important}

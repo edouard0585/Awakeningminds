@@ -55,14 +55,15 @@
     var fin = new Date(L0.getFullYear(), L0.getMonth(), L0.getDate() + 6);
     try {
       var f = new Intl.DateTimeFormat(M.lang, { day: 'numeric', month: 'long' });
-      return f.formatRange ? f.formatRange(L0, fin) : f.format(L0) + ' – ' + f.format(fin);
+      var s = f.formatRange ? f.formatRange(L0, fin) : f.format(L0) + ' – ' + f.format(fin);
+      return M.lang === 'fr' ? s.replace(/(^|\D)1(?=[\s–])/g, function (m, a) { return a + '1er'; }) : s;
     } catch (e) { return ''; }
   }
   function prochain() {
     var x = new Date(L0.getFullYear(), L0.getMonth(), L0.getDate() + 7);
     try {
       var s = x.toLocaleDateString(M.lang, { weekday: 'long', day: 'numeric', month: 'long' });
-      return M.lang === 'es' ? s.replace(', ', ' ') : s;   // « el lunes 14 de diciembre », sans virgule
+      return M.lang === 'es' ? s.replace(', ', ' ') : M.lang === 'fr' ? s.replace(/\s1(?=\s)/, ' 1er') : s;   // « el lunes 14 de diciembre », sans virgule ; « lundi 1er février »
     } catch (e) { return ''; }
   }
   function hache(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }

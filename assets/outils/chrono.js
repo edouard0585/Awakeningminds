@@ -277,7 +277,7 @@
       var p = max ? Math.max(5, Math.round(j.s / max * 100)) : 0;
       return '<li class="' + (j.s ? '' : 'vide') + (i === 6 ? ' auj' : '') + '" style="--h:' + p + '%"><span class="b" aria-hidden="true"></span>'
         + '<span class="l" aria-hidden="true">' + esc(fCourt.format(j.t)) + '</span>'
-        + '<span class="ot-sr">' + esc(M.t('j_jour', { j: fLong.format(j.t), t: j.s ? duree(j.s) : '0' })) + '</span></li>';
+        + '<span class="ot-sr">' + esc(M.t('j_jour', { j: lang === 'fr' ? fLong.format(j.t).replace(/\s1(?=\s)/, ' 1er') : fLong.format(j.t), t: j.s ? duree(j.s) : '0' })) + '</span></li>';
     }).join('');
     el.jvide.hidden = !!J.length;
     el.jt.hidden = !J.length;

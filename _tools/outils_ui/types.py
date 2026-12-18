@@ -524,6 +524,7 @@ _CSS = """
  background:radial-gradient(130% 60% at 50% 0%,rgba(var(--acc-rgb),.14),rgba(var(--acc-rgb),.02) 65%,rgba(10,10,20,.25))}
 .ty-cmp-c>img{display:block;width:48px;height:48px;margin:0 0 6px}
 .ty-cmp-n{margin:0;font:600 18px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+@media(max-width:349px){.ty-cmp-n{font-size:15.5px}}
 .ty-cmp-pc{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font:500 12.5px/1.2 'Avenir Next',sans-serif;color:var(--muted)}
 .ty-cmp-pc b{font-weight:600;color:#fff7e8;font-variant-numeric:tabular-nums}
 .ty-cmp-bar{display:block;height:4px;margin:0 0 10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}

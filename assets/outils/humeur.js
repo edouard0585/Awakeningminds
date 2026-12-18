@@ -128,10 +128,11 @@
   };
   function ico(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICO[k] + '</svg>'; }
   function seances(em, be, plein) {
-    var a = (em.ids || []).slice(), b = (be.ids || []).slice(), out = [], MIN = H.mins || {};
+    var a = (em.ids || []).slice(), b = (be.ids || []).slice(), out = [], MIN = H.mins || {}, ferme = false;
     var reste = a.slice(1), dec = reste.length ? numJour() % reste.length : 0;
     reste = reste.slice(dec).concat(reste.slice(0, dec));   // une autre séance chaque jour, la plus juste reste en tête
-    function ok(m) { return m && out.indexOf(m) < 0 && $('template[data-s="' + m + '"]'); }
+    // 18-12 (nuit) : dans l'app, une séance encore verrouillée ne passe qu'après toutes les ouvertes de cette émotion et de ce besoin
+    function ok(m) { return m && out.indexOf(m) < 0 && $('template[data-s="' + m + '"]') && (ferme || !M.seanceOuverte || M.seanceOuverte(m) !== false); }
     var cand = [a[0], reste[0], b[0], reste[1], b[1], b[2]];
     if (plein) {
       // l'énergie puis l'endroit du corps proposent chacun une séance ; une nuit courte ou agitée ouvre la soirée ;
@@ -140,9 +141,11 @@
       cand = [a[0], ctx[0], b[0], reste[0], ctx[1], reste[1], b[1], b[2]];
       ((H.nuit_ids || {})[S.nu] || []).some(function (m) { if (ok(m)) { out.push(m); return true; } return false; });
       var court = S.tp !== '15';
-      cand.some(function (m) { if (ok(m) && MIN[m] && (court ? MIN[m] <= 7 : MIN[m] >= 10)) { out.push(m); return true; } return false; });
+      cand.some(function (m) { var mn = MIN[m] && M.minutesDe(m, MIN[m]); if (ok(m) && mn && (court ? mn <= 7 : mn >= 10)) { out.push(m); return true; } return false; });
     }
-    cand.forEach(function (m) { if (out.length < 3 && ok(m)) out.push(m); });
+    cand = cand.concat(a, b);
+    function prend() { cand.forEach(function (m) { if (out.length < 3 && ok(m)) out.push(m); }); }
+    prend(); ferme = true; prend();
     var ul = document.createElement('ul'); ul.className = 'ot-med';
     out.forEach(function (m) { var li = $('template[data-s="' + m + '"]').content.querySelector('li'); if (li) ul.appendChild(li.cloneNode(true)); });
     return ul;
@@ -174,7 +177,7 @@
       if (!H.outils[outil3]) outil3 = '';
     }
     var T = (X.maintenant || {})[outil] || {}, cons = (X.conseils || {})[em.th] || {}, cc = cons.c || [];
-    var date = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+    var date = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date()).replace(/\s1(?=\s[a-zéû])/, lang === 'fr' ? ' 1er' : '$&');
     var lourd = em.l ? (S.f >= 8 ? 'lourd2' : 'lourd') : (!em.p && S.f >= 9 ? 'lourd' : '');
     var emo = (X.emos || {})[S.e] || '';
     var G = plein ? (X.gestes || {})[S.co] || {} : {}, tail = plein ? (X.autour_g || {})[S.au] || '' : '';

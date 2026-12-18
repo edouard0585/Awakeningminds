@@ -765,7 +765,7 @@
         var ys = [];
         xs.forEach(function (x, n) {
           var id = String(x[0]), li = L[id], jour = x[3] === 2 && lit[id]; if (!li || non[id] || (lit[id] && !jour) || !phraseMd(x)) return;
-          var niv = +li.getAttribute('data-niv') || 0, min = +li.getAttribute('data-min') || 0;
+          var niv = +li.getAttribute('data-niv') || 0, min = M.minutesDe(id, +li.getAttribute('data-min') || 0);
           if ((niv > 1 && exp !== 2) || (x[2] && !vrai(x[2], r, R, QQ))) return;   // jamais de séance avancée pour qui débute
           ys.push({ id: id, t: String(x[1]), g: rg, n: n, base: base, dort: x[3] === 1, jour: !!jour, min: min, niv: niv, ouv: ouverte(id), o0: li.hasAttribute('data-o0'),
                     vu: Hs.vu[id] || '', ra: raisonMd(x), dans: !pl || (min >= pl[0] && min <= pl[1]) });

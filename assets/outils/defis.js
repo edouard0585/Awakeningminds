@@ -48,9 +48,10 @@
   function iso(d) { return d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate()); }
   function lit(s) { var p = String(s || '').split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1, 12); }
   function ajoute(d, j) { var x = new Date(d.getTime()); x.setDate(x.getDate() + j); return x; }
+  function er(s) { return lang === 'fr' ? String(s).replace(/(^|\s)1(?=\s[a-zéû])/, function (m, a) { return a + '1er'; }) : s; }   // « 1er janvier »
   function jourAuj() { return Math.round((lit(iso(new Date())) - lit(etat.debut)) / 864e5) + 1; }
   function graine(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function date(d, jour) { return new Intl.DateTimeFormat(lang, jour ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' }).format(d); }
+  function date(d, jour) { return er(new Intl.DateTimeFormat(lang, jour ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' }).format(d)); }
   function titreS(id) { var t = $('template[data-s="' + id + '"]'), b = t && t.content.querySelector('b'); return b ? b.textContent : M.t('app_t'); }
   function nom(th) { return ((B.themes || {})[th] || {}).nom || th; }
   function slug(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -85,6 +86,7 @@
   }
   function nomJour(j) { return S.etape(etat, j); }   // l'étape de la plante que ce jour apporte
   function etapeH(p) {   // on voit « 1 Les premières pousses », un lecteur d'écran dit « Étape 1 · … »
+    if (etat && etat.n !== N && ET[p]) return '<span>' + E(M.t('etape_k', { n: p + 1, nom: '' }).replace(/[\s·:–—-]+$/, '')) + '</span>';   // 18-12 (nuit) : un défi d'avant de 7, 14 ou 21 jours a une autre plante : « Étape 2 », sans le nom du jardin
     return ET[p] ? '<i class="df-no" aria-hidden="true">' + (p + 1) + '</i><span><span class="ot-sr">' + E(M.t('etape_k', { n: p + 1, nom: '' })) + '</span>' + E(ET[p]) + '</span>' : '';
   }
 
@@ -94,7 +96,7 @@
     var phases = [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9]].map(function (ix, k) { return M.melange(ix.filter(function (i) { return cartes[i]; }), g + k + 1); });
     var commun = M.melange((B.commun || []).map(function (_, i) { return i; }), g + 5);
     var outs = M.melange(((D.outilsTheme || {})[th] || []).filter(function (k) { return (D.outils || {})[k] && (B.outils || {})[k]; }), g + 7);
-    var tout = ((D.seances || {})[th] || []).filter(function (s) { return $('template[data-s="' + s.id + '"]'); });
+    var tout = minApp((D.seances || {})[th]).filter(function (s) { return $('template[data-s="' + s.id + '"]'); });
     var ses = m > 15 ? bassin(th, m) : tout.filter(function (s) { return s.min <= m + (m <= 5 ? 2 : 3); });   // 18-12 : 20 et 30 min
     if (!ses.length) ses = tout.slice().sort(function (a, b) { return a.min - b.min; }).slice(0, 2);
     ses = M.melange(ses, g + 9);
@@ -120,8 +122,9 @@
   // 18-12 : 2 ou 3 méditations proposées chaque jour, du thème et du temps choisis, prises dans tout le catalogue (D.choix).
   // Même défi = mêmes propositions, qui tournent de jour en jour ; dans l'app, les séances ouvertes passent d'abord.
   // La première a le temps choisi ; les deux autres viennent d'un choix plus large, pour varier pendant tout le défi.
+  function minApp(l) { return (l || []).map(function (s) { return { id: s.id, min: M.minutesDe(s.id, s.min) }; }); }   // 18-12 (nuit) : la durée que l'app donne à cette séance, dans sa langue
   function bassin(th, m, varie) {   // durées qui vont avec m minutes (D.fenetres), plus larges s'il y a moins de 3 séances (ou de `varie`)
-    var f = (D.fenetres || {})[m] || [m - 3, m + 3], C = ((D.choix || {})[th] || []).filter(function (s) { return $('template[data-s="' + s.id + '"]'); }).concat(S.plusTheme(th)), l = [];
+    var f = (D.fenetres || {})[m] || [m - 3, m + 3], C = minApp((D.choix || {})[th]).filter(function (s) { return $('template[data-s="' + s.id + '"]'); }).concat(S.plusTheme(th)), l = [];
     for (var k = 0; k < (varie ? m < 10 ? 5 : m < 30 ? 4 : 8 : 15) && l.length < Math.min(varie || 3, C.length); k++) l = C.filter(function (s) { return s.min >= f[0] - k && s.min <= f[1] + k; });
     return l;
   }
@@ -133,7 +136,7 @@
     else if (O.length) met(O[x.i % O.length]);
     for (i = 0; i < V.length; i++) met(V[(x.i * 2 + i) % V.length]);
     O.forEach(met);
-    if (out.length < 2) ((D.choix || {})[etat.th] || []).filter(function (s) { return S.ouverte(s.id) && $('template[data-s="' + s.id + '"]'); })   // trop de séances verrouillées : les plus proches en durée
+    if (out.length < 2) minApp((D.choix || {})[etat.th]).filter(function (s) { return S.ouverte(s.id) && $('template[data-s="' + s.id + '"]'); })   // trop de séances verrouillées : les plus proches en durée
       .sort(function (a, b) { return Math.abs(a.min - x.m0) - Math.abs(b.min - x.m0); }).forEach(function (s) { met(s.id); });
     if (out.length < 2) L.forEach(met);
     return out;
@@ -145,7 +148,7 @@
     if (tete) h = '<ul class="ot-med">' + S.carte(l.shift()) + '</ul>';
     if (l.length) h += titre(tete || ch ? 'sv_ou' : 'sv_choisis') + '<ul class="ot-med">' + l.map(S.carte).join('') + '</ul>';
     h += S.choisirH();
-    if (sel <= jourAuj() && !fait(sel) && (window.__mdApp || {}).v >= 2) h += '<p class="df-ma">' + E(M.t('sv_seule')) + '</p>';
+    if (sel === jourAuj() && !fait(sel) && etat.decoches.indexOf(sel) < 0 && (window.__mdApp || {}).v >= 2) h += '<p class="df-ma">' + E(M.t('sv_seule')) + '</p>';
     b.innerHTML = h; b.hidden = !h;
     S.mentions(b);
   }
@@ -246,6 +249,7 @@
     var gr = $('.df-grace'); if (gr) { gr.hidden = !(auj >= 1 && auj <= etat.n && grace()); gr.textContent = gr.hidden ? '' : tt('grace_ok').replace(/:\s+/, ':\n'); }
     root.style.setProperty('--df-f', (f / etat.n).toFixed(3)); root.classList.toggle('df-gagne', f >= etat.n);
     S.histoire(etat);
+    $('.df-rl').parentNode.hidden = !aVenir().length;   // plus aucun jour à rappeler : le bloc des rappels s'en va
     jour(sel);
     root.setAttribute('data-faits', f); root.setAttribute('data-jours', etat.n);
     try { root.dispatchEvent(new CustomEvent('df:maj', { detail: { faits: f, jours: etat.n, jour: auj, cle: KEY, theme: etat.th, id: etat.id } })); } catch (e) {}
@@ -332,7 +336,7 @@
         + question(QS[Math.min(i, 2)]);
     } else {
       var tous = acquis(1, etat.n), ok = tous.filter(function (c) { return c.ok; }), NN = notesDe(1, etat.n), tpl = $('.df-suite-tpl');
-      var stats = [[etat.faits.length + '/' + etat.n, M.t('final_faits'), 'faits'], [record(), M.t('final_record'), 'record'], [NN.length, M.t('final_notes'), 'notes'], [ok.length, M.t('final_acq'), 'acq']];
+      var stats = [[etat.faits.length + '/' + etat.n, M.t('final_faits'), 'faits'], [record(), M.t('final_record'), 'record'], [NN.length, M.t(NN.length === 1 ? 'final_note_1' : 'final_notes'), 'notes'], [ok.length, M.t(ok.length === 1 ? 'final_acq_1' : 'final_acq'), 'acq']];
       var bc = $('.df-act .df-carte'), bp = $('.df-act .df-partage');
       h = '<p class="df-blk">' + E(M.t('final_k')) + '</p><h4 class="df-blh" id="df-blh">' + E(M.t('final_h', { n: etat.n })) + '</h4>'
         + '<ul class="df-stats">' + stats.map(function (s) { return '<li>' + dessin(s[2]) + '<b>' + E(s[0]) + '</b><span>' + E(s[1]) + '</span></li>'; }).join('') + '</ul>' + medit()
@@ -368,7 +372,7 @@
     if (avant === null || !etat || !noteJ) return;
     v = etat.notes[noteJ] || '';
     if (v === avant) return;
-    garde();
+    garde(); S.histoire(etat);   // elle rejoint aussitôt « L'historique de ton défi »
     if (!avant && v) M.mesure('note', { jours: etat.n, theme: etat.th, minutes: etat.m, jour: noteJ });
     if (noteJ === sel) { $('.df-ns').textContent = M.t('note_ok'); if (rendu) bilan(); }
   }
@@ -586,6 +590,7 @@
     x.fillStyle = 'rgba(255,247,232,.5)'; x.font = '500 30px ' + sans; x.fillText(date(lit(etat.debut)) + ' – ' + date(ajoute(lit(etat.debut), etat.n - 1)), W / 2, sy + 56);
     cv.toBlob(function (b) { if (b) { telecharge(b, slug(M.t('ics_nom', { theme: nom(etat.th), n: etat.n })) + '.jpg'); if (tt('carte_ok')) M.bulle(M.t('carte_ok')); } }, 'image/jpeg', 0.92);
   }
+  function aVenir() { var a = jourAuj(); return plan.filter(function (x) { return !fait(x.j) && x.j >= a; }); }   // jours à rappeler : ni déjà cochés, ni passés
   function ics() {
     var hm = ($('.df-heure').value || '08:00').split(':'), hh = Math.min(23, +hm[0] || 0), mi = Math.min(59, +hm[1] || 0);
     var enc = window.TextEncoder ? new TextEncoder() : null;
@@ -600,9 +605,10 @@
     var titre = M.t('titre_defi', { n: etat.n, theme: nom(etat.th) }), url = adresse();
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MeditaDream//Defi//' + lang.toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc(titre)];
-    var reste = plan.filter(function (x) { return !fait(x.j); });   // 18-12 (soir) : un jour déjà coché n'a plus besoin de rappel
-    (reste.length ? reste : plan).forEach(function (x) {
-      var d = ajoute(lit(etat.debut), x.j - 1); d.setHours(hh, mi, 0, 0);
+    function quand(x) { var d = ajoute(lit(etat.debut), x.j - 1); d.setHours(hh, mi, 0, 0); return d; }
+    var tous = aVenir(), reste = tous.filter(function (x) { return quand(x) > new Date(); });   // aujourd'hui, l'heure choisie est peut-être passée
+    (reste.length ? reste : tous).forEach(function (x) {
+      var d = quand(x);
       var f = new Date(d.getTime() + Math.max(3, x.min) * 60000);
       var t = nomJour(x.j) + ' · ' + (S.choisie(etat, x.j) ? S.titre(S.choisie(etat, x.j)) : x.k === 'app' ? titreS(x.s.id) : x.c[0]), c = x.k === 'app' ? M.t('app_c') : x.c[1], p = pq(x);
       var resume = M.t('ics_titre', { theme: nom(etat.th), j: x.j, titre: t });
@@ -719,12 +725,13 @@
   }
   function parLien() {   // #thème-jours-minutes : le défi en cours si c'est le même, sinon le composeur déjà réglé
     var x = (location.hash || '').match(rx); if (!x || !(B.themes || {})[x[1]]) return false;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}   // 18-12 (nuit) : lu ; le même lien, touché une deuxième fois, sert encore
     if (etat && !clos() && '#' + cle() === x[0]) { afficheDefi(false); return true; }
     coche('df-th', x[1]); coche('df-m', x[3]); compo(); return true;
   }
   function relire() {   // retour sur la page : un autre écran a pu changer le défi, ou le jour a changé
     debutDuJour();
-    var defi = root.getAttribute('data-v') === 'defi', avait = !!etat, autre = JSON.stringify(M.lit(KEY, null)) !== JSON.stringify(etat);
+    var defi = root.getAttribute('data-v') === 'defi', avait = !!etat, autre = !S.perdu(KEY) && JSON.stringify(M.lit(KEY, null)) !== JSON.stringify(etat);
     if (autre) reprend();
     if (etat && (defi ? autre || vuJ !== jourAuj() : autre && !avait)) afficheDefi(false);
     else if (autre) compo();

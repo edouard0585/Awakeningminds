@@ -126,8 +126,9 @@
   }
   function reprend() {
     M.debloque();
-    mode('cours'); t0 = performance.now() - (total - restant) * 1000;
     if (boucle) boucle.volume(reg.vol / 100 * 0.9); else fond(true);
+    if (restant === total) { lance(); return; }   // 18-12 (nuit) : pause pendant les 10 secondes d'installation : la séance commence, avec son gong
+    mode('cours'); t0 = performance.now() - (total - restant) * 1000;
     programme(); demarreBoucle();
   }
   function stop(mesure) {

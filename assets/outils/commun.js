@@ -232,7 +232,7 @@
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && veut) eveil(true); });
 
   // ───────────── préférences locales ─────────────
-  function garde(k, v) { try { localStorage.setItem('mdo_' + k, JSON.stringify(v)); } catch (e) {} }
+  function garde(k, v) { try { localStorage.setItem('mdo_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }   // faux : mémoire refusée ou pleine
   function lit(k, d) { try { var v = localStorage.getItem('mdo_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
 
   // ───────────── message, copie, partage ─────────────
@@ -398,15 +398,29 @@
     l = r.querySelectorAll('template');
     for (i = 0; i < l.length; i++) appArbre(l[i].content);
   }
+  // 18-12 (nuit) : les minutes d'une séance sont celles de l'app, dans sa langue (window.__mdApp.minutes : {id: minutes}) ; une app plus
+  // ancienne ne les donne pas : celles de la page restent. Avant, la même séance faisait 30 min ici et 39 sur sa fiche (espagnol).
+  function minutesDe(id, m) { var L = (window.__mdApp || {}).minutes, v = L && (L[id] || L['world_' + id]); return v > 0 ? Math.round(v) : m; }
+  function minutesApp(r) {
+    if (!(window.__mdApp || {}).minutes || !r || (r.nodeType !== 1 && r.nodeType !== 11)) return;
+    var S = 'a[href*="#"]', l = Array.prototype.slice.call(r.querySelectorAll(S)), i, em, n, v;
+    if (r.nodeType === 1 && r.matches(S)) l.push(r);
+    for (i = 0; i < l.length; i++) {
+      em = l[i].querySelector('em'); n = em && em.firstChild; if (!n || n.nodeType !== 3) continue;
+      v = /^\s*(\d+)(?=\s*min)/.exec(n.nodeValue); if (!v) continue;
+      var m = minutesDe(l[i].getAttribute('href').split('#')[1], +v[1]); if (m !== +v[1]) n.nodeValue = n.nodeValue.replace(/\d+/, m);
+    }
+    l = r.querySelectorAll('template'); for (i = 0; i < l.length; i++) minutesApp(l[i].content);
+  }
   function appDemarre() {   // une seule fois : tout le body, puis ce qui s'ajoute
     if (appParti || !document.body) return;
     appParti = true;
-    appArbre(document.body); arrets(document.body); blocs(document.body);
+    appArbre(document.body); minutesApp(document.body); arrets(document.body); blocs(document.body);
     try {
       new MutationObserver(function (ms) {
         for (var i = 0; i < ms.length; i++) {
           if (ms[i].type === 'characterData') appNoeudTexte(ms[i].target);
-          else for (var j = 0; j < ms[i].addedNodes.length; j++) { appArbre(ms[i].addedNodes[j]); arrets(ms[i].addedNodes[j]); blocs(ms[i].addedNodes[j]); }
+          else for (var j = 0; j < ms[i].addedNodes.length; j++) { appArbre(ms[i].addedNodes[j]); minutesApp(ms[i].addedNodes[j]); arrets(ms[i].addedNodes[j]); blocs(ms[i].addedNodes[j]); }
         }
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
@@ -488,6 +502,7 @@
   var abonnesSeances = [];
   function surSeancesApp(fn) { if (typeof fn === 'function') abonnesSeances.push(fn); }
   window.addEventListener('mdo-seances', function () {
+    if (document.body) minutesApp(document.body);   // sur Android, les minutes de l'app arrivent parfois après la page
     for (var i = 0; i < abonnesSeances.length; i++) { try { abonnesSeances[i](seancesApp()); } catch (e) {} }
     if (appVoit() && document.body) blocs(document.body);
   });
@@ -544,13 +559,13 @@
   //     fois, lien pour la réécouter). Cachée quand il n'y en a pas ; une séance sans titre n'est jamais montrée.
   var SEA_MAX = 5, SEA_MIN = 3;
   function seaDate(iso, X) {
-    var j = jourLocal(iso), n = new Date(), d, o = { day: 'numeric', month: 'long' };
+    var j = jourLocal(iso), n = new Date(), d, h, o = { day: 'numeric', month: 'long' };
     if (!j) return '';
     if (j === jourLocal()) return X.auj;
     if (j === jourLocal(new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1, 12).toISOString())) return X.hier;
     d = new Date(+j.slice(0, 4), +j.slice(5, 7) - 1, +j.slice(8), 12);
     if (d.getFullYear() !== n.getFullYear()) o.year = 'numeric';
-    try { return d.toLocaleDateString(lang, o); } catch (e) { return j; }
+    try { h = d.toLocaleDateString(lang, o); return lang === 'fr' ? h.replace(/^1(?=\s)/, '1er') : h; } catch (e) { return j; }
   }
   function seaLigne(f, X) {   // une méditation déjà faite
     var x = f.x, li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'),
@@ -636,7 +651,7 @@
     D: D, lang: lang, ac: ac, debloque: debloque, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
     eveil: eveil, garde: garde, lit: lit, bulle: bulle, copie: copie, partage: partage, mesure: mesure,
     horloge: horloge, t: t, melange: melange, reduit: reduit, base: base, surReprise: surReprise, suit: suit,
-    seancesApp: seancesApp, surSeancesApp: surSeancesApp, seanceOuverte: seanceOuverte, autresApp: autresApp, dessinApp: dessinApp, jourLocal: jourLocal, blocs: blocs
+    seancesApp: seancesApp, surSeancesApp: surSeancesApp, seanceOuverte: seanceOuverte, autresApp: autresApp, minutesDe: minutesDe, dessinApp: dessinApp, jourLocal: jourLocal, blocs: blocs
   };
   try { Object.defineProperty(window.MDO, 'app', { get: appVoit, enumerable: true }); } catch (e) { window.MDO.app = appVoit(); }
 })();

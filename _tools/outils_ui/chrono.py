@@ -125,6 +125,7 @@ CSS = """
 .ch-b:active .ch-bi{transform:scale(.96)}
 .ch-b svg{width:22px;height:22px}
 .ch-b[disabled]{opacity:.4;cursor:default}.ch-b[disabled] .ch-bi{transform:none;box-shadow:0 0 0 2px #5e4520,0 0 0 3.2px #9c8150,0 0 0 4.6px #3d2a0e,inset 0 -4px 8px rgba(0,0,0,.6)}
+@media(max-width:349px){.ch-cmd{gap:8px}.ch-b{min-width:60px;font-size:12.5px}}   /* « Terminer » entier, même avec le texte agrandi */
 .ch-go{color:#fff7e8}
 .ch-go .ch-bi{width:78px;height:78px;border:0;color:#2a1906;
  background:radial-gradient(circle at 36% 27%,#fff7dc 0,#f5d792 15%,#d6a958 38%,#a6782f 66%,#6e4a16 100%);

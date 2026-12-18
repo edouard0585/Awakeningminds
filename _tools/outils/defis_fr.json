@@ -38,7 +38,7 @@
     "avenir": "À venir",
     "grille_t": "Ta grille",
     "leg_app": "séance de l’app",
-    "leg_outil": "outil du site",
+    "leg_outil": "outil",
     "partager": "Partager mon défi",
     "carte_b": "Télécharger ma carte",
     "changer": "Changer de thème",
@@ -56,7 +56,7 @@
     "jour_x": "Jour {n} sur {t}",
     "jour_k": "Jour {n} sur {t}",
     "k_pratique": "pratique",
-    "k_outil": "outil du site",
+    "k_outil": "outil",
     "k_app": "séance de l’app",
     "app_t": "Une séance guidée dans l’app",
     "app_c": "Écoute cette méditation dans l’app MeditaDream. Laisse-toi guider, sans chercher à bien faire.",
@@ -118,7 +118,9 @@
     "final_faits": "Jours faits",
     "final_record": "Meilleure série",
     "final_notes": "Notes",
+    "final_note_1": "Note",
     "final_acq": "Compétences",
+    "final_acq_1": "Compétence",
     "final_toutes": "Toutes tes compétences",
     "final_notes_t": "Ton chemin en deux notes",
     "final_honnete": "Une habitude met souvent plus longtemps à s’installer que la durée d’un défi. Dans l’étude de Phillippa Lally, il a fallu 66 jours en médiane. Garde ton geste le plus simple et continue.",
@@ -253,12 +255,12 @@
         ["Le geste lent", "Choisis un geste du quotidien, comme te brosser les dents. Fais-le deux fois plus lentement, en y prêtant attention.", "Selon la psychologue Wendy Wood, environ 43 % de nos actions quotidiennes sont des habitudes. Ralentir un geste y remet de l’attention.", "Sortir du pilote automatique"]
       ],
       "outils": {
-        "respiration": ["Respirer avec elle", "Ouvre l’exercice de respiration du site. Inspire et expire avec la femme du dessin, sans forcer.", "Un repère visuel règle le souffle sans compter. Vers six respirations par minute, le rythme du cœur devient plus régulier.", "Régler ton souffle"],
+        "respiration": ["Respirer avec elle", "Ouvre l’exercice de respiration. Inspire et expire avec la femme du dessin, sans forcer.", "Un repère visuel règle le souffle sans compter. Vers six respirations par minute, le rythme du cœur devient plus régulier.", "Régler ton souffle"],
         "minuteur": ["Le silence jusqu’au gong", "Le minuteur est réglé sur ton temps du jour. Ferme les yeux et reste avec ton souffle jusqu’au gong.", "Un minuteur enlève le souci de l’heure. L’attention peut rester sur le souffle jusqu’au bout.", "Tenir ta durée"],
         "sons": ["Un fond sonore apaisant", "Ouvre les sons relaxants et choisis-en un ou deux. Écoute-les les yeux fermés.", "Plusieurs études trouvent les sons de la nature reposants. Ils couvrent aussi les bruits gênants.", "Créer ton ambiance"],
-        "bodyscan": ["Le body scan guidé", "Lance le body scan guidé du site. Laisse la voix t’emmener dans chaque partie du corps.", "Le body scan vient du programme MBSR de Jon Kabat-Zinn. Une voix qui guide aide à ne sauter aucune zone.", "Écouter ton corps"],
-        "jacobson": ["Relâcher les muscles", "Suis la relaxation musculaire progressive du site. Contracte puis relâche, zone après zone.", "Alterner tension et relâchement, zone après zone, crée un contraste net. Il apprend à reconnaître la détente.", "Relâcher les tensions"],
-        "humeur": ["Ta météo intérieure", "Fais ta météo des émotions sur le site. Choisis ton ciel, puis suis le petit programme proposé.", "Une étude menée à UCLA en 2007 l’a montré : nommer une émotion aide à l’apaiser. On parle d’« affect labeling ».", "Nommer tes émotions"]
+        "bodyscan": ["Le body scan guidé", "Lance le body scan guidé. Laisse la voix t’emmener dans chaque partie du corps.", "Le body scan vient du programme MBSR de Jon Kabat-Zinn. Une voix qui guide aide à ne sauter aucune zone.", "Écouter ton corps"],
+        "jacobson": ["Relâcher les muscles", "Suis la relaxation musculaire progressive. Contracte puis relâche, zone après zone.", "Alterner tension et relâchement, zone après zone, crée un contraste net. Il apprend à reconnaître la détente.", "Relâcher les tensions"],
+        "humeur": ["Ta météo intérieure", "Fais ta météo des émotions. Choisis ton ciel, puis suis le petit programme proposé.", "Une étude menée à UCLA en 2007 l’a montré : nommer une émotion aide à l’apaiser. On parle d’« affect labeling ».", "Nommer tes émotions"]
       }
     },
     "grace_ok": "Jour de grâce utilisé cette semaine : ta série continue.",

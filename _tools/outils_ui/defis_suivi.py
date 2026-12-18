@@ -27,7 +27,7 @@ TEXTES = {
         'hist_t': 'L’historique de ton défi',
         'med_1': '1 méditation guidée', 'med_n': '{n} méditations guidées', 'plus_1': 'et 1 autre', 'plus_n': 'et {n} autres',
         'passes_t': 'Tes défis passés',
-        'faits': '{f} jours faits sur {n}', 'min': '{m} min par jour', 'jour_k': 'Jour {n}',
+        'faits': 'Jours faits : {f} sur {n}', 'min': '{m} min par jour', 'jour_k': 'Jour {n}',
         'meds': 'Tes méditations', 'notes': 'Tes notes',
         'r_fini': 'Tous les jours faits', 'r_termine': 'Défi terminé',
         'r_recommence': 'Recommencé avant la fin', 'r_change': 'Arrêté avant la fin',

@@ -101,7 +101,11 @@
     while (t > max && x.seances && x.seances.length) t -= JSON.stringify(x.seances.shift()).length + 1;
     return x;
   }
-  function garde(cle, e) { M.garde(cle, allege(e, POIDS)); }
+  // 18-12 (nuit) : mémoire refusée ou pleine (navigation privée, téléphone plein) : le défi ne vit que dans la page ouverte. perdu(cle) le
+  // dit au moteur, qui ne croit plus, au retour sur la page, que le défi a été effacé ailleurs.
+  var perdus = {};
+  function garde(cle, e) { var ok = M.garde(cle, allege(e, POIDS)); perdus[cle] = ok === false; return ok; }
+  function perdu(cle) { return !!perdus[cle]; }
   function coche(e, j, oui) {
     ote(e.faits, j); ote(e.auto, j); ote(e.decoches, j);
     pose(oui ? e.faits : e.decoches, j);
@@ -194,9 +198,10 @@
 
   // ───────────── une autre méditation, prise dans tout le catalogue ─────────────
   var CAT = (M.D || {}).defisMeds || [], qui = null;   // qui : {etat, jour, apres}, posé par le moteur du défi
+  function minutesDe(id, m) { return M.minutesDe ? M.minutesDe(id, m) : m; }   // celles de l'app, quand elle les donne
   function autres() { return M.autresApp ? M.autresApp() : []; }   // celles de l'app seule : dragon, mondes, « Mes méditations »
   function tout() {   // le catalogue entier : celui du site, puis celui de l'app, rangé par catégorie
-    var vu = {}, l = CAT.map(function (g) { g.l.forEach(function (m) { vu[m[0]] = 1; }); return { c: g.c, n: g.n, l: g.l }; });
+    var vu = {}, l = CAT.map(function (g) { return { c: g.c, n: g.n, l: g.l.map(function (m) { vu[m[0]] = 1; return [m[0], m[1], minutesDe(m[0], m[2])]; }) }; });
     autres().forEach(function (a) {
       var neuves = a.l.filter(function (x) { return !vu[x.id]; }).map(function (x) { return [x.id, x.t, Math.max(1, Math.round(+x.min) || 1)]; }), g = l.filter(function (y) { return y.c === a.c; })[0];
       if (!neuves.length) return;
@@ -207,7 +212,7 @@
   }
   function fiche(id) {
     var f = null;
-    CAT.forEach(function (c) { if (!f) c.l.forEach(function (m) { if (m[0] === id) f = { t: m[1], min: m[2], c: c.n, h: c.h + '#' + id }; }); });
+    CAT.forEach(function (c) { if (!f) c.l.forEach(function (m) { if (m[0] === id) f = { t: m[1], min: minutesDe(id, m[2]), c: c.n, h: c.h + '#' + id }; }); });
     if (!f) autres().forEach(function (g) { g.l.forEach(function (x) { if (x.id === id) f = { t: x.t, min: Math.max(1, Math.round(+x.min) || 1), c: g.n, h: x.h }; }); });
     return f;
   }
@@ -276,7 +281,7 @@
     var vues = {};
     app().forEach(function (s) { if (s && s.id && s.d && !vues[s.id]) vues[s.id] = jourDe(s); });   // le jour de la plus récente
     $$('.ot-med a', r).forEach(function (a) {
-      var d = vues[(a.getAttribute('href') || '').split('#')[1]], z = a.querySelector('.sv-ec');
+      var h = (a.getAttribute('href') || '').split('#')[1], d = vues[h] || vues['world_' + h], z = a.querySelector('.sv-ec');   // la séance d'un monde : world_<monde>
       if (!d) { if (z) z.parentNode.removeChild(z); return; }
       if (!z) { z = document.createElement('span'); z.className = 'sv-ec'; a.lastElementChild.appendChild(z); }
       z.textContent = d === iso(new Date()) ? M.t('sv_ec_auj') : M.t('sv_ec', { d: date(lit(d)) });
@@ -350,6 +355,11 @@
     M.garde(ARCH, { v: 1, liste: l });
   }
   function retire(id) { var l = lis(), r = l.filter(function (x) { return x.id !== id; }); if (r.length < l.length) ecris(r); }
+  function efface(id) {   // 18-12 (nuit) : effacé pour de bon, aussi là où sa page le garde encore (sinon il revenait en la rouvrant)
+    var x = lis().filter(function (y) { return y.id === id; })[0], e = x && M.lit(x.cle, null);
+    if (e && e.id === id) M.garde(x.cle, null);
+    retire(id);
+  }
   function archive(e, f, raison) {   // f : {cle, jours, theme, minutes, minutesJours, titre}
     var auj = iso(new Date()), fin = ajoute(e.debut, f.jours - 1), bout = e.faits.length >= f.jours ? 'fini' : auj > fin ? 'termine' : '', r = bout || raison;
     var vide = !e.faits.length && !e.seances.length && !Object.keys(e.notes || {}).length;
@@ -407,7 +417,8 @@
       setTimeout(function () { b.removeAttribute('data-ok'); b.textContent = M.t('sv_effacer'); }, 4000);
       return;
     }
-    retire(b.closest('.sv-p').getAttribute('data-id')); passes(affiche);
+    efface(b.closest('.sv-p').getAttribute('data-id')); passes(affiche);
+    window.dispatchEvent(new Event('mdo-reprise'));   // la page relit son défi : il a pu être effacé avec
   });
 
   // ───────────── note du jour ─────────────
@@ -443,7 +454,7 @@
   }
 
   window.MDO_DEFIS = {
-    prepare: prepare, garde: garde, coche: coche, synchro: synchro, phrase: phrase, seances: seances, total: total, minutes: minutes, duree: duree,
+    prepare: prepare, garde: garde, perdu: perdu, coche: coche, synchro: synchro, phrase: phrase, seances: seances, total: total, minutes: minutes, duree: duree,
     jour: jour, histoire: histoire, etape: etape, choisit: choisit, choisie: choisie, choisieH: choisieH, choisirH: choisirH, titre: titre, carte: carte, plusTheme: plusTheme, plusJour: plusJour, archive: archive, passes: passes, note: note, retour: retour, entete: entete,
     ouverte: ouverte, mentions: mentions, carteMeds: carteMeds, peinsMeds: peinsMeds, decor: null
   };

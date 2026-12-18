@@ -39,7 +39,7 @@
     "avenir": "Coming up",
     "grille_t": "Your grid",
     "leg_app": "app session",
-    "leg_outil": "site tool",
+    "leg_outil": "tool",
     "partager": "Share my challenge",
     "carte_b": "Download my card",
     "changer": "Change theme",
@@ -57,7 +57,7 @@
     "jour_x": "Day {n} of {t}",
     "jour_k": "Day {n} of {t}",
     "k_pratique": "practice",
-    "k_outil": "site tool",
+    "k_outil": "tool",
     "k_app": "app session",
     "app_t": "A guided session in the app",
     "app_c": "Listen to this meditation in the MeditaDream app. Let it guide you, with nothing to get right.",
@@ -119,7 +119,9 @@
     "final_faits": "Days done",
     "final_record": "Best streak",
     "final_notes": "Notes",
+    "final_note_1": "Note",
     "final_acq": "Skills",
+    "final_acq_1": "Skill",
     "final_toutes": "All your skills",
     "final_notes_t": "Your journey in two notes",
     "final_honnete": "A habit often takes longer to settle than a challenge lasts. In Phillippa Lally’s study, the median was 66 days. Keep your simplest step and carry on.",
@@ -254,12 +256,12 @@
         ["The slow gesture", "Pick an everyday gesture, like brushing your teeth. Do it twice as slowly, with your full attention.", "According to psychologist Wendy Wood, about 43% of daily actions are habits. Slowing a routine gesture brings attention back into it.", "Leave autopilot"]
       ],
       "outils": {
-        "respiration": ["Breathe along with her", "Open the site’s breathing exercise. Breathe in and out with the woman in the drawing, nice and easy.", "A visual guide sets your breathing without counting. At about six breaths a minute, the heart rhythm becomes more regular.", "Pace your breathing"],
+        "respiration": ["Breathe along with her", "Open the breathing exercise. Breathe in and out with the woman in the drawing, nice and easy.", "A visual guide sets your breathing without counting. At about six breaths a minute, the heart rhythm becomes more regular.", "Pace your breathing"],
         "minuteur": ["Silence until the gong", "The timer is set to today’s time. Close your eyes and stay with your breath until the gong.", "A timer removes the worry about time. Your attention can stay with the breath until the end.", "Hold your session"],
         "sons": ["A soothing soundscape", "Open the relaxing sounds and pick one or two. Listen with your eyes closed.", "Several studies find nature sounds restful. They also cover distracting noise.", "Create your soundscape"],
-        "bodyscan": ["The guided body scan", "Start the site’s guided body scan. Let the voice guide you through each part of your body.", "The body scan comes from Jon Kabat-Zinn’s MBSR program. A guiding voice helps you skip no area.", "Listen to your body"],
-        "jacobson": ["Release your muscles", "Follow the site’s progressive muscle relaxation. Tense, then release, one area after another.", "Alternating tension and release, area by area, creates a clear contrast. It teaches you to recognize relaxation.", "Release tension"],
-        "humeur": ["Your inner weather", "Do a mood check in on the site. Pick your sky, then follow the short program it suggests.", "A 2007 UCLA study found that naming an emotion helps calm it. Researchers call this affect labeling.", "Name your emotions"]
+        "bodyscan": ["The guided body scan", "Start the guided body scan. Let the voice guide you through each part of your body.", "The body scan comes from Jon Kabat-Zinn’s MBSR program. A guiding voice helps you skip no area.", "Listen to your body"],
+        "jacobson": ["Release your muscles", "Follow the progressive muscle relaxation. Tense, then release, one area after another.", "Alternating tension and release, area by area, creates a clear contrast. It teaches you to recognize relaxation.", "Release tension"],
+        "humeur": ["Your inner weather", "Do a mood check in. Pick your sky, then follow the short program it suggests.", "A 2007 UCLA study found that naming an emotion helps calm it. Researchers call this affect labeling.", "Name your emotions"]
       }
     },
     "grace_ok": "Grace day used this week: your streak lives on.",

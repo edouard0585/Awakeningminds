@@ -45,11 +45,12 @@
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function jour(s, k) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2] + (k || 0)); }
   function fmt(o) {
-    try { var f = new Intl.DateTimeFormat(LANG, o); return function (d) { return f.format(d); }; }
+    try { var f = new Intl.DateTimeFormat(LANG, o); return function (d) { var s = f.format(d); return /^fr/.test(LANG) ? s.replace(/(^|\s)1(?=\s[a-zéû])/, function (m, a) { return a + '1er'; }) : s; }; }
     catch (e) { return function (d) { return d.toLocaleDateString(); }; }
   }
   function heure(h) {   // « 19:00 » à la façon de la langue (7:00 PM en anglais)
-    var p = h.split(':');
+    var p = h.split(':'), m = +p[1];
+    if (/^fr/.test(LANG)) return +p[0] + '\u00a0h' + (m ? '\u00a0' + pad(m) : '');   // « 7 h 30 », comme les autres outils
     return fmt({ hour: 'numeric', minute: '2-digit' })(new Date(2026, 0, 1, +p[0], +p[1]));
   }
   function base() {

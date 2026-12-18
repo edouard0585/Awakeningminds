@@ -38,7 +38,7 @@
     "avenir": "Más adelante",
     "grille_t": "Tu cuadrícula",
     "leg_app": "sesión de la app",
-    "leg_outil": "herramienta de la web",
+    "leg_outil": "herramienta",
     "partager": "Compartir mi reto",
     "carte_b": "Descargar mi tarjeta",
     "changer": "Cambiar de tema",
@@ -56,7 +56,7 @@
     "jour_x": "Día {n} de {t}",
     "jour_k": "Día {n} de {t}",
     "k_pratique": "práctica",
-    "k_outil": "herramienta web",
+    "k_outil": "herramienta",
     "k_app": "sesión de la app",
     "app_t": "Una sesión guiada en la app",
     "app_c": "Escucha esta meditación en la app MeditaDream. Déjate guiar, sin intentar hacerlo bien.",
@@ -118,7 +118,9 @@
     "final_faits": "Días hechos",
     "final_record": "Mejor racha",
     "final_notes": "Notas",
+    "final_note_1": "Nota",
     "final_acq": "Habilidades",
+    "final_acq_1": "Habilidad",
     "final_toutes": "Todas tus habilidades",
     "final_notes_t": "Tu camino en dos notas",
     "final_honnete": "Un hábito suele tardar más en asentarse de lo que dura un reto. En el estudio de Phillippa Lally, la mediana fue de 66 días. Quédate con tu gesto más sencillo y sigue.",
@@ -253,12 +255,12 @@
         ["El gesto lento", "Elige un gesto cotidiano, como lavarte los dientes. Hazlo el doble de lento y con toda tu atención.", "Según la psicóloga Wendy Wood, cerca del 43 % de nuestras acciones diarias son hábitos. Ralentizar un gesto le devuelve la atención.", "Salir del piloto automático"]
       ],
       "outils": {
-        "respiration": ["Respirar con ella", "Abre el ejercicio de respiración de la web. Inhala y exhala con la mujer del dibujo, sin forzar.", "Una guía visual ajusta la respiración sin contar. A unas seis respiraciones por minuto, el ritmo del corazón se vuelve más regular.", "Ajustar tu respiración"],
+        "respiration": ["Respirar con ella", "Abre el ejercicio de respiración. Inhala y exhala con la mujer del dibujo, sin forzar.", "Una guía visual ajusta la respiración sin contar. A unas seis respiraciones por minuto, el ritmo del corazón se vuelve más regular.", "Ajustar tu respiración"],
         "minuteur": ["El silencio hasta el gong", "El temporizador ya marca tu tiempo del día. Cierra los ojos y quédate con tu respiración hasta el gong.", "Un temporizador quita la preocupación por la hora. La atención puede quedarse en la respiración hasta el final.", "Sostener tu sesión"],
         "sons": ["Un fondo sonoro relajante", "Abre los sonidos relajantes y elige uno o dos. Escúchalos con los ojos cerrados.", "Varios estudios encuentran relajantes los sonidos de la naturaleza. También tapan los ruidos molestos.", "Crear tu ambiente"],
-        "bodyscan": ["El escaneo corporal guiado", "Inicia el escaneo corporal guiado de la web. Deja que la voz te guíe por cada parte del cuerpo.", "El escaneo corporal viene del programa MBSR de Jon Kabat-Zinn. Una voz que guía ayuda a no saltarte ninguna zona.", "Escuchar tu cuerpo"],
-        "jacobson": ["Soltar los músculos", "Sigue la relajación muscular progresiva de la web. Tensa y luego suelta, zona por zona.", "Alternar tensión y relajación, zona por zona, crea un contraste claro. Enseña a reconocer la relajación.", "Soltar tensiones"],
-        "humeur": ["Tu tiempo interior", "Responde a «cómo me siento hoy» en la web. Elige tu cielo y sigue el pequeño programa que te propone.", "Un estudio de UCLA (2007) lo mostró: nombrar una emoción ayuda a calmarla. Se llama «etiquetado afectivo».", "Nombrar tus emociones"]
+        "bodyscan": ["El escaneo corporal guiado", "Inicia el escaneo corporal guiado. Deja que la voz te guíe por cada parte del cuerpo.", "El escaneo corporal viene del programa MBSR de Jon Kabat-Zinn. Una voz que guía ayuda a no saltarte ninguna zona.", "Escuchar tu cuerpo"],
+        "jacobson": ["Soltar los músculos", "Sigue la relajación muscular progresiva. Tensa y luego suelta, zona por zona.", "Alternar tensión y relajación, zona por zona, crea un contraste claro. Enseña a reconocer la relajación.", "Soltar tensiones"],
+        "humeur": ["Tu tiempo interior", "Responde a «cómo me siento hoy». Elige tu cielo y sigue el pequeño programa que te propone.", "Un estudio de UCLA (2007) lo mostró: nombrar una emoción ayuda a calmarla. Se llama «etiquetado afectivo».", "Nombrar tus emociones"]
       }
     },
     "grace_ok": "Día de gracia usado esta semana: tu racha sigue.",
