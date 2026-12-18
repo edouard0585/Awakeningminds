@@ -7,6 +7,9 @@
    H.exclu = {groupe: 1} : groupes qui ne laissent pas de trace « déjà parcouru ».
    Mémoire : mdo_ga_<clé>_<langue> (position), mdo_ga_<clé>_n (séances finies), mdo_ga_st (sous-titres), mdo_ga_amb (ambiance).
    Mesure : MDO.mesure('debut' | 'fin').
+   18-12-2026 : d'autres durées de la même séance (G.versions = {minutes: {src, duree, k, chap: [débuts], cible, l: [[t0, t1, rang du
+   texte dans G.txt, zone ou groupe, phase?], …]}}) ; radios .ga-dur ; chaque durée garde sa position (mdo_ga_<clé>_<langue>_<minutes>),
+   la durée choisie est gardée (mdo_ga_<clé>_duree, 0 : la séance d'origine). Changée en séance : même étape, autre durée.
    12-12-2026 : fin de séance, « Me le rappeler chaque jour » (window.MDO_RAPPEL, assets/outils/rappel.js) : rappel quotidien
    à l'heure où la séance a commencé, arrondie à 5 minutes. Aucune mesure nouvelle. */
 (function () {
@@ -24,7 +27,7 @@
       suiv: $('.ga-suiv'), rec: $('.ga-rec'), av: $('.ga-av'), err: $('.ga-err'), errb: $('.ga-encore-son'), rail: $('.ga-rail i'),
       pos: $('.ga-pos'), t: $('.ga-t'), son: $('.ga-son'), chs: $$('.ga-chap button'), sst: $('.ga-sst'), vol: $('.ga-vol'),
       volr: $('.ga-volr'), dire: $('.ga-dire'), fin: $('.ga-fin'), n: $('.ga-n'), encore: $('.ga-encore'), svg: $('.ga-svg'),
-      rap: $('.ga-rap'), rapP: $('.ga-rap-p')
+      rap: $('.ga-rap'), rapP: $('.ga-rap-p'), tt: $('.ga-tt')
     };
     var A = $('.ga-audio'), ZT = {}, ZG = {};
     $$('.ga-zt').forEach(function (p) { ZT[p.getAttribute('data-z')] = p; });
@@ -37,6 +40,43 @@
     if (!(amb.vol >= 0 && amb.vol <= 100)) amb.vol = G.vol;
     var stOn = M.lit('ga_st', true) !== false;
     var P = { root: root, G: G, L: L, el: el, audio: A, allume: allume, etat: function () { return etat; } };
+
+    // ───────────── autres durées de la séance (18-12) ─────────────
+    var VS = G.versions || {}, SRC = G.src, CIBLE = G.cible, CLE0 = CLE, duree = 0, K0 = el.k.textContent, TICKS = $$('.ga-tk');
+    function pose(v) {                         // branche une durée : narration, phrases, étapes, position gardée
+      var X = VS[v];
+      duree = X ? v : 0;
+      SRC = X ? X.src : G.src; DUR = X ? X.duree : G.duree; CIBLE = X ? X.cible : G.cible; CLE = X ? CLE0 + '_' + v : CLE0;
+      if (X && !X.carte) X.carte = X.l.map(function (x) { return [x[0], x[1], G.txt[x[2]]].concat(x.slice(3)); });
+      L = P.L = X ? X.carte : G.carte;
+      CH = X ? G.chap.map(function (c, n) { return [X.chap[n], c[1], c[2]]; }) : G.chap;
+      el.tt.textContent = M.horloge(DUR); el.pos.max = Math.floor(DUR);
+      TICKS.forEach(function (e, n) { if (CH[n + 1]) e.style.left = (100 * CH[n + 1][0] / DUR).toFixed(2) + '%'; });
+      el.chs.forEach(function (b, n) { b.querySelector('b').textContent = M.horloge(CH[n][0]); });
+      i = -2; ch = -1; sec = -1; dernier = 0; voulu = null;
+    }
+    function choisitDuree(v) {
+      if (v === duree) return;
+      var avant = etat, k = avant === 'lecture' || avant === 'pause' ? chapA(A.currentTime || tDer) : -1;
+      if (k >= 0) garde(A.currentTime || tDer);
+      pose(v);
+      M.garde('ga_' + G.cle + '_duree', v);
+      el.err.hidden = true;
+      if (k < 0) { tDer = 0; A.src = SRC; repos(); return; }
+      var t = CH[k][0];                         // en séance : la même étape, dans l'autre durée
+      voulu = t; A.src = SRC + (t > 0 ? '#t=' + t.toFixed(1) : '');
+      if (avant === 'lecture') joue();
+      maj(t, true);
+    }
+    function repos() {                         // au repos : reprendre là où cette durée s'est arrêtée, ou commencer
+      var r = reprise();
+      el.k.textContent = VS[duree] ? VS[duree].k : K0;
+      el.goTxt.textContent = r > 0 ? M.t('reprendre', { t: M.horloge(Math.floor(r)) }) : M.t('commencer');
+      el.zero.hidden = !(r > 0);
+      if (r > 0) chapitre(r);
+      else { ch = -1; el.chs.forEach(function (b) { b.removeAttribute('aria-current'); b.classList.remove('fait'); b.style.setProperty('--p', '0'); }); }
+      temps(r, true);
+    }
 
     // ───────────── recherche dans la carte ─────────────
     function ligneA(t) {                       // dernière ligne commencée à l'instant t (−1 avant la première)
@@ -108,7 +148,7 @@
     }
     function image() {
       raf = 0; vu = Date.now();
-      maj(A.currentTime || 0);
+      if (voulu == null) maj(A.currentTime || 0);   // 18-12 : pas de retour au début pendant qu'une autre durée se charge
       if (etat === 'lecture') raf = requestAnimationFrame(image);
     }
     function dire(txt) { el.dire.textContent = txt; }
@@ -164,6 +204,7 @@
       M.debloque();
       clearTimeout(finT);
       if (etat === 'fin') { el.fin.hidden = true; el.pan.hidden = false; }
+      if (A.ended) A.src = SRC;   // 18-12 : WebKit (iPhone, Safari) déclare fini aussitôt un son terminé qu'on relance : on le recharge
       attente(true);
       var p;
       try { p = A.play(); } catch (e) { p = null; }
@@ -173,8 +214,8 @@
     function lance(t) {
       t = borne(t);
       el.err.hidden = true;
-      if (A.readyState >= 1) { try { A.currentTime = t; } catch (e) {} }
-      else if (t > 0) { voulu = t; A.src = G.src + '#t=' + t.toFixed(1); }   // iOS ne charge rien avant play() : on part de t
+      if (A.readyState >= 1 && !A.ended) { try { A.currentTime = t; } catch (e) {} }
+      else if (t > 0 || A.ended) { voulu = t > 0 ? t : null; A.src = SRC + (t > 0 ? '#t=' + t.toFixed(1) : ''); }   // iOS ne charge rien avant play() : on part de t
       joue();
       maj(t, true);
     }
@@ -256,12 +297,12 @@
       el.err.hidden = true;
       var t = A.currentTime || tDer || 0;
       voulu = t > 0 ? t : null;
-      A.src = G.src + (t > 0 ? '#t=' + t.toFixed(1) : '');
+      A.src = SRC + (t > 0 ? '#t=' + t.toFixed(1) : '');
       joue();
     });
     el.svg.addEventListener('click', function (e) {     // toucher une zone du corps : la voix y va
       var p = e.target.closest ? e.target.closest('.ga-zt') : null;
-      var t = p && G.cible[p.getAttribute('data-z')];
+      var t = p && CIBLE[p.getAttribute('data-z')];
       if (t == null) return;
       depart = depart || 'zone';
       saut(t, true);
@@ -286,6 +327,7 @@
     el.sst.addEventListener('click', function () { sousTitres(!stOn); M.garde('ga_st', stOn); });
     // ambiance
     root.addEventListener('change', function (e) {
+      if (e.target.name === 'ga-duree') { choisitDuree(+e.target.value); return; }
       if (e.target.name !== 'ga-amb') return;
       amb.son = e.target.value; M.garde('ga_amb', amb);
       el.vol.hidden = amb.son === 'aucun';
@@ -347,12 +389,9 @@
     var radio = root.querySelector('#ga-amb-' + amb.son); if (radio) radio.checked = true;
     el.vol.hidden = amb.son === 'aucun';
     el.volr.value = amb.vol; el.volr.style.setProperty('--v', amb.vol + '%');
-    var r0 = reprise();
-    if (r0 > 0) {
-      el.goTxt.textContent = M.t('reprendre', { t: M.horloge(Math.floor(r0)) });
-      el.zero.hidden = false;
-      chapitre(r0); temps(r0, true);
-    }
+    var d0 = +M.lit('ga_' + G.cle + '_duree', 0) || 0, rd = VS[d0] && root.querySelector('#ga-duree-' + d0);
+    if (rd) { rd.checked = true; pose(d0); A.src = SRC; }
+    if (rd || reprise() > 0) repos();
     if (H.init) H.init(P);
     return P;
   };

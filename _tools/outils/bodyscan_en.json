@@ -47,6 +47,7 @@
  "carte": "A head-to-toe body scan, guided by voice and light.",
  "lead": "Move your attention through your body, area by area, from head to toe. This **body scan exercise** takes about 17 minutes. A soft light follows the voice across the figure. No subscription, no ads, no account.",
  "outil": {
+  "duree_l": "Length",
   "k_repos": "Guided session · {d}",
   "commencer": "Start the session",
   "reprendre": "Resume at {t}",
@@ -315,7 +316,7 @@
  "faq": [
   [
    "How long is this guided body scan?",
-   "The session lasts 17 min 35 s. You can pause it and pick it up later, right where you left off."
+   "The session lasts 17 min 35 s, or 20 minutes with longer pauses. You can pause it and pick it up later, right where you left off."
   ],
   [
    "Do I have to lie down?",

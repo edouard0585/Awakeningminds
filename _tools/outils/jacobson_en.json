@@ -71,6 +71,7 @@
  "carte": "Tense, then release 7 muscle groups with the voice.",
  "lead": "Gently tense one part of your body, then let it go. This **guided progressive muscle relaxation** takes you from your feet to your forehead in about 4 minutes. No subscription, no ads, no account.",
  "outil": {
+  "duree_l": "Length",
   "k_repos": "Guided session · {d}",
   "commencer": "Start the session",
   "reprendre": "Resume at {t}",
@@ -336,7 +337,7 @@
  "faq": [
   [
    "How long does this progressive muscle relaxation take?",
-   "The session lasts 4 min 8 s. Jacobson’s original method was much longer. A short version done often is easier to keep up."
+   "The short session lasts 4 min 8 s. You can also choose 15 or 20 minutes, with two or three rounds for each area. Jacobson’s original method was much longer. A short version done often is easier to keep up."
   ],
   [
    "How hard should I tense my muscles?",

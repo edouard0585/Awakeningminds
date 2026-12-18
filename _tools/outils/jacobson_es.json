@@ -59,6 +59,7 @@
  "carte": "Contrae y suelta 7 zonas del cuerpo con la voz.",
  "lead": "Contrae con suavidad una zona del cuerpo y luego suéltala. Esta **relajación progresiva de Jacobson** te guía de los pies a la frente, en español y gratis.",
  "outil": {
+  "duree_l": "Duración",
   "k_repos": "Sesión guiada · {d}",
   "commencer": "Empezar la sesión",
   "reprendre": "Seguir en {t}",
@@ -144,7 +145,7 @@
    "def": "La **relajación muscular progresiva** consiste en contraer con suavidad un grupo de músculos y luego soltarlo. Así recorres el cuerpo, zona por zona.",
    "p": [
     "Al sentir el contraste entre tensión y calma, aprendes a notar las tensiones que sobran. Y a dejarlas ir.",
-    "Es una de las técnicas de relajación más sencillas. Aquí la voz te guía por siete zonas en unos cinco minutos.",
+    "Es una de las técnicas de relajación más sencillas. Aquí la voz te guía por siete zonas, en 5, 15 o 20 minutos.",
     "La silueta se ilumina donde trabajas. Un indicador muestra cuánta tensión buscar, y los segundos avanzan mientras sostienes."
    ]
   },
@@ -324,7 +325,7 @@
  "faq": [
   [
    "¿Cuánto dura esta relajación muscular progresiva?",
-   "La sesión dura 5 min 7 s. El método original de Jacobson era mucho más largo. Una versión corta y frecuente es más fácil de mantener."
+   "La sesión corta dura 5 min 7 s. También puedes elegir 15 o 20 minutos, con dos o tres vueltas por zona. El método original de Jacobson era mucho más largo. Una versión corta y frecuente es más fácil de mantener."
   ],
   [
    "¿Hay que apretar fuerte?",

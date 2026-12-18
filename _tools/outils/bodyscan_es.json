@@ -47,6 +47,7 @@
  "carte": "Un body scan de 20 minutos, guiado por la voz y la luz.",
  "lead": "Recorre tu cuerpo zona por zona, de la cabeza a los pies. Este **escaneo corporal guiado** dura 20 minutos, en español. Una luz sigue la voz sobre la silueta, gratis y sin cuenta.",
  "outil": {
+  "duree_l": "Duración",
   "k_repos": "Sesión guiada · {d}",
   "commencer": "Empezar la sesión",
   "reprendre": "Seguir en {t}",

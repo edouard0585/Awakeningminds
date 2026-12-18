@@ -37,7 +37,12 @@ bodyscan.js efface ce nom (classe .sous) : jamais un mot à moitié caché.
 fichier d'agenda fait dans le navigateur (assets/outils/rappel.js, rien n'est envoyé) : un rappel quotidien à l'heure où
 la séance a commencé, arrondie à 5 minutes.
 « Écran sombre pendant la séance » (interrupteur sous « Sous-titres », éteint par défaut, mémorisé) : en séance, après 8 s
-sans geste, un voile noir couvre la page ; la voix continue, le premier toucher le retire (assets/outils/bodyscan/sombre.js)."""
+sans geste, un voile noir couvre la page ; la voix continue, le premier toucher le retire (assets/outils/bodyscan/sombre.js).
+
+18-12-2026 (Edouard : « augmenter la possibilité de temps à 15 et 20 minutes ») : d'autres durées de la même séance, quand leur
+carte existe (assets/outils/<clé>/carte-<langue>-<minutes>.json, narration <clé>-<minutes>.mp3) : versions(). Mêmes voix et mêmes
+étapes, faites avec les clips de l'app : plus de tours, des repos plus longs, jamais plus de 20 s de silence. La durée d'origine
+reste celle par défaut ; « Durée » se choisit sous le titre, et se change aussi pendant la séance (on garde la même étape)."""
 import hashlib, json, os, re
 
 SEANCES_THEME = ['calm', 'qigong', 'appren01', 'appren03', 'tradi07']   # 18-12 : le corps et les sensations (catégories de l'app, pour « Tes séances sur ce thème »)
@@ -356,6 +361,15 @@ GA_CSS = """
 .ga-chap .fait{color:var(--ink)}.ga-chap .fait b{color:rgb(var(--acc-rgb))}
 .ga-chap [aria-current]{border-color:var(--gold);color:#fff7e8;background:rgba(212,175,106,.06)}
 .ga-chap [aria-current] b{color:var(--gold)}
+/* 18-12 : la durée, sous le titre ; en séance, sur téléphone et tablette, elle rejoint les réglages (en bas) */
+.ga-dur{border:0;margin:0;padding:0;min-width:0}
+.ga-dur legend{padding:0;margin:0 0 8px}
+.ga-dur .ot-seg label{min-width:70px;padding:0 10px}
+@media(min-width:821px){.ga-pan .ga-tete{order:-2}.ga-pan .ga-dur{order:-1}}
+@media(max-width:820px){.ga[data-etat=repos] .ga-dur{order:-1;justify-self:center;align-self:center}
+ .ga[data-etat=repos] .ga-dur legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .ga[data-etat=repos] .ga-dur .ot-seg{justify-content:center}}
+@media(max-width:600px){.ga[data-etat=repos] .ga-dur{order:-2}}
 .ga-opts{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
 .ga-opts fieldset{border:0;margin:0;padding:0;min-width:0}
 .ga-opts legend{padding:0;margin:0 0 8px}
@@ -423,6 +437,15 @@ def carte(cle, lang):
     return json.load(open(os.path.join(RACINE, 'assets', 'outils', cle, f'carte-{lang}.json'), encoding='utf-8'))
 
 
+def versions(cle, lang):
+    """Les autres durées de la séance : [(minutes, carte)], dans l'ordre (18-12)."""
+    out = []
+    for m in (15, 20):
+        f = os.path.join(RACINE, 'assets', 'outils', cle, f'carte-{lang}-{m}.json')
+        if os.path.exists(f): out.append((m, json.load(open(f, encoding='utf-8'))))
+    return out
+
+
 def duree_txt(s, o):
     s = int(round(s))
     return o['duree_f'].replace('{m}', str(s // 60)).replace('{s}', str(s % 60))
@@ -458,6 +481,11 @@ def lecteur(c, cle, chap, duree, scene_plus='', defs='', dessous='', dedans='', 
         f'<input type="radio" name="ga-amb" id="ga-amb-{k}" value="{k}"' + (' checked' if k == 'aucun' else '') + f'><label for="ga-amb-{k}">'
         + (img(c, 'bodyscan', 'plume-sur-galet', 28, o['sons'][k], 'ga-ai') if k == 'aucun' else c.icone_son(k, o['sons'][k], 28))
         + f'{E(o["sons"][k])}</label>' for k in ['aucun'] + SONS)
+    vs = versions(cle, c.lang)
+    durees = '' if not vs else (
+        f'<fieldset class="ga-dur"><legend class="ot-k">{E(o["duree_l"])}</legend><div class="ot-seg" role="radiogroup">'
+        + ''.join(f'<input type="radio" name="ga-duree" id="ga-duree-{v}" value="{v}"' + (' checked' if not v else '') + f'><label for="ga-duree-{v}">{m} min</label>'
+                  for v, m in [(0, int(duree // 60))] + [(m, m) for m, _ in vs]) + '</div></fieldset>')
     return (
         f'<div class="ga ga-{cle}" data-etat="repos" data-z="" data-ph="">'
         f'<div class="ga-scene">{avant_scene}{silhouette(defs, dessous, dedans, dessus, lueur)}{scene_plus}</div>'
@@ -474,9 +502,9 @@ def lecteur(c, cle, chap, duree, scene_plus='', defs='', dessous='', dedans='', 
         f'<p class="ga-err" role="alert" hidden><span>{E(o["erreur"])}</span><button type="button" class="ot-btn2 ga-encore-son">{E(o["reessayer"])}</button></p>'
         f'<div class="ga-prog"><div class="ga-piste"><div class="ga-rail"><i></i></div>{ticks}'
         f'<input class="ga-pos" type="range" min="0" max="{int(duree)}" step="1" value="0" aria-label="{E(o["position"])}"></div>'
-        f'<div class="ga-tps"><span class="ga-t">0:00</span><span class="ga-son">{E(o["charge"])}</span><span>{horloge(duree)}</span></div></div>'
+        f'<div class="ga-tps"><span class="ga-t">0:00</span><span class="ga-son">{E(o["charge"])}</span><span class="ga-tt">{horloge(duree)}</span></div></div>'
         f'<div class="ga-chs"><p class="ot-k" id="ga-chs-t">{E(o["chapitres"])}</p><ol class="ga-chap" aria-labelledby="ga-chs-t">{chapitres_html(c, chap, images, cle)}</ol></div>'
-        '<div class="ga-opts">'
+        + durees + '<div class="ga-opts">'
         f'<div class="ga-sws"><button type="button" class="ot-switch ga-sst" role="switch" aria-checked="true"><i aria-hidden="true"></i>{E(o["soustitres"])}</button>'
         f'<button type="button" class="ot-switch ga-sombre" role="switch" aria-checked="false"><i aria-hidden="true"></i>{E(o["sombre"])}</button></div>'
         f'<fieldset><legend class="ot-k">{E(o["ambiance"])}</legend><div class="ot-seg ga-amb">{sons}</div>'
@@ -503,16 +531,28 @@ CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><
           '<ellipse cx="9.5" cy="8.6" rx="1.3" ry="2.7" fill="#fff" opacity=".38" transform="rotate(18 9.5 8.6)"/></svg>')
 
 
-def donnees_lecteur(c, cle, C, chap, groupes, cible, plus_t=()):
-    """Réglages envoyés à guide-audio.js (MDO.D.ga) et libellés (MDO.D.t)."""
+def donnees_lecteur(c, cle, C, chap, groupes, cible, plus_t=(), vs=()):
+    """Réglages envoyés à guide-audio.js (MDO.D.ga) et libellés (MDO.D.t). vs : autres durées [(minutes, carte, chapitres, cible)]."""
     o = c.o
     # règle d'Edouard : jamais « … » à l'écran (la voix dit « Maintiens… » : le sous-titre affiche « Maintiens. ») ;
     # l'anglais écrit « Hold... » en trois points : même traitement (11-12 au soir)
-    lignes = [[x[0], x[1], c.ty(re.sub(r'\s*(…|\.\.\.)\s*$', '.', x[2]).replace('…', '.').replace('...', '.'))] + x[3:] for x in C['carte']]
+    propre = lambda s: c.ty(re.sub(r'\s*(…|\.\.\.)\s*$', '.', s).replace('…', '.').replace('...', '.'))
+    lignes = [[x[0], x[1], propre(x[2])] + x[3:] for x in C['carte']]
+    autres, txt, rang = {}, [], {}                         # 18-12 : textes écrits une seule fois (les tours les répètent)
+    for m, V, ch, ci in vs:
+        assert [k for _, k in ch] == [k for _, k in chap], (cle, c.lang, m, 'étapes différentes')
+        l = []
+        for x in V['carte']:
+            s = propre(x[2])
+            if s not in rang: rang[s] = len(txt); txt.append(s)
+            l.append([x[0], x[1], rang[s]] + x[3:])
+        autres[str(m)] = {'src': f'{c.audio}/{c.lang}/{cle}-{m}.mp3', 'duree': V['duree'], 'k': o['k_repos'].replace('{d}', f'{m} min'),
+                          'chap': [t0 for t0, _ in ch], 'cible': ci, 'l': l}
     t = {k: o[k] for k in ('commencer', 'reprendre', 'debut', 'lecture', 'pause', 'chapitre', 'sur', 'charge', 'dire_lecture', 'dire_pause',
                            'dire_chap', 'dire_fin', 'stats', 'rappel_ok', 'rappel_titre', 'rappel_desc', 'rappel_fichier', 'sombre_t', 'sombre_s') + tuple(plus_t)}
     return {'ga': {'cle': cle, 'titre': c.d['h1'], 'court': c.d.get('court') or c.d['h1'], 'src': f'{c.audio}/{c.lang}/{cle}.mp3', 'duree': C['duree'], 'carte': lignes,
-                   'chap': [[t0, k, o['chap'][k]] for t0, k in chap], 'groupes': groupes, 'cible': cible, 'sons': SONS, 'vol': VOL}, 't': t}
+                   'chap': [[t0, k, o['chap'][k]] for t0, k in chap], 'groupes': groupes, 'cible': cible, 'sons': SONS, 'vol': VOL,
+                   **({'versions': autres, 'txt': txt} if autres else {})}, 't': t}
 
 
 def audio_ld(c, cle, duree):
@@ -624,7 +664,13 @@ def donnees(c):
     cible = {}
     for x in C['carte']:   # toucher une zone → la première phrase qui la nomme
         if x[3] in BASE and x[3] not in cible: cible[x[3]] = round(max(0, x[0] - 0.3), 2)
-    D = donnees_lecteur(c, 'bodyscan', C, chap, groupes, cible)
+    vs = []
+    for m, V in versions('bodyscan', c.lang):
+        ci = {}
+        for x in V['carte']:
+            if x[3] in BASE and x[3] not in ci: ci[x[3]] = round(max(0, x[0] - 0.3), 2)
+        vs.append((m, V, chapitres(V), ci))
+    D = donnees_lecteur(c, 'bodyscan', C, chap, groupes, cible, vs=vs)
     D['bs'] = {'lampe': lampe(), 'vague': VAGUE, 'zones': c.o['zones']}
     return D
 

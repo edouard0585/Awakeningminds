@@ -59,6 +59,7 @@
  "carte": "Contracte, puis relâche 7 zones du corps avec la voix.",
  "lead": "Contracte doucement une zone du corps, puis relâche-la. La voix te guide sur sept zones, des pieds au front, selon la **méthode Jacobson**. En français, gratuit et sans compte.",
  "outil": {
+  "duree_l": "Durée",
   "k_repos": "Séance guidée · {d}",
   "commencer": "Commencer la séance",
   "reprendre": "Reprendre à {t}",
@@ -144,7 +145,7 @@
    "def": "La **relaxation musculaire progressive** consiste à contracter doucement un groupe de muscles, puis à le relâcher. On passe ainsi d’une zone du corps à l’autre.",
    "p": [
     "En sentant le contraste entre tension et détente, tu apprends à repérer les crispations inutiles. Puis à les laisser partir.",
-    "C’est une technique de relaxation simple, faite pour le quotidien. Ici, la voix te guide sur sept zones en 4 min 20 s.",
+    "C’est une technique de relaxation simple, faite pour le quotidien. Ici, la voix te guide sur sept zones, en 4, 15 ou 20 minutes.",
     "La silhouette s’allume là où tu travailles. Une jauge montre la tension à viser, et les secondes s’affichent."
    ]
   },
@@ -324,7 +325,7 @@
  "faq": [
   [
    "Combien de temps dure cette relaxation musculaire progressive ?",
-   "La séance dure 4 min 20 s. La méthode d’origine de Jacobson était bien plus longue. Une version courte, pratiquée souvent, est plus facile à garder."
+   "La séance courte dure 4 min 20 s. Tu peux aussi choisir 15 ou 20 minutes, avec deux ou trois passages par zone. La méthode d’origine de Jacobson était bien plus longue. Une version courte, pratiquée souvent, est plus facile à garder."
   ],
   [
    "Faut-il contracter fort ?",

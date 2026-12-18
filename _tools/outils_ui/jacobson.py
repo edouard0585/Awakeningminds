@@ -163,7 +163,11 @@ def donnees(c):
     chap = chapitres(C)
     debut = {k: t for t, k in chap}
     cible = {z: debut[k] for z, k in CLIC.items() if k in debut}
-    D = ga.donnees_lecteur(c, 'jacobson', C, chap, GROUPES, cible, plus_t=('sec',))
+    vs = []                                                # 18-12 : 15 et 20 min, deux ou trois tours par zone (leurs étapes sont dans la carte)
+    for m, V in ga.versions('jacobson', c.lang):
+        dv = {k: t for t, k in V['chap']}
+        vs.append((m, V, V['chap'], {z: dv[k] for z, k in CLIC.items() if k in dv}))
+    D = ga.donnees_lecteur(c, 'jacobson', C, chap, GROUPES, cible, plus_t=('sec',), vs=vs)
     D['jc'] = {'phases': c.o['phases'], 'tenues': contractions(C)}
     return D
 

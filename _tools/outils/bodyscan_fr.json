@@ -43,6 +43,7 @@
  "carte": "Un body scan de 17 min : la voix et la lumière te guident.",
  "lead": "Parcours ton corps zone par zone, de la tête aux pieds. Ce **body scan audio** dure 17 minutes. Une lumière suit la voix sur la silhouette, gratuitement et en français.",
  "outil": {
+  "duree_l": "Durée",
   "k_repos": "Séance guidée · {d}",
   "commencer": "Commencer la séance",
   "reprendre": "Reprendre à {t}",
@@ -311,7 +312,7 @@
  "faq": [
   [
    "Combien de temps dure ce body scan guidé ?",
-   "La séance dure 17 min 24 s. Tu peux la mettre en pause et la reprendre plus tard, là où tu l’as laissée."
+   "La séance dure 17 min 24 s, ou 20 minutes avec des repos plus longs. Tu peux la mettre en pause et la reprendre plus tard, là où tu l’as laissée."
   ],
   [
    "Faut-il être sur le dos ?",
