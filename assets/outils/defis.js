@@ -24,8 +24,8 @@
      « df:maj » sur la racine à chaque changement, detail = {faits, jours, jour, cle, theme, id} (jour : le jour d'aujourd'hui, qui
      peut être < 1 ou > jours ; id : celui du défi, autre défi = autre id). Sur la carte à télécharger : MDO_DEFIS.decor, voir
      defis/suivi.js.
-   18-12 (soir) : l'arbre qui grandit, une étape par jour fait (defis/scenes.js, window.MDO_SCENES, chargé avant ce script). Il
-   remplace la médaille à quatre stades du défi 21 jours ; la médaille montre le dessin du thème, comme pour les autres durées. */
+   18-12 (soir) : la scène qui grandit, une étape par jour fait : l'arbre de 21 jours, le jardin de 30 jours (defis/scenes.js,
+   window.MDO_SCENES, chargé avant ce script). Elle remplace la médaille à quatre stades du défi 21 jours ; la médaille montre le dessin du thème, comme pour les autres durées. */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S) return;
@@ -397,7 +397,7 @@
     if (sel === etat.n && j === sel && ET.length) t += ' ' + tt('dire_final');   // dernier jour : le bilan final s'ouvre sous la carte
     else if (j === sel && bs.indexOf(sel) >= 0 && ET.length) t += ' ' + tt('dire_bilan');
     else if (tout) t += ' ' + M.t('fini', { n: etat.n });   // dernier jour manqué rattrapé
-    if (sc) t += ' ' + sc;   // l'arbre a grandi : la phrase de sa nouvelle étape
+    if (sc) t += ' ' + sc;   // l'arbre ou le jardin a grandi : la phrase de sa nouvelle étape
     dire(t);
     pop($('.df-serie'));
     if (!M.reduit) l.forEach(function (k) { var c = $('.df-grille button[data-j="' + k + '"]'); if (c) c.classList.add('df-allume'); });

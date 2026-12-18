@@ -20,7 +20,8 @@
    MDO_DEFIS.ouverte(id) / .mentions(bloc)  séance pas verrouillée ; « Écoutée le 3 décembre » sous les séances citées
    MDO_DEFIS.archive(etat, fiche, raison)   garde le défi dans les défis passés s'il est fini, terminé ou quitté (raison)
    MDO_DEFIS.passes(id)                     « Tes défis passés » (.sv-passes), sans le défi affiché (id) ; 18-12 (soir) : un défi
-                                            de 21 jours y montre son arbre (IMAGES), à l'étape de ses jours faits
+                                            de 21 jours y montre son arbre, un défi de 30 jours son jardin (IMAGES), à
+                                            l'étape de ses jours faits
    MDO_DEFIS.note                           {MAX, propre(texte), compte(champ, compteur), hauteur(champ)}
    MDO_DEFIS.retour(cle, fn)                fn() au retour sur la page, ou quand un autre écran a changé ce défi
    MDO_DEFIS.carteMeds(x, etat, dispo, plus) / .peinsMeds(x, m, cx, y)   toutes les méditations sur la carte à télécharger
@@ -33,7 +34,7 @@
   var M = window.MDO; if (!M || window.MDO_DEFIS) return;
   var NOTE = 2000, POIDS = 90000, SEANCES = 300, DEFIS = 30, ARCH = 'defis_archive';
   var lang = M.lang || document.documentElement.lang || 'fr', P = (M.D || {}).defisPasses || {}, affiche = '';
-  var IMAGES = { 21: 'arbre' };   // durée du défi → images /assets/outils/defis/<nom>/etape-XX-160.webp, une par jour fait (scenes.js)
+  var IMAGES = { 21: 'arbre', 30: 'jardin' };   // durée du défi → images /assets/outils/defis/<nom>/etape-XX-160.webp, une par jour fait (scenes.js)
 
   // ───────────── petits outils ─────────────
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

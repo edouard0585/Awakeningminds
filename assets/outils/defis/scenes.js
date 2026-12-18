@@ -1,9 +1,11 @@
-/* MeditaDream · la scène qui grandit avec le défi (18-12-2026) : l'arbre du défi de 21 jours, de la graine à l'arbre en fleurs.
+/* MeditaDream · la scène qui grandit avec le défi (18-12-2026) : l'arbre du défi de 21 jours, de la graine à l'arbre en fleurs, et
+   le jardin du défi de 30 jours, de la terre nue au jardin en fleurs. Les défis de 7 et 14 jours n'en ont pas.
    Dépend de commun.js (window.MDO) et de defis/suivi.js (window.MDO_DEFIS). Se charge AVANT defis.js, pour recevoir son premier
    « df:maj ». Textes et style : _tools/outils_ui/defis_scenes.py. Aucune donnée lue ni gardée.
-   Réglages : MDO.D.defisScenes = {arbre: {n: 21, jours: [21], age: ['…', '… 1 jour', '… {n} jours'], p: [une phrase par étape]}}.
+   Réglages : MDO.D.defisScenes = {arbre: {n: 21, jours: [21], age: ['…', '… 1 jour', '… {n} jours'], p: [une phrase par étape],
+   revoir, voir : libellés}, jardin: {…}} ; seulement les scènes des durées que la page propose.
    Images : /assets/outils/defis/<scène>/etape-XX-720.webp. Une seule est chargée, puis la suivante d'avance ; toutes les autres
-   n'arrivent qu'avec « Revoir toute la pousse ». etape-XX-1080.webp, en largeur, n'arrive qu'avec la carte à télécharger.
+   n'arrivent qu'avec le bouton du dernier jour. etape-XX-1080.webp, en largeur, n'arrive qu'avec la carte à télécharger.
 
    Dans la page (.df-scene) :
    - un jour fait de plus → l'image fond vers l'étape suivante en 2 s, quand la scène est à l'écran ; un jour décoché → retour ;
@@ -13,19 +15,19 @@
    - moins d'animations demandé → l'image change d'un coup.
    Événements lus sur .df : « df:maj » {faits, jours, jour, id}. Envoyé : « df:pousse » {hote, fini} (lumières, defis/lumieres.js).
 
-   Pour un autre script ou un essai (MDO_SCENES ; MDO_ARBRE = la même chose pour l'arbre seul) :
+   Pour un autre script ou un essai (MDO_SCENES ; MDO_ARBRE et MDO_JARDIN : la même chose pour une seule scène) :
    MDO_SCENES.pour(jours)                        nom de la scène d'un défi de cette durée, ou ''
    MDO_SCENES.etape(nom, faits, jours)           étape atteinte (0 : avant le premier jour fait)
    MDO_SCENES.adresse(nom, etape, taille)        adresse de l'image : 720 (la scène), 160 (défis passés), 1080 (en largeur, la carte)
    MDO_SCENES.phrase(faits, jours)               la phrase de l'étape, ou ''
    MDO_SCENES.dessine(boite, nom, etape, {ms, fin})   montre une étape dans un élément (position relative), en fondu de ms
    MDO_SCENES.carte(nom, etape, largeur, hauteur, fin)   fin(canvas ou null) : l'étape en largeur, haut et bas fondus
-   MDO_ARBRE.etapes = 21, .dessine(boite, etape, options), .carte(etape, largeur, hauteur, fin) */
+   MDO_ARBRE.etapes = 21, MDO_JARDIN.etapes = 30, .dessine(boite, etape, options), .carte(etape, largeur, hauteur, fin) */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S || window.MDO_SCENES) return;
   var D = (M.D || {}).defisScenes || {}, DOSSIER = '/assets/outils/defis/';
-  var POUSSE = 2000, VITE = 270, MINI = 7000;   // fondu d'un jour de plus ; un jour de « Revoir toute la pousse » ; petit cadre (ms)
+  var POUSSE = 2000, MINI = 7000;   // fondu d'un jour de plus ; petit cadre (ms)
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function calme() { return !!(M.reduit || (mq && mq.matches)); }
   function borne(x, a, b) { return Math.max(a, Math.min(b, x)); }
@@ -35,6 +37,7 @@
   function etape(nom, faits, jours) { return Math.round(borne(faits, 0, jours) / jours * D[nom].n); }
   function adresse(nom, k, taille) { return DOSSIER + nom + '/etape-' + (k < 10 ? '0' : '') + k + '-' + (taille || 720) + '.webp'; }
   function age(nom, faits) { return D[nom].age[Math.min(2, faits)].replace('{n}', faits); }
+  function vite(nom) { return Math.min(270, Math.round(6900 / D[nom].n)); }   // un jour du film (ms) : le film dure moins de 10 s
   function phrase(faits, jours) { var k = pour(jours); return k ? D[k].p[etape(k, faits, jours)] : ''; }
 
   // ───────────── une image, puis une autre ─────────────
@@ -81,7 +84,9 @@
   };
 
   window.MDO_SCENES = { pour: pour, etape: etape, adresse: adresse, phrase: phrase, dessine: dessine, carte: carte };
-  if (D.arbre) window.MDO_ARBRE = { etapes: D.arbre.n, dessine: function (b, k, o) { dessine(b, 'arbre', k, o); }, carte: function (k, w, h, f) { carte('arbre', k, w, h, f); } };
+  Object.keys(D).forEach(function (n) {
+    window['MDO_' + n.toUpperCase()] = { etapes: D[n].n, dessine: function (b, k, o) { dessine(b, n, k, o); }, carte: function (k, w, h, f) { carte(n, k, w, h, f); } };
+  });
 
   // ───────────── dans la page du défi ─────────────
   var root = document.querySelector('.df[data-v]'), fig = root && root.querySelector('.df-scene'); if (!fig) return;
@@ -137,7 +142,7 @@
     var p = document.createElement('button'), n = nom, f = d.faits; petit = p; p.dfK = k;
     p.type = 'button'; p.className = 'df-sc-mini';
     p.innerHTML = '<span class="df-sc-cadre"></span><span><b></b><small></small><u></u></span>';
-    p.querySelector('b').textContent = age(n, f); p.querySelector('small').textContent = D[n].p[k]; p.querySelector('u').textContent = M.t('sc_voir');
+    p.querySelector('b').textContent = age(n, f); p.querySelector('small').textContent = D[n].p[k]; p.querySelector('u').textContent = D[n].voir;
     p.addEventListener('click', function () { range(); fig.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' }); });
     document.body.appendChild(p);
     var b = p.querySelector('.df-sc-cadre');
@@ -149,19 +154,19 @@
     } });
   }
 
-  // « Revoir toute la pousse » : de la première image à celle d'aujourd'hui, en quelques secondes
+  // le film du dernier jour : de la première image à celle d'aujourd'hui, en quelques secondes
   function rejoue() {
     if (joue || !nom) return;
-    var fin = etape(nom, d.faits, d.jours), n = nom, j = d.jours, mots = rv.textContent, reste = fin + 1, parti = false, moi = joue = ++film;
+    var fin = etape(nom, d.faits, d.jours), n = nom, j = d.jours, reste = fin + 1, parti = false, moi = joue = ++film;
     rv.disabled = true; rv.textContent = M.t('sc_charge');
     M.mesure('revoir', { jours: j });
-    function arrete() { rv.disabled = false; rv.textContent = mots; if (joue === moi) joue = 0; }
+    function arrete() { rv.disabled = false; if (nom) rv.textContent = D[nom].revoir; if (joue === moi) joue = 0; }
     function go() { if (parti) return; parti = true; tp.textContent = '\u00a0'; pas(0); }
     function pas(k) {
       if (joue !== moi) { arrete(); return; }   // la personne a changé de défi pendant le film
       tn.textContent = k ? M.t('sv_jour_k', { n: Math.round(k / D[n].n * j) }) : age(n, 0);
-      dessine(cadre, n, k, { ms: k === fin ? 1300 : k ? VITE : 400, debut: function () {
-        if (k < fin) setTimeout(function () { pas(k + 1); }, calme() ? 420 : k ? VITE : 900);
+      dessine(cadre, n, k, { ms: k === fin ? 1300 : k ? vite(n) : 400, debut: function () {
+        if (k < fin) setTimeout(function () { pas(k + 1); }, calme() ? 420 : k ? vite(n) : 900);
         else setTimeout(function () { var bon = joue === moi; arrete(); if (bon) { ici = fin; dis(d.faits, true); suis(); } }, calme() ? 0 : 1300);
       } });
     }
@@ -176,6 +181,7 @@
     if (k !== nom) { nom = k; neuf = true; }
     if (nom) root.setAttribute('data-scene', nom); else root.removeAttribute('data-scene');
     fig.hidden = !nom; if (!nom) { range(); return; }
+    if (!rv.disabled) rv.textContent = D[nom].revoir;
     rv.hidden = !((x.faits >= x.jours || x.jour >= x.jours) && etape(nom, x.faits, x.jours) > 1);
     if (neuf) { joue = 0; ici = -1; ecris(x.faits); montre(etape(nom, x.faits, x.jours), 0); return; }   // un défi s'ouvre : sa scène telle quelle
     suis();

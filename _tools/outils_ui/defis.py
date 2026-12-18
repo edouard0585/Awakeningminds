@@ -23,9 +23,10 @@ une méditation terminée coche son jour et rejoint l'historique du défi ; « R
 temps choisis (CHOIX, FENETRES), avec 20 et 30 min par jour quand le thème a assez de séances longues ; dans l'app, les
 séances ouvertes passent d'abord et une séance déjà écoutée le dit.
 
-18-12-2026 (soir) : l'arbre qui grandit (_tools/outils_ui/defis_scenes.py, assets/outils/defis/scenes.js) : en haut d'un défi de
-21 jours, une graine devient un arbre en fleurs, une étape par jour fait. Aussi sur la carte et dans les défis passés. Il
-remplace la médaille à quatre stades du défi 21 jours."""
+18-12-2026 (soir) : la scène qui grandit, une étape par jour fait (_tools/outils_ui/defis_scenes.py,
+assets/outils/defis/scenes.js). En haut d'un défi de 21 jours, une graine devient un arbre en fleurs ; en haut d'un défi de
+30 jours, une île de terre nue devient un jardin. Aussi sur la carte et dans les défis passés. Elle remplace la médaille à
+quatre stades du défi 21 jours."""
 import json
 
 import defis_scenes as scenes
@@ -601,7 +602,7 @@ def config(c, o, cfg):
     """Réglages et banque envoyés au script (MDO.D.defis) et libellés (MDO.t)."""
     fixe = cfg.get('fixe') or 0
     passes, sv = suivi.config(c)
-    sc, st = scenes.config(c)
+    sc, st = scenes.config(c, [fixe] if fixe else cfg['durees'])
     return {
         'defisPasses': passes, 'defisScenes': sc,
         'defis': {'durees': cfg['durees'], 'minutes': MINUTES, 'themes': THEMES, 'outilsTheme': OUTILS_THEME, 'seances': {k: liste(c, SEANCES[k]) for k in THEMES},
