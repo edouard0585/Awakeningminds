@@ -3,9 +3,9 @@
    des réponses déjà données (chaque famille tire vers son médaillon avec ses points), puis pointe vers la famille
    gagnante ; elle y va comme une vraie aiguille aimantée (elle dépasse un peu, revient, se pose), sauf avec « réduire les
    animations ». Le résultat : la première phrase du « pourquoi » reprend tes réponses, le classement prend l'icône et la
-   couleur de chaque famille, et cinq séances sont choisies parmi celles de la famille selon ton temps, ton expérience et
-   tes réponses (étiquettes communes ; pas de séance qui réveille pour qui cherche le sommeil) ; une ligne dit pour quoi
-   elles ont été choisies. Sur téléphone, la boussole se glisse dans l'écran affiché. Rien n'est envoyé ailleurs.
+   couleur de chaque famille, et les trois réponses qui ont le plus orienté l'aiguille sont citées. Les séances de l'app
+   sont choisies par parcours.js (« medis », règles de test.py) ; une ligne dit ici pour quel temps, quel moment et quelle
+   expérience. Sur téléphone, la boussole se glisse dans l'écran affiché. Rien n'est envoyé ailleurs.
    12-12 (tour 3) : « Ton plan 7 jours » prend l'adresse du programme réglée sur tes réponses (#pg-intention-minutes-
    expérience-moment-heure) et sa ligne (« Moins de stress · 10 min · le soir ») ; au retour sur la page, l'aiguille se
    pose sur la famille de ton dernier résultat (gardé par parcours.js) au lieu de chercher. */
@@ -22,6 +22,8 @@
   var mq = window.matchMedia ? window.matchMedia('(max-width: 860px)') : { matches: false };
   var etat = 'intro', angle = 0, anim = null;
 
+  var LG = (document.documentElement.getAttribute('lang') || '').slice(0, 2);
+  function GUI(s) { return LG === 'en' ? '“' + s + '”' : LG === 'es' ? '«' + s + '»' : '«\u00a0' + s + '\u00a0»'; }
   function nom(k) { return (P[k] || {}).nom || ''; }
   function legende(k, n) { if (capK) capK.textContent = k; if (capN) capN.textContent = n; }
   function allume(k) { for (var f in md) md[f].classList.toggle('on', f === k); }
@@ -107,23 +109,6 @@
   }
   function idx(Q, id) { for (var i = 0; i < Q.length; i++) if (Q[i].id === id) return i; return -1; }
   function choix(rep, Q, id) { var i = idx(Q, id); return i >= 0 && rep[i] && rep[i].length ? rep[i][0] : -1; }
-  function etiquettes(rep, Q) {   // étiquettes de toutes les réponses choisies
-    var e = {};
-    Q.forEach(function (q, n) {
-      (rep[n] || []).forEach(function (j) { var o = q.options[j]; ((o && o.tags) || []).forEach(function (g) { e[g] = 1; }); });
-    });
-    return e;
-  }
-
-  // coût d'une séance pour un temps visé t et une expérience nv (plus petit = mieux)
-  function cout(m, lv, t, nv) {
-    var d = m - t, c = d > 0 ? d / t * 1.4 : -d / t;
-    if (nv === 0) c += lv === 2 ? 3 : lv === 1 ? 0.15 : 0;
-    else if (nv === 1) c += lv === 2 ? 0.8 : 0;
-    else c += lv === 0 ? 0.25 : 0;
-    return c;
-  }
-
   // l'aiguille suit les n premières réponses : direction moyenne (chaque famille tire vers son médaillon avec ses points)
   function oriente(rep, Q, n) {
     var p = points(rep, Q, n), x = 0, y = 0, tete = null;
@@ -169,23 +154,27 @@
       // pourquoi : ce que tu cherches et ce qui t'aide
       var b = choix(rep, Q, 'but'), a = choix(rep, Q, 'aide'), pq = el.querySelector('[data-te-pq]');
       if (pq && b >= 0 && a >= 0 && D.but && D.aide) pq.textContent = M.t('te_pq', { but: D.but[b], aide: D.aide[a] });
-      // cinq séances selon ton temps, ton expérience et tes réponses
-      var tc = choix(rep, Q, 'temps'), nc = choix(rep, Q, 'niveau'), mc = choix(rep, Q, 'moment');
-      var ul = el.querySelector('[data-te-seances]');
-      if (ul) {
-        var t = (D.temps || [])[tc] || 10, nv = nc >= 0 ? (D.niveaux || [])[nc] : 1, e = etiquettes(rep, Q);
-        var li = [].slice.call(ul.children);
-        li.forEach(function (x, rang) {
-          var et = (x.getAttribute('data-tags') || '').split(/\s+/).filter(Boolean), commun = 0;
-          et.forEach(function (g) { if (e[g]) commun++; });
-          x._c = cout(+x.getAttribute('data-min') || t, +x.getAttribute('data-niv'), t, nv) + rang * 0.02 - 0.32 * Math.min(3, commun)
-            + (e['sans-souffle'] && et.indexOf('souffle') >= 0 ? 0.9 : 0) + (e.sommeil && et.indexOf('eveil') >= 0 ? 0.6 : 0);
+      // les réponses qui ont le plus orienté l'aiguille vers cette famille, telles que tu les as données
+      var dec = el.querySelector('[data-te-pp]'), du = dec && dec.querySelector('ul');
+      if (du) {
+        var xs = [];
+        Q.forEach(function (q, n) {
+          (rep[n] || []).forEach(function (j) {
+            var o = q.options[j], v = o && o.p ? +o.p[r.cle] || 0 : 0;
+            if (v >= 2) xs.push({ n: n, v: v, t: o.t });
+          });
         });
-        li.sort(function (u, v) { return u._c - v._c; });
-        li.forEach(function (x, n) { x.hidden = n >= 5; ul.appendChild(x); });
+        xs.sort(function (u, w) { return w.v - u.v || u.n - w.n; });
+        du.innerHTML = '';
+        xs.slice(0, 3).sort(function (u, w) { return u.n - w.n; }).forEach(function (x) {
+          var li = document.createElement('li'); li.textContent = GUI(x.t); du.appendChild(li);
+        });
+        dec.hidden = !xs.length;
       }
+      var tc = choix(rep, Q, 'temps'), nc = choix(rep, Q, 'niveau'), mc = choix(rep, Q, 'moment');
+      if (b === 1) mc = 3;   // mieux dormir : le moment est toujours « au coucher », dans la ligne comme dans le plan
       // la ligne qui dit pour quoi ces séances ont été choisies
-      var sl = el.querySelector('[data-te-sl]');
+      var sl = el.querySelector('[data-medis-p]');
       if (sl && tc >= 0 && mc >= 0 && nc >= 0 && D.temps_f && D.moment_f && D.niveau_f) {
         sl.textContent = M.t('te_sl', { temps: D.temps_f[tc], moment: D.moment_f[mc], niveau: D.niveau_f[nc] });
         sl.hidden = false;

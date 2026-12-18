@@ -73,15 +73,46 @@
    question), jamais « !… » ni « o:ID!= ». Corrigé du quiz : l'icône de chaque question, à droite.
    « icones » dans la configuration : { ic: description } dans la langue de la page (courte description de l'objet
    peint, outil.icones du JSON). Règle des images du site : chaque icône dessinée ici porte cette description en alt et
-   en title ; aria-hidden la garde hors de la lecture vocale (elle double le titre ou la réponse). */
+   en title ; aria-hidden la garde hors de la lecture vocale (elle double le titre ou la réponse).
+   12-12 (méditations de fin de quiz, demande d'Edouard ; _tools/outils_ui/seances_quiz.py) :
+   « medis » dans la configuration : {r: [[condition, [[id, clé, si?], …]], …], b: {clé de résultat: [[id, clé, si?], …]},
+   t: {clé: phrase « pourquoi »}, niv?: {q, v}, min?: {q, v}, n?: 5, plancher?: 3}. Un résultat qui contient
+   <div data-medis> (titre, <p data-medis-p>, <ul>) reçoit trois à cinq séances de l'app, prises dans
+   <template data-medis-l> (chaque séance une fois dans la page : data-id, data-min, data-niv 0/1/2, data-o0 = ouverte dès
+   le premier jour). Choix : les règles vraies d'abord, dans leur ordre (deux séances au plus par règle), puis une séance du
+   résultat (b), davantage seulement pour arriver à trois ; le temps visé (min : réponse → minutes) et l'expérience (niv :
+   réponse → 0 première fois, 1, 2 pratique installée ; sans question, dans l'app, 5 séances terminées → 1, 20 → 2) ; jamais
+   de séance avancée sans pratique installée. Chaque séance dit sa phrase (t[clé]), celle de la règle la plus importante qui
+   l'a appelée. Dans l'app (pont v2, appels prudents) : MDO.seanceOuverte → les séances ouvertes d'abord, une séance fermée
+   seulement s'il le faut ; MDO.seancesApp → une séance déjà écoutée passe après les autres et porte « Déjà écoutée le
+   3 décembre » (aujourd'hui, hier) ; MDO.surSeancesApp → à chaque « mdo-seances », le choix, l'ordre et ces mentions sont
+   refaits (Android : les séances arrivent parfois après le chargement). Hors de l'app, tout marche sans ces informations.
+   « si » (facultatif, dans une règle ou une base) : condition propre à une séance (« !o:respiration=2 » : pas de séance sur
+   le souffle pour qui il est gênant). <a data-medis-lien> dans un résultat : lien et titre de la première séance proposée
+   (le premier pas du bilan) ; sans séance, son bloc [data-medis-un] disparaît.
+   Atome « cle:X » (toutes les conditions) : le résultat affiché est X.
+   18-12 : le temps choisi compte (« min » : {q, v, p: [[minutes au moins, au plus] de chaque option]}) : trois séances au moins
+   dans ce temps, dont la première ; une première fois commence par une séance courte (« court », 7 minutes), et une séance de
+   sommeil (1 en quatrième : [id, clé, si, 1]) peut passer devant. Une séance hors de ce temps le dit (« h » : {plus, moins,
+   debut}). « x » : [[condition, [id, …]], …], une réponse écarte des séances. Clé « @clé » : phrase composée, la réponse de la
+   personne (« a ») + « j » + ce que fait la séance (« s » : {id: …}). Quiz sans question de temps : « vise » {résultat: minutes}, et
+   une seule séance au-delà du double, tant que d'autres conviennent. « {r:ID} » dans une phrase (t) et <span data-rep="ID"> : la réponse donnée, dans les mots de la
+   personne. data-medis-cles="clé,clé" sur [data-medis-lien] : la première séance proposée pour l'une de ces raisons.
+   « exclus » dans la configuration (mode profil) : [[condition, profil], …], une réponse écarte un profil qui la contredit. */
 (function () {
   'use strict';
   var parti = false;
   // libellés propres au moteur, absents des libellés communs (une page peut les remplacer dans sa clé « t »)
   var LIB = {
-    fr: { appris_plus: 'Voir les {n} notions', appris_moins: 'Réduire la liste', eco: 'Ta réponse' },
-    en: { appris_plus: 'See all {n} ideas', appris_moins: 'Show fewer', eco: 'Your answer' },
-    es: { appris_plus: 'Ver las {n} ideas', appris_moins: 'Ver menos', eco: 'Tu respuesta' }
+    fr: { appris_plus: 'Voir les {n} notions', appris_moins: 'Réduire la liste', eco: 'Ta réponse',
+          vu: 'Déjà écoutée le {d}', vu_auj: 'Déjà écoutée aujourd’hui', vu_hier: 'Déjà écoutée hier',
+          mois: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] },
+    en: { appris_plus: 'See all {n} ideas', appris_moins: 'Show fewer', eco: 'Your answer',
+          vu: 'You listened on {d}', vu_auj: 'You listened today', vu_hier: 'You listened yesterday',
+          mois: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] },
+    es: { appris_plus: 'Ver las {n} ideas', appris_moins: 'Ver menos', eco: 'Tu respuesta',
+          vu: 'Ya la escuchaste el {d}', vu_auj: 'Ya la escuchaste hoy', vu_hier: 'Ya la escuchaste ayer',
+          mois: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] }
   };
   var CSS = [
     /* bonne et mauvaise réponse : plus fortes que l'état « coché » */
@@ -163,7 +194,21 @@
     '.ot-pc-eco i{font-style:normal;font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 7px 0 0}',
     /* corrigé du quiz : l'icône de la question, à droite */
     '.ot-pc .ot-recap li.ic{padding-right:60px;min-height:58px;box-sizing:border-box}',
-    '.ot-pc .ot-recap .ot-pc-rc-i{position:absolute;right:11px;top:9px;width:38px;height:38px;margin:0;border:0;object-fit:contain}'
+    '.ot-pc .ot-recap .ot-pc-rc-i{position:absolute;right:11px;top:9px;width:38px;height:38px;margin:0;border:0;object-fit:contain}',
+    /* méditations de fin de quiz (data-medis) : la phrase qui reprend tes réponses, « Déjà écoutée » dans l'app */
+    '.ot-pc-md[hidden],.ot-pc-md-p[hidden],.ot-pc-pas[hidden]{display:none}',
+    '.ot-pc-pas{margin:18px 0 8px;padding:13px 16px 14px;border-radius:16px;border:1px solid rgba(var(--acc-rgb),.38);background:rgba(var(--acc-rgb),.08)}',
+    '.ot-pc-pas .ot-r-t{margin:0 0 5px}',
+    '.ot-pc-pas p:not(.ot-r-t){margin:0;font-size:16.5px;line-height:1.55}',
+    '.ot-pc-pas a{color:var(--accc);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}',
+    '.ot-pc-md-p{margin:-3px 0 12px;font-size:14.5px;line-height:1.5;color:var(--muted)}',
+    '.ot-pc-md .ot-med a{align-items:start}',
+    '.ot-pc-md .ot-med .ot-pc-pq{margin-top:5px;font-size:14px;line-height:1.5;color:var(--ink)}',
+    '.ot-pc-md .ot-med .ot-pc-pq:empty{display:none}',
+    '.ot-pc-md .ot-med .ot-pc-vu{display:flex;align-items:center;gap:7px;margin-top:7px;font:600 12px/1.3 "Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacing:.02em;color:var(--gold)}',
+    '.ot-pc-md .ot-med .ot-pc-vu[hidden]{display:none}',
+    '.ot-pc-md .ot-med .ot-pc-vu::before{content:"\\2713";flex:none;display:flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;',
+    ' font:700 10px/1 system-ui,sans-serif;color:#1a1830;background:linear-gradient(180deg,#F3D9A4,#D4AF6A)}'
   ].join('\n');
   function styles() {
     if (document.getElementById('ot-pc-css')) return;
@@ -439,6 +484,11 @@
         var total = ks.reduce(function (s, k) { return s + Math.max(0, pts[k]); }, 0) || 1;
         var part = function (k) { return accord ? (poss[k] ? Math.max(0, pts[k]) / poss[k] : 0) : Math.max(0, pts[k]) / total; };
         ks.sort(function (a, b) { return (accord ? part(b) - part(a) : 0) || pts[b] - pts[a] || ordre.indexOf(a) - ordre.indexOf(b); });
+        if (cfg.exclus) {   // 18-12 : une réponse écarte un profil qui la contredit ([[condition, profil], …]) : il passe à la fin
+          var hors = cfg.exclus.filter(function (x) { return vrai(x[0], r, R, QQ); }).map(function (x) { return x[1]; });
+          var reste = ks.filter(function (k) { return hors.indexOf(k) < 0; });
+          if (reste.length) ks = reste.concat(ks.filter(function (k) { return hors.indexOf(k) >= 0; }));
+        }
         r.cle = ks[0]; r.points = pts; r.ordre = ks.slice(); r.pc = {};
         ks.forEach(function (k) { r.pc[k] = Math.min(100, Math.round(part(k) * 100)); });
         r.classement = ks.slice(0, cfg.n_classement || 3).map(function (k) {
@@ -499,6 +549,7 @@
         var js = R[n] || [], vs = val.split(',').map(Number), un = js.some(function (j) { return vs.indexOf(j) >= 0; });
         return op === '!=' ? !un : un;
       }
+      if (t === 'cle' && k) return String(r.cle) === k;   // 12-12 : le résultat affiché
       if (!op || val === '' || isNaN(nb)) { if (window.console) console.warn('MDO parcours : condition illisible « ' + a + ' »'); return false; }
       if (t === 'v') { var i2 = cherche(k); return i2 >= 0 && compare(valeurQ(QQ[i2], R[i2]), op, nb); }
       if (t === 'axe') return !!(r.axes && r.axes[k]) && compare(r.axes[k].pc, op, nb);
@@ -588,6 +639,188 @@
       }, 40);
     }
 
+    // ───── méditations de fin de quiz (12-12, voir l'en-tête) ─────
+    var MD = cfg.medis || null, mdL = null, mdEtat = null;
+    var fnApp = function (nom) { return typeof M[nom] === 'function' ? M[nom] : null; };   // pont v2 : appels prudents
+    function jourDe(x) {   // 'AAAA-MM-JJ' à l'heure du téléphone ('' si illisible)
+      var f = fnApp('jourLocal');
+      if (f) { try { var s = f.call(M, x); if (s || x != null) return s || ''; } catch (e) {} }
+      if (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)) return x;
+      var d = x == null ? new Date() : new Date(x);
+      if (isNaN(d.getTime())) return '';
+      var m = d.getMonth() + 1, j = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (j < 10 ? '0' : '') + j;
+    }
+    function dateVu(j) {   // « Déjà écoutée le 3 décembre » (aujourd'hui, hier ; l'année si ce n'est pas celle-ci)
+      var a = j.split('-'), y = +a[0], m = +a[1], d = +a[2], auj = new Date(), hier = new Date();
+      hier.setDate(hier.getDate() - 1);
+      if (j === jourDe(auj)) return lib('vu_auj');
+      if (j === jourDe(hier)) return lib('vu_hier');
+      var mo = (LB.mois || LIB.fr.mois)[m - 1] || '', an = y !== auj.getFullYear(), s;
+      if (LANG === 'en') s = mo + ' ' + d + (an ? ', ' + y : '');
+      else if (LANG === 'es') s = d + ' de ' + mo + (an ? ' de ' + y : '');
+      else s = (d === 1 ? '1er' : d) + ' ' + mo + (an ? ' ' + y : '');
+      return lib('vu', { d: s });
+    }
+    function historique() {   // séances terminées dans l'app : dernière écoute de chaque séance, nombre de séances
+      var f = fnApp('seancesApp'), s = [], vu = {}, n = 0;
+      try { s = (f && f.call(M)) || []; } catch (e) { s = []; }
+      for (var k = 0; k < s.length; k++) {
+        var x = s[k]; if (!x || x.id == null) continue;
+        n++;   // une séance inconnue du catalogue compte comme pratique, elle ne s'affiche jamais
+        var j = x.d ? jourDe(x.d) : '';
+        if (j && (!vu[x.id] || j > vu[x.id])) vu[x.id] = j;
+      }
+      return { vu: vu, n: n };
+    }
+    function ouverte(id) {   // true, false, ou null quand l'app ne le dit pas (site, app sans pont v2)
+      var f = fnApp('seanceOuverte'), v = null;
+      try { v = f ? f.call(M, id) : null; } catch (e) { v = null; }
+      return v === true || v === false ? v : null;
+    }
+    function reponseQ(x, R, QQ) {   // valeur d'une réponse selon une table {q: id, v: [valeur de chaque option]}
+      if (!x || !x.q || !x.v) return null;
+      var n = indexQ(String(x.q), QQ), js = n >= 0 ? R[n] : null;
+      if (!js || !js.length || x.v[js[0]] == null) return null;
+      return +x.v[js[0]];
+    }
+    function reponseT(id, R, QQ) {   // la réponse choisie, dans les mots de la personne (« très souvent »), sans majuscule
+      var n = indexQ(String(id), QQ), o = n >= 0 ? (QQ[n].options || [])[(R[n] || [])[0]] : null, t = String((o && o.t) || '');
+      return t.charAt(0).toLowerCase() + t.slice(1);
+    }
+    function cite(h, R, QQ) {   // « {r:pensees} » dans une phrase : la réponse donnée à cette question
+      return h.replace(/\{r:([\w-]+)\}/g, function (_, id) { return E(reponseT(id, R, QQ)); });
+    }
+    function seancesL() {   // les séances écrites une fois dans la page : {id: <li>}
+      if (mdL) return mdL;
+      var t = root.querySelector('template[data-medis-l]') || document.querySelector('template[data-medis-l]');
+      mdL = {};
+      if (t && t.content) chaque(t.content.querySelectorAll('li[data-id]'), function (li) { mdL[li.getAttribute('data-id')] = li; });
+      return mdL;
+    }
+    function phraseMd(x) {   // phrase d'une séance : écrite en entier (t), ou « @clé » = la réponse de la personne (a) + ce que fait la séance (s)
+      var k = String(x[1] || '');
+      if (k.charAt(0) !== '@') return (MD.t || {})[k] || '';
+      var a = (MD.a || {})[k.slice(1)], f = (MD.s || {})[x[0]];
+      return a && f ? a + (MD.j || ': ') + f + '.' : '';
+    }
+    function medisChoix(r, R, QQ) {
+      var L = seancesL(), Hs = historique(), N = Math.max(1, +MD.n || 5), MIN = Math.min(N, Math.max(1, +MD.plancher || 3));
+      var exp = reponseQ(MD.niv, R, QQ);
+      if (exp == null) exp = Hs.n >= 20 ? 2 : Hs.n >= 5 ? 1 : -1;   // sans question : la pratique vue dans l'app, sinon inconnue
+      var vise = reponseQ(MD.min, R, QQ) || (MD.vise || {})[r.cle] || 0;   // minutes visées : ta réponse, sinon celles du résultat
+      var iT = MD.min && MD.min.p ? indexQ(String(MD.min.q), QQ) : -1, jT = iT >= 0 && R[iT] && R[iT].length ? R[iT][0] : -1;
+      var pl = jT >= 0 ? MD.min.p[jT] || null : null;   // le temps choisi : [minutes au moins, minutes au plus]
+      var court = pl && !pl[0] ? pl[1] : MD.court || 7;   // « courte » : le temps le plus court, sinon 7 minutes
+      var non = {}, meil = {}, g = 0, deb = null;
+      (MD.x || []).forEach(function (x) { if (vrai(x[0], r, R, QQ)) x[1].forEach(function (id) { non[id] = 1; }); });   // une réponse écarte des séances
+      function cout(x) {   // plus petit = proposé d'abord
+        var c = x.base ? 1.2 + x.k * 0.6 : x.g * 0.45 + x.k * 1.5;   // la 2e séance d'une réponse passe après trois autres réponses
+        if (pl) { if (!x.dans && !x.dort) c += 1.5 + Math.min(1.5, Math.max(pl[0] - x.min, x.min - pl[1]) / Math.max(5, vise)); }
+        else if (vise > 0 && !x.dort) { var d = x.min - vise; c += d > 0 ? Math.min(2.4, d / vise) : Math.min(0.8, -d / vise * 0.5); }
+        if (exp === 0 && x.niv === 1) c += 0.35;
+        if (x.ouv === false) c += 8;                 // fermée dans l'app : seulement s'il le faut
+        else if (x.ouv === null && !x.o0) c += 0.5;  // sur le site : celles qu'on écoute dès le premier jour passent devant
+        if (x.vu) c += 1.6;                          // déjà écoutée : après celles qui ne l'ont pas encore été
+        return c;
+      }
+      function regle(xs, rg, base) {
+        var ys = [];
+        xs.forEach(function (x, n) {
+          var id = String(x[0]), li = L[id]; if (!li || non[id] || !phraseMd(x)) return;
+          var niv = +li.getAttribute('data-niv') || 0, min = +li.getAttribute('data-min') || 0;
+          if ((niv > 1 && exp !== 2) || (x[2] && !vrai(x[2], r, R, QQ))) return;   // jamais de séance avancée pour qui débute
+          ys.push({ id: id, t: String(x[1]), g: rg, n: n, base: base, dort: !!x[3], min: min, niv: niv, ouv: ouverte(id), o0: li.hasAttribute('data-o0'),
+                    vu: Hs.vu[id] || '', dans: !pl || (min >= pl[0] && min <= pl[1]) });
+        });
+        // pour une même réponse : les séances ouvertes, puis celles du temps choisi (une séance de sommeil plus longue garde sa place), puis l'ordre écrit
+        var rg2 = function (x) { return (x.dans ? 0 : 1) + (x.dort && x.min >= pl[0] ? 0 : 1); };
+        ys.sort(function (a, b) { return (a.ouv === false) - (b.ouv === false) || (pl ? rg2(a) - rg2(b) : 0) || a.n - b.n; });
+        ys.forEach(function (x, k) {
+          x.k = k; x.c = cout(x); if (!meil[x.id] || x.c < meil[x.id].c) meil[x.id] = x;   // sa meilleure raison
+          if (exp || x.niv || x.dort || x.ouv === false || x.min > court) return;   // la première séance d'une première fois : courte, dans l'ordre écrit
+          x.c0 = (base ? 1.2 + x.n * 0.6 : rg * 0.45 + x.n * 1.5) + (x.vu ? 1.6 : 0); if (!deb || x.c0 < deb.c0) deb = x;
+        });
+      }
+      (MD.r || []).forEach(function (x) { if (x && x[1] && vrai(x[0], r, R, QQ)) regle(x[1], g++, false); });
+      regle((MD.b || {})[r.cle] || [], 'b', true);
+      if (pl && deb) meil[deb.id] = deb;
+      var ok = Object.keys(meil).map(function (id) { return meil[id]; });
+      ok.sort(function (a, b) { return a.c - b.c || (a.id < b.id ? -1 : 1); });
+      var out = [], par = {}, nb = 0, nd = 0, lg = 0, tete = pl ? deb : null;
+      function libre(x) { return out.indexOf(x) < 0 && x.ouv !== false; }
+      function place(x) { return x.base ? nb < 1 : (par[x.g] || 0) < 2; }   // deux séances au plus par réponse, une du résultat
+      function prend(x) { out.push(x); if (x.base) nb++; else par[x.g] = (par[x.g] || 0) + 1; if (x.dans) nd++; }
+      function chacune(f) { ok.forEach(function (x) { if (out.length < N && libre(x) && f(x)) prend(x); }); }
+      if (pl) {   // le temps choisi : trois séances au moins, dont la première (une première fois commence court, une séance de sommeil plus longue peut passer devant)
+        tete = tete || ok.filter(function (x) { return libre(x) && (x.dans || (x.dort && x.min > pl[1])); })[0] || null;
+        if (tete) prend(tete);
+        chacune(function (x) { return nd < MIN && x.dans && place(x); });
+        chacune(function (x) { return nd < MIN && x.dans; });
+      }
+      chacune(function (x) {   // une seule séance au-delà du double du temps visé, tant que d'autres conviennent
+        if (!place(x)) return false;
+        if (!pl && vise > 0 && x.min > 2 * vise && !x.dort) { if (lg) return false; lg++; }
+        return true;
+      });
+      chacune(place);
+      [function (x) { return x.ouv !== false; }, function () { return true; }].forEach(function (f) {   // pas assez : on relâche
+        ok.forEach(function (x) { if (out.length < MIN && out.indexOf(x) < 0 && f(x)) prend(x); });
+      });
+      // le thème du résultat a toujours sa séance : sinon elle prend la place de la moins utile, sans toucher au temps choisi
+      var TH = ((MD.b || {})[r.cle] || []).map(function (x) { return String(x[0]); });
+      if (out.length >= N && TH.length && !out.some(function (x) { return TH.indexOf(x.id) >= 0; })) {
+        var th = ok.filter(function (x) { return x.base && libre(x) && x.dans; })[0] || ok.filter(function (x) { return x.base && libre(x); })[0];
+        var vic = th ? out.filter(function (x) { return x !== tete && (!pl || nd - (x.dans ? 1 : 0) + (th.dans ? 1 : 0) >= MIN); }).sort(function (a, b) { return b.c - a.c; })[0] : null;
+        if (vic) out[out.indexOf(vic)] = th;
+      }
+      out.sort(function (a, b) { return (b === tete) - (a === tete) || a.c - b.c; });
+      out.forEach(function (x) {   // hors du temps choisi : la phrase le dit (pour dormir, elle dit déjà qu'on peut s'endormir avant la fin)
+        x.h = !pl || x.dans ? '' : x === tete && exp === 0 ? 'debut' : x.min < pl[0] ? 'moins' : x.dort ? '' : 'plus';
+      });
+      return out;
+    }
+    function medisRendu(box, choix) {
+      var ul = box.querySelector('ul'), L = seancesL(); if (!ul) return;
+      var actif = document.activeElement, garde = actif && ul.contains(actif) && actif.closest ? actif.closest('li[data-id]') : null;
+      var idf = garde ? garde.getAttribute('data-id') : '';
+      ul.innerHTML = '';
+      choix.forEach(function (x) {
+        var li = L[x.id].cloneNode(true), pq = li.querySelector('[data-medis-pq]'), vu = li.querySelector('[data-medis-vu]');
+        if (pq) pq.innerHTML = cite(riche(phraseMd([x.id, x.t])), mdEtat.R, mdEtat.QQ) + (x.h && MD.h && MD.h[x.h] ? ' ' + E(MD.h[x.h]) : '');
+        if (vu) { vu.textContent = x.vu ? dateVu(x.vu) : ''; vu.hidden = !x.vu; }
+        ul.appendChild(li);
+      });
+      box.hidden = !choix.length;
+      chaque(ecrans.res.querySelectorAll('[data-medis-lien]'), function (a) {   // le premier pas du bilan : la première séance, ou celle d'une des phrases data-medis-cles
+        var cl = String(a.getAttribute('data-medis-cles') || '').split(',');
+        var xs = choix.filter(function (y) { return cl.indexOf(y.t.replace('@', '')) >= 0; }), x = xs.filter(function (y) { return !y.h; })[0] || xs[0] || choix[0];
+        var p = x ? L[x.id].querySelector('a[href]') : null, t = p && p.querySelector('b');
+        var un = a.closest ? a.closest('[data-medis-un]') : null;
+        if (un) un.hidden = !t;
+        if (!t) return;
+        a.setAttribute('href', p.getAttribute('href'));
+        a.textContent = t.textContent;
+      });
+      if (idf) { var a = ul.querySelector('li[data-id="' + idf + '"] a'); if (a) { try { a.focus({ preventScroll: true }); } catch (e) {} } }
+    }
+    function medis(res, r, R, QQ) {
+      var box = res.querySelector('[data-medis]');
+      if (!box) return;
+      if (!MD) { box.hidden = true; return; }
+      mdEtat = { box: box, r: r, R: R, QQ: QQ };
+      medisRendu(box, medisChoix(r, R, QQ));
+    }
+    if (MD && fnApp('surSeancesApp')) {   // l'app renvoie séances et ouvertes : le choix, l'ordre et « Déjà écoutée » suivent
+      try {
+        M.surSeancesApp(function () {
+          var e = mdEtat;
+          if (!e || !e.box || !e.box.isConnected || ecrans.res.hidden) return;
+          medisRendu(e.box, medisChoix(e.r, e.R, e.QQ));
+        });
+      } catch (e) {}
+    }
+
     // ───── ce que tu as appris ─────
     function notions(QQ) {   // les notions vues pendant le parcours, dans l'ordre des questions
       var out = [];
@@ -652,6 +885,8 @@
       ecrans.res.innerHTML = html + '<div class="ot-pc-fin"><button type="button" class="ot-btn2" data-refaire>' + E(M.t('refaire')) + '</button>'
         + (cfg.partage ? '<button type="button" class="ot-btn2" data-pc-partage>' + E(M.t('partager')) + '</button>' : '') + '</div>';
       surMesure(ecrans.res, r, R, QQ);
+      chaque(ecrans.res.querySelectorAll('[data-rep]'), function (x) { x.textContent = reponseT(x.getAttribute('data-rep'), R, QQ); });
+      medis(ecrans.res, r, R, QQ);
       var cl = ecrans.res.querySelector('[data-classement]');
       if (cl && r.classement && r.classement.length) barres(cl, r.classement);
       var ax = ecrans.res.querySelector('[data-axes]');

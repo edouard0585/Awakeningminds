@@ -24,6 +24,7 @@ data-ty-cmp>, posé par types.js).
 ATTENTION : « types » est aussi un module de Python ; outils.ui() ne trouve ce fichier que grâce au contournement installé
 par test.py et programme.py (_charge_types)."""
 import math, random, sys
+import seances_quiz as sq
 
 JS = ['commun', 'types', 'parcours']
 # Les huit styles, dans l'ordre de la carte (pleine conscience en haut, puis sens des aiguilles d'une montre, 45° chacun)
@@ -140,16 +141,174 @@ EXCLUS = {'corps': {'bouger'}, 'souffle': {'stress'}}   # déjà dit par l'astuc
 COURT = 'o:temps=0|o:endroit=2'   # « ce soir » en version courte
 PROCHE = 0.85                     # style complémentaire : sa part vaut au moins 85 % de celle du premier
 
-# Séances de l'app de chaque style (toutes ouvertes dès le départ) ; leur « pourquoi » est dans le JSON (outil.pourquoi).
-# Le bilan en montre quatre : les deux premières du style, puis celles de tes réponses (SEANCES_SI), puis les autres.
-SEANCES = {'attention': ['appren02', 'tradi02', 'appren06', 'appren04'], 'zen': ['learnFirstSilence', 'lieux02', 'buddhi03', 'tradi04'],
-           'mantra': ['ombre01', 'tradi08', 'visual04'], 'coeur': ['cons06', 'tradi03', 'croiss03', 'croiss06'],
-           'visualisation': ['visual03', 'visual02', 'lieux04', 'miniav02'], 'voyage': ['consci05', 'shaman03', 'guides04', 'microd01'],
-           'corps': ['chi01', 'chi02', 'corps05', '4minut05'], 'souffle': ['corps01', 'corps04', 'corps02', '4minut01']}
-COURTE = {'attention': 'tradi01', 'zen': 'tradi06', 'mantra': 'tradi08', 'coeur': 'tradi07', 'visualisation': '4minut02',
-          'voyage': '4minut01', 'corps': 'tradi05', 'souffle': '4minut04'}   # la séance de 7 minutes au plus de chaque style
-SEANCES_SI = [('o:niveau=0', 'appren08'), ('o:temps=0', None), ('o:attente=1|o:endroit=0', 'corpsc03'), ('o:obstacle=0', 'appren05'),
-              ('o:obstacle=1', 'appren04'), ('o:obstacle=2|o:immobile=2', 'chi04'), ('o:endroit=3', 'tradi05'), ('o:son=4', 'learnFirstSilence')]
+# 18-12 : une réponse écarte le style qui la contredit (« répéter m'ennuie » ne mène jamais au mantra, « je préfère garder les
+# pieds sur terre » jamais au voyage, « mon corps a besoin de bouger » jamais au zen immobile)
+EXCLUS_STYLES = [('o:repetition=2,3', 'mantra'), ('o:explorer=2,3', 'voyage'), ('o:immobile=2 | o:obstacle=2', 'zen')]
+# Séances de fin de quiz (18-12, seances_quiz.py) : réponse → séances, de la plus importante à la moins importante ; chaque
+# séance porte la clé de sa phrase (outil.medis du JSON). D'abord ce dont tu as besoin (dormir, première fois, ce qui te
+# freine), puis une réponse qui va avec le style obtenu (cle:…), puis où et comment tu médites, puis le reste.
+NIVEAUX = [0, 1, 1, 2]      # 0 = jamais, 1 = quelques fois ou de temps en temps, 2 = presque tous les jours
+# « temps » → minutes visées, au moins, au plus. « Moins de cinq minutes » : des séances de 3 à 5 minutes.
+PLAGES = [(4, 0, 5)] + sq.PLAGES[1:]
+# Séances de fin de quiz (12-12 ; 18-12 : le temps choisi compte ; seances_quiz.py). Pour chaque réponse, des séances courtes,
+# moyennes et longues, de la plus importante à la moins importante. « id=clé » : phrase écrite (outil.medis) ; « id » seul :
+# la réponse, puis ce que fait la séance ; « + » : séance de sommeil.
+S = {
+    'dormir': 'corpsc03=dormir+ 4minut05 4minut03 4minut01 tradi10 corps04 lieux04 appren01 lieux02 corps05 cons02 visual07 corpsc01 reves02=dormir_voyage+ guides01',
+    'premiere': 'appren08=premiere 4minut01=premiere_refuge learnFirstSilence 4minut05 appren02 appren06 appren01 appren05 appren07 guides01 miniav01 visual07',
+    'pensees_deja': 'appren05=pensees_deja 4minut04 tradi02 appren04 buddhi03 consci06 chi02',
+    'pensees_trains': 'appren05=pensees_trains buddhi03=pensees_epee 4minut04 tradi10 tradi02 tradi01 appren04 consci06 chi02 consci03',
+    'endort_yeux': 'appren04=endort_yeux chi03=endort_arbre 4minut04 4minut03 tradi05 visual03 chi01 chi04 miniav04',
+    'bouger_qi': 'chi04=bouger_qi tradi05=bouger_marche 4minut04 4minut05 corps03 appren06 chi01 miniav04',
+    'plusloin_nondual': 'cosmiq01=plusloin_nondual trance07 3emeoe03 cosmiq02 learnFirstSilence tradi06 corps03',
+    'plusloin_vide': 'consci06=plusloin_vide learnFirstSilence tradi06 corps03 consci05 buddhi01 shaman01',
+    'vide_planete': 'miniav02=vide_planete appren08=vide_comprendre 4minut04 4minut02 tradi02 lieux04 guides05 visual05 miniav01 shaman02',
+    'ennui_planete': 'miniav02=ennui_planete visual02=ennui_papillon 4minut02 4minut01 tradi06 appren06 lieux06 visual06 miniav03 miniav04 miniav01',
+    'temple': 'lieux02=temple lieux03 learnFirstSilence tradi06 tradi02 lieux01 buddhi01',
+    'silence_temple': 'lieux03=silence_temple learnFirstSilence tradi06 lieux06 lieux02 lieux01 consci06 chi03',
+    'immobile_plaisir': 'chi03=immobile_plaisir learnFirstSilence tradi02 tradi06 lieux01 consci06 corpsc04',
+    'paix_arbre': 'lieux01=paix_arbre 4minut01 4minut03 cons06 lieux04 lieux02 guides01 corpsc01',
+    'tambour_feu': 'trance02=tambour_avance shaman02=tambour_feu shaman03 shaman01',
+    'mondes_archives': 'savoir01=mondes_archives guides04=mondes_signe 4minut01 tradi06 corps03 lieux05 consci04 shaman02 consci01',
+    'figure_chamane': 'shaman03=figure_chamane shaman02 shaman01 shaman04',
+    'rituels': 'shaman03=rituels lieux05 lieux07 shaman02',
+    'feu': 'shaman02=feu lieux07 visual06 lieux05',
+    'figure_qi': 'chi01=figure_qi tradi07 chi02 chi03 chi04',
+    'emotion_bouger': 'chi04=emotion_bouger 4minut05 tradi05 corps03 ombre02',
+    'energie': 'chi01=energie 4minut10 tradi07 corps04 chi02 chi03 corpsc01',
+    'corps_tete': 'appren03=corps_tete 4minut05 tradi01 appren01 corpsc01',
+    'phrase': 'ombre01=phrase 4minut07 cons06 buddhi06 consci03',
+    'priere': 'tradi08=priere tradi09=priere_mots ombre01 cons06 guides01',
+    'ami': 'cons06=ami 4minut07 ombre08 croiss02 ombre04 guides03',
+    'emotion_coeur': 'croiss04=emotion_coeur ombre07=coeur_main cons06 4minut08 guides03',
+    'ecrire': 'guides01=ecrire 4minut02 tradi04 cons06 savoir02',
+    'scene_epreuve': '4minut07=scene_epreuve croiss07=scene_gares croiss09 consci07',
+    'grotte': 'lieux06=grotte visual04 visual05',
+    'plage': 'lieux04=plage corps05 visual06',
+    'imagination': 'visual02=imagination 4minut02 lieux06 miniav02 visual05 visual06 miniav03',
+    'voyage_train': 'miniav01=voyage_train 4minut02 lieux05 miniav02 lieux07 visual06',
+    'expire': 'corps01=expire 4minut05 4minut01 corps04 corps02 chi02 consci03',
+    'emotion_souffle': 'croiss01=emotion_souffle tradi03 4minut08 corps04 buddhi02',
+    'vagues': 'lieux04=vagues corps05 visual04',
+    'emotion_nuage': 'appren05=emotion_nuage 4minut08 tradi01 croiss01 consci06',
+    'presence_bouchee': 'appren06=presence_bouchee 4minut04 4minut03 appren04 appren07 visual03 miniav04',
+    'terre_sens': 'appren07=terre_sens 4minut04 tradi05 appren06 visual03 chi04',
+    'calmer_objet': '4minut04=calmer_objet 4minut05=calmer_corps corps07 corps04 lieux04 corps05 guides05 shaman03 consci03 corpsc01',
+    'douceur_paix': 'cons06=douceur_paix tradi07=douceur_sourire 4minut03 4minut02 ombre08 croiss02 ombre04 croiss04 guides03 buddhi02 guides01',
+    'conscience_reve': 'consci05=conscience_reve guides04=conscience_signe learnFirstSilence tradi06 corps03 consci04 savoir01 consci01 reves01 shaman02',
+    'concentrer_point': 'tradi02=concentrer_point appren02=concentrer_souffle 4minut04 learnFirstSilence appren04 visual03 visual04 corpsc04 chakra01 chi02',
+    'curiosite': 'tradi06 4minut01 learnFirstSilence lieux05 appren06 appren07 miniav02 savoir01 buddhi01 miniav01',
+    'lit': 'corpsc03=lit+ 4minut05 tradi10 corps04 lieux02 visual07 reves02+ guides01',
+    'transports_refuge': '4minut01=transports_refuge appren04=transports_yeux 4minut04 4minut03 tradi02 appren07 visual04 miniav01',
+    'dehors_foret': 'tradi05=dehors_foret 4minut03 4minut04 appren04 lieux05 appren07 chi03 shaman01',
+    'emotion_accueil': 'croiss01=emotion_accueil ombre06=emotion_dire 4minut08 tradi01 ombre03 buddhi02 buddhi05',
+    'emotion_forme': 'ombre02 ombre06 4minut08 buddhi05 tradi01',
+    'epaules': '4minut05=epaules 4minut07 tradi07 corps04 corps05 chi04 corpsc01',
+    'observe': 'tradi01 4minut04 learnFirstSilence appren05=observe_trains appren03 consci06 croiss01',
+    'sacre_souffle': 'tradi03 corps01 corps04 4minut01 ombre01 chi02',
+    'chant': 'visual04 ombre01 tradi07 consci03',
+    'silence': 'learnFirstSilence tradi06 lieux03 lieux06 consci06 chi03',
+    'oiseaux': 'tradi05=oiseaux 4minut03 lieux04 visual02 shaman01',
+    'bienveillance': 'cons06 4minut03 tradi03 croiss04 guides01 buddhi02',
+    'concentration': '4minut04 tradi02 appren02 visual03 corpsc04 chi02',
+    'foret': 'tradi05=foret lieux05 visual02 shaman01',
+    'chambre': 'visual07 4minut01 appren01 tradi07',
+    'voix_guide': 'guides04 4minut02 lieux06 miniav02 guides05 miniav01 shaman02',
+}
+REGLES = sq.regles([(si, k, S[k]) for si, k in [
+    ('o:attente=1', 'dormir'),
+    ('o:niveau=0', 'premiere'),
+    ('o:obstacle=0 & o:avant=1', 'pensees_deja'), ('o:obstacle=0 & !o:avant=1', 'pensees_trains'),
+    ('o:obstacle=1 & !o:attente=1', 'endort_yeux'),
+    ('o:obstacle=2 | o:immobile=2', 'bouger_qi'),
+    ('o:obstacle=5 & o:niveau=3', 'plusloin_nondual'), ('o:obstacle=5 & !o:niveau=0 & !o:niveau=3', 'plusloin_vide'),
+    ('o:obstacle=3', 'vide_planete'), ('o:obstacle=4', 'ennui_planete'),
+    ('o:endroit=0 & !o:attente=1 & !o:obstacle=1', 'lit'),
+    # d'abord les réponses qui vont avec le style trouvé
+    ('cle:zen & o:lieu=0', 'temple'), ('cle:zen & o:sacre=4', 'silence_temple'), ('cle:zen & o:immobile=0', 'immobile_plaisir'),
+    ('cle:zen & o:developper=1', 'paix_arbre'), ('cle:zen & o:son=4', 'silence'),
+    ('cle:voyage & o:son=3', 'tambour_feu'), ('cle:voyage & o:explorer=0', 'mondes_archives'), ('cle:voyage & o:figure=2', 'figure_chamane'),
+    ('cle:voyage & o:sacre=1', 'rituels'), ('cle:voyage & o:lieu=4', 'feu'),
+    ('cle:corps & o:figure=1', 'figure_qi'), ('cle:corps & o:emotion=3', 'emotion_bouger'), ('cle:corps & o:developper=4', 'energie'),
+    ('cle:corps & o:parole=3', 'corps_tete'),
+    ('cle:mantra & o:avant=2', 'phrase'), ('cle:mantra & o:sacre=0', 'priere'), ('cle:mantra & o:son=1', 'chant'),
+    ('cle:coeur & o:avant=5', 'ami'), ('cle:coeur & o:emotion=2', 'emotion_coeur'), ('cle:coeur & o:plage=4', 'ecrire'),
+    ('cle:coeur & o:developper=2', 'bienveillance'),
+    ('cle:visualisation & o:avant=3', 'scene_epreuve'), ('cle:visualisation & o:lieu=2', 'grotte'), ('cle:visualisation & o:lieu=3', 'plage'),
+    ('cle:visualisation & o:developper=3', 'imagination'), ('cle:visualisation & o:rythme=4', 'voyage_train'),
+    ('cle:souffle & o:avant=0', 'expire'), ('cle:souffle & o:emotion=1', 'emotion_souffle'), ('cle:souffle & o:son=5', 'vagues'),
+    ('cle:souffle & o:sacre=2', 'sacre_souffle'),
+    ('cle:attention & o:emotion=0', 'emotion_nuage'), ('cle:attention & o:developper=0', 'presence_bouchee'),
+    ('cle:attention & o:explorer=2', 'terre_sens'), ('cle:attention & o:avant=1 & !o:obstacle=0', 'observe'),
+    # puis ce que tu attends, l'endroit, et le reste
+    ('o:attente=0', 'calmer_objet'), ('o:attente=2', 'douceur_paix'), ('o:attente=3', 'conscience_reve'), ('o:attente=4', 'concentrer_point'),
+    ('o:endroit=2', 'transports_refuge'), ('o:endroit=3', 'dehors_foret'),
+    ('o:emotion=5', 'emotion_accueil'), ('o:emotion=3 & !cle:corps', 'emotion_bouger'), ('o:emotion=2 & !cle:coeur', 'emotion_coeur'),
+    ('o:emotion=4', 'emotion_forme'),
+    ('o:avant=0 & !cle:souffle', 'expire'), ('o:avant=2 & !cle:mantra', 'phrase'), ('o:avant=3 & !cle:visualisation', 'scene_epreuve'),
+    ('o:avant=4', 'epaules'), ('o:avant=5 & !cle:coeur', 'ami'), ('o:avant=1 & !o:obstacle=0 & !cle:attention', 'observe'),
+    ('o:sacre=0 & !cle:mantra', 'priere'), ('o:sacre=1 & !cle:voyage', 'rituels'), ('o:sacre=4 & !cle:zen', 'silence_temple'),
+    ('o:sacre=2 & !cle:souffle', 'sacre_souffle'),
+    ('o:son=3 & !cle:voyage', 'tambour_feu'), ('o:son=5 & !cle:souffle', 'vagues'), ('o:son=0', 'oiseaux'), ('o:son=1 & !cle:mantra', 'chant'),
+    ('o:developper=4 & !cle:corps', 'energie'), ('o:developper=0 & !cle:attention', 'presence_bouchee'),
+    ('o:developper=3 & !cle:visualisation', 'imagination'), ('o:developper=1 & !cle:zen', 'paix_arbre'),
+    ('o:developper=2 & !cle:coeur', 'bienveillance'), ('o:developper=5 & !o:attente=4', 'concentration'),
+    ('o:lieu=0 & !cle:zen', 'temple'), ('o:lieu=2 & !cle:visualisation', 'grotte'), ('o:lieu=3 & !cle:visualisation', 'plage'),
+    ('o:lieu=4 & !cle:voyage', 'feu'), ('o:lieu=1', 'foret'), ('o:lieu=5', 'chambre'),
+    ('o:explorer=0 & !cle:voyage', 'mondes_archives'), ('o:explorer=1', 'voix_guide'), ('o:explorer=2 & !cle:attention', 'terre_sens'),
+    ('o:attente=5', 'curiosite'), ('o:plage=4 & !cle:coeur', 'ecrire'), ('o:parole=3 & !cle:corps', 'corps_tete'),
+    ('o:rythme=4 & !cle:visualisation', 'voyage_train'), ('o:emotion=1 & !cle:souffle', 'emotion_souffle'),
+    ('o:emotion=0 & !cle:attention', 'emotion_nuage'),
+]] + [
+    # en réserve : le temps choisi, quand les autres réponses n'ont pas assez de séances de cette durée
+    ('o:temps=0', 'court_refuge', '4minut01=court_refuge 4minut05=court_corps 4minut02=court_souvenir 4minut03=court_gratitude 4minut04=court_objet learnFirstSilence=court_silence'),
+    ('o:temps=1', 'temps_10', 'lieux04 appren04 corps03 appren06 lieux05 corps04'),
+    ('o:temps=2', 'temps_20', 'lieux02 corps05 chi01 visual03 buddhi06 guides05'),
+    ('o:temps=3', 'temps_30', 'guides01 chi02 miniav01 shaman03 savoir01 savoir02 shaman02 chakra01'),
+])
+BASES = sq.bases({
+    'attention': ('attention_1', 'tradi01=attention_1 appren04=attention_2 appren02=attention_3 4minut04 4minut03 learnFirstSilence appren06 appren05 appren07 visual03 chi02 consci06 chakra01 corpsc04 visual07'),
+    'zen': ('zen_1', 'learnFirstSilence=zen_1 tradi06=zen_2 lieux02=zen_3 4minut03 4minut04 tradi02 lieux06 lieux03 lieux01 chi03 consci06 corpsc04 buddhi01'),
+    'mantra': ('mantra_c', 'visual04=mantra_1 ombre01=mantra_2 corps01=mantra_3 4minut03 4minut05 4minut01 cons06 tradi07 lieux04 chi02 consci03 chi04 shaman02'),
+    'coeur': ('coeur_1', 'cons06=coeur_1 tradi03=coeur_2 croiss03=coeur_3 4minut03 4minut02 4minut01 tradi04 corps04 croiss04 croiss02 guides01 guides03 savoir02 buddhi02 miniav01'),
+    'visualisation': ('visualisation_1', 'visual02=visualisation_1 lieux05=visualisation_2 miniav02=visualisation_3 4minut02 4minut01 4minut03 lieux06 lieux04 lieux07 miniav01 visual05 visual06 shaman02 savoir02'),
+    'voyage': ('voyage_1', 'consci05=voyage_1 shaman03=voyage_2 consci04=voyage_3 4minut01 4minut02 learnFirstSilence tradi06 corps03 lieux05 guides04 savoir01 shaman02 consci01 miniav01'),
+    'corps': ('corps_1', 'chi01=corps_1 corps05=corps_2 chi04=corps_3 4minut05 4minut04 4minut01 tradi07 tradi05 corps04 corps03 appren01 chi03 chi02 corpsc01 chakra01'),
+    'souffle': ('souffle_1', 'corps01=souffle_1 corps04=souffle_2 corps02=souffle_3 4minut01 4minut05 learnFirstSilence tradi03 tradi02 appren02=souffle_4 ombre01 chi02 consci03 corpsc01'),
+})
+# Une réponse écarte des séances : pas de séance de sommeil ni d'immobilité pour qui s'endort ou s'agite, pas de voyage
+# intérieur pour qui préfère la terre ou le silence, pas de prière pour qui préfère le concret, pas de marche au lit ni au bureau.
+EXCLUS_SEANCES = [
+    ('o:obstacle=1 & !o:attente=1', 'corpsc03 reves02 consci02 learnFirstSilence'),
+    ('o:obstacle=2 | o:immobile=2', 'chi03 learnFirstSilence'),
+    ('o:explorer=2,3', 'guides02 guides03 guides04 guides05 savoir01 savoir02 shaman01 shaman02 shaman03 shaman04 consci01 consci03 consci04 '
+                       'consci05 consci07 reves01 trance02 trance07 3emeoe03 cosmiq01 cosmiq02'),
+    ('o:sacre=3', 'tradi08 tradi09 guides03 buddhi06'),
+    ('o:niveau=3', 'appren08'), ('o:niveau=3 & !cle:zen', 'learnFirstSilence'),   # les « premières » séances, pas pour une habitude
+    ('o:endroit=0,2 & !o:obstacle=2 & !o:immobile=2', 'tradi05 chi03 chi04 shaman01'),
+]
+# Deux réponses reliées par une phrase (outil.liens_rep), dans la carte « Ce que disent tes réponses » ; deux au plus.
+# « !cle:X » : le style X le dit déjà avec ses deux phrases (ECHOS), inutile de le répéter.
+LIENS = [
+    ('o:attente=1 & o:obstacle=0', 'pensees_dormir'), ('o:obstacle=0 & o:avant=1', 'pensees_observe'),
+    ('o:obstacle=1 & o:endroit=0', 'endort_lit'), ('o:explorer=0 & o:niveau=0', 'mondes_debut'),
+    ('o:obstacle=5 & o:niveau=3', 'plusloin'), ('o:obstacle=3 & o:voix=0', 'voix_vide'),
+    ('!cle:corps & o:emotion=3 & o:immobile=2 | !cle:corps & o:emotion=3 & o:obstacle=2', 'corps_mouvement'), ('o:immobile=2 & o:temps=2,3', 'bouger_long'),
+    ('!cle:souffle & o:attente=0 & o:avant=0', 'souffle_stress'), ('!cle:coeur & o:attente=2 & o:avant=5', 'douceur_ami'),
+    ('o:attente=4 & o:obstacle=4', 'concentrer_ennui'), ('o:obstacle=4 & o:temps=0', 'ennui_court'),
+    ('o:endroit=2 & o:obstacle=0', 'transports_pensees'), ('o:son=4 & o:obstacle=0', 'silence_pensees'),
+    ('o:avant=1 & o:emotion=5', 'dire_observe'), ('!cle:voyage & o:yeux=5 & o:explorer=0', 'espace_mondes'),
+    ('!cle:mantra & o:avant=2 & o:parole=5', 'phrase_refuge'), ('o:attente=0 & o:temps=0', 'calmer_court'),
+    ('o:niveau=0 & o:temps=2,3', 'long_debut'), ('o:temps=0 & o:rythme=0', 'court_souvent'),
+    ('o:son=0 & o:endroit=3', 'nature_dehors'), ('!cle:souffle & o:son=5 & o:plage=3', 'mer_souffle'),
+    ('!cle:corps & o:yeux=1 & o:parole=3', 'corps_premier'), ('!cle:visualisation & o:voix=0 & o:yeux=2', 'voix_images'),
+    ('o:voix=1 & o:son=4', 'voix_silence'), ('!cle:mantra & o:dimanche=2 & o:figure=5', 'chant_choeur'),
+    ('o:sacre=3 & o:developper=0', 'concret_present'), ('o:rythme=3 & o:endroit=0', 'soir_lit'),
+]
+# « Ton premier pas » : l'endroit où tu médites, et la séance de la liste qui va avec ({m})
+PREMIER = [('o:attente=1', 'lit', 'dormir,dormir_voyage'), ('o:endroit=0 & o:obstacle=1', 'lit_assis'), ('o:endroit=0', 'lit', 'lit'),
+           ('o:endroit=2', 'trajet', 'transports_refuge,calmer_objet,calmer_corps,epaules,court_gratitude,premiere_refuge,transports_yeux'),
+           ('o:endroit=3', 'dehors', 'dehors_foret,bouger_marche,oiseaux,foret'), ('o:endroit=1', 'coin'), ('o:endroit=4', 'partout')]
 # Outils du site selon tes réponses (libellés : outil.outils_t), après les deux liens du style ; quatre liens au plus
 LIENS_SI = [('o:temps=0|o:attente=0', 'sphere'), ('o:attente=1|o:endroit=0', 'calcsommeil'), ('o:obstacle=2|o:immobile=2', 'jacobson'),
             ('o:niveau=0|o:niveau=1', 'programme'), ('o:son=4', 'minuteur'), ('o:son=0', 'sons'), ('o:obstacle=0', 'mandala'),
@@ -432,27 +591,6 @@ def _si(c, cond):
     return f' data-si="{c.E(cond)}"' if cond else ''
 
 
-def _seance(c, mid, cond):
-    """Une séance de l'app au dessin du cadre (c.seances), avec sa condition."""
-    h = c.seances([mid], c.o['pourquoi'])
-    if not h: return ''
-    li = h[len('<ul class="ot-med">'):-len('</ul>')]
-    return li.replace('<li>', f'<li{_si(c, cond)}>', 1)
-
-
-def seances_de(k):
-    """[(séance, condition)] : deux séances du style, celles de tes réponses, puis le reste du style (sans doublon)."""
-    vu, out = set(), []
-
-    def ajoute(m, cond):
-        if m and m not in vu:
-            vu.add(m); out.append((m, cond))
-    for m in SEANCES[k][:2]: ajoute(m, None)
-    for cond, m in SEANCES_SI: ajoute(m or COURTE[k], cond)
-    for m in SEANCES[k][2:]: ajoute(m, None)
-    return out
-
-
 def _lien_li(c, h, texte, img, cond=None):
     u = lien(c, h)
     if not u: return ''
@@ -492,7 +630,7 @@ def resultat(c, k):
     # ce que disent tes réponses : deux phrases au plus, sinon le repli
     ech = ''.join(f'<span{_si(c, cond)}>{R(t)}</span> ' for cond, t in zip(ECHOS[k], s['echos'])) + f'<span data-sinon>{R(s["repli"])}</span>'
     pq = (f'<div class="ty-pq">{medaillon(c, k, 54)}<div><p class="ty-pq-k">{E(o["pq_t"])}</p>'
-          f'<p class="ty-pq-p" data-garde="2" data-echo="2">{ech}</p></div></div>')
+          f'<p class="ty-pq-p" data-garde="2" data-echo="2">{ech}</p>{sq.liens_html(c, LIENS, "")}</div></div>')
     # style complémentaire : seul celui qui est 2e reste (rang), et types.js le retire s'il ne talonne pas le premier
     duo = ''.join(f'<p class="ty-duo"{_si(c, "rang:" + y + "=2")} data-ty-duo>{R(o["styles"][y]["duo"])}</p>' for y in STYLES if y != k)
     # trois conseils, les traditions, ce soir
@@ -503,16 +641,16 @@ def resultat(c, k):
             f'<section><h3>{petite(c, "traditions")}<span>{E(o["trad_t"])}</span></h3><ul>' + ''.join(f'<li>{R(x)}</li>' for x in s['traditions']) + '</ul></section>'
             f'<section><h3>{petite(c, "soir")}<span>{E(o["soir_t"])}</span></h3><p{_si(c, COURT)}>{R(s["soir_court"])}</p>'
             f'<p data-sinon>{R(s["soir"])}</p></section></div>')
-    se = ''.join(_seance(c, m, cond) for m, cond in seances_de(k))
-    seances = f'<p class="ot-r-t">{E(o["seances_t"])}</p><ul class="ot-med" data-garde="4">{se}</ul>' if se else ''
     essai = 'outil:' + ESSAI[k][0]   # tour 3 : l'outil de « Essayer ton style » n'est pas répété ici
     base = [h for _, h in s['liens']] + [essai]
     ls = ''.join(_lien_li(c, h, t, c.icone(h[6:], '', 38, c.lang) if h.startswith('outil:') else medaillon(c, k, 38)) for t, h in s['liens'] if h != essai)
     ls += ''.join(_lien_li(c, 'outil:' + tk, o['outils_t'][tk], c.icone(tk, '', 38, c.lang), cond)
                   for cond, tk in LIENS_SI if 'outil:' + tk not in base)
     liens = f'<p class="ot-r-t">{E(o["liens_t"])}</p><ul class="ty-liens" data-garde="4">{ls}</ul>' if ls else ''
-    extra = (f'{essai_html(c, k)}{pq}<p class="ot-r-t">{E(o["cl_t"])}</p><div data-classement></div>{duo}<div data-ty-cmp></div>'
-             f'{trio}<div data-appris hidden></div>{seances}{liens}')
+    # 18-12 : ce qui parle de toi d'abord (réponses, séances choisies, premier pas), puis l'outil, la constellation et les conseils
+    extra = (f'{pq}{sq.bloc_html(c, o["seances_t"])}{sq.premier_html(c, PREMIER, o["premier_t"])}{essai_html(c, k)}'
+             f'<p class="ot-r-t">{E(o["cl_t"])}</p><div data-classement></div>{duo}<div data-ty-cmp></div>'
+             f'{trio}<div data-appris hidden></div>{liens}')
     h = c.resultat(f'<em>{E(s["titre"])}</em>', R(s['portrait']), (), (), None, app_texte=o['app'], extra=extra, eyebrow=o['res_k'])
     return f'<div class="ty-r" data-ty-r="{k}" style="--acc-rgb:{COUL[k]};--accc:rgb({COUL[k]})">{h}</div>'
 
@@ -522,7 +660,7 @@ def widget(c):
     html = c.parcours(o['intro_t'], o['intro_p'], o['commencer'], {k: resultat(c, k) for k in STYLES}, o['meta'])
     ciel = (f'<div class="ty-ciel" aria-hidden="true"><div class="ty-halo"></div>{carte(c)}'
             f'<p class="ty-cap"><span class="ty-cap-k">{E(o["cap"][0])}</span><b class="ty-cap-n">{E(o["cap"][1])}</b></p></div>')
-    return f'<div class="ty" data-etat="intro">{ciel}{html}{comparer_html(c)}</div>'
+    return f'<div class="ty" data-etat="intro">{ciel}{html}{comparer_html(c)}{sq.liste_html(c, REGLES, BASES)}</div>'
 
 
 
@@ -558,6 +696,8 @@ def donnees(c):
     ic = {k: [f'{IMG}{MEDAILLONS[k]}-48.webp', f'{IMG}{MEDAILLONS[k]}-96.webp', o['images'][k][0], o['images'][k][1]] for k in STYLES}
     return {'parcours': {'mode': 'profil', 'pourcent': 'accord', 'n_classement': 3, 'questions': qs, 'partage': o['partage'],
                          'icones': descriptions_icones(c, qs),
+                         'medis': sq.config(c, REGLES, BASES, niv=('niveau', NIVEAUX), minutes=('temps', PLAGES), exclus=EXCLUS_SEANCES),
+                         'exclus': [list(x) for x in EXCLUS_STYLES],
                          'profils': {k: {'nom': o['styles'][k]['nom']} for k in STYLES}},
             'ty': {'styles': STYLES, 'couleurs': COUL, 'repos': REPOS, 'geo': [C0, R0, R1], 'icones': ic, 'proche': PROCHE},
             't': {'voir_resultat': o['voir_resultat'], 'revoir': o['revoir'], 'ty_k1': cap[2], 'ty_n1': cap[3], 'ty_kq': cap[4],
