@@ -55,13 +55,13 @@
    ]
   },
   "seo": "Guided Breathing Exercises: Free Online Box & 4-7-8 Timer",
-  "desc": "Free guided breathing exercises online: box breathing, 4-7-8 breathing and coherent breathing, paced by a visual timer. No sign-up, no ads.",
+  "desc": "Nine free guided breathing exercises, from box breathing to 4-7-8 and belly breathing. A calm voice, a visual timer and up to 20 minutes. No sign-up.",
   "h1": "Guided breathing exercises, right in your browser",
   "image_alt": "Woman drawn in colored pencil, breathing with her eyes closed, a blue ribbon of breath in front of her",
   "fil": "Breathing exercise",
   "court": "Guided breathing",
-  "carte": "Coherent breathing, 4-7-8 or box breathing.",
-  "lead": "Three guided breathing exercises to start right now, free and with no sign-up: box breathing, 4-7-8 breathing and coherent breathing.",
+  "carte": "Box breathing, 4-7-8, coherent breathing and six more.",
+  "lead": "Nine guided breathing exercises to start right now, free and with no sign-up. Box breathing, 4-7-8 breathing and coherent breathing come first.",
   "outil": {
    "nom": "MeditaDream guided breathing exercises",
    "aria": "Breathing guide",
@@ -69,20 +69,33 @@
    "ordre": [
     "carree",
     "478",
-    "coherence"
+    "coherence",
+    "soupir",
+    "abdominale",
+    "alternee",
+    "triangle",
+    "2141",
+    "abeille"
    ],
    "technique": "Breathing technique",
    "duree": "Length",
    "techniques": {
     "carree": "Box breathing",
     "478": "4-7-8 breathing",
-    "coherence": "Coherent breathing"
+    "coherence": "Coherent breathing",
+    "soupir": "Physiological sigh",
+    "abdominale": "Belly breathing",
+    "alternee": "Alternate nostril breathing",
+    "triangle": "Triangle breathing",
+    "2141": "2-1-4-1 breathing",
+    "abeille": "Humming bee breath"
    },
    "phases": {
     "inspire": "Breathe in",
     "retiens": "Hold",
     "expire": "Breathe out",
-    "pause": "Hold"
+    "pause": "Hold",
+    "encore": "A little more"
    },
    "secondes": "seconds",
    "min": "{n} min",
@@ -128,7 +141,55 @@
    "rappel_ok": "Every day at {h1}, {h2} and {h3}. Open the file to add them to your calendar.",
    "rappel_titre": "{nom}: {m} min",
    "rappel_desc": "Your breathing break is waiting for you on MeditaDream.",
-   "rappel_fichier": "breathing-reminders"
+   "rappel_fichier": "breathing-reminders",
+   "courts": {
+    "carree": "Box",
+    "478": "4-7-8",
+    "coherence": "Coherent",
+    "soupir": "Physiological sigh",
+    "abdominale": "Belly breathing",
+    "alternee": "Alternate nostril",
+    "triangle": "Triangle",
+    "2141": "2-1-4-1",
+    "abeille": "Humming bee"
+   },
+   "cotes": {
+    "g": "left",
+    "d": "right"
+   },
+   "gestes": {
+    "carree": "Four even sides, like a box. Try it before a meeting, an exam or a hard call.",
+    "478": "Hold, then breathe out slowly through your mouth. Many people keep it for bedtime.",
+    "478+": "Eight cycles of 4-7-8, then easy breathing until the end, with no more holds.",
+    "coherence": "Breathing in and out take the same time. The easiest one to start with.",
+    "soupir": "Two breaths in through the nose, the second one tiny. Then one long sigh out.",
+    "abdominale": "Hand on your belly: it rises as you breathe in and sinks as you breathe out.",
+    "alternee": "Right hand at your nose: thumb on the right nostril, ring finger on the left.",
+    "triangle": "Three even sides: breathe in, hold, breathe out. Easier than box breathing.",
+    "2141": "You breathe out twice as long as you breathe in, with a short pause in between.",
+    "abeille": "Lips closed, you hum “mmm” as you breathe out. Feel the buzz in your face."
+   },
+   "sous": {
+    "abdominale": [
+     "your belly rises",
+     "your belly sinks"
+    ],
+    "soupir": [
+     "through your nose",
+     "still through your nose",
+     "through your mouth, no rush"
+    ],
+    "alternee": [
+     "left nostril",
+     "right nostril",
+     "right nostril",
+     "left nostril"
+    ],
+    "abeille": [
+     "through your nose",
+     "lips closed, “mmm”"
+    ]
+   }
   },
   "sections": [
    {
@@ -157,7 +218,7 @@
      "Box breathing has four equal sides, like a box. Breathe in for 4 seconds, then hold for 4. Breathe out for 4, then hold again for 4 with your lungs empty.",
      "It is also called square breathing, and it is taught in stress-management courses. Counting four even sides keeps your mind busy, which leaves less room for racing thoughts.",
      "Use it before a meeting, an exam or a difficult call, when you want a clear head. Our [stress check](/en/tools/stress-level-test.html) is not medical and asks for no account, just two minutes of honest answers.",
-     "The timer offers 2, 4 or 5 minutes. It always finishes the cycle you started, so a session can run a few seconds over.",
+     "The timer runs from 2 to 20 minutes. It always finishes the cycle you started, so a session can run a few seconds over.",
      "To see when it helps most, read our guide to [box breathing](/en/blog/breathing-exercises-to-calm-down.html)."
     ],
     "essayer": "carree",
@@ -169,7 +230,7 @@
     "rythme": "478",
     "p": [
      "Three steps, always in the same order. Breathe in through your nose for 4 seconds. Hold for 7. Breathe out slowly through your mouth for 8.",
-     "Dr. Andrew Weil made this exercise popular. He advises no more than 4 cycles at first, and up to 8 once it feels familiar. Those are the two options in the timer.",
+     "Dr. Andrew Weil made this exercise popular. He advises no more than 4 cycles at first, and up to 8 once it feels familiar. Those are the first two options in the timer. Want to stay longer? Pick 10, 15 or 20 minutes: you do 8 cycles, then an easy breath carries on with no hold.",
      "Many people use 4-7-8 breathing for sleep, in bed with the lights off. The out-breath lasts twice as long as the in-breath, which makes the whole rhythm very slow. Still tense? Try four minutes of [progressive muscle relaxation for sleep](/en/tools/progressive-muscle-relaxation.html) before you turn off the light.",
      "If holding for 7 seconds feels uncomfortable, stop. Switch to coherent breathing, which has no hold at all. Our bubble offers that gentler rhythm too, as a visual [breathing pacer](/en/tools/breathing-bubble.html) with a calm voice."
     ],
@@ -188,6 +249,85 @@
     ],
     "essayer": "coherence",
     "essayer_t": "Start coherent breathing"
+   },
+   {
+    "id": "physiological-sigh",
+    "h2": "What is the physiological sigh?",
+    "rythme": "soupir",
+    "p": [
+     "You already know this breath: it comes by itself after a good cry. One breath in, a smaller one on top, then a long breath out.",
+     "The second sip of air finishes filling your lungs. That leaves room for a very slow breath out. Use your nose to breathe in and your mouth to breathe out.",
+     "One to three sighs are often enough for a quick reset. In a Stanford study published in 2023, volunteers practiced cyclic sighing five minutes a day for a month. Five minutes is the default here."
+    ],
+    "essayer": "soupir",
+    "essayer_t": "Start the physiological sigh"
+   },
+   {
+    "id": "belly-breathing",
+    "h2": "How do you do belly breathing?",
+    "rythme": "abdominale",
+    "p": [
+     "You breathe with your belly rather than your upper chest. It is also called diaphragmatic breathing, after the muscle that does the work.",
+     "Rest one hand on your belly and the other on your chest. As you breathe in, only the lower hand should rise. As you breathe out, let it sink on its own.",
+     "Start lying down, with a pillow under your knees. With practice, it comes just as easily at your desk or on a walk."
+    ],
+    "essayer": "abdominale",
+    "essayer_t": "Start belly breathing"
+   },
+   {
+    "id": "alternate-nostril-breathing",
+    "h2": "How does alternate nostril breathing work?",
+    "rythme": "alternee",
+    "p": [
+     "This one comes from yoga, where it is called nadi shodhana. Air flows in through one nostril and out through the other."
+    ],
+    "ol": [
+     "Fold down the index and middle fingers of your right hand. Your thumb and ring finger stay free.",
+     "Thumb on the right nostril: breathe in on the left.",
+     "Ring finger on the left nostril, thumb lifted: breathe out on the right.",
+     "Breathe in on the right, switch fingers, then breathe out on the left. That is one full round."
+    ],
+    "p2": [
+     "Lost your place? Look at the small nose in the drawing: the blue breath shows the open nostril. With headphones, the voice moves to that side too.",
+     "Stuffy nose? Save this one for another day."
+    ],
+    "essayer": "alternee",
+    "essayer_t": "Start alternate nostril breathing"
+   },
+   {
+    "id": "triangle-breathing",
+    "h2": "Triangle breathing: who is it for?",
+    "rythme": "triangle",
+    "p": [
+     "A triangle has three sides, and this breath has three even counts. Breathe in, hold, breathe out. Then start again right away.",
+     "Think of it as box breathing without the empty hold. Pick it if that last hold feels uncomfortable. Even a child can learn it fast, tracing the triangle with a finger."
+    ],
+    "essayer": "triangle",
+    "essayer_t": "Start triangle breathing"
+   },
+   {
+    "id": "2-1-4-1-breathing",
+    "h2": "What does 2-1-4-1 breathing mean?",
+    "rythme": "2141",
+    "p": [
+     "The numbers are seconds. Breathe in for 2, hold for 1, breathe out for 4. Pause for 1 more, then go again.",
+     "Each breath stays short, which helps when slow breathing feels like too much. The part that counts is the breath out, twice as long as the breath in.",
+     "At “Slow”, the starting pace, every count lasts 50% longer. Choose “Classic” for the exact numbers."
+    ],
+    "essayer": "2141",
+    "essayer_t": "Start 2-1-4-1 breathing"
+   },
+   {
+    "id": "humming-bee-breath",
+    "h2": "Humming bee breath: why hum as you breathe out?",
+    "rythme": "abeille",
+    "p": [
+     "Breathe in through your nose. Then close your lips and breathe out on a long “mmm”, like a bee. In yoga it is called bhramari.",
+     "The hum stretches your breath out with nothing to count. You can feel it buzz in your lips, nose and forehead. Your mind gets one simple place to rest.",
+     "Keep the sound soft, without pushing. A quiet spot helps, especially the first few times."
+    ],
+    "essayer": "abeille",
+    "essayer_t": "Start the humming bee breath"
    },
    {
     "id": "box-vs-4-7-8",
@@ -217,7 +357,8 @@
      "Box breathing: 2 to 5 minutes, whenever you need it."
     ],
     "p2": [
-     "Tie it to something you already do: after your coffee, before you open your inbox, when you get into bed."
+     "Tie it to something you already do: after your coffee, before you open your inbox, when you get into bed.",
+     "Got more time? Every exercise in the timer can run for 10, 15 or 20 minutes."
     ]
    },
    {
@@ -259,7 +400,13 @@
   ],
   "seances_t": "Sessions in the app built around the breath",
   "bloc": {
-   "seances": ["appren02", "corps01", "corps04", "4minut04", "corpsc03"],
+   "seances": [
+    "appren02",
+    "corps01",
+    "corps04",
+    "4minut04",
+    "corpsc03"
+   ],
    "pourquoi": {
     "appren02": "Come back to the breath, without trying to breathe perfectly.",
     "corps01": "Feel the breath spread through your whole body.",
@@ -275,7 +422,7 @@
    ],
    [
     "Is this the same as the Google breathing exercise?",
-    "No, but it works in a similar way. For some searches, Google shows a one-minute breathing exercise in its results. This page adds three techniques, longer sessions and a calm voice to guide you."
+    "No, but it works in a similar way. For some searches, Google shows a one-minute breathing exercise in its results. This page adds nine techniques, longer sessions and a calm voice to guide you."
    ],
    [
     "Should I breathe through my nose or my mouth?",

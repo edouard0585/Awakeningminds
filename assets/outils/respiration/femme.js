@@ -14,17 +14,20 @@
    prend une plus grande depuis le 11-12 : la femme y paraît plus petite et sa bulle a la place de grossir).
    f.dessine({L: 0..1 (poumons), t: secondes, ruban: null | {sens: 1 expire | -1 inspire, f: 0..1},
               bulle: null | taille 0..1, pop: secondes depuis l'éclatement (< 0 : pas encore), gomme: 0..1, sourire: 0..1});
+   « ventre » (18-12) : 0..1, la respiration descend dans le ventre (respiration abdominale).
    f.taille() après un changement de taille ; f.ok (prête à dessiner) ; f.gl (vrai avec WebGL). */
 (function () {
   'use strict';
   var VUE = [-20, -28, 1231, 1348];          // fenêtre montrée, en pixels du dessin (marge pour la tête qui se lève)
+  // 18-12 : « ventre » (0 à 1, respiration abdominale) : les épaules et la poitrine ne montent presque plus, le bas de la
+  // blouse et la ceinture se gonflent vers l'avant, comme un ventre qui se remplit. À 0 (par défaut), rien ne change.
   var VS = [
     'attribute vec2 aP,aU,aQ;attribute float aO;',
-    'uniform vec2 uI,uAn,uEc,uDe;uniform vec4 uV,uS;uniform float uL,uT,uTe,uOn;',
+    'uniform vec2 uI,uAn,uEc,uDe;uniform vec4 uV,uS;uniform float uL,uT,uTe,uOn,uB;',
     'varying vec2 vU,vS;varying float vO;',
     'float gauss(float x){return exp(-x*x);}',
     'vec2 plie(vec2 p){',
-    ' float e=uL;vec2 q=p;',
+    ' float e=uL*(1.-.78*uB);vec2 q=p;',
     ' float m=1.-smoothstep(620.,1150.,p.y);q.y-=17.*e*m;',                                  // tout le buste monte
     ' q.x+=(p.x-640.)*.036*e*gauss((p.y-770.)/230.);',                                // la poitrine et la cape s'élargissent
     ' q.y-=8.*e*smoothstep(140.,420.,abs(p.x-640.))*gauss((p.y-640.)/130.);',         // les épaules
@@ -32,6 +35,7 @@
     ' vec2 n=vec2(655.,520.-17.*e);vec2 d=q-n;float c=cos(a),s=sin(a);q=n+vec2(c*d.x-s*d.y,s*d.x+c*d.y);',
     ' float f=smoothstep(140.,300.,distance(p,vec2(650.,240.)))*(1.-smoothstep(540.,720.,p.y));',   // mèches, feuilles
     ' q.x+=(sin(uT*.8+p.y*.013)*1.7+e*2.2*sign(p.x-650.))*f;q.y+=cos(uT*.63+p.x*.011)*1.1*f;',
+    ' if(uB>.001){vec2 v=p-vec2(655.,985.);float w=uB*(uL+.4)*gauss(v.x/215.)*gauss(v.y/165.);q+=v*.22*w;q.y+=11.*w;}',   // le ventre se gonfle
     ' return q;}',
     'void main(){',
     ' vec2 p=uAn+(aP-uAn)*uEc+uDe;',
@@ -99,7 +103,7 @@
       prog = gl.createProgram(); gl.attachShader(prog, a); gl.attachShader(prog, b); gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
       gl.useProgram(prog);
-      ['uI', 'uAn', 'uEc', 'uDe', 'uV', 'uS', 'uL', 'uT', 'uTe', 'uOn', 'uX', 'uMo', 'uAl', 'uK', 'uC'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      ['uI', 'uAn', 'uEc', 'uDe', 'uV', 'uS', 'uL', 'uT', 'uTe', 'uOn', 'uB', 'uX', 'uMo', 'uAl', 'uK', 'uC'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
       ['aP', 'aU', 'aQ', 'aO'].forEach(function (n) { A[n] = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(A[n]); });
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST);
       gl.clearColor(0, 0, 0, 0);
@@ -211,7 +215,7 @@
     function dessineGL(s) {
       gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(U.uI, IW, IH); gl.uniform4f(U.uV, V[0], V[1], V[2], V[3]);
-      gl.uniform1f(U.uL, (s.L == null ? 0.4 : s.L) - 0.4); gl.uniform1f(U.uT, s.t || 0);
+      gl.uniform1f(U.uL, (s.L == null ? 0.4 : s.L) - 0.4); gl.uniform1f(U.uT, s.t || 0); gl.uniform1f(U.uB, s.ventre || 0);
       var pop = s.pop == null ? -1 : s.pop;
       var choc = (pop - 0.15) / 0.16;                 // la gomme arrive sur le visage : toute petite secousse de la tête (150 ms)
       gl.uniform1f(U.uTe, choc > 0 && choc < 1 ? -0.036 * Math.sin(Math.PI * choc) * (1 - 0.35 * choc) : 0);

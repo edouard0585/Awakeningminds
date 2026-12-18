@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Outils en ligne du site, par langue (27-11-2026) : des pages où l'on PRATIQUE tout de suite, dans le navigateur.
 
-  « respiration » : cohérence cardiaque (5-5), respiration 4-7-8, respiration carrée (4-4-4-4), guidées par une femme dessinée qui respire au rythme de l'exercice
+  « respiration » : neuf respirations (cohérence cardiaque, 4-7-8, carrée et six autres depuis le 18-12), guidées par une femme dessinée qui respire au rythme de l'exercice
       /fr/exercice-de-respiration-coherence-cardiaque.html   /en/guided-breathing-exercises.html   /es/ejercicios-de-respiracion-guiados.html
 
 Textes : _tools/outils_<langue>.json, une clé par outil :
@@ -61,16 +61,33 @@ FEMME_IMG = ('assets/outils/respiration/femme-qui-respire-680.webp', 680, 754)
 FEMME_ATLAS = 'assets/outils/respiration/souffle.webp'
 FEMME_GEO = {"img": [1191, 1320], "atlas": [656, 161], "ruban": {"b": [763, 163, 1089, 324], "a": [0, 0, 326, 161], "s": [330, 0, 326, 161]}}
 
-# Les trois respirations : temps d'un cycle (nom du temps, secondes) et durées au choix (« min » = minutes, « cycles » =
-# nombre de cycles ; « defaut » = rang du choix présélectionné). Une durée en minutes est arrondie au cycle entier
-# supérieur : l'exercice ne s'arrête jamais au milieu d'une respiration (carrée : 2 min → 8 cycles = 2 min 08).
-# 12-12 (Edouard : « augmenter la possibilité de temps à 15 et 20 minutes ») : 15 et 20 min ajoutés à la fin des choix de
-# la cohérence cardiaque et de la carrée (les rangs et les durées par défaut ne bougent pas). La 4-7-8 garde 4 ou 8 cycles,
-# comme le dit la page (« 4 cycles, deux fois par jour ») : sa rétention longue ne se tient pas 15 minutes.
+# Les respirations : temps d'un cycle (nom du temps, secondes) et durées au choix (« min » = minutes, « cycles » = nombre
+# de cycles ; « defaut » = rang du choix présélectionné). Une durée en minutes est arrondie au cycle entier supérieur :
+# l'exercice ne s'arrête jamais au milieu d'une respiration (carrée : 2 min → 8 cycles = 2 min 08).
+# 18-12 (Edouard : « vérifier que tous les exercices de respiration sont bien présents », « rajouter 10, 15 et 20 minutes ») :
+# six respirations s'ajoutent aux trois d'origine, et toutes se règlent jusqu'à 20 minutes. Clés facultatives :
+#   cotes     narine de chaque temps (g, d) : respiration alternée. Dit par la voix, écrit et montré par un petit nez ;
+#   niveaux   air dans les poumons à la fin de chaque temps (soupir : la première inspiration ne les remplit pas) ;
+#   ventre    le dessin respire par le ventre, les épaules ne montent presque plus ;
+#   facteurs  facteurs de vitesse propres à la technique (2-1-4-1 : ses temps sont si courts qu'il faut les doubler) ;
+#   puis      après « apres » cycles, une durée en minutes continue sur un autre rythme. 4-7-8 : 8 cycles, la limite que
+#             donne son auteur, puis un souffle simple sans rétention jusqu'à 10, 15 ou 20 minutes.
+MINUTES = [('min', 3), ('min', 5), ('min', 10), ('min', 15), ('min', 20)]
 TECHNIQUES = {
-    'coherence': {'phases': [('inspire', 5), ('expire', 5)], 'choix': [('min', 3), ('min', 5), ('min', 10), ('min', 15), ('min', 20)], 'defaut': 1},
-    '478': {'phases': [('inspire', 4), ('retiens', 7), ('expire', 8)], 'choix': [('cycles', 4), ('cycles', 8)], 'defaut': 0},
-    'carree': {'phases': [('inspire', 4), ('retiens', 4), ('expire', 4), ('pause', 4)], 'choix': [('min', 2), ('min', 4), ('min', 5), ('min', 15), ('min', 20)], 'defaut': 1},
+    'coherence': {'phases': [('inspire', 5), ('expire', 5)], 'choix': MINUTES, 'defaut': 1},
+    '478': {'phases': [('inspire', 4), ('retiens', 7), ('expire', 8)], 'defaut': 0,
+            'choix': [('cycles', 4), ('cycles', 8), ('min', 10), ('min', 15), ('min', 20)],
+            'puis': {'apres': 8, 'phases': [('inspire', 4), ('expire', 6)]}},
+    'carree': {'phases': [('inspire', 4), ('retiens', 4), ('expire', 4), ('pause', 4)], 'defaut': 1,
+               'choix': [('min', 2), ('min', 5), ('min', 10), ('min', 15), ('min', 20)]},
+    'abdominale': {'phases': [('inspire', 4), ('expire', 6)], 'choix': MINUTES, 'defaut': 1, 'ventre': 1},
+    'soupir': {'phases': [('inspire', 3), ('encore', 2), ('expire', 6)], 'niveaux': [0.72, 1, 0], 'defaut': 1,
+               'choix': [('min', 1), ('min', 5), ('min', 10), ('min', 15), ('min', 20)]},
+    'alternee': {'phases': [('inspire', 4), ('expire', 6), ('inspire', 4), ('expire', 6)], 'cotes': ['g', 'd', 'd', 'g'], 'choix': MINUTES, 'defaut': 1},
+    'triangle': {'phases': [('inspire', 4), ('retiens', 4), ('expire', 4)], 'choix': MINUTES, 'defaut': 1},
+    '2141': {'phases': [('inspire', 2), ('retiens', 1), ('expire', 4), ('pause', 1)], 'choix': MINUTES, 'defaut': 1,
+             'facteurs': {'tres_lent': 2.0, 'lent': 1.5}},
+    'abeille': {'phases': [('inspire', 4), ('expire', 8)], 'choix': MINUTES, 'defaut': 1},
 }
 # 12-12 (Edouard : « Pour exercice respiration que cela ne soit pas trop rapide !! ») : trois vitesses, du plus lent au
 # rythme classique de chaque technique. Chaque temps est multiplié par le facteur puis arrondi à la demi-seconde.
@@ -82,6 +99,19 @@ VITESSE = 'lent'
 ICONE_VITESSE = ('<svg class="resp-son-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
                  '<path d="M4.2 16.6a7.8 7.8 0 0 1 15.6 0" fill="none"/><path d="M12 16.6 8.6 12.1" fill="none"/>'
                  '<circle cx="12" cy="16.6" r="1.5" stroke="none"/></svg>')
+# 18-12 : respiration alternée, un petit nez vu comme dans un miroir (la narine gauche est à gauche). Un doigt ferme une
+# narine, le souffle bleu passe par l'autre : il monte quand on inspire, il descend quand on expire (respiration.js écrit
+# data-cote et data-sens, la CSS fait le reste). Caché pour les autres respirations.
+NEZ = ('<svg class="resp-nez" viewBox="0 0 96 96" data-cote="g" data-sens="in" focusable="false">'
+       '<defs><linearGradient id="rn-h" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="38"><stop offset="0" stop-color="#F3D9A4" stop-opacity="0"/>'
+       '<stop offset="1" stop-color="#F3D9A4"/></linearGradient>'
+       '<linearGradient id="rn-pa" gradientUnits="userSpaceOnUse" x1="1" y1="80" x2="13" y2="62"><stop offset="0" stop-color="#dfae86" stop-opacity="0"/><stop offset="1" stop-color="#dfae86"/></linearGradient>'
+       '<linearGradient id="rn-pb" gradientUnits="userSpaceOnUse" x1="95" y1="80" x2="83" y2="62"><stop offset="0" stop-color="#dfae86" stop-opacity="0"/><stop offset="1" stop-color="#dfae86"/></linearGradient>'
+       '</defs><path class="rn-t" stroke="url(#rn-h)" d="M37 6C37 25 33 37 25 47C17 57 19 68 30 69C35 69.5 38 66 42 66.5C46 71 50 71 54 66.5C58 66 61 69.5 66 69C77 68 79 57 71 47C63 37 59 25 59 6"/>'
+       '<g class="rn-g"><ellipse cx="33.5" cy="61" rx="5.6" ry="3.5" transform="rotate(-18 33.5 61)"/><path class="rn-s" d="M33.5 66C33.5 76 26 80 24 92"/></g>'
+       '<g class="rn-d"><ellipse cx="62.5" cy="61" rx="5.6" ry="3.5" transform="rotate(18 62.5 61)"/><path class="rn-s" d="M62.5 66C62.5 76 70 80 72 92"/></g>'
+       '<path class="rn-p rn-pg" fill="url(#rn-pa)" stroke="url(#rn-pa)" d="M2 74C-2 64 4 55 12 52L23 48C29 46 33 51 31 56C30 59 28 60 25 61L16 65C13 72 10 78 6 82"/>'
+       '<path class="rn-p rn-pd" fill="url(#rn-pb)" stroke="url(#rn-pb)" d="M94 74C98 64 92 55 84 52L73 48C67 46 63 51 65 56C66 59 68 60 71 61L80 65C83 72 86 78 90 82"/></svg>')
 # Dans la page : image de partage (la femme qui respire, 1200 × 630, sans texte ; à défaut un monde de l'app), image d'un
 # monde de l'app dans la section sur l'app (clé « monde » de la section : pas de capture d'écran, leurs chiffres vieillissent),
 # séances de l'app autour du souffle, catégories et objectifs liés en bas de page.
@@ -110,14 +140,15 @@ main.wrap:has(.ol-page){padding-top:24px}
 .resp button{font-family:inherit}
 .resp input:focus-visible+label,.resp button:focus-visible,.resp a:focus-visible,.resp-fin:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
 .resp-tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.resp-tech label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;padding:8px 4px;text-align:center;
+.resp-tech label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 4px;text-align:center;
  border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.03);color:var(--muted);font-size:14px;line-height:1.2}
 .resp-tech label b{font-weight:500}
 .resp-tech label small{font-size:12px;letter-spacing:.06em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
 .resp input:checked+label{border-color:var(--gold);background:rgba(212,175,106,.14);color:#fff7e8}
 .resp input:checked+label small{color:var(--gold)}
-.resp-duree{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,92px);justify-content:center;gap:6px;margin:12px 0 0}
-.resp-duree label{display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:0 2px;white-space:nowrap;
+.resp-geste{display:flex;align-items:center;justify-content:center;min-height:42px;margin:12px 4px 0;font-size:14px;line-height:1.45;text-align:center;text-wrap:balance;color:var(--ink)}
+.resp-duree{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,92px);justify-content:center;gap:6px;margin:12px 0 0}
+.resp-duree label{display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:0 3px;white-space:nowrap;
  border:1px solid rgba(255,255,255,.16);border-radius:99px;color:var(--muted);font-size:14.5px;font-variant-numeric:tabular-nums}
 .resp-rythme{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .resp-rythme span{white-space:nowrap}
@@ -136,6 +167,24 @@ main.wrap:has(.ol-page){padding-top:24px}
 .resp-compte:empty{display:none}
 .resp[data-etat=repos] .resp-mot{font-size:24px;text-wrap:balance}
 .resp[data-etat=fin] .resp-mot{font-size:34px;color:var(--gold)}
+.resp-sous{display:none;min-height:21px;margin-top:2px;font-size:15px;line-height:1.4;text-align:center;color:var(--muted)}
+.resp[data-sous] .resp-sous{display:block}
+.resp-nez{display:none;position:absolute;left:-2%;top:0;width:24%;height:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.resp[data-nez] .resp-nez{display:block}
+.rn-t{stroke-width:2.4;fill:rgba(243,217,164,.05)}
+.rn-g ellipse,.rn-d ellipse{fill:rgba(243,217,164,.16);stroke:#F3D9A4;stroke-width:1.8;transition:fill .5s}
+.rn-s{stroke:#a9d3f0;stroke-width:3;stroke-dasharray:7 7;opacity:0;transition:opacity .5s}
+.rn-p{stroke-width:1.8;opacity:0;transition:opacity .6s,transform .6s}
+.rn-pg{transform:translate(-9px,5px)}
+.rn-pd{transform:translate(9px,5px)}
+.resp-nez[data-cote=g] .rn-pd,.resp-nez[data-cote=d] .rn-pg{opacity:1;transform:none}
+.resp-nez[data-cote=g] .rn-g ellipse,.resp-nez[data-cote=d] .rn-d ellipse{fill:rgba(169,211,240,.75)}
+.resp-nez[data-cote=g] .rn-g .rn-s,.resp-nez[data-cote=d] .rn-d .rn-s{opacity:1}
+.resp[data-etat=cours] .rn-s{animation:rn-in 1.1s linear infinite}
+.resp[data-etat=cours] .resp-nez[data-sens=out] .rn-s{animation-name:rn-out}
+.resp[data-etat=fin] .resp-nez{visibility:hidden}
+@keyframes rn-in{to{stroke-dashoffset:14}}
+@keyframes rn-out{to{stroke-dashoffset:-14}}
 .resp-phase{display:none;height:8px;max-width:300px;margin:0 auto 12px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12)}
 .resp-phase i{display:block;width:0;height:100%;border-radius:99px;background:var(--gold)}
 .resp-etat{display:flex;justify-content:space-between;gap:10px;max-width:320px;margin:0 auto 8px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -172,8 +221,7 @@ html:not(.js) .resp-sansjs{display:block}
  text-decoration:none;font-family:'Avenir Next','Segoe UI',system-ui,sans-serif;font-size:14.5px;font-weight:600;line-height:1.5;color:var(--gold)}
 .ol-essayer:hover{background:rgba(212,175,106,.12)}
 @media(max-width:389px){.resp-duree label{font-size:13.5px}}
-@media(max-width:349px){.resp{padding:12px 10px}.resp-duree{gap:4px}.resp-duree label{font-size:13px}.resp-tech{grid-template-columns:1fr}.resp-son-i{display:none}.resp-sons label{padding:0 5px}
- .resp-tech label{flex-direction:row;justify-content:space-between;min-height:46px;padding:6px 14px;text-align:left}}
+@media(max-width:349px){.resp{padding:12px 10px}.resp-duree{gap:4px}.resp-duree label{font-size:12.5px;padding:0 2px}.resp-tech{gap:6px}.resp-tech label{font-size:12.5px;padding:7px 2px}.resp-geste{font-size:13.5px;min-height:59px}.resp-son-i{display:none}.resp-sons label{padding:0 5px}}
 @media(min-width:641px){.ol-page .ap-shot{width:min(32%,190px)}}
 @media(min-width:760px){
  .ol-page .lead{font-size:18.5px}
@@ -190,10 +238,13 @@ html:not(.js) .resp-sansjs{display:block}
  .resp-go{flex:0 1 176px;min-width:120px;padding:0 20px}
  .resp-re{flex:0 1 auto;padding:0 22px}
  .resp-duree{justify-content:flex-start}
+ .resp-geste{justify-content:flex-start;margin:12px 0 0;text-align:left;text-wrap:pretty}
  .resp-rythme{justify-content:flex-start}
  .resp-phase,.resp-etat,.resp-total{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){
+ .resp[data-etat=cours] .rn-s{animation:none}
+ .rn-p{transition:none}
  .resp-cv{display:none}
  .resp-gl .resp-femme{visibility:visible}
  .resp-phase{display:block}
@@ -298,14 +349,15 @@ def sans_liens(ap, txt):
     return ap.piliers.plain(txt)
 
 
-def temps_vitesse(s, v):
+def temps_vitesse(s, v, tech=None):
     """Secondes d'un temps à la vitesse v, arrondies à la demi-seconde (0 reste 0)."""
-    return int(s * dict(VITESSES)[v] * 2 + 0.5) / 2
+    f = TECHNIQUES.get(tech, {}).get('facteurs', {}).get(v, dict(VITESSES)[v])
+    return int(s * f * 2 + 0.5) / 2
 
 
-def phases_vitesse(tech, v):
-    """[(nom, secondes)] : les temps d'une technique à la vitesse v."""
-    return [(n, temps_vitesse(s, v)) for n, s in TECHNIQUES[tech]['phases']]
+def phases_vitesse(tech, v, partie=None):
+    """[(nom, secondes)] : les temps d'une technique à la vitesse v (« partie » : d'autres temps que les siens, clé « puis »)."""
+    return [(n, temps_vitesse(s, v, tech)) for n, s in partie or TECHNIQUES[tech]['phases']]
 
 
 def nombre(o, x):
@@ -315,8 +367,22 @@ def nombre(o, x):
 
 def cycles(tech, genre, n, v='classique'):
     """Nombre de cycles d'un choix de durée à la vitesse v (minutes arrondies au cycle entier supérieur)."""
-    c = sum(s for _, s in phases_vitesse(tech, v))
-    return n if genre == 'cycles' else int(-(-n * 60 // c))
+    c = sum(s for _, s in phases_vitesse(tech, v)); puis = TECHNIQUES[tech].get('puis')
+    if genre == 'cycles': return n
+    return puis['apres'] if puis else int(-(-n * 60 // c))
+
+
+def cycles_puis(tech, n, v):
+    """Après les premiers cycles (clé « puis ») : combien de cycles du second rythme pour atteindre n minutes (18-12)."""
+    q = TECHNIQUES[tech]['puis']
+    reste = n * 60 - q['apres'] * sum(s for _, s in phases_vitesse(tech, v))
+    return max(1, int(-(-reste // sum(s for _, s in phases_vitesse(tech, v, q['phases'])))))
+
+
+def temps_dits(o, tech):
+    """[(« Inspire à gauche », secondes)] : chaque temps en mots, avec sa narine (respiration alternée)."""
+    t = TECHNIQUES[tech]; cotes = t.get('cotes') or [''] * len(t['phases'])
+    return [(o['phases'][n] + (' ' + o['cotes'][c] if c else ''), s) for (n, s), c in zip(t['phases'], cotes)]
 
 
 def horloge(s):
@@ -325,12 +391,12 @@ def horloge(s):
 
 def rythme(o, tech, sep=' · '):
     """« Inspire 5 s · Expire 5 s » : le rythme d'une technique, en mots (chaque temps reste sur une ligne)."""
-    return sep.join(f'{o["phases"][nom]}\u00a0{s}\u00a0s' for nom, s in TECHNIQUES[tech]['phases'])
+    return sep.join(f'{nom}\u00a0{s}\u00a0s' for nom, s in temps_dits(o, tech))
 
 
 def lu(o, tech):
     """« inspire 5 secondes, expire 5 secondes » : le rythme tel qu'un lecteur d'écran le dit (nom des onglets)."""
-    return ', '.join(f'{o["phases"][nom].lower()} {s} {o["secondes"]}' for nom, s in TECHNIQUES[tech]['phases'])
+    return ', '.join(f'{nom.lower()} {s} {o["secondes"]}' for nom, s in temps_dits(o, tech))
 
 
 def ordre(o):
@@ -347,9 +413,18 @@ def donnees(o):
                    'v': {v: [s for _, s in phases_vitesse(k, v)] for v, _ in VITESSES},      # 12-12 : les temps à chaque vitesse
                    'choix': [{'t': o[g].replace('{n}', str(n)), 'c': cycles(k, g, n, VITESSE), 'cv': {v: cycles(k, g, n, v) for v, _ in VITESSES},
                               'min': n if g == 'min' else 0}      # une durée en minutes garde son temps restant quand la vitesse change
-                             for g, n in t['choix']]}
+                             for g, n in t['choix']],
+                   'geste': o['gestes'][k]}                       # 18-12 : ce qu'il faut faire, en une ou deux phrases
+        for x in ('cotes', 'niveaux', 'ventre'):                  # 18-12 : narine, air dans les poumons, dessin qui respire par le ventre
+            if x in t: tech[k][x] = t[x]
+        if k in o.get('sous', {}): tech[k]['sous'] = o['sous'][k]  # 18-12 : la petite ligne sous le mot, temps par temps
+        if 'puis' in t:                                           # 18-12 : 4-7-8 de 10 à 20 minutes, la suite sans rétention
+            q = t['puis']['phases']
+            tech[k]['puis'] = {'phases': [[n, s] for n, s in q], 'v': {v: [s for _, s in phases_vitesse(k, v, q)] for v, _ in VITESSES}, 'geste': o['gestes'][k + '+']}
+            for (g, n), c in zip(t['choix'], tech[k]['choix']):
+                if g == 'min': c['p'] = {v: cycles_puis(k, n, v) for v, _ in VITESSES}
     libelles = {k: o[k] for k in ('phases', 'pret', 'demarrer', 'pause', 'reprendre', 'en_pause', 'cycle', 'dire_pause', 'dire_fin',
-                                  'suite', 'rappel_ok', 'rappel_titre', 'rappel_desc', 'rappel_fichier')}   # 12-12 : les cinq derniers
+                                  'cotes', 'suite', 'rappel_ok', 'rappel_titre', 'rappel_desc', 'rappel_fichier')}   # 12-12 : les cinq derniers ; 18-12 : « cotes »
     return {'ordre': ordre(o), 'techniques': tech, 't': libelles, 'vitesses': [v for v, _ in VITESSES], 'vitesse': VITESSE,
             'decimale': o.get('decimale', ','),
             'ambiances': {k: [f'/assets/outils/sons/{k}.mp3', round(GAIN_AMB * 10 ** (NIV_AMB[k] / 20), 3)] for k in AMBIANCES[1:]},   # 12-12
@@ -376,8 +451,9 @@ def outil_html(o, bas=''):
     total = c0['c'] * sum(s for _, s in phases_vitesse(k0, VITESSE))
     onglets = ''.join(
         f'<input type="radio" name="resp-tech" id="resp-t-{k}" value="{k}"' + (' checked' if k == k0 else '')
-        + f' aria-label="{E(D["techniques"][k]["nom"] + ", " + lu(o, k))}"><label for="resp-t-{k}"><b>{E(D["techniques"][k]["nom"])}</b>'
-        + f'<small aria-hidden="true">{" · ".join(str(s) for _, s in D["techniques"][k]["phases"])}</small></label>' for k in D['ordre'])
+        + f' aria-label="{E(D["techniques"][k]["nom"] + ", " + lu(o, k))}"><label for="resp-t-{k}"><b>{E(o["courts"][k])}</b>'
+        + ('' if o['courts'][k][:1].isdigit() else f'<small aria-hidden="true">{" · ".join(str(s) for _, s in D["techniques"][k]["phases"])}</small>')
+        + '</label>' for k in D['ordre'])
     durees = ''.join(
         f'<input type="radio" name="resp-duree" id="resp-d-{i}" value="{i}"' + (' checked' if i == t0['defaut'] else '')
         + f'><label for="resp-d-{i}">{E(c["t"])}</label>' for i, c in enumerate(t0['choix']))
@@ -386,6 +462,7 @@ def outil_html(o, bas=''):
     return (
         f'<section class="resp" id="outil" aria-label="{E(o["aria"])}" data-etat="repos"><div class="resp-ui">'
         f'<div class="resp-a"><div class="resp-tech" role="radiogroup" aria-label="{E(o["technique"])}">{onglets}</div>'
+        f'<div class="resp-geste">{E(t0["geste"])}</div>'          # 18-12 : ce qu'il faut faire, pour la respiration choisie
         f'<div class="resp-duree" role="radiogroup" aria-label="{E(o["duree"])}">{durees}</div>'
         f'<div class="resp-vit" role="radiogroup" aria-label="{E(o["vitesse"])}">{ICONE_VITESSE}<span class="resp-sons">'
         + ''.join(f'<input type="radio" name="resp-vit" id="resp-v-{v}" value="{v}"' + (' checked' if v == VITESSE else '')
@@ -396,8 +473,8 @@ def outil_html(o, bas=''):
         f'<button type="button" class="resp-re" hidden>{E(o["recommencer"])}</button></div>'
         '<div class="resp-scene" aria-hidden="true"><div class="resp-fig"><span class="resp-lueur"></span>'
         f'<img class="resp-femme" src="/{FEMME_IMG[0]}?v={version(FEMME_IMG[0])}" width="{FEMME_IMG[1]}" height="{FEMME_IMG[2]}" alt="{E(o["femme_alt"])}" decoding="async" fetchpriority="high">'
-        '<canvas class="resp-cv"></canvas></div>'
-        f'<div class="resp-centre"><span class="resp-mot">{E(o["pret"])}</span><span class="resp-compte"></span></div></div>'
+        f'<canvas class="resp-cv"></canvas>{NEZ}</div>'
+        f'<div class="resp-centre"><span class="resp-mot">{E(o["pret"])}</span><span class="resp-compte"></span></div><div class="resp-sous"></div></div>'
         '<div class="resp-b"><div class="resp-phase" aria-hidden="true"><i></i></div>'
         f'<div class="resp-etat"><span>{E(o["restant"])} <b class="resp-restant">{horloge(int(-(-total // 1)))}</b></span>'
         f'<span class="resp-cycle">{E(o["cycle"].replace("{i}", "1").replace("{n}", str(c0["c"])))}</span></div>'
@@ -436,7 +513,7 @@ def section_html(ap, lang, x, o, cache, cat, P):
     R = ap.piliers.rich
     h = f'<h2 id="{E(x["id"])}">{E(x["h2"])}</h2>'
     if x.get('rythme') in TECHNIQUES:
-        h += '<div class="ol-rythme">' + ''.join(f'<span>{E(o["phases"][n])} <b>{s}\u00a0s</b></span>' for n, s in TECHNIQUES[x['rythme']]['phases']) + '</div>'
+        h += '<div class="ol-rythme">' + ''.join(f'<span>{E(n)} <b>{s}\u00a0s</b></span>' for n, s in temps_dits(o, x['rythme'])) + '</div>'
     wid = x.get('monde')
     if wid in cat['worlds'] and wid in P[lang]['worlds']:
         avant, _, apres = x.get('monde_cap', '{monde}').partition('{monde}')

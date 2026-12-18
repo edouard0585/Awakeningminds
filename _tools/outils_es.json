@@ -43,13 +43,13 @@
    ]
   },
   "seo": "Ejercicios de respiración guiados online: 4-7-8 y cuadrada",
-  "desc": "Ejercicios de respiración guiados, gratis y en español: respiración 4-7-8, respiración cuadrada y coherencia cardíaca. Sigue el dibujo, sin registro.",
+  "desc": "Ejercicios de respiración guiados, gratis y en español: 4-7-8, cuadrada o diafragmática. Nueve en total, con voz y hasta 20 minutos. Sin registro.",
   "h1": "Ejercicios de respiración online, guiados y en español",
   "image_alt": "Mujer dibujada con lápices de colores que respira con los ojos cerrados, con una cinta azul de aliento ante ella",
   "fil": "Ejercicio de respiración",
   "court": "Respiración guiada",
-  "carte": "Coherencia cardíaca, 4-7-8 o respiración cuadrada.",
-  "lead": "Tres ejercicios de respiración para hacer ahora mismo, gratis y sin registro: coherencia cardíaca, respiración 4-7-8 y respiración cuadrada.",
+  "carte": "Coherencia cardíaca, 4-7-8, cuadrada y seis más.",
+  "lead": "Nueve ejercicios de respiración para hacer ahora mismo, gratis y sin registro. Entre ellos: coherencia cardíaca, respiración 4-7-8 y respiración cuadrada.",
   "outil": {
    "nom": "Ejercicios de respiración guiados MeditaDream",
    "aria": "Guía de respiración",
@@ -57,20 +57,33 @@
    "ordre": [
     "coherence",
     "478",
-    "carree"
+    "carree",
+    "abdominale",
+    "soupir",
+    "alternee",
+    "triangle",
+    "2141",
+    "abeille"
    ],
    "technique": "Técnica de respiración",
    "duree": "Duración",
    "techniques": {
     "coherence": "Coherencia cardíaca",
     "478": "Respiración 4-7-8",
-    "carree": "Respiración cuadrada"
+    "carree": "Respiración cuadrada",
+    "abdominale": "Respiración abdominal",
+    "soupir": "Suspiro fisiológico",
+    "alternee": "Respiración alterna",
+    "triangle": "Respiración triangular",
+    "2141": "Respiración 2-1-4-1",
+    "abeille": "Respiración de la abeja"
    },
    "phases": {
     "inspire": "Inspira",
     "retiens": "Mantén",
     "expire": "Exhala",
-    "pause": "Mantén"
+    "pause": "Mantén",
+    "encore": "Un poco más"
    },
    "secondes": "segundos",
    "min": "{n} min",
@@ -116,7 +129,55 @@
    "rappel_ok": "Cada día a las {h1}, {h2} y {h3}. Abre el archivo para añadirlos a tu calendario.",
    "rappel_titre": "{nom}: {m} min",
    "rappel_desc": "Tu momento para respirar te espera en MeditaDream.",
-   "rappel_fichier": "recordatorios-respiracion"
+   "rappel_fichier": "recordatorios-respiracion",
+   "courts": {
+    "coherence": "Coherencia cardíaca",
+    "478": "4-7-8",
+    "carree": "Cuadrada",
+    "abdominale": "Abdominal",
+    "soupir": "Suspiro fisiológico",
+    "alternee": "Alterna",
+    "triangle": "Triangular",
+    "2141": "2-1-4-1",
+    "abeille": "De la abeja"
+   },
+   "cotes": {
+    "g": "por la izquierda",
+    "d": "por la derecha"
+   },
+   "gestes": {
+    "coherence": "El mismo tiempo para inhalar que para exhalar. La más fácil para empezar.",
+    "478": "Retén el aire y exhala despacio por la boca. Mucha gente la elige por la noche.",
+    "478+": "Ocho ciclos de 4-7-8. Luego, respiración sencilla y sin retener hasta el final.",
+    "carree": "Cuatro tiempos iguales, como un cuadrado. Para antes de un momento importante.",
+    "abdominale": "Una mano sobre el vientre. Se hincha cuando inhalas y baja cuando exhalas.",
+    "soupir": "Dos inhalaciones por la nariz, la segunda muy pequeña. Luego, un largo suspiro.",
+    "alternee": "Con la mano derecha: el pulgar tapa la fosa derecha y el anular, la izquierda.",
+    "triangle": "Tres tiempos iguales: inhala, retén, exhala. Más fácil que la cuadrada.",
+    "2141": "Exhalas el doble de tiempo que inhalas, con una pausa corta entre las dos.",
+    "abeille": "Con la boca cerrada, haces «mmm» al exhalar. Siente la vibración en la cara."
+   },
+   "sous": {
+    "abdominale": [
+     "el vientre se hincha",
+     "el vientre baja"
+    ],
+    "soupir": [
+     "por la nariz",
+     "otra vez por la nariz",
+     "por la boca, sin prisa"
+    ],
+    "alternee": [
+     "fosa nasal izquierda",
+     "fosa nasal derecha",
+     "fosa nasal derecha",
+     "fosa nasal izquierda"
+    ],
+    "abeille": [
+     "por la nariz",
+     "con la boca cerrada, «mmm»"
+    ]
+   }
   },
   "sections": [
    {
@@ -156,7 +217,7 @@
     "rythme": "478",
     "p": [
      "Son tres tiempos, siempre en el mismo orden. Inhalas por la nariz durante 4 segundos. Retienes el aire 7 segundos. Exhalas despacio por la boca durante 8 segundos.",
-     "La dio a conocer el estadounidense Andrew Weil. Aconseja no pasar de 4 ciclos al principio y llegar, como mucho, a 8 con la práctica. Son las dos opciones de esta herramienta.",
+     "La dio a conocer el estadounidense Andrew Weil. Aconseja no pasar de 4 ciclos al principio y llegar, como mucho, a 8 con la práctica. Son las dos primeras opciones de la herramienta. ¿Quieres seguir más tiempo? Con 10, 15 o 20 minutos haces 8 ciclos. Luego sigue una respiración sencilla, sin retener nada.",
      "Mucha gente usa la respiración 4-7-8 para dormir, ya en la cama. La exhalación dura el doble que la inhalación, y eso vuelve el ritmo muy lento. Si los hombros siguen tensos, la [técnica de Jacobson](/es/herramientas/relajacion-muscular-progresiva.html) se hace en la misma cama, en pocos minutos.",
      "¿Te incomoda retener el aire 7 segundos? No insistas. Prueba la coherencia cardíaca, que no tiene retención. Con nuestra esfera, esa [respiración relajante](/es/herramientas/inhala-exhala.html) puede durar de uno a veinte minutos, o sin final."
     ],
@@ -171,11 +232,90 @@
      "La respiración cuadrada tiene cuatro tiempos iguales, como los lados de un cuadrado. Inhalas 4 segundos y retienes 4. Exhalas 4 y te quedas otros 4 con los pulmones vacíos.",
      "También se llama respiración en caja o box breathing. Se enseña en cursos de manejo del estrés. Contar los cuatro tiempos ocupa la mente y deja menos sitio a los pensamientos que dan vueltas.",
      "Úsala antes de una reunión, un examen o una llamada difícil, cuando necesites calma y concentración. ¿Y en el día a día? Nuestro [cuestionario de estrés](/es/herramientas/test-de-estres.html) te da una referencia, sin cuenta ni anuncios.",
-     "Puedes elegir 2, 4 o 5 minutos. La herramienta termina siempre el ciclo empezado, así que la sesión puede durar unos segundos más.",
+     "Puedes elegir entre 2 y 20 minutos. La herramienta termina siempre el ciclo empezado, así que la sesión puede durar unos segundos más.",
      "Si los nervios aprietan, nuestra guía sobre [cómo calmar la ansiedad](/es/blog/ejercicios-de-respiracion-para-calmarse.html) explica qué respiración usar en cada caso."
     ],
     "essayer": "carree",
     "essayer_t": "Comenzar la respiración cuadrada"
+   },
+   {
+    "id": "respiracion-abdominal",
+    "h2": "¿Cómo se hace la respiración abdominal o diafragmática?",
+    "rythme": "abdominale",
+    "p": [
+     "Respiras con el vientre y no con la parte alta del pecho. También se llama respiración diafragmática, por el músculo que hace el trabajo.",
+     "Pon una mano sobre el vientre y la otra sobre el pecho. Al inhalar, solo sube la mano de abajo. Al exhalar, deja que baje sola.",
+     "Al principio, túmbate boca arriba con un cojín bajo las rodillas. Con un poco de práctica, te saldrá en el trabajo o caminando. Es la base de todas las demás."
+    ],
+    "essayer": "abdominale",
+    "essayer_t": "Comenzar la respiración abdominal"
+   },
+   {
+    "id": "suspiro-fisiologico",
+    "h2": "Suspiro fisiológico: ¿por qué inhalar dos veces?",
+    "rythme": "soupir",
+    "p": [
+     "Ya conoces esta respiración: llega sola después de llorar mucho. Una inhalación, otra más pequeña encima y una exhalación larga.",
+     "La segunda inhalación termina de llenar los pulmones. Así, la exhalación puede ser muy lenta. Inhala por la nariz y exhala por la boca.",
+     "A menudo bastan de uno a tres suspiros para hacer una pausa. En un estudio de Stanford publicado en 2023, los voluntarios lo practicaron 5 minutos al día durante un mes. Es la duración que sale por defecto."
+    ],
+    "essayer": "soupir",
+    "essayer_t": "Comenzar el suspiro fisiológico"
+   },
+   {
+    "id": "respiracion-alterna",
+    "h2": "Respiración alterna: ¿cómo se cambia de fosa nasal?",
+    "rythme": "alternee",
+    "p": [
+     "Viene del yoga, donde se llama nadi shodhana. El aire entra por una fosa nasal y sale por la otra."
+    ],
+    "ol": [
+     "Dobla el índice y el corazón de la mano derecha. El pulgar y el anular quedan libres.",
+     "Pulgar en la fosa derecha: inhala por la izquierda.",
+     "Anular en la fosa izquierda, pulgar levantado: exhala por la derecha.",
+     "Inhala por la derecha, cambia de dedo y exhala por la izquierda. Eso es una vuelta completa."
+    ],
+    "p2": [
+     "¿Te has perdido? Mira la pequeña nariz del dibujo: el aire azul señala la fosa abierta. Con auriculares, la voz también pasa a ese lado.",
+     "¿Nariz tapada? Deja esta respiración para otro día."
+    ],
+    "essayer": "alternee",
+    "essayer_t": "Comenzar la respiración alterna"
+   },
+   {
+    "id": "respiracion-triangular",
+    "h2": "Respiración triangular: ¿para quién es?",
+    "rythme": "triangle",
+    "p": [
+     "Un triángulo tiene tres lados y esta respiración, tres tiempos iguales. Inhalas, retienes, exhalas. Y vuelves a empezar enseguida.",
+     "Es la hermana pequeña de la respiración cuadrada, sin la pausa con los pulmones vacíos. Elígela si esa pausa te incomoda. Se aprende rápido, incluso con niños: el dedo sigue los lados del triángulo."
+    ],
+    "essayer": "triangle",
+    "essayer_t": "Comenzar la respiración triangular"
+   },
+   {
+    "id": "respiracion-2-1-4-1",
+    "h2": "Respiración 2-1-4-1: ¿qué significan los números?",
+    "rythme": "2141",
+    "p": [
+     "Son segundos. Inhalas 2, retienes 1, exhalas 4. Haces otra pausa de 1 y sigues.",
+     "Cada respiración es corta. Eso ayuda cuando respirar despacio te cuesta demasiado. Lo que cuenta es la exhalación, el doble de larga que la inhalación.",
+     "En «Lento», la velocidad de inicio, cada tiempo dura un 50 % más. Elige «Clásico» para los números exactos."
+    ],
+    "essayer": "2141",
+    "essayer_t": "Comenzar la respiración 2-1-4-1"
+   },
+   {
+    "id": "respiracion-de-la-abeja",
+    "h2": "Respiración de la abeja: ¿por qué hacer «mmm» al exhalar?",
+    "rythme": "abeille",
+    "p": [
+     "Inhalas por la nariz. Luego cierras la boca y exhalas con un largo «mmm», como una abeja. En yoga se llama bhramari.",
+     "El sonido alarga la exhalación sin tener que contar. La vibración se nota en los labios, la nariz y la frente. La mente tiene un lugar sencillo donde descansar.",
+     "Busca un sonido suave, sin forzar. Un lugar tranquilo ayuda, sobre todo las primeras veces."
+    ],
+    "essayer": "abeille",
+    "essayer_t": "Comenzar la respiración de la abeja"
    },
    {
     "id": "cuanto-tiempo",
@@ -189,7 +329,8 @@
      "Respiración cuadrada: de 2 a 5 minutos, en el momento en que la necesites."
     ],
     "p2": [
-     "Asócialo a algo que ya haces: después del café, antes de abrir el correo, al meterte en la cama."
+     "Asócialo a algo que ya haces: después del café, antes de abrir el correo, al meterte en la cama.",
+     "¿Tienes más tiempo? Cada respiración de la herramienta puede durar 10, 15 o 20 minutos."
     ]
    },
    {
@@ -231,7 +372,13 @@
   ],
   "seances_t": "Las sesiones de la app en torno a la respiración",
   "bloc": {
-   "seances": ["appren02", "corps01", "corps04", "4minut04", "corpsc03"],
+   "seances": [
+    "appren02",
+    "corps01",
+    "corps04",
+    "4minut04",
+    "corpsc03"
+   ],
    "pourquoi": {
     "appren02": "Volver a la respiración, sin intentar respirar perfectamente.",
     "corps01": "Sentir cómo la respiración se extiende por todo el cuerpo.",
@@ -243,7 +390,7 @@
   "faq": [
    [
     "¿Es como los ejercicios de respiración de Google?",
-    "Se parece, pero no es lo mismo. En algunas búsquedas, Google muestra un ejercicio de respiración de un minuto. Esta página ofrece tres técnicas, sesiones más largas y una voz que te guía."
+    "Se parece, pero no es lo mismo. En algunas búsquedas, Google muestra un ejercicio de respiración de un minuto. Esta página ofrece nueve técnicas, sesiones más largas y una voz que te guía."
    ],
    [
     "¿Estos ejercicios de respiración son gratis?",

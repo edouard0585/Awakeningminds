@@ -47,13 +47,13 @@
    ]
   },
   "seo": "Cohérence cardiaque 5 minutes : exercice gratuit en ligne",
-  "desc": "Cohérence cardiaque 5 minutes, respiration 4-7-8 ou respiration carrée : respire au rythme du dessin animé. En ligne, gratuit et sans inscription.",
+  "desc": "Cohérence cardiaque 5 minutes, respiration 4-7-8 ou respiration carrée : neuf exercices guidés par la voix, jusqu’à 20 minutes. Gratuit, sans inscription.",
   "h1": "Exercice de respiration en ligne : cohérence cardiaque 5 minutes",
   "image_alt": "Femme dessinée aux crayons de couleur qui respire les yeux fermés, un ruban de souffle bleu devant elle",
   "fil": "Exercice de respiration",
   "court": "Respiration guidée",
-  "carte": "Cohérence cardiaque, 4-7-8 ou respiration carrée.",
-  "lead": "Trois respirations guidées, gratuites et sans inscription : cohérence cardiaque (5 minutes par défaut), respiration 4-7-8 et respiration carrée.",
+  "carte": "Cohérence cardiaque, 4-7-8, carrée et six autres respirations.",
+  "lead": "Neuf respirations guidées par la voix, gratuites et sans inscription. Parmi elles : la cohérence cardiaque en 5 minutes, la respiration 4-7-8 et la respiration carrée.",
   "outil": {
    "nom": "Exercice de respiration guidé MeditaDream",
    "aria": "Guide de respiration",
@@ -61,20 +61,33 @@
    "ordre": [
     "coherence",
     "478",
-    "carree"
+    "carree",
+    "abdominale",
+    "soupir",
+    "alternee",
+    "triangle",
+    "2141",
+    "abeille"
    ],
    "technique": "Technique de respiration",
    "duree": "Durée",
    "techniques": {
     "coherence": "Cohérence cardiaque",
     "478": "Respiration 4-7-8",
-    "carree": "Respiration carrée"
+    "carree": "Respiration carrée",
+    "abdominale": "Respiration abdominale",
+    "soupir": "Soupir physiologique",
+    "alternee": "Respiration alternée",
+    "triangle": "Respiration en triangle",
+    "2141": "Respiration 2-1-4-1",
+    "abeille": "Respiration de l’abeille"
    },
    "phases": {
     "inspire": "Inspire",
     "retiens": "Maintiens",
     "expire": "Expire",
-    "pause": "Maintiens"
+    "pause": "Maintiens",
+    "encore": "Encore un peu"
    },
    "secondes": "secondes",
    "min": "{n} min",
@@ -120,7 +133,55 @@
    "rappel_ok": "Chaque jour à {h1}, {h2} et {h3}. Ouvre le fichier pour les ajouter à ton agenda.",
    "rappel_titre": "{nom} : {m} min",
    "rappel_desc": "Ton moment pour respirer t’attend sur MeditaDream.",
-   "rappel_fichier": "rappels-respiration"
+   "rappel_fichier": "rappels-respiration",
+   "courts": {
+    "coherence": "Cohérence cardiaque",
+    "478": "4-7-8",
+    "carree": "Carrée",
+    "abdominale": "Abdominale",
+    "soupir": "Soupir",
+    "alternee": "Alternée",
+    "triangle": "Triangle",
+    "2141": "2-1-4-1",
+    "abeille": "Abeille"
+   },
+   "cotes": {
+    "g": "à gauche",
+    "d": "à droite"
+   },
+   "gestes": {
+    "coherence": "Autant de temps pour inspirer que pour expirer. La plus simple pour commencer.",
+    "478": "Retiens ton souffle, puis expire longuement par la bouche. Souvent choisie le soir.",
+    "478+": "Huit cycles de 4-7-8, puis un souffle simple jusqu’à la fin, sans rien retenir.",
+    "carree": "Quatre temps égaux, comme un carré. Pour te poser avant un moment important.",
+    "abdominale": "Une main sur le ventre : il se gonfle quand tu inspires, puis il redescend.",
+    "soupir": "Le soupir physiologique : deux inspirations par le nez, puis un long souffle.",
+    "alternee": "Main droite au nez : le pouce ferme la narine droite, l’annulaire la gauche.",
+    "triangle": "Trois temps égaux : inspire, maintiens, expire. Plus facile que la carrée.",
+    "2141": "Une expiration deux fois plus longue que l’inspiration, avec de petites pauses.",
+    "abeille": "Bouche fermée, fredonne « mmm » en expirant. Sens la vibration dans ton visage."
+   },
+   "sous": {
+    "abdominale": [
+     "le ventre se gonfle",
+     "le ventre redescend"
+    ],
+    "soupir": [
+     "par le nez",
+     "toujours par le nez",
+     "par la bouche, sans te presser"
+    ],
+    "alternee": [
+     "narine gauche",
+     "narine droite",
+     "narine droite",
+     "narine gauche"
+    ],
+    "abeille": [
+     "par le nez",
+     "bouche fermée, « mmm »"
+    ]
+   }
   },
   "sections": [
    {
@@ -161,7 +222,7 @@
     "rythme": "478",
     "p": [
      "Trois temps, toujours dans le même ordre. Tu inspires par le nez pendant 4 secondes. Tu retiens ton souffle 7 secondes. Tu expires lentement par la bouche pendant 8 secondes.",
-     "Cette respiration a été popularisée par le Dr Andrew Weil. Il conseille de ne pas dépasser 4 cycles au début, puis 8 au plus avec l’habitude. Ce sont les deux choix de l’outil.",
+     "Cette respiration a été popularisée par le Dr Andrew Weil. Il conseille de ne pas dépasser 4 cycles au début, puis 8 au plus avec l’habitude. Ce sont les deux premiers choix de l’outil. Envie de rester plus longtemps ? Avec 10, 15 ou 20 minutes, tu fais 8 cycles. Ensuite, un souffle simple continue, sans rien retenir.",
      "Quand la pratiquer ? Le soir, une fois au lit, ou quand tu as besoin de ralentir. L’expiration dure deux fois plus longtemps que l’inspiration : tout le rythme devient très lent. Tu peux ensuite enchaîner avec la [relaxation de Jacobson](/fr/outils/relaxation-musculaire-progressive.html), muscle après muscle.",
      "Retenir ton souffle 7 secondes te gêne ? N’insiste pas. Choisis la cohérence cardiaque, qui n’a aucune rétention. Tu préfères ne rien compter ? Notre sphère propose une [respiration guidée](/fr/outils/inspirer-expirer.html) par la voix."
     ],
@@ -176,11 +237,90 @@
      "La respiration carrée a quatre temps égaux, comme les côtés d’un carré. Tu inspires 4 secondes, puis tu retiens ton souffle 4 secondes. Tu expires 4 secondes, puis tu restes poumons vides 4 secondes.",
      "On l’appelle aussi box breathing. Elle est enseignée dans des formations à la gestion du stress. Compter les quatre temps occupe l’esprit : il reste moins de place pour les pensées qui tournent.",
      "Quand la pratiquer ? Avant une réunion, un examen ou une prise de parole, quand tu veux retrouver ton calme. Pour ton stress au quotidien, notre [test stress](/fr/outils/test-de-stress.html) gratuit te situe sur quatre paliers.",
-     "L’outil propose 2, 4 ou 5 minutes. Il termine toujours le cycle commencé : la séance peut durer quelques secondes de plus.",
+     "L’outil propose de 2 à 20 minutes. Il termine toujours le cycle commencé : la séance peut durer quelques secondes de plus.",
      "Pour choisir selon la situation, lis notre guide des [exercices de respiration contre le stress](/fr/blog/exercices-respiration-pour-se-calmer.html)."
     ],
     "essayer": "carree",
     "essayer_t": "Lancer la respiration carrée"
+   },
+   {
+    "id": "respiration-abdominale",
+    "h2": "Respiration abdominale : comment bien la faire ?",
+    "rythme": "abdominale",
+    "p": [
+     "Tu respires avec le ventre plutôt qu’avec le haut de la poitrine. On l’appelle aussi respiration diaphragmatique, du nom du muscle qui fait le travail.",
+     "Pose une main sur ton ventre et l’autre sur ta poitrine. À l’inspiration, seule la main du bas se soulève. À l’expiration, elle redescend toute seule.",
+     "Au début, installe-toi sur le dos, un coussin sous les genoux. Avec un peu d’habitude, tu la retrouveras assis au bureau ou en marchant. C’est la base de toutes les autres."
+    ],
+    "essayer": "abdominale",
+    "essayer_t": "Lancer la respiration abdominale"
+   },
+   {
+    "id": "soupir-physiologique",
+    "h2": "Soupir physiologique : pourquoi inspirer deux fois ?",
+    "rythme": "soupir",
+    "p": [
+     "Tu connais déjà ce souffle : c’est celui qui vient tout seul après de gros pleurs. Une inspiration, une seconde plus petite par-dessus, puis une longue expiration.",
+     "La seconde inspiration finit de remplir les poumons. L’expiration qui suit peut alors être très lente. Inspire par le nez, expire par la bouche.",
+     "Un à trois soupirs suffisent souvent pour marquer une pause. Dans une étude de Stanford publiée en 2023, des volontaires l’ont pratiqué 5 minutes par jour pendant un mois. C’est la durée proposée par défaut."
+    ],
+    "essayer": "soupir",
+    "essayer_t": "Lancer le soupir physiologique"
+   },
+   {
+    "id": "respiration-alternee",
+    "h2": "Respiration alternée : comment changer de narine ?",
+    "rythme": "alternee",
+    "p": [
+     "Cette respiration vient du yoga, où elle s’appelle nadi shodhana. L’air entre par une narine et ressort par l’autre."
+    ],
+    "ol": [
+     "Plie l’index et le majeur de la main droite. Le pouce et l’annulaire restent libres.",
+     "Pouce sur la narine droite : inspire à gauche.",
+     "Annulaire sur la narine gauche, pouce levé : expire à droite.",
+     "Inspire à droite, change de doigt, puis expire à gauche. Voilà un tour complet."
+    ],
+    "p2": [
+     "Tu ne sais plus où tu en es ? Regarde le petit nez du dessin : le souffle bleu montre la narine ouverte. Avec un casque, la voix passe aussi de ce côté.",
+     "Nez bouché ? Garde cette respiration pour un autre jour."
+    ],
+    "essayer": "alternee",
+    "essayer_t": "Lancer la respiration alternée"
+   },
+   {
+    "id": "respiration-triangle",
+    "h2": "Respiration en triangle : pour qui ?",
+    "rythme": "triangle",
+    "p": [
+     "Un triangle a trois côtés, cette respiration a trois temps égaux. Tu inspires, tu retiens, tu expires. Puis tu recommences aussitôt.",
+     "C’est la petite sœur de la respiration carrée, sans la pause poumons vides. Choisis-la si cette pause te gêne. Elle s’apprend vite, même avec un enfant : son doigt suit les côtés du triangle."
+    ],
+    "essayer": "triangle",
+    "essayer_t": "Lancer la respiration en triangle"
+   },
+   {
+    "id": "respiration-2-1-4-1",
+    "h2": "Respiration 2-1-4-1 : que veulent dire ces chiffres ?",
+    "rythme": "2141",
+    "p": [
+     "Ce sont des secondes. Tu inspires 2 secondes, tu gardes l’air 1 seconde, tu expires 4 secondes. Une dernière pause d’une seconde, et tu repars.",
+     "Chaque souffle reste court. C’est pratique quand respirer lentement te demande trop d’effort. L’important, c’est l’expiration, deux fois plus longue que l’inspiration.",
+     "À la vitesse « Lent », celle de départ, chaque temps est allongé de moitié. Choisis « Classique » pour les chiffres exacts."
+    ],
+    "essayer": "2141",
+    "essayer_t": "Lancer la respiration 2-1-4-1"
+   },
+   {
+    "id": "respiration-abeille",
+    "h2": "Respiration de l’abeille : pourquoi fredonner en expirant ?",
+    "rythme": "abeille",
+    "p": [
+     "Tu inspires par le nez. Puis tu fermes la bouche et tu expires sur un long « mmm », comme une abeille. Le yoga l’appelle bhramari.",
+     "Le son allonge ton expiration sans que tu aies à compter. Tu sens sa vibration dans les lèvres, le nez et le front. Ton esprit a un endroit simple où se poser.",
+     "Cherche un son doux, sans pousser. Un lieu tranquille aide, surtout les premières fois."
+    ],
+    "essayer": "abeille",
+    "essayer_t": "Lancer la respiration de l’abeille"
    },
    {
     "id": "duree",
@@ -194,7 +334,8 @@
      "Respiration carrée : 2 à 5 minutes, au moment où tu en as besoin."
     ],
     "p2": [
-     "Accroche l’exercice à un geste que tu fais déjà : après le café, avant d’ouvrir tes messages, en te couchant. Une habitude tient mieux quand elle a sa place dans la journée."
+     "Accroche l’exercice à un geste que tu fais déjà : après le café, avant d’ouvrir tes messages, en te couchant. Une habitude tient mieux quand elle a sa place dans la journée.",
+     "Tu as plus de temps devant toi ? Chaque respiration de l’outil peut durer 10, 15 ou 20 minutes."
     ]
    },
    {
@@ -236,7 +377,13 @@
   ],
   "seances_t": "Les séances de l’app autour du souffle",
   "bloc": {
-   "seances": ["appren02", "corps01", "corps04", "4minut04", "corpsc03"],
+   "seances": [
+    "appren02",
+    "corps01",
+    "corps04",
+    "4minut04",
+    "corpsc03"
+   ],
    "pourquoi": {
     "appren02": "Revenir au souffle, sans chercher à respirer parfaitement.",
     "corps01": "Sentir le souffle se répandre dans tout le corps.",
@@ -260,7 +407,7 @@
    ],
    [
     "Faut-il respirer par le nez ou par la bouche ?",
-    "Inspire par le nez. Pour la cohérence cardiaque et la respiration carrée, expire comme tu préfères. Pour la respiration 4-7-8, l’expiration se fait par la bouche."
+    "Inspire par le nez. Pour la cohérence cardiaque et la respiration carrée, expire comme tu préfères. Pour la respiration 4-7-8 et le soupir physiologique, l’expiration se fait par la bouche."
    ],
    [
     "Quelle respiration choisir pour s’endormir ?",

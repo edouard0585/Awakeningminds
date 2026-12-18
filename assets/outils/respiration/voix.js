@@ -2,9 +2,10 @@
    (respiration.js) et à « inspirer expirer » (sphere.js). Aucune dépendance.
    Fichiers : /assets/outils/voix/<langue>/inspire.mp3 (« Inspire. »), retiens.mp3 (« Maintiens… »), expire.mp3 (« Expire. »)
    et relache.mp3 (« Puis relâche. », après une rétention), pris dans les séances de l'app (fr Lucie, en Peter, es Karolina),
-   16 à 23 Ko chacun. Ils sont sur le même site que la page : décodés par Web Audio et programmés sur l'horloge audio,
+   16 à 23 Ko chacun. 18-12 : encore.mp3 (« Puis encore un peu. »), gauche.mp3 (« À gauche. ») et droite.mp3, prises dans les
+   mêmes séances, chargées seulement quand la respiration choisie les demande. Ils sont sur le même site que la page : décodés par Web Audio et programmés sur l'horloge audio,
    jamais sur une minuterie.
-   - Chargement : V.charge() télécharge et décode les quatre fichiers sans rien jouer, dans un contexte hors ligne
+   - Chargement : V.charge(ctx, noms) télécharge et décode ces fichiers (les quatre premiers par défaut) sans rien jouer, dans un contexte hors ligne
      (OfflineAudioContext : ni geste ni avertissement du navigateur). L'outil l'appelle quand la page est au calme : la
      première consigne part à l'heure dès le clic sur Commencer. V.prepare(ctx) fait de même puis redécode à la fréquence
      du contexte de l'outil (aucun rééchantillonnage pendant la lecture).
@@ -25,7 +26,7 @@
    (toutes les instances) : les consignes programmées ou sautées, avec leurs heures audio (pour vérifier le minutage). */
 (function () {
   'use strict';
-  var NOMS = ['inspire', 'retiens', 'expire', 'relache'];
+  var NOMS = ['inspire', 'retiens', 'expire', 'relache'], TOUS = NOMS.concat(['encore', 'gauche', 'droite']);
   var MARGE = 0.05, FONDU = 0.05, RETARD = 0.35;
 
   function mesure(b) {          // début et fin de la parole (s)
@@ -66,8 +67,8 @@
       }
       return octets[n];
     }
-    function charge(ctx) {
-      NOMS.forEach(function (n) {
+    function charge(ctx, noms) {
+      (noms || NOMS).forEach(function (n) {
         var d = decodeur() || ctx;
         if (decodes[n] || !d) { if (!d) telecharge(n); return; }
         decodes[n] = telecharge(n).then(function (ab) { return decode(d, ab); })
@@ -75,10 +76,10 @@
         decodes[n].catch(function () { delete decodes[n]; etats[n] = 'echec'; });
       });
     }
-    function prepare(ctx) {
+    function prepare(ctx, noms) {
       if (!ctx) return;
-      charge(ctx);
-      NOMS.forEach(function (n) {   // à la fréquence du contexte : la lecture n'a plus à rééchantillonner
+      charge(ctx, noms);
+      (noms || NOMS).forEach(function (n) {   // à la fréquence du contexte : la lecture n'a plus à rééchantillonner
         if (natifs[n] || !decodes[n]) return;
         natifs[n] = decodes[n].then(function (b) {
           if (b.sampleRate === ctx.sampleRate) return b;
@@ -92,7 +93,7 @@
     }
 
     function dit(ctx, nom, debut, fin, gain, sortie, retard) {
-      if (!ctx || NOMS.indexOf(nom) < 0) return null;
+      if (!ctx || TOUS.indexOf(nom) < 0) return null;
       var tol = retard == null ? RETARD : retard, vol = gain == null ? 1 : gain;
       var h = { t: debut, fin: fin, nom: nom, src: null, g: null, mort: false };
       h.stop = function () {
@@ -133,7 +134,7 @@
       }
       if (tampons[nom]) lance();
       else {
-        prepare(ctx);
+        prepare(ctx, NOMS.indexOf(nom) < 0 ? NOMS.concat(nom) : NOMS);
         if (decodes[nom]) decodes[nom].then(lance, function () {});
         else return null;
       }

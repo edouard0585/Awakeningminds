@@ -36,6 +36,12 @@
      défaut) : boucles CC0 du site (C.ambiances), par window.MDO.boucle (commun.js), muette en pause, éteinte en 6 s à la
      fin. Jours d'affilée (mdo_resp_jours) : « 3 jours d'affilée » à la fin, dès 2 jours. « Trois rappels par jour » :
      fichier d'agenda, matin, midi et soir (assets/outils/rappel.js). Sans ces scripts, rien de tout cela.
+   18-12 (Edouard : « tous les exercices de respiration », « 10, 15 et 20 minutes ») : neuf respirations. La séance entière est
+     maintenant une liste de temps (« etapes », du premier au dernier), au lieu d'un cycle répété : chaque temps sait son
+     début, sa durée, son cycle, sa narine. Cela permet trois choses. Respiration alternée : la narine est dite (« Inspire. À
+     gauche. »), le son passe un peu de ce côté, et un petit nez la montre. Soupir : une seconde petite inspiration (« Puis
+     encore un peu. »). 4-7-8 de 10 à 20 minutes : huit cycles, puis un souffle simple sans rétention (C.techniques[…].puis).
+     Une pause de moins de 2 s n'est pas annoncée par la voix (2-1-4-1) : le mot s'écrit, l'oreille reste tranquille.
    Ni cookie ni autre stockage. */
 (function () {
   'use strict';
@@ -53,16 +59,17 @@
   for (var k0 in el) { if (!el[k0]) return; }
   el.vit = q('.resp-vit');                     // le réglage de vitesse (12-12)
   el.plus = q('.resp-plus'); el.yeux = q('.resp-yeux'); el.amb = q('.resp-amb');   // tour 2 (12-12)
+  el.geste = q('.resp-geste'); el.sous = q('.resp-sous'); el.nez = q('.resp-nez');   // 18-12 : ce qu'il faut faire, petite ligne sous le mot, petit nez
   el.suite = q('.resp-suite'); el.rap = q('.resp-rap'); el.rapP = q('.resp-rap-p');
 
   var CLE = 'md_resp_technique';
-  var NOTES = {inspire: 440, retiens: 554.37, expire: 329.63, pause: 277.18};   // la, do dièse, mi, do dièse grave
+  var NOTES = {inspire: 440, encore: 554.37, retiens: 554.37, expire: 329.63, pause: 277.18};   // la, do dièse, mi, do dièse grave
   var tech = C.ordre[0], choix = TECH[tech].defaut;
   var etat = 'repos';                          // repos | cours | pause | fin
   var acquis = 0;                              // temps écoulé (ms), gardé pendant une pause
   var base = 0, mono0 = 0, mur0 = 0, sommeil = 0;  // écoulé avant ce départ ; départ sur chaque horloge ; sommeil de l'appareil rattrapé
   var SOMMEIL = 2000;                          // écart entre les deux horloges (ms) qui signe une mise en veille de l'appareil
-  var phases = [], cycleMs = 0, totalMs = 0, nCycles = 0;
+  var etapes = [], totalMs = 0, nCycles = 0;   // tous les temps de la séance, dans l'ordre (18-12)
   var vu = {};                                 // dernier texte écrit, pour ne toucher à la page que quand il change
   var image = 0, reveil = 0;                   // requestAnimationFrame et minuterie de secours en attente
   var MODES = ['voix', 'note', 'aucun'], CLE_SON = 'md_resp_son', mode = 'voix';   // son : voix (par défaut), note douce, silence
@@ -93,19 +100,23 @@
 
   /* ---------- le rythme ---------- */
   function secondes(t) { return (t.v && t.v[vitesse]) || t.phases.map(function (p) { return p[1]; }); }   // les temps à la vitesse choisie
-  function preparer() {
-    var t = TECH[tech], s = secondes(t), niveau = 0, debut = 0, c = t.choix[choix];
-    phases = t.phases.map(function (p, i) {
-      var de = niveau;
-      if (p[0] === 'inspire') niveau = 1; else if (p[0] === 'expire') niveau = 0;
-      var x = {nom: p[0], ms: Math.round(s[i] * 1000), debut: debut, de: de, a: niveau};
-      debut += x.ms;
-      return x;
-    });
-    cycleMs = debut;
-    nCycles = (c.cv && c.cv[vitesse]) || c.c;
-    totalMs = cycleMs * nCycles;
+  function cycleMs(t) { return secondes(t).reduce(function (a, b) { return a + Math.round(b * 1000); }, 0); }
+  /* Ajoute n cycles de t à la séance. « de » et « a » : l'air dans les poumons au début et à la fin du temps (0 à 1). */
+  function ajouter(t, n) {
+    var s = secondes(t), c, x;
+    for (c = 0; c < n; c++) {
+      t.phases.forEach(function (p, i) {
+        var de = etapes.length ? etapes[etapes.length - 1].a : 0, a = t.niveaux ? t.niveaux[i] : p[0] === 'inspire' || p[0] === 'encore' ? 1 : p[0] === 'expire' ? 0 : de;
+        x = {nom: p[0], ms: Math.round(s[i] * 1000), debut: totalMs, de: de, a: a, c: nCycles, i: i, cote: (t.cotes && t.cotes[i]) || '', sous: (t.sous && t.sous[i]) || ''};
+        etapes.push(x); totalMs += x.ms;
+      });
+      nCycles++;
+    }
   }
+  /* La séance : n cycles de la technique, puis m cycles de sa suite (4-7-8 de 10 à 20 minutes : un souffle sans rétention). */
+  function composer(n, m) { etapes = []; totalMs = 0; nCycles = 0; ajouter(TECH[tech], n); if (m && TECH[tech].puis) ajouter(TECH[tech].puis, m); }
+  function compte(c) { return (c.cv && c.cv[vitesse]) || c.c; }
+  function preparer() { var c = TECH[tech].choix[choix]; composer(compte(c), c.p ? c.p[vitesse] : 0); }
   /* Temps écoulé depuis le départ, pauses déduites. Deux horloges :
      - l'horloge monotone (performance.now) donne le rythme : elle avance toujours à la même allure, même si l'heure du
        système est réglée pendant l'exercice (synchronisation automatique, changement à la main) ;
@@ -122,12 +133,13 @@
     if (e > acquis) acquis = e;
     return acquis;
   }
+  /* Le temps en cours : k = rang dans la séance, x = le temps, dans = ms depuis son début. */
   function position(e) {
     if (e > totalMs - 1) e = totalMs - 1;
     if (e < 0) e = 0;
-    var c = Math.floor(e / cycleMs), dans = e - c * cycleMs, i = 0;
-    while (i < phases.length - 1 && dans >= phases[i].debut + phases[i].ms) i++;
-    return {c: c, i: i, dans: dans - phases[i].debut};
+    var b = 0, h = etapes.length - 1, m;
+    while (b < h) { m = (b + h + 1) >> 1; if (etapes[m].debut <= e) b = m; else h = m - 1; }
+    return {k: b, x: etapes[b], dans: e - etapes[b].debut};
   }
   function horloge(ms) {
     var s = Math.max(0, Math.ceil(ms / 1000)), r = s % 60;
@@ -138,25 +150,30 @@
   /* ---------- l'affichage ---------- */
   function ecrire(cle, noeud, texte) { if (vu[cle] !== texte) { vu[cle] = texte; noeud.textContent = texte; } }
   function style(cle, noeud, prop, valeur) { if (vu[cle] !== valeur) { vu[cle] = valeur; noeud.style[prop] = valeur; } }
+  function attribut(cle, noeud, nom, valeur) { if (vu[cle] !== valeur) { vu[cle] = valeur; noeud.setAttribute(nom, valeur); } }
   function dire(texte) { ecrire('dire', el.dire, texte); }
   function afficher() {
     var e = ecoule();
     if (etat === 'cours' && e >= totalMs) { finir(); return; }
-    var p = position(e), ph = phases[p.i], sec = Math.ceil((ph.ms - p.dans) / 1000);
+    var p = position(e), ph = p.x, sec = Math.ceil((ph.ms - p.dans) / 1000);
     var actif = etat === 'cours' || etat === 'pause';
     // le mot et le décompte (quand la voix guide, la zone des lecteurs d'écran ne répète pas chaque temps)
     if (etat === 'cours') {
       ecrire('mot', el.mot, T.phases[ph.nom]);
-      if (!voix()) dire(T.phases[ph.nom]);
+      if (!voix()) dire(T.phases[ph.nom] + (ph.cote ? ' ' + T.cotes[ph.cote] : ''));
     } else if (etat === 'pause') ecrire('mot', el.mot, T.en_pause);
     else ecrire('mot', el.mot, etat === 'fin' ? '✦' : T.pret);
     ecrire('compte', el.compte, actif ? String(sec) : '');
+    if (el.sous) ecrire('sous', el.sous, etat === 'cours' ? ph.sous : '');                 // 18-12 : « narine gauche », « par la bouche »
+    if (el.nez && ph.cote) {                                                                // 18-12 : respiration alternée, le petit nez
+      attribut('cote', el.nez, 'data-cote', ph.cote); attribut('sens', el.nez, 'data-sens', ph.nom === 'expire' ? 'out' : 'in');
+    }
     // barre de la phase (mouvement réduit) : un palier par seconde
     style('phase', el.phase, 'width', actif ? Math.round(100 * Math.min(1, (Math.floor(p.dans / 1000) + 1) / (ph.ms / 1000))) + '%' : '0');
     // temps restant, cycle, avancement de la séance (une fois par seconde)
     var reste = etat === 'fin' ? 0 : totalMs - e;
     ecrire('restant', el.restant, horloge(reste));
-    ecrire('cycle', el.cycle, T.cycle.replace('{i}', String(p.c + 1)).replace('{n}', String(nCycles)));
+    ecrire('cycle', el.cycle, T.cycle.replace('{i}', String(ph.c + 1)).replace('{n}', String(nCycles)));
     style('total', el.total, 'width', (etat === 'fin' ? 100 : Math.floor(e / 1000) * 1000 / totalMs * 100).toFixed(2) + '%');
     if (etat === 'cours') planifier();
   }
@@ -173,25 +190,26 @@
   /* ---------- le dessin : la femme respire ---------- */
   /* Sa boucle d'images est à part : elle relit la même horloge que les textes (aucun décalage possible), tourne aussi au
      repos (elle respire doucement en attendant) et s'arrête quand le dessin n'est plus à l'écran. */
-  var femme = null, peint = 0, tPeint = 0, tVie = 0, Ld = 0.4, Lu = 0.3, visible = true;
+  var femme = null, peint = 0, tPeint = 0, tVie = 0, Ld = 0.4, Lu = 0.3, Ve = 0, visible = true;
   function peindre(now) {
     peint = 0;
     if (!femme || !femme.ok || calme()) return;
     var t = now / 1000, dt = tPeint ? Math.min(0.1, t - tPeint) : 0.016, cible, lueur, ruban = null, vie = 1;
     tPeint = t;
     if (etat === 'cours' || etat === 'pause') {
-      var p = position(ecoule()), ph = phases[p.i], f = p.dans / ph.ms;
+      var p = position(ecoule()), ph = p.x, f = p.dans / ph.ms;
       cible = ph.de + (ph.a - ph.de) * doux(f);
       if (etat === 'cours') {
-        if (ph.nom === 'expire') ruban = {sens: 1, f: f}; else if (ph.nom === 'inspire') ruban = {sens: -1, f: f};
+        if (ph.nom === 'expire') ruban = {sens: 1, f: f}; else if (ph.nom === 'inspire' || ph.nom === 'encore') ruban = {sens: -1, f: f};
       }
       lueur = ph.nom === 'retiens' ? 1 : ph.nom === 'pause' ? 0.5 : 0.18 + 0.3 * cible;
       if (ph.nom === 'retiens' || ph.nom === 'pause') vie = 0.12;          // poumons tenus : presque plus rien ne bouge
     } else { cible = 0.4 + 0.13 * Math.sin(t * 6.2832 / 9); lueur = 0.3; }
     Ld += (cible - Ld) * (1 - Math.exp(-dt / (etat === 'cours' ? 0.05 : 0.6)));
     Lu += (lueur - Lu) * (1 - Math.exp(-dt / 0.45));
+    Ve += ((TECH[tech].ventre ? 1 : 0) - Ve) * (1 - Math.exp(-dt / 0.6));   // 18-12 : respiration abdominale, le ventre plutôt que les épaules
     tVie += dt * vie;
-    femme.dessine({L: Ld, t: tVie, ruban: ruban});
+    femme.dessine({L: Ld, t: tVie, ruban: ruban, ventre: Ve < 0.01 ? 0 : Ve});
     el.lueur.style.opacity = Lu.toFixed(3);
     if (visible && !document.hidden && !cache) peint = requestAnimationFrame(peindre);
   }
@@ -269,8 +287,8 @@
     if (etat !== 'pause') return;
     caler(); etat = 'cours';
     var p = position(acquis);
-    prochain = p.c * phases.length + p.i + 1;
-    if (sonore() && debloquer()) { taire(true); maintenant(p.i, phases[p.i].ms - p.dans); }   // on sait tout de suite où l'on en est
+    prochain = p.k + 1;
+    if (sonore() && debloquer()) { taire(true); maintenant(p.k, p.x.ms - p.dans); }   // on sait tout de suite où l'on en est
     fondPart();
     boutons();
     verrouiller();
@@ -336,11 +354,14 @@
   function choisir(nom, retenir) {
     if (!TECH[nom]) return;
     tech = nom; choix = TECH[nom].defaut;
+    marque('data-nez', TECH[nom].cotes); marque('data-sous', TECH[nom].sous);   // 18-12
     var r = document.getElementById('resp-t-' + nom);
     if (r) r.checked = true;
     dessinerChoix();
     ecrireRythme();
+    ecrireGeste();
     repos();
+    precharger(true);
     if (retenir) { try { localStorage.setItem(CLE, nom); } catch (e) {} }
   }
 
@@ -349,10 +370,17 @@
     var t = TECH[tech], s = secondes(t);
     el.rythme.textContent = '';
     t.phases.forEach(function (p, i) {
+      if (t.cotes && i >= t.phases.length / 2) return;      // alternée : les deux côtés ont le même rythme, une seule ligne suffit
       var x = document.createElement('span');
       x.textContent = T.phases[p[0]] + '\u00a0' + String(s[i]).replace('.', C.decimale || ',') + '\u00a0s';
       el.rythme.appendChild(x);
     });
+  }
+  function marque(nom, oui) { if (oui) racine.setAttribute(nom, ''); else racine.removeAttribute(nom); }
+  /* Ce qu'il faut faire, en une ou deux phrases. 4-7-8 de 10 à 20 minutes : la phrase dit ce qui suit les huit cycles. */
+  function ecrireGeste() {
+    var t = TECH[tech], c = t.choix[choix];
+    if (el.geste) el.geste.textContent = (c.p && t.puis ? t.puis.geste : t.geste) || '';
   }
   /* La vitesse, gardée pour la prochaine visite. Au repos ou à la fin : le nouveau rythme est prêt. Pendant l'exercice (ou
      en pause) : même cycle, même phase, même part déjà faite de la phase, sur le nouveau rythme. Une durée en minutes
@@ -363,25 +391,30 @@
     var avant = null;
     if (etat === 'cours' || etat === 'pause') {
       var e = ecoule(), p = position(e);
-      avant = {c: p.c, i: p.i, f: p.dans / phases[p.i].ms, reste: totalMs - e};
+      avant = {k: p.k, c: p.x.c, f: p.dans / p.x.ms, reste: totalMs - e};
     }
     vitesse = v;
     try { localStorage.setItem(CLE_VIT, v); } catch (er) {}
     ecrireRythme();
     if (!avant) { repos(); return; }
-    preparer();
-    acquis = avant.c * cycleMs + phases[avant.i].debut + avant.f * phases[avant.i].ms;
-    if (TECH[tech].choix[choix].min) nCycles = Math.round((acquis + avant.reste) / cycleMs);
-    nCycles = Math.max(nCycles, avant.c + 1);
-    totalMs = cycleMs * nCycles;
+    var t = TECH[tech], ch = t.choix[choix], n = compte(ch), m = ch.p ? ch.p[v] : 0;
+    if (ch.p) {                                // deux rythmes : la première partie garde ses cycles, la suite s'ajuste
+      composer(n, Math.max(m, avant.c + 1 - n)); caleSur(avant);
+      m = Math.max(1, avant.c + 1 - n, Math.round((acquis + avant.reste - n * cycleMs(t)) / cycleMs(t.puis)));
+    } else if (ch.min) {
+      composer(Math.max(n, avant.c + 1), 0); caleSur(avant);
+      n = Math.max(avant.c + 1, Math.round((acquis + avant.reste) / cycleMs(t)));
+    }
+    composer(n, m); caleSur(avant);
     if (etat === 'cours') {
       caler();                                 // l'horloge repart de ce point du nouveau rythme
       taire(false);                            // les sons prévus sur l'ancien rythme sont retirés, le mot en cours finit
-      prochain = avant.c * phases.length + avant.i + 1;
+      prochain = avant.k + 1;
     }
     var d = vu.dire; vu = {}; vu.dire = d;     // tout est réécrit, sauf ce que lit le lecteur d'écran
     afficher();
   }
+  function caleSur(x) { acquis = etapes[x.k].debut + x.f * etapes[x.k].ms; }   // même temps de la séance, même part déjà faite
   function cocherVitesse() {
     var r = document.getElementById('resp-v-' + vitesse);
     if (r) r.checked = true;
@@ -411,14 +444,29 @@
     if (!a) return null;
     gesteA = tic();
     try { var b = a.createBuffer(1, 1, 22050), s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(0); } catch (e) {}
-    if (voix()) V.prepare(a);
+    if (voix()) V.prepare(a, consignesUtiles());
     return a;
   }
-  function precharger() { if (voix()) V.charge(); }      // les quatre consignes, décodées sans rien jouer (page au calme, premier geste)
+  /* Les quatre consignes de toujours, et celles que demande la respiration choisie (18-12 : encore, gauche, droite). */
+  function consignesUtiles() {
+    var l = ['inspire', 'retiens', 'expire', 'relache'], t = TECH[tech];
+    if (t.phases.some(function (p) { return p[0] === 'encore'; })) l.push('encore');
+    if (t.cotes) l.push('gauche', 'droite');
+    return l;
+  }
+  var calmeVenu = false;                       // la page est au calme (ou l'outil touché) : les consignes d'une nouvelle technique se chargent aussitôt
+  function precharger(suite) { if (suite === true && !calmeVenu) return; calmeVenu = true; if (voix()) V.charge(null, consignesUtiles()); }      // les quatre consignes, décodées sans rien jouer (page au calme, premier geste)
   /* Heure de l'horloge audio où un son s'entend dans « dans » ms (latence de sortie comprise quand le navigateur la donne). */
   function heure(dans) { return V ? V.heure(audio, tic() + dans) : audio.currentTime + Math.max(0, dans) / 1000; }
+  /* 18-12, respiration alternée : le son passe un peu du côté de la narine (casque ou écouteurs). Sans StereoPanner : au centre. */
+  var bords = {};
+  function vers(cote) {
+    if (!cote || !audio.createStereoPanner) return sortie;
+    if (!bords[cote]) { bords[cote] = audio.createStereoPanner(); bords[cote].pan.value = cote === 'g' ? -0.6 : 0.6; bords[cote].connect(sortie); }
+    return bords[cote];
+  }
   /* Une note de bol, très douce : une sinusoïde et son octave, attaque de 40 ms, extinction lente. « quand » : heure audio. */
-  function note(hz, quand, force, duree) {
+  function note(hz, quand, force, duree, cote) {
     var a = audio;
     if (!a) return;
     try {
@@ -427,7 +475,7 @@
       g.gain.setValueAtTime(0.0001, t);
       g.gain.linearRampToValueAtTime(f, t + 0.04);
       g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      g.connect(sortie);
+      g.connect(vers(cote));
       var sources = [[hz, 1], [hz * 2, 0.22]].map(function (h) {
         var o = a.createOscillator(), v = a.createGain();
         o.type = 'sine'; o.frequency.value = h[0]; v.gain.value = h[1];
@@ -438,26 +486,44 @@
       prevus.push({t: t, fin: t + d + 0.05, stop: function () { try { g.disconnect(); sources.forEach(function (o) { o.stop(); }); } catch (e) {} }});
     } catch (e) {}
   }
-  /* La consigne d'une phase : « Puis relâche » après une rétention ; poumons vides (respiration carrée), « Maintiens ». */
-  function consigne(i) {
-    var nom = phases[i].nom;
-    if (nom === 'pause') return 'retiens';
-    if (nom === 'expire' && phases.length > 1 && phases[(i + phases.length - 1) % phases.length].nom === 'retiens') return 'relache';
-    return nom;
+  /* La consigne d'un temps : « Puis relâche » après une rétention ; poumons vides (respiration carrée), « Maintiens ». Une
+     rétention de moins de 2 s ne se dit pas (2-1-4-1) : rien à cet instant, et l'expiration se dit « Expire ». */
+  function retenue(x) { return x.nom === 'retiens' || x.nom === 'pause'; }
+  function breve(x) { return retenue(x) && x.ms < 2000; }
+  function consigne(k) {
+    var x = etapes[k], av = etapes[k - 1];
+    if (breve(x)) return '';
+    if (x.nom === 'pause') return 'retiens';
+    if (x.nom === 'expire' && av && av.nom === 'retiens' && !breve(av)) return 'relache';
+    return x.nom;
   }
-  /* Le son d'une phase qui commence dans « dans » ms et dure « duree » ms : sa consigne (bornée à la phase) ou sa note.
-     Une consigne introuvable (fichier qui ne se charge pas) laisse la place à la note. */
-  function sonner(i, dans, duree) {
-    if (voix() && V.etat(consigne(i)) !== 'echec') {
-      var h = V.dit(audio, consigne(i), heure(dans), heure(dans + duree), 1);
-      if (h) { prevus.push(h); if (yeux()) note(NOTES[phases[i].nom], heure(dans), 0.045); return; }   // yeux fermés : la note, plus bas
+  /* Dit le temps k entre « a » et « b » (heures audio) : sa consigne, puis sa narine (« Inspire. À gauche. »). */
+  function dit(k, a, b) {
+    var x = etapes[k], nom = consigne(k), h = V.dit(audio, nom, a, b, 1, vers(x.cote));
+    if (!h) return false;
+    prevus.push(h);
+    if (x.cote) {
+      var g = V.dit(audio, x.cote === 'g' ? 'gauche' : 'droite', a + (V.parole(nom) || 1) + 0.12, b, 1, vers(x.cote));
+      if (g) prevus.push(g);
     }
-    note(NOTES[phases[i].nom], heure(dans));
+    return true;
   }
-  /* Tout de suite (reprise, son changé en cours d'exercice) : la phase en cours, s'il lui reste assez de temps. */
-  function maintenant(i, reste) {
-    if (voix()) { var h = V.dit(audio, consigne(i), heure(0), heure(reste), 1); if (h) prevus.push(h); if (yeux()) note(NOTES[phases[i].nom], heure(0), 0.045); }
-    else note(NOTES[phases[i].nom], heure(0));
+  /* Le son du temps k, qui commence dans « dans » ms : sa consigne (bornée à ce temps) ou sa note.
+     Une consigne introuvable (fichier qui ne se charge pas) laisse la place à la note. */
+  function sonner(k, dans) {
+    var x = etapes[k], nom = consigne(k);
+    if (voix() && !nom) { if (yeux()) note(NOTES[x.nom], heure(dans), 0.045, 0, x.cote); return; }
+    if (voix() && V.etat(nom) !== 'echec' && dit(k, heure(dans), heure(dans + x.ms))) {
+      if (yeux()) note(NOTES[x.nom], heure(dans), 0.045, 0, x.cote);                 // yeux fermés : la note, plus bas
+      return;
+    }
+    note(NOTES[x.nom], heure(dans), 0, 0, x.cote);
+  }
+  /* Tout de suite (reprise, son changé en cours d'exercice) : le temps en cours, s'il lui en reste assez. */
+  function maintenant(k, reste) {
+    var x = etapes[k];
+    if (voix()) { if (consigne(k)) dit(k, heure(0), heure(reste)); if (yeux()) note(NOTES[x.nom], heure(0), 0.045, 0, x.cote); }
+    else note(NOTES[x.nom], heure(0), 0, 0, x.cote);
   }
   /* Les sons des phases qui commencent dans les 1,5 s (70 s quand l'onglet est caché : ses minuteries ralentissent) sont
      programmés sur l'horloge audio : chacun part pile au début de sa phase, même si l'affichage prend du retard. */
@@ -466,15 +532,15 @@
     // 12-12 (revue B3) : horloge audio arrêtée (app en pause, téléphone verrouillé) : rien n'est programmé, sinon tout partirait
     // d'un coup au retour (recaler s'en charge). Avant son tout premier départ, ou juste après un geste, elle repart : on programme.
     if (audio.state !== 'running' && audio.currentTime > 0 && tic() - gesteA > 1500) return;
-    var e = ecoule(), n = phases.length, total = nCycles * n, avance = document.hidden ? 70000 : 1500, garde = 0;
+    var e = ecoule(), total = etapes.length, avance = document.hidden ? 70000 : 1500, garde = 0;
     while (prochain <= total && garde++ < 800) {
-      var debut = prochain < total ? Math.floor(prochain / n) * cycleMs + phases[prochain % n].debut : totalMs;
+      var debut = prochain < total ? etapes[prochain].debut : totalMs;
       if (debut > e + avance) break;
       var dans = debut - e;
       if (prochain === total) {                       // la fin : un accord qui s'éteint lentement
         var q = heure(dans);
         note(329.63, q, 0.05, 3); note(440, q, 0.05, 3); note(659.25, q + 0.18, 0.035, 3);
-      } else if (dans > -250) sonner(prochain % n, dans, phases[prochain % n].ms);
+      } else if (dans > -250) sonner(prochain, dans);
       prochain++;
     }
   }
@@ -501,7 +567,7 @@
     if (x.tard || x.cause === 'visible') {
       if (!x.tard) taire(false);                       // onglet rendu : les sons à venir sont reprogrammés, ceux qui jouent finissent
       var p = position(ecoule());
-      prochain = p.c * phases.length + p.i + (x.tard ? 0 : 1);   // après une coupure : la phase en cours, si elle vient de commencer
+      prochain = p.k + (x.tard ? 0 : 1);   // après une coupure : la phase en cours, si elle vient de commencer
     }
     planifier();
   }
@@ -519,8 +585,8 @@
     if (!a) return;
     if (etat === 'cours') {
       var p = position(ecoule());
-      prochain = p.c * phases.length + p.i + 1;
-      maintenant(p.i, phases[p.i].ms - p.dans);
+      prochain = p.k + 1;
+      maintenant(p.k, p.x.ms - p.dans);
       planifier();
     } else if (etat !== 'fin' && m !== 'aucun') {
       if (voix()) { var h = V.dit(a, 'inspire', heure(0), a.currentTime + 6, 1, null, 3); if (h) prevus.push(h); }
@@ -622,7 +688,7 @@
     if (!audio) return;
     taire(false);
     var p = position(ecoule());
-    prochain = p.c * phases.length + p.i + 1;
+    prochain = p.k + 1;
     planifier();
   });
   if (el.rap) { if (!window.MDO_RAPPEL) el.rap.hidden = true; el.rap.addEventListener('click', rappeler); }
@@ -648,6 +714,7 @@
     var i = parseInt(ev.target.value, 10);
     if (!TECH[tech].choix[i]) return;
     choix = i;
+    ecrireGeste();
     repos();
   });
   /* Boutons « Lancer … » du texte de la page : ils règlent l'outil sur la technique et y ramènent. */
@@ -675,7 +742,7 @@
       if (!(M && M.surReprise)) {
         taire(false);
         var p = position(ecoule());
-        prochain = p.c * phases.length + p.i + 1;
+        prochain = p.k + 1;
         planifier();
       }
     }
@@ -689,7 +756,7 @@
 
   /* ---------- départ ---------- */
   try { var m = localStorage.getItem(CLE); if (m && TECH[m]) tech = m; } catch (e) {}
-  /* 11-12 : une adresse #coherence, #478 ou #carree (liens des outils et du blog) ouvre directement cette technique. */
+  /* 11-12 : une adresse #coherence, #478, #carree, #soupir (liens des outils et du blog) ouvre directement cette technique. */
   var ha = (location.hash || '').slice(1);
   if (TECH[ha]) tech = ha;
   choisir(tech, false);
