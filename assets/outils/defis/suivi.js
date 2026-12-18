@@ -3,7 +3,8 @@
    ou sur le téléphone dans l'app. Format écrit pour l'app : travail/contrat-pont-v2/FORMAT-DEFIS.md.
    Défi en cours : {…, faits, notes, id, auto, decoches, seances}
      id        le même dans l'archive ; auto : jours cochés tout seuls ; decoches : jours décochés à la main, jamais recochés ;
-     seances   méditations terminées dans l'app un jour du défi, {id, t, c, min, d, j}, de la plus ancienne à la plus récente.
+     seances   méditations terminées dans l'app un jour du défi, {id, t, c, min, d, j}, de la plus ancienne à la plus récente ;
+               18-12 (soir) : deb (son début) en plus quand elle a passé minuit et compte pour la veille (jourDe).
    Défis passés, communs aux quatre pages : mdo_defis_archive = {v: 1, liste: […]}, le plus récent d'abord, 30 au plus.
    Taille : 90 000 caractères au plus par valeur (l'app en refuse plus de 100 000). Les séances les plus anciennes partent
    d'abord, jamais une note ni un jour fait.
@@ -14,7 +15,8 @@
    MDO_DEFIS.coche(etat, j, oui)            case cochée ou décochée à la main
    MDO_DEFIS.synchro(etat, n)               séances de l'app → etat.seances, et [jours cochés tout seuls]
    MDO_DEFIS.phrase([jours])                « Jour 3 coché : ta méditation compte. »
-   MDO_DEFIS.seances(etat, de, a)           séances qui ont un titre, des jours de → a (tout le défi sans de)
+   MDO_DEFIS.seances(etat, de, a)           séances qui ont un titre, des jours de → a (tout le défi sans de) ; 18-12 (soir) : titres
+                                            dans la langue de l'app, aussi pour un défi passé, sinon ceux gardés
    MDO_DEFIS.total(liste)                   « 3 méditations · 35 min »
    MDO_DEFIS.jour(etat, j) / .histoire(etat)   listes de la page (.sv-jour, .sv-hist), cachées si elles sont vides
    MDO_DEFIS.ouverte(id) / .mentions(bloc)  séance pas verrouillée ; « Écoutée le 3 décembre » sous les séances citées
@@ -89,6 +91,15 @@
     pose(oui ? e.faits : e.decoches, j);
   }
   function app() { try { return M.seancesApp ? M.seancesApp() : []; } catch (e) { return []; } }   // séances terminées dans l'app
+  // 18-12 (soir) : le jour d'une méditation est celui où elle finit. Finie avant 4 h du matin, c'est celui où elle a commencé (deb, donné
+  // par l'app), au plus la veille : lancée à 23 h 50 et finie à 0 h 10, elle coche le jour d'hier. Même règle dans l'app
+  // (src/lib/defisSite.ts, jourDeSeance). Sans deb (app plus ancienne) : le jour de la fin, comme avant.
+  function jourDe(s) {
+    var j = M.jourLocal ? M.jourLocal(s.d) : '', f = new Date(s.d), d = new Date(s.deb || s.d), v;
+    if (!jourOk(j) || f.getHours() >= 4 || !(d < f)) return j;
+    v = ajoute(j, -1);
+    return iso(d) > v ? iso(d) : v;
+  }
   function ouverte(id) { return !M.seanceOuverte || M.seanceOuverte(id) !== false; }   // faux seulement si l'app dit qu'elle est verrouillée
   function synchro(e, n) {
     var liste = app(), vus = {}, faits = {}, auj = iso(new Date()), out = [];
@@ -97,9 +108,10 @@
       if (!s || !s.d) return;
       var v = vus[s.id + '|' + s.d];
       if (v) { if (s.t) { v.t = String(s.t); v.c = String(s.c || ''); } faits[v.j] = 1; return; }   // le titre suit la langue de l'app
-      var jl = M.jourLocal ? M.jourLocal(s.d) : ''; if (!jourOk(jl) || jl > auj) return;
+      var jl = jourDe(s); if (!jourOk(jl) || jl > auj) return;
       var j = ecart(e.debut, jl) + 1; if (j < 1 || j > n) return;
       vus[s.id + '|' + s.d] = v = { id: String(s.id || ''), t: String(s.t || ''), c: String(s.c || ''), min: Math.max(1, Math.round(+s.min) || 1), d: s.d, j: j };
+      if (jl !== M.jourLocal(s.d)) v.deb = s.deb;   // elle a passé minuit : les listes montrent son début
       e.seances.push(v); faits[j] = 1;
     });
     e.seances.sort(function (a, b) { return new Date(a.d) - new Date(b.d); });
@@ -114,10 +126,19 @@
   function phrase(l) { return l.length === 1 ? M.t('sv_coche_1', { n: l[0] }) : M.t('sv_coche_n', { n: l.length }); }
 
   // ───────────── méditations faites ─────────────
-  function seances(e, de, a) { return (e.seances || []).filter(function (s) { return s.t && (!de || s.j >= de && s.j <= (a || de)); }); }
+  var TITRES = null;   // 18-12 (soir) : {id: titre} des séances que l'app donne, dans sa langue du moment
+  function titres() {
+    if (!TITRES) { TITRES = {}; app().forEach(function (s) { if (s && s.id && s.t && !TITRES[s.id]) TITRES[s.id] = String(s.t); }); }
+    return TITRES;
+  }
+  function seances(e, de, a) {   // le défi n'est pas modifié ; une séance que l'app ne donne plus garde son titre
+    var T = titres();
+    return (e.seances || []).filter(function (s) { return (T[s.id] || s.t) && (!de || s.j >= de && s.j <= (a || de)); })
+      .map(function (s) { var t = T[s.id]; return t && t !== s.t ? Object.assign({}, s, { t: t }) : s; });
+  }
   function total(l) { return tn('sv_med', l.length) + ' · ' + duree(l.reduce(function (n, s) { return n + s.min; }, 0)); }
   function lignes(l, quand) {
-    return l.map(function (s) { return '<li><b>' + mots(s.t) + '</b><span>' + E(quand(new Date(s.d)) + ' · ' + duree(s.min)) + '</span></li>'; }).join('');
+    return l.map(function (s) { return '<li><b>' + mots(s.t) + '</b><span>' + E(quand(new Date(s.deb || s.d)) + ' · ' + duree(s.min)) + '</span></li>'; }).join('');
   }
   function jour(e, j) {
     var b = $$('.sv-jour')[0], l = e ? seances(e, j) : []; if (!b) return;
@@ -133,12 +154,12 @@
 
   function mentions(r) {   // « Écoutée le 3 décembre » sous chaque séance de l'app citée dans r
     var vues = {};
-    app().forEach(function (s) { if (s && s.id && s.d && !vues[s.id]) vues[s.id] = s.d; });   // la plus récente d'abord
+    app().forEach(function (s) { if (s && s.id && s.d && !vues[s.id]) vues[s.id] = jourDe(s); });   // le jour de la plus récente
     $$('.ot-med a', r).forEach(function (a) {
       var d = vues[(a.getAttribute('href') || '').split('#')[1]], z = a.querySelector('.sv-ec');
       if (!d) { if (z) z.parentNode.removeChild(z); return; }
       if (!z) { z = document.createElement('span'); z.className = 'sv-ec'; a.lastElementChild.appendChild(z); }
-      z.textContent = M.jourLocal(d) === iso(new Date()) ? M.t('sv_ec_auj') : M.t('sv_ec', { d: date(new Date(d)) });
+      z.textContent = d === iso(new Date()) ? M.t('sv_ec_auj') : M.t('sv_ec', { d: date(lit(d)) });
     });
     $$('.ot-med b', r).forEach(function (b) { if (!b.children.length && b.textContent.indexOf('-') > 0) b.innerHTML = mots(b.textContent); });
   }
@@ -250,6 +271,10 @@
     b.querySelector('summary em').textContent = l.length || '';
     b.querySelector('.sv-pl').innerHTML = l.map(function (x) { return passe(x, ouverts.indexOf(x.id) >= 0); }).join('');
   }
+  if (M.surSeancesApp) M.surSeancesApp(function () {   // sur Android, l'app peut donner ses séances (et leurs titres) après la page
+    var avant = JSON.stringify(TITRES || {}); TITRES = null;
+    if (JSON.stringify(titres()) !== avant) passes(affiche);
+  });
   document.addEventListener('click', function (ev) {   // effacer un défi passé : deux touchers
     var b = ev.target.closest && ev.target.closest('.sv-x'); if (!b) return;
     if (!b.getAttribute('data-ok')) {

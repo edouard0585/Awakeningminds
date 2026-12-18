@@ -15,7 +15,8 @@
    plus, ou au temps le plus long un niveau de plus) et le défi de 14 jours du thème voisin (#calme-14-10). « Continuer sur
    un autre appareil » : #pg-<plan>-r<aaaammjj>f<jours faits, sept 0 ou 1> ; à l'ouverture, ce lien reprend le plan, sa date
    et ses jours faits (ajoutés à ceux déjà gardés pour le même plan et la même date), puis l'adresse redevient #pg=<plan>.
-   Partage du téléphone (ou de l'app), sinon lien copié ; aucune mesure d'audience pour ces deux ajouts. */
+   Partage du téléphone (ou de l'app), sinon lien copié ; aucune mesure d'audience pour ces deux ajouts.
+   18-12 (soir, relecture) : la pastille « aujourd'hui » suit le jour quand la page reste ouverte (aujourdhui). */
 (function () {
   'use strict';
   var M = window.MDO; if (!M) return;
@@ -260,7 +261,7 @@
     vue.querySelector('[data-pg-titre]').textContent = t('pg_plan_t', { obj: nom, min: p.m });
     vue.querySelector('[data-pg-sous]').textContent = t('pg_plan_s', { moment: (D.moments || {})[p.mo] || '', heure: heure(p.h),
       date: fmt({ weekday: 'long', day: 'numeric', month: 'long' })(jour(p.debut, 0)) });
-    var auj = iso(new Date()), h = '', x = plus(p);
+    var h = '', x = plus(p);
     var pq = vue.querySelector('[data-pg-pq]');
     if (pq) {
       var L = pourquoi(p, x);
@@ -269,11 +270,10 @@
     }
     p.ids.forEach(function (id, d) {
       var s = S[id], dj = jour(p.debut, d), mi = microTexte(micro(p.o, d, x), x);
-      var apres = suite(p, x, Math.floor((p.m - s.min) / 5) * 5), today = iso(dj) === auj, tip = conseil(p, x, d);
+      var apres = suite(p, x, Math.floor((p.m - s.min) / 5) * 5), tip = conseil(p, x, d);
       var ln = lunes[d] ? lunes[d].querySelector('svg').outerHTML : '';
-      h += '<li class="pg-j' + (today ? ' auj' : '') + '" data-j="' + d + '"><div class="pg-j-n">' + ln + '</div><div class="pg-j-c">'
-        + '<div class="pg-j-tete"><p class="pg-j-d"><b>' + esc(t('pg_jour', { n: d + 1 })) + '</b><span>' + esc(court(dj)) + '</span>'
-        + (today ? '<em class="pg-auj">' + esc(t('pg_auj')) + '</em>' : '') + '</p>'
+      h += '<li class="pg-j" data-j="' + d + '"><div class="pg-j-n">' + ln + '</div><div class="pg-j-c">'
+        + '<div class="pg-j-tete"><p class="pg-j-d"><b>' + esc(t('pg_jour', { n: d + 1 })) + '</b><span>' + esc(court(dj)) + '</span></p>'
         + '<button type="button" class="pg-fait" aria-pressed="false" data-pg-fait="' + d + '">'
         + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg><span></span></button></div>'
         + '<p class="pg-j-e">' + esc((D.etapes || [])[d] || '') + '</p><ul class="ot-med pg-med"></ul>'
@@ -285,10 +285,24 @@
     });
     ol.innerHTML = h;
     p.ids.forEach(function (id, d) { ol.querySelector('[data-j="' + d + '"] .pg-med').appendChild(S[id].li.cloneNode(true)); });
-    [].forEach.call(lunes, function (l, d) { l.classList.toggle('auj', iso(jour(p.debut, d)) === auj); });
+    aujourdhui();
     etat();
     apres();
   }
+  function aujourdhui() {   // 18-12 (soir) : la pastille « aujourd'hui », remise sur le bon jour quand la page est restée ouverte
+    if (!cur) return;
+    var auj = iso(new Date()), lunes = vue.querySelectorAll('[data-pg-lunes] .pg-ln');
+    [].forEach.call(vue.querySelectorAll('.pg-j'), function (li) {
+      var d = +li.getAttribute('data-j'), oui = iso(jour(cur.debut, d)) === auj, p = li.querySelector('.pg-j-d'), em = p.querySelector('.pg-auj');
+      li.classList.toggle('auj', oui);
+      if (lunes[d]) lunes[d].classList.toggle('auj', oui);
+      if (oui && !em) p.insertAdjacentHTML('beforeend', '<em class="pg-auj">' + esc(t('pg_auj')) + '</em>');
+      else if (!oui && em) p.removeChild(em);
+    });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') aujourdhui(); });
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) aujourdhui(); });
+  window.addEventListener('mdo-reprise', aujourdhui);   // retour sur l'outil, dans l'app
   // ----- tour 3 : « Et après le jour 7 ? » -----
   function apres() {
     var box = vue.querySelector('[data-pg-apres]'); if (!box || !cur) return;

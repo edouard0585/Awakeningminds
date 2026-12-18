@@ -126,7 +126,7 @@
   "changer": "Recommencer le défi",
   "changer_ok": "Oui, recommencer",
   "rappel_t": "Un rappel par jour dans ton agenda",
-  "rappel_aide": "Choisis l’heure, puis ouvre le fichier téléchargé. Ton agenda ajoute un rappel pour chacun des 14 jours.",
+  "rappel_aide": "Choisis l’heure, puis ouvre le fichier téléchargé. Ton agenda ajoute un rappel pour chaque jour qui reste.",
   "heure_l": "Heure",
   "ics_b": "Télécharger les rappels",
   "ics_ok": "Rappels prêts : ouvre le fichier pour les ajouter à ton agenda.",

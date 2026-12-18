@@ -17,7 +17,9 @@
    18-12 (soir) : la plante qui pousse, en haut d'un défi en cours (defis/scenes.js, chargé avant ce script) : le lotus de 7 jours,
    le bambou de 14 jours. Elle suit « df:maj » {faits, jours, jour, cle, id}, lancé sur la racine à chaque changement (jours : 0
    quand aucun défi n'est affiché), et « df:choix » {jours} à l'accueil, pour l'annonce. L'arc-en-ciel et la carte de la montée
-   passent alors sous le jour. La carte à télécharger montre la plante du jour, encadrée (MDO_DEFIS.decor) ; sans elle, l'ancienne carte. */
+   passent alors sous le jour. La carte à télécharger montre la plante du jour, encadrée (MDO_DEFIS.decor) ; sans elle, l'ancienne carte.
+   18-12 (soir, relecture) : la note est gardée presque à chaque frappe (noteVite) ; la date de départ proposée suit le jour quand
+   la page reste ouverte (debutDuJour) ; le fichier d'agenda saute les jours déjà cochés (ics). */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S) return;
@@ -27,6 +29,7 @@
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
   var etat = null, sel = 1, noteT = 0, noteJ = 0, chgT = 0, vuJ = 0, ch = null, anim = null;
+  var noteV = null, viteT = 0, debutMis = '';   // note d'avant la frappe (null : rien en attente) ; date de départ mise par la page
   var COUL = (D.arc || {}).couleurs || [], NOMS = Array.isArray((M.D.t || {}).couleurs) ? M.D.t.couleurs : [];
   if (M.reduit) root.classList.add('dj-fixe');
   var INTRO = { k: $('.dj-k').textContent, h: $('.dj-titre').textContent, p: $('.dj-sous').textContent };
@@ -129,7 +132,7 @@
   function jour(j, annonce) {
     j = Math.max(1, Math.min(N, j));
     if (ch && ch.j !== j) arrete();
-    if (noteJ && noteJ !== j && noteT) noteSauve(false);
+    if (noteT) noteSauve(false);
     sel = j;
     $$('.dj-jour').forEach(function (a) { a.hidden = +a.getAttribute('data-j') !== j; });
     var art = $('.dj-jour[data-j="' + j + '"]'), fe = $('.dj-fe', art), agir = $('.dj-agir');
@@ -231,12 +234,22 @@
 
   // ───────────── note du jour ─────────────
   function compte() { S.note.compte($('.dj-nt'), $('.dj-nn')); S.note.hauteur($('.dj-nt')); }
+  function noteVite() {   // les derniers mots sont gardés tout de suite, sans rien afficher : on peut quitter la page aussitôt
+    clearTimeout(viteT); viteT = 0;
+    if (!etat || !noteJ) return;
+    var v = S.note.propre($('.dj-nt').value), a = etat.notes[noteJ] || '';
+    if (v === a) return;
+    if (noteV === null) noteV = a;
+    if (v) etat.notes[noteJ] = v; else delete etat.notes[noteJ];
+    S.garde(KEY, etat);
+  }
   function noteSauve(rendu) {
     clearTimeout(noteT); noteT = 0;
-    if (!etat || !noteJ) return;
-    var v = S.note.propre($('.dj-nt').value), avant = etat.notes[noteJ] || '';
+    noteVite();
+    var avant = noteV, v; noteV = null;
+    if (avant === null || !etat || !noteJ) return;
+    v = etat.notes[noteJ] || '';
     if (v === avant) return;
-    if (v) etat.notes[noteJ] = v; else delete etat.notes[noteJ];
     garde();
     if (rendu) { $('.dj-ns').textContent = M.t('note_ok'); if (noteJ === MI || noteJ === N) bilan(); }
     if (!avant && v) M.mesure('note', { jour: noteJ });
@@ -595,7 +608,8 @@
     function loc(d) { return d.getFullYear() + deux(d.getMonth() + 1) + deux(d.getDate()) + 'T' + deux(d.getHours()) + deux(d.getMinutes()) + '00'; }
     var url = adresse(), stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MeditaDream//' + KEY + '//' + lang.toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc(M.t('titre'))];
-    J.forEach(function (x) {
+    var reste = J.filter(function (x) { return !fait(x.j); });   // 18-12 (soir) : un jour déjà coché n'a plus besoin de rappel
+    (reste.length ? reste : J).forEach(function (x) {
       var d = ajoute(lit(etat.debut), x.j - 1); d.setHours(hh, mi, 0, 0);
       var f = new Date(d.getTime() + Math.max(3, x.min) * 60000), r = M.t('ics_titre', { j: x.j, t: x.t, m: x.min });
       var desc = x.c + '\n\n' + (x.f || []).map(function (e, i) { return (i + 1) + '. ' + e; }).join('\n') + '\n\n' + url + '#jour-' + x.j;
@@ -608,6 +622,10 @@
     M.bulle(M.t('ics_ok'));
     M.mesure('ics', { jours: N });
   }
+  function debutDuJour(neuf) {   // la date proposée reste « aujourd'hui », même page ouverte depuis la veille ; une date choisie ne bouge pas
+    var c = $('.dj-debut'), a = iso(new Date());
+    if (neuf || !c.value || c.value === debutMis) c.value = debutMis = a;
+  }
   function changer(b) {
     if (etat && (etat.faits.length || Object.keys(etat.notes).length) && !chgT) {   // deux touchers : on ne perd pas son chemin par mégarde
       b.textContent = M.t('changer_ok');
@@ -619,7 +637,7 @@
     S.archive(etat, fiche(), 'recommence');   // 18-12 : rien ne se perd, il va dans « Tes défis passés »
     etat = null; M.garde(KEY, null);
     try { if (window.__mdApp && window.__mdApp.annuleRappels) window.__mdApp.annuleRappels(); } catch (e) {}   // 12-12 : dans l'app, les rappels déjà programmés partent avec le défi
-    $('.dj-debut').value = iso(new Date());
+    debutDuJour(true);
     accueil();
     root.scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'start' });
   }
@@ -640,7 +658,7 @@
     if (focus) { var b = $('.dj-ol button[data-j="' + sel + '"]'); if (b) b.focus({ preventScroll: true }); }
   }
   $('.dj-go').addEventListener('submit', function (ev) {
-    ev.preventDefault();
+    ev.preventDefault(); debutDuJour();
     var d = $('.dj-debut').value || iso(new Date());
     if (!/^\d{4}-\d\d-\d\d$/.test(d)) d = iso(new Date());
     etat = charge({ debut: d }); if (!etat) return;
@@ -677,7 +695,7 @@
     ev.preventDefault(); jour(sel + d, true); var b = $('.dj-ol button[data-j="' + sel + '"]'); if (b) b.focus();
   });
   var nt = $('.dj-nt');
-  nt.addEventListener('input', function () { compte(); $('.dj-ns').textContent = ''; clearTimeout(noteT); noteT = setTimeout(function () { noteSauve(true); }, 600); });
+  nt.addEventListener('input', function () { compte(); $('.dj-ns').textContent = ''; clearTimeout(viteT); viteT = setTimeout(noteVite, 120); clearTimeout(noteT); noteT = setTimeout(function () { noteSauve(true); }, 600); });
   nt.addEventListener('blur', function () { if (noteT) noteSauve(true); });
   window.addEventListener('pagehide', function () { if (noteT) noteSauve(false); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && noteT) noteSauve(false); });   // app quittée en pleine note
@@ -686,7 +704,7 @@
   window.addEventListener('hashchange', function () { var h = (location.hash || '').match(/^#jour-(\d+)$/); if (h && etat) jour(+h[1], true); });
 
   // ───────────── au chargement ─────────────
-  $('.dj-debut').value = iso(new Date());
+  debutDuJour(true);
   function reprend() {   // défi gardé → état ; terminé depuis la dernière visite, il rejoint les défis passés
     var x = M.lit(KEY, null); etat = charge(x);
     if (etat && JSON.stringify(etat) !== JSON.stringify(x)) S.garde(KEY, etat);
@@ -694,6 +712,7 @@
   }
   function relire() {   // retour sur la page : un autre écran a pu changer le défi, ou le jour a changé
     if (ch) return;   // minuteur en route : on ne touche à rien
+    debutDuJour();
     var autre = JSON.stringify(M.lit(KEY, null)) !== JSON.stringify(etat);
     if (autre) reprend();
     if (etat && (autre || vuJ !== jourAuj())) afficheDefi(0, false);

@@ -27,7 +27,9 @@
    18-12 (soir) : la plante qui pousse un peu plus à chaque jour fait : le lotus de 7 jours, le bambou de 14 jours, l'arbre de
    21 jours, le jardin de 30 jours (defis/scenes.js, window.MDO_SCENES, chargé avant ce script). La médaille montre le dessin du
    thème, pour toutes les durées. Les trois étapes (découvrir, approfondir, ancrer) se montrent par leur chiffre (etapeH). Sur la
-   carte à télécharger, la plante du jour est entière, encadrée, entre le titre et la grille. */
+   carte à télécharger, la plante du jour est entière, encadrée, entre le titre et la grille.
+   18-12 (soir, relecture) : la note est gardée presque à chaque frappe (noteVite) ; la date de départ proposée suit le jour quand
+   la page reste ouverte (debutDuJour) ; le fichier d'agenda saute les jours déjà cochés (ics). */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S) return;
@@ -38,6 +40,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
   var BAS = { 3: 3, 5: 3, 10: 5, 15: 10, 20: 15, 30: 20 };   // première étape : un palier plus doux
   var etat = null, plan = [], sel = 1, chgT = 0, creT = 0, noteT = 0, noteJ = 0, vuJ = 0;
+  var noteV = null, viteT = 0, debutMis = '';   // note d'avant la frappe (null : rien en attente) ; date de départ mise par la page
   var CREER = $('.df-creer').textContent;
   if (M.reduit) root.classList.add('df-fixe');
 
@@ -352,13 +355,22 @@
     if (fin) suiteChoix(bl);
   }
   function compte() { S.note.compte($('.df-nt'), $('.df-nn')); S.note.hauteur($('.df-nt')); }
+  function noteVite() {   // les derniers mots sont gardés tout de suite, sans rien afficher : on peut quitter la page aussitôt
+    clearTimeout(viteT); viteT = 0;
+    if (!etat || !noteJ) return;
+    var v = S.note.propre($('.df-nt').value), a = (etat.notes = etat.notes || {})[noteJ] || '';
+    if (v === a) return;
+    if (noteV === null) noteV = a;
+    if (v) etat.notes[noteJ] = v; else delete etat.notes[noteJ];
+    S.garde(KEY, etat);
+  }
   function noteSauve(rendu) {   // note du jour : gardée dans ce navigateur
     clearTimeout(noteT); noteT = 0;
-    if (!etat || !noteJ) return;
-    var v = S.note.propre($('.df-nt').value), avant;
-    etat.notes = etat.notes || {}; avant = etat.notes[noteJ] || '';
+    noteVite();
+    var avant = noteV, v; noteV = null;
+    if (avant === null || !etat || !noteJ) return;
+    v = etat.notes[noteJ] || '';
     if (v === avant) return;
-    if (v) etat.notes[noteJ] = v; else delete etat.notes[noteJ];
     garde();
     if (!avant && v) M.mesure('note', { jours: etat.n, theme: etat.th, minutes: etat.m, jour: noteJ });
     if (noteJ === sel) { $('.df-ns').textContent = M.t('note_ok'); if (rendu) bilan(); }
@@ -589,7 +601,8 @@
     var titre = M.t('titre_defi', { n: etat.n, theme: nom(etat.th) }), url = adresse();
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MeditaDream//Defi//' + lang.toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc(titre)];
-    plan.forEach(function (x) {
+    var reste = plan.filter(function (x) { return !fait(x.j); });   // 18-12 (soir) : un jour déjà coché n'a plus besoin de rappel
+    (reste.length ? reste : plan).forEach(function (x) {
       var d = ajoute(lit(etat.debut), x.j - 1); d.setHours(hh, mi, 0, 0);
       var f = new Date(d.getTime() + Math.max(3, x.min) * 60000);
       var t = x.k === 'app' ? titreS(x.s.id) : x.c[0], c = x.k === 'app' ? M.t('app_c') : x.c[1], p = pq(x);
@@ -607,6 +620,10 @@
     S.archive(etat, fiche(), raison);
     try { if (window.__mdApp && window.__mdApp.annuleRappels) window.__mdApp.annuleRappels(); } catch (e) {}   // 12-12 : dans l'app, les rappels déjà programmés partent avec le défi
   }
+  function debutDuJour(neuf) {   // la date proposée reste « aujourd'hui », même page ouverte depuis la veille ; une date choisie ne bouge pas
+    var c = $('.df-debut'), a = iso(new Date());
+    if (neuf || !c.value || c.value === debutMis) c.value = debutMis = a;
+  }
   function changer(b) {
     if (etat && (etat.faits.length || Object.keys(etat.notes).length) && !chgT) {   // deux touchers : on ne quitte pas son défi par mégarde
       b.textContent = M.t('changer_ok');
@@ -617,14 +634,14 @@
     noteSauve(false); noteJ = 0;
     coche('df-n', etat.n); coche('df-th', etat.th); coche('df-m', etat.m);
     quitte('change'); etat = null; M.garde(KEY, null);
-    $('.df-debut').value = iso(new Date());
+    debutDuJour(true);
     compo(); versHaut();
   }
 
   // ───────────── événements ─────────────
   $('.df-compo').addEventListener('change', majChoix);
   $('.df-compo').addEventListener('submit', function (ev) {
-    ev.preventDefault();
+    ev.preventDefault(); debutDuJour();
     var n = FIXE || +val('df-n'), th = val('df-th'), m = +val('df-m'), d = $('.df-debut').value || iso(new Date());
     if (!/^\d{4}-\d\d-\d\d$/.test(d)) d = iso(new Date());
     var neuf = charge({ th: th, n: n, m: m, debut: d }); if (!neuf) return;
@@ -670,6 +687,7 @@
   var nt = $('.df-nt');
   nt.addEventListener('input', function () {
     compte(); $('.df-ns').textContent = '';
+    clearTimeout(viteT); viteT = setTimeout(noteVite, 120);
     clearTimeout(noteT); noteT = setTimeout(function () { noteSauve(true); }, 600);
   });
   nt.addEventListener('blur', function (ev) { if (noteT) noteSauve(!(ev.relatedTarget && $('.df-bilan').contains(ev.relatedTarget))); });
@@ -678,7 +696,7 @@
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && noteT) noteSauve(false); });   // app quittée en pleine note
 
   // ───────────── au chargement ─────────────
-  $('.df-debut').value = iso(new Date());
+  debutDuJour(true);
   var rx = new RegExp('^#([a-z]+)-(' + (D.durees || []).join('|') + ')-(' + (D.minutes || []).join('|') + ')$');
   function reprend() {   // défi gardé → état ; terminé depuis la dernière visite, il rejoint les défis passés
     var x = M.lit(KEY, null); etat = charge(x);
@@ -691,6 +709,7 @@
     coche('df-th', x[1]); coche('df-n', x[2]); coche('df-m', x[3]); compo(); return true;
   }
   function relire() {   // retour sur la page : un autre écran a pu changer le défi, ou le jour a changé
+    debutDuJour();
     var defi = root.getAttribute('data-v') === 'defi', avait = !!etat, autre = JSON.stringify(M.lit(KEY, null)) !== JSON.stringify(etat);
     if (autre) reprend();
     if (etat && (defi ? autre || vuJ !== jourAuj() : autre && !avait)) afficheDefi(false);

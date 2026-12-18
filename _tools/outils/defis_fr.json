@@ -47,7 +47,7 @@
     "changer": "Changer de défi",
     "changer_ok": "Oui, tout recommencer",
     "rappel_t": "Un rappel par jour dans ton agenda",
-    "rappel_aide": "Choisis l’heure, puis ouvre le fichier téléchargé. Ton agenda ajoute un rappel pour chaque jour du défi.",
+    "rappel_aide": "Choisis l’heure, puis ouvre le fichier téléchargé. Ton agenda ajoute un rappel pour chaque jour qui reste.",
     "heure_l": "Heure",
     "ics_b": "Télécharger les rappels",
     "dragon_t": "Ton dragon grandit avec tes minutes",
