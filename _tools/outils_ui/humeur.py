@@ -570,7 +570,7 @@ def icone(k, c):
 def outils(c):
     """Adresse de chaque outil cité dans « maintenant » (adresse construite, sinon celle du plan)."""
     out = {}
-    for k in ('respiration', 'jacobson', 'sphere', 'bodyscan', 'sons', 'minuteur', 'mandala', 'stress', 'sommeil', 'calcsommeil', 'programme'):
+    for k in ('respiration', 'jacobson', 'sphere', 'bodyscan', 'sons', 'minuteur', 'mandala', 'stress', 'sommeil', 'calcsommeil', 'programme', 'defi7'):
         h = c.chemin(k) or PLAN.get(k, {}).get(c.lang)
         if h: out[k] = h + SUFFIXE.get(k, '#outil')
     return out

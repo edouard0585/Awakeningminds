@@ -24,6 +24,8 @@
   function complet() { return PLUS.length > 0 && PLUS.every(function (k) { return !!S[k]; }); }
   function remplis(gab, o) { return String(gab || '').replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? '' : o[k]; }); }
   if (M.reduit) root.classList.add('hu-fixe');
+  // dans l'app, ni quiz, ni programme, ni bulle (Edouard, 18-12) : elle a la respiration et les défis
+  if (window.__mdApp && H.outils) ['stress', 'programme', 'sphere'].forEach(function (k) { delete H.outils[k]; });
 
   // ───────────── petits outils ─────────────
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -155,20 +157,22 @@
     var em = (H.emos || {})[S.e] || {}, be = (H.besoins || {})[S.b] || {}, n = niveau(S.f), plein = complet();
     var outil = S.b === 'calmer' && em.cal && H.outils[em.cal] ? em.cal : be.o, outil2 = '', outil3 = '';
     souffleB = S.b;
+    if (!H.outils[outil]) outil = Object.keys(H.outils || {})[0];   // un outil que cette version n'a pas
     if (plein) {
       // ce qui aide d'habitude choisit l'outil ; une énergie débordante ne reçoit rien de tonique ; avec du monde ou dehors, rien à écouter ni à faire au sol
       var pa = (H.aide_o || {})[S.ai];
-      if (pa === 'respiration' && S.b === 'energie') pa = 'sphere';
+      if (pa === 'respiration' && S.b === 'energie' && H.outils.sphere) pa = 'sphere';
       if (pa && H.outils[pa]) outil = pa;
       if (S.en === 'vive') { if (outil === 'sphere') outil = 'respiration'; if (souffleB === 'energie') souffleB = 'calmer'; }
       if ((S.au === 'monde' || S.au === 'dehors') && (outil === 'sons' || outil === 'bodyscan' || outil === 'jacobson'))
-        outil = S.b === 'energie' && S.en !== 'vive' ? 'sphere' : 'respiration';
-      outil2 = em.p ? 'programme' : (H.decl_o || {})[S.de] || '';
-      if (outil2 === outil || !H.outils[outil2]) outil2 = H.outils.programme ? 'programme' : '';
+        outil = S.b === 'energie' && S.en !== 'vive' && H.outils.sphere ? 'sphere' : 'respiration';
+      // la suite : le programme de 7 jours sur le site, le défi de 7 jours dans l'app ; un moment lourd y reçoit un geste doux, jamais un défi
+      var suite2 = H.outils.programme ? 'programme' : em.l ? (outil === 'respiration' ? 'mandala' : 'respiration') : 'defi7';
+      outil2 = em.p ? suite2 : (H.decl_o || {})[S.de] || '';
+      if (outil2 === outil || !H.outils[outil2]) outil2 = H.outils[suite2] ? suite2 : '';
       outil3 = (H.nuit_o || {})[S.nu] || '';
       if (!H.outils[outil3]) outil3 = '';
     }
-    if (!H.outils[outil]) outil = Object.keys(H.outils || {})[0];
     var T = (X.maintenant || {})[outil] || {}, cons = (X.conseils || {})[em.th] || {}, cc = cons.c || [];
     var date = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
     var lourd = em.l ? (S.f >= 8 ? 'lourd2' : 'lourd') : (!em.p && S.f >= 9 ? 'lourd' : '');

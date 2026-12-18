@@ -1,51 +1,51 @@
 /* MeditaDream · la plante qui grandit avec le défi (18-12-2026) : un lotus pour le défi de 7 jours, un bosquet de bambous pour celui
-   de 14 jours, un arbre pour celui de 21 jours, un jardin pour celui de 30 jours. Elle pousse vraiment, d'un jour à l'autre :
-   defis/vivant.js (MDO_VIVANT, WebGL 2) la dessine image par image dans un décor à l'encre et à l'aquarelle. Ici, on lui dit où
-   aller et quand.
+   de 14 jours, un arbre pour celui de 21 jours, un jardin pour celui de 30 jours. Un seul dessin par page, tout en haut. Elle
+   pousse vraiment, d'un jour à l'autre : defis/vivant.js (MDO_VIVANT, WebGL 2) la dessine image par image dans un décor à l'encre
+   et à l'aquarelle. Ici, on lui dit où aller et quand.
    Dépend de commun.js (window.MDO), de defis/suivi.js (window.MDO_DEFIS) et de defis/vivant.js. Se charge AVANT le moteur du défi
    (defis.js : racine .df ; defi7.js : racine .dj), pour recevoir son premier « df:maj ». Textes, adresses et style :
    _tools/outils_ui/defis_scenes.py. Aucune donnée lue ni gardée.
-   Réglages : MDO.D.defisScenes = {'arbre-vivant': {n: 21, jours: [21], plante: 'arbre', decor, annonce, vignettes : adresses
-   entières, age: ['…', '… 1 jour', '… {n} jours'], p: [une phrase par jour de la plante], revoir, voir : libellés}, …} ; seulement les
-   scènes des durées que la page propose.
+   Réglages : MDO.D.defisScenes = {'arbre-vivant': {n: 21, jours: [21], plante: 'arbre', decor, vignettes : adresses entières,
+   annonce, alt, revoir, voir : textes, e: [le nom de l'étape de chaque jour], p: [sa phrase]}, …} ; 0 : avant le premier jour.
+   Libellés : MDO.t('sc_jour' | 'sc_faits_0' | 'sc_faits_1' | 'sc_faits_n' | 'sc_bientot').
    Le jour de la plante suit les jours faits, sans arrondi : jours faits ÷ jours du défi × n.
 
-   Dans la page (.df-scene) :
-   - à l'arrivée, le décor est déjà là (petit script de la page : defis_entete.py) ; la plante y pousse de la veille au dernier jour
-     fait. Une seule plante est à l'écran, et rien n'est chargé d'avance ;
+   Dans la page (.df-scene, avec le compteur .df-sc-k et sa barre .df-sc-tr, un trait par jour) :
+   - avant le départ : le film du défi, du jour 0 au dernier jour, en boucle (FOIS tours, puis la dernière image reste vivante). « Jour
+     5 sur 7 » et la barre avancent avec la plante. Hors de l'écran, il attend. Il reprend quand on revient ;
+   - le défi commence : la plante redevient graine, puis pousse à chaque jour fait ;
    - un jour fait de plus → elle pousse, quand la scène est à l'écran ; un jour décoché → elle revient ;
    - scène hors de l'écran (bouton « C'est fait » plus bas, sur téléphone) → une petite plante grandit dans un cadre en bas de
      l'écran, puis s'en va ; la grande attend qu'on la regarde ;
-   - la phrase sous l'image dit toujours le jour montré ; elle remplace le texte alternatif ;
+   - le nom de l'étape et sa phrase disent toujours le jour montré ;
    - dernier jour : un bouton la fait repousser depuis la graine ;
-   - moins d'animations demandé → elle change d'un coup, et le bouton montre les jours l'un après l'autre ;
+   - moins d'animations demandé → le dernier jour avant le départ, sans film ; ensuite elle change d'un coup, et le bouton montre
+     les jours l'un après l'autre ;
    - pas de WebGL 2 → une image par jour, qui fond sur la suivante (jours-<plante>.webp, ou les vignettes si elle manque).
-   Au moment de composer (.df-an) : une phrase annonce la plante de la durée choisie, avec trois petites images. Elles n'arrivent
-   qu'une fois cette durée choisie. Une durée sans scène replie l'annonce en douceur. Les trois étapes d'un défi à durée imposée
-   (.df-ci) reçoivent les mêmes ; sans image, leur chiffre reste.
-   Événements lus sur la racine : « df:maj » {faits, jours, jour, id} (jours : 0 → plus de défi, la scène se range) et
-   « df:choix » {jours}. Posé par ce script : MDO_DEFIS.decor, la plante du jour pour la carte à télécharger.
+   Événement lu sur la racine : « df:maj » {faits, jours, jour, id} ; jours : 0 → pas de défi à l'écran, le film d'accueil.
+   Posé par ce script : MDO_DEFIS.decor, la plante du jour pour la carte à télécharger.
 
    Pour un autre script ou un essai (MDO_SCENES) :
    pour(jours)                  nom de la scène d'un défi de cette durée, ou ''
    temps(nom, faits, jours)     jour de la plante (0 : la graine), à virgule
    phrase(faits, jours)         la phrase de ce jour, ou ''
-   plante()                     la plante du grand cadre, ou null : jour(), va(t), rejoue(t, fin), fige(t), image(t, largeur, fin) */
+   etape(faits, jours)          le nom de l'étape de ce jour, ou ''
+   plante()                     la plante du grand cadre, ou null : jour(), va(t), rejoue(t, fin, ms), fige(t), image(t, largeur, fin) */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S || window.MDO_SCENES) return;
-  var D = (M.D || {}).defisScenes || {}, MINI = 7000;   // MINI : temps du petit cadre (ms)
+  var D = (M.D || {}).defisScenes || {}, MINI = 7000, FOIS = 8, PAUSE = 3600;   // MINI : temps du petit cadre ; PAUSE : la dernière image du film d'accueil, avant de repartir (ms)
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function calme() { return !!(M.reduit || (mq && mq.matches)); }
   function borne(x, a, b) { return Math.max(a, Math.min(b, x)); }
-  function chaque(l, f) { Array.prototype.forEach.call(l, f); }
 
   // ───────────── le jour de la plante ─────────────
   function pour(jours) { for (var k in D) if (D[k].jours.indexOf(jours) >= 0) return k; return ''; }
   function temps(nom, faits, jours) { return borne(faits, 0, jours) / jours * D[nom].n; }
-  function age(nom, faits) { return D[nom].age[Math.min(2, faits)].replace('{n}', faits); }
-  function mot(nom, faits, jours) { return D[nom].p[Math.floor(temps(nom, faits, jours) + 0.02)]; }
-  function phrase(faits, jours) { var k = pour(jours); return k ? mot(k, faits, jours) : ''; }
+  function mot(quoi, nom, faits, jours) { return D[nom][quoi][Math.floor(temps(nom, faits, jours) + 0.02)]; }
+  function phrase(faits, jours) { var k = pour(jours); return k ? mot('p', k, faits, jours) : ''; }
+  function etape(faits, jours) { var k = pour(jours); return k ? mot('e', k, faits, jours) : ''; }
+  function compte(f, n) { return M.t(f ? f === 1 ? 'sc_faits_1' : 'sc_faits_n' : 'sc_faits_0', { k: f, n: n }); }
 
   // ───────────── une plante dans un cadre ─────────────
   function plante(boite, nom, o) {   // o : {jour, petite, pret(), suit(t), rate()}. Celle de vivant.js ; si elle ne peut pas, une image par jour
@@ -62,7 +62,7 @@
     return {
       jour: function () { return p.jour(); },
       va: function (t) { p.va(t); },
-      rejoue: function (t, fin) { p.rejoue(t, { fin: fin }); },
+      rejoue: function (t, fin, ms) { p.rejoue(t, { fin: fin, ms: ms }); },
       fige: function (t) { p.fige(t); },
       image: function (t, l, fin) {   // fin(canvas, ou null)
         function go() { try { p.image(t, l, fin); } catch (e) { fin(null); } }
@@ -101,45 +101,35 @@
     return {
       jour: function () { return a ? a.a : t; },
       va: function (j) { pars(j, j < t ? 1000 : 2600); },
-      rejoue: function (j, p) { t = 0; pars(j, borne(2600 + 400 * j, 2800, 13500), p.fin); },
+      rejoue: function (j, p) { t = 0; pars(j, p.ms || borne(2600 + 400 * j, 2800, 13500), p.fin); },
       fige: function (j) { a = null; t = j; montre(); },
       image: function (j, l, fin) { var c = document.createElement('canvas'), y = c.getContext('2d'); c.width = l; c.height = l * 1.25; y.imageSmoothingQuality = 'high'; peins(y, j, l); fin(c); },
       detruit: function () { mort = true; if (id) window.cancelAnimationFrame(id); if (cv.parentNode) cv.parentNode.removeChild(cv); }
     };
   }
 
-  // ───────────── l'annonce, au moment de composer ─────────────
-  var root = document.querySelector('.df[data-v],.dj[data-v]'), an = root && root.querySelector('.df-an');
-  function petites(b, q, nom) {   // une seule fois : les trois images de l'annonce, chacune dans son cadre
-    if (b.dfVu) return; b.dfVu = true;
-    chaque(b.querySelectorAll(q), function (f, i) {
-      var im = new Image(); im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; im.style.left = -100 * i + '%';
-      im.onload = function () { im.className = 'vu'; };
-      f.appendChild(im); im.src = D[nom].annonce;
-    });
-  }
-  if (an) root.addEventListener('df:choix', function (ev) {
-    var k = pour((ev.detail || {}).jours), ch = root.querySelector('.df-chemin');
-    chaque(an.querySelectorAll('.df-an-b'), function (b) { var oui = b.getAttribute('data-sc') === k; b.classList.toggle('on', oui); if (oui) petites(b, '.df-an-i i', k); });
-    an.classList.toggle('on', !!k);
-    if (ch && k) petites(ch, '.df-ci', k);
-    setTimeout(function () { an.classList.add('vif'); }, 60);   // à l'arrivée, rien ne glisse
-  });
-
-  // ───────────── dans la page du défi ─────────────
-  var fig = root && root.querySelector('.df-scene'), P = null;
-  window.MDO_SCENES = { pour: pour, temps: temps, phrase: phrase, plante: function () { return P; } };
+  // ───────────── dans la page ─────────────
+  var root = document.querySelector('.df[data-v],.dj[data-v]'), fig = root && root.querySelector('.df-scene'), P = null;
+  window.MDO_SCENES = { pour: pour, temps: temps, phrase: phrase, etape: etape, plante: function () { return P; } };
   if (!fig) return;
-  var cadre = fig.querySelector('.df-sc-cadre'), tn = fig.querySelector('.df-sc-n'), tp = fig.querySelector('.df-sc-p'), rv = fig.querySelector('.df-sc-rv');
-  var nom = '', id = null, d = {}, ici = 0, neuf = false, film = 0, films = 0, petit = null, petitT = 0, petitVu = -1;
-  // nom : la scène montrée ; d : dernier « df:maj » ; ici : le jour de la plante à l'écran ; neuf : elle n'a pas encore poussé depuis
-  // l'arrivée ; film : numéro du film en cours (0 : aucun) ; petitVu : le jour déjà montré dans le petit cadre
+  var cadre = fig.querySelector('.df-sc-cadre'), tk = fig.querySelector('.df-sc-k'), tr = fig.querySelector('.df-sc-tr'), tn = fig.querySelector('.df-sc-n'), tp = fig.querySelector('.df-sc-p'), rv = fig.querySelector('.df-sc-rv');
+  var N0 = +fig.getAttribute('data-n') || 0, nom = '', id = null, d = {}, ici = 0, neuf = false, film = 0, films = 0, accueil = false, tours = 0, petit = null, petitT = 0, petitVu = -1;
+  // N0 : la durée propre à la page ; nom : la scène montrée ; d : dernier « df:maj » ; ici : le jour de la plante à l'écran ; neuf : elle
+  // n'a pas encore poussé depuis l'arrivée ; film : numéro du film en cours (0 : aucun) ; accueil : avant le départ ; petitVu : le jour
+  // déjà montré dans le petit cadre
 
-  function ecris() { tn.textContent = age(nom, d.faits); tp.textContent = mot(nom, d.faits, d.jours); }
-  function dis() {   // la phrase change avec la plante, en fondu
-    if (calme() || tp.textContent === mot(nom, d.faits, d.jours)) { ecris(); return; }
-    fig.classList.add('df-sc-change');
-    setTimeout(function () { if (nom && !film) ecris(); fig.classList.remove('df-sc-change'); }, 360);
+  function met(el, x) { if (el.textContent !== x) el.textContent = x; }
+  function traits(k, n) {   // un trait par jour, doré quand il est fait
+    if (tr.children.length !== n) { tr.innerHTML = new Array(n + 1).join('<i></i>'); }
+    tr.classList.toggle('dru', n > 21);
+    for (var i = 0; i < n; i++) tr.children[i].className = i < k ? 'on' : '';
+  }
+  function jours(k, n) { met(tk, M.t('sc_jour', { k: k, n: n })); traits(k, n); }
+  function ecris() { met(tk, compte(d.faits, d.jours)); traits(d.faits, d.jours); met(tn, mot('e', nom, d.faits, d.jours)); met(tp, mot('p', nom, d.faits, d.jours)); }
+  function dis() {   // les mots changent avec la plante, en fondu ; la barre avance tout de suite
+    if (calme() || tp.textContent === mot('p', nom, d.faits, d.jours)) { ecris(); return; }
+    traits(d.faits, d.jours); met(tk, compte(d.faits, d.jours)); fig.classList.add('df-sc-change');
+    setTimeout(function () { if (nom && !film && !accueil) ecris(); fig.classList.remove('df-sc-change'); }, 360);
   }
   function visible() {
     if (document.visibilityState === 'hidden') return false;
@@ -148,22 +138,48 @@
   }
   function partie() { var r = cadre.getBoundingClientRect(); return document.visibilityState === 'hidden' || r.bottom <= 0 || r.top >= (window.innerHeight || 800); }
   function suis() {   // amène la plante au jour du défi, quand on la regarde
-    if (!nom) return;
+    if (!nom || accueil) return;
     var t = temps(nom, d.faits, d.jours), vu = visible();
-    if (film) { if (!partie()) return; film = 0; P.fige(ici); }   // parti pendant le film : il s'arrête
+    if (film) { if (!partie()) return; film = 0; P.fige(ici); ecris(); }   // parti pendant le film : il s'arrête
     if (t > ici && !vu && !calme()) { if (!neuf && document.visibilityState !== 'hidden') cadrePetit(t); return; }
     neuf = false; petitVu = -1; range();
     if (t === ici) { ecris(); return; }
     ici = t; dis();
     if (vu) P.va(t); else P.fige(t);
   }
-  function pose() {   // un défi s'ouvre : sa plante, à la veille du dernier jour fait ; elle poussera sous les yeux
-    var vieux = Array.prototype.slice.call(cadre.children);   // le décor posé à l'arrivée
-    neuf = true; ici = temps(nom, calme() ? d.faits : Math.max(0, d.faits - 1), d.jours); ecris();
+  function monte(j) {   // une plante neuve dans le grand cadre ; le décor de la page reste dessous tant qu'elle n'est pas prête
+    var vieux = Array.prototype.slice.call(cadre.children);
+    if (P) { P.detruit(); P = null; }
     P = plante(cadre, nom, {
-      jour: ici, suit: suit, rate: function () { film = 0; ecris(); },
-      pret: function () { setTimeout(function () { vieux.splice(0).forEach(function (e) { if (e.parentNode === cadre) cadre.removeChild(e); }); }, 600); }
+      jour: j, suit: suit, rate: function () { film = 0; if (accueil) joue(); else ecris(); },
+      pret: function () { setTimeout(function () { vieux.splice(0).forEach(function (e) { if (e.parentNode === cadre && e.tagName !== 'IMG') cadre.removeChild(e); }); }, 600); }
     });
+  }
+  function pose() {   // un défi s'ouvre : sa plante, à la veille du dernier jour fait ; elle poussera sous les yeux
+    neuf = true; ici = temps(nom, calme() ? d.faits : Math.max(0, d.faits - 1), d.jours); ecris(); monte(ici);
+  }
+
+  // avant le départ : le défi entier, jour après jour, en boucle
+  function joue() {
+    if (!accueil || !P) return;
+    var moi = film = ++films, p = P, n = N0;
+    function suite() { if (accueil && film === moi && P === p) { if (tours < FOIS) joue(); else film = 0; } }
+    if (calme()) { p.fige(D[nom].n); jours(n, n); film = 0; return; }
+    tours++; jours(0, n);
+    p.rejoue(D[nom].n, function () { if (film === moi) { jours(n, n); setTimeout(suite, PAUSE); } }, borne(7000 + 260 * n, 9000, 14500));
+  }
+  function arrive() {   // pas de défi à l'écran : le film d'accueil
+    var k = pour(N0); if (!k) { fig.hidden = true; return; }
+    if (accueil && nom === k) { if (!film && tours < FOIS) joue(); return; }
+    accueil = true; film = 0; tours = 0; id = null; d = {}; range(); rv.hidden = true; fig.hidden = false;
+    fig.classList.add('df-sc-film'); met(tn, D[k].annonce); met(tp, ''); jours(0, N0);
+    if (nom !== k || !P) { decor(k); nom = k; monte(0); }
+    joue();
+  }
+  function decor(k) {   // le décor de la page, si la scène change (ancien défi d'une autre durée)
+    var im = cadre.querySelector('img'); if (!im) return;
+    if (im.getAttribute('src') !== D[k].decor) im.src = D[k].decor;
+    im.alt = im.title = D[k].alt;
   }
 
   // petit cadre en bas de l'écran : la même pousse, là où se trouve la personne
@@ -179,7 +195,7 @@
     petitVu = t;
     if (!p) {
       p = petit = document.createElement('button'); p.type = 'button'; p.className = 'df-sc-mini';
-      p.innerHTML = '<span class="df-sc-cadre"></span><span><b></b><small></small><u></u></span>';
+      p.innerHTML = '<span class="df-sc-cadre"></span><span><em></em><b></b><small></small><u></u></span>';
       p.querySelector('u').textContent = D[n].voir;
       p.addEventListener('click', function () { range(); fig.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' }); });
       document.body.appendChild(p); document.documentElement.classList.add('df-mini-la');   // un message de la page monte au-dessus
@@ -191,19 +207,19 @@
       } });
       petitT = setTimeout(range, 2 * MINI);   // rien n'arrive : on ne l'attend pas sans fin
     } else { p.dfP.va(t); clearTimeout(petitT); petitT = setTimeout(range, MINI); }   // un autre jour coché pendant qu'il est là
-    p.dfT = t; p.querySelector('b').textContent = age(n, d.faits); p.querySelector('small').textContent = mot(n, d.faits, d.jours);
+    p.dfT = t; p.querySelector('em').textContent = compte(d.faits, d.jours); p.querySelector('b').textContent = mot('e', n, d.faits, d.jours); p.querySelector('small').textContent = mot('p', n, d.faits, d.jours);
   }
 
   // le film du dernier jour : de la graine à aujourd'hui, en quelques secondes
-  function suit(t) {   // le jour défile au-dessus de la phrase
+  function suit(t) {   // le compteur et la barre avancent avec la plante
     if (!film) return;
-    var k = Math.floor(t / D[nom].n * d.jours + 0.02), x = k ? M.t('sv_jour_k', { n: k }) : age(nom, 0);
-    if (tn.textContent !== x) tn.textContent = x;
+    var n = accueil ? N0 : d.jours, k = Math.floor(t / D[nom].n * n + 0.02);
+    if (tk.dfK !== k) { tk.dfK = k; jours(k, n); }
   }
   function rejoue() {
-    if (!P) return;
+    if (!P || accueil) return;
     var p = P, t = temps(nom, d.faits, d.jours), k = 0, moi = film = ++films;
-    range(); tp.textContent = '\u00a0'; M.mesure('revoir', { jours: d.jours });
+    range(); tk.dfK = -1; tn.textContent = tp.textContent = '\u00a0'; M.mesure('revoir', { jours: d.jours });
     if (!visible()) fig.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' });
     function fin() { if (film === moi && P === p) { film = 0; ici = t; neuf = false; dis(); suis(); } }
     function pas() {   // sans animation : un jour après l'autre
@@ -234,18 +250,19 @@
   window.addEventListener('load', seul);
 
   root.addEventListener('df:maj', function (ev) {
-    var x = ev.detail || {}, k = pour(x.jours), autre = x.id !== id || k !== nom;
+    var x = ev.detail || {}, k = pour(x.jours); seul();
+    if (!k) { arrive(); return; }   // rien de commencé
+    var autre = x.id !== id || k !== nom || accueil, meme = accueil && k === nom && P && !x.faits;
     if (x.faits !== d.faits) neuf = false;
-    d = x; id = x.id; nom = k; seul();
-    if (nom) root.setAttribute('data-scene', nom); else root.removeAttribute('data-scene');
-    fig.hidden = !nom;
-    if (!nom || autre) { range(); film = 0; if (P) P.detruit(); P = null; }
-    if (!nom) return;
+    d = x; id = x.id; accueil = false; fig.hidden = false; fig.classList.remove('df-sc-film');
+    if (autre) { range(); film = 0; }
+    if (k !== nom) { nom = k; decor(k); if (P) P.detruit(); P = null; }
     rv.textContent = D[nom].revoir;
     rv.hidden = !((x.faits >= x.jours || x.jour >= x.jours) && temps(nom, x.faits, x.jours) > 1);
+    if (meme) { ici = 0; neuf = false; ecris(); P.va(0); return; }   // le défi commence : la plante redevient graine, sous les yeux
     if (autre) pose();
     suis();
   });
-  if (window.IntersectionObserver) new IntersectionObserver(function () { suis(); }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.46, 0.6] }).observe(cadre);
+  if (window.IntersectionObserver) new IntersectionObserver(function () { if (accueil) { if (!film && visible()) { tours = Math.min(tours, FOIS - 1); arrive(); } } else suis(); }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.46, 0.6] }).observe(cadre);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') setTimeout(suis, 400); });
 })();

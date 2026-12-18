@@ -22,42 +22,42 @@
   ]
  },
  "seo": "Défi 14 jours gratuit : 14 jours de méditation, pas à pas",
- "desc": "Relève le défi 14 jours : deux semaines pour installer la méditation, de 5 à 12 minutes par jour. Une montée sur une carte, sans compte ni inscription.",
+ "desc": "Relève le défi 14 jours : deux semaines pour installer la méditation, de 5 à 12 minutes par jour. Un bosquet de bambous pousse avec toi, sans inscription.",
  "h1": "Défi 14 jours : deux semaines pour installer la méditation",
  "image_sujet": "Défi 14 jours",
- "legende": "Chaque jour de pratique te rapproche un peu plus du sommet.",
+ "legende": "Chaque jour de pratique te rapproche un peu plus du calme.",
  "fil": "Défi 14 jours",
  "court": "Défi 14 jours",
- "carte": "Deux semaines pour installer la méditation, étape par étape.",
- "lead": "Tu as déjà essayé de méditer et tu veux que ça tienne ? Ce défi te propose **14 jours de méditation**, de 5 à 12 minutes par jour. Chaque jour te fait monter d’une étape vers le sommet.",
+ "carte": "Deux semaines pour installer la méditation, avec des bambous qui poussent.",
+ "lead": "Tu as déjà essayé de méditer et tu veux que ça tienne ? Ce défi te propose **14 jours de méditation**, de 5 à 12 minutes par jour. À chaque jour fait, ton bosquet de bambous pousse un peu plus.",
  "outil": {
   "aria": "Défi 14 jours",
   "intro_k": "Défi 14 jours",
-  "intro_h": "Deux semaines, quatorze étapes, un sommet",
-  "intro_p": "Chaque jour, une pratique guidée te fait monter d’une étape. Au jour 7, tu fais une pause au camp de base. Au jour 14, tu atteins le sommet.",
+  "intro_h": "Quatorze jours, quatorze pratiques, un bosquet de bambous",
+  "intro_p": "Chaque jour, une pratique guidée fait grandir ton bosquet. Au jour 7, tu fais le point. Au jour 14, un moine vient méditer à l’ombre de tes bambous.",
   "prog_t": "Ton programme de 14 jours",
   "semaines": [
    {
-    "t": "Semaine 1 · Les fondations",
+    "t": "Semaine 1 · Les jeunes pousses",
     "d": "Ton coin, ton souffle et ton corps : tu poses les bases, de 5 à 8 minutes."
    },
    {
-    "t": "Semaine 2 · L’ascension",
-    "d": "Émotions, bienveillance et vie de tous les jours : tu montes jusqu’à 12 minutes."
+    "t": "Semaine 2 · Le grand bosquet",
+    "d": "Émotions, bienveillance et vie de tous les jours : tu vas jusqu’à 12 minutes."
    }
   ],
   "jour_n": "Jour {j}",
   "debut_l": "Je commence le",
   "creer": "Commencer mon défi 14 jours",
-  "titre": "Ta montée de 14 jours",
+  "titre": "Ton bosquet de 14 jours",
   "sous_encours": "Commencé le {d} · jour {j} sur {n}",
   "sous_avant": "Ton défi commence le {d}. Lis le premier jour en attendant.",
-  "sous_fini": "Montée terminée : {f} jours sur {n}",
+  "sous_fini": "Défi terminé : {f} jours sur {n}",
   "pc": "{f} sur {n} jours faits",
   "serie_0": "pas encore de série",
   "serie_1": "jour de suite",
   "serie_n": "jours de suite",
-  "bande_t": "Tes 14 étapes",
+  "bande_t": "Tes 14 jours",
   "semn": "{f}/{n}",
   "jour_k": "Jour {j} · {m} min",
   "auj": "Aujourd’hui",
@@ -76,44 +76,44 @@
   "fini_min": "Bravo : {m} minutes de méditation !",
   "c_fait": "C’est fait",
   "c_defait": "Fait · annuler",
-  "fs_ok": "Bravo, étape {j} franchie. À demain !",
-  "fs_fin": "Bravo, dernière étape franchie ! Ton bilan t’attend juste en dessous.",
+  "fs_ok": "Bravo, jour {j} fait. À demain !",
+  "fs_fin": "Bravo, dernier jour fait ! Ton bilan t’attend juste en dessous.",
   "fs_auj": "Coche ta journée une fois la pratique faite.",
   "fs_passe": "Pas encore fait : tu peux le rattraper.",
-  "avenir": "Cette étape s’ouvre le {d}.",
+  "avenir": "Ce jour s’ouvre le {d}.",
   "cell": "Jour {j} : {t}, {etat}",
   "etat_ok": "fait",
   "etat_auj": "aujourd’hui",
   "etat_passe": "pas encore fait",
   "etat_futur": "à venir",
-  "dire_fait": "Jour {j} coché : ton marcheur avance d’une étape. {f} sur {n}.",
+  "dire_fait": "Jour {j} coché. {f} sur {n}.",
   "dire_defait": "Jour {j} décoché.",
   "dire_cree": "C’est parti : ton défi commence le {d}.",
   "dire_jour": "Jour {j} : {t}",
   "dire_lance": "Minuteur lancé pour {m} minutes.",
   "dire_fin": "Temps écoulé. Jour {j} coché.",
-  "fete_fin": "Tu as atteint le sommet !",
+  "fete_fin": "Ton bosquet est complet !",
   "note_l": "Ce que j’ai remarqué",
   "note_f": "facultatif",
   "note_ph": "Une sensation, une pensée ou un petit changement",
   "note_aide": "2 000 signes au plus. Ta note reste dans ce navigateur et revient dans tes bilans.",
   "note_ok": "Note gardée",
   "note_jour": "Jour {j}",
-  "mi_k": "Camp de base · jour 7",
-  "mi_h": "Tu es au camp de base",
-  "mi_p": "La moitié du chemin est faite. Relis ta semaine avant de repartir vers le sommet.",
-  "mi_q": "Le test du jour 7 t’aide à choisir ta pratique pour la semaine qui vient.",
-  "mi_futur": "Le camp de base s’ouvre le {d}.",
-  "final_k": "Bilan de ta montée",
-  "final_h": "Tu as atteint le sommet",
-  "final_h0": "Ta montée est finie : {f} jours sur {n}",
+  "mi_k": "Mi-parcours · jour 7",
+  "mi_h": "Tu es à mi-parcours",
+  "mi_p": "La moitié du chemin est faite. Relis ta semaine avant de continuer.",
+  "mi_q": "Quelle pratique as-tu envie de garder pour la semaine qui vient ?",
+  "mi_futur": "Ton bilan de mi-parcours s’ouvre le {d}.",
+  "final_k": "Bilan de tes deux semaines",
+  "final_h": "Ton bosquet est complet",
+  "final_h0": "Tes deux semaines sont finies : {f} jours sur {n}",
   "final_p": "Deux semaines de pratique, c’est un vrai chemin. Garde ta pratique préférée et refais-la chaque jour.",
   "final_jours": "jours faits",
   "final_min": "minutes de méditation",
   "final_record": "meilleure série",
   "final_notes": "Tes notes",
-  "final_sans_note": "Pas de note pendant ta montée. La prochaine fois, une phrase par jour suffit.",
-  "final_futur": "Ton bilan s’ouvrira le {d}, au sommet.",
+  "final_sans_note": "Pas de note pendant ton défi. La prochaine fois, une phrase par jour suffit.",
+  "final_futur": "Ton bilan s’ouvrira le {d}.",
   "suite_t": "Et maintenant ?",
   "suite_defi21_t": "Le défi 21 jours",
   "suite_defi21_d": "Trois semaines pour ancrer ta nouvelle habitude.",
@@ -132,17 +132,14 @@
   "ics_ok": "Rappels prêts : ouvre le fichier pour les ajouter à ton agenda.",
   "ics_nom": "defi 14 jours",
   "ics_titre": "Défi 14 jours · jour {j} : {t} ({m} min)",
-  "partage_txt": "Je me lance dans un défi 14 jours de méditation, de 5 à 12 minutes par jour. Tu montes avec moi ?",
-  "partage_fin": "J’ai atteint le sommet : 14 jours de méditation, {m} minutes en tout. Et toi, tu te lances ?",
+  "partage_txt": "Je me lance dans un défi 14 jours de méditation, de 5 à 12 minutes par jour. Tu viens ?",
+  "partage_fin": "Mon bosquet de bambous est complet : 14 jours de méditation, {m} minutes en tout. Et toi, tu te lances ?",
   "carte_k": "Mon défi 14 jours",
   "carte_k_ok": "Défi 14 jours réussi",
   "carte_l1": "{f} jours sur {n}",
   "carte_l2": "{m} minutes de méditation · meilleure série : {s}",
   "carte_ok": "Carte téléchargée",
   "app_fin": "Continue dans l’app : chaque minute fait grandir ton dragon compagnon. Gratuite, sans compte.",
-  "img_alt": "Carte à l’encre et aux crayons de couleur : un chemin en lacets monte d’un lac à un monastère au sommet",
-  "img_titre": "Ta carte : chaque jour fait te rapproche du sommet",
-  "img_leg": "Jour 1 au bord du lac, jour 7 au camp de base, jour 14 au monastère du sommet.",
   "jours": [
    {
     "court": "Ton coin",
@@ -166,7 +163,7 @@
      "Puis reviens doucement au souffle suivant."
     ],
     "pq": "Revenir au souffle, encore et encore, entraîne ton attention. C’est le geste de base de la méditation.",
-    "lien_t": "La bulle respire avec toi"
+    "lien_t": "Respire avec la femme à l’écran"
    },
    {
     "court": "Le corps",
@@ -217,16 +214,16 @@
     "lien_t": "Un guide visuel pour tenir le rythme"
    },
    {
-    "court": "Le camp",
-    "t": "Camp de base",
+    "court": "Ta préférée",
+    "t": "Ta pratique préférée",
     "c": "La moitié du chemin est faite. Aujourd’hui, tu refais ta pratique préférée, puis tu fais le point.",
     "f": [
      "Choisis la pratique de la semaine qui t’a fait le plus de bien.",
      "Pratique-la pendant 8 minutes.",
-     "Puis fais le test pour découvrir ton type de méditation."
+     "Puis relis tes notes et ton bilan, juste en dessous."
     ],
     "pq": "Faire le point t’aide à garder ce qui marche pour toi. Tu repars avec une pratique choisie, pas imposée.",
-    "lien_t": "Découvre la méditation qui te va"
+    "lien_t": "Un bol tibétain pour tes 8 minutes"
    },
    {
     "court": "L’émotion",
@@ -301,8 +298,8 @@
     "lien_t": "Un bol tibétain pour tes 12 minutes"
    },
    {
-    "court": "Le sommet",
-    "t": "Le sommet",
+    "court": "Ton choix",
+    "t": "Ta pratique, ton choix",
     "c": "Tu y es. Aujourd’hui, tu choisis toi-même ta pratique pour célébrer ces deux semaines.",
     "f": [
      "Choisis la pratique qui t’a fait le plus de bien.",
@@ -324,7 +321,7 @@
    "def": "Le **défi 14 jours** est un programme de deux semaines pour installer la méditation dans ta vie. Chaque jour, une pratique guidée de 5 à 12 minutes.",
    "p": [
     "La première semaine pose les bases : ton coin, ton souffle et ton corps. La seconde t’emmène vers les émotions et la vie de tous les jours.",
-    "On parle aussi de challenge 14 jours. Ici, chaque journée cochée te fait monter d’une étape sur la carte, jusqu’au sommet.",
+    "On parle aussi de challenge 14 jours. Ici, chaque journée cochée fait grandir un bosquet de bambous, de la première pousse au moine qui médite.",
     "Tu n’as jamais médité ? Commence plutôt par le [défi 7 jours](/fr/outils/defi-7-jours.html), une semaine de découverte."
    ]
   },
@@ -333,7 +330,7 @@
    "h2": "14 jours de méditation, semaine par semaine",
    "toc": "Le programme",
    "p": [
-    "Les durées montent doucement, de 5 à 12 minutes. Au jour 7, le camp de base t’aide à faire le point."
+    "Les durées montent doucement, de 5 à 12 minutes. Au jour 7, un bilan t’aide à faire le point."
    ],
    "table": {
     "head": [
@@ -374,7 +371,7 @@
      ],
      [
       "Jour 7",
-      "Camp de base : ta pratique préférée et un test",
+      "Ta pratique préférée, puis un bilan",
       "8 min"
      ],
      [
@@ -409,7 +406,7 @@
      ],
      [
       "Jour 14",
-      "Le sommet : ta pratique, ton choix",
+      "Ta pratique, ton choix",
       "12 min"
      ]
     ]
@@ -434,14 +431,14 @@
     ],
     [
      "Coche ta journée",
-     "Ton marcheur avance d’une étape sur la carte. Ta progression reste dans ce navigateur."
+     "Ton bosquet grandit d’un jour. Ta progression reste dans ce navigateur."
     ],
     [
-     "Fais le point au camp de base",
-     "Le jour 7, ton bilan reprend ta semaine et tes notes. Un test t’aide à choisir ta pratique."
+     "Fais le point au jour 7",
+     "Ton bilan reprend ta semaine et tes notes. Choisis la pratique que tu veux garder."
     ],
     [
-     "Atteins le sommet",
+     "Va jusqu’au jour 14",
      "Le jour 14, ton bilan complet t’attend, avec une carte à partager."
     ]
    ],
@@ -466,7 +463,7 @@
    "h2": "Après le défi 14 jours : garder l’élan",
    "toc": "Et après ?",
    "p": [
-    "Au sommet, choisis la pratique qui te fait le plus de bien. Garde-la chaque jour, à la même heure."
+    "Au jour 14, choisis la pratique qui te fait le plus de bien. Garde-la chaque jour, à la même heure."
    ],
    "p2": [
     "Pour aller plus loin, le [défi 21 jours](/fr/outils/defi-21-jours.html) t’aide à ancrer l’habitude.",
@@ -477,7 +474,7 @@
  "app": {
   "h2": "Dans l’app : continuer après le défi 14 jours",
   "toc": "Dans l’app",
-  "t": "Continue ta montée dans l’app",
+  "t": "Continue dans l’app",
   "bandeau": "{meds} méditations guidées en français, un minuteur et un dragon qui grandit avec toi. Gratuite, sans publicité ni compte.",
   "p": [
    "Chaque jour du défi te propose une séance guidée de l’app MeditaDream. Ton dragon compagnon éclot après 10 minutes de méditation et grandit avec chaque séance.",
@@ -518,11 +515,11 @@
   ],
   [
    "Que faire si je saute un jour ?",
-   "Rattrape-le le lendemain ou reprends au jour suivant. Ton marcheur t’attend : un jour manqué n’efface rien."
+   "Rattrape-le le lendemain ou reprends au jour suivant. Ton bosquet t’attend : un jour manqué n’efface rien."
   ],
   [
-   "Pourquoi un camp de base au jour 7 ?",
-   "C’est un moment pour faire le point. Tu relis tes notes et tu découvres le type de méditation qui te va."
+   "Pourquoi un bilan au jour 7 ?",
+   "C’est un moment pour faire le point. Tu relis tes notes et tu choisis la pratique que tu veux garder."
   ],
   [
    "Que faire après 14 jours de méditation ?",

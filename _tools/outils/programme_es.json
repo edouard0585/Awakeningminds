@@ -429,7 +429,7 @@
     "suite_t": "Una segunda semana",
     "suite_p": "El mismo objetivo, un poco más largo: {min} min al día.",
     "suite_pn": "El mismo objetivo, con sesiones un poco más avanzadas.",
-    "defi_t": "Reto de 14 días: {th}",
+    "defi_t": "Reto de 21 días: {th}",
     "defi_p": "{min} min al día, para afianzar tu nuevo ritmo.",
     "defi_th": {"calme": "Calma", "sommeil": "Sueño", "gratitude": "Gratitud", "concentration": "Concentración", "confiance": "Confianza", "energie": "Energía"},
     "ail_b": "Continuar en otro dispositivo",

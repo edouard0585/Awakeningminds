@@ -2,12 +2,23 @@
  "fr": {
   "lotus": {
    "annonce": "Un lotus va s’ouvrir avec toi, de la vase à la lumière.",
+   "alt": "Un lotus pousse dans un étang, de la graine à la fleur ouverte",
    "revoir": "Revoir ton lotus grandir",
    "voir": "Voir ton lotus",
    "age": [
     "Ta graine t’attend",
     "Ton lotus a 1 jour",
     "Ton lotus a {n} jours"
+   ],
+   "e": [
+    "La graine dort",
+    "La graine s’ouvre",
+    "Les tiges montent",
+    "Les premières feuilles",
+    "Le bouton sort de l’eau",
+    "La carpe arrive",
+    "Les pétales s’écartent",
+    "Le lotus s’ouvre"
    ],
    "p": [
     "Une graine dort dans la vase.",
@@ -22,12 +33,30 @@
   },
   "bambou": {
    "annonce": "Un bosquet de bambous va pousser avec toi, tige après tige.",
+   "alt": "Un bosquet de bambous pousse devant des montagnes, avec un moine qui médite",
    "revoir": "Revoir ton bambou grandir",
    "voir": "Voir ton bambou",
    "age": [
     "Ta pousse t’attend",
     "Ton bambou a 1 jour",
     "Ton bambou a {n} jours"
+   ],
+   "e": [
+    "La pousse dort",
+    "La pousse perce la terre",
+    "La pousse se dresse",
+    "La racine s’étire",
+    "La deuxième pousse",
+    "La troisième pousse",
+    "La grande tige monte",
+    "Le petit bosquet",
+    "Les premières feuilles",
+    "La tige atteint le soleil",
+    "Plus haut que les montagnes",
+    "L’abri de bois",
+    "Les moulins à prières",
+    "Les deux lampions",
+    "Le moine médite"
    ],
    "p": [
     "Une pousse dort sous la terre.",
@@ -49,12 +78,37 @@
   },
   "arbre": {
    "annonce": "Un arbre va grandir avec toi, de la graine à l’arbre majestueux.",
+   "alt": "Un arbre pousse, de la graine à l’arbre majestueux",
    "revoir": "Revoir ton arbre grandir",
    "voir": "Voir ton arbre",
    "age": [
     "Ta graine t’attend",
     "Ton arbre a 1 jour",
     "Ton arbre a {n} jours"
+   ],
+   "e": [
+    "La graine dort",
+    "La graine se fend",
+    "La pousse sort de terre",
+    "Les premières feuilles",
+    "Les racines descendent",
+    "Vers la lumière",
+    "La tige s’allonge",
+    "La tige devient du bois",
+    "Le premier feuillage",
+    "La couronne s’arrondit",
+    "Le tronc se divise",
+    "La branche de gauche",
+    "La branche de droite",
+    "Les oiseaux passent",
+    "Les racines s’étendent",
+    "Le tronc s’élargit",
+    "Les champignons",
+    "Le soleil se lève",
+    "Les fleurs dans l’herbe",
+    "Les drapeaux de prière",
+    "Les deux lampions",
+    "L’arbre majestueux"
    ],
    "p": [
     "Ta graine dort dans la terre.",
@@ -83,12 +137,46 @@
   },
   "jardin": {
    "annonce": "Un jardin va s’éveiller avec toi, une graine après l’autre.",
+   "alt": "Un jardin s’éveille autour d’un bassin, jour après jour",
    "revoir": "Revoir ton jardin grandir",
    "voir": "Voir ton jardin",
    "age": [
     "Ton jardin t’attend",
     "Ton jardin a 1 jour",
     "Ton jardin a {n} jours"
+   ],
+   "e": [
+    "Les graines dorment",
+    "La première graine",
+    "Les deux premières feuilles",
+    "Le bambou au bord de l’eau",
+    "Le premier nénuphar",
+    "La première marguerite",
+    "Le petit arbre grandit",
+    "L’érable sort de terre",
+    "La tulipe rouge",
+    "Le champignon",
+    "Le deuxième bambou",
+    "La fougère",
+    "Les premières branches",
+    "Les iris",
+    "Le petit poisson",
+    "Le bouton de lotus",
+    "Les oiseaux",
+    "La lavande",
+    "Les premières fleurs du cerisier",
+    "Le grand lotus",
+    "La libellule",
+    "Le feuillage de l’érable",
+    "Le papillon",
+    "Le deuxième lotus",
+    "Le cerisier en fleur",
+    "Le lampion du cerisier",
+    "Le lampion de l’érable",
+    "Le troisième lotus",
+    "Les pétales s’envolent",
+    "La lumière sur la pierre",
+    "Le jardin est complet"
    ],
    "p": [
     "Des graines dorment dans la terre.",
@@ -123,17 +211,35 @@
     "Une lumière douce se pose sur la pierre.",
     "Tu t’assois sur la pierre, ton jardin est complet."
    ]
+  },
+  "mots": {
+   "jour": "Jour {k} sur {n}",
+   "faits_0": "0 jour fait sur {n}",
+   "faits_1": "1 jour fait sur {n}",
+   "faits_n": "{k} jours faits sur {n}",
+   "bientot": "Prochaine étape : {e}"
   }
  },
  "en": {
   "lotus": {
    "annonce": "A lotus will open with you, from the mud to the light.",
+   "alt": "A lotus grows in a pond, from the seed to the open flower",
    "revoir": "Watch it grow again",
    "voir": "See your lotus",
    "age": [
     "Your seed is waiting",
     "Your lotus is 1 day old",
     "Your lotus is {n} days old"
+   ],
+   "e": [
+    "The seed sleeps",
+    "The seed opens",
+    "The stems rise",
+    "The first leaves",
+    "The bud surfaces",
+    "The koi arrives",
+    "The petals part",
+    "The lotus opens"
    ],
    "p": [
     "A seed is asleep in the mud.",
@@ -148,12 +254,30 @@
   },
   "bambou": {
    "annonce": "A bamboo grove will rise with you, shoot after shoot.",
+   "alt": "A bamboo grove grows in front of mountains, with a meditating monk",
    "revoir": "Watch it grow again",
    "voir": "See your bamboo",
    "age": [
     "Your shoot is waiting",
     "Your bamboo is 1 day old",
     "Your bamboo is {n} days old"
+   ],
+   "e": [
+    "The shoot sleeps",
+    "The shoot breaks through",
+    "The shoot stands up",
+    "The root stretches",
+    "The second shoot",
+    "The third shoot",
+    "The tall stem climbs",
+    "The small grove",
+    "The first leaves",
+    "The stem reaches the sun",
+    "Above the mountains",
+    "The wooden shelter",
+    "The prayer wheels",
+    "The two lanterns",
+    "The monk meditates"
    ],
    "p": [
     "A shoot is asleep underground.",
@@ -175,12 +299,37 @@
   },
   "arbre": {
    "annonce": "A tree will grow with you, from a seed to a majestic tree.",
+   "alt": "A tree grows, from a seed to a majestic tree",
    "revoir": "Watch it grow again",
    "voir": "See your tree",
    "age": [
     "Your seed is waiting",
     "Your tree is 1 day old",
     "Your tree is {n} days old"
+   ],
+   "e": [
+    "The seed sleeps",
+    "The seed cracks open",
+    "The shoot comes up",
+    "The first leaves",
+    "The roots reach down",
+    "Towards the light",
+    "The stem stretches",
+    "The stem turns to wood",
+    "The first crown",
+    "The crown fills out",
+    "The trunk divides",
+    "The left branch",
+    "The right branch",
+    "The birds fly by",
+    "The roots spread",
+    "The trunk grows wide",
+    "The mushrooms",
+    "The sun rises",
+    "Flowers in the grass",
+    "The prayer flags",
+    "The two lanterns",
+    "The majestic tree"
    ],
    "p": [
     "Your seed is asleep in the earth.",
@@ -209,12 +358,46 @@
   },
   "jardin": {
    "annonce": "A garden will wake up with you, one seed at a time.",
+   "alt": "A garden wakes up around a pond, day after day",
    "revoir": "Watch it grow again",
    "voir": "See your garden",
    "age": [
     "Your garden is waiting",
     "Your garden is 1 day old",
     "Your garden is {n} days old"
+   ],
+   "e": [
+    "The seeds sleep",
+    "The first seed",
+    "The first two leaves",
+    "The bamboo by the water",
+    "The first lily pad",
+    "The first daisy",
+    "The little tree grows",
+    "The maple comes up",
+    "The red tulip",
+    "The mushroom",
+    "The second bamboo",
+    "The fern",
+    "The first branches",
+    "The irises",
+    "The little fish",
+    "The lotus bud",
+    "The birds",
+    "The lavender",
+    "The first cherry blossoms",
+    "The big lotus",
+    "The dragonfly",
+    "The maple leaves",
+    "The butterfly",
+    "The second lotus",
+    "The cherry tree in bloom",
+    "The cherry tree lantern",
+    "The maple lantern",
+    "The third lotus",
+    "The petals drift away",
+    "The light on the stone",
+    "The garden is complete"
    ],
    "p": [
     "Seeds are asleep in the earth.",
@@ -249,17 +432,35 @@
     "A soft light settles on the stone.",
     "You sit down on the stone and your garden is complete."
    ]
+  },
+  "mots": {
+   "jour": "Day {k} of {n}",
+   "faits_0": "0 days done out of {n}",
+   "faits_1": "1 day done out of {n}",
+   "faits_n": "{k} days done out of {n}",
+   "bientot": "Next step: {e}"
   }
  },
  "es": {
   "lotus": {
    "annonce": "Un loto se abrirá contigo, del fango a la luz.",
+   "alt": "Un loto crece en un estanque, de la semilla a la flor abierta",
    "revoir": "Ver de nuevo cómo creció",
    "voir": "Ver tu loto",
    "age": [
     "Tu semilla te espera",
     "Tu loto tiene 1 día",
     "Tu loto tiene {n} días"
+   ],
+   "e": [
+    "La semilla duerme",
+    "La semilla se abre",
+    "Suben los tallos",
+    "Las primeras hojas",
+    "El capullo asoma",
+    "Llega la carpa",
+    "Los pétalos se separan",
+    "El loto se abre"
    ],
    "p": [
     "Una semilla duerme en el fango.",
@@ -274,12 +475,30 @@
   },
   "bambou": {
    "annonce": "Un bosque de bambú crecerá contigo, brote a brote.",
+   "alt": "Un bosque de bambú crece ante unas montañas, con un monje que medita",
    "revoir": "Ver de nuevo cómo creció",
    "voir": "Ver tu bambú",
    "age": [
     "Tu brote te espera",
     "Tu bambú tiene 1 día",
     "Tu bambú tiene {n} días"
+   ],
+   "e": [
+    "El brote duerme",
+    "El brote atraviesa la tierra",
+    "El brote se levanta",
+    "La raíz se estira",
+    "El segundo brote",
+    "El tercer brote",
+    "Sube el tallo grande",
+    "El pequeño bosque",
+    "Las primeras hojas",
+    "El tallo llega al sol",
+    "Más alto que las montañas",
+    "El techo de madera",
+    "Los molinos de oración",
+    "Los dos farolillos",
+    "El monje medita"
    ],
    "p": [
     "Un brote duerme bajo la tierra.",
@@ -301,12 +520,37 @@
   },
   "arbre": {
    "annonce": "Un árbol crecerá contigo, de la semilla al árbol majestuoso.",
+   "alt": "Un árbol crece, de la semilla al árbol majestuoso",
    "revoir": "Ver de nuevo cómo creció",
    "voir": "Ver tu árbol",
    "age": [
     "Tu semilla te espera",
     "Tu árbol tiene 1 día",
     "Tu árbol tiene {n} días"
+   ],
+   "e": [
+    "La semilla duerme",
+    "La semilla se abre",
+    "Sale el brote",
+    "Las primeras hojas",
+    "Bajan las raíces",
+    "Hacia la luz",
+    "El tallo se alarga",
+    "El tallo se hace madera",
+    "La primera copa",
+    "La copa se redondea",
+    "El tronco se divide",
+    "La rama izquierda",
+    "La rama derecha",
+    "Pasan los pájaros",
+    "Las raíces se extienden",
+    "El tronco se ensancha",
+    "Las setas",
+    "Sale el sol",
+    "Flores en la hierba",
+    "Las banderas de oración",
+    "Los dos farolillos",
+    "El árbol majestuoso"
    ],
    "p": [
     "Tu semilla duerme en la tierra.",
@@ -335,12 +579,46 @@
   },
   "jardin": {
    "annonce": "Un jardín despertará contigo, semilla a semilla.",
+   "alt": "Un jardín despierta alrededor de un estanque, día tras día",
    "revoir": "Ver de nuevo cómo creció",
    "voir": "Ver tu jardín",
    "age": [
     "Tu jardín te espera",
     "Tu jardín tiene 1 día",
     "Tu jardín tiene {n} días"
+   ],
+   "e": [
+    "Las semillas duermen",
+    "La primera semilla",
+    "Las dos primeras hojas",
+    "El bambú junto al agua",
+    "El primer nenúfar",
+    "La primera margarita",
+    "El arbolito crece",
+    "Nace el arce",
+    "El tulipán rojo",
+    "La seta",
+    "El segundo bambú",
+    "El helecho",
+    "Las primeras ramas",
+    "Los lirios",
+    "El pececito",
+    "El capullo de loto",
+    "Los pájaros",
+    "La lavanda",
+    "Las primeras flores del cerezo",
+    "El gran loto",
+    "La libélula",
+    "Las hojas del arce",
+    "La mariposa",
+    "El segundo loto",
+    "El cerezo en flor",
+    "El farolillo del cerezo",
+    "El farolillo del arce",
+    "El tercer loto",
+    "Vuelan los pétalos",
+    "La luz sobre la piedra",
+    "El jardín está completo"
    ],
    "p": [
     "Unas semillas duermen en la tierra.",
@@ -375,6 +653,13 @@
     "Una luz suave se posa sobre la piedra.",
     "Te sientas en la piedra y tu jardín está completo."
    ]
+  },
+  "mots": {
+   "jour": "Día {k} de {n}",
+   "faits_0": "0 días hechos de {n}",
+   "faits_1": "1 día hecho de {n}",
+   "faits_n": "{k} días hechos de {n}",
+   "bientot": "Próxima etapa: {e}"
   }
  }
 }

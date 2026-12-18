@@ -461,6 +461,7 @@ CSS = """
 .md-om{display:none}
 .md[data-mat=motifs] .md-om-motifs,.md[data-mat=couronne] .md-om-couronne,.md[data-mat=colorier] .md-om-colorier{display:block}
 .md[data-mat=colorier] .md-o-tr{display:none}
+.md-evos label{padding:6px 15px;white-space:normal;text-align:center;line-height:1.2}
 .md-tr{display:inline-block;width:var(--s);height:var(--s);border-radius:50%;flex:none;
  background:radial-gradient(circle at 34% 30%,#fffdf6 0,#f4e8cc 28%,#cfae6c 70%,#7c5a26 100%);box-shadow:0 1px 2px rgba(0,0,0,.65),0 0 5px rgba(243,217,164,.35)}
 .md-sons label{padding-left:6px}

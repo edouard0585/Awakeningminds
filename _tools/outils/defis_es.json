@@ -18,15 +18,12 @@
   "legende": "Un pequeño paso cada día acaba dibujando un camino.",
   "fil": "Reto 30 días",
   "court": "Reto 30 días",
-  "carte": "Elige tu reto y avanza un pequeño paso cada día.",
-  "lead": "¿Calma, sueño o confianza? Elige un tema, una duración y tu tiempo diario. Este reto 30 días te propone **retos personales** concretos, uno por día, con una cuadrícula para marcar.",
+  "carte": "Un mes de pequeños pasos, con un jardín que florece.",
+  "lead": "¿Calma, sueño o confianza? Elige un tema y tu tiempo diario. Este reto 30 días te propone **retos personales** concretos, uno por día. Y con cada día hecho, tu jardín crece.",
   "outil": {
     "aria": "Reto 30 días",
-    "titre_compo": "Crea tu reto",
-    "aide_compo": "Tres elecciones y tu reto queda creado. Las mismas elecciones dan siempre el mismo reto.",
-    "q_duree": "¿Cuántos días?",
-    "jours": "días",
-    "durees": {"7": "una semana", "14": "dos semanas", "21": "tres semanas", "30": "un mes"},
+    "titre_compo": "Crea tu reto 30 días",
+    "aide_compo": "Bastan dos elecciones: un tema y tu tiempo diario. Las mismas elecciones dan siempre el mismo reto.",
     "q_theme": "¿Qué tema?",
     "q_min": "¿Cuánto tiempo al día?",
     "min": "min",
@@ -44,8 +41,8 @@
     "leg_outil": "herramienta de la web",
     "partager": "Compartir mi reto",
     "carte_b": "Descargar mi tarjeta",
-    "changer": "Cambiar de reto",
-    "changer_ok": "Sí, empezar de cero",
+    "changer": "Cambiar de tema",
+    "changer_ok": "Sí, cambiar de tema",
     "rappel_t": "Un recordatorio al día en tu calendario",
     "rappel_aide": "Elige la hora y abre el archivo descargado. Tu calendario añade un recordatorio para cada día que queda.",
     "heure_l": "Hora",
@@ -63,7 +60,6 @@
     "k_app": "sesión de la app",
     "app_t": "Una sesión guiada en la app",
     "app_c": "Escucha esta meditación en la app MeditaDream. Déjate guiar, sin intentar hacerlo bien.",
-    "pc": "Hechos: {f} de {n}",
     "serie_0": "aún sin racha",
     "serie_1": "día seguido",
     "serie_n": "días seguidos",
@@ -94,7 +90,7 @@
     "leg_bilan": "día de balance",
     "etape_k": "Etapa {n} · {nom}",
     "semaine": "Semana {n}",
-    "etapes": ["Descubrir", "Profundizar", "Afianzar"],
+    "etapes": ["Los primeros brotes", "El jardín crece", "El jardín en flor"],
     "questions": ["¿Qué gesto de esta semana te ha llegado más, y por qué?", "¿En qué momento del día te sale mejor la práctica?", "¿Qué pequeño obstáculo has aprendido a sortear?", "¿Qué te ayudaría a seguir después de este reto?"],
     "pq_t": "Por qué funciona",
     "aq_t": "Lo que entrenas",
@@ -138,8 +134,6 @@
     "ics_pq": "Por qué funciona: {t}",
     "suite_defi21_t": "El reto 21 días",
     "suite_defi21_d": "Tres semanas para afianzar un hábito, con un balance cada semana.",
-    "suite_programme_t": "El programa de 7 días",
-    "suite_programme_d": "Una sesión guiada al día para empezar a meditar.",
     "suite_app_t": "Seguir en la app",
     "suite_app_d": "{meds} meditaciones guiadas, tu dragón y tu Pasaporte Zen. Gratis, sin anuncios ni cuenta.",
     "banque": {
@@ -260,7 +254,6 @@
       ],
       "outils": {
         "respiration": ["Respirar con ella", "Abre el ejercicio de respiración de la web. Inhala y exhala con la mujer del dibujo, sin forzar.", "Una guía visual ajusta la respiración sin contar. A unas seis respiraciones por minuto, el ritmo del corazón se vuelve más regular.", "Ajustar tu respiración"],
-        "sphere": ["La pompa que respira", "Abre «Inhala, exhala». Inhala cuando la pompa se infla y exhala cuando se desinfla.", "Una guía visual libera la mente de contar. Sigues el movimiento y la respiración encuentra su ritmo.", "Seguir un ritmo"],
         "minuteur": ["El silencio hasta el gong", "El temporizador ya marca tu tiempo del día. Cierra los ojos y quédate con tu respiración hasta el gong.", "Un temporizador quita la preocupación por la hora. La atención puede quedarse en la respiración hasta el final.", "Sostener tu sesión"],
         "sons": ["Un fondo sonoro relajante", "Abre los sonidos relajantes y elige uno o dos. Escúchalos con los ojos cerrados.", "Varios estudios encuentran relajantes los sonidos de la naturaleza. También tapan los ruidos molestos.", "Crear tu ambiente"],
         "bodyscan": ["El escaneo corporal guiado", "Inicia el escaneo corporal guiado de la web. Deja que la voz te guíe por cada parte del cuerpo.", "El escaneo corporal viene del programa MBSR de Jon Kabat-Zinn. Una voz que guía ayuda a no saltarte ninguna zona.", "Escuchar tu cuerpo"],
@@ -275,7 +268,11 @@
     "suite_defis30_t": "El reto 30 días",
     "suite_defis30_d": "Mismo tema, mismo tiempo al día, durante 30 días.",
     "suite_nouveau_t": "Un tema nuevo",
-    "suite_nouveau_d": "Otros 30 días, con otro tema."
+    "suite_nouveau_d": "Otros 30 días, con otro tema.",
+    "chemin_t": "Tu jardín en tres etapas",
+    "chemin": ["Días 1 a 9: gestos sencillos, algo más cortos que el tiempo elegido.", "Días 10 a 21: tu tiempo completo, con prácticas más ricas.", "Días 22 a 30: gestos para integrar en tu día, para que duren."],
+    "recommencer": "Empezar de nuevo este reto",
+    "recommencer_ok": "Sí, volver al día 1"
   },
   "sections": [
     {
@@ -284,8 +281,8 @@
       "toc": "Definición",
       "def": "Un **reto de 30 días** consiste en hacer un pequeño gesto cada día durante un mes. Aquí, cada día tiene su tarjeta con una práctica corta y concreta.",
       "p": [
-        "Treinta días dan tiempo para probar, fallar un día y retomar. Para empezar con suavidad, también puedes elegir 7, 14 o 21 días.",
-        "Tu reto se crea a partir de tus tres elecciones. Las mismas elecciones dan siempre el mismo reto, para repetirlo o compartirlo."
+        "Treinta días dan tiempo para probar, fallar un día y retomar. Para empezar con suavidad, también tienes un [reto 7 días](/es/herramientas/reto-7-dias.html), un [reto 14 días](/es/herramientas/reto-14-dias.html) y un [reto 21 días](/es/herramientas/reto-21-dias.html).",
+        "Tu reto se crea a partir de tus dos elecciones. Las mismas elecciones dan siempre el mismo reto, para repetirlo o compartirlo."
       ]
     },
     {
@@ -294,10 +291,10 @@
       "toc": "Cómo funciona",
       "howto": true,
       "steps": [
-        ["Elige la duración", "7, 14, 21 o 30 días. Una semana para probar y un mes para afianzar."],
         ["Elige un tema", "Seis temas, de la calma a la energía. Cada uno tiene su propio banco de mini retos."],
         ["Ajusta tu tiempo diario", "De 3 a 30 minutos al día, según el tema. Los primeros días son algo más cortos, para empezar con suavidad."],
-        ["Marca cada día", "Tu racha crece día tras día. Un olvido por semana no la rompe. Tu cuadrícula se queda en este navegador, sin cuenta."], ["Haz balance cada semana", "Cada tarjeta explica por qué funciona el gesto y lo que entrena. Un balance semanal reúne tus habilidades y tus notas."]
+        ["Marca cada día", "Tu racha crece día tras día. Un olvido por semana no la rompe. Tu cuadrícula se queda en este navegador, sin cuenta."],
+        ["Mira crecer tu jardín", "Arriba del todo, tu jardín empieza como tierra desnuda. Crece un poco más con cada día hecho, hasta el día 30."], ["Haz balance cada semana", "Cada tarjeta explica por qué funciona el gesto y lo que entrena. Un balance semanal reúne tus habilidades y tus notas."]
       ],
       "p2": [
         "También puedes añadir un recordatorio diario a tu calendario. El archivo se crea aquí, en tu dispositivo, y lo abres con un toque."
@@ -324,12 +321,12 @@
       "h2": "Una progresión suave en tres etapas",
       "toc": "Progresión",
       "p": [
-        "El reto avanza en tres fases. El inicio sirve para descubrir, el centro para profundizar y el final para afianzar el hábito.", "Cada tarjeta explica en una frase por qué funciona el gesto. También nombra la habilidad que entrenas, para que notes lo que aprendes."
+        "El reto avanza en tres etapas, como tu jardín. El inicio sirve para descubrir, el centro para profundizar y el final para afianzar el hábito.", "Cada tarjeta explica en una frase por qué funciona el gesto. También nombra la habilidad que entrenas, para que notes lo que aprendes."
       ],
       "ul": [
-        "**Descubrir**: gestos sencillos, algo más cortos que el tiempo elegido.",
-        "**Profundizar**: tu tiempo completo, con prácticas más ricas.",
-        "**Afianzar**: gestos para integrar en tu día, para que duren."
+        "**Los primeros brotes** (días 1 a 9): gestos sencillos, algo más cortos que el tiempo elegido.",
+        "**El jardín crece** (días 10 a 21): tu tiempo completo, con prácticas más ricas.",
+        "**El jardín en flor** (días 22 a 30): gestos para integrar en tu día, para que duren."
       ],
       "p2": [
         "Algunos días te llevan a una herramienta de la web, como el [temporizador online](/es/herramientas/temporizador-online.html) o los [ejercicios de respiración guiados](/es/ejercicios-de-respiracion-guiados.html). Otros te proponen una sesión guiada de la app."

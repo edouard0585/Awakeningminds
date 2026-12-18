@@ -75,7 +75,7 @@ CSS = """
 .cs-regl{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px;margin:20px 0 4px}
 .cs-g{display:flex;flex-direction:column;align-items:center;gap:8px}
 .cs-g>span{font:600 11px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.cs-seg{display:inline-flex;padding:3px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:rgba(8,10,30,.45)}
+.cs-seg{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;padding:3px;border-radius:23px;border:1px solid rgba(255,255,255,.12);background:rgba(8,10,30,.45)}
 .cs-seg button{appearance:none;min-height:38px;padding:7px 13px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;
  font:500 13.5px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;white-space:nowrap;transition:background .2s,color .2s}
 .cs-seg button[aria-checked=true]{color:#fff7e8;background:rgba(var(--acc-rgb),.32)}
@@ -142,11 +142,15 @@ CSS = """
  font:600 13px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;white-space:nowrap}
 .cs-sieste a:hover{background:rgba(245,230,189,.1)}
 @media(max-width:560px){
- .cs-cartes{grid-template-columns:1fr;gap:8px}
+ .cs-cartes{grid-template-columns:minmax(0,1fr);gap:8px}
  .cs-c{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"h h b" "cy d d";align-items:center;gap:7px 10px;padding:13px 16px 14px;text-align:left}
- .cs-h{grid-area:h;font-size:33px}.cs-cy{grid-area:cy}.cs-d{grid-area:d}.cs-b{grid-area:b;justify-self:end}
+ .cs-h{grid-area:h;font-size:33px}.cs-cy{grid-area:cy}.cs-d{grid-area:d}.cs-b{grid-area:b;justify-self:end;white-space:normal;text-align:center;line-height:1.15}
  .cs-fl{width:60px}
- .cs-sieste{flex-wrap:wrap}.cs-sieste a{margin-left:58px}}
+ .cs-sieste{flex-wrap:wrap}.cs-sieste a{flex:0 1 auto;margin-left:58px;white-space:normal;text-align:center}}
+/* AM et PM sous l'heure : à côté, ils sortaient de la carte avec un texte agrandi */
+@media(max-width:430px){.cs-picker{flex-wrap:wrap}.cs-ap{flex:1 0 100%;flex-direction:row;justify-content:center;margin:10px 0 0}}
+/* texte agrandi sur un petit téléphone : l'heure et sa pastille, puis les cycles, puis la durée, chacun sur sa ligne */
+@media(max-width:359px){.cs-v{font-size:54px}.cs-seg button{padding:7px 10px}.cs-c{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"h b" "cy cy" "d d"}.cs-sieste a{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.cs-et{animation:none;opacity:.7}.cs-tab,.cs-c,.cs-seg button,.cs-fl{transition:none}}
 """ + pd.CSS
 

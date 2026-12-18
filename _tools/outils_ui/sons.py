@@ -165,7 +165,8 @@ CSS = """
 .pl-art .so-cred li::before{display:none}
 .pl-art .so-cred b{color:#fff7e8;font-weight:600}
 .pl-art .so-cred a{color:var(--gold)}
-@media(max-width:900px){.so-mel ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.so-mel ul{display:flex;flex-wrap:wrap}.so-mel li{flex:1 1 calc(50% - 5px)}}
+@media(max-width:349px){.so-t{padding:10px 4px 4px}}
 @media(max-width:820px){.so-console{grid-template-columns:auto minmax(0,1fr)}.so-maitre{grid-column:1/-1}}
 @media(max-width:560px){.so{gap:18px}.so-console{padding:14px 14px 10px;gap:10px 14px}.so-play{width:62px;height:62px}
  .so-tu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.so-m{min-height:56px;padding:8px 10px;gap:9px;font-size:13.5px}

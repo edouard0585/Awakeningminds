@@ -131,7 +131,7 @@
         "options": ["Almost never", "Sometimes", "Often", "Almost every night"],
         "court": "Night waking",
         "fort": "Your nights run straight through, or nearly.",
-        "piste": "If you wake at night, keep the light off and breathe slowly, without trying to fall back asleep. Practice that slow breath by day with the [breathing bubble](/en/tools/breathing-bubble.html).",
+        "piste": "If you wake at night, keep the light off and breathe slowly, without trying to fall back asleep. Practice that slow breath by day with the [guided breathing exercises](/en/guided-breathing-exercises.html#478).",
         "soir": "Tonight, plan your answer to night waking: light off, slow breath and nothing to achieve.",
         "savais": "Before electric light, European writings often mention a “first sleep” and a “second sleep”. In between, people often lay awake for an hour or more."
       },
@@ -369,7 +369,7 @@
     "note_forte": "Your answers point to difficult nights. If this has lasted several weeks, talk to a doctor or another health professional. This quiz gives you a marker, not medical advice.",
     "outils_t": "More tools for your evenings",
     "outils": {
-      "sphere": ["Breathing bubble", "Slow breathing to drift off"],
+      "respiration": ["4-7-8 breathing", "Slow breathing to drift off"],
       "jacobson": ["Muscle relaxation", "Release your muscles one by one"],
       "sons": ["Relaxing sounds", "Rain, waves or white noise"],
       "calcsommeil": ["Sleep calculator", "Your bedtime based on sleep cycles"],

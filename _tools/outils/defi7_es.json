@@ -22,14 +22,14 @@
   ]
  },
  "seo": "Reto 7 días gratis: un reto de meditación para empezar",
- "desc": "Empieza el reto 7 días: una semana para descubrir la meditación, de 3 a 7 minutos al día. Un arcoíris para colorear, en español y sin registro.",
+ "desc": "Empieza el reto 7 días: una semana para descubrir la meditación, de 3 a 7 minutos al día. Un loto se abre contigo, en español y sin registro.",
  "h1": "Reto 7 días: una semana para descubrir la meditación",
  "image_sujet": "Reto 7 días",
  "legende": "Unos minutos de calma bastan para dar el primer paso.",
  "fil": "Reto 7 días",
  "court": "Reto 7 días",
- "carte": "Una semana para descubrir la meditación, un color cada día.",
- "lead": "¿Te apetece meditar pero no sabes por dónde empezar? Este **reto de meditación** te propone una práctica corta al día, de 3 a 7 minutos. Cada día abre una puerta y colorea una franja de tu arcoíris.",
+ "carte": "Una semana para descubrir la meditación, con un loto que se abre.",
+ "lead": "¿Te apetece meditar pero no sabes por dónde empezar? Este **reto de meditación** te propone una práctica corta al día, de 3 a 7 minutos. Cada día pruebas algo nuevo y tu loto crece.",
  "outil": {
   "jour_n": "Día {j}",
   "debut_l": "Empiezo el",
@@ -95,37 +95,28 @@
   "app_fin": "Sigue en la app: cada minuto hace crecer a tu dragón compañero. Gratis y sin cuenta.",
   "aria": "Reto 7 días",
   "intro_k": "Reto 7 días",
-  "intro_h": "Una semana, siete puertas, un arcoíris",
-  "intro_p": "Cada día, una práctica corta te abre una puerta de la meditación. Cuando marcas tu día, una franja del arcoíris se llena de color.",
+  "intro_h": "Siete días, siete prácticas, un loto",
+  "intro_p": "Cada día, una práctica corta te enseña a meditar. Cuando marcas tu día, tu loto crece. El séptimo día, se abre.",
   "prog_t": "Tu plan de 7 días",
   "creer": "Empezar mi reto 7 días",
-  "titre": "Tu semana arcoíris",
+  "titre": "Tu loto de 7 días",
   "sous_fini": "Semana terminada: {f} de {n} días",
   "bande_t": "Tus 7 días",
   "fs_ok": "Bien hecho, día {j} completado. ¡Hasta mañana!",
   "fs_fin": "¡Bien hecho, último día completado! Tu balance te espera justo debajo.",
   "avenir": "Este día se abre el {d}.",
-  "dire_fait": "Día {j} marcado: la franja {c} se llena de color. {f} de {n}.",
-  "couleurs": [
-   "roja",
-   "naranja",
-   "amarilla",
-   "verde",
-   "azul",
-   "añil",
-   "violeta"
-  ],
-  "fete_fin": "¡Tu arcoíris está completo!",
+  "dire_fait": "Día {j} marcado. {f} de {n}.",
+  "fete_fin": "¡Tu loto está abierto!",
   "note_aide": "2000 caracteres como máximo. Tu nota se queda en este navegador y vuelve en tu balance.",
   "final_k": "Balance de tu semana",
-  "final_h": "Tu arcoíris está completo",
+  "final_h": "Tu loto está abierto",
   "final_h0": "Tu semana ha terminado: {f} de {n} días",
-  "final_p": "Cada puerta abierta cuenta. Quédate con la que te sienta bien y repítela mañana.",
+  "final_p": "Cada práctica cuenta. Quédate con la que te sienta bien y repítela mañana.",
   "final_sans_note": "Ninguna nota esta semana. La próxima vez, basta una frase para dejar huella.",
   "final_futur": "Tu balance se abrirá el {d}, el último día.",
-  "porte_t": "Tu puerta favorita",
+  "porte_t": "Tu práctica favorita",
   "porte_p": "¿Qué práctica te sienta mejor? Elígela: es la que te quedas.",
-  "porte_ok": "Tu puerta: {t}. Repítela cada día durante {m} minutos, a la misma hora.",
+  "porte_ok": "Tu práctica: {t}. Repítela cada día durante {m} minutos, a la misma hora.",
   "porte_lien": "Abrir la herramienta que te ayuda",
   "suite_defi14_t": "El reto 14 días",
   "suite_defi14_d": "Dos semanas para hacer de la meditación un hábito, de 5 a 12 minutos al día.",
@@ -135,12 +126,9 @@
   "ics_nom": "reto 7 dias",
   "ics_titre": "Reto 7 días · día {j}: {t} ({m} min)",
   "partage_txt": "Me apunto a un reto 7 días para descubrir la meditación, de 3 a 7 minutos al día. ¿Te vienes?",
-  "partage_fin": "He coloreado mi arcoíris: 7 días de meditación, {m} minutos en total. ¿Y tú, te animas?",
+  "partage_fin": "Mi loto está abierto: 7 días de meditación, {m} minutos en total. ¿Y tú, te animas?",
   "carte_k": "Mi reto 7 días",
   "carte_k_ok": "Reto 7 días superado",
-  "img_alt": "Arcoíris de siete franjas dibujado con tinta y lápices de colores sobre un lago y un pabellón",
-  "img_titre": "Tu arcoíris: una franja se colorea por cada día hecho",
-  "img_leg": "Día 1: la franja roja, por fuera. Día 7: la franja violeta, en el centro del arco.",
   "jours": [
    {
     "court": "La respiración",
@@ -152,7 +140,7 @@
      "Cuenta diez respiraciones y vuelve a empezar desde uno."
     ],
     "pq": "Observar la respiración da a tu atención un punto de apoyo sencillo. Es la base de casi todas las meditaciones.",
-    "lien_t": "La burbuja respira contigo"
+    "lien_t": "Respira con la mujer de la pantalla"
    },
    {
     "court": "El cuerpo",
@@ -217,7 +205,7 @@
    {
     "court": "El silencio",
     "t": "Siete minutos de silencio",
-    "c": "Último día: vuelves a tu puerta favorita y luego dejas que el silencio haga el resto.",
+    "c": "Último día: vuelves a tu práctica favorita y luego dejas que el silencio haga el resto.",
     "f": [
      "Empieza con tu práctica favorita de la semana.",
      "Después de unos minutos, suelta cualquier técnica.",
@@ -237,7 +225,7 @@
    "toc": "El reto 7 días",
    "def": "El **reto 7 días** es una semana para descubrir la meditación, con una práctica corta cada día. Empiezas con 3 minutos y terminas con 7.",
    "p": [
-    "Cada día abre una puerta distinta, de la respiración al silencio. Pruebas sin presión y te quedas con lo que te sienta bien.",
+    "Cada día trae una práctica distinta, de la respiración al silencio. Pruebas sin presión y te quedas con lo que te sienta bien.",
     "Aquí no hay puntuación. Cada día cuenta, aunque sea corto."
    ]
   },
@@ -287,7 +275,7 @@
      ],
      [
       "Día 7",
-      "El silencio: tu puerta favorita y luego la calma",
+      "El silencio: tu práctica favorita y luego la calma",
       "7 min"
      ]
     ]
@@ -312,14 +300,14 @@
     ],
     [
      "Marca tu día",
-     "Una franja de tu arcoíris se llena de color. Tu progreso se queda en este navegador."
+     "Tu loto crece un día más. Tu progreso se queda en este navegador."
     ],
     [
      "Apunta lo que notas",
      "Basta una frase, y tienes hasta 2000 caracteres para contar más. Tus notas vuelven en tu balance."
     ],
     [
-     "Quédate con tu puerta favorita",
+     "Quédate con tu práctica favorita",
      "El día 7, tu balance te ayuda a elegir la práctica que quieres conservar."
     ]
    ],
@@ -336,7 +324,7 @@
     "En 2019, la Universidad de Nueva York siguió a personas que descubrían la meditación, 13 minutos al día. Los efectos en la atención y el ánimo aparecieron a las ocho semanas, no a las cuatro."
    ],
    "p2": [
-    "Una semana no lo cambia todo. Sobre todo te muestra qué puertas te van bien. Después, la constancia hace el resto."
+    "Una semana no lo cambia todo. Sobre todo te muestra qué prácticas te van bien. Después, la constancia hace el resto."
    ]
   },
   {
@@ -344,7 +332,7 @@
    "h2": "Después del reto 7 días: seguir a tu ritmo",
    "toc": "¿Y después?",
    "p": [
-    "El día 7, quédate con tu puerta favorita y repítela cada día. Unos minutos bastan para no perder el hilo."
+    "El día 7, quédate con tu práctica favorita y repítela cada día. Unos minutos bastan para no perder el hilo."
    ],
    "p2": [
     "¿Quieres ir más lejos? El [reto 14 días](/es/herramientas/reto-14-dias.html) te ayuda a instalar la meditación en dos semanas.",
@@ -405,7 +393,7 @@
   ],
   [
    "¿Qué hacer después de 7 días de meditación?",
-   "Quédate con tu puerta favorita y repítela cada día. Para ir más lejos, el reto 14 días te ayuda a crear el hábito."
+   "Quédate con tu práctica favorita y repítela cada día. Para ir más lejos, el reto 14 días te ayuda a crear el hábito."
   ],
   [
    "¿El reto 7 días es gratis?",

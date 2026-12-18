@@ -28,6 +28,7 @@
                                         d'abord ; [] sur le site ou dans une app sans pont v2
      MDO.surSeancesApp(fn)              fn(liste) à chaque « mdo-seances » ; au chargement, la page lit MDO.seancesApp()
      MDO.seanceOuverte(id)              true ou false selon __mdApp.ouvertes, null si l'app ne le dit pas
+     MDO.autresApp()                    les séances que l'app seule connaît, par catégorie (__mdApp.autres) ; [] sur le site
      MDO.jourLocal(iso)                 'AAAA-MM-JJ' à l'heure du téléphone (sans argument : aujourd'hui ; illisible : '')
      MDO.blocs(racine)                  dessine les blocs « Méditations sur ce thème » de racine (18-12, voir plus bas) ;
                                         dans l'app, ceux de la page et ceux que les outils ajoutent se dessinent seuls
@@ -490,9 +491,30 @@
     for (var i = 0; i < abonnesSeances.length; i++) { try { abonnesSeances[i](seancesApp()); } catch (e) {} }
     if (appVoit() && document.body) blocs(document.body);
   });
+  // 18-12 (soir) : __mdApp.autres, les séances que l'app a et que le site ne présente pas (méditations avec le dragon, mondes, « Mes
+  // méditations ») : [{c, n: nom de la catégorie, r: rang dans la liste, l: [{id, t, min, h: adresse que l'app sait ouvrir, f: 1 si elle est
+  // verrouillée, q: sa phrase, th: [thèmes des défis], j: {défi: [jours]}, o: [outils où la proposer]}]}]. Vide sur le site.
+  function autresApp() {
+    var A = window.__mdApp, l = A && Array.isArray(A.autres) ? A.autres : [];
+    return l.filter(function (g) { return g && g.n && Array.isArray(g.l); }).map(function (g) {
+      return { c: String(g.c || ''), n: String(g.n), r: g.r, l: g.l.filter(function (x) { return x && x.id && x.t && x.h; }) };
+    });
+  }
+  // Le dessin d'une séance de l'app, devant son titre : l'image d'Edouard pour une séance du dragon (une planche de 4 × 3 cases), sinon
+  // un <span> vide, que la feuille de style montre en médaillon « lecture »
+  function dessinApp(id) {
+    var s = document.createElement('span'), n = /^dragon(\d\d)$/.test(id) ? +id.slice(6) - 1 : -1;
+    if (n >= 0 && n < 12) {
+      s.className = 'ot-dr';
+      s.style.cssText = 'background-image:url("/assets/outils/dragon-vignettes.webp");background-position:' + n % 4 * 100 / 3 + '% ' + (n >> 2) * 50 + '%';
+    }
+    return s;
+  }
   function seanceOuverte(id) {   // null : l'app ne le dit pas (site, ou app sans pont v2)
-    var A = window.__mdApp;
+    var A = window.__mdApp, v = null;
     if (!A || !Array.isArray(A.ouvertes)) return null;
+    autresApp().forEach(function (g) { g.l.forEach(function (x) { if (x.id === id) v = !x.f; }); });
+    if (v !== null) return v;
     for (var i = 0; i < A.ouvertes.length; i++) if (String(A.ouvertes[i]) === String(id)) return true;
     return false;
   }
@@ -534,6 +556,12 @@
     s.appendChild(b); s.appendChild(em); a.appendChild(s); a.appendChild(i); li.appendChild(a);
     return li;
   }
+  function seaPlus(p, X) {   // une séance que l'app seule connaît, dessinée comme les autres (médaillon « lecture » à la place de l'icône)
+    var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'), b = document.createElement('b'), em = document.createElement('em');
+    li.setAttribute('data-id', p.x.id); a.href = p.x.h; b.textContent = p.x.t; em.textContent = Math.round(+p.x.min || 1) + '\u00a0' + X.min + ' · ' + p.n;
+    s.appendChild(b); s.appendChild(em); a.appendChild(dessinApp(p.x.id)); a.appendChild(s); li.appendChild(a);
+    return li;
+  }
   function bloc(el) {
     if (!APP && !el.hasAttribute('data-site')) return;
     var B = el.mdoBloc, m, s, i, x, h;
@@ -544,9 +572,16 @@
       try { B.L = JSON.parse(el.getAttribute('data-liens')) || {}; B.X = JSON.parse(el.getAttribute('data-t')) || {}; } catch (e) {}
       B.mu = B.m.querySelector('ul'); B.hu = B.h.querySelector('ul'); B.li = Array.prototype.slice.call(B.mu.children);
     }
+    var plus = {}, cle = (window.__mdApp || {}).cle;   // 18-12 (soir) : les séances de l'app à proposer avec cet outil
+    if (APP) autresApp().forEach(function (g) { g.l.forEach(function (y) { if (Array.isArray(y.o) && y.o.indexOf(cle) >= 0) plus[y.id] = { x: y, n: g.n }; }); });
+    if (!B.plus) { B.plus = {}; }
+    Object.keys(plus).forEach(function (id) {
+      if (!B.li.length || B.plus[id] || B.li.some(function (li) { return li.getAttribute('data-id') === id; })) return;
+      B.li.splice(Math.min(2, B.li.length), 0, B.plus[id] = seaPlus(plus[id], B.X));
+    });
     var faites = {}, F = [], cites = {};
     for (s = APP ? seancesApp() : [], i = 0; i < s.length; i++) {
-      x = s[i]; h = x.id && (B.L[x.id] || (x.c && B.L[x.c] ? B.L[x.c] + '#' + encodeURIComponent(x.id) : ''));
+      x = s[i]; h = x.id && (B.L[x.id] || (plus[x.id] ? plus[x.id].x.h : x.c && B.L[x.c] ? B.L[x.c] + '#' + encodeURIComponent(x.id) : ''));
       if (!h || !x.t) continue;
       if (faites[x.id]) faites[x.id].n++; else F.push(faites[x.id] = { x: x, h: h, n: 1 });
     }
@@ -595,7 +630,7 @@
     D: D, lang: lang, ac: ac, debloque: debloque, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
     eveil: eveil, garde: garde, lit: lit, bulle: bulle, copie: copie, partage: partage, mesure: mesure,
     horloge: horloge, t: t, melange: melange, reduit: reduit, base: base, surReprise: surReprise, suit: suit,
-    seancesApp: seancesApp, surSeancesApp: surSeancesApp, seanceOuverte: seanceOuverte, jourLocal: jourLocal, blocs: blocs
+    seancesApp: seancesApp, surSeancesApp: surSeancesApp, seanceOuverte: seanceOuverte, autresApp: autresApp, dessinApp: dessinApp, jourLocal: jourLocal, blocs: blocs
   };
   try { Object.defineProperty(window.MDO, 'app', { get: appVoit, enumerable: true }); } catch (e) { window.MDO.app = appVoit(); }
 })();

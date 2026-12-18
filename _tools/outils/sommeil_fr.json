@@ -130,7 +130,7 @@
         "options": ["Presque jamais", "Parfois", "Souvent", "Presque chaque nuit"],
         "court": "Réveils la nuit",
         "fort": "Tes nuits filent d’une traite, ou presque.",
-        "piste": "Si tu te réveilles la nuit, garde la lumière éteinte et respire lentement, sans chercher à te rendormir. Pour apprendre ce souffle lent, [inspire et expire](/fr/outils/inspirer-expirer.html) le jour avec une bulle de chewing-gum.",
+        "piste": "Si tu te réveilles la nuit, garde la lumière éteinte et respire lentement, sans chercher à te rendormir. Pour apprendre ce souffle lent, entraîne-toi le jour avec les [exercices de respiration](/fr/exercice-de-respiration-coherence-cardiaque.html#478).",
         "soir": "Ce soir, prépare ta réponse aux réveils : lumière éteinte, souffle lent et rien à réussir.",
         "savais": "Avant l’éclairage électrique, des textes européens parlent souvent d’un premier et d’un second sommeil. Entre les deux, on veillait parfois une heure ou plus."
       },
@@ -368,7 +368,7 @@
     "note_forte": "Tes réponses parlent de nuits difficiles. Si cela dure depuis plusieurs semaines, parles-en à un médecin ou à un professionnel de santé. Ce quiz donne un repère, pas un avis médical.",
     "outils_t": "D’autres outils pour tes soirées",
     "outils": {
-      "sphere": ["Inspirer, expirer", "Un souffle lent pour glisser vers le sommeil"],
+      "respiration": ["Respiration 4-7-8", "Un souffle lent pour glisser vers le sommeil"],
       "jacobson": ["Relaxation Jacobson", "Relâche tes muscles un à un"],
       "sons": ["Sons relaxants", "Pluie, vagues ou bruit blanc"],
       "calcsommeil": ["Calculateur de sommeil", "Ton heure de coucher selon tes cycles"],

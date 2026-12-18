@@ -24,14 +24,14 @@
   "legende": "Cada mañana es una nueva ocasión de repetir tu gesto.",
   "fil": "Reto 21 días",
   "court": "Reto 21 días",
-  "carte": "Tres semanas para empezar un hábito, paso a paso.",
+  "carte": "Tres semanas para empezar un hábito, con un árbol que crece.",
   "lead": "¿Quieres crear un hábito sin perderte por el camino? Este reto te da **21 días para crear un hábito**, con un gesto al día y un balance cada semana. Cada tarjeta explica por qué funciona el gesto.",
   "outil": {
     "aria": "Reto 21 días",
     "defi_aria": "Tu reto 21 días",
     "titre_compo": "Empieza tu reto 21 días",
     "aide_compo": "Bastan dos elecciones: un tema y tu tiempo diario. Las mismas elecciones dan siempre el mismo reto.",
-    "chemin_t": "Tu camino en tres etapas",
+    "chemin_t": "Tu árbol en tres etapas",
     "chemin": ["Semana 1: un gesto al día para descubrir lo que te sienta bien.", "Semana 2: profundizas y encuentras tu momento fijo.", "Semana 3: afianzas el hábito para lo que viene."],
     "creer": "Empezar mi reto 21 días",
     "titre_defi": "Reto 21 días · {theme}",
@@ -46,7 +46,8 @@
       ["Tu versión mínima", "Decide tu versión mínima para los días con prisa: tres respiraciones o una línea escrita. Pruébala hoy.", "Para BJ Fogg, investigador de Stanford, un gesto muy fácil se repite incluso los días sin ganas. El hilo no se rompe.", "No perder el hilo"],
       ["Engancha tu gesto", "Engancha tu práctica a algo que ya haces cada día. Por ejemplo: «Después del café, respiro tres minutos».", "BJ Fogg llama «ancla» a ese gesto que ya existe. Te recuerda la práctica sin esfuerzo de memoria.", "Enganchar un gesto"],
       ["Prevé el obstáculo", "Piensa en lo que podría impedirte practicar. Escribe tu plan: «Si llego tarde, hago tres respiraciones en la cama».", "El psicólogo Peter Gollwitzer lo llama «intención de implementación». Un plan del tipo «si pasa esto, hago aquello» ayuda a actuar.", "Anticipar el obstáculo"]
-    ]
+    ],
+    "etapes": ["El brote joven", "Las ramas", "El árbol majestuoso"]
   },
   "sections": [
     {
@@ -115,9 +116,9 @@
         "Cada semana tiene su papel para crear nuevos hábitos. Los gestos cambian, pero tu momento de práctica sigue igual."
       ],
       "cards": [
-        ["Semana 1 · Descubrir", "Gestos cortos para probar. El día 7, eliges tu momento fijo: misma hora, mismo lugar."],
-        ["Semana 2 · Profundizar", "Tu tiempo completo y prácticas más ricas. El día 14, preparas una versión mínima para los días con prisa."],
-        ["Semana 3 · Afianzar", "Enganchas tu gesto a una rutina que ya existe y prevés los obstáculos. El día 21, haces balance."]
+        ["Semana 1 · El brote joven", "Gestos cortos para probar. El día 7, eliges tu momento fijo: misma hora, mismo lugar."],
+        ["Semana 2 · Las ramas", "Tu tiempo completo y prácticas más ricas. El día 14, preparas una versión mínima para los días con prisa."],
+        ["Semana 3 · El árbol majestuoso", "Enganchas tu gesto a una rutina que ya existe y prevés los obstáculos. El día 21, haces balance."]
       ],
       "p2": [
         "Estas tarjetas de hábito se basan en estudios conocidos. En Stanford, BJ Fogg recomienda gestos diminutos enganchados a una rutina. Peter Gollwitzer mostró el valor de los planes «si pasa esto, hago aquello»."
@@ -173,7 +174,7 @@
     ["¿Quién inventó la regla de los 21 días?", "La idea viene del libro Psycho-Cybernetics de Maxwell Maltz, publicado en 1960. Maltz hablaba de al menos 21 días para adaptarse a un cambio."],
     ["¿Se puede cambiar de vida en 21 días?", "No de golpe. En 21 días, en cambio, puedes empezar un hábito y notar sus primeros efectos. Los grandes cambios suelen empezar así."],
     ["¿Qué pasa si me salto un día?", "Nada grave. Un olvido por semana no rompe tu racha: es tu día de gracia. Tu cuadrícula guarda todos los días hechos. En el estudio de Lally, un olvido aislado casi no cambió nada."],
-    ["¿Y si quiero seguir más tiempo?", "El reto 30 días te deja elegir tu duración, hasta un mes, y un tema nuevo. También puedes mantener tu versión mínima a tu ritmo."],
+    ["¿Y si quiero seguir más tiempo?", "El reto 30 días te lleva hasta un mes entero, con el mismo tema o con uno nuevo. También puedes mantener tu versión mínima a tu ritmo."],
     ["¿Este reto es gratis?", "Sí, del todo. Sin registro ni anuncios, y nada que instalar. Tu cuadrícula y tus notas se quedan en este navegador."]
   ]
 }

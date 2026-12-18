@@ -111,19 +111,19 @@ LIENS = [
 ]
 # La séance qui suit le premier pas du soir : une phrase accordée au geste proposé (rang 5), sinon « une fois au lit »
 SOIR_M = ['ecrans', 'endormir', 'reveils', 'duree', 'rituel', 'tension', 'pensees', 'horloge', 'lumiere_soir', 'bruit']
-# Outils du site : un par axe (s'endormir : Jacobson si le corps est tendu, sinon la bulle d'« Inspirer, expirer ») ; les 3 axes les plus bas
-OUTILS = [('jacobson', 'endormissement', 'v:tension<=1'), ('sphere', 'endormissement', '!v:tension<=1'),
+# Outils du site : un par axe (s'endormir : Jacobson si le corps est tendu, sinon la respiration 4-7-8) ; les 3 axes les plus bas
+OUTILS = [('jacobson', 'endormissement', 'v:tension<=1'), ('respiration', 'endormissement', '!v:tension<=1'),
           ('sons', 'continuite', ''), ('calcsommeil', 'rythme', ''), ('bodyscan', 'jour', '')]
 PLAN = {'bodyscan': {'fr': '/fr/outils/body-scan-guide.html', 'en': '/en/tools/guided-body-scan.html', 'es': '/es/herramientas/body-scan-guiado.html'},
         'sons': {'fr': '/fr/outils/bruit-blanc-sons-relaxants.html', 'en': '/en/tools/white-noise-nature-sounds.html',
                  'es': '/es/herramientas/ruido-blanco-sonidos-relajantes.html'},
         'calcsommeil': {'fr': '/fr/outils/calculateur-de-sommeil.html', 'en': '/en/tools/sleep-calculator.html',
                         'es': '/es/herramientas/calculadora-de-sueno.html'},
-        'sphere': {'fr': '/fr/outils/inspirer-expirer.html', 'en': '/en/tools/breathing-bubble.html', 'es': '/es/herramientas/inhala-exhala.html'},
         'jacobson': {'fr': '/fr/outils/relaxation-musculaire-progressive.html', 'en': '/en/tools/progressive-muscle-relaxation.html',
                      'es': '/es/herramientas/relajacion-muscular-progresiva.html'}}
-ACC = {'bodyscan': '160,140,255', 'sons': '110,200,230', 'calcsommeil': '142,167,255', 'sphere': '120,190,235', 'jacobson': '232,168,130'}
+ACC = {'bodyscan': '160,140,255', 'sons': '110,200,230', 'calcsommeil': '142,167,255', 'respiration': '120,190,235', 'jacobson': '232,168,130'}
 # 12-12 (tour 3) : « Ta routine de ce soir », dans l'ordre de la soirée (outil, ancre : #sombre allume l'écran sombre du lecteur)
+ANCRES = {'respiration': '#478'}   # l'exercice du soir, ouvert d'office
 ROUTINE = [('calcsommeil', ''), ('jacobson', '#sombre'), ('bodyscan', '')]
 CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="sm-cloche-or" cx="34%" cy="30%" r="78%">'
           '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#e3b96a"/><stop offset="1" stop-color="#7d551c"/></radialGradient></defs>'
@@ -466,7 +466,7 @@ def outils_html(c):
         h = c.chemin(k) or PLAN.get(k, {}).get(c.lang)
         if not h: continue
         nom, ligne = o['outils'][k]
-        out += (f'<li data-axe="{a}"{si(c, f"rang:{a}<=3" + (f" & {cond}" if cond else ""))}><a href="{h}" style="--acc-rgb:{ACC[k]}">'
+        out += (f'<li data-axe="{a}"{si(c, f"rang:{a}<=3" + (f" & {cond}" if cond else ""))}><a href="{h}{ANCRES.get(k, "")}" style="--acc-rgb:{ACC[k]}">'
                 f'<span class="sm-oi">{c.icone(k, taille=38, lang=c.lang)}</span><span><b>{c.E(nom)}</b><em>{c.E(ligne)}</em></span></a></li>')
     return f'<div data-si-bloc><p class="ot-r-t">{c.E(o["outils_t"])}</p><ul class="sm-outils" data-outils>{out}</ul></div>' if out else ''
 

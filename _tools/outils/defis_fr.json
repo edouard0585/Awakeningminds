@@ -18,15 +18,12 @@
   "legende": "Un petit pas chaque jour finit par dessiner un chemin.",
   "fil": "Défi 30 jours",
   "court": "Défi 30 jours",
-  "carte": "Choisis ton défi et avance d’un petit pas par jour.",
-  "lead": "Calme, sommeil ou confiance ? Choisis un thème, une durée et ton temps par jour. Ce défi 30 jours te donne des **idées de défis** concrètes, une par jour, avec une grille à cocher.",
+  "carte": "Un mois de petits pas, avec un jardin qui fleurit.",
+  "lead": "Calme, sommeil ou confiance ? Choisis un thème et ton temps par jour. Ce défi 30 jours te donne des **idées de défis** concrètes, une par jour. Et à chaque jour fait, ton jardin grandit.",
   "outil": {
     "aria": "Défi 30 jours",
-    "titre_compo": "Compose ton défi",
-    "aide_compo": "Trois choix et ton défi est prêt. Les mêmes choix donnent toujours le même défi.",
-    "q_duree": "Combien de jours ?",
-    "jours": "jours",
-    "durees": {"7": "une semaine", "14": "deux semaines", "21": "trois semaines", "30": "un mois"},
+    "titre_compo": "Compose ton défi 30 jours",
+    "aide_compo": "Deux choix suffisent : un thème et ton temps par jour. Les mêmes choix donnent toujours le même défi.",
     "q_theme": "Quel thème ?",
     "q_min": "Combien de temps par jour ?",
     "min": "min",
@@ -44,8 +41,8 @@
     "leg_outil": "outil du site",
     "partager": "Partager mon défi",
     "carte_b": "Télécharger ma carte",
-    "changer": "Changer de défi",
-    "changer_ok": "Oui, tout recommencer",
+    "changer": "Changer de thème",
+    "changer_ok": "Oui, changer de thème",
     "rappel_t": "Un rappel par jour dans ton agenda",
     "rappel_aide": "Choisis l’heure, puis ouvre le fichier téléchargé. Ton agenda ajoute un rappel pour chaque jour qui reste.",
     "heure_l": "Heure",
@@ -63,7 +60,6 @@
     "k_app": "séance de l’app",
     "app_t": "Une séance guidée dans l’app",
     "app_c": "Écoute cette méditation dans l’app MeditaDream. Laisse-toi guider, sans chercher à bien faire.",
-    "pc": "Faits : {f} sur {n}",
     "serie_0": "pas encore de série",
     "serie_1": "jour de suite",
     "serie_n": "jours de suite",
@@ -94,7 +90,7 @@
     "leg_bilan": "jour de bilan",
     "etape_k": "Étape {n} · {nom}",
     "semaine": "Semaine {n}",
-    "etapes": ["Découvrir", "Approfondir", "Ancrer"],
+    "etapes": ["Les premières pousses", "Le jardin grandit", "Le jardin en fleurs"],
     "questions": ["Quel geste de cette semaine t’a le plus parlé, et pourquoi ?", "À quel moment de la journée ta pratique se passe-t-elle le mieux ?", "Quel petit obstacle as-tu appris à contourner ?", "Qu’est-ce qui t’aiderait à continuer après ce défi ?"],
     "pq_t": "Pourquoi ça marche",
     "aq_t": "Ce que tu entraînes",
@@ -138,8 +134,6 @@
     "ics_pq": "Pourquoi ça marche : {t}",
     "suite_defi21_t": "Le défi 21 jours",
     "suite_defi21_d": "Trois semaines pour ancrer une habitude, avec un bilan chaque semaine.",
-    "suite_programme_t": "Le programme de 7 jours",
-    "suite_programme_d": "Une séance guidée par jour pour bien démarrer la méditation.",
     "suite_app_t": "Continuer dans l’app",
     "suite_app_d": "{meds} méditations guidées, ton dragon et ton Passeport Zen. Gratuite, sans publicité ni compte.",
     "banque": {
@@ -260,7 +254,6 @@
       ],
       "outils": {
         "respiration": ["Respirer avec elle", "Ouvre l’exercice de respiration du site. Inspire et expire avec la femme du dessin, sans forcer.", "Un repère visuel règle le souffle sans compter. Vers six respirations par minute, le rythme du cœur devient plus régulier.", "Régler ton souffle"],
-        "sphere": ["La bulle qui respire", "Ouvre « Inspirer, expirer ». Inspire quand la bulle gonfle, expire quand elle dégonfle.", "Un guide visuel libère l’esprit du comptage. Tu suis le mouvement, et le souffle trouve son rythme.", "Suivre un rythme"],
         "minuteur": ["Le silence jusqu’au gong", "Le minuteur est réglé sur ton temps du jour. Ferme les yeux et reste avec ton souffle jusqu’au gong.", "Un minuteur enlève le souci de l’heure. L’attention peut rester sur le souffle jusqu’au bout.", "Tenir ta durée"],
         "sons": ["Un fond sonore apaisant", "Ouvre les sons relaxants et choisis-en un ou deux. Écoute-les les yeux fermés.", "Plusieurs études trouvent les sons de la nature reposants. Ils couvrent aussi les bruits gênants.", "Créer ton ambiance"],
         "bodyscan": ["Le body scan guidé", "Lance le body scan guidé du site. Laisse la voix t’emmener dans chaque partie du corps.", "Le body scan vient du programme MBSR de Jon Kabat-Zinn. Une voix qui guide aide à ne sauter aucune zone.", "Écouter ton corps"],
@@ -275,7 +268,11 @@
     "suite_defis30_t": "Le défi 30 jours",
     "suite_defis30_d": "Même thème, même temps par jour, sur 30 jours.",
     "suite_nouveau_t": "Un nouveau thème",
-    "suite_nouveau_d": "Encore 30 jours, avec un autre thème."
+    "suite_nouveau_d": "Encore 30 jours, avec un autre thème.",
+    "chemin_t": "Ton jardin en trois étapes",
+    "chemin": ["Jours 1 à 9 : des gestes simples, un peu plus courts que ton temps choisi.", "Jours 10 à 21 : ton temps complet, avec des pratiques plus riches.", "Jours 22 à 30 : des gestes à glisser dans ta journée, pour qu’ils durent."],
+    "recommencer": "Recommencer ce défi",
+    "recommencer_ok": "Oui, revenir au jour 1"
   },
   "sections": [
     {
@@ -284,8 +281,8 @@
       "toc": "Définition",
       "def": "Un **défi 30 jours** consiste à faire un petit geste chaque jour pendant un mois. Ici, chaque jour a sa carte : une pratique courte et concrète.",
       "p": [
-        "Trente jours laissent le temps d’essayer, de rater un jour et de reprendre. Pour commencer en douceur, tu peux aussi choisir 7, 14 ou 21 jours.",
-        "Le défi se construit à partir de tes trois choix. Les mêmes choix donnent toujours le même défi, pour le refaire ou le partager."
+        "Trente jours laissent le temps d’essayer, de rater un jour et de reprendre. Pour commencer en douceur, il existe aussi un [défi 7 jours](/fr/outils/defi-7-jours.html), un [défi 14 jours](/fr/outils/defi-14-jours.html) et un [défi 21 jours](/fr/outils/defi-21-jours.html).",
+        "Le défi se construit à partir de tes deux choix. Les mêmes choix donnent toujours le même défi, pour le refaire ou le partager."
       ]
     },
     {
@@ -294,10 +291,10 @@
       "toc": "Mode d’emploi",
       "howto": true,
       "steps": [
-        ["Choisis la durée", "7, 14, 21 ou 30 jours. Une semaine pour essayer, un mois pour ancrer."],
         ["Choisis un thème", "Six thèmes au choix, du calme à l’énergie. Chacun a sa propre banque de mini-défis."],
         ["Règle ton temps par jour", "De 3 à 30 minutes par jour, selon le thème. Les premiers jours sont un peu plus courts, pour démarrer en douceur."],
-        ["Coche chaque jour", "Ta série grandit au fil des jours. Un oubli par semaine ne la casse pas. Ta grille reste dans ce navigateur, sans compte."], ["Fais le point chaque semaine", "Chaque carte dit pourquoi le geste marche et ce qu’il entraîne. Un bilan chaque semaine rassemble tes compétences et tes notes."]
+        ["Coche chaque jour", "Ta série grandit au fil des jours. Un oubli par semaine ne la casse pas. Ta grille reste dans ce navigateur, sans compte."],
+        ["Regarde ton jardin grandir", "Tout en haut, ton jardin part de la terre nue. Il pousse un peu plus à chaque jour fait, jusqu’au jour 30."], ["Fais le point chaque semaine", "Chaque carte dit pourquoi le geste marche et ce qu’il entraîne. Un bilan chaque semaine rassemble tes compétences et tes notes."]
       ],
       "p2": [
         "Tu peux aussi ajouter un rappel par jour à ton agenda. Le fichier se crée ici, sur ton appareil, et tu l’ouvres d’un geste."
@@ -324,12 +321,12 @@
       "h2": "Une progression douce en trois temps",
       "toc": "Progression",
       "p": [
-        "Le défi avance en trois phases. Le début fait découvrir, le milieu approfondit et la fin ancre le geste dans ta vie.", "Chaque carte explique en une phrase pourquoi le geste marche. Elle nomme aussi la compétence que tu entraînes, pour sentir ce que tu apprends."
+        "Le défi avance en trois étapes, comme ton jardin. Le début fait découvrir, le milieu approfondit et la fin ancre le geste dans ta vie.", "Chaque carte explique en une phrase pourquoi le geste marche. Elle nomme aussi la compétence que tu entraînes, pour sentir ce que tu apprends."
       ],
       "ul": [
-        "**Découvrir** : des gestes simples, un peu plus courts que le temps choisi.",
-        "**Approfondir** : ton temps complet, avec des pratiques plus riches.",
-        "**Ancrer** : des gestes à glisser dans ta journée, pour qu’ils durent."
+        "**Les premières pousses** (jours 1 à 9) : des gestes simples, un peu plus courts que le temps choisi.",
+        "**Le jardin grandit** (jours 10 à 21) : ton temps complet, avec des pratiques plus riches.",
+        "**Le jardin en fleurs** (jours 22 à 30) : des gestes à glisser dans ta journée, pour qu’ils durent."
       ],
       "p2": [
         "Certains jours t’envoient vers un outil du site, comme le [minuteur en ligne](/fr/outils/minuteur-en-ligne.html) ou l’[exercice de respiration](/fr/exercice-de-respiration-coherence-cardiaque.html). D’autres te proposent une séance guidée de l’app."

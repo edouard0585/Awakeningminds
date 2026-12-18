@@ -17,7 +17,7 @@ premiers champs et reçoit sept chiffres de plus (calme-10-0-soir-1900-2013120) 
 à l'identique. Icônes : assets/outils/icones/q-*.webp (travail/humeur/icones/faire_icones.py).
 
 Tour 3 (12-12) : « Et après le jour 7 ? » sous les sept jours : une deuxième semaine (le même but, un temps de plus, ou des
-séances un peu plus avancées au temps le plus long) et le défi de 14 jours du thème voisin (DEFI_TH, defi_min : #calme-14-10).
+séances un peu plus avancées au temps le plus long) et le défi de 21 jours du thème voisin (DEFI_TH, defi_min : #calme-21-10).
 « Continuer sur un autre appareil » : un lien qui emporte le plan, sa date de départ et les jours faits
 (#pg-<plan>-r<aaaammjj>f<sept 0 ou 1>), partagé par le téléphone ou copié sur ordinateur, sans mesure d'audience."""
 import importlib.util, math, os, sys

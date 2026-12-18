@@ -139,7 +139,7 @@ main.wrap:has(.ol-page){padding-top:24px}
 .resp label,.resp button{-webkit-tap-highlight-color:transparent;cursor:pointer}
 .resp button{font-family:inherit}
 .resp input:focus-visible+label,.resp button:focus-visible,.resp a:focus-visible,.resp-fin:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
-.resp-tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.resp-tech{display:grid;grid-template-columns:repeat(3,minmax(min-content,1fr));gap:8px}
 .resp-tech label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 4px;text-align:center;
  border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.03);color:var(--muted);font-size:14px;line-height:1.2}
 .resp-tech label b{font-weight:500}
@@ -152,7 +152,7 @@ main.wrap:has(.ol-page){padding-top:24px}
  border:1px solid rgba(255,255,255,.16);border-radius:99px;color:var(--muted);font-size:14.5px;font-variant-numeric:tabular-nums}
 .resp-rythme{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .resp-rythme span{white-space:nowrap}
-.resp-scene{position:relative;width:100%;max-width:330px;margin:8px auto 12px}
+.resp-scene{position:relative;width:100%;max-width:min(320px,max(210px,42vh));margin:0 auto 12px}
 .resp-fig{position:relative;aspect-ratio:1231/1348}
 .resp-lueur{position:absolute;left:4%;right:4%;top:1%;aspect-ratio:1;border-radius:50%;opacity:.3;pointer-events:none;
  background:radial-gradient(circle,rgba(243,217,164,.36),rgba(212,175,106,.16) 42%,rgba(122,96,180,.1) 60%,rgba(122,96,180,0) 71%)}
@@ -167,6 +167,9 @@ main.wrap:has(.ol-page){padding-top:24px}
 .resp-compte:empty{display:none}
 .resp[data-etat=repos] .resp-mot{font-size:24px;text-wrap:balance}
 .resp[data-etat=fin] .resp-mot{font-size:34px;color:var(--gold)}
+.resp-nom{margin-top:3px;font-size:12px;font-weight:600;line-height:1.35;letter-spacing:.13em;text-transform:uppercase;text-align:center;text-wrap:balance;color:var(--gold)}
+.resp[data-etat=fin] .resp-nom{display:none}
+.resp-l{margin:22px 0 10px;font-size:12px;font-weight:600;line-height:1.35;letter-spacing:.13em;text-transform:uppercase;text-align:center;text-wrap:balance;color:var(--gold)}
 .resp-sous{display:none;min-height:21px;margin-top:2px;font-size:15px;line-height:1.4;text-align:center;color:var(--muted)}
 .resp[data-sous] .resp-sous{display:block}
 .resp-nez{display:none;position:absolute;left:-2%;top:0;width:24%;height:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -221,7 +224,7 @@ html:not(.js) .resp-sansjs{display:block}
  text-decoration:none;font-family:'Avenir Next','Segoe UI',system-ui,sans-serif;font-size:14.5px;font-weight:600;line-height:1.5;color:var(--gold)}
 .ol-essayer:hover{background:rgba(212,175,106,.12)}
 @media(max-width:389px){.resp-duree label{font-size:13.5px}}
-@media(max-width:349px){.resp{padding:12px 10px}.resp-duree{gap:4px}.resp-duree label{font-size:12.5px;padding:0 2px}.resp-tech{gap:6px}.resp-tech label{font-size:12.5px;padding:7px 2px}.resp-geste{font-size:13.5px;min-height:59px}.resp-son-i{display:none}.resp-sons label{padding:0 5px}}
+@media(max-width:349px){.resp{padding:12px 10px}.resp-duree{gap:4px}.resp-duree label{font-size:12.5px;padding:0 2px}.resp-tech{gap:4px}.resp-tech label{font-size:12px;padding:7px 0}.resp-tech label small{letter-spacing:0}.resp-geste{font-size:13.5px;min-height:59px}.resp-son-i{display:none}.resp-sons label{padding:0 5px}}
 @media(min-width:641px){.ol-page .ap-shot{width:min(32%,190px)}}
 @media(min-width:760px){
  .ol-page .lead{font-size:18.5px}
@@ -229,6 +232,7 @@ html:not(.js) .resp-sansjs{display:block}
  .resp-ui{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:34px;align-items:center;
   grid-template-areas:"scene a" "scene b" "scene fin" "scene cmd" "scene son"}
  .resp-a{grid-area:a;align-self:end}
+ .resp-l{margin-top:0;text-align:left}
  .resp-b{grid-area:b;margin-top:22px}
  .resp-fin{grid-area:fin;margin:16px 0 0 -10px;text-align:left}
  .resp-cmd{grid-area:cmd;justify-content:flex-start;max-width:none;margin:18px 0 0}
@@ -442,8 +446,9 @@ def version(rel=None):
 
 def outil_html(o, bas=''):
     """Le guide de respiration, déjà dessiné dans son état de départ (première technique, durée par défaut) : rien ne bouge
-    quand le script arrive. Ordre du balisage = ordre sur téléphone : techniques, durées, boutons (visibles sans faire
-    défiler), femme qui respire, temps restant, son, message de fin ; sur grand écran la grille CSS met la femme à gauche.
+    quand le script arrive. Ordre du balisage = ordre sur téléphone : la femme qui respire tout en haut, pour les neuf respirations
+    (18-12, Edouard), message de fin, temps restant, boutons, puis les choix (techniques, durées, vitesse), le son et l'ambiance ;
+    sur grand écran la grille CSS met la femme à gauche.
     Sans JavaScript : un texte qui donne les rythmes. Ni <p> ni <li> ici : les liens internes automatiques
     (liens_auto.py) ne passent pas dans l'outil."""
     D = donnees(o); k0 = D['ordre'][0]; t0 = D['techniques'][k0]
@@ -461,7 +466,21 @@ def outil_html(o, bas=''):
               + ''.join(f'<div><b>{E(D["techniques"][k]["nom"])}</b> {E(rythme(o, k))}</div>' for k in D['ordre']) + '</div>')
     return (
         f'<section class="resp" id="outil" aria-label="{E(o["aria"])}" data-etat="repos"><div class="resp-ui">'
-        f'<div class="resp-a"><div class="resp-tech" role="radiogroup" aria-label="{E(o["technique"])}">{onglets}</div>'
+        '<div class="resp-scene" aria-hidden="true"><div class="resp-fig"><span class="resp-lueur"></span>'
+        f'<img class="resp-femme" src="/{FEMME_IMG[0]}?v={version(FEMME_IMG[0])}" width="{FEMME_IMG[1]}" height="{FEMME_IMG[2]}" alt="{E(o["femme_alt"])}" decoding="async" fetchpriority="high">'
+        f'<canvas class="resp-cv"></canvas>{NEZ}</div>'
+        f'<div class="resp-centre"><span class="resp-mot">{E(o["pret"])}</span><span class="resp-compte"></span></div><div class="resp-nom">{E(t0["nom"])}</div><div class="resp-sous"></div></div>'
+        f'<div class="resp-fin" tabindex="-1" hidden><strong>{E(o["fin_t"])}</strong><span>{E(o["fin_p"])}</span>'
+        '<div class="resp-suite" hidden></div>'   # 12-12 : « 3 jours d'affilée », dès 2 jours
+        f'<a class="resp-app" href="/app/" title="{E(o["fin_b"])}"><span aria-hidden="true">✦</span>{E(o["fin_b"])}</a>'   # 29-11 : lien lisible même quand le bloc de fin est masqué
+        f'<button type="button" class="resp-rap">{CLOCHE}{E(o["rappel"])}</button><div class="resp-rap-p" aria-live="polite"></div></div>'   # 12-12
+        '<div class="resp-b"><div class="resp-phase" aria-hidden="true"><i></i></div>'
+        f'<div class="resp-etat"><span>{E(o["restant"])} <b class="resp-restant">{horloge(int(-(-total // 1)))}</b></span>'
+        f'<span class="resp-cycle">{E(o["cycle"].replace("{i}", "1").replace("{n}", str(c0["c"])))}</span></div>'
+        '<div class="resp-total" aria-hidden="true"><i></i></div></div>'
+        f'<div class="resp-cmd"><button type="button" class="resp-go">{E(o["demarrer"])}</button>'
+        f'<button type="button" class="resp-re" hidden>{E(o["recommencer"])}</button></div>'
+        f'<div class="resp-a"><div class="resp-l" aria-hidden="true">{E(o["technique"])}</div><div class="resp-tech" role="radiogroup" aria-label="{E(o["technique"])}">{onglets}</div>'
         f'<div class="resp-geste">{E(t0["geste"])}</div>'          # 18-12 : ce qu'il faut faire, pour la respiration choisie
         f'<div class="resp-duree" role="radiogroup" aria-label="{E(o["duree"])}">{durees}</div>'
         f'<div class="resp-vit" role="radiogroup" aria-label="{E(o["vitesse"])}">{ICONE_VITESSE}<span class="resp-sons">'
@@ -469,16 +488,6 @@ def outil_html(o, bas=''):
                   + f'><label for="resp-v-{v}">{E(o["vitesses"][v])}</label>' for v, _ in VITESSES)
         + '</span></div>'
         '<div class="resp-rythme">' + ''.join(f'<span>{E(o["phases"][n])}\u00a0{nombre(o, s)}\u00a0s</span>' for n, s in phases_vitesse(k0, VITESSE)) + '</div></div>'
-        f'<div class="resp-cmd"><button type="button" class="resp-go">{E(o["demarrer"])}</button>'
-        f'<button type="button" class="resp-re" hidden>{E(o["recommencer"])}</button></div>'
-        '<div class="resp-scene" aria-hidden="true"><div class="resp-fig"><span class="resp-lueur"></span>'
-        f'<img class="resp-femme" src="/{FEMME_IMG[0]}?v={version(FEMME_IMG[0])}" width="{FEMME_IMG[1]}" height="{FEMME_IMG[2]}" alt="{E(o["femme_alt"])}" decoding="async" fetchpriority="high">'
-        f'<canvas class="resp-cv"></canvas>{NEZ}</div>'
-        f'<div class="resp-centre"><span class="resp-mot">{E(o["pret"])}</span><span class="resp-compte"></span></div><div class="resp-sous"></div></div>'
-        '<div class="resp-b"><div class="resp-phase" aria-hidden="true"><i></i></div>'
-        f'<div class="resp-etat"><span>{E(o["restant"])} <b class="resp-restant">{horloge(int(-(-total // 1)))}</b></span>'
-        f'<span class="resp-cycle">{E(o["cycle"].replace("{i}", "1").replace("{n}", str(c0["c"])))}</span></div>'
-        '<div class="resp-total" aria-hidden="true"><i></i></div></div>'
         f'<div class="resp-son" role="radiogroup" aria-label="{E(o["son"])}">'
         '<svg class="resp-son-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/>'
         '<path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.6 7.6 0 0 1 0 10.8" fill="none"/></svg><span class="resp-sons">'
@@ -490,10 +499,6 @@ def outil_html(o, bas=''):
         + ''.join(f'<input type="radio" name="resp-amb" id="resp-a-{k}" value="{k}"' + (' checked' if k == AMBIANCES[0] else '')
                   + f'><label for="resp-a-{k}">{E(o["ambiances"][k])}</label>' for k in AMBIANCES)
         + f'</span></div><label class="resp-yx"><input type="checkbox" class="resp-yeux"><span><b>{E(o["yeux"])}</b> {E(o["yeux_l"])}</span></label></div>'
-        f'<div class="resp-fin" tabindex="-1" hidden><strong>{E(o["fin_t"])}</strong><span>{E(o["fin_p"])}</span>'
-        '<div class="resp-suite" hidden></div>'   # 12-12 : « 3 jours d'affilée », dès 2 jours
-        f'<a class="resp-app" href="/app/" title="{E(o["fin_b"])}"><span aria-hidden="true">✦</span>{E(o["fin_b"])}</a>'   # 29-11 : lien lisible même quand le bloc de fin est masqué
-        f'<button type="button" class="resp-rap">{CLOCHE}{E(o["rappel"])}</button><div class="resp-rap-p" aria-live="polite"></div></div>'   # 12-12
         '<span class="resp-sr resp-dire" role="status" aria-live="polite" aria-atomic="true"></span></div>'
         + bas + sansjs                                        # bas : méditations du thème et séances faites, dans l'app (18-12)
         + '<script type="application/json" id="resp-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
@@ -623,7 +628,7 @@ def respiration(ap, bb, lang, cat, P, alts):
                                                          for q, r in faq_ld]})
     ld = ap.ld_tag({'@context': 'https://schema.org', '@graph': graph})
     page = polices(ap.page(bb, lang, brut['seo'], brut['desc'], path, alts, src, ld, body, alt_img or brut['h1']))
-    return page.replace('</style>', CSS + SEA_CSS + GRILLE_CSS() + '</style>', 1)
+    return page.replace('</style>', CSS + SEA_CSS + DESSIN_CSS + GRILLE_CSS() + '</style>', 1)
 
 
 def grille_autres(lang, cle):
@@ -726,9 +731,9 @@ ICONES = {
     'quizchakras': '<ellipse cx="16" cy="16" rx="9.5" ry="13" opacity=".45"/><circle cx="16" cy="5.6" r="1.4"/><circle cx="16" cy="9.1" r="1.4"/><circle cx="16" cy="12.6" r="1.4"/><circle cx="16" cy="16.1" r="1.4"/><circle cx="16" cy="19.6" r="1.4"/><circle cx="16" cy="23.1" r="1.4"/><circle cx="16" cy="26.6" r="1.4"/>',
     'symboles': '<circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="2.6"/><path d="M16 5.5v7.9M16 18.6v7.9M5.5 16h7.9M18.6 16h7.9M8.6 8.6l5.6 5.6M17.8 17.8l5.6 5.6M23.4 8.6l-5.6 5.6M14.2 17.8l-5.6 5.6"/>',
     'programme': '<rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 12.5h22M11 4.5v5M21 4.5v5M11.8 19.6l3 3 5.6-6.1"/>',
-    'defi7': '<path d="M3.5 24a12.5 12.5 0 0 1 25 0"/><path d="M7.5 24a8.5 8.5 0 0 1 17 0" opacity=".75"/><path d="M11.5 24a4.5 4.5 0 0 1 9 0" opacity=".5"/><path d="M3 27.5h26"/>',
-    'defi14': '<path d="M16 4.5l12.5 22H3.5z"/><path d="M10 26.5c3.2-1.5 6-2.6 7.8-4.4-2.7-.6-4.6-1.3-3.4-3.3 1-1.6 2.6-2.1 2.8-4" stroke-dasharray="1.3 2.1"/><circle cx="16" cy="10.6" r="1.2" fill="currentColor" stroke="none"/>',
-    'defis': '<path d="M3.5 26.5l8.5-12.5 5 7 3-4 8.5 9.5z"/><path d="M12 14V4.5l6 2.6-6 2.6"/>',
+    'defi7': '<path d="M16 6.500c2.800 3.100 3.900 6.400 3.900 9.400s-1.500 5.500-3.900 7.500c-2.400-2-3.900-4.500-3.900-7.500s1.100-6.300 3.900-9.400z"/><path d="M12.300 12.700c-2.200-1.300-4.300-1.700-6.300-1.600.2 6 3.600 10.700 10 12.300 6.400-1.600 9.800-6.300 10-12.300-2-.1-4.100.3-6.300 1.600"/><path d="M6.500 17c-1.400.1-2.500.4-3.600 1 2.200 4 6.700 5.900 13.100 5.600 6.400.3 10.900-1.600 13.100-5.600-1.100-.6-2.200-.9-3.600-1"/>',
+    'defi14': '<path d="M11 28.500v-25M14.500 28.500v-25M11 10.500h3.500M11 18.500h3.500M20.500 28.500V9.500M23.500 28.500V9.500M20.500 15.500h3M20.500 22.500h3"/><path d="M14.500 10.500c2.200-3 4.900-4.200 8.300-4-1.400 3.100-4.300 4.500-8.300 4zM11 18.500c-2.100-2.600-4.300-3.600-7.300-3.500 1.200 2.800 3.800 4 7.300 3.500z"/>',
+    'defis': '<path d="M16 28V15.500"/><path d="M10.500 6c2 0 3.600.9 5.500 3.200C17.900 6.900 19.500 6 21.500 6v4.600a5.500 5.500 0 0 1-11 0z"/><path d="M16 25c-4.200 0-6.800-2.200-7-6.200 4.200 0 6.800 2.200 7 6.200zM16 25c4.200 0 6.800-2.200 7-6.200-4.200 0-6.800 2.200-7 6.200z"/>',
     'defi21': '<path d="M16 27.5V14"/><path d="M16 18.5c-4.6 0-7.5-2.9-7.5-7.5 4.6 0 7.5 2.9 7.5 7.5zM16 14c0-4.1 2.6-6.7 6.7-6.7 0 4.1-2.6 6.7-6.7 6.7z"/><path d="M9 27.5h14"/>',
     'mandala': '<circle cx="16" cy="16" r="2.4"/><path d="M16 4c2.4 2.9 2.4 6.3 0 9.2-2.4-2.9-2.4-6.3 0-9.2zM16 28c-2.4-2.9-2.4-6.3 0-9.2 2.4 2.9 2.4 6.3 0 9.2zM4 16c2.9-2.4 6.3-2.4 9.2 0-2.9 2.4-6.3 2.4-9.2 0zM28 16c-2.9 2.4-6.3 2.4-9.2 0 2.9-2.4 6.3-2.4 9.2 0z"/><path d="M7.5 7.5c3.7.3 6 2.6 6.3 6.3-3.7-.3-6-2.6-6.3-6.3zM24.5 24.5c-3.7-.3-6-2.6-6.3-6.3 3.7.3 6 2.6 6.3 6.3zM24.5 7.5c-.3 3.7-2.6 6-6.3 6.3.3-3.7 2.6-6 6.3-6.3zM7.5 24.5c.3-3.7 2.6-6 6.3-6.3-.3 3.7-2.6 6-6.3 6.3z" opacity=".6"/>',
     'chrono': '<circle cx="16" cy="18" r="10"/><path d="M16 18v-5.4M13 3.5h6M16 3.5V8M24.2 9.6l1.9-1.9"/>',
@@ -755,10 +760,10 @@ ICONES_APP = {
     'quizchakras': ('lotus-dore', {'fr': 'Lotus doré épanoui', 'en': 'Golden lotus in full bloom', 'es': 'Loto dorado en flor'}),
     'symboles': ('noeud-sans-fin', {'fr': 'Nœud sans fin doré', 'en': 'Golden endless knot', 'es': 'Nudo infinito dorado'}),
     'programme': ('escalier-lanternes', {'fr': 'Escalier fleuri bordé de lanternes', 'en': 'Flowered stairway lined with lanterns', 'es': 'Escalera florida con faroles'}),
-    'defi7': ('montgolfiere-lotus', {'fr': 'Montgolfière en forme de lotus au-dessus des nuages', 'en': 'Lotus-shaped hot air balloon above the clouds', 'es': 'Globo con forma de loto sobre las nubes'}),
-    'defi14': ('temple-falaise', {'fr': 'Temple perché sur une falaise, escalier de pierre', 'en': 'Temple perched on a cliff with stone steps', 'es': 'Templo en lo alto de un acantilado con escalera de piedra'}),
-    'defis': ('flamme-sur-lotus', {'fr': 'Flamme vive sur un lotus doré', 'en': 'Bright flame on a golden lotus', 'es': 'Llama viva sobre un loto dorado'}),
-    'defi21': ('pousse-sur-rocher', {'fr': 'Jeune pousse qui sort d’un rocher', 'en': 'Young sprout growing from a rock', 'es': 'Brote joven que nace de una roca'}),
+    'defi7': ('lotus-rose', {'fr': 'Lotus rose ouvert sur ses feuilles', 'en': 'Pink lotus open on its leaves', 'es': 'Loto rosa abierto sobre sus hojas'}),   # 18-12 : l'icône de chaque défi est sa plante
+    'defi14': ('bambous', {'fr': 'Tiges de bambou et leurs feuilles', 'en': 'Bamboo stems with their leaves', 'es': 'Tallos de bambú con sus hojas'}),
+    'defis': ('jardin-pont-rouge', {'fr': 'Jardin japonais avec un pont rouge', 'en': 'Japanese garden with a red bridge', 'es': 'Jardín japonés con un puente rojo'}),
+    'defi21': ('grand-arbre', {'fr': 'Grand arbre au feuillage vert', 'en': 'Tall tree with green leaves', 'es': 'Gran árbol de hojas verdes'}),
     'mandala': ('mandala-colore', {'fr': 'Mandala coloré aux motifs tibétains', 'en': 'Colorful Tibetan-style mandala', 'es': 'Mandala colorido de estilo tibetano'}),
     'chrono': ('sablier-bois-laiton', {'fr': 'Sablier en bois et laiton', 'en': 'Wood and brass hourglass', 'es': 'Reloj de arena de madera y latón'}),
     'hub': ('coffre-aux-tresors', {'fr': 'Coffre aux trésors ouvert', 'en': 'Open treasure chest', 'es': 'Cofre del tesoro abierto'}),
@@ -963,13 +968,13 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .ot-k{font:600 11.5px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
 .ot-h{font:600 clamp(23px,2.8vw,30px)/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7e8;margin:0 0 10px;text-wrap:balance}
 .ot-p{font-size:15.5px;line-height:1.6;color:var(--muted);margin:0 0 14px}
-.ot-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border:0;border-radius:99px;cursor:pointer;
- background:linear-gradient(135deg,#E2C285,#b8934f);color:#161122!important;font:600 16px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:none;
+.ot-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:7px 26px;border:0;border-radius:99px;cursor:pointer;
+ background:linear-gradient(135deg,#E2C285,#b8934f);color:#161122!important;font:600 16px/1.15 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:none;
  box-shadow:0 12px 30px -12px rgba(212,175,106,.75);transition:filter .15s,transform .15s}
 .ot-btn:hover{filter:brightness(1.07)}.ot-btn:active{transform:translateY(1px)}
 .ot-btn[disabled]{opacity:.45;cursor:default;box-shadow:none;filter:none}
-.ot-btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid rgba(212,175,106,.55);border-radius:99px;
- background:transparent;color:var(--ink)!important;font:500 15px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.ot-btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px 20px;border:1px solid rgba(212,175,106,.55);border-radius:99px;
+ background:transparent;color:var(--ink)!important;font:500 15px/1.15 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
 .ot-btn2:hover{border-color:var(--gold);color:var(--gold)!important;background:rgba(212,175,106,.06)}
 .ot-btn:focus-visible,.ot-btn2:focus-visible,.ot-card button:focus-visible,.ot-card a:focus-visible{outline:2px solid #F3D9A4;outline-offset:3px}
 .ot-seg{display:flex;flex-wrap:wrap;gap:8px}
@@ -1354,6 +1359,11 @@ SEA = {
     'en': {'m': 'Meditations on this theme', 'h': 'Your sessions on this theme', 'min': 'min', 'fois': '{n} times', 'auj': 'Today', 'hier': 'Yesterday', 're': 'Listen again to “{t}”'},
     'es': {'m': 'Meditaciones sobre este tema', 'h': 'Tus sesiones sobre este tema', 'min': 'min', 'fois': '{n} veces', 'auj': 'Hoy', 'hier': 'Ayer', 're': 'Volver a escuchar «{t}»'},
 }
+DESSIN_CSS = """
+/* 18-12 (soir) : une séance que l'app seule connaît (commun.js, dessinApp) : médaillon « lecture », ou l'image d'une séance du dragon */
+.ot-med a>span:first-child:empty,.ot-sea a>span:first-child:empty{width:50px;height:50px;border-radius:50%;box-sizing:border-box;border:1.5px solid rgba(243,217,164,.5);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.8v10.4l8.6-5.2z' fill='%23F3D9A4'/%3E%3C/svg%3E") center/26px no-repeat,radial-gradient(circle at 50% 35%,rgba(243,217,164,.26),rgba(243,217,164,.05))}
+.ot-med a>span.ot-dr:first-child:empty,.ot-sea a>span.ot-dr:first-child:empty{border:0;border-radius:10px;background:none 0 0/400% 300% no-repeat}
+"""
 SEA_CSS = """
 /* 18-12 : bas de l'outil, dans l'app (C.bloc_seances). Rien n'y est « positionné » : le plein écran des outils passe toujours devant */
 .ot-sea{margin:26px 0 6px;text-align:left;font:15px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--ink)}
@@ -1499,7 +1509,7 @@ def enveloppe(ap, bb, lang, title, desc, me, alts, src, ld, body, img_alt, css):
     import piliers
     langs = [x for x in LANGS if x in alts]
     h = bb.head(lang, title, desc, lambda x: alts[x], me, src, ld, img_alt=img_alt, og_type='website', langs=langs if langs != LANGS else None)
-    h = h.replace('</style>', ap.CSS + piliers.CSS + OT_CSS + (SEA_CSS if 'class="ot-sea"' in body else '') + css + '</style>', 1)
+    h = h.replace('</style>', ap.CSS + piliers.CSS + OT_CSS + DESSIN_CSS + (SEA_CSS if 'class="ot-sea"' in body else '') + css + '</style>', 1)
     h += ap.header(lang, me, lambda x: alts.get(x, f'/{x}/'))
     foot = bb.footer_html(lang).replace('href="../"', f'href="/{lang}/"').replace('href="./"', f'href="/{lang}/blog/"')
     return polices(h + '<main class="plm">' + body + '</main>' + foot + '</body></html>')

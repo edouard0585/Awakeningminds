@@ -4,6 +4,7 @@
    - Dans l'app : les séances ouvertes d'abord ; les mondes seulement si l'app sait les ouvrir : __mdApp.mondes, la liste de
      leurs identifiants ; un monde écouté rejoint alors « Tes séances sur ce thème » (commun.js, .ot-sea). Redessiné à chaque
      « mdo-seances » (sur Android, l'app arrive parfois après la page).
+     Une séance du sommeil que l'app seule connaît (__mdApp.autres, méditations avec le dragon) est ajoutée en deuxième.
    Rien n'est gardé ni mesuré. Sans ce script, tout est visible. */
 (function () {
   'use strict';
@@ -19,7 +20,19 @@
     if (res && !res.hidden) Array.prototype.forEach.call(res.querySelectorAll('[data-medis] li[data-id]'), function (x) { if (!x.hidden) ids[x.getAttribute('data-id')] = 1; });
     return ids;
   }
+  // 18-12 (soir) : une séance du sommeil que l'app seule connaît (MDO.autresApp, « Le sommeil du petit dragon ») rejoint la liste
+  function ajoute() {
+    var cle = (window.__mdApp || {}).cle;
+    (M.autresApp ? M.autresApp() : []).forEach(function (g) { g.l.forEach(function (x) {
+      if (!Array.isArray(x.o) || x.o.indexOf(cle) < 0 || LI.some(function (li) { return li.getAttribute('data-id') === x.id; })) return;
+      var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'), t = document.createElement('b'), e = document.createElement('em'), q = document.createElement('span');
+      li.setAttribute('data-id', x.id); a.href = x.h; t.textContent = x.t; e.textContent = Math.max(1, Math.round(+x.min) || 1) + ' min'; q.textContent = x.q || g.n;
+      s.appendChild(t); s.appendChild(e); s.appendChild(q); a.appendChild(M.dessinApp(x.id)); a.appendChild(s); li.appendChild(a);
+      LI.splice(Math.min(1, LI.length), 0, li);
+    }); });
+  }
   function dessine() {
+    ajoute();
     var app = window.__mdApp, ids = bilan(), R = [], cle;
     LI.forEach(function (li, k) {
       var id = li.getAttribute('data-id');

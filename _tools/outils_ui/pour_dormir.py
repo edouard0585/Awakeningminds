@@ -44,7 +44,7 @@ CSS = """
 .pd h3.pd-h{margin:0;padding:0;border:0;font:600 11.5px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .pd .pd-l{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin:12px 0 0}
 .pd .pd-l li,.pd .pd-m li{margin:0;padding:0;min-width:0}.pd li::before{display:none}
-.pd .pd-sr{display:inline-flex;align-items:center;gap:5px;margin-left:9px;font-style:normal;white-space:nowrap;color:#c9c4ff}
+.pd .pd-sr{display:inline-flex;align-items:center;gap:5px;max-width:100%;margin-left:9px;font-style:normal;white-space:normal;color:#c9c4ff}
 .pd .pd-sr::before{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset -3px -1px 0 0 #c9c4ff}
 .js .pd-l:not(.tout)>li:nth-child(n+6):not(.pd-lp){display:none}
 .pd-lp{display:flex}html:not(.js) .pd-lp{display:none}

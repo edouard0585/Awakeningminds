@@ -27,7 +27,8 @@ from html.parser import HTMLParser
 
 FORMAT = 1
 LANGUES = ('fr', 'en', 'es')
-# Les 21 outils, dans les trois langues : la même table que CHEMINS de src/lib/outilsSite.ts (le mode « app » le vérifie).
+# Les 14 outils de l'app, dans les trois langues : la même table que CHEMINS de src/lib/outilsSite.ts (le mode « app » le vérifie).
+# 18-12 (Edouard : « les seuls questionnaires qu'il doit rester » : sommeil, humeur) : les quiz, le programme et la bulle restent sur le site.
 CHEMINS = {
     'calcsommeil': ('fr/outils/calculateur-de-sommeil.html', 'en/tools/sleep-calculator.html', 'es/herramientas/calculadora-de-sueno.html'),
     'sommeil': ('fr/outils/test-sommeil.html', 'en/tools/sleep-quiz.html', 'es/herramientas/test-del-sueno.html'),
@@ -42,14 +43,7 @@ CHEMINS = {
     'humeur': ('fr/outils/meteo-des-emotions.html', 'en/tools/mood-check-in.html', 'es/herramientas/como-me-siento-hoy.html'),
     'jacobson': ('fr/outils/relaxation-musculaire-progressive.html', 'en/tools/progressive-muscle-relaxation.html', 'es/herramientas/relajacion-muscular-progresiva.html'),
     'minuteur': ('fr/outils/minuteur-en-ligne.html', 'en/tools/meditation-timer-online.html', 'es/herramientas/temporizador-online.html'),
-    'programme': ('fr/outils/programme-de-meditation.html', 'en/tools/meditation-program.html', 'es/herramientas/programa-de-meditacion.html'),
-    'quizchakras': ('fr/outils/quiz-chakras.html', 'en/tools/chakra-quiz.html', 'es/herramientas/test-chakras.html'),
     'sons': ('fr/outils/bruit-blanc-sons-relaxants.html', 'en/tools/white-noise-nature-sounds.html', 'es/herramientas/ruido-blanco-sonidos-relajantes.html'),
-    'sphere': ('fr/outils/inspirer-expirer.html', 'en/tools/breathing-bubble.html', 'es/herramientas/inhala-exhala.html'),
-    'stress': ('fr/outils/test-de-stress.html', 'en/tools/stress-level-test.html', 'es/herramientas/test-de-estres.html'),
-    'symboles': ('fr/outils/symboles-spirituels.html', 'en/tools/spiritual-symbols.html', 'es/herramientas/simbolos-budistas.html'),
-    'test': ('fr/outils/test-meditation.html', 'en/tools/meditation-quiz.html', 'es/herramientas/test-de-meditacion.html'),
-    'types': ('fr/outils/quel-type-de-meditation.html', 'en/tools/meditation-styles-quiz.html', 'es/herramientas/que-tipo-de-meditacion-me-conviene.html'),
 }
 # une image par étape, trois tailles sur le site : la scène (en hauteur), la vignette, la carte (en largeur). L'app garde la scène.
 SCENE = re.compile(r'^(/assets/outils/defis/([a-z0-9-]+)/etape-\d\d)-(\d+(?:x\d+)?)\.webp$')

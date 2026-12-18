@@ -393,10 +393,10 @@ CLOCHE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><
 
 def souffle_html(c):
     """Tour 3 : une minute pour souffler, juste après le bilan (4-6, sans son, lancée par le bouton ; stress.js), puis le
-    défi 7 jours calme déjà réglé (page des défis, #calme-7-5 : thème, durée, minutes)."""
+    défi 7 jours."""
     o, E = c.o, c.E
-    d = c.chemin('defis')
-    defi = (f'<a class="st-sf-defi" href="{d}#calme-7-5">{c.icone("defis", taille=30, lang=c.lang)}<span>{E(o["defi_l"])}</span></a>'
+    d = c.chemin('defi7')
+    defi = (f'<a class="st-sf-defi" href="{d}">{c.icone("defi7", taille=30, lang=c.lang)}<span>{E(o["defi_l"])}</span></a>'
             if d else '')
     return (f'<div data-st="souffle"><div class="st-sf"><div class="st-sf-v" aria-hidden="true"><span class="st-sf-h"></span>{img(c, "galets", 84)}</div>'
             f'<div><p class="ot-r-t">{E(o["souffle_t"])}</p><p class="st-sf-p">{E(o["souffle_p"])}</p>'

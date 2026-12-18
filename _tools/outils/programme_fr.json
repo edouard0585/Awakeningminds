@@ -431,7 +431,7 @@
     "suite_t": "Une deuxième semaine",
     "suite_p": "Le même but, un peu plus long : {min} min par jour.",
     "suite_pn": "Le même but, avec des séances un peu plus avancées.",
-    "defi_t": "Défi de 14 jours : {th}",
+    "defi_t": "Défi de 21 jours : {th}",
     "defi_p": "{min} min par jour, pour ancrer ton nouveau rythme.",
     "defi_th": {"calme": "Calme", "sommeil": "Sommeil", "gratitude": "Gratitude", "concentration": "Concentration", "confiance": "Confiance", "energie": "Énergie"},
     "ail_b": "Continuer sur un autre appareil",

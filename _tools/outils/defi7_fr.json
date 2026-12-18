@@ -22,24 +22,24 @@
   ]
  },
  "seo": "Défi 7 jours gratuit : 7 jours de méditation pour débuter",
- "desc": "Relève le défi 7 jours : une semaine pour découvrir la méditation, de 3 à 7 minutes par jour. Un arc-en-ciel à colorier, sans compte ni inscription.",
+ "desc": "Relève le défi 7 jours : une semaine pour découvrir la méditation, de 3 à 7 minutes par jour. Un lotus s’ouvre avec toi, sans compte ni inscription.",
  "h1": "Défi 7 jours : une semaine pour découvrir la méditation",
  "image_sujet": "Défi 7 jours",
  "legende": "Quelques minutes au calme suffisent pour faire le premier pas.",
  "fil": "Défi 7 jours",
  "court": "Défi 7 jours",
- "carte": "Une semaine pour découvrir la méditation, en couleurs.",
- "lead": "Tu as envie de méditer mais tu ne sais pas par où commencer ? Ce défi t’offre **7 jours de méditation**, de 3 à 7 minutes par jour. Chaque jour ouvre une porte et colore une bande de ton arc-en-ciel.",
+ "carte": "Une semaine pour découvrir la méditation, avec un lotus qui s’ouvre.",
+ "lead": "Tu as envie de méditer mais tu ne sais pas par où commencer ? Ce défi t’offre **7 jours de méditation**, de 3 à 7 minutes par jour. Chaque jour, tu essaies une nouvelle pratique et ton lotus grandit.",
  "outil": {
   "aria": "Défi 7 jours",
   "intro_k": "Défi 7 jours",
-  "intro_h": "Une semaine, sept portes, un arc-en-ciel",
-  "intro_p": "Chaque jour, une courte pratique t’ouvre une porte de la méditation. Quand tu coches ta journée, une bande de l’arc-en-ciel se colore.",
+  "intro_h": "Sept jours, sept pratiques, un lotus",
+  "intro_p": "Chaque jour, une courte pratique t’apprend à méditer. Quand tu coches ta journée, ton lotus grandit. Le septième jour, il s’ouvre.",
   "prog_t": "Ton programme de 7 jours",
   "jour_n": "Jour {j}",
   "debut_l": "Je commence le",
   "creer": "Commencer mon défi 7 jours",
-  "titre": "Ta semaine arc-en-ciel",
+  "titre": "Ton lotus de 7 jours",
   "sous_encours": "Commencé le {d} · jour {j} sur {n}",
   "sous_avant": "Ton défi commence le {d}. Lis le premier jour en attendant.",
   "sous_fini": "Semaine terminée : {f} jours sur {n}",
@@ -75,22 +75,13 @@
   "etat_auj": "aujourd’hui",
   "etat_passe": "pas encore fait",
   "etat_futur": "à venir",
-  "dire_fait": "Jour {j} coché : la bande {c} se colore. {f} sur {n}.",
+  "dire_fait": "Jour {j} coché. {f} sur {n}.",
   "dire_defait": "Jour {j} décoché.",
   "dire_cree": "C’est parti : ton défi commence le {d}.",
   "dire_jour": "Jour {j} : {t}",
   "dire_lance": "Minuteur lancé pour {m} minutes.",
   "dire_fin": "Temps écoulé. Jour {j} coché.",
-  "couleurs": [
-   "rouge",
-   "orange",
-   "jaune",
-   "verte",
-   "bleue",
-   "indigo",
-   "violette"
-  ],
-  "fete_fin": "Ton arc-en-ciel est complet !",
+  "fete_fin": "Ton lotus est ouvert !",
   "note_l": "Ce que j’ai remarqué",
   "note_f": "facultatif",
   "note_ph": "Une sensation, une pensée ou un petit changement",
@@ -98,18 +89,18 @@
   "note_ok": "Note gardée",
   "note_jour": "Jour {j}",
   "final_k": "Bilan de ta semaine",
-  "final_h": "Ton arc-en-ciel est complet",
+  "final_h": "Ton lotus est ouvert",
   "final_h0": "Ta semaine est finie : {f} jours sur {n}",
-  "final_p": "Chaque porte ouverte compte. Garde celle qui te fait du bien et refais-la demain.",
+  "final_p": "Chaque pratique compte. Garde celle qui te fait du bien et refais-la demain.",
   "final_jours": "jours faits",
   "final_min": "minutes de méditation",
   "final_record": "meilleure série",
   "final_notes": "Tes notes",
   "final_sans_note": "Pas de note cette semaine. La prochaine fois, une phrase suffit pour garder une trace.",
   "final_futur": "Ton bilan s’ouvrira le {d}, le dernier jour.",
-  "porte_t": "Ta porte préférée",
+  "porte_t": "Ta pratique préférée",
   "porte_p": "Quelle pratique te fait le plus de bien ? Choisis-la : c’est elle que tu gardes.",
-  "porte_ok": "Ta porte : {t}. Refais-la chaque jour pendant {m} minutes, à la même heure.",
+  "porte_ok": "Ta pratique : {t}. Refais-la chaque jour pendant {m} minutes, à la même heure.",
   "porte_lien": "Ouvrir l’outil qui t’aide",
   "suite_t": "Et maintenant ?",
   "suite_defi14_t": "Le défi 14 jours",
@@ -130,16 +121,13 @@
   "ics_nom": "defi 7 jours",
   "ics_titre": "Défi 7 jours · jour {j} : {t} ({m} min)",
   "partage_txt": "Je me lance dans un défi 7 jours pour découvrir la méditation, de 3 à 7 minutes par jour. Tu viens ?",
-  "partage_fin": "J’ai colorié mon arc-en-ciel : 7 jours de méditation, {m} minutes en tout. Et toi, tu te lances ?",
+  "partage_fin": "Mon lotus est ouvert : 7 jours de méditation, {m} minutes en tout. Et toi, tu te lances ?",
   "carte_k": "Mon défi 7 jours",
   "carte_k_ok": "Défi 7 jours réussi",
   "carte_l1": "{f} jours sur {n}",
   "carte_l2": "{m} minutes de méditation · meilleure série : {s}",
   "carte_ok": "Carte téléchargée",
   "app_fin": "Continue dans l’app : chaque minute fait grandir ton dragon compagnon. Gratuite, sans compte.",
-  "img_alt": "Arc-en-ciel à sept bandes dessiné à l’encre et aux crayons de couleur, au-dessus d’un lac et d’un pavillon",
-  "img_titre": "Ton arc-en-ciel : une bande colorée par jour fait",
-  "img_leg": "Jour 1 : la bande rouge, à l’extérieur. Jour 7 : la bande violette, au cœur de l’arc.",
   "semn": "{f}/{n}",
   "jours": [
    {
@@ -152,7 +140,7 @@
      "Compte dix souffles, puis recommence à un."
     ],
     "pq": "Observer ton souffle donne à ton attention un point d’appui simple. C’est la base de presque toutes les méditations.",
-    "lien_t": "La bulle respire avec toi"
+    "lien_t": "Respire avec la femme à l’écran"
    },
    {
     "court": "Le corps",
@@ -217,7 +205,7 @@
    {
     "court": "Le silence",
     "t": "Sept minutes de silence",
-    "c": "Dernier jour : tu reprends ta porte préférée, puis tu laisses le silence faire le reste.",
+    "c": "Dernier jour : tu reprends ta pratique préférée, puis tu laisses le silence faire le reste.",
     "f": [
      "Commence par ta pratique préférée de la semaine.",
      "Après quelques minutes, lâche toute technique.",
@@ -237,7 +225,7 @@
    "toc": "Le défi 7 jours",
    "def": "Le **défi 7 jours** est une semaine pour découvrir la méditation, avec une courte pratique par jour. Tu commences par 3 minutes et tu finis par 7.",
    "p": [
-    "Chaque jour ouvre une porte différente, du souffle au silence. Tu essaies sans pression, puis tu gardes ce qui te fait du bien.",
+    "Chaque jour apporte une pratique différente, du souffle au silence. Tu essaies sans pression, puis tu gardes ce qui te fait du bien.",
     "On parle aussi de challenge 7 jours. Ici, pas de score : chaque jour compte, même s’il est court."
    ]
   },
@@ -287,7 +275,7 @@
      ],
      [
       "Jour 7",
-      "Le silence : ta porte préférée, puis le calme",
+      "Le silence : ta pratique préférée, puis le calme",
       "7 min"
      ]
     ]
@@ -312,14 +300,14 @@
     ],
     [
      "Coche ta journée",
-     "Ta bande de l’arc-en-ciel se colore. Ta progression reste dans ce navigateur."
+     "Ton lotus grandit d’un jour. Ta progression reste dans ce navigateur."
     ],
     [
      "Note ce que tu remarques",
      "Une phrase suffit, et tu as jusqu’à 2 000 signes pour en dire plus. Tes notes reviennent dans ton bilan."
     ],
     [
-     "Garde ta porte préférée",
+     "Garde ta pratique préférée",
      "Le jour 7, ton bilan t’aide à choisir la pratique que tu veux garder."
     ]
    ],
@@ -336,7 +324,7 @@
     "En 2019, l’université de New York a suivi des personnes qui découvraient la méditation, 13 minutes par jour. Les effets sur l’attention et l’humeur sont apparus au bout de huit semaines, pas de quatre."
    ],
    "p2": [
-    "Une semaine ne change donc pas tout. Elle te montre surtout quelles portes te vont. Ensuite, la régularité fait le reste."
+    "Une semaine ne change donc pas tout. Elle te montre surtout quelles pratiques te vont. Ensuite, la régularité fait le reste."
    ]
   },
   {
@@ -344,7 +332,7 @@
    "h2": "Après le défi 7 jours : continuer à ton rythme",
    "toc": "Et après ?",
    "p": [
-    "Le jour 7, garde ta porte préférée et refais-la chaque jour. Quelques minutes suffisent pour garder le fil."
+    "Le jour 7, garde ta pratique préférée et refais-la chaque jour. Quelques minutes suffisent pour garder le fil."
    ],
    "p2": [
     "Envie d’aller plus loin ? Le [défi 14 jours](/fr/outils/defi-14-jours.html) t’aide à installer la méditation en deux semaines.",
@@ -405,7 +393,7 @@
   ],
   [
    "Que faire après 7 jours de méditation ?",
-   "Garde ta porte préférée et refais-la chaque jour. Pour aller plus loin, le défi 14 jours t’aide à installer l’habitude."
+   "Garde ta pratique préférée et refais-la chaque jour. Pour aller plus loin, le défi 14 jours t’aide à installer l’habitude."
   ],
   [
    "Le défi 7 jours est-il gratuit ?",

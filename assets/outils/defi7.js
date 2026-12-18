@@ -1,12 +1,10 @@
-/* MeditaDream · défi 7 jours (arc-en-ciel) et défi 14 jours (carte de la montée), 11-12-2026. Dépend de commun.js (window.MDO).
-   Racine : .dj[data-dj] (id stable « <clé>-outil »). Réglages : MDO.D.dj = {cle, mode: 'arc' | 'carte', n, mi, jours: [{j, min, t, c, f, h, ico}], arc | carte}.
-   Accueil (programme + date de départ) → le défi : bandeau des jours (boutons), feuille du jour (étapes, pourquoi ça marche),
+/* MeditaDream · défi 7 jours (un lotus) et défi 14 jours (un bosquet de bambous), 11-12-2026. Dépend de commun.js (window.MDO).
+   Racine : .dj[data-dj] (id stable « <clé>-outil »). Réglages : MDO.D.dj = {cle, n, mi, jours: [{j, min, t, c, f, court, h, ico}], img, fin}.
+   Accueil (date de départ, puis programme) → le défi : bandeau des jours (boutons), feuille du jour (étapes, pourquoi ça marche),
    minuteur intégré (bol tibétain au début et à la fin, le jour se coche à la fin), « c'est fait », note de 2 000 signes,
    bilan de mi-parcours (14 jours, jour 7), bilan final (dernier jour), partage, carte image (canvas), rappels d'agenda (.ics),
    « recommencer » en deux touchers. Jours à venir lisibles mais pas cochables ; jours passés rattrapables.
-   Illustration : arc → calque des couleurs (canvas, multiplié par la page) colorié bande par bande ; carte → chemin, étapes et
-   marcheur en SVG. MDO.reduit : aucune animation (état final dessiné d'un coup).
-   Ce navigateur seulement : mdo_<clé> = {debut:'2026-12-11', faits:[1,2], notes:{'2':'…'}, porte:3, id, auto, decoches, seances}.
+   Ce navigateur seulement : mdo_<clé> = {debut:'2026-12-11', faits:[1,2], notes:{'2':'…'}, porte:3, id, auto, decoches, seances, choix}.
    Adresse #jour-3 : ouvre le jour 3 d'un défi commencé.
    Mesure : MDO.mesure('debut' | 'jour' | 'fin' | 'minuteur' | 'ics' | 'carte' | 'note' | 'lien', {jour}).
    12-12 : jour de grâce (une fois par semaine, un oubli ne casse pas la série : chaine) ; écran sombre pendant le
@@ -14,23 +12,23 @@
    18-12 : suivi commun (defis/suivi.js, window.MDO_DEFIS) : une méditation terminée dans l'app coche son jour et rejoint
    l'historique ; un jour décoché à la main ne se recoche jamais seul ; défi fini ou recommencé → « Tes défis passés » ;
    au retour sur la page, l'état gardé est relu (relire).
-   18-12 (soir) : la plante qui pousse, en haut d'un défi en cours (defis/scenes.js, chargé avant ce script) : le lotus de 7 jours,
-   le bambou de 14 jours. Elle suit « df:maj » {faits, jours, jour, cle, id}, lancé sur la racine à chaque changement (jours : 0
-   quand aucun défi n'est affiché), et « df:choix » {jours} à l'accueil, pour l'annonce. L'arc-en-ciel et la carte de la montée
-   passent alors sous le jour. La carte à télécharger montre la plante du jour, encadrée (MDO_DEFIS.decor) ; sans elle, l'ancienne carte.
+   18-12 (soir) : un seul dessin, la plante qui pousse tout en haut (defis/scenes.js, chargé avant ce script). Elle suit « df:maj »
+   {faits, jours, jour, cle, id}, lancé sur la racine à chaque changement (jours : 0 → aucun défi, le film d'accueil). Le titre de
+   chaque jour est le nom de ce qu'il apporte à la plante (nomJour) ; la pratique vient juste dessous. L'arc-en-ciel et la carte
+   de la montée sont supprimés. Chaque jour propose trois méditations en lien avec sa pratique, ou une autre au choix (medits).
+   Temps passé : les minutes des méditations faites dans l'app, et celles de la pratique pour les autres jours (S.minutes).
    18-12 (soir, relecture) : la note est gardée presque à chaque frappe (noteVite) ; la date de départ proposée suit le jour quand
    la page reste ouverte (debutDuJour) ; le fichier d'agenda saute les jours déjà cochés (ics). */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S) return;
   var root = document.querySelector('.dj[data-dj]'); if (!root) return;
-  var D = M.D.dj || {}, KEY = D.cle || root.getAttribute('data-dj'), J = D.jours || [], N = J.length || +D.n || 7, MODE = D.mode || 'arc';
+  var D = M.D.dj || {}, KEY = D.cle || root.getAttribute('data-dj'), J = D.jours || [], N = J.length || +D.n || 7;
   var MI = +D.mi || 0, lang = M.lang || document.documentElement.lang || 'fr';
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
-  var etat = null, sel = 1, noteT = 0, noteJ = 0, chgT = 0, vuJ = 0, ch = null, anim = null;
+  var etat = null, sel = 1, noteT = 0, noteJ = 0, chgT = 0, vuJ = 0, ch = null;
   var noteV = null, viteT = 0, debutMis = '';   // note d'avant la frappe (null : rien en attente) ; date de départ mise par la page
-  var COUL = (D.arc || {}).couleurs || [], NOMS = Array.isArray((M.D.t || {}).couleurs) ? M.D.t.couleurs : [];
   if (M.reduit) root.classList.add('dj-fixe');
   var INTRO = { k: $('.dj-k').textContent, h: $('.dj-titre').textContent, p: $('.dj-sous').textContent };
 
@@ -50,7 +48,9 @@
   function garde() { S.garde(KEY, etat); S.archive(etat, fiche()); }   // 18-12 : défi terminé → aussi dans les défis passés
   function pop(el) { if (M.reduit || !el) return; el.classList.remove('dj-pop'); void el.offsetWidth; el.classList.add('dj-pop'); }
   function jx(j) { return J[j - 1] || { j: j, min: 5, t: '', c: '', f: [] }; }
-  function minutes() { return etat.faits.reduce(function (s, j) { return s + (jx(j).min || 0); }, 0); }
+  function nomJour(j) { return S.etape(etat, j, N) || jx(j).t; }   // ce que ce jour apporte à la plante ; sans elle, sa pratique
+  function deuxNoms(j) { var e = nomJour(j), t = jx(j).t; return e === t ? t : e + ' · ' + t; }
+  function minutes(a) { return S.minutes(etat, function (j) { return jx(j).min || 0; }, a); }
   // 12-12 : un jour de grâce par semaine du défi (jours 1-7, 8-14…) : un seul oubli dans la semaine ne casse pas la série,
   // deux oublis de suite si. Le jour de grâce ne compte pas comme fait. chaine(a) remonte depuis le jour a :
   // {s : jours faits de la série, g : jour de grâce qui la relie, le plus récent}.
@@ -83,7 +83,7 @@
   }
   function charge(x) {   // défi gardé → état complet, champs toujours dans le même ordre ; null s'il n'y en a pas
     if (!valide(x)) return null;
-    return S.prepare({ debut: x.debut, faits: x.faits, notes: propres(x.notes), porte: +x.porte >= 1 && +x.porte <= N ? +x.porte : 0, id: x.id, auto: x.auto, decoches: x.decoches, seances: x.seances }, KEY, N);
+    return S.prepare({ debut: x.debut, faits: x.faits, notes: propres(x.notes), porte: +x.porte >= 1 && +x.porte <= N ? +x.porte : 0, id: x.id, auto: x.auto, decoches: x.decoches, seances: x.seances, choix: x.choix }, KEY, N);
   }
   function modele(k) { var t = $('template[data-i="' + k + '"]'); return t ? t.innerHTML : ''; }
 
@@ -91,7 +91,7 @@
   function vue(v) {
     root.setAttribute('data-v', v);
     var d = v === 'defi';
-    $('.dj-depart').hidden = d; $('.dj-encours').hidden = !d; $('.dj-fin2').hidden = !d; $('.dj-serie').hidden = !d; $('.dj-prog').hidden = !d;
+    $('.dj-depart').hidden = d; $('.dj-encours').hidden = !d; $('.dj-fin2').hidden = !d; $('.dj-serie').hidden = !d;
     if (!d && $('.dj-grace')) $('.dj-grace').hidden = true;
     S.entete(d);
     if (!d) { $('.dj-k').textContent = INTRO.k; $('.dj-titre').textContent = INTRO.h; $('.dj-sous').textContent = INTRO.p; }
@@ -106,19 +106,17 @@
       : M.t('sous_encours', { d: dateJ(1), j: a, n: N })).replace(/ · .+$/, function (s) { return '\u00a0· ' + s.slice(3).replace(/ /g, '\u00a0'); });   // « jour 6 sur 14 » reste entier
     var se = $('.dj-serie'); se.classList.toggle('zero', !s);
     $('.dj-sn').textContent = s; $('.dj-sl').textContent = s ? M.t(s > 1 ? 'serie_n' : 'serie_1') : M.t('serie_0');
-    $('.dj-prog .ot-barre i').style.width = Math.round(f / N * 100) + '%';
-    $('.dj-pc').textContent = M.t('pc', { f: f, n: N });
     var gr = $('.dj-grace'); if (gr) { gr.hidden = !(a >= 1 && a <= N && grace()); gr.textContent = gr.hidden ? '' : tt('grace_ok').replace(/:\s+/, ':\n'); }
-    root.classList.toggle('dj-complet', f >= N);
-    S.histoire(etat);
+    S.histoire(etat, N);
     signale('df:maj', { faits: f, jours: N, jour: a, cle: KEY, id: etat.id });
   }
   function etatJ(j) { return fait(j) ? 'ok' : j === jourAuj() ? 'auj' : j < jourAuj() ? 'passe' : 'futur'; }
   function bandeau() {
+    var t = $('.dj-jour[data-j="' + sel + '"] .dj-jt'); if (t) t.textContent = nomJour(sel);
     $$('.dj-ol button').forEach(function (b) {
       var j = +b.getAttribute('data-j'), e = etatJ(j);
       b.className = e + (j === jourAuj() && e === 'ok' ? ' auj' : '') + (j === sel ? ' sel' : '');
-      b.setAttribute('aria-label', M.t('cell', { j: j, t: jx(j).t, etat: M.t('etat_' + e) }));
+      b.setAttribute('aria-label', M.t('cell', { j: j, t: deuxNoms(j), etat: M.t('etat_' + e) }));
       if (j === sel) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
     $$('.dj-semn').forEach(function (s) {
@@ -126,7 +124,7 @@
       s.textContent = M.t('semn', { f: f, n: 7 });
     });
   }
-  function maj() { entete(); bandeau(); dessin(); bilan(); }
+  function maj() { entete(); bandeau(); bilan(); }
 
   // ───────────── le jour choisi ─────────────
   function jour(j, annonce) {
@@ -142,8 +140,8 @@
     // note du jour
     noteJ = j; var nt = $('.dj-nt'); nt.value = etat.notes[j] || ''; compte(); $('.dj-ns').textContent = '';
     $('.dj-note').hidden = !ouvert(j);
-    btns(); bandeau(); bilan(); S.jour(etat, j);
-    if (annonce) dire(M.t('dire_jour', { j: j, t: jx(j).t }));
+    btns(); bandeau(); bilan(); medits(); S.jour(etat, j);
+    if (annonce) dire(M.t('dire_jour', { j: j, t: deuxNoms(j) }));
   }
   function btns() {
     var j = sel, ok = fait(j), ouv = ouvert(j), b = $('.dj-fait'), l = $('.dj-lance');
@@ -162,36 +160,36 @@
     if (fait(j) === oui) return;
     S.coche(etat, j, oui);
     garde();
-    entete(); bandeau(); btns(); bilan();
-    if (oui) coches([j], M.t('dire_fait', { j: j, f: etat.faits.length, n: N, c: NOMS[j - 1] || '' }));
-    else { dessin(); dire(M.t('dire_defait', { j: j })); }
+    entete(); bandeau(); btns(); bilan(); medits();
+    if (oui) coches([j], M.t('dire_fait', { j: j, f: etat.faits.length, n: N }));
+    else dire(M.t('dire_defait', { j: j }));
   }
-  function coches(l, t) {   // jours qui viennent d'être cochés : dessin, phrase, mesure
+  function coches(l, t) {   // jours qui viennent d'être cochés : phrase, mesure (la plante pousse toute seule, sur « df:maj »)
     var tout = etat.faits.length >= N;
-    fete(l[l.length - 1]);
     l.forEach(function (j, i) { pop($('.dj-ol button[data-j="' + j + '"]')); M.mesure(tout && i === l.length - 1 ? 'fin' : 'jour', { jour: j, jours: N }); });
     dire(window.MDO_SCENES ? t + ' ' + window.MDO_SCENES.phrase(etat.faits.length, N) : t);   // avec la phrase du nouveau jour de la plante
     if (tout && tt('fete_fin')) M.bulle(M.t('fete_fin'));
   }
-  function seances7() {   // 18-12 : « Écoutée le… » ; une séance plus longue encore verrouillée dans l'app ne se montre pas
-    $$('.dj-long').forEach(function (d) { d.hidden = !S.ouverte(d.getAttribute('data-s')); });
-    // la séance du jour attend encore des points : à sa place, une séance ouverte du même thème ; elle revient dès qu'elle s'ouvre
-    $$('template.dj-ouv').forEach(function (m) {
-      var ferme = !S.ouverte(m.getAttribute('data-s')), l = m.parentNode, g;
-      if (ferme && !m.mdoUl) m.mdoUl = l.insertBefore(document.importNode(m.content.firstElementChild, true), m.nextSibling);
-      m.previousElementSibling.hidden = ferme;
-      if (m.mdoUl) m.mdoUl.hidden = !ferme;
-      if (ferme && (g = l.querySelector('.dj-long[data-s="' + m.getAttribute('data-p') + '"]'))) g.hidden = true;
+  function medits() {   // les méditations du jour : trois en lien avec sa pratique ; s'il y en a une choisie, elle d'abord, puis deux des trois
+    var art = $('.dj-jour[data-j="' + sel + '"]'); if (!art || !etat) return;
+    var id = S.choisie(etat, sel), k = 0, h = S.choisirH(), t = $('.dj-mt', art),
+      p = S.plusJour(N === 14 ? 'defi14' : 'defi7', sel).filter(function (x) { return x !== id && S.ouverte(x); })[0];   // p : une séance avec le dragon, dans l'app
+    $$('.dj-med', art).forEach(function (d) {   // une séance encore verrouillée dans l'app ne se montre pas
+      var m = d.getAttribute('data-s'); d.hidden = !S.ouverte(m) || m === id || k >= (id ? 2 : 3) - (p ? 1 : 0); if (!d.hidden) k++;
     });
-    S.mentions(root);
+    $('.dj-plus', art).innerHTML = p ? '<ul class="ot-med">' + S.carte(p) + '</ul>' : ''; if (p) k++;
+    $('.dj-choix', art).innerHTML = S.choisieH(etat, sel);
+    t.hidden = !k; t.textContent = M.t(id ? 'sv_ou' : 'sv_choisis');
+    if (sel <= jourAuj() && !fait(sel) && (window.__mdApp || {}).v >= 2) h += '<p class="dj-ma">' + E(M.t('sv_seule')) + '</p>';
+    $('.dj-autre', art).innerHTML = h;
+    S.mentions(art);
   }
   function synchro() {   // 18-12 : méditations terminées dans l'app → gardées avec le défi, et leur jour se coche tout seul
-    seances7();
     if (!etat) return;
     var avant = JSON.stringify(etat), l = S.synchro(etat, N);
-    if (JSON.stringify(etat) === avant) return;
+    if (JSON.stringify(etat) === avant) { medits(); return; }   // séances ouvertes ou écoutées : propositions à jour
     garde();
-    entete(); bandeau(); btns(); bilan(); S.jour(etat, sel);
+    entete(); bandeau(); btns(); bilan(); medits(); S.jour(etat, sel);
     if (l.length) { var t = S.phrase(l); M.bulle(t); coches(l, t); }
   }
 
@@ -264,6 +262,7 @@
   }
 
   // ───────────── bilans ─────────────
+  var PREF = !!tt('porte_t');   // défi 7 jours : on choisit la pratique qu'on garde
   function notesDe(de, a) {
     var l = [];
     for (var j = de; j <= a; j++) if (etat.notes[j]) l.push('<li><b>' + E(M.t('note_jour', { j: j })) + '</b><span class="sv-nt">' + E(etat.notes[j]) + '</span></li>');
@@ -282,36 +281,35 @@
       return;
     }
     b.className = 'dj-bilan';
-    var de = final ? 1 : 1, f = 0, mn = 0;
-    for (var x = de; x <= j; x++) if (fait(x)) { f++; mn += jx(x).min; }
-    var h = '';
-    if (!final) {   // camp de base (jour 7 du défi 14 jours)
+    var f = 0, h = '';
+    for (var x = 1; x <= j; x++) if (fait(x)) f++;
+    if (!final) {   // mi-parcours (jour 7 du défi 14 jours)
       h = '<p class="dj-blk">' + E(M.t('mi_k')) + '</p><h3 class="dj-blh">' + modele('lanterne-de-pierre') + '<span>' + E(M.t('mi_h')) + '</span></h3>'
         + '<p class="dj-blp">' + E(M.t('mi_p')) + '</p>'
-        + stats([[f + '/' + j, M.t('final_jours')], [mn, M.t('final_min')], [record7(), M.t('final_record')]]) + medit(j);
+        + stats([[f + '/' + j, M.t('final_jours')], [minutes(j), M.t('final_min')], [record7(), M.t('final_record')]]) + medit(j);
       var n7 = notesDe(1, j);
       h += '<p class="dj-blt">' + E(M.t('final_notes')) + '</p>' + (n7 || '<p class="dj-blf">' + E(M.t('final_sans_note')) + '</p>');
       h += '<div class="dj-blq"><p>' + E(M.t('mi_q')) + '</p></div>';
     } else {
       var tout = etat.faits.length >= N;
-      h = '<p class="dj-blk">' + E(M.t('final_k')) + '</p><h3 class="dj-blh">' + modele(MODE === 'arc' ? 'porte-ouverte' : 'medaille-montagne') + '<span>'
+      h = '<p class="dj-blk">' + E(M.t('final_k')) + '</p><h3 class="dj-blh">' + modele(D.fin) + '<span>'
         + E(M.t(tout ? 'final_h' : 'final_h0', { f: etat.faits.length, n: N })) + '</span></h3>'
         + '<p class="dj-blp">' + E(M.t('final_p')) + '</p>'
         + stats([[etat.faits.length + '/' + N, M.t('final_jours')], [minutes(), M.t('final_min')], [record(), M.t('final_record')]]) + medit(N);
       var nn = notesDe(1, N);
       h += '<p class="dj-blt">' + E(M.t('final_notes')) + '</p>' + (nn || '<p class="dj-blf">' + E(M.t('final_sans_note')) + '</p>');
-      if (MODE === 'arc') {   // ta porte préférée
+      if (PREF) {   // ta pratique préférée
         h += '<p class="dj-blt">' + E(M.t('porte_t')) + '</p><fieldset class="dj-portes"><legend>' + E(M.t('porte_p')) + '</legend>'
           + J.map(function (x) {
             return '<input type="radio" name="' + KEY + '-porte" id="' + KEY + '-p' + x.j + '" value="' + x.j + '"' + (etat.porte === x.j ? ' checked' : '') + '>'
-              + '<label for="' + KEY + '-p' + x.j + '" style="--c:' + (COUL[x.j - 1] || '#d4af6a') + '"><i></i>' + E(x.court || x.t) + '</label>';
+              + '<label for="' + KEY + '-p' + x.j + '"><i></i>' + E(x.court || x.t) + '</label>';
           }).join('') + '</fieldset><p class="dj-pok" aria-live="polite"></p>';
       }
       var tpl = $('.dj-suite-tpl');
       h += '<p class="dj-blt">' + E(M.t('suite_t')) + '</p>' + (tpl ? tpl.innerHTML : '');
     }
     b.innerHTML = h;
-    if (final && MODE === 'arc') porteTexte();
+    if (final && PREF) porteTexte();
   }
   function record7() { var r = 0; for (var j = 1; j <= Math.min(7, N); j++) if (fait(j)) r = Math.max(r, chaine(j).s); return r; }
   function porteTexte() {
@@ -319,148 +317,6 @@
     var x = etat.porte ? jx(etat.porte) : null;
     if (!x) { p.innerHTML = ''; return; }
     p.innerHTML = E(M.t('porte_ok', { t: x.court || x.t, m: x.min })) + (x.h ? ' <a href="' + E(x.h) + '">' + E(M.t('porte_lien')) + ' →</a>' : '');
-  }
-
-  // ───────────── illustration : arc-en-ciel (calque des couleurs) ─────────────
-  var cv = $('.dj-cv'), sv = $('.dj-sv'), A = D.arc || {}, C = D.carte || {}, coul = null, NS = 'http://www.w3.org/2000/svg';
-  function el(n, at, par) { var e = document.createElementNS(NS, n); for (var k in at) if (Object.prototype.hasOwnProperty.call(at, k)) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
-  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function bandeArc(x, s, j, t) {   // x : contexte, s : échelle image → canvas, j : jour (bande), t : part coloriée 0 → 1
-    if (!coul || t <= 0) return;
-    var i = j - 1, ro = (A.r0 - i * A.bande + 2) * s, ri = (A.r0 - (i + 1) * A.bande - 2) * s, cx = A.cx * s, cy = A.cy * s;
-    var a0 = Math.PI - 0.32, a1 = a0 + (Math.PI + 0.64) * Math.min(1, t);
-    x.save(); x.beginPath(); x.arc(cx, cy, ro, a0, a1); x.arc(cx, cy, ri, a1, a0, true); x.closePath(); x.clip();
-    x.drawImage(coul, 0, 0, A.w * s, A.h * s);
-    x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.6; x.drawImage(coul, 0, 0, A.w * s, A.h * s);   // deuxième couche de crayon : couleurs plus franches
-    x.restore();
-  }
-  function tailleCv() {
-    if (!cv) return 1;
-    var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(1, Math.min(A.w, Math.round(r.width * dpr)));
-    if (cv.width !== w) { cv.width = w; cv.height = Math.round(w * A.h / A.w); }
-    return w / A.w;
-  }
-  function peintArc(enCours) {   // enCours = {j, t} pendant l'animation d'une bande
-    if (!cv || !etat) return;
-    var s = tailleCv(), x = cv.getContext('2d');
-    x.clearRect(0, 0, cv.width, cv.height);
-    etat.faits.forEach(function (j) { if (!enCours || j !== enCours.j) bandeArc(x, s, j, 1); });
-    if (enCours) bandeArc(x, s, enCours.j, enCours.t);
-  }
-  function chargeCouleurs(fin) {
-    if (coul) { fin(); return; }
-    var im = new Image(), l = A.img || [];
-    im.decoding = 'async';
-    im.onload = function () { coul = im; fin(); };
-    im.src = (cv && cv.getBoundingClientRect().width * (window.devicePixelRatio || 1) > 700 ? l[1] : l[0]) || l[0];
-  }
-  function svArc() {   // bande du jour : pointillés à colorier
-    if (!sv) return;
-    sv.innerHTML = '';
-    var a = jourAuj();
-    if (a >= 1 && a <= N && !fait(a)) {
-      var i = a - 1, r = A.r0 - (i + 0.5) * A.bande;
-      el('path', { 'class': 'auj-b', d: 'M' + (A.cx - r) + ' ' + A.cy + ' A' + r + ' ' + r + ' 0 0 1 ' + (A.cx + r) + ' ' + A.cy, stroke: COUL[i] || '#a3301c', 'stroke-width': 9 }, sv);
-    }
-  }
-
-  // ───────────── illustration : carte de la montée ─────────────
-  var carte = null;
-  function arr() { var a = C.arrivee || [C.sommet[0], C.sommet[1] + 30]; return { x: a[0], y: a[1] }; }   // le marcheur arrivé, sous le monastère
-  function pt(j) { var a = (C.arrets || [])[j - 1]; return a ? { x: a[0], y: a[1] } : { x: 0, y: 0 }; }
-  function prepareCarte() {
-    if (carte || !sv) return;
-    sv.innerHTML = '';
-    var df = el('defs', {}, sv), g = el('radialGradient', { id: 'dj-lueur' }, df);
-    el('stop', { offset: '0', 'stop-color': '#ffe7a8', 'stop-opacity': '.9' }, g); el('stop', { offset: '.45', 'stop-color': '#ffc764', 'stop-opacity': '.38' }, g);
-    el('stop', { offset: '1', 'stop-color': '#ffb347', 'stop-opacity': '0' }, g);
-    carte = {};
-    carte.lueur = el('circle', { 'class': 'lueur', cx: C.camp[0], cy: C.camp[1], r: 86 }, sv);
-    carte.lueurS = el('circle', { 'class': 'lueur', cx: C.sommet[0], cy: C.sommet[1] - 50, r: 150 }, sv);
-    var tout = (C.arrets || []).map(function (a) { return a.join(','); }).join(' ');
-    el('polyline', { 'class': 'chemin', points: tout + ' ' + arr().x + ',' + arr().y }, sv);
-    carte.marche = el('polyline', { 'class': 'marche', points: '' }, sv);
-    carte.seg = el('line', { 'class': 'marche', x1: 0, y1: 0, x2: 0, y2: 0, opacity: 0 }, sv);
-    carte.arrets = (C.arrets || []).map(function (a, i) {
-      var gg = el('g', {}, sv);
-      var h = el('circle', { 'class': 'halo', cx: a[0], cy: a[1], r: 20 }, gg);
-      var c = el('circle', { 'class': 'arret', cx: a[0], cy: a[1], r: 17 }, gg);
-      var k = el('path', { 'class': 'coche', d: 'M' + (a[0] - 7.5) + ' ' + (a[1] + 0.5) + 'l5 5 10-11' }, gg);
-      return { g: gg, h: h, c: c, k: k };
-    });
-    var ico = D.img && D.img.ico || '/assets/outils/defi7/icones/';
-    carte.drap = el('image', { 'class': 'drap', href: ico + 'drapeaux-de-priere-160.webp', x: C.drapeaux[0] - 60, y: C.drapeaux[1] - 60, width: 120, height: 120 }, sv);
-    carte.pas = el('g', { 'class': 'pas' }, sv);
-    el('ellipse', { cx: 0, cy: -5, rx: 30, ry: 8, fill: 'rgba(40,25,10,.28)' }, carte.pas);
-    el('image', { href: ico + 'marcheur-pieds-nus-160.webp', x: -60, y: -124, width: 120, height: 120 }, carte.pas);
-  }
-  function posCarte() {   // où se tient le marcheur : dernier jour fait (au sommet si tout est fait), sinon le départ
-    if (etat.faits.length >= N) return arr();
-    var m = etat.faits.length ? etat.faits[etat.faits.length - 1] : 1;
-    return pt(m);
-  }
-  function peintCarte(nouveau) {
-    if (!sv || !etat) return;
-    prepareCarte();
-    var a = jourAuj(), max = etat.faits.length ? etat.faits[etat.faits.length - 1] : 0, pts = [];
-    for (var j = 1; j <= max; j++) { if (nouveau && j === nouveau && j === max && j > 1) break; pts.push(pt(j).x + ',' + pt(j).y); }
-    if (etat.faits.length >= N && !(nouveau === N)) pts.push(arr().x + ',' + arr().y);
-    carte.marche.setAttribute('points', pts.join(' '));
-    carte.arrets.forEach(function (s, i) {
-      var j = i + 1, ok = fait(j);
-      s.c.setAttribute('class', 'arret' + (ok ? ' ok' : j === a ? ' auj' : ''));
-      s.k.style.display = ok ? '' : 'none';
-      s.h.style.display = !ok && j === a ? '' : 'none';
-    });
-    carte.lueur.classList.toggle('on', fait(7) || (MI && etat.faits.filter(function (j) { return j <= MI; }).length >= MI));
-    carte.lueurS.classList.toggle('on', etat.faits.length >= N);
-    carte.drap.classList.toggle('on', etat.faits.length >= N);
-    pose(posCarte());
-  }
-  function pose(p) { carte.pas.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; }
-  function introCarte() {   // accueil : le chemin à parcourir, le marcheur au bord du lac
-    if (!sv) return;
-    prepareCarte();
-    carte.marche.setAttribute('points', '');
-    carte.arrets.forEach(function (s) { s.c.setAttribute('class', 'arret'); s.k.style.display = 'none'; s.h.style.display = 'none'; });
-    carte.lueur.classList.remove('on'); carte.lueurS.classList.remove('on'); carte.drap.classList.remove('on');
-    pose(pt(1));
-  }
-  function segment(j, fin) {   // le chemin se trace du jour précédent au jour j, puis le marcheur avance
-    var a = pt(Math.max(1, j - 1)), b = pt(j);
-    var s = carte.seg, L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-    s.setAttribute('x1', a.x); s.setAttribute('y1', a.y); s.setAttribute('x2', b.x); s.setAttribute('y2', b.y);
-    s.style.transition = 'none'; s.style.strokeDasharray = L; s.style.strokeDashoffset = L; s.setAttribute('opacity', 1);
-    void s.getBoundingClientRect();
-    s.style.transition = 'stroke-dashoffset .9s cubic-bezier(.4,.1,.3,1)'; s.style.strokeDashoffset = 0;
-    setTimeout(function () { s.setAttribute('opacity', 0); fin(); }, 950);
-  }
-
-  // ───────────── dessin et fêtes ─────────────
-  function dessin() {
-    if (!etat) return;
-    if (MODE === 'arc') { chargeCouleurs(function () { peintArc(anim); }); svArc(); }
-    else peintCarte();
-  }
-  function fete(j) {
-    if (MODE === 'arc') {
-      svArc();
-      if (M.reduit || !cv) { dessin(); return; }
-      chargeCouleurs(function () {
-        var t0 = performance.now(), d = 1500;
-        anim = { j: j, t: 0 };
-        (function pas(t) {
-          if (!anim || anim.j !== j) return;
-          anim.t = ease(Math.min(1, (t - t0) / d)); peintArc(anim);
-          if (anim.t < 1) requestAnimationFrame(pas); else { anim = null; peintArc(); }
-        })(t0);
-      });
-    } else {
-      prepareCarte();
-      if (M.reduit) { peintCarte(); return; }
-      peintCarte(j);
-      segment(j, function () { peintCarte(); });
-    }
   }
 
   // ───────────── partage, carte image, rappels ─────────────
@@ -477,14 +333,10 @@
     setTimeout(go, 6000);
   }
   function carteImage() {
-    var W = 1080, H = 1350, cvx = document.createElement('canvas'); cvx.width = W; cvx.height = H;
-    var x = cvx.getContext('2d'), ico = D.img && D.img.ico || '/assets/outils/defi7/icones/';
-    var U = MODE === 'arc' ? [(A.papier || [])[1], (A.img || [])[1]] : [(C.img || [])[1], ico + 'marcheur-pieds-nus-160.webp', ico + 'drapeaux-de-priere-160.webp'];
+    var W = 1080, cvx = document.createElement('canvas'); cvx.width = W; cvx.height = 1350;
+    var x = cvx.getContext('2d');
     var polices = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('600 80px "Cormorant Garamond"'), document.fonts.load('600 30px "Avenir Next"')]).catch(function () {}) : Promise.resolve();
-    polices.then(function () { decor(function (deco) {
-      if (deco) images([papier()], function (I) { peinsScene(x, cvx, W, I[papier()], deco); });
-      else images(U.filter(Boolean), function (I) { peinsCarte(x, cvx, W, H, I, U); });
-    }); });
+    polices.then(function () { decor(function (deco) { images([papier()], function (I) { peinsScene(x, cvx, W, I[papier()], deco); }); }); });
     M.mesure('carte', { jours: N });
   }
   function papier() { return D.img && D.img.papier || '/assets/outils/defi7/papier-carte.webp'; }
@@ -511,24 +363,24 @@
   function fin2(cvx) {
     cvx.toBlob(function (b) { if (b) { telecharge(b, slug(M.t('ics_nom')) + '.jpg'); M.bulle(M.t('carte_ok')); } }, 'image/jpeg', 0.92);
   }
-  function pastille(x, j, cx, cy, r, pap) {   // un jour fait : une touche d'aquarelle sur du papier ; sinon un cercle, doré aujourd'hui
+  function pastille(x, j, cx, cy, r, pap) {   // un jour fait : une touche d'or sur du papier ; sinon un cercle, doré aujourd'hui
     var ok = fait(j);
     x.save(); x.beginPath(); x.arc(cx, cy, ok ? r : r - 1.5, 0, 7);
     if (ok) {
-      x.fillStyle = COUL[j - 1] || '#DE9A55'; x.fill(); x.clip();
+      x.fillStyle = '#E8B25C'; x.fill(); x.clip();
       if (pap) { x.globalCompositeOperation = 'multiply'; x.drawImage(pap, cx - r, cy - r, r * 2, r * 2); }
     } else { x.lineWidth = 3; x.strokeStyle = j === jourAuj() ? '#F3D9A4' : 'rgba(255,247,232,.3)'; x.stroke(); }
     x.restore();
-    x.fillStyle = ok ? ((D.arc || {}).texte || [])[j - 1] || '#2a1d10' : 'rgba(255,247,232,.6)'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = ok ? '#3a2410' : 'rgba(255,247,232,.6)'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.font = '600 ' + Math.round(r * 0.96) + 'px "Cormorant Garamond", Georgia, serif'; x.fillText(String(j), cx, cy + r * 0.04); x.textBaseline = 'alphabetic';
   }
-  // 18-12 : le dessin entier, encadré, et les jours dessous. Il est le plus grand possible sans que la carte, avec toutes les
+  // 18-12 : la plante entière, encadrée, et les jours dessous (sans elle, la carte se fait quand même). Elle est la plus grande possible sans que la carte, avec toutes les
   // méditations faites, dépasse le format d'une story (1080 × 1920)
   function peinsScene(x, cvx, W, pap, deco) {
     var sans = '"Avenir Next", "Segoe UI", system-ui, sans-serif', r = N > 7 ? 35 : 46, pas = r * 2 + (N > 7 ? 24 : 28), hG = Math.ceil(N / 7) * pas;
     var aMed = S.seances(etat).length > 0, med = null, lg = 0, hd = 0, reste = 0;
     [760, 720, 680, 640, 600, 560, 520, 480, 440, 400].some(function (w) {
-      lg = w; hd = Math.round(w * deco.height / deco.width); reste = 1920 - (30 + 214 + hd + 46 + hG + 132 + 130);
+      lg = w; hd = deco ? Math.round(w * deco.height / deco.width) : 0; reste = 1920 - (30 + 214 + hd + 46 + hG + 132 + 130);
       if (aMed) med = S.carteMeds(x, etat, reste - 40, w > 600 ? 0 : 1);
       return !aMed || med && !med.reste;
     });
@@ -538,7 +390,7 @@
     x.save(); x.shadowColor = 'rgba(255,200,130,.4)'; x.shadowBlur = 36; x.fillStyle = '#fff7e8'; x.font = '600 104px "Cormorant Garamond", Georgia, serif';
     x.fillText(M.t('carte_l1', { f: etat.faits.length, n: N }), W / 2, y + 150); x.restore();
     x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 54; x.shadowOffsetY = 22; x.imageSmoothingQuality = 'high';
-    x.drawImage(deco, (W - lg) / 2, y + 214, lg, hd); x.restore();
+    if (deco) x.drawImage(deco, (W - lg) / 2, y + 214, lg, hd); x.restore();
     y += 214 + hd + 46;
     for (var j = 1; j <= N; j++) pastille(x, j, W / 2 + ((j - 1) % 7 - 3) * pas, y + r + Math.floor((j - 1) / 7) * pas, r, pap);
     y += hG;
@@ -546,61 +398,6 @@
     x.fillStyle = 'rgba(255,247,232,.5)'; x.font = '500 29px ' + sans; x.fillText(dateJ(1) + ' – ' + dateJ(N), W / 2, y + 102);
     if (med) S.peinsMeds(x, med, W / 2, y + 138);
     x.fillStyle = 'rgba(233,207,152,.75)'; x.font = '600 30px "Cormorant Garamond", Georgia, serif'; x.fillText('meditadream.com', W / 2, H - 56);
-    fin2(cvx);
-  }
-  function peinsCarte(x, cvx, W, H, I, U) {
-    // 18-12 : avec des méditations, tout remonte un peu ; la carte grandit s'il le faut, jusqu'au format d'une story (1080 × 1920)
-    var libre = H - 110 - 238 - (MODE === 'arc' ? 66 + Math.round(960 * A.h / A.w) + 80 : 60 + 670 + 78), med = S.carteMeds(x, etat, libre, 570);
-    if (med && med.h > libre) { H += Math.ceil(med.h - libre); cvx.height = H; }
-    nuit(x, W, H);
-    var fin = etat.faits.length >= N, bas;
-    x.save(); x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 50; x.shadowOffsetY = 24;
-    if (MODE === 'arc') {
-      var w = 960, hh = Math.round(w * A.h / A.w), px = (W - w) / 2, py = med ? 66 : 130, pap = I[U[0]];
-      if (pap) x.drawImage(pap, px, py, w, hh);
-      x.restore();
-      if (I[U[1]]) {   // les bandes faites, multipliées sur le papier
-        var off = document.createElement('canvas'); off.width = w; off.height = hh;
-        var o = off.getContext('2d'), s = w / A.w, cs = coul; coul = I[U[1]];
-        etat.faits.forEach(function (j) { bandeArc(o, s, j, 1); }); coul = cs;
-        x.save(); x.globalCompositeOperation = 'multiply'; x.drawImage(off, px, py); x.restore();
-      }
-      bas = py + hh + 80;
-    } else {
-      var ch2 = med ? 670 : 820, cw = Math.round(ch2 * C.w / C.h), qx = (W - cw) / 2, qy = med ? 60 : 90, k = cw / C.w;
-      if (I[U[0]]) x.drawImage(I[U[0]], qx, qy, cw, ch2);
-      x.restore();
-      x.save(); x.translate(qx, qy); x.scale(k, k);
-      var max = etat.faits.length ? etat.faits[etat.faits.length - 1] : 0;
-      x.lineCap = 'round'; x.lineJoin = 'round';
-      x.strokeStyle = 'rgba(122,90,58,.75)'; x.lineWidth = 5; x.setLineDash([2, 13]); x.beginPath();
-      (C.arrets || []).forEach(function (a, i) { if (i) x.lineTo(a[0], a[1]); else x.moveTo(a[0], a[1]); }); x.lineTo(arr().x, arr().y); x.stroke();
-      x.setLineDash([]); x.strokeStyle = '#a3301c'; x.lineWidth = 7; x.beginPath();
-      for (var j = 1; j <= max; j++) { var p = pt(j); if (j === 1) x.moveTo(p.x, p.y); else x.lineTo(p.x, p.y); }
-      if (fin) x.lineTo(arr().x, arr().y);
-      x.stroke();
-      (C.arrets || []).forEach(function (a, i) {
-        var ok = fait(i + 1);
-        x.beginPath(); x.arc(a[0], a[1], 17, 0, Math.PI * 2); x.fillStyle = ok ? '#a3301c' : '#f5ead2'; x.fill(); x.lineWidth = 4; x.strokeStyle = ok ? '#4a1a0e' : '#3d2c1d'; x.stroke();
-        if (ok) { x.beginPath(); x.moveTo(a[0] - 7.5, a[1] + 0.5); x.lineTo(a[0] - 2.5, a[1] + 5.5); x.lineTo(a[0] + 7.5, a[1] - 5.5); x.strokeStyle = '#fff6e6'; x.lineWidth = 4.5; x.stroke(); }
-      });
-      if (fin && I[U[2]]) x.drawImage(I[U[2]], C.drapeaux[0] - 60, C.drapeaux[1] - 60, 120, 120);
-      var q = posCarte(); if (I[U[1]]) x.drawImage(I[U[1]], q.x - 60, q.y - 124, 120, 120);
-      x.restore();
-      bas = qy + ch2 + 78;
-    }
-    surtitre(x, W, bas);
-    x.fillStyle = '#fff7e8'; x.font = '600 84px "Cormorant Garamond", Georgia, serif';
-    x.fillText(M.t('carte_l1', { f: etat.faits.length, n: N }), W / 2, bas + 96);
-    x.fillStyle = '#d9ccb3'; x.font = '500 32px "Avenir Next", "Segoe UI", system-ui, sans-serif';
-    var l2 = M.t('carte_l2', { m: minutes(), s: record() });
-    if (med) { l2 = l2.split(' · ').pop(); l2 = l2.charAt(0).toUpperCase() + l2.slice(1); }   // le temps est écrit avec les méditations, plus bas
-    x.fillText(l2, W / 2, bas + 152);
-    x.fillStyle = 'rgba(255,247,232,.5)'; x.font = '500 28px "Avenir Next", "Segoe UI", system-ui, sans-serif';
-    x.fillText(dateJ(1) + ' – ' + dateJ(N), W / 2, bas + 204);
-    if (med) S.peinsMeds(x, med, W / 2, bas + 238);
-    x.fillStyle = 'rgba(233,207,152,.75)'; x.font = '600 30px "Cormorant Garamond", Georgia, serif';
-    x.fillText('meditadream.com', W / 2, H - 56);
     fin2(cvx);
   }
   function ics() {
@@ -619,7 +416,7 @@
     var reste = J.filter(function (x) { return !fait(x.j); });   // 18-12 (soir) : un jour déjà coché n'a plus besoin de rappel
     (reste.length ? reste : J).forEach(function (x) {
       var d = ajoute(lit(etat.debut), x.j - 1); d.setHours(hh, mi, 0, 0);
-      var f = new Date(d.getTime() + Math.max(3, x.min) * 60000), r = M.t('ics_titre', { j: x.j, t: x.t, m: x.min });
+      var f = new Date(d.getTime() + Math.max(3, x.min) * 60000), r = M.t('ics_titre', { j: x.j, t: deuxNoms(x.j), m: x.min });
       var desc = x.c + '\n\n' + (x.f || []).map(function (e, i) { return (i + 1) + '. ' + e; }).join('\n') + '\n\n' + url + '#jour-' + x.j;
       L.push('BEGIN:VEVENT', 'UID:' + KEY + '-' + etat.debut.replace(/-/g, '') + '-' + x.j + '@' + (location.hostname || 'meditadream.com'), 'DTSTAMP:' + stamp,
         'DTSTART:' + loc(d), 'DTEND:' + loc(f), 'SUMMARY:' + esc(r), 'DESCRIPTION:' + esc(desc), 'URL:' + url + '#jour-' + x.j,
@@ -650,13 +447,16 @@
     root.scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'start' });
   }
 
+  document.addEventListener('df:refais', function () {   // « Refaire ce défi » d'un défi passé : le départ, ou la demande de « Recommencer »
+    var b = etat ? $('.dj-changer') : $('.dj-go button'); if (!b) return;
+    if (etat && !chgT) changer(b);   // un défi est en cours : un deuxième toucher le range dans les défis passés
+    b.scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'center' }); b.focus({ preventScroll: true });
+  });
+
   // ───────────── démarrer, reprendre ─────────────
   function accueil() {   // aucun défi en cours : le programme et la date de départ
-    root.classList.remove('dj-complet');
-    if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
-    if (MODE === 'arc') { if (sv) sv.innerHTML = ''; } else introCarte();
     vue('intro'); S.passes('');
-    signale('df:maj', { faits: 0, jours: 0, jour: 0, cle: KEY, id: '' }); signale('df:choix', { jours: N });
+    signale('df:maj', { faits: 0, jours: 0, jour: 0, cle: KEY, id: '' });
   }
   function afficheDefi(j, focus) {
     vue('defi'); S.passes(etat.id);
@@ -708,10 +508,11 @@
   window.addEventListener('pagehide', function () { if (noteT) noteSauve(false); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && noteT) noteSauve(false); });   // app quittée en pleine note
   var rT = 0;
-  window.addEventListener('resize', function () { clearTimeout(rT); rT = setTimeout(function () { S.note.hauteur(nt); if (etat && MODE === 'arc' && !anim) peintArc(); }, 150); });
+  window.addEventListener('resize', function () { clearTimeout(rT); rT = setTimeout(function () { S.note.hauteur(nt); }, 150); });
   window.addEventListener('hashchange', function () { var h = (location.hash || '').match(/^#jour-(\d+)$/); if (h && etat) jour(+h[1], true); });
 
   // ───────────── au chargement ─────────────
+  S.choisit(function () { return etat; }, function () { return sel; }, function () { garde(); medits(); });   // une autre méditation, prise dans tout le catalogue
   debutDuJour(true);
   function reprend() {   // défi gardé → état ; terminé depuis la dernière visite, il rejoint les défis passés
     var x = M.lit(KEY, null); etat = charge(x);

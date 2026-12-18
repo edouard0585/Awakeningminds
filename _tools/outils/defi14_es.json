@@ -22,14 +22,14 @@
   ]
  },
  "seo": "Reto 14 días gratis: 14 días de meditación, paso a paso",
- "desc": "Empieza el reto 14 días: dos semanas para instalar la meditación, de 5 a 12 minutos al día. Un mapa para subir a la cima, en español y sin registro.",
+ "desc": "Empieza el reto 14 días: dos semanas para instalar la meditación, de 5 a 12 minutos al día. Un bosque de bambú crece contigo, sin registro.",
  "h1": "Reto 14 días: dos semanas para instalar la meditación",
  "image_sujet": "Reto 14 días",
- "legende": "Cada día de práctica te acerca un poco más a la cima.",
+ "legende": "Cada día de práctica te acerca un poco más a la calma.",
  "fil": "Reto 14 días",
  "court": "Reto 14 días",
- "carte": "Dos semanas para instalar la meditación, etapa a etapa.",
- "lead": "¿Ya has probado a meditar y quieres que esta vez dure? Este reto te propone **14 días de meditación**, de 5 a 12 minutos al día. Cada día te hace subir una etapa hacia la cima.",
+ "carte": "Dos semanas para instalar la meditación, con un bambú que crece.",
+ "lead": "¿Ya has probado a meditar y quieres que esta vez dure? Este reto te propone **14 días de meditación**, de 5 a 12 minutos al día. Con cada día hecho, tu bosque de bambú crece un poco más.",
  "outil": {
   "jour_n": "Día {j}",
   "debut_l": "Empiezo el",
@@ -95,40 +95,40 @@
   "app_fin": "Sigue en la app: cada minuto hace crecer a tu dragón compañero. Gratis y sin cuenta.",
   "aria": "Reto 14 días",
   "intro_k": "Reto 14 días",
-  "intro_h": "Dos semanas, catorce etapas, una cima",
-  "intro_p": "Cada día, una práctica guiada te hace subir una etapa. El día 7 descansas en el campamento base. El día 14 llegas a la cima.",
+  "intro_h": "Catorce días, catorce prácticas, un bosque de bambú",
+  "intro_p": "Cada día, una práctica guiada hace crecer tu bosque. El día 7 haces balance. El día 14, un monje viene a meditar a la sombra de tu bambú.",
   "prog_t": "Tu plan de 14 días",
   "semaines": [
    {
-    "t": "Semana 1 · Los cimientos",
+    "t": "Semana 1 · Los brotes jóvenes",
     "d": "Tu rincón, tu respiración y tu cuerpo: pones las bases, de 5 a 8 minutos."
    },
    {
-    "t": "Semana 2 · La subida",
-    "d": "Emociones, bondad y vida diaria: subes hasta 12 minutos."
+    "t": "Semana 2 · El gran bosque",
+    "d": "Emociones, bondad y vida diaria: llegas hasta 12 minutos."
    }
   ],
   "creer": "Empezar mi reto 14 días",
-  "titre": "Tu subida de 14 días",
-  "sous_fini": "Subida terminada: {f} de {n} días",
-  "bande_t": "Tus 14 etapas",
-  "fs_ok": "Bien hecho, etapa {j} superada. ¡Hasta mañana!",
-  "fs_fin": "¡Bien hecho, última etapa superada! Tu balance te espera justo debajo.",
-  "avenir": "Esta etapa se abre el {d}.",
-  "dire_fait": "Día {j} marcado: tu caminante sube una etapa. {f} de {n}.",
-  "fete_fin": "¡Has llegado a la cima!",
+  "titre": "Tu bosque de 14 días",
+  "sous_fini": "Reto terminado: {f} de {n} días",
+  "bande_t": "Tus 14 días",
+  "fs_ok": "Bien hecho, día {j} completado. ¡Hasta mañana!",
+  "fs_fin": "¡Bien hecho, último día completado! Tu balance te espera justo debajo.",
+  "avenir": "Este día se abre el {d}.",
+  "dire_fait": "Día {j} marcado. {f} de {n}.",
+  "fete_fin": "¡Tu bosque está completo!",
   "note_aide": "2000 caracteres como máximo. Tu nota se queda en este navegador y vuelve en tus balances.",
-  "mi_k": "Campamento base · día 7",
-  "mi_h": "Estás en el campamento base",
-  "mi_p": "Ya llevas la mitad del camino. Repasa tu semana antes de seguir hacia la cima.",
-  "mi_q": "El test del día 7 te ayuda a elegir tu práctica para la semana que viene.",
-  "mi_futur": "El campamento base se abre el {d}.",
-  "final_k": "Balance de tu subida",
-  "final_h": "Has llegado a la cima",
-  "final_h0": "Tu subida ha terminado: {f} de {n} días",
+  "mi_k": "Mitad del reto · día 7",
+  "mi_h": "Vas por la mitad",
+  "mi_p": "Ya llevas la mitad del camino. Repasa tu semana antes de seguir.",
+  "mi_q": "¿Qué práctica te apetece mantener la semana que viene?",
+  "mi_futur": "Tu balance de la mitad del reto se abre el {d}.",
+  "final_k": "Balance de tus dos semanas",
+  "final_h": "Tu bosque está completo",
+  "final_h0": "Tus dos semanas han terminado: {f} de {n} días",
   "final_p": "Dos semanas de práctica son un camino de verdad. Quédate con tu práctica favorita y repítela cada día.",
-  "final_sans_note": "Ninguna nota durante tu subida. La próxima vez, basta una frase al día.",
-  "final_futur": "Tu balance se abrirá el {d}, en la cima.",
+  "final_sans_note": "Ninguna nota durante tu reto. La próxima vez, basta una frase al día.",
+  "final_futur": "Tu balance se abrirá el {d}.",
   "suite_defi21_t": "El reto 21 días",
   "suite_defi21_d": "Tres semanas para afianzar tu nuevo hábito.",
   "suite_defis_t": "El reto 30 días",
@@ -136,13 +136,10 @@
   "rappel_aide": "Elige la hora y abre el archivo descargado. Tu calendario añade un recordatorio para cada día que queda.",
   "ics_nom": "reto 14 dias",
   "ics_titre": "Reto 14 días · día {j}: {t} ({m} min)",
-  "partage_txt": "Me apunto a un reto 14 días de meditación, de 5 a 12 minutos al día. ¿Subes conmigo?",
-  "partage_fin": "He llegado a la cima: 14 días de meditación, {m} minutos en total. ¿Y tú, te animas?",
+  "partage_txt": "Me apunto a un reto 14 días de meditación, de 5 a 12 minutos al día. ¿Te vienes?",
+  "partage_fin": "Mi bosque de bambú está completo: 14 días de meditación, {m} minutos en total. ¿Y tú, te animas?",
   "carte_k": "Mi reto 14 días",
   "carte_k_ok": "Reto 14 días superado",
-  "img_alt": "Mapa a tinta y lápices de colores: un camino en zigzag sube del lago al monasterio de la cima",
-  "img_titre": "Tu mapa: cada día hecho te acerca a la cima",
-  "img_leg": "Día 1 junto al lago, día 7 en el campamento base, día 14 en el monasterio de la cima.",
   "jours": [
    {
     "court": "Tu rincón",
@@ -166,7 +163,7 @@
      "Luego vuelve con suavidad a la siguiente respiración."
     ],
     "pq": "Volver a la respiración una y otra vez entrena tu atención. Es el gesto básico de la meditación.",
-    "lien_t": "La burbuja respira contigo"
+    "lien_t": "Respira con la mujer de la pantalla"
    },
    {
     "court": "El cuerpo",
@@ -217,16 +214,16 @@
     "lien_t": "Una guía visual para seguir el ritmo"
    },
    {
-    "court": "El campamento",
-    "t": "Campamento base",
+    "court": "Tu favorita",
+    "t": "Tu práctica favorita",
     "c": "Ya llevas la mitad del camino. Hoy repites tu práctica favorita y haces balance.",
     "f": [
      "Elige la práctica de la semana que mejor te sentó.",
      "Practícala durante 8 minutos.",
-     "Después haz el test para descubrir tu tipo de meditación."
+     "Después relee tus notas y tu balance, justo debajo."
     ],
     "pq": "Hacer balance te ayuda a quedarte con lo que te funciona. Sigues con una práctica elegida, no impuesta.",
-    "lien_t": "Descubre la meditación que te va"
+    "lien_t": "Un cuenco tibetano para tus 8 minutos"
    },
    {
     "court": "La emoción",
@@ -301,9 +298,9 @@
     "lien_t": "Un cuenco tibetano para tus 12 minutos"
    },
    {
-    "court": "La cima",
-    "t": "La cima",
-    "c": "Ya estás arriba. Hoy eliges tú la práctica para celebrar estas dos semanas.",
+    "court": "Tu elección",
+    "t": "Tu práctica, tu elección",
+    "c": "Ya has llegado. Hoy eliges tú la práctica para celebrar estas dos semanas.",
     "f": [
      "Elige la práctica que mejor te ha sentado.",
      "Practícala durante 12 minutos.",
@@ -324,7 +321,7 @@
    "def": "El **reto 14 días** es un plan de dos semanas para instalar la meditación en tu vida. Cada día, una práctica guiada de 5 a 12 minutos.",
    "p": [
     "La primera semana pone las bases: tu rincón, tu respiración y tu cuerpo. La segunda te lleva hacia las emociones y la vida diaria.",
-    "También se le llama reto de dos semanas. Aquí, cada día marcado te sube una etapa en el mapa, hasta la cima.",
+    "También se le llama reto de dos semanas. Aquí, cada día marcado hace crecer un bosque de bambú, desde el primer brote hasta el monje que medita.",
     "¿Nunca has meditado? Empieza mejor por el [reto 7 días](/es/herramientas/reto-7-dias.html), una semana para descubrir."
    ]
   },
@@ -333,7 +330,7 @@
    "h2": "14 días de meditación, semana a semana",
    "toc": "El plan",
    "p": [
-    "Las duraciones suben poco a poco, de 5 a 12 minutos. El día 7, el campamento base te ayuda a hacer balance."
+    "Las duraciones suben poco a poco, de 5 a 12 minutos. El día 7, un balance te ayuda a ver dónde estás."
    ],
    "table": {
     "head": [
@@ -374,7 +371,7 @@
      ],
      [
       "Día 7",
-      "Campamento base: tu práctica favorita y un test",
+      "Tu práctica favorita y un balance",
       "8 min"
      ],
      [
@@ -409,7 +406,7 @@
      ],
      [
       "Día 14",
-      "La cima: tu práctica, tu elección",
+      "Tu práctica, tu elección",
       "12 min"
      ]
     ]
@@ -434,14 +431,14 @@
     ],
     [
      "Marca tu día",
-     "Tu caminante sube una etapa en el mapa. Tu progreso se queda en este navegador."
+     "Tu bosque crece un día más. Tu progreso se queda en este navegador."
     ],
     [
-     "Haz balance en el campamento base",
-     "El día 7, tu balance repasa tu semana y tus notas. Un test te ayuda a elegir tu práctica."
+     "Haz balance el día 7",
+     "Tu balance repasa tu semana y tus notas. Elige la práctica que quieres mantener."
     ],
     [
-     "Llega a la cima",
+     "Llega hasta el día 14",
      "El día 14 te espera tu balance completo, con una tarjeta para compartir."
     ]
    ],
@@ -466,7 +463,7 @@
    "h2": "Después del reto 14 días: mantener el impulso",
    "toc": "¿Y después?",
    "p": [
-    "En la cima, elige la práctica que mejor te sienta. Mantenla cada día, a la misma hora."
+    "El día 14, elige la práctica que mejor te sienta. Mantenla cada día, a la misma hora."
    ],
    "p2": [
     "Para ir más lejos, el [reto 21 días](/es/herramientas/reto-21-dias.html) te ayuda a afianzar el hábito.",
@@ -475,9 +472,9 @@
   }
  ],
  "app": {
-  "h2": "En la app: seguir subiendo después del reto 14 días",
+  "h2": "En la app: seguir después del reto 14 días",
   "toc": "En la app",
-  "t": "Sigue subiendo en la app",
+  "t": "Sigue en la app",
   "bandeau": "{meds} meditaciones guiadas en español, un temporizador y un dragón que crece contigo. Gratis, sin anuncios ni cuenta.",
   "p": [
    "Cada día del reto te propone una sesión guiada de la app MeditaDream. Tu dragón compañero nace tras 10 minutos de meditación y crece con cada sesión.",
@@ -517,11 +514,11 @@
   ],
   [
    "¿Qué pasa si me salto un día?",
-   "Recupéralo al día siguiente o sigue con el próximo. Tu caminante te espera: un día perdido no borra nada."
+   "Recupéralo al día siguiente o sigue con el próximo. Tu bosque te espera: un día perdido no borra nada."
   ],
   [
-   "¿Por qué hay un campamento base el día 7?",
-   "Es un momento para hacer balance. Relees tus notas y descubres el tipo de meditación que te va."
+   "¿Por qué hay un balance el día 7?",
+   "Es un momento para parar un instante. Relees tus notas y eliges la práctica que quieres mantener."
   ],
   [
    "¿Qué hacer después de 14 días de meditación?",

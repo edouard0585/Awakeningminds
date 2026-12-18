@@ -22,14 +22,14 @@
   ]
  },
  "seo": "7 day challenge: a 7 day meditation challenge for beginners",
- "desc": "Take the free 7 day challenge: one week to discover meditation, 3 to 7 minutes a day. Color in a rainbow as you go. No sign-up and no ads.",
+ "desc": "Take the free 7 day challenge: one week to discover meditation, 3 to 7 minutes a day. Watch a lotus open as you go. No sign-up and no ads.",
  "h1": "7 day challenge: one week to discover meditation",
  "image_sujet": "7 day challenge",
  "legende": "A few quiet minutes are enough to take the first step.",
  "fil": "7 day challenge",
  "court": "7 day challenge",
- "carte": "One week to discover meditation, one color a day.",
- "lead": "Curious about meditation but not sure where to begin? This **7 day meditation challenge** gives you one short practice a day, from 3 to 7 minutes. Each day opens a new door and colors one band of your rainbow.",
+ "carte": "One week to discover meditation, with a lotus that opens day by day.",
+ "lead": "Curious about meditation but not sure where to begin? This **7 day meditation challenge** gives you one short practice a day, from 3 to 7 minutes. Each day you try something new and your lotus grows.",
  "outil": {
   "jour_n": "Day {j}",
   "debut_l": "I start on",
@@ -95,37 +95,28 @@
   "app_fin": "Keep going in the app: every minute helps your companion dragon grow. Free, no account.",
   "aria": "7 day challenge",
   "intro_k": "7 day challenge",
-  "intro_h": "One week, seven doors, one rainbow",
-  "intro_p": "Each day, a short practice opens a new door to meditation. Tick off your day and one band of the rainbow fills with color.",
+  "intro_h": "Seven days, seven practices, one lotus",
+  "intro_p": "Each day, a short practice teaches you to meditate. Tick off your day and your lotus grows. On day seven, it opens.",
   "prog_t": "Your 7 day plan",
   "creer": "Start my 7 day challenge",
-  "titre": "Your rainbow week",
+  "titre": "Your 7 day lotus",
   "sous_fini": "Week complete: {f} of {n} days",
   "bande_t": "Your 7 days",
   "fs_ok": "Well done, day {j} complete. See you tomorrow!",
   "fs_fin": "Well done, last day complete! Your review is waiting just below.",
   "avenir": "This day opens on {d}.",
-  "dire_fait": "Day {j} ticked off: the {c} band fills with color. {f} of {n}.",
-  "couleurs": [
-   "red",
-   "orange",
-   "yellow",
-   "green",
-   "blue",
-   "indigo",
-   "violet"
-  ],
-  "fete_fin": "Your rainbow is complete!",
+  "dire_fait": "Day {j} ticked off. {f} of {n}.",
+  "fete_fin": "Your lotus is open!",
   "note_aide": "2,000 characters max. Your note stays in this browser and comes back in your review.",
   "final_k": "Your week in review",
-  "final_h": "Your rainbow is complete",
+  "final_h": "Your lotus is open",
   "final_h0": "Your week is over: {f} of {n} days",
-  "final_p": "Every door you opened counts. Keep the one that feels good and do it again tomorrow.",
+  "final_p": "Every practice counts. Keep the one that feels good and do it again tomorrow.",
   "final_sans_note": "No notes this week. Next time, one sentence is enough to keep a trace.",
   "final_futur": "Your review opens on {d}, the last day.",
-  "porte_t": "Your favorite door",
+  "porte_t": "Your favorite practice",
   "porte_p": "Which practice feels best to you? Pick it: that is the one you keep.",
-  "porte_ok": "Your door: {t}. Do it every day for {m} minutes, at the same time.",
+  "porte_ok": "Your practice: {t}. Do it every day for {m} minutes, at the same time.",
   "porte_lien": "Open the tool that helps",
   "suite_defi14_t": "The 14 day challenge",
   "suite_defi14_d": "Two weeks to make meditation part of your life, 5 to 12 minutes a day.",
@@ -135,12 +126,9 @@
   "ics_nom": "7 day challenge",
   "ics_titre": "7 day challenge · day {j}: {t} ({m} min)",
   "partage_txt": "I’m taking a 7 day challenge to discover meditation, 3 to 7 minutes a day. Want to join me?",
-  "partage_fin": "I colored in my rainbow: 7 days of meditation, {m} minutes in all. Your turn?",
+  "partage_fin": "My lotus is open: 7 days of meditation, {m} minutes in all. Your turn?",
   "carte_k": "My 7 day challenge",
   "carte_k_ok": "7 day challenge complete",
-  "img_alt": "Seven-band rainbow drawn in ink and colored pencil above a lake and a pavilion",
-  "img_titre": "Your rainbow: one band fills with color for each day you complete",
-  "img_leg": "Day 1 is the red band on the outside. Day 7 is the violet band at the heart of the arc.",
   "jours": [
    {
     "court": "Breath",
@@ -152,7 +140,7 @@
      "Count ten breaths, then start again at one."
     ],
     "pq": "Watching your breath gives your attention a simple anchor. It sits at the heart of almost every meditation.",
-    "lien_t": "A bubble that breathes with you"
+    "lien_t": "Breathe along with the woman on screen"
    },
    {
     "court": "Body",
@@ -217,7 +205,7 @@
    {
     "court": "Silence",
     "t": "Seven minutes of silence",
-    "c": "Last day: you return to your favorite door, then let silence do the rest.",
+    "c": "Last day: you return to your favorite practice, then let silence do the rest.",
     "f": [
      "Begin with your favorite practice of the week.",
      "After a few minutes, let go of any technique.",
@@ -237,7 +225,7 @@
    "toc": "The 7 day challenge",
    "def": "The **7 day challenge** is one week to discover meditation, with a short practice each day. You start with 3 minutes and finish with 7.",
    "p": [
-    "Each day opens a different door, from the breath to silence. You try each one without pressure, then keep what feels good.",
+    "Each day brings a different practice, from the breath to silence. You try each one without pressure, then keep what feels good.",
     "There is no score here. Every day counts, even a short one."
    ]
   },
@@ -287,7 +275,7 @@
      ],
      [
       "Day 7",
-      "Silence: your favorite door, then quiet",
+      "Silence: your favorite practice, then quiet",
       "7 min"
      ]
     ]
@@ -312,14 +300,14 @@
     ],
     [
      "Tick off your day",
-     "One band of your rainbow fills with color. Your progress stays in this browser."
+     "Your lotus grows by one day. Your progress stays in this browser."
     ],
     [
      "Note what you noticed",
      "One sentence is enough, and you have up to 2,000 characters to say more. Your notes come back in your review."
     ],
     [
-     "Keep your favorite door",
+     "Keep your favorite practice",
      "On day 7, your review helps you choose the practice you want to keep."
     ]
    ],
@@ -336,7 +324,7 @@
     "In 2019, a team at New York University followed people new to meditation for 13 minutes a day. The benefits for attention and mood showed up after eight weeks, not four."
    ],
    "p2": [
-    "So one week won’t change everything. It mostly shows you which doors suit you. After that, regular practice does the rest."
+    "So one week won’t change everything. It mostly shows you which practices suit you. After that, consistency does the rest."
    ]
   },
   {
@@ -344,7 +332,7 @@
    "h2": "After the 7 day challenge: keep going at your own pace",
    "toc": "What’s next",
    "p": [
-    "On day 7, keep your favorite door and repeat it every day. A few minutes are enough to keep the thread."
+    "On day 7, keep your favorite practice and repeat it every day. A few minutes are enough to keep the thread."
    ],
    "p2": [
     "Ready for more? The [14 day challenge](/en/tools/14-day-challenge.html) helps you settle into meditation over two weeks.",
@@ -405,7 +393,7 @@
   ],
   [
    "What should I do after 7 days of meditation?",
-   "Keep your favorite door and repeat it every day. To go further, the 14 day challenge helps you build the habit."
+   "Keep your favorite practice and repeat it every day. To go further, the 14 day challenge helps you build the habit."
   ],
   [
    "Is the 7 day challenge free?",

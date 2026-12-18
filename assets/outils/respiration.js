@@ -59,7 +59,7 @@
   for (var k0 in el) { if (!el[k0]) return; }
   el.vit = q('.resp-vit');                     // le réglage de vitesse (12-12)
   el.plus = q('.resp-plus'); el.yeux = q('.resp-yeux'); el.amb = q('.resp-amb');   // tour 2 (12-12)
-  el.geste = q('.resp-geste'); el.sous = q('.resp-sous'); el.nez = q('.resp-nez');   // 18-12 : ce qu'il faut faire, petite ligne sous le mot, petit nez
+  el.geste = q('.resp-geste'); el.sous = q('.resp-sous'); el.nom = q('.resp-nom'); el.nez = q('.resp-nez');   // 18-12 : ce qu'il faut faire, petite ligne sous le mot, petit nez
   el.suite = q('.resp-suite'); el.rap = q('.resp-rap'); el.rapP = q('.resp-rap-p');
 
   var CLE = 'md_resp_technique';
@@ -381,6 +381,7 @@
   function ecrireGeste() {
     var t = TECH[tech], c = t.choix[choix];
     if (el.geste) el.geste.textContent = (c.p && t.puis ? t.puis.geste : t.geste) || '';
+    if (el.nom) el.nom.textContent = t.nom;   // 18-12 (soir) : le nom de la respiration choisie, sous la femme
   }
   /* La vitesse, gardée pour la prochaine visite. Au repos ou à la fin : le nouveau rythme est prêt. Pendant l'exercice (ou
      en pause) : même cycle, même phase, même part déjà faite de la phase, sur le nouveau rythme. Une durée en minutes

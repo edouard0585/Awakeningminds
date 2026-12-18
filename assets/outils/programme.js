@@ -12,7 +12,7 @@
    12-12 (tour 3) : l'adresse peut aussi s'écrire #pg-… (le test méditation l'envoie ainsi : l'app ne laisse passer une
    ancre que faite de lettres, de chiffres et de tirets).
    12-12 (tour 3) : « Et après le jour 7 ? » sous les sept jours : une deuxième semaine (#pg-… du même plan, un temps de
-   plus, ou au temps le plus long un niveau de plus) et le défi de 14 jours du thème voisin (#calme-14-10). « Continuer sur
+   plus, ou au temps le plus long un niveau de plus) et le défi de 21 jours du thème voisin (#calme-21-10). « Continuer sur
    un autre appareil » : #pg-<plan>-r<aaaammjj>f<jours faits, sept 0 ou 1> ; à l'ouverture, ce lien reprend le plan, sa date
    et ses jours faits (ajoutés à ceux déjà gardés pour le même plan et la même date), puis l'adresse redevient #pg=<plan>.
    Partage du téléphone (ou de l'app), sinon lien copié ; aucune mesure d'audience pour ces deux ajouts.
@@ -321,7 +321,7 @@
     if (li2) {
       li2.hidden = !(th && dm && a2 && a2.getAttribute('href'));
       if (!li2.hidden) {
-        a2.setAttribute('href', a2.getAttribute('href').split('#')[0] + '#' + th + '-14-' + dm);
+        a2.setAttribute('href', a2.getAttribute('href').split('#')[0] + '#' + th + '-21-' + dm);
         li2.querySelector('b').textContent = t('pg_defi_t', { th: (D.defi_noms || {})[th] || th });
         li2.querySelector('em').textContent = t('pg_defi_p', { min: dm });
       }

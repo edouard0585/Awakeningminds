@@ -346,9 +346,10 @@ GA_CSS = """
 .ga-err{margin:0;text-align:center;font-size:14.5px;line-height:1.5;color:#ffd0c4}
 .ga-err button{margin-left:8px}
 .ga-chs .ot-k{margin:0 0 9px}
-.ga-chap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.ga-chap li{margin:0;padding:0}
-.ga-chap button{position:relative;isolation:isolate;overflow:hidden;width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+/* deux par ligne ; seul sur la sienne quand son mot le plus long ne tient pas (texte agrandi, petit téléphone) */
+.ga-chap{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ga-chap li{display:flex;flex:1 1 calc(50% - 3px);margin:0;padding:0}
+.ga-chap button{position:relative;isolation:isolate;overflow:hidden;flex:1 1 auto;min-width:min-content;display:grid;grid-template-columns:30px minmax(min-content,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
  align-items:center;min-height:48px;padding:6px 12px 6px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);color:var(--muted);
  font:500 14px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .ga-chap button::before{content:"";position:absolute;inset:0;z-index:-1;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,rgba(var(--acc-rgb),.1),rgba(var(--acc-rgb),.2))}
@@ -425,7 +426,7 @@ GA_CSS = """
 @media(min-width:421px) and (max-width:600px){.ga-pan .ga-cmd{align-self:center}}
 @media(max-width:420px){.ga{--hx:371px}.ga-st{min-height:calc(3.9em + 20px)}}
 @supports(height:1svh){@media(max-width:600px){.ga{--h:clamp(380px,100svh - var(--hx),560px)}}}
-@media(max-width:420px){.ga-ctl{gap:7px}.ga-b{width:42px;height:42px}.ga-b.ga-play{width:62px;height:62px}.ga-chap button{grid-template-columns:26px minmax(0,1fr);column-gap:8px;padding:6px 8px 6px 7px;font-size:13.5px}
+@media(max-width:420px){.ga-ctl{gap:7px}.ga-b{width:42px;height:42px}.ga-b.ga-play{width:62px;height:62px}.ga-chap button{grid-template-columns:26px minmax(min-content,1fr);column-gap:8px;padding:6px 8px 6px 7px;font-size:13.5px}
  .ga-ci{width:26px;height:26px}.ga-st{padding:10px 12px}.ga-cmd .ot-btn{min-width:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.ga-g,.ga-zt,.ga-st span,.ga-halo,.ga-ci{transition:none!important}.ga-st.neuf span,.ga-son::before,.ga-scene::before{animation:none!important}}
 """

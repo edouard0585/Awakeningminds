@@ -19,15 +19,12 @@
   "legende": "One small step a day slowly draws a path.",
   "fil": "30 day challenge",
   "court": "30 day challenge",
-  "carte": "Pick your challenge and take one small step a day.",
-  "lead": "Calm, sleep or confidence? Choose a theme, a length and your time per day. Your 30 day challenge becomes a gentle **wellness challenge**, with one concrete step a day.",
+  "carte": "A month of small steps, with a garden that blooms.",
+  "lead": "Calm, sleep or confidence? Choose a theme and your time per day. Your 30 day challenge becomes a gentle **wellness challenge**, with one concrete step a day. Every day you complete makes your garden grow.",
   "outil": {
     "aria": "30 day challenge",
-    "titre_compo": "Build your challenge",
-    "aide_compo": "Three choices and your challenge is ready. The same choices always give the same challenge.",
-    "q_duree": "How many days?",
-    "jours": "days",
-    "durees": {"7": "one week", "14": "two weeks", "21": "three weeks", "30": "one month"},
+    "titre_compo": "Build your 30 day challenge",
+    "aide_compo": "Two choices are enough: a theme and your daily time. The same choices always give the same challenge.",
     "q_theme": "Which theme?",
     "q_min": "How much time per day?",
     "min": "min",
@@ -45,8 +42,8 @@
     "leg_outil": "site tool",
     "partager": "Share my challenge",
     "carte_b": "Download my card",
-    "changer": "Change challenge",
-    "changer_ok": "Yes, start over",
+    "changer": "Change theme",
+    "changer_ok": "Yes, change theme",
     "rappel_t": "A daily reminder in your calendar",
     "rappel_aide": "Pick a time, then open the downloaded file. Your calendar adds a reminder for each day left.",
     "heure_l": "Time",
@@ -64,7 +61,6 @@
     "k_app": "app session",
     "app_t": "A guided session in the app",
     "app_c": "Listen to this meditation in the MeditaDream app. Let it guide you, with nothing to get right.",
-    "pc": "Done: {f} of {n}",
     "serie_0": "no streak yet",
     "serie_1": "day in a row",
     "serie_n": "days in a row",
@@ -95,7 +91,7 @@
     "leg_bilan": "review day",
     "etape_k": "Stage {n} · {nom}",
     "semaine": "Week {n}",
-    "etapes": ["Discover", "Deepen", "Anchor"],
+    "etapes": ["First shoots", "The garden grows", "The garden in bloom"],
     "questions": ["Which step this week spoke to you most, and why?", "At what time of day does your practice go best?", "What small obstacle have you learned to get around?", "What would help you keep going after this challenge?"],
     "pq_t": "Why it works",
     "aq_t": "What you train",
@@ -139,8 +135,6 @@
     "ics_pq": "Why it works: {t}",
     "suite_defi21_t": "The 21 day challenge",
     "suite_defi21_d": "Three weeks to build a habit, with a review each week.",
-    "suite_programme_t": "The 7 day program",
-    "suite_programme_d": "One guided session a day to get started with meditation.",
     "suite_app_t": "Keep going in the app",
     "suite_app_d": "{meds} guided meditations, your dragon and your Zen Passport. Free, no ads, no account.",
     "banque": {
@@ -261,7 +255,6 @@
       ],
       "outils": {
         "respiration": ["Breathe along with her", "Open the site’s breathing exercise. Breathe in and out with the woman in the drawing, nice and easy.", "A visual guide sets your breathing without counting. At about six breaths a minute, the heart rhythm becomes more regular.", "Pace your breathing"],
-        "sphere": ["The breathing bubble", "Open the breathing bubble. Breathe in as it swells, breathe out as it shrinks.", "A visual guide frees your mind from counting. You follow the movement and your breath finds its rhythm.", "Follow a rhythm"],
         "minuteur": ["Silence until the gong", "The timer is set to today’s time. Close your eyes and stay with your breath until the gong.", "A timer removes the worry about time. Your attention can stay with the breath until the end.", "Hold your session"],
         "sons": ["A soothing soundscape", "Open the relaxing sounds and pick one or two. Listen with your eyes closed.", "Several studies find nature sounds restful. They also cover distracting noise.", "Create your soundscape"],
         "bodyscan": ["The guided body scan", "Start the site’s guided body scan. Let the voice guide you through each part of your body.", "The body scan comes from Jon Kabat-Zinn’s MBSR program. A guiding voice helps you skip no area.", "Listen to your body"],
@@ -276,7 +269,11 @@
     "suite_defis30_t": "The 30 day challenge",
     "suite_defis30_d": "Same theme, same time each day, over 30 days.",
     "suite_nouveau_t": "A new theme",
-    "suite_nouveau_d": "Another 30 days, with a different theme."
+    "suite_nouveau_d": "Another 30 days, with a different theme.",
+    "chemin_t": "Your garden in three stages",
+    "chemin": ["Days 1 to 9: simple steps, a little shorter than your chosen time.", "Days 10 to 21: your full time, with richer practices.", "Days 22 to 30: steps to slip into your day, so they last."],
+    "recommencer": "Start this challenge again",
+    "recommencer_ok": "Yes, go back to day 1"
   },
   "sections": [
     {
@@ -285,8 +282,8 @@
       "toc": "Definition",
       "def": "A **30 day challenge** means taking one small step every day for a month. Here, each day has its own card with a short, concrete practice.",
       "p": [
-        "Thirty days leave room to try, miss a day and pick up again. To ease in, you can also choose 7, 14 or 21 days. Brand new to meditation? A [meditation plan for beginners](/en/tools/meditation-program.html) builds seven days of guided sessions around your intention.",
-        "Your challenge is built from your three choices. The same choices always give the same challenge, so you can redo it or share it."
+        "Thirty days leave room to try, miss a day and pick up again. To ease in, there is also a [7 day challenge](/en/tools/7-day-challenge.html), a [14 day challenge](/en/tools/14-day-challenge.html) and a [21 day challenge](/en/tools/21-day-challenge.html). Brand new to meditation? A [meditation plan for beginners](/en/tools/meditation-program.html) builds seven days of guided sessions around your intention.",
+        "Your challenge is built from your two choices. The same choices always give the same challenge, so you can redo it or share it."
       ]
     },
     {
@@ -295,10 +292,10 @@
       "toc": "How it works",
       "howto": true,
       "steps": [
-        ["Choose the length", "7, 14, 21 or 30 days. One week to try it, one month to make it stick."],
         ["Choose a theme", "Six themes, from calm to energy. Each one has its own bank of small daily steps."],
         ["Set your daily time", "From 3 to 30 minutes a day, depending on the theme. The first days are a little shorter, so you can start gently."],
-        ["Tick each day", "Your streak grows day by day. One missed day a week won’t break it. Your grid stays in this browser, no account needed."], ["Review each week", "Each card explains why the step works and what it trains. A weekly review gathers your skills and notes."]
+        ["Tick each day", "Your streak grows day by day. One missed day a week won’t break it. Your grid stays in this browser, no account needed."],
+        ["Watch your garden grow", "At the top of the page, your garden starts as bare earth. It grows a little more with each day you complete, until day 30."], ["Review each week", "Each card explains why the step works and what it trains. A weekly review gathers your skills and notes."]
       ],
       "p2": [
         "You can also add a daily reminder to your calendar. The file is created right here on your device, and you open it in one tap."
@@ -325,12 +322,12 @@
       "h2": "A gentle progression in three stages",
       "toc": "Progression",
       "p": [
-        "Your challenge moves through three phases. The start helps you discover, the middle goes deeper and the end anchors the habit in your life.", "Each card explains in one sentence why the step works. It also names the skill you are training, so you can feel what you are learning."
+        "Your challenge moves through three stages, just like your garden. The start helps you discover, the middle goes deeper and the end anchors the habit in your life.", "Each card explains in one sentence why the step works. It also names the skill you are training, so you can feel what you are learning."
       ],
       "ul": [
-        "**Discover**: simple steps, a little shorter than your chosen time.",
-        "**Deepen**: your full time, with richer practices.",
-        "**Anchor**: steps to slip into your day, so they last."
+        "**First shoots** (days 1 to 9): simple steps, a little shorter than your chosen time.",
+        "**The garden grows** (days 10 to 21): your full time, with richer practices.",
+        "**The garden in bloom** (days 22 to 30): steps to slip into your day, so they last."
       ],
       "p2": [
         "Some days send you to a site tool, like the [online meditation timer](/en/tools/meditation-timer-online.html) or the [guided breathing exercises](/en/guided-breathing-exercises.html). Others suggest a guided session in the app."

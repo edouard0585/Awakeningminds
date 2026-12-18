@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """L'en-tête se replie quand un défi est en cours (18-12-2026), pour les quatre pages : defis.py, defi21.py, defi7.py et
 defi14.py. Ce n'est pas un outil. Demande d'Edouard : l'image qui évolue « en gros, en haut ».
-- Un défi s'affiche (classe « defi-la » sur <html>) : fil d'Ariane et titre en petit, la scène du défi juste en dessous. Le
-  texte d'introduction passe en tête de l'article, sous la carte. Le bandeau de l'app aussi est sous la carte : c'est celui
-  qui y est déjà (« Continue ton défi dans l'app »), celui du haut ne fait pas doublon.
-- Pas de défi affiché (une première visite, un robot de recherche, le moment de composer) : rien ne change.
-- Sans saut : le petit script de la page (script) lit le défi gardé AVANT que l'en-tête se dessine. La scène prend sa place et
-  son décor tout de suite (window.mdScene, appelé par defis_scenes.bloc) ; la plante et les textes arrivent avec le moteur du défi.
+- La scène est en haut de l'outil dans tous les cas (defis_scenes.bloc). Avant le départ, l'en-tête garde son titre et son texte,
+  en plus serré : la plante reste dans le premier écran.
+- Un défi s'affiche (classe « defi-la » sur <html>) : fil d'Ariane et titre en petit. Le texte d'introduction passe en tête de
+  l'article, sous la carte. Le bandeau de l'app aussi est sous la carte : c'est celui qui y est déjà (« Continue ton défi dans
+  l'app »), celui du haut ne fait pas doublon.
+- Sans saut : le petit script de la page (script) lit le défi gardé AVANT que l'en-tête se dessine. Un défi d'une autre durée que
+  celle de la page (défi sur mesure commencé avant le 18-12) : son décor remplace celui de la page (window.mdScene, appelé par
+  defis_scenes.bloc) ; la plante et les textes arrivent avec le moteur du défi.
 - Ensuite, le moteur dit quand un défi s'ouvre ou se quitte : MDO_DEFIS.entete(oui) (defis/suivi.js), appelé par vue() dans
   defis.js et defi7.js. La carte reste à sa place sous le doigt.
 Dans l'app, l'outil est seul à l'écran : l'en-tête et l'article y sont cachés, le repli ne s'y voit pas."""
@@ -25,9 +27,8 @@ if(!x||!/^\\d{4}-\\d\\d-\\d\\d$/.test(x.debut))return;
 n=N||+x.n;f=(x.faits||[]).length;p=x.debut.split('-');
 if(a&&(a[1]!==[x.th,n,x.m].join('-')||f>=n||new Date>=new Date(p[0],p[1]-1,+p[2]+n)))return;
 w.mdEntete(true);
-w.mdScene=function(){var g=d.querySelector('.df-scene'),r=g.closest('[data-v]'),i=new Image,I=%s;if(!S[n])return;
-r.setAttribute('data-scene',S[n]);for(var y=g;y!==r;y=y.parentNode)y.hidden=false;
-i.alt='';i.fetchPriority='high';i.src=I[S[n]];g.querySelector('.df-sc-cadre').appendChild(i)}
+w.mdScene=function(){var g=d.querySelector('.df-scene'),i=g.querySelector('.df-sc-cadre img'),I=%s;
+if(S[n]&&+g.getAttribute('data-n')!==n){i.alt=i.title='';i.src=I[S[n]]}}
 })(window,document)"""
 
 
@@ -50,8 +51,13 @@ CSS = """
 .defi-la .ot-hero h1{margin:0 0 -4px;padding-bottom:4px;max-width:none;font-size:clamp(19px,2.2vw,26px);line-height:1.15}
 .defi-la .ot-hero .pl-eye,.defi-la .ot-hero .pl-lead,.defi-la .ot-bd{display:none}
 .defi-la .pl-art>.pl-lead{max-width:none;margin:0 0 22px}
+/* avant le départ : un en-tête plus serré, la plante est dans le premier écran */
+html:not(.defi-la) .ot-hero{padding-bottom:16px}
+@media(max-width:700px){html:not(.defi-la) .ot-hero .ot-hic{width:54px;height:54px}html:not(.defi-la) .ot-hero .ot-hic img.ot-ic{width:48px;height:48px}
+ html:not(.defi-la) .ot-hero .pl-lead{font-size:15.5px;line-height:1.5}}
 /* en attendant le moteur du défi : jamais le composeur ni le programme, et la place des textes est gardée */
-.defi-la [data-v=compo]>.df-compo,.defi-la [data-v=intro] .dj-depart{display:none}
-.defi-la [data-v=compo] .df-defi>*:not(.df-haut),.defi-la [data-v=compo] .df-haut>*:not(.df-scene),.defi-la [data-v=intro] .df-haut>*:not(.df-scene){visibility:hidden}
-.defi-la [data-v=intro] .df-haut{min-height:1500px}
+.defi-la [data-v=compo] .df-compo,.defi-la [data-v=intro] .dj-depart{display:none}
+.defi-la [data-v=compo] .df-sc-h,.defi-la [data-v=intro] .df-sc-h,.defi-la [data-v=compo] .df-scene figcaption,.defi-la [data-v=intro] .df-scene figcaption,
+.defi-la [data-v=compo] .df-haut>*:not(.df-scene),.defi-la [data-v=intro] .df-haut>*:not(.df-scene){visibility:hidden}
+.defi-la [data-v=compo] .df-haut,.defi-la [data-v=intro] .df-haut{min-height:1500px}
 """
