@@ -4,14 +4,22 @@ La phrase complète = la réponse de la personne + « : » + cette demi-phrase :
 comme des trains, et tu restes à quai. » Elle doit donc se lire après n'importe quelle réponse : jamais de « ils » ni de « les » qui
 renverrait à ce qui précède. Écrite d'après la description de la séance (app_catalog.json), dans chaque langue pour elle-même ;
 tutoiement, aucun accord au masculin ou au féminin pour la personne, aucune promesse. Les deux séances de sommeil disent qu'on peut
-s'endormir avant la fin. HORS : la petite phrase ajoutée à une séance plus longue ou plus courte que le temps choisi."""
+s'endormir avant la fin. HORS : la petite phrase ajoutée à une séance plus longue ou plus courte que le temps choisi
+(« plus2 », « moins2 » : la deuxième fois dans la même liste, dit autrement) ; « jour » : pour qui veut dormir, au lit ;
+« ferme » : dans l'app, une séance qui s'ouvre après d'autres (un point par séance terminée)."""
 HORS = {
     'fr': {'plus': "Garde-la pour un jour où tu as plus de temps.", 'moins': "Pour un jour où tu as moins de temps.",
-           'debut': "Elle est courte, parfaite pour commencer."},
+           'debut': "Elle est courte, parfaite pour commencer.",
+           'plus2': "Elle est plus longue, idéale un jour de repos.", 'moins2': "Plus courte, elle convient aux jours pressés.",
+           'jour': "À faire dans la journée, pas au lit.", 'ferme': "Elle s’ouvrira au fil de tes séances."},
     'en': {'plus': "Save it for a day when you have more time.", 'moins': "For a day when you have less time.",
-           'debut': "It’s short, perfect for a start."},
+           'debut': "It’s short, perfect for a start.",
+           'plus2': "It’s longer, so keep it for a day off.", 'moins2': "It’s shorter, handy on a busy day.",
+           'jour': "Do it during the day, not in bed.", 'ferme': "It will open as you complete sessions."},
     'es': {'plus': "Guárdala para un día con más tiempo.", 'moins': "Para un día con menos tiempo.",
-           'debut': "Es corta, perfecta para empezar."},
+           'debut': "Es corta, perfecta para empezar.",
+           'plus2': "Es más larga, ideal para un día libre.", 'moins2': "Es más corta, útil cuando vas con prisa.",
+           'jour': "Hazla durante el día, no en la cama.", 'ferme': "Se abrirá a medida que completes sesiones."},
 }
 FAIT = {
  'fr': {
@@ -45,7 +53,7 @@ FAIT = {
   'corpsc02': "ton juge intérieur se tait, et les idées viennent",
   'corpsc03': "tu relâches tout effort, et tu peux t’endormir avant la fin",
   'corpsc04': "tu construis des formes simples, et ton attention s’y pose",
-  'cons02': "tu traverses les sept chakras, à un rythme très lent",
+  'cons02': "à chaque chakra, tu répètes une phrase douce en silence",
   'chakra01': "tu localises les sept chakras, un par un",
   'chakra02': "tu alignes les sept chakras, de la base au sommet",
   'reves01': "tu t’entraînes à reconnaître un rêve pendant que tu rêves",
@@ -96,8 +104,10 @@ FAIT = {
   'buddhi06': "tu relis dix vœux, et tu gardes ceux qui tiennent dans ta vie",
   'buddhi07': "tu montes un escalier jusqu’à la personne que tu deviens",
   'buddhi08': "Tārā te montre la sortie de huit grands dangers",
-  'chi01': "une chaleur douce naît entre tes paumes",
-  'chi02': "une perle descend de ton ventre, puis remonte le long du dos",
+  'chi01': "tes mains se rapprochent et s’écartent, et une chaleur douce naît entre elles",
+  'chi02': "ton attention suit une perle, qui monte à l’inspire et redescend à l’expire",
+  'astr08': "ton double passe de l’autre côté d’un miroir, puis revient",
+  'microd01': "ton corps devient léger, comme attiré par un aimant au plafond",
   'chi03': "debout comme un arbre, tu tiens sans forcer",
   'chi04': "tes pieds et tes mains bougent ensemble, très lentement",
   'visual02': "un papillon vole à côté de toi, et tu suis ses virages",
@@ -171,7 +181,7 @@ FAIT = {
   'corpsc02': "your inner critic goes quiet, and ideas start to come",
   'corpsc03': "you let go of all effort, and you may fall asleep before the end",
   'corpsc04': "you build simple shapes, and your attention settles on them",
-  'cons02': "you move through the seven chakras, at a very slow pace",
+  'cons02': "at each chakra, you silently repeat a gentle phrase",
   'chakra01': "you locate the seven chakras, one by one",
   'chakra02': "you line up the seven chakras, from base to crown",
   'reves01': "you train yourself to recognize a dream while you dream",
@@ -222,8 +232,10 @@ FAIT = {
   'buddhi06': "you reread ten vows, and keep the ones that fit your life",
   'buddhi07': "you climb a staircase to the person you are becoming",
   'buddhi08': "Tārā shows you the way out of eight great dangers",
-  'chi01': "a soft warmth grows between your palms",
-  'chi02': "a pearl travels from your belly, then rises along your spine",
+  'chi01': "your hands move closer, then apart, and a gentle warmth grows between them",
+  'chi02': "your attention follows a pearl that rises as you breathe in and sinks as you breathe out",
+  'astr08': "your double steps through a mirror, then comes back",
+  'microd01': "your body starts to feel light, as if drawn by a magnet on the ceiling",
   'chi03': "standing like a tree, you hold without forcing",
   'chi04': "your feet and hands move together, very slowly",
   'visual02': "a butterfly flies beside you, and you follow its turns",
@@ -297,7 +309,7 @@ FAIT = {
   'corpsc02': "tu juez interior se calla, y llegan las ideas",
   'corpsc03': "sueltas todo esfuerzo, y puedes dormirte antes del final",
   'corpsc04': "construyes formas sencillas, y tu mirada descansa en ellas",
-  'cons02': "recorres los siete chakras, a un ritmo muy lento",
+  'cons02': "en cada chakra, repites en silencio una frase suave",
   'chakra01': "localizas los siete chakras, uno a uno",
   'chakra02': "alineas los siete chakras, de la base a la coronilla",
   'reves01': "te entrenas para reconocer un sueño mientras sueñas",
@@ -348,8 +360,10 @@ FAIT = {
   'buddhi06': "relees diez votos y guardas los que caben en tu vida",
   'buddhi07': "subes una escalera hasta la persona en la que te conviertes",
   'buddhi08': "Tārā te muestra la salida de ocho grandes peligros",
-  'chi01': "un calor suave nace entre tus palmas",
-  'chi02': "una perla baja desde tu vientre y sube por la espalda",
+  'chi01': "tus manos se acercan y se alejan, y un calor suave nace entre ellas",
+  'chi02': "tu atención sigue una perla que sube al inhalar y baja al exhalar",
+  'astr08': "tu doble cruza al otro lado de un espejo y luego regresa",
+  'microd01': "tu cuerpo se vuelve ligero, como atraído por un imán en el techo",
   'chi03': "de pie como un árbol, te sostienes sin forzar",
   'chi04': "tus pies y tus manos se mueven juntos, muy despacio",
   'visual02': "una mariposa vuela a tu lado, y sigues sus giros",

@@ -120,77 +120,98 @@ NIVEAUX = [0, 1, 1, 2]      # 0 = première fois, 1 = quelques fois ou reprise, 
 # prend celles du temps choisi (sq.PLAGES : 5, 10, 20, 30 minutes et plus). « id=clé » : phrase écrite pour cette séance
 # (outil.medis) ; « id » seul : la réponse (le début de la phrase « clé ») et ce que fait la séance ; « + » : séance de sommeil.
 REGLES = sq.regles([
-    ('o:but=1', 'dormir', 'corpsc03=dormir+ tradi10 4minut05 corps04 lieux02 appren01 lieux04 corps05 visual07 corpsc01 cons02 reves02=dormir_voyage+ guides01'),
-    ('o:respiration=2', 'souffle_gene_bol', 'visual04=souffle_gene_bol appren04=souffle_gene_yeux tradi05 4minut01 appren06 visual03 appren07 chi04 visual07 miniav01 guides01'),
-    ('o:emotions=4', 'chagrin_accueil', 'croiss01=chagrin_accueil 4minut08=chagrin_court cons06 ombre07 guides03 savoir02 ombre02 buddhi05 guides01'),
-    ('o:emotions=3', 'severe_paix', 'cons06=severe_paix croiss02=severe_amour ombre04=severe_pardon ombre08 croiss06 ombre09 4minut11 croiss04 ombre05 corpsc02 buddhi02 guides03'),
-    ('o:niveau=0 & o:frein=1', 'premiere_peur', 'appren08=premiere_peur 4minut01=premiere_refuge appren02 appren06 appren01 appren05 guides01 visual07 corpsc01'),
-    ('o:niveau=0', 'premiere', 'appren08=premiere 4minut01=premiere_refuge appren02 appren06 appren01 appren05 appren07 guides01 visual07 miniav01'),
-    ('o:moment=3 & !o:but=1 & !o:frein=2', 'lit', 'corpsc03=lit+ tradi10 corps04 lieux02 visual07 reves02+ guides01'),
-    ('o:esprit=1', 'ressasse_epee', 'buddhi03=ressasse_epee appren05=ressasse_trains tradi10 4minut04 tradi01 appren04 appren02 guides05 consci06 chi02 consci03'),
-    ('o:esprit=2', 'emballe_objet', '4minut04=emballe_objet corps07=emballe_sens appren04 corps04 guides05 lieux01 visual03 shaman03 corpsc01 chi03'),
-    ('o:but=0', 'calmer_refuge', '4minut01=calmer_refuge 4minut05=calmer_corps corps07 corps04 lieux04 corps01 corps05 guides05 lieux02 shaman03 consci03 chi03'),
-    ('o:but=2', 'concentration', 'tradi02=concentration appren02=concentration_souffle appren04=concentration_yeux tradi01 visual03 visual04 visual02 corpsc04 visual07 chakra01 chi02'),
-    ('o:but=3', 'emotions_accueil', 'croiss01=emotions_accueil appren03=emotions_couches cons06 tradi01 tradi03 ombre02 croiss04 buddhi02 guides03 buddhi08 guides01'),
-    ('o:but=4', 'evader_planete', 'miniav02=evader_planete lieux02=evader_pagode 4minut02 tradi05 lieux04 lieux05 lieux06 lieux03 miniav04 miniav03 visual05 visual06 miniav01 shaman02'),
-    ('o:but=5 & o:niveau=3', 'explorer_avance', 'cosmiq01=explorer_avance 3emeoe03 3emeoe02 trance07 tradi06 corps03'),
-    ('o:but=5', 'explorer_reve', 'consci05=explorer_reve guides04=explorer_guide tradi06 tradi01 corps03 lieux05 consci04 savoir01 shaman02 consci01 consci07 reves01'),
-    ('o:frein=1 & !o:niveau=0', 'peur', 'appren08=peur ombre08 ombre09 4minut03 croiss02 ombre03 guides05 guides03 corpsc02 shaman03'),
-    ('o:emotions=2', 'stress_detente', '4minut05=stress_detente 4minut01=stress_refuge corps07 corps04 corps01 lieux04 corps05 corps02 guides05 lieux02 corpsc01 chi03 shaman03'),
-    ('o:ressenti=0', 'nuque_detente', '4minut05=nuque_detente appren01=nuque_balayage corps04 tradi07 corps02 corps05 chi04 corpsc01 chi02'),
-    ('o:posture=3', 'marche', 'tradi05=marche chi04=marche_danse corps03 miniav04 shaman01'),
-    ('o:ressenti=1 & !o:posture=3', 'immobile_marche', 'tradi05=immobile_marche chi04=immobile_danse corps03 chi01 miniav04 appren06'),
-    ('o:ressenti=2 & !o:but=1 & !o:moment=3', 'energie_mains', 'chi01=energie_mains chi02=energie_circulation 4minut10 tradi07 corps04 appren07 chi03 chi04 corpsc01'),
-    ('o:ressenti=4', 'corps_absent', 'appren01=corps_absent chi01=corps_absent_mains tradi07 4minut05 tradi01 corps01 appren06 corpsc01 chakra01 chi04'),
-    ('o:esprit=0', 'saute_souffle', 'appren02=saute_souffle appren05=saute_trains tradi02 appren04 visual02 visual04 corpsc04 visual07 chi02'),
-    ('o:curiosite=0 & o:niveau=3', 'voyages_avance', 'trance07=voyages_avance trance02 trance03 3emeoe04 shaman01'),
-    ('o:curiosite=0', 'voyages_guide', 'guides04=voyages_guide shaman03=voyages_cercle tradi06 corps03 lieux05 consci04 shaman02 savoir01 shaman04 consci01'),
-    ('o:respiration=0', 'souffle_court', 'corps01=souffle_court 4minut05 corps04 corps02 corps05 chi02 corpsc01 chi03'),
-    ('o:frein=4', 'ennui_planete', 'miniav02=ennui_planete visual02=ennui_papillon 4minut02 tradi06 appren06 lieux06 miniav04 miniav03 visual06 miniav01 shaman02'),
-    ('o:frein=3', 'tenir', '4minut10=tenir 4minut09 croiss09 buddhi06 croiss07 consci07'),
-    ('o:aide=5', 'mots_sourire', 'tradi07=mots_sourire ombre01=mots_quatre cons06 croiss03 croiss02 croiss04 guides03 guides01 savoir02'),
-    ('o:aide=1', 'silence', 'learnFirstSilence=silence tradi06=silence_question lieux06 lieux03 lieux01 consci06 chi03 chi02'),
-    ('o:aide=4', 'images_glace', 'lieux06=images_glace visual02=images_papillon 4minut02 lieux05 lieux07 miniav04 visual05 visual06 miniav01 shaman02'),
-    ('o:aide=3', 'sensations_eau', 'corps05=sensations_eau visual03=sensations_cle 4minut05 tradi01 appren06 corps04 chi01 corpsc01 chi04 chi02'),
-    ('o:aide=2 & !o:respiration=2', 'souffle_corps', 'corps01=souffle_corps appren02=souffle_fil tradi03 corps04 ombre01 corps02 chi02 consci03 chi03'),
-    ('o:emotions=1', 'meteo_couches', 'appren03=meteo_couches croiss01=meteo_accueil tradi01 cons06 croiss04 buddhi02 corpsc01 guides03'),
-    ('o:niveau=2', 'reprise', 'appren02=reprise tradi02 appren04 appren07 appren05 chi02 guides01 miniav01'),
-    ('o:imagination=1', 'plage_vagues', 'lieux04=plage_vagues visual04=plage_bol corps05 visual05'),
-    ('o:imagination=0', 'plage_lumiere', 'lieux05=plage_lumiere lieux07 lieux06 visual07 visual06'),
-    ('o:imagination=2', 'plage_sable', 'visual03=plage_sable chi01 tradi01 chi04 visual05'),
-    ('o:imagination=3', 'plage_sel', 'appren07=plage_sel tradi05=plage_foret lieux04 miniav04'),
-    ('o:apres=5', 'lien_guides', 'guides01=lien_guides tradi04 cons06 lieux01 guides02 savoir02 buddhi01'),
-    ('o:apres=2', 'coeur_souffle', 'tradi03=coeur_souffle croiss04=coeur_ouvert cons06 croiss03 guides01 guides03 savoir02'),
-    ('o:apres=1', 'esprit_clair', 'tradi02=esprit_clair appren04 appren02 visual04 appren05 consci06 corpsc04 chi02'),
-    ('o:apres=3 & !o:respiration=2', 'souffle_ample', 'corps04=souffle_ample corps01 corps02 tradi03 chi02 chi03'),
-    ('o:apres=0', 'corps_leger', 'corps05=corps_leger 4minut05 corps04 tradi07 corps03 corpsc01 chi04 chi02'),
-    ('o:apres=4', 'imagination_reveillee', 'visual02=imagination_reveillee 4minut02 lieux06 lieux05 miniav02 visual06 visual05 miniav04 miniav03'),
-    ('o:posture=4', 'partout_refuge', '4minut01=partout_refuge appren04=partout_yeux appren07 visual03 corpsc01 miniav01'),
+    ('o:but=1', 'dormir', 'corpsc03=dormir+ 4minut05 corps04 lieux02 appren01 lieux04 corps05 cons02 tradi10 reves02=dormir_voyage+ guides01 visual07'),
+    ('o:respiration=2', 'souffle_gene_bol', 'visual04=souffle_gene_bol appren04=souffle_gene_yeux 4minut04 appren06 visual03 appren07 tradi05 '
+                                            'miniav01=gene_train guides01=gene_visages visual07 chi04'),
+    ('o:emotions=4', 'chagrin_accueil', 'croiss01=chagrin_accueil 4minut08=chagrin_court savoir02 cons06 guides01 guides03 ombre02 buddhi05'),
+    ('o:emotions=3', 'severe_paix', 'cons06=severe_paix croiss02=severe_amour ombre04=severe_pardon ombre08 buddhi02 guides03 ombre05 corpsc02'),
+    # « jamais médité » : seulement des séances qui apprennent à méditer
+    ('o:niveau=0 & o:frein=1', 'premiere_peur', 'appren08=premiere_peur appren02 appren01 appren05 appren06 appren07 learnFirstSilence'),
+    ('o:niveau=0 & !o:frein=1', 'premiere', 'appren08=premiere appren02 appren06 appren01 appren05 appren07 appren04 learnFirstSilence'),
+    ('o:moment=3 & !o:but=1 & !o:frein=2', 'lit', 'corpsc03=lit+ corps04 lieux02 corps05 tradi10 4minut05 reves02+ visual07 guides01'),
+    ('o:esprit=1', 'ressasse_epee', 'buddhi03=ressasse_epee appren05=ressasse_trains 4minut04 tradi02 tradi10 tradi01 appren04 guides05 chi02 consci06 consci03'),
+    ('o:esprit=2', 'emballe_objet', '4minut04=emballe_objet corps07=emballe_sens 4minut01 appren04 corps04 guides05 visual03 shaman03 lieux01 consci03'),
+    ('o:but=0', 'calmer_refuge', '4minut01=calmer_refuge 4minut05=calmer_corps corps07 corps04 lieux04 corps01 corps05 lieux02 guides05 shaman03 consci03'),
+    ('o:but=2', 'concentration', 'tradi02=concentration appren02=concentration_souffle appren04=concentration_yeux visual03 visual04 visual02 4minut03 chi02 corpsc04 visual07'),
+    ('o:but=3', 'emotions_accueil', 'croiss01=emotions_accueil appren03=emotions_couches tradi01 cons06 tradi03 savoir02 buddhi02 guides03 ombre02 guides01'),
+    ('o:but=4', 'evader_planete', 'miniav02=evader_planete lieux02=evader_pagode 4minut02 lieux04 lieux05 lieux06 lieux03 miniav01 4minut01 visual06 visual05 miniav04 miniav03'),
+    ('o:but=5 & o:niveau=3', 'explorer_avance', 'cosmiq01=explorer_avance 3emeoe03 3emeoe02 trance07 astr08 microd01 consci05 consci04 savoir01 reves01 corps03 tradi06'),
+    ('o:but=5 & !o:niveau=3', 'explorer_reve', 'consci05=explorer_reve guides04=explorer_guide corps03 consci04 savoir01 tradi06 shaman02 lieux05 consci01 reves01'),
+    ('o:frein=1 & !o:niveau=0', 'peur', 'appren08=peur appren02 ombre08 tradi06 ombre01 appren01 4minut03 corps02 croiss02 corpsc02'),
+    ('o:emotions=2', 'stress_detente', '4minut05=stress_detente 4minut01=stress_refuge corps04 corps01 lieux04 corps05 lieux02 corps02 guides05 shaman03 chi02 consci03'),
+    ('o:ressenti=0', 'nuque_detente', '4minut05=nuque_detente appren01=nuque_balayage corps02 corps04 tradi07 corps05 chi02 chi04'),
+    ('o:posture=3', 'marche', 'tradi05=marche~ chi04=marche_danse~ corps03 miniav04 shaman01'),
+    ('o:ressenti=1 & !o:posture=3', 'immobile_marche', 'tradi05=immobile_marche~ chi04=immobile_danse~ appren06 corps03=double_marche chi01 miniav04'),
+    ('o:ressenti=2 & !o:but=1 & !o:moment=3', 'energie_mains', 'chi01=energie_mains chi02=energie_circulation corps04 4minut10 chi03 chi04'),
+    ('o:ressenti=4', 'corps_absent', 'appren01=corps_absent chi01=corps_absent_mains tradi07 4minut05 corps01 tradi01 visual03 chi02 corpsc01 chakra01'),
+    ('o:esprit=0', 'saute_souffle', 'appren02=saute_souffle appren05=saute_trains tradi02 4minut03 appren04 visual04 visual02 chi02 corpsc04 visual07 4minut04'),
+    ('o:esprit=3', 'images_deja', 'visual02 4minut02 lieux06 consci05 miniav02 savoir01 miniav01 lieux05 visual06 visual05'),
+    ('o:esprit=4', 'pose_vite', 'tradi02 learnFirstSilence tradi06 lieux01 consci06 corpsc04 lieux03'),
+    ('o:curiosite=0 & o:niveau=3', 'voyages_avance', 'trance07=voyages_avance microd01 astr08 trance02 trance03 3emeoe04 corps03 shaman03 savoir01 shaman02'),
+    ('o:curiosite=0 & !o:niveau=3', 'voyages_guide', 'guides04=voyages_guide shaman03=voyages_cercle corps03 lieux05 consci04 savoir01 shaman02 consci01 shaman04 4minut02'),
+    ('o:aide=5', 'mots_sourire', 'tradi07=mots_sourire ombre01=mots_quatre cons06 croiss02 guides01 savoir02 guides03'),
+    ('o:aide=1', 'silence', 'learnFirstSilence=silence tradi06=silence_question lieux06 lieux03 lieux01 consci06 chi03'),
+    ('o:aide=4', 'images_glace', 'lieux06=images_glace visual02=images_papillon 4minut02 4minut01 lieux05 lieux07 miniav01 shaman02 visual05 visual06 miniav04'),
+    ('o:aide=3', 'sensations_eau', 'corps05=sensations_eau visual03=sensations_cle 4minut05 appren06 tradi01 chi01 chi02 corps04 corpsc01 chi04'),
+    ('o:aide=2 & !o:respiration=2', 'souffle_corps', 'corps01=souffle_corps appren02=souffle_fil tradi03=souffle_tonglen corps04 corps02 chi02'),
+    ('o:aide=0', 'voix', 'guides05 lieux02 lieux04 4minut02 4minut01 corps05 miniav01 guides04 shaman02'),
+    ('o:frein=4', 'ennui_planete', 'miniav02=ennui_planete visual02=ennui_papillon 4minut02 lieux06 appren06 miniav01 shaman02 visual06 miniav04 miniav03'),
+    ('o:frein=3', 'tenir', '4minut10=tenir croiss09 buddhi06 4minut09 croiss07 consci07'),
+    ('o:frein=2 & !o:but=1', 'peur_endormir', 'appren04 4minut04 appren06 tradi05 visual03 appren07 chi04 chi03'),
+    ('o:frein=0 & o:temps=0,1', 'manque_temps', '4minut05 4minut03 4minut01 tradi02 learnFirstSilence 4minut02'),
+    ('o:respiration=0', 'souffle_court', 'corps01=souffle_court 4minut05 corps04 corps02 chi02'),
+    ('o:respiration=1', 'souffle_ignore', 'appren02 learnFirstSilence=ignore_air tradi02=ignore_nez corps01 corps02 corps04 chi02'),
+    ('o:emotions=1', 'meteo_couches', 'appren03=meteo_couches croiss01=meteo_accueil tradi01 buddhi02 corpsc01'),
+    ('o:niveau=2', 'reprise', 'appren02=reprise appren08 tradi02 appren04 appren05 appren07 chi02'),
+    ('o:moment=4', 'tension_monte', '4minut04 4minut05 corps07 4minut01 corps01 corps04 corps05 shaman03 guides05'),
+    ('o:moment=2', 'fin_journee', 'tradi10 croiss03 guides01 lieux02 4minut03 corps05 lieux07'),
+    ('o:moment=0', 'reveil', 'lieux05 corps04 chi01 4minut03 lieux03 chi02 chi04 chi03 consci07'),
+    ('o:moment=1', 'pause_jour', 'appren06 appren04 4minut01 4minut05 lieux04 visual03 tradi05'),
+    ('o:curiosite=1', 'curieux', 'lieux05 corps03 miniav02 guides04 miniav01 guides05 savoir01 visual06 4minut02'),
+    ('o:apres=5', 'lien_guides', 'guides01=lien_guides tradi04 lieux01 shaman02 cons06 guides02 buddhi01'),
+    ('o:apres=2', 'coeur_souffle', 'tradi03=coeur_souffle croiss04=coeur_ouvert cons06 4minut03 guides01 savoir02 guides03 croiss03'),
+    ('o:apres=1', 'esprit_clair', 'tradi02=esprit_clair appren04 appren02 visual04 appren05 chi02 learnFirstSilence consci06 corpsc04'),
+    ('o:apres=3 & !o:respiration=2', 'souffle_ample', 'corps04=souffle_ample corps01 corps02 chi02'),
+    ('o:apres=0', 'corps_leger', 'corps05=corps_leger 4minut05 corps04 tradi07 corps03 chi04'),
+    ('o:apres=4', 'imagination_reveillee', 'visual02=imagination_reveillee 4minut02 lieux06 lieux05 miniav02 miniav01 consci05 visual06 visual05 miniav04 miniav03'),
+    ('o:imagination=1', 'plage_vagues', 'lieux04=plage_vagues visual04=plage_bol corps05'),
+    ('o:imagination=0', 'plage_lumiere', 'lieux05=plage_lumiere corps04 corps03 lieux07 lieux06 guides03 visual07'),
+    ('o:imagination=2', 'plage_sable', 'visual03=plage_sable chi01 tradi01 tradi05 chi04'),
+    ('o:imagination=3', 'plage_sel', 'appren07=plage_sel tradi05=plage_foret lieux04 appren06 miniav04'),
+    ('o:posture=4', 'partout_refuge', '4minut01=partout_refuge appren04=partout_yeux 4minut04 4minut03 appren07 visual03'),
+    ('o:posture=2', 'allonge', 'appren01 4minut05 corps05 corps04 corps01 consci02 chakra01 visual07'),
+    ('o:respiration=3', 'souffle_calme', 'tradi02 learnFirstSilence corps01 lieux01 consci06'),
+    ('o:niveau=0', 'court_debut', '4minut01 4minut05 4minut03 cons06'),
     # en réserve : le temps choisi, quand les autres réponses n'ont pas assez de séances de cette durée
-    ('o:temps=0', 'court_refuge', '4minut01=court_refuge 4minut02=court_souvenir 4minut05=court_corps 4minut03=court_gratitude tradi01=court_sensations tradi06=court_question tradi02=court_point'),
-    ('o:temps=1', 'temps_10', 'lieux04 croiss03 appren04 corps03 appren06 corps04'),
-    ('o:temps=2', 'temps_20', 'lieux02 corps05 chi01 visual03 buddhi06 croiss03 guides05'),
-    ('o:temps=3', 'temps_30', 'guides01 chi02 miniav01 chi04 corpsc01 savoir01 shaman03 savoir02 shaman02 chakra01'),
+    ('o:temps=0', 'court_refuge', '4minut01=court_refuge 4minut02=court_souvenir 4minut05=court_corps 4minut03=court_gratitude'),
+    ('o:temps=0 & !o:niveau=0', 'court_suffit', '4minut05 4minut03 4minut02 4minut01 cons06'),
+    ('o:temps=1', 'temps_10', 'lieux04 appren04 corps03 appren06 corps04 croiss03'),
+    ('o:temps=2', 'temps_20', 'lieux02 corps05 chi01 visual03 guides05'),
+    ('o:temps=3', 'temps_30', 'guides01 chi02 miniav01 savoir01 shaman03 savoir02 shaman02 chakra01'),
 ])
+# Les séances de chaque direction de la boussole, courtes et longues : l'une d'elles ouvre la liste, ou la suit
 BASES = sq.bases({
-    'souffle': ('souffle_1', 'corps01=souffle_1 appren02=souffle_2 corps04=souffle_3 4minut01=souffle_4 tradi02 tradi03 corps02 ombre01 corps05 chi02 consci03 corpsc01'),
-    'corps': ('corps_1', 'corps05=corps_1 appren01=corps_2 visual03=corps_3 4minut05 tradi07 tradi01 appren06 corps03 corps04 corpsc01 chi02 chi04 chakra01'),
-    'images': ('images_1', 'lieux04=images_1 lieux06=images_2 miniav02=images_3 4minut02 4minut01 lieux05 lieux07 miniav01 miniav04 visual05 shaman02 savoir02'),
-    'voyage': ('voyage_1', 'consci04=voyage_1 consci05=voyage_2 guides04=voyage_3 tradi06 4minut01 corps03 lieux05 savoir01 shaman03 shaman02 consci01'),
-    'coeur': ('coeur_1', 'cons06=coeur_1 croiss03=coeur_2 ombre01=coeur_3 4minut03 tradi03 tradi04 croiss02 croiss04 guides01 savoir02 guides03'),
-    'attention': ('attention_1', 'tradi02=attention_1 appren05=attention_2 appren04=attention_3 tradi01 appren06 appren07 visual04 chi02 corpsc04 chakra01 visual07 consci06'),
+    'souffle': ('souffle_1', 'corps01=souffle_1 appren02=souffle_2 corps04=souffle_3 tradi02=souffle_5 learnFirstSilence=souffle_7 tradi03=souffle_6 corps02 chi02'),
+    'corps': ('corps_1', 'corps05=corps_1 appren01=corps_2 4minut05 corps04 corps02 tradi07 corps01 chi01 chi02 chi04 chakra01 corpsc01'),
+    'images': ('images_1', 'lieux04=images_1 lieux06=images_2 miniav02=images_3 4minut02 4minut01 visual02 lieux05 lieux02 miniav01 lieux07 visual06 visual05 visual07 miniav04 miniav03'),
+    'voyage': ('voyage_1', 'consci04=voyage_1 consci05=voyage_2 guides04=voyage_3 tradi06 corps03 lieux05 savoir01 shaman03 shaman02 guides05 consci01 shaman04 shaman01 reves01 guides02'),
+    'coeur': ('coeur_1', 'cons06=coeur_1 croiss03=coeur_2 ombre01=coeur_3 4minut03 tradi03 tradi04 croiss04 croiss02 guides01 savoir02 guides03 buddhi02'),
+    'attention': ('attention_1', 'tradi02=attention_1 appren05=attention_2 appren04=attention_3 learnFirstSilence tradi01 appren02 appren06 visual03 visual04 appren07 chi02 consci06 corpsc04'),
 })
 # Une réponse écarte des séances : pas de souffle pour qui le suivre gêne, pas de séance de sommeil pour qui craint de
-# s'endormir, pas de voyage intérieur pour qui n'en veut pas, pas de décor à construire pour qui imagine peu.
+# s'endormir, pas de voyage intérieur pour qui n'en veut pas, pas de décor à construire pour qui imagine peu. '@lit' : au lit
+# pour mieux dormir, seulement les séances calmes (sq.CALMES), et une seule qui réveille, « dans la journée » (marque « ~ »).
 EXCLUS_SEANCES = [
-    ('o:respiration=2', 'corps01 corps02 corps04 appren02 ombre01 tradi03'),
+    ('o:but=1 & o:moment=3', '@lit'),
+    ('o:respiration=2', 'corps01 corps02 corps04 appren02 appren08 ombre01 tradi02 tradi03 learnFirstSilence chi02 consci02'),
     ('o:frein=2 & !o:but=1', 'corpsc03 reves02 consci02'),
     ('o:curiosite=2', 'guides02 guides03 guides04 guides05 savoir01 savoir02 shaman01 shaman02 shaman03 shaman04 consci01 consci03 consci04 '
-                      'consci05 consci07 trance02 trance03 trance07 3emeoe02 3emeoe03 3emeoe04 cosmiq01 reves01'),
+                      'consci05 consci07 trance02 trance03 trance07 3emeoe02 3emeoe03 3emeoe04 cosmiq01 reves01 microd01 astr08 corps03'),
     ('o:imagination=4', 'visual02 visual05 visual06 visual07 miniav02 miniav03 miniav04 consci05 3emeoe02 3emeoe03 lieux07'),
     ('o:ressenti=1 | o:frein=4', 'chi03 learnFirstSilence'),
-    ('o:niveau=3', 'appren08'), ('o:niveau=3 & !o:aide=1', 'learnFirstSilence'),   # les « premières » séances, pas pour une habitude
+    ('o:niveau=3', 'appren08 learnFirstSilence'),   # les « premières » séances, pas pour une habitude
     ('o:moment=0,1 & !o:but=1', 'tradi10 croiss03'),   # le bilan de la journée : pas au réveil ni à la pause de midi
+    ('o:moment=3 & !o:posture=3 & !o:ressenti=1', 'tradi05 chi03 chi04 shaman01'),   # au lit : ni debout, ni en marche
 ]
 # « Ce que tes réponses disent ensemble » : deux réponses reliées par phrase (outil.liens_rep), deux phrases au plus
 LIENS = [
@@ -208,9 +229,10 @@ LIENS = [
 ]
 # « Ton premier pas » : le moment choisi, et la première séance de la liste ({m}) ; pour mieux dormir, le soir au lit avec
 # une séance de sommeil, quel que soit le moment choisi
-COURTES = 'calmer_refuge,calmer_corps,stress_detente,stress_refuge,emballe_objet,emballe_sens,chagrin_court,premiere_refuge'
+COURTES = 'tension_monte,calmer_refuge,calmer_corps,stress_detente,stress_refuge,emballe_objet,emballe_sens,chagrin_court,court_debut'
 PREMIER = [('o:but=1', 'lit', 'dormir,dormir_voyage'), ('o:moment=4', 'tension', COURTES), ('o:moment=3 & o:frein=2', 'lit_assis'),
-           ('o:moment=3', 'lit', 'lit'), ('o:moment=0', 'reveil'), ('o:moment=1', 'pause'), ('o:moment=2', 'soir')]
+           ('o:moment=3', 'lit', 'lit'), ('o:moment=0 & !o:niveau=0', 'reveil', 'reveil'), ('o:moment=1 & !o:niveau=0', 'pause', 'pause_jour'),
+           ('o:moment=2 & !o:niveau=0', 'soir', 'fin_journee'), ('o:moment=0', 'reveil'), ('o:moment=1', 'pause'), ('o:moment=2', 'soir')]
 # Conseils sur mesure : clé du texte (outil.conseils du JSON) → condition data-si (« !o:x=1 » plutôt que « o:x!=1 » : vrai
 # aussi quand la question manque, pour « Revoir » un résultat de l'ancienne version à 7 questions). Le bilan en garde trois, dans l'ordre
 # URGENTS + DEBUT + PREMIERS[famille] + ORDRE ; sans aucun conseil, le repli de la famille (familles[k].conseil).

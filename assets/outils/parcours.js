@@ -74,30 +74,36 @@
    « icones » dans la configuration : { ic: description } dans la langue de la page (courte description de l'objet
    peint, outil.icones du JSON). Règle des images du site : chaque icône dessinée ici porte cette description en alt et
    en title ; aria-hidden la garde hors de la lecture vocale (elle double le titre ou la réponse).
-   12-12 (méditations de fin de quiz, demande d'Edouard ; _tools/outils_ui/seances_quiz.py) :
-   « medis » dans la configuration : {r: [[condition, [[id, clé, si?], …]], …], b: {clé de résultat: [[id, clé, si?], …]},
-   t: {clé: phrase « pourquoi »}, niv?: {q, v}, min?: {q, v}, n?: 5, plancher?: 3}. Un résultat qui contient
-   <div data-medis> (titre, <p data-medis-p>, <ul>) reçoit trois à cinq séances de l'app, prises dans
+   12-12 et 18-12 (méditations de fin de quiz, demande d'Edouard ; _tools/outils_ui/seances_quiz.py) :
+   un résultat qui contient <div data-medis> (titre, <p data-medis-p>, <ul>) reçoit trois à cinq séances de l'app, prises dans
    <template data-medis-l> (chaque séance une fois dans la page : data-id, data-min, data-niv 0/1/2, data-o0 = ouverte dès
-   le premier jour). Choix : les règles vraies d'abord, dans leur ordre (deux séances au plus par règle), puis une séance du
-   résultat (b), davantage seulement pour arriver à trois ; le temps visé (min : réponse → minutes) et l'expérience (niv :
-   réponse → 0 première fois, 1, 2 pratique installée ; sans question, dans l'app, 5 séances terminées → 1, 20 → 2) ; jamais
-   de séance avancée sans pratique installée. Chaque séance dit sa phrase (t[clé]), celle de la règle la plus importante qui
-   l'a appelée. Dans l'app (pont v2, appels prudents) : MDO.seanceOuverte → les séances ouvertes d'abord, une séance fermée
-   seulement s'il le faut ; MDO.seancesApp → une séance déjà écoutée passe après les autres et porte « Déjà écoutée le
-   3 décembre » (aujourd'hui, hier) ; MDO.surSeancesApp → à chaque « mdo-seances », le choix, l'ordre et ces mentions sont
-   refaits (Android : les séances arrivent parfois après le chargement). Hors de l'app, tout marche sans ces informations.
-   « si » (facultatif, dans une règle ou une base) : condition propre à une séance (« !o:respiration=2 » : pas de séance sur
-   le souffle pour qui il est gênant). <a data-medis-lien> dans un résultat : lien et titre de la première séance proposée
-   (le premier pas du bilan) ; sans séance, son bloc [data-medis-un] disparaît.
+   le premier jour). « medis » dans la configuration :
+     r  [[condition, clé, suite], …] : ce que dit une réponse, puis ses séances dans l'ordre écrit. La suite :
+        « corps01=clé corps04 corpsc03=dormir+ chi04~ » ; « =clé » : cette phrase écrite, sinon la phrase composée « @clé » ;
+        « + » : séance de sommeil ; « ~ » : séance qui réveille, gardée pour la journée. Forme longue admise :
+        [[condition, [[id, clé, si?, 1 ou 2?], …]], …] (« si » : condition propre à une séance)
+     b  {résultat: [clé, suite]} : les séances du style ou du profil nommé par le titre du bilan
+     t  {clé: phrase « pourquoi »} ; a, s, j : phrase composée = la réponse (a[clé]) + j + ce que fait la séance (s[id])
+     x  [[condition, « id id … », 1?], …] : une réponse écarte des séances ; 1 : au lit pour dormir, seules restent possibles les « ~ »
+     min {q, v, p} : la question du temps, les minutes visées et [au moins, au plus] pour chaque option
+     niv {q, v} : réponse → 0 première fois, 1, 2 pratique installée ; sans question, dans l'app, 5 séances terminées → 1, 20 → 2
+     vise {résultat: minutes}, mix [[au moins, au plus], …] : quiz sans question de temps (une séance au moins dans chaque plage)
+     h  {plus, moins, plus2, moins2, debut, jour, ferme} : la mention ajoutée à la phrase ; n 5, plancher 3, court 7
+   Choix (medisChoix), dans cet ordre :
+     1. une séance et une raison (le début de la phrase, jusqu'aux deux-points) ne servent qu'une fois par liste ;
+     2. le style du titre se voit tout de suite : une de ses séances ouvre la liste, ou la suit quand une autre doit passer
+        devant (une première fois commence court, une séance de sommeil plus longue) ; aucune de cette durée : la plus proche ;
+     3. le temps choisi : trois séances au moins, dont la première ; hors de ce temps, la phrase le dit ;
+     4. ensuite les réponses, les plus fortes d'abord ; jamais de séance avancée sans pratique installée ;
+     5. au lit pour dormir : rien qui réveille, sauf une séance au plus, en dernier, et sa phrase dit « dans la journée ».
+   Dans l'app (pont v2, appels prudents) : MDO.seanceOuverte → les séances ouvertes d'abord, une séance fermée seulement s'il le
+   faut, et sa phrase dit qu'elle s'ouvrira ; MDO.seancesApp → une séance déjà écoutée passe après les autres et porte « Déjà
+   écoutée le 3 décembre » (aujourd'hui, hier) ; MDO.surSeancesApp → à chaque « mdo-seances », le choix, l'ordre et ces mentions
+   sont refaits (Android : les séances arrivent parfois après le chargement). Hors de l'app, tout marche sans ces informations.
+   <a data-medis-lien> dans un résultat : lien et titre de la première séance proposée (le premier pas du bilan) ;
+   data-medis-cles="clé,clé" : la première proposée pour l'une de ces raisons ; sans séance, son bloc [data-medis-un] disparaît.
+   « {r:ID} » dans une phrase (t) et <span data-rep="ID"> : la réponse donnée, dans les mots de la personne.
    Atome « cle:X » (toutes les conditions) : le résultat affiché est X.
-   18-12 : le temps choisi compte (« min » : {q, v, p: [[minutes au moins, au plus] de chaque option]}) : trois séances au moins
-   dans ce temps, dont la première ; une première fois commence par une séance courte (« court », 7 minutes), et une séance de
-   sommeil (1 en quatrième : [id, clé, si, 1]) peut passer devant. Une séance hors de ce temps le dit (« h » : {plus, moins,
-   debut}). « x » : [[condition, [id, …]], …], une réponse écarte des séances. Clé « @clé » : phrase composée, la réponse de la
-   personne (« a ») + « j » + ce que fait la séance (« s » : {id: …}). Quiz sans question de temps : « vise » {résultat: minutes}, et
-   une seule séance au-delà du double, tant que d'autres conviennent. « {r:ID} » dans une phrase (t) et <span data-rep="ID"> : la réponse donnée, dans les mots de la
-   personne. data-medis-cles="clé,clé" sur [data-medis-lien] : la première séance proposée pour l'une de ces raisons.
    « exclus » dans la configuration (mode profil) : [[condition, profil], …], une réponse écarte un profil qui la contredit. */
 (function () {
   'use strict';
@@ -704,6 +710,18 @@
       var a = (MD.a || {})[k.slice(1)], f = (MD.s || {})[x[0]];
       return a && f ? a + (MD.j || ': ') + f + '.' : '';
     }
+    function raisonMd(x) {   // ce qui amène la séance : le début de sa phrase, jusqu'aux deux-points (la réponse ou le résultat)
+      var p = phraseMd(x), n = p.search(/\s*:\s/);
+      return (n > 0 ? p.slice(0, n) : p).toLowerCase();
+    }
+    function suiteMd(cle, xs) {   // « corps01=clé corps04 corpsc03=dormir+ chi04~ » → [[id, clé, si, 1 sommeil ou 2 dans la journée]] ; sans « = » : « @cle »
+      if (typeof xs !== 'string') return xs || [];
+      return xs.split(' ').map(function (t) {
+        var m = /^([\w-]+)(?:=([\w-]+))?([+~]?)$/.exec(t) || ['', t];
+        return [m[1], m[2] || '@' + cle, '', m[3] === '+' ? 1 : m[3] === '~' ? 2 : 0];
+      });
+    }
+    function baseMd(cle) { var b = (MD.b || {})[cle] || []; return typeof b[1] === 'string' ? suiteMd(b[0], b[1]) : b; }
     function medisChoix(r, R, QQ) {
       var L = seancesL(), Hs = historique(), N = Math.max(1, +MD.n || 5), MIN = Math.min(N, Math.max(1, +MD.plancher || 3));
       var exp = reponseQ(MD.niv, R, QQ);
@@ -712,71 +730,103 @@
       var iT = MD.min && MD.min.p ? indexQ(String(MD.min.q), QQ) : -1, jT = iT >= 0 && R[iT] && R[iT].length ? R[iT][0] : -1;
       var pl = jT >= 0 ? MD.min.p[jT] || null : null;   // le temps choisi : [minutes au moins, minutes au plus]
       var court = pl && !pl[0] ? pl[1] : MD.court || 7;   // « courte » : le temps le plus court, sinon 7 minutes
-      var non = {}, meil = {}, g = 0, deb = null;
-      (MD.x || []).forEach(function (x) { if (vrai(x[0], r, R, QQ)) x[1].forEach(function (id) { non[id] = 1; }); });   // une réponse écarte des séances
+      var non = {}, lit = {}, tous = [], g = 0, deb = null, TH = {};
+      (MD.x || []).forEach(function (x) {   // une réponse écarte des séances ; 1 en troisième : au lit pour dormir, sauf « dans la journée »
+        if (vrai(x[0], r, R, QQ)) (typeof x[1] === 'string' ? x[1].split(' ') : x[1]).forEach(function (id) { (x[2] ? lit : non)[id] = 1; });
+      });
+      function ecart(x) { return pl ? Math.max(0, pl[0] - x.min, x.min - pl[1]) : 0; }
       function cout(x) {   // plus petit = proposé d'abord
-        var c = x.base ? 1.2 + x.k * 0.6 : x.g * 0.45 + x.k * 1.5;   // la 2e séance d'une réponse passe après trois autres réponses
-        if (pl) { if (!x.dans && !x.dort) c += 1.5 + Math.min(1.5, Math.max(pl[0] - x.min, x.min - pl[1]) / Math.max(5, vise)); }
+        var c = (x.base ? 1.2 : Math.min(x.g, 6) * 0.25 + Math.max(0, x.g - 6) * 0.04) + x.k * 0.4;   // les réponses les plus fortes d'abord, puis l'ordre écrit pour chacune
+        if (pl) { if (!x.dans && !x.dort) c += 2 + Math.min(1.5, ecart(x) / Math.max(5, vise)); }
         else if (vise > 0 && !x.dort) { var d = x.min - vise; c += d > 0 ? Math.min(2.4, d / vise) : Math.min(0.8, -d / vise * 0.5); }
         if (exp === 0 && x.niv === 1) c += 0.35;
         if (x.ouv === false) c += 8;                 // fermée dans l'app : seulement s'il le faut
-        else if (x.ouv === null && !x.o0) c += 0.5;  // sur le site : celles qu'on écoute dès le premier jour passent devant
+        else if (x.ouv === null && !x.o0) c += 0.3;  // sur le site : celles qu'on écoute dès le premier jour passent devant
         if (x.vu) c += 1.6;                          // déjà écoutée : après celles qui ne l'ont pas encore été
         return c;
       }
       function regle(xs, rg, base) {
         var ys = [];
         xs.forEach(function (x, n) {
-          var id = String(x[0]), li = L[id]; if (!li || non[id] || !phraseMd(x)) return;
+          var id = String(x[0]), li = L[id], jour = x[3] === 2 && lit[id]; if (!li || non[id] || (lit[id] && !jour) || !phraseMd(x)) return;
           var niv = +li.getAttribute('data-niv') || 0, min = +li.getAttribute('data-min') || 0;
           if ((niv > 1 && exp !== 2) || (x[2] && !vrai(x[2], r, R, QQ))) return;   // jamais de séance avancée pour qui débute
-          ys.push({ id: id, t: String(x[1]), g: rg, n: n, base: base, dort: !!x[3], min: min, niv: niv, ouv: ouverte(id), o0: li.hasAttribute('data-o0'),
-                    vu: Hs.vu[id] || '', dans: !pl || (min >= pl[0] && min <= pl[1]) });
+          ys.push({ id: id, t: String(x[1]), g: rg, n: n, base: base, dort: x[3] === 1, jour: !!jour, min: min, niv: niv, ouv: ouverte(id), o0: li.hasAttribute('data-o0'),
+                    vu: Hs.vu[id] || '', ra: raisonMd(x), dans: !pl || (min >= pl[0] && min <= pl[1]) });
         });
         // pour une même réponse : les séances ouvertes, puis celles du temps choisi (une séance de sommeil plus longue garde sa place), puis l'ordre écrit
         var rg2 = function (x) { return (x.dans ? 0 : 1) + (x.dort && x.min >= pl[0] ? 0 : 1); };
         ys.sort(function (a, b) { return (a.ouv === false) - (b.ouv === false) || (pl ? rg2(a) - rg2(b) : 0) || a.n - b.n; });
         ys.forEach(function (x, k) {
-          x.k = k; x.c = cout(x); if (!meil[x.id] || x.c < meil[x.id].c) meil[x.id] = x;   // sa meilleure raison
-          if (exp || x.niv || x.dort || x.ouv === false || x.min > court) return;   // la première séance d'une première fois : courte, dans l'ordre écrit
-          x.c0 = (base ? 1.2 + x.n * 0.6 : rg * 0.45 + x.n * 1.5) + (x.vu ? 1.6 : 0); if (!deb || x.c0 < deb.c0) deb = x;
+          x.k = k; x.c = cout(x); tous.push(x);
+          if (exp || x.niv || x.dort || x.jour || x.ouv === false || x.min > court) return;   // la première séance d'une première fois : courte, dans l'ordre écrit
+          x.c0 = (base ? 99 : rg * 0.25) + x.n * 1.5 + (x.vu ? 1.6 : 0); if (!deb || x.c0 < deb.c0) deb = x;
         });
       }
-      (MD.r || []).forEach(function (x) { if (x && x[1] && vrai(x[0], r, R, QQ)) regle(x[1], g++, false); });
-      regle((MD.b || {})[r.cle] || [], 'b', true);
-      if (pl && deb) meil[deb.id] = deb;
-      var ok = Object.keys(meil).map(function (id) { return meil[id]; });
-      ok.sort(function (a, b) { return a.c - b.c || (a.id < b.id ? -1 : 1); });
-      var out = [], par = {}, nb = 0, nd = 0, lg = 0, tete = pl ? deb : null;
-      function libre(x) { return out.indexOf(x) < 0 && x.ouv !== false; }
-      function place(x) { return x.base ? nb < 1 : (par[x.g] || 0) < 2; }   // deux séances au plus par réponse, une du résultat
-      function prend(x) { out.push(x); if (x.base) nb++; else par[x.g] = (par[x.g] || 0) + 1; if (x.dans) nd++; }
-      function chacune(f) { ok.forEach(function (x) { if (out.length < N && libre(x) && f(x)) prend(x); }); }
+      (MD.r || []).forEach(function (x) {
+        if (x && x[1] && vrai(x[0], r, R, QQ)) regle(typeof x[1] === 'string' ? suiteMd(x[1], x[2]) : x[1], g++, false);
+      });
+      var bs = baseMd(r.cle); bs.forEach(function (x) { TH[x[0]] = 1; }); regle(bs, 'b', true);
+      tous.sort(function (a, b) { return a.c - b.c || (a.id < b.id ? -1 : 1); });
+      var out = [], tete = pl ? deb : null, style = null;
+      function libre(x, sauf) {   // une séance et une raison ne servent qu'une fois par liste : la suivante s'appuie sur une autre réponse, ou sur le résultat
+        return !out.some(function (y) { return y !== sauf && (y === x || y.id === x.id || y.ra === x.ra || y.g === x.g); });
+      }
+      function compte(f) { return out.filter(f).length; }
+      function dans(x) { return x.dans; }
+      function bonne(x) { return x.ouv !== false && !x.jour; }
+      function chacune(f, fermees) { tous.forEach(function (x) { if (out.length < N && !x.jour && (fermees || x.ouv !== false) && libre(x) && f(x)) out.push(x); }); }
+      // le style du titre se voit tout de suite : une de ses séances ouvre la liste, ou la suit quand une autre doit passer devant
+      var st = tous.filter(function (x) { return TH[x.id] && bonne(x); }).sort(function (a, b) { return ecart(a) - ecart(b) || a.c - b.c; });
       if (pl) {   // le temps choisi : trois séances au moins, dont la première (une première fois commence court, une séance de sommeil plus longue peut passer devant)
-        tete = tete || ok.filter(function (x) { return libre(x) && (x.dans || (x.dort && x.min > pl[1])); })[0] || null;
-        if (tete) prend(tete);
-        chacune(function (x) { return nd < MIN && x.dans && place(x); });
-        chacune(function (x) { return nd < MIN && x.dans; });
+        var un = tous.filter(function (x) { return bonne(x) && (x.dans || (x.dort && x.min > pl[1])); })[0] || null;
+        tete = tete || (un && un.dort ? un : st[0] && st[0].dans ? st[0] : un);
+      } else tete = st[0] || null;
+      if (tete) out.push(tete);
+      var la = tete && TH[tete.id] && (tete.dans || !st.some(dans));   // la première est déjà dans le style, et dans le temps choisi
+      if (!la) { style = st.filter(function (x) { return libre(x) && (x.dans || !st.some(dans)); })[0] || null; if (style) out.push(style); }
+      if (pl) {
+        var manque = function (x) { return x.dans && compte(dans) < MIN; };
+        chacune(manque);
+        tous.forEach(function (x) {   // sa raison est prise : la séance qui la tient en prend une autre, si elle en a une
+          if (!bonne(x) || !manque(x) || out.some(function (y) { return y.id === x.id; })) return;
+          var y = out.filter(function (z) { return z.ra === x.ra || z.g === x.g; }); if (y.length !== 1) return;
+          var autre = tous.filter(function (z) { return z.id === y[0].id && z.ra !== x.ra && z.g !== x.g && !z.jour && libre(z, y[0]); })[0]; if (!autre) return;
+          if (y[0] === tete) tete = autre;
+          if (y[0] === style) style = autre;
+          out[out.indexOf(y[0])] = autre; out.push(x);
+        });
+        chacune(manque, true);   // dans l'app, trop peu de séances ouvertes de cette durée : une séance à ouvrir bientôt, et sa phrase le dit
       }
+      var jr = tous.filter(function (x) { return x.jour && x.dans && x.ouv !== false && libre(x); })[0] || null;   // au lit pour dormir : une seule séance qui réveille, si une réponse l'appelle, en dernier
+      if (jr && out.length < N) N--; else jr = null;
       chacune(function (x) {   // une seule séance au-delà du double du temps visé, tant que d'autres conviennent
-        if (!place(x)) return false;
-        if (!pl && vise > 0 && x.min > 2 * vise && !x.dort) { if (lg) return false; lg++; }
-        return true;
+        function longue(y) { return !pl && vise > 0 && y.min > 2 * vise && !y.dort; }
+        return !longue(x) || !out.some(longue);
       });
-      chacune(place);
-      [function (x) { return x.ouv !== false; }, function () { return true; }].forEach(function (f) {   // pas assez : on relâche
-        ok.forEach(function (x) { if (out.length < MIN && out.indexOf(x) < 0 && f(x)) prend(x); });
+      chacune(function () { return true; });
+      chacune(function () { return out.length < MIN; }, true);   // pas assez : les séances fermées aussi
+      tous.forEach(function (x) { if (out.length < MIN && !x.jour && !out.some(function (y) { return y.id === x.id; })) out.push(x); });
+      // quiz sans question de temps : une séance au moins dans chaque plage (« mix » : une courte, une longue), à la place de la moins utile
+      (pl ? [] : MD.mix || []).forEach(function (b) {
+        function plage(p) { return function (x) { return x.min >= p[0] && x.min <= p[1]; }; }
+        if (out.some(plage(b))) return;
+        var v = null, m = null;
+        tous.filter(plage(b)).forEach(function (x) {
+          if (m || !bonne(x)) return;
+          v = out.filter(function (y) { return y !== tete && y !== style && libre(x, y) && !MD.mix.some(function (p) { return p !== b && plage(p)(y) && compte(plage(p)) < 2; }); })
+            .sort(function (p, q) { return q.c - p.c; })[0];
+          if (v) m = x;
+        });
+        if (m) out[out.indexOf(v)] = m;
       });
-      // le thème du résultat a toujours sa séance : sinon elle prend la place de la moins utile, sans toucher au temps choisi
-      var TH = ((MD.b || {})[r.cle] || []).map(function (x) { return String(x[0]); });
-      if (out.length >= N && TH.length && !out.some(function (x) { return TH.indexOf(x.id) >= 0; })) {
-        var th = ok.filter(function (x) { return x.base && libre(x) && x.dans; })[0] || ok.filter(function (x) { return x.base && libre(x); })[0];
-        var vic = th ? out.filter(function (x) { return x !== tete && (!pl || nd - (x.dans ? 1 : 0) + (th.dans ? 1 : 0) >= MIN); }).sort(function (a, b) { return b.c - a.c; })[0] : null;
-        if (vic) out[out.indexOf(vic)] = th;
-      }
-      out.sort(function (a, b) { return (b === tete) - (a === tete) || a.c - b.c; });
+      if (jr && libre(jr)) out.push(jr);
+      function rang(x) { return x === tete ? 0 : x === style ? 1 : x.jour ? 4 : x.ouv === false ? 3 : 2; }
+      out.sort(function (a, b) { return rang(a) - rang(b) || a.c - b.c; });
+      var dits = {};
       out.forEach(function (x) {   // hors du temps choisi : la phrase le dit (pour dormir, elle dit déjà qu'on peut s'endormir avant la fin)
-        x.h = !pl || x.dans ? '' : x === tete && exp === 0 ? 'debut' : x.min < pl[0] ? 'moins' : x.dort ? '' : 'plus';
+        x.h = x.jour ? 'jour' : x.ouv === false && x.dans ? 'ferme' : !pl ? (vise > 0 && x.min > 2.5 * vise && !x.dort ? 'plus' : '') : x.dans ? '' : x === tete && exp === 0 ? (/^@?court_debut/.test(x.t) ? '' : 'debut') : x.min < pl[0] ? 'moins' : x.dort ? '' : 'plus';
+        if (x.h) { dits[x.h] = (dits[x.h] || 0) + 1; if (dits[x.h] > 1 && (MD.h || {})[x.h + '2']) x.h += '2'; }   // deux fois dans la liste : dit autrement
       });
       return out;
     }

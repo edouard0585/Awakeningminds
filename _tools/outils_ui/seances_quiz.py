@@ -58,30 +58,45 @@ def _niveau(c, mid):
 PLAGES = [(5, 0, 7), (10, 5, 14), (20, 14, 24), (30, 22, 999)]
 
 
+# Au lit pour mieux dormir : seulement ces séances, calmes et sans bouger (ni debout, ni en marche, ni de celles qui réveillent l'esprit).
+CALMES = frozenset('''
+4minut01 4minut02 4minut03 4minut05 4minut08 appren01 appren02 appren05 appren08 chakra01 chakra02 chi02 cons02 cons06 consci03 consci06
+corps01 corps02 corps04 corps05 corpsc03 croiss03 croiss04 guides01 guides03 guides05 learnFirstSilence lieux01 lieux02 lieux03 lieux04
+lieux06 lieux07 miniav01 ombre01 reves02 shaman03 tradi07 tradi10 visual04 visual06 visual07'''.split())
+
+
 def suite(cle, xs):
-    """'corps01=souffle_court corps04 corpsc03=dormir+' → [(id, clé, si, sommeil)] ; sans « = », clé « @cle » (phrase composée)."""
+    """'corps01=souffle_court corps04 corpsc03=dormir+ chi04~' → [(id, clé, si, marque)] ; sans « = », clé « @cle » (phrase composée) ;
+    « + » : séance de sommeil ; « ~ » : au lit pour dormir, elle reste possible, une seule, en dernier, « dans la journée »."""
     out = []
     for t in xs.split():
-        dort, t = t.endswith('+'), t.rstrip('+')
+        m, t = {'+': 1, '~': 2}.get(t[-1], 0), t.rstrip('+~')
         mid, _, k = t.partition('=')
-        out.append((mid, k or '@' + cle) + (('', 1) if dort else ()))
+        out.append((mid, k or '@' + cle) + (('', m) if m else ()))
     return out
 
 
 def regles(liste):
-    """[(condition, clé, 'séances…') ou (condition, [(id, clé, …)])] → [(condition, [(id, clé, …)])]."""
-    return [(x[0], suite(x[1], x[2]) if len(x) == 3 else list(x[1])) for x in liste]
+    """[(condition, clé, 'séances…') ou (condition, [(id, clé, …)])] → [(condition, [(id, clé, …)], écriture courte)]."""
+    return [(x[0], suite(x[1], x[2]), (x[1], ' '.join(x[2].split()))) if len(x) == 3 else (x[0], list(x[1]), None) for x in liste]
 
 
 def bases(table):
-    """{résultat: (clé, 'séances…')} → {résultat: [(id, clé, …)]}."""
-    return {k: suite(*x) if isinstance(x, tuple) else list(x) for k, x in table.items()}
+    """{résultat: (clé, 'séances…')} → {résultat: [(id, clé, …)]}. Toutes ces séances sont dans le style du titre : l'une d'elles ouvre
+    la liste, ou la suit. Aucune séance de secours ici."""
+    return Bases({k: suite(*x) if isinstance(x, tuple) else list(x) for k, x in table.items()}, {k: (x[0], ' '.join(x[1].split())) for k, x in table.items() if isinstance(x, tuple)})
+
+
+class Bases(dict):
+    """Les séances de chaque résultat, avec leur écriture courte pour la page."""
+    def __init__(self, table, courtes=None):
+        super().__init__(table); self.courtes = courtes or {}
 
 
 def ids(regles, bases):
     """Toutes les séances citées, dans l'ordre de première apparition (règles puis bases)."""
     out = []
-    for x in [x for _, xs in regles for x in xs] + [x for xs in bases.values() for x in xs]:
+    for x in [x for rg in regles for x in rg[1]] + [x for xs in bases.values() for x in xs]:
         if x[0] not in out: out.append(x[0])
     return out
 
@@ -115,12 +130,13 @@ def reponse(T, cle):
     return re.split(r'\s*:\s', T.get(cle) or '', maxsplit=1)[0]
 
 
-def config(c, regles, bases, niv=None, minutes=None, cle_textes='medis', vise=None, exclus=None):
+def config(c, regles, bases, niv=None, minutes=None, cle_textes='medis', vise=None, exclus=None, mix=None):
     """cfg.medis pour donnees(c)['parcours'] : règles, bases, phrases de la langue de la page ; niv = (id de question,
     [expérience de chaque option]) ; minutes = (id de question, PLAGES) ; exclus = [(condition, 'id id …')], une réponse écarte
-    des séances. Vérifie que chaque séance existe dans la langue et que chaque clé a sa phrase."""
+    des séances ; sans question de temps : vise = {résultat: minutes visées} et mix = [(minutes au moins, au plus), …], une
+    séance au moins dans chaque plage. Vérifie que chaque séance existe dans la langue et que chaque clé a sa phrase."""
     T = c.o.get(cle_textes) or {}
-    tous = [x for _, xs in regles for x in xs] + [x for xs in bases.values() for x in xs]
+    tous = [x for rg in regles for x in rg[1]] + [x for xs in bases.values() for x in xs]
     cles, comp = {x[1] for x in tous if x[1][:1] != '@'}, {x[1][1:] for x in tous if x[1][:1] == '@'}
     manque = sorted(k for k in cles if not T.get(k)) + sorted('@' + k for k in comp if not reponse(T, k))
     manque += sorted({x[0] for x in tous if x[1][:1] == '@' and x[0] not in FAIT[c.lang]})
@@ -128,8 +144,9 @@ def config(c, regles, bases, niv=None, minutes=None, cle_textes='medis', vise=No
     for mid in ids(regles, bases):
         if not c.seance(mid): raise ValueError(f'{c.cle} : séance {mid} absente du catalogue en {c.lang}')
     court = lambda x: list(x[:2]) if not any(x[2:]) else list(x)   # sans condition ni sommeil : deux éléments
-    cfg = {'r': [[si, [court(x) for x in xs]] for si, xs in regles],
-           'b': {r: [court(x) for x in xs] for r, xs in bases.items()},
+    cb = getattr(bases, 'courtes', {})
+    cfg = {'r': [[rg[0], *rg[2]] if len(rg) > 2 and rg[2] else [rg[0], [court(x) for x in rg[1]]] for rg in regles],   # écriture courte : lue par parcours.js
+           'b': {r: list(cb[r]) if r in cb else [court(x) for x in xs] for r, xs in bases.items()},
            't': {k: T[k] for k in sorted(cles)}}
     if comp:
         cfg['a'] = {k: reponse(T, k) for k in sorted(comp)}
@@ -139,8 +156,12 @@ def config(c, regles, bases, niv=None, minutes=None, cle_textes='medis', vise=No
     if minutes:
         cfg['min'] = {'q': minutes[0], 'v': [x[0] for x in minutes[1]], 'p': [list(x[1:]) for x in minutes[1]]}
         cfg['h'] = {k: c.ty(x) for k, x in HORS[c.lang].items()}
-    if exclus: cfg['x'] = [[si, x.split()] for si, x in exclus]
+    if exclus:   # '@lit' : au lit pour mieux dormir, tout ce qui n'est pas calme
+        agite = ' '.join(m for m in ids(regles, bases) if m not in CALMES)
+        cfg['x'] = [[si, agite, 1] if x == '@lit' else [si, ' '.join(x.split())] for si, x in exclus]
+    if vise or any(len(x) > 3 and x[3] == 2 for x in tous): cfg.setdefault('h', {k: c.ty(x) for k, x in HORS[c.lang].items()})
     if vise: cfg['vise'] = dict(vise)   # quiz sans question de temps : minutes visées selon le résultat
+    if mix: cfg['mix'] = [list(x) for x in mix]
     return cfg
 
 

@@ -14,6 +14,7 @@ Textes : _tools/outils/stress_<langue>.json (clé « outil »).
 calme déjà réglé ; parmi les boutons de fin, « Refaire dans deux semaines » (un rendez-vous daté, rappel.js), qui ramène à
 la comparaison avec ce résultat."""
 import math, re
+import seances_quiz as sq
 
 JS = ['commun', 'rappel', 'stress', 'parcours']   # 12-12 (tour 3) : rappel.js pour « Refaire dans deux semaines »
 # Zones (axes) et leurs questions, de la plus parlante à la moins parlante : cet ordre classe les conseils
@@ -46,13 +47,72 @@ PALIERS = [(0, 14, 'calme'), (15, 29, 'tension'), (30, 44, 'charge'), (45, 60, '
 ZONES = {'calme': '125,200,170', 'tension': '226,194,133', 'charge': '236,156,104', 'forte': '226,122,138'}
 SEUIL = 40   # une zone « ressort » à 40 % de ses points (5 sur 12) : portrait, premier pas, outils et séances à son nom
 COULEUR_AXE = {'corps': '125,200,170', 'pensees': '150,165,235', 'emotions': '236,150,172', 'repos': '226,194,133', 'rythme': '110,200,230'}
-# Séances de l'app (catalogue ~/Documents/outils-meditadream-0812/catalogue.txt) : deux par zone dominante, puis celles du
-# palier (sans doublon) jusqu'à quatre
-# (chaque séance d'une zone n'appartient qu'à elle : la condition anti-doublon des séances du palier en dépend)
-SEANCES_AXE = {'corps': ['4minut05', 'corps05'], 'pensees': ['appren05', 'tradi02'], 'emotions': ['croiss01', '4minut06'],
-               'repos': ['corpsc03', 'tradi10'], 'rythme': ['4minut04', '4minut01']}
-SEANCES = {'calme': ['4minut03', 'appren02', 'tradi07', 'lieux02'], 'tension': ['4minut05', 'corps01', '4minut01', 'appren05'],
-           'charge': ['4minut04', 'corps05', 'croiss01', 'appren01'], 'forte': ['4minut04', 'corps07', 'cons06', '4minut01']}
+# Séances de fin de test (18-12, seances_quiz.py) : à chaque signe ses séances, courtes et longues, avec la phrase qui reprend
+# ta réponse (outil.medis : « Tes pensées ont {r:pensees} tourné en boucle : … »). D'abord les signes de ta zone la plus
+# chargée, puis ceux que tu as notés « très souvent », « souvent », « parfois ». La première, ou la deuxième, va avec ton
+# palier (BASES) ; pour les signes de la nuit, seulement des séances calmes (sq.CALMES).
+SIGNES = {
+    'souffle': ('souffle_corps', 'corps01=souffle_corps corps04=souffle_lumiere appren02 corps02 chi02'),
+    'coeur': ('coeur_sens', 'corps07=coeur_sens 4minut04=coeur_objet 4minut01 lieux04 corps04 shaman03'),
+    'corps': ('corps_zones', '4minut05=corps_zones appren01=corps_regions tradi07 corps02 corps05 chi02 chi04'),
+    'detente': ('detente_cascade', 'corps05=detente_cascade lieux02=detente_pagode 4minut05 lieux04 guides05 chi01 corps04'),
+    'pensees': ('pensees_trains', 'appren05=pensees_trains buddhi03=pensees_epee 4minut04 tradi02 tradi01 chi02 consci03 consci06'),
+    'inquietude': ('pire_objet', '4minut04=pire_objet ombre03=pire_sentinelle shaman03 buddhi04 appren03 tradi01'),
+    'liste': ('liste_point', 'appren02=liste_point 4minut10 croiss08 consci06=liste_vide tradi02'),
+    'attention': ('attention_point', 'tradi02=attention_point appren02=attention_souffle visual03 visual04 4minut03 chi02 corpsc04'),
+    'irritabilite': ('agace_dispute', '4minut06=agace_dispute croiss01=agace_accueil 4minut05 buddhi02 corps05 cons06'),
+    'alerte': ('sursaut_refuge', '4minut01=sursaut_refuge appren07=sursaut_sens shaman03 lieux04 guides03'),
+    'larmes': ('larmes_accueil', 'croiss01=larmes_accueil cons06=larmes_paix guides03 savoir02 tradi03 ombre02'),
+    'sommeil': ('soucis_sommeil', 'corpsc03=soucis_sommeil+ tradi10=soucis_bilan corps04 cons02 lieux02 guides01'),
+    'reveils': ('reveils_voix', 'reves02=reveils_voix+ lieux04 corps05 corps04'),
+    'recup': ('recup_lumiere', 'corps04=recup_lumiere consci02=recup_repos lieux05 chi01 chi02'),
+    'soirees': ('soir_bilan', 'tradi10=soir_bilan lieux07=soir_aurores croiss03 lieux02 guides01'),
+    'charge': ('charge_vite', '4minut04=charge_vite learnFirstSilence=charge_silence croiss08 4minut10 lieux04 guides05'),
+    'temps': ('temps_bouchee', 'tradi05=temps_marche appren06=temps_bouchee lieux03 chi04 4minut01'),
+    'energie': ('energie_mains', 'chi01=energie_mains 4minut10=energie_elan chi02 corps04'),
+}
+# Ce qui aide, quand ça manque : la phrase change avec la réponse (jamais, parfois)
+AIDES = {
+    'soutien': {3: ('confier_jamais', 'cons06=confier_jamais guides01=confier_guides tradi04 savoir02'),
+                2: ('confier_peu', 'cons06=confier_peu guides01=confier_guides tradi04 savoir02')},
+    'pause': {3: ('pause_jamais', '4minut01=pause_jamais lieux02 4minut03 corps05 guides05'),
+              2: ('pause_rare', '4minut01=pause_rare lieux02 4minut03 corps05 guides05')},
+}
+NUIT = {'sommeil', 'reveils', 'soirees'}
+assert all(x[0] in sq.CALMES for q in NUIT for x in sq.suite(*SIGNES[q]))
+_TOUS = [(a, q) for a in ORDRE_AXES for q in AXES[a] if q in SIGNES]
+_AIDES = [(q, v, x) for q, t in AIDES.items() for v, x in t.items()]
+REGLES = sq.regles([(f'rang:{a}=1 & v:{q}>=2', *SIGNES[q]) for a, q in _TOUS] + [(f'rang:{AXE_DE[q]}=1 & v:{q}={v}', *x) for q, v, x in _AIDES]
+                   + [(f'v:{q}>=3', *SIGNES[q]) for _, q in _TOUS] + [(f'v:{q}={v}', *x) for q, v, x in _AIDES]
+                   + [(f'v:{q}=2', *SIGNES[q]) for _, q in _TOUS]
+                   + [('cle:calme & v:pause<=1', 'appui_pause', 'lieux02=appui_pause 4minut03 lieux01 guides05'),
+                      ('cle:calme & v:soutien<=1', 'appui_lien', 'guides01=appui_lien tradi04 cons06 croiss03')]
+                   + [(f'v:{q}=1', *SIGNES[q]) for _, q in _TOUS])
+# Les séances de chaque palier, courtes et longues : l'une d'elles ouvre la liste, ou la suit
+BASES = sq.bases({
+    'calme': ('calme_1', '4minut03=calme_1 tradi07=calme_2 appren02=calme_3 croiss03 lieux02 lieux04 tradi04 guides01 appren07 lieux01 visual02 miniav01'),
+    'tension': ('tension_1', '4minut01=tension_1 4minut05=tension_2 corps01=tension_3 corps04 lieux04 corps05 lieux02 appren02 guides05 chi02'),
+    'charge': ('charge_1', 'cons06=charge_1 corps05=charge_2 4minut01=charge_3 4minut05 corps04 lieux04 tradi07 lieux02 guides05 shaman03'),
+    'forte': ('forte_1', 'cons06=forte_1 4minut01=forte_2 corps05=forte_3 4minut05 lieux04 corps04 ombre01 shaman03 guides03'),
+})
+# Une période très chargée n'est pas le moment de descendre vers ses peurs ; les larmes non plus n'ont pas besoin d'un décor à traverser
+EXCLUS_SEANCES = [('cle:forte', 'ombre03 buddhi04 ombre02 savoir02')]
+VISE = {'calme': 15, 'tension': 10, 'charge': 7, 'forte': 5}   # minutes visées : plus la période pèse, plus les séances sont courtes
+MIX = [(0, 7), (18, 999)]   # dans chaque liste, une séance courte et une longue au moins (la longue dit « pour un jour où tu as plus de temps »)
+# Les deux zones les plus chargées se répondent (outil.duos, clés dans l'ordre d'ORDRE_AXES)
+DUOS = [(a, b) for i, a in enumerate(ORDRE_AXES) for b in ORDRE_AXES[i + 1:]]
+# « Ce que tes réponses disent ensemble » : deux réponses reliées par une phrase (outil.liens_rep), deux au plus
+LIENS = [
+    ('v:larmes>=2 & v:soutien>=2', 'larmes_soutien'), ('v:pensees>=2 & v:sommeil>=2', 'pensees_sommeil'),
+    ('v:charge>=2 & v:pause>=2', 'charge_pause'), ('v:inquietude>=2 & v:coeur>=2', 'pire_coeur'),
+    ('v:irritabilite>=2 & v:recup>=2', 'agace_recup'), ('v:corps>=2 & v:souffle>=2', 'corps_souffle'),
+    ('v:liste>=2 & v:attention>=2', 'liste_attention'), ('v:soirees>=2 & v:sommeil>=2', 'soir_sommeil'),
+    ('v:alerte>=2 & v:detente>=2', 'sursaut_detente'), ('v:temps>=2 & v:energie>=2', 'temps_energie'),
+    ('v:reveils>=2 & v:pensees>=2', 'reveils_pensees'), ('v:charge>=2 & v:irritabilite>=2', 'charge_agace'),
+    ('v:attention>=2 & v:recup>=2', 'attention_recup'), ('v:larmes>=2 & v:soutien<=1', 'larmes_appui'),
+    ('v:corps>=2 & v:pensees<=1', 'corps_tete'),
+    ('v:pensees>=2 & v:corps<=1', 'tete_corps'), ('cle:calme & v:pause<=1', 'calme_pause'), ('cle:calme & v:soutien<=1 & v:pause>=2', 'calme_lien'),
+]
 # Outils du site : trois par zone dominante, sinon les trois de toujours
 OUTILS_AXE = {'corps': ['sphere', 'jacobson', 'bodyscan'], 'pensees': ['mandala', 'minuteur', 'respiration'],
               'emotions': ['humeur', 'sphere', 'sons'], 'repos': ['sommeil', 'calcsommeil', 'sons'],
@@ -184,6 +244,7 @@ _CSS = """
 /* où ton stress pèse le plus : icône peinte de la zone, puis cinq tubes de verre */
 .st-por>p{display:flex;gap:14px;align-items:center}
 .st-por img{flex:none;width:64px;height:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(243,217,164,.18))}
+.st-duo{margin:-4px 0 16px;font-size:15.5px;line-height:1.6;color:var(--ink)}
 .st-appui{display:flex;gap:10px;align-items:flex-start;margin:-4px 0 16px;font-size:14.5px;line-height:1.55;color:var(--muted)}
 .st-appui::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;background:center/contain no-repeat;/*FEUILLE*/}
 .st .ot-cl{gap:12px;margin:4px 0 22px}
@@ -200,6 +261,7 @@ _CSS = """
 .st-pas img{flex:none;width:62px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .st-pas .ot-r-t{margin:0 0 5px}
 .st-pas p:not(.ot-r-t){margin:0;font-size:15.5px;line-height:1.55;color:var(--ink)}
+.st-pas p.st-pas-m:not(.ot-r-t){margin:6px 0 0}.st-pas-m a{color:var(--gold);font-weight:600;text-underline-offset:3px}
 .st-note{display:flex;gap:12px;align-items:flex-start;margin:4px 0 20px;padding:13px 16px;border-radius:16px;border:1px solid rgba(var(--acc-rgb),.35);
  background:rgba(var(--acc-rgb),.07);font-size:14.5px;line-height:1.55;color:var(--ink)}
 .st-note img{flex:none;width:40px;height:40px;margin:-3px 0 0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
@@ -274,11 +336,14 @@ def portrait_html(c):
     leger = f'pc<={round(PALIERS[0][1] / MAXI * 100)} & ' + ' & '.join(f'axe:{a}<{SEUIL}' for a in ORDRE_AXES)
     p += f'<p class="ot-r-p"{si(c, leger)}>{img(c, "galets", 64)}<span>{c.R(o["portraits"]["leger"])}</span></p>'
     p += f'<p class="ot-r-p" data-sinon>{img(c, "galets", 64)}<span>{c.R(o["portraits"]["diffus"])}</span></p>'
+    D = o['duos']   # 18-12 : la deuxième zone, quand elle ressort aussi, et ce que les deux se font
+    duo = '<p class="st-duo" data-si-bloc>' + ''.join(f'<span{si(c, f"rang:{a}<=2 & rang:{b}<=2 & axe:{a}>={SEUIL} & axe:{b}>={SEUIL}")}>{c.R(D[a + "_" + b])}</span>'
+                                                 for a, b in DUOS) + '</p>'
     A = o['appuis']
     appui = (f'<p class="st-appui" data-si-bloc><span{si(c, "v:pause<=1 & v:soutien<=1")}>{c.R(A["deux"])}</span>'
              f'<span{si(c, "v:pause<=1 & !v:soutien<=1")}>{c.R(A["pause"])}</span>'
              f'<span{si(c, "v:soutien<=1 & !v:pause<=1")}>{c.R(A["soutien"])}</span></p>')
-    return (f'<div data-st="portrait"><p class="ot-r-t">{c.E(o["axes_t"])}</p><div class="st-por">{p}</div>{appui}'
+    return (f'<div data-st="portrait"><p class="ot-r-t">{c.E(o["axes_t"])}</p><div class="st-por">{p}</div>{duo}{appui}'
             '<div data-axes="tri" hidden></div></div>')
 
 
@@ -298,6 +363,7 @@ def premier_html(c):
     o = c.o
     ps = ''.join(f'<p{si(c, f"rang:{a}=1 & axe:{a}>={SEUIL}")}>{c.R(o["premier"][a])}</p>' for a in ORDRE_AXES)
     ps += f'<p data-sinon>{c.R(o["premier"]["diffus"])}</p>'
+    ps = f'<div>{ps}</div><p class="st-pas-m" data-medis-un>' + c.R(o['premier_m']).replace('{m}', '<a data-medis-lien></a>') + '</p>'   # puis la première séance proposée
     return f'<div data-st="premier"><div class="st-pas">{img(c, "pas", 62, titre=o["premier_t"])}<div><p class="ot-r-t">{c.E(o["premier_t"])}</p>{ps}</div></div></div>'
 
 
@@ -314,12 +380,6 @@ def outils_html(c):
     lis += ''.join(outil_li(c, k) for k in OUTILS)
     return f'<div data-st="outils"><p class="ot-r-t">{c.E(c.o["outils_t"])}</p><ul class="st-outils" data-garde="3">{lis}</ul></div>'
 
-
-def seance_li(c, mid, cond=None):
-    h = c.seances([mid], c.o.get('pourquoi'))
-    if not h: return ''
-    h = h[len('<ul class="ot-med">'):-len('</ul>')]
-    return h.replace('<li>', f'<li{si(c, cond)}>', 1) if cond else h
 
 
 # 12-12 (tour 3) : petite cloche dorée des boutons de rappel (la même que la sphère et le minuteur)
@@ -346,10 +406,9 @@ def souffle_html(c):
 
 def commun_html(c):
     """Blocs identiques pour les quatre paliers, écrits une fois : stress.js les recopie dans chaque modèle (data-st)."""
-    sa = ''.join(seance_li(c, m, f'rang:{a}=1 & axe:{a}>={SEUIL}') for a in ORDRE_AXES for m in SEANCES_AXE[a])
     return ('<template data-st-commun>' + souffle_html(c) + portrait_html(c)
             + f'<ul data-st="conseils-a">{conseils_lis(c, 1)}</ul><ul data-st="conseils-b">{conseils_lis(c, 2)}</ul>'
-            + premier_html(c) + outils_html(c) + f'<ul data-st="seances">{sa}</ul></template>')
+            + f'<div data-st="liens">{sq.liens_html(c, LIENS, c.o["liens_rep_t"])}</div>' + premier_html(c) + outils_html(c) + '</template>')
 
 
 # ───────────────────────────── modèle de résultat d'un palier ─────────────────────────────
@@ -372,15 +431,12 @@ def resultat(c, k):
              f'<ol class="st-leg" aria-hidden="true">{leg}</ol><p class="st-avant" hidden></p>')
     cs = P['conseils']   # conseils du palier : toujours vrais (score>=0), après les conseils ciblés que stress.js place devant
     # (data-garde garde les premiers). Un repli data-sinon disparaîtrait dès qu'un seul conseil ciblé reste : deux conseils en tout.
-    # séances du palier en complément : jamais une séance déjà proposée pour la zone dominante
-    sp = ''.join(seance_li(c, m, ''.join(f'!rang:{a}=1 | !axe:{a}>={SEUIL}' for a in ORDRE_AXES if m in SEANCES_AXE[a]) or None)
-                 for m in SEANCES[k])
-    extra = (jauge + f'<p class="ot-r-p">{c.R(P["texte"])}</p><div data-st="souffle"></div><div data-st="portrait"></div>'
+    extra = (jauge + f'<p class="ot-r-p">{c.R(P["texte"])}</p><div data-st="souffle"></div><div data-st="portrait"></div><div data-st="liens"></div>'
              f'<p class="ot-r-t">{E(o["conseils_t"])}</p>'
              f'<ul class="ot-r-l st-cs" data-st="conseils-a" data-garde="2"><li data-si="score>=0">{c.R(cs[0])}</li><li data-si="score>=0">{c.R(cs[1])}</li></ul>'
              f'<ul class="ot-r-l st-cs" data-st="conseils-b" data-garde="1"><li data-si="score>=0">{c.R(cs[2])}</li></ul>'
-             '<div data-st="premier"></div>' + note_html(c, k) + '<div data-appris hidden></div><div data-st="outils"></div>'
-             f'<p class="ot-r-t">{E(o["seances_t"])}</p><ul class="ot-med" data-st="seances" data-garde="4">{sp}</ul>')
+             + sq.bloc_html(c, o['seances_t']) + '<div data-st="premier"></div>' + note_html(c, k)
+             + '<div data-appris hidden></div><div data-st="outils"></div>')
     return f'<div class="st-r" style="--z:{ZONES[k]}">' + c.resultat(titre_html(c, P['titre']), '', (), (), None, app_texte=o['app'], extra=extra) + '</div>'
 
 
@@ -400,7 +456,7 @@ def widget(c):
     # tour 3 : « Refaire dans deux semaines », que stress.js ajoute aux boutons de fin du résultat (un rendez-vous daté)
     rap = (f'<template data-st-rap><button type="button" class="ot-btn2 st-rap">{CLOCHE}{c.E(o["rap_b"])}</button>'
            '<p class="st-rap-p" aria-live="polite"></p></template>')
-    return '<div class="st">' + html + commun_html(c) + rap + '</div>'
+    return '<div class="st">' + html + commun_html(c) + sq.liste_html(c, REGLES, BASES) + rap + '</div>'
 
 
 
@@ -425,7 +481,7 @@ def donnees(c):
            **({'court': ct[q]} if ct.get(q) else {}), **({'savais': sv[q]} if sv.get(q) else {}),
            'options': [{'t': t, 'v': (3 - i) if q in INVERSES else i} for i, t in enumerate(ops)]} for q in QUESTIONS]
     return {'parcours': {'mode': 'score', 'questions': qs, 'partage': o['partage'], 'axes': {a: {'nom': ax[a]} for a in ORDRE_AXES},
-                         'icones': descriptions_icones(c, qs),
+                         'icones': descriptions_icones(c, qs), 'medis': sq.config(c, REGLES, BASES, vise=VISE, mix=MIX, exclus=EXCLUS_SEANCES),
                          'paliers': [{'max': hi, 'cle': k, 'nom': o['paliers'][k]['nom']} for _, hi, k in PALIERS]},
             'stress': {'zones': [[lo, hi] for lo, hi, _ in PALIERS], 'max': MAXI},
             't': {**{k: o[k] for k in ('avant', 'auj', 'hier', 'jours', 'baisse', 'hausse', 'egal', 'pt', 'pts', 'voir_resultat', 'revoir',
