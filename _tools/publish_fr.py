@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Publie les articles français seuls dont l'heure est venue (mercredi 16 h et samedi 11 h, heure de Paris).
+"""Publie les articles dont l'heure est venue, heure de Paris : série quotidienne trilingue (00 h 05), mercredi 16 h, samedi 11 h.
 
-Appelé plusieurs fois le mercredi et le samedi par GitHub Actions (publish-fr.yml) : publie tout article
+Appelé toute la journée par GitHub Actions (publish-fr.yml) : publie tout article
 dont `publish_at` est passé et qui n'est pas encore publié, puis reconstruit le blog.
   python3 _tools/publish_fr.py            → publie ce qui est dû
   python3 _tools/publish_fr.py --liste    → affiche le calendrier sans rien changer

@@ -528,5 +528,175 @@
   "alt_fr": "Personne en robe bleue méditant sur une fleur de lotus au bord d’une falaise, soleil flamboyant et cerisiers en quilling",
   "alt_en": "Person in a blue robe meditating on a lotus flower at a cliff edge, a blazing sun and cherry trees in quilled paper",
   "alt_es": "Persona con túnica azul meditando sobre una flor de loto al borde de un acantilado, sol resplandeciente y cerezos en quilling"
+ },
+ {
+  "id": "p54",
+  "src": "photos/orange-robe-meditator-river-temple.webp",
+  "src_s": "photos/orange-robe-meditator-river-temple-440.webp",
+  "w": 760,
+  "h": 568,
+  "alt_fr": "Homme en toge orange méditant au bord d’une rivière, entre deux grandes statues, temple et sommets enneigés",
+  "alt_en": "Man in an orange robe meditating by a river between two tall statues, with a temple and snowy peaks behind him",
+  "alt_es": "Hombre con túnica naranja meditando junto a un río, entre dos grandes estatuas, con un templo y cumbres nevadas"
+ },
+ {
+  "id": "p55",
+  "src": "photos/monks-lotus-pond-rocky-peaks.webp",
+  "src_s": "photos/monks-lotus-pond-rocky-peaks-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Moines méditant sur des rochers autour d’un étang aux lotus, temple, pont de bois et hauts pics dans la brume",
+  "alt_en": "Monks meditating on rocks around a lotus pond, with a temple, a wooden bridge and tall peaks in the mist",
+  "alt_es": "Monjes meditando sobre rocas junto a un estanque de lotos, con templo, puente de madera y altos picos entre la bruma"
+ },
+ {
+  "id": "p56",
+  "src": "photos/guanyin-laughing-buddha-pagodas-bamboo.webp",
+  "src_s": "photos/guanyin-laughing-buddha-pagodas-bamboo-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Grande statue de Guanyin et Bouddha rieur face à face, pagodes à étages, pont de bois et bambous au soleil",
+  "alt_en": "Tall Guanyin statue facing a laughing Buddha, with tiered pagodas, a wooden bridge and bamboo in the sun",
+  "alt_es": "Gran estatua de Guanyin frente a un Buda sonriente, pagodas de varios pisos, puente de madera y bambúes al sol"
+ },
+ {
+  "id": "p57",
+  "src": "photos/two-buddhas-temple-waterfalls-lotus.webp",
+  "src_s": "photos/two-buddhas-temple-waterfalls-lotus-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Deux statues moussues assises face à face, temple de bois, cascades et étang aux lotus sous de grands arbres",
+  "alt_en": "Two mossy seated statues facing each other, a wooden temple, waterfalls and a lotus pond under tall trees",
+  "alt_es": "Dos estatuas sentadas cubiertas de musgo, un templo de madera, cascadas y un estanque de lotos bajo los árboles"
+ },
+ {
+  "id": "p58",
+  "src": "photos/river-stepping-stones-temple-snowy-peaks.webp",
+  "src_s": "photos/river-stepping-stones-temple-snowy-peaks-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Rivière traversée de pierres plates et d’un petit pont, statues sous les arbres, temple et montagnes enneigées",
+  "alt_en": "River crossed by stepping stones and a small bridge, statues under the trees, a temple and snowy mountains",
+  "alt_es": "Río con piedras para cruzar y un pequeño puente, estatuas bajo los árboles, un templo y montañas nevadas"
+ },
+ {
+  "id": "p59",
+  "src": "photos/group-meditating-lotus-pond-buddhas.webp",
+  "src_s": "photos/group-meditating-lotus-pond-buddhas-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Groupe de personnes méditant dans l’herbe autour d’un étang aux lotus, entre deux statues et un temple de bois",
+  "alt_en": "Group of people meditating on the grass around a lotus pond, between two statues and a wooden temple",
+  "alt_es": "Grupo de personas meditando en la hierba junto a un estanque de lotos, entre dos estatuas y un templo de madera"
+ },
+ {
+  "id": "p60",
+  "src": "photos/standing-guanyin-ferns-autumn-temple.webp",
+  "src_s": "photos/standing-guanyin-ferns-autumn-temple-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Statue de Guanyin debout parmi les fougères, pins tordus, marches de pierre et temple devant une montagne enneigée",
+  "alt_en": "Standing Guanyin statue among ferns, twisted pines, stone steps and a temple beneath a snowy mountain",
+  "alt_es": "Estatua de Guanyin de pie entre helechos, pinos retorcidos, escalones de piedra y un templo ante una montaña nevada"
+ },
+ {
+  "id": "p61",
+  "src": "photos/meditators-pond-lanterns-pagoda-mist.webp",
+  "src_s": "photos/meditators-pond-lanterns-pagoda-mist-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Méditants assis près d’un étang rond, petits ponts, lanternes dans les arbres, pagode et cascades dans la brume",
+  "alt_en": "People meditating beside a round pond, small bridges, lanterns in the trees, a pagoda and misty waterfalls",
+  "alt_es": "Personas meditando junto a un estanque redondo, puentecitos, farolillos en los árboles, pagoda y cascadas en la bruma"
+ },
+ {
+  "id": "p62",
+  "src": "photos/quiet-temple-garden-buddha-grotto.webp",
+  "src_s": "photos/quiet-temple-garden-buddha-grotto-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Jardin de temple désert, Bouddha de pierre dans une grotte, pont de bois, cascade et pics rocheux au soleil pâle",
+  "alt_en": "Deserted temple garden with a stone Buddha in a grotto, a wooden bridge, a waterfall and rocky peaks in pale sun",
+  "alt_es": "Jardín de un templo sin nadie, Buda de piedra en una gruta, puente de madera, cascada y picos rocosos al sol pálido"
+ },
+ {
+  "id": "p63",
+  "src": "photos/monk-cranes-deer-stupas-garden.webp",
+  "src_s": "photos/monk-cranes-deer-stupas-garden-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Moine méditant près d’un ruisseau, grues et cerf dans l’herbe, stupas de pierre, temple et deux grandes statues",
+  "alt_en": "Monk meditating near a stream, cranes and a deer on the grass, stone stupas, a temple and two large statues",
+  "alt_es": "Monje meditando cerca de un arroyo, grullas y un ciervo en la hierba, estupas de piedra, templo y dos estatuas"
+ },
+ {
+  "id": "p64",
+  "src": "photos/autumn-valley-statues-temple-bell.webp",
+  "src_s": "photos/autumn-valley-statues-temple-bell-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Vallée aux couleurs d’automne, trois statues, cloche de temple sous un portique, cascades et étang aux lotus",
+  "alt_en": "Valley in autumn colors with three statues, a temple bell under its frame, waterfalls and a lotus pond",
+  "alt_es": "Valle con colores de otoño, tres estatuas, una campana de templo bajo su pórtico, cascadas y un estanque de lotos"
+ },
+ {
+  "id": "p65",
+  "src": "photos/monks-valley-torii-twin-waterfalls.webp",
+  "src_s": "photos/monks-valley-torii-twin-waterfalls-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Moines assis sur des rochers au fond d’une vallée verte, portique torii, deux cascades, pont et encens fumant",
+  "alt_en": "Monks seated on rocks in a green valley, with a torii gate, twin waterfalls, a bridge and rising incense",
+  "alt_es": "Monjes sentados sobre rocas en un valle verde, con un torii, dos cascadas gemelas, un puente e incienso"
+ },
+ {
+  "id": "p66",
+  "src": "photos/laughing-buddha-lit-lanterns-sunset-temple.webp",
+  "src_s": "photos/laughing-buddha-lit-lanterns-sunset-temple-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Bouddha rieur près de lanternes allumées, Guanyin sur un lotus, pont de bois et temple dans la lumière du soir",
+  "alt_en": "Laughing Buddha beside lit lanterns, Guanyin on a lotus, a wooden bridge and a temple in the evening light",
+  "alt_es": "Buda sonriente junto a farolillos encendidos, Guanyin sobre un loto, puente de madera y templo a la luz de la tarde"
+ },
+ {
+  "id": "p67",
+  "src": "photos/orange-robe-meditator-giant-lotus-stream.webp",
+  "src_s": "photos/orange-robe-meditator-giant-lotus-stream-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Homme en toge orange méditant au bord d’un ruisseau, grand lotus rose et bleu, Bouddhas de pierre et soleil pâle",
+  "alt_en": "Man in an orange robe meditating by a stream, with a large pink and blue lotus, stone Buddhas and a pale sun",
+  "alt_es": "Hombre con túnica naranja meditando junto a un arroyo, gran loto rosa y azul, Budas de piedra y sol pálido"
+ },
+ {
+  "id": "p68",
+  "src": "photos/guanyin-waterfall-ancient-tree-torii.webp",
+  "src_s": "photos/guanyin-waterfall-ancient-tree-torii-440.webp",
+  "w": 760,
+  "h": 567,
+  "alt_fr": "Guanyin debout près d’une cascade, Bouddha rieur assis entre les racines d’un vieil arbre, torii et encens",
+  "alt_en": "Standing Guanyin near a waterfall, laughing Buddha among the roots of an ancient tree, torii gate and incense",
+  "alt_es": "Guanyin de pie junto a una cascada, Buda sonriente entre las raíces de un viejo árbol, torii e incienso"
+ },
+ {
+  "id": "p69",
+  "src": "photos/meditator-bodhi-tree-buddha-blue-swirls.webp",
+  "src_s": "photos/meditator-bodhi-tree-buddha-blue-swirls-440.webp",
+  "w": 760,
+  "h": 1043,
+  "alt_fr": "Homme méditant dans des volutes bleues et or, Bouddha sur un lotus sous un grand arbre, pagode et cerisiers en papier",
+  "alt_en": "Man meditating in blue and gold swirls, Buddha on a lotus under a great tree, pagoda and paper cherry blossoms",
+  "alt_es": "Hombre meditando entre volutas azules y doradas, Buda sobre un loto bajo un gran árbol, pagoda y cerezos de papel"
+ },
+ {
+  "id": "p70",
+  "src": "photos/smiling-meditator-singing-bowl-golden-temple.webp",
+  "src_s": "photos/smiling-meditator-singing-bowl-golden-temple-440.webp",
+  "w": 760,
+  "h": 760,
+  "alt_fr": "Homme souriant en toge orange méditant sur un rocher, bol chantant et coussin rouge, temple doré et cascade",
+  "alt_en": "Smiling man in an orange robe meditating on a rock, with a singing bowl, a red cushion, a golden temple and a waterfall",
+  "alt_es": "Hombre sonriente con túnica naranja meditando sobre una roca, cuenco cantor, cojín rojo, templo dorado y cascada"
  }
 ]

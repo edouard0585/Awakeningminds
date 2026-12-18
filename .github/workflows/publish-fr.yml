@@ -1,11 +1,10 @@
-name: Publier les articles du blog (tous les jours 9 h, mercredi 16 h, samedi 11 h)
+name: Publier les articles du blog (un par jour, plus mercredi et samedi)
 on:
   schedule:
-    # GitHub ne connaît que l'heure UTC : plusieurs passages couvrent l'heure d'été et d'hiver ;
-    # publish_fr.py ne publie que les articles dont l'heure de Paris est atteinte.
-    - cron: '3,13,23,43 7-11 * * *' # 18-12 : série quotidienne trilingue, 9 h de Paris (7 h UTC l'été, 8 h l'hiver)
-    - cron: '3,23,43 13-16 * * 3'   # mercredi
-    - cron: '3,23,43 8-11 * * 6'    # samedi
+    # 18-12 : un article trilingue par jour, dû à 00 h 05 de Paris, plus les anciennes séries du mercredi 16 h et du samedi 11 h.
+    # GitHub ne lance qu'une partie des passages prévus, souvent avec plusieurs heures de retard : d'où un passage demandé toutes
+    # les 30 minutes. publish_fr.py ne publie que les articles dont l'heure de Paris est atteinte, et s'arrête tout de suite sinon.
+    - cron: '11,41 * * * *'
   workflow_dispatch: {}
 permissions:
   contents: write
