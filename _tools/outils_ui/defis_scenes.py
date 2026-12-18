@@ -6,19 +6,24 @@ style que les pages partagent (defis.py, defi21.py).
 - Le jardin, pour un défi de 30 jours : une île de terre nue au-dessus des nuages, puis une nouveauté par jour fait, jusqu'au
   jardin tout en fleurs. Ce qui est arrivé un jour reste et grandit.
   Les défis de 7 et 14 jours n'ont pas de scène : ils gardent leur médaille.
+- L'annonce, au moment de composer : une phrase dit ce qui va grandir, avec trois petites images de la scène (début, milieu et
+  fin). Sous le choix de la durée, ou au-dessus du bouton de départ quand la durée est imposée (défi 21 jours). Elle se replie
+  pour 7 et 14 jours.
 Script : assets/outils/defis/scenes.js (MDO_SCENES), chargé avant defis.js.
 Images : assets/outils/defis/<scène>/etape-XX-720.webp (la scène, 90 Ko au plus, une à la fois et la suivante d'avance),
-etape-XX-160.webp (« Tes défis passés ») et etape-XX-1080.webp (la même étape en largeur, pour la carte à télécharger).
+etape-XX-160.webp (« Tes défis passés » et l'annonce) et etape-XX-1080.webp (la même étape en largeur, pour la carte à télécharger).
 Peintes par travail/arbre-jardin-1212/scripts (arbre : etapes.py et large.py ; jardin : jardin.py et large_jardin.py).
 Une phrase par étape, sous l'image : elle nomme ce qui vient d'apparaître et remplace le texte alternatif. Elle ne dit que ce
 que l'image montre. Image changée : relire sa phrase dans les trois langues."""
 
-SCENES = {'arbre': {'n': 21, 'jours': [21]}, 'jardin': {'n': 30, 'jours': [30]}}   # n : étapes après la première image ; jours : durées de défi qui montrent la scène
+# n : étapes après la première image ; jours : durées de défi qui montrent la scène ; trois : début, milieu et fin, pour l'annonce
+SCENES = {'arbre': {'n': 21, 'jours': [21], 'trois': [0, 11, 21]}, 'jardin': {'n': 30, 'jours': [30], 'trois': [0, 15, 30]}}
 
 TEXTES = {
     'fr': {
         'charge': 'Un instant',
         'arbre': {
+            'annonce': 'Un arbre va grandir avec toi, de la graine aux fleurs.',
             'revoir': 'Revoir toute la pousse', 'voir': 'Voir ton arbre',
             'age': ['Ta graine t’attend', 'Ton arbre a 1 jour', 'Ton arbre a {n} jours'],
             'p': [
@@ -46,6 +51,7 @@ TEXTES = {
                 'Ton arbre est tout en fleurs et ses pétales volent dans la lumière dorée.',
             ]},
         'jardin': {
+            'annonce': 'Un jardin va fleurir avec toi, au-dessus des nuages.',
             'revoir': 'Revoir ton jardin grandir', 'voir': 'Voir ton jardin',
             'age': ['Ton jardin t’attend', 'Ton jardin a 1 jour', 'Ton jardin a {n} jours'],
             'p': [
@@ -85,6 +91,7 @@ TEXTES = {
     'en': {
         'charge': 'One moment',
         'arbre': {
+            'annonce': 'A tree will grow with you, from seed to blossom.',
             'revoir': 'Watch it grow again', 'voir': 'See your tree',
             'age': ['Your seed is waiting', 'Your tree is 1 day old', 'Your tree is {n} days old'],
             'p': [
@@ -112,6 +119,7 @@ TEXTES = {
                 'Your tree is in full bloom and its petals drift in the golden light.',
             ]},
         'jardin': {
+            'annonce': 'A garden will bloom with you, high above the clouds.',
             'revoir': 'Watch it grow again', 'voir': 'See your garden',
             'age': ['Your garden is waiting', 'Your garden is 1 day old', 'Your garden is {n} days old'],
             'p': [
@@ -151,6 +159,7 @@ TEXTES = {
     'es': {
         'charge': 'Un momento',
         'arbre': {
+            'annonce': 'Un árbol crecerá contigo, de la semilla a la flor.',
             'revoir': 'Ver de nuevo cómo creció', 'voir': 'Ver tu árbol',
             'age': ['Tu semilla te espera', 'Tu árbol tiene 1 día', 'Tu árbol tiene {n} días'],
             'p': [
@@ -178,6 +187,7 @@ TEXTES = {
                 'Tu árbol está en plena flor y sus pétalos vuelan en la luz dorada.',
             ]},
         'jardin': {
+            'annonce': 'Un jardín florecerá contigo, por encima de las nubes.',
             'revoir': 'Ver de nuevo cómo creció', 'voir': 'Ver tu jardín',
             'age': ['Tu jardín te espera', 'Tu jardín tiene 1 día', 'Tu jardín tiene {n} días'],
             'p': [
@@ -227,12 +237,32 @@ def bloc(c):
             '<button type="button" class="ot-btn2 df-sc-rv" hidden></button></figcaption></figure>')
 
 
+def de(n):
+    """Nom de la scène d'un défi de n jours, ou ''."""
+    return next((k for k, s in SCENES.items() if n in s['jours']), '')
+
+
+def annonce(c, durees, n):
+    """L'annonce, au moment de composer : une phrase par scène que la page propose ; n : la durée déjà choisie à l'arrivée.
+    Les trois cadres reçoivent leurs images du script, une fois la durée choisie. Pour un lecteur d'écran, la phrase suffit."""
+    t = _t(c); on = lambda x: ' on' if x else ''
+    coupe = lambda p: '</span> <span>'.join(c.E(x) for x in p.replace(', ', ',|').split('|'))   # à la ligne après la virgule
+    b = ''.join(f'<div class="df-an-b{on(k == de(n))}" data-sc="{k}"><div class="df-an-i" aria-hidden="true"><i></i><i></i><i></i></div>'
+                f'<p class="df-an-p" id="df-an-{k}"><span>{coupe(c.ty(t[k]["annonce"]))}</span></p></div>' for k in dict.fromkeys(map(de, durees)) if k)
+    return f'<div class="df-an{on(de(n))}"><div class="df-an-c">{b}</div></div>' if b else ''
+
+
+def decrit(n):
+    """Attribut d'un choix de durée : sa phrase, pour les lecteurs d'écran."""
+    return f' aria-describedby="df-an-{de(n)}"' if de(n) else ''
+
+
 def config(c, durees):
     """(réglages MDO.D.defisScenes, libellés MDO.t) : seulement les scènes des durées de défi que la page propose."""
     t = _t(c); D = {}
     for k, s in SCENES.items():
         assert len(t[k]['p']) == s['n'] + 1 and len(t[k]['age']) == 3, (c.lang, k)
-        if set(s['jours']) & set(durees): D[k] = dict(s, **c.ty(t[k]))
+        if set(s['jours']) & set(durees): D[k] = dict(s, **c.ty({x: v for x, v in t[k].items() if x != 'annonce'}))   # l'annonce est dans la page
     return D, {'sc_charge': c.ty(t['charge'])}
 
 
@@ -257,6 +287,28 @@ CSS = """
  .df[data-scene] .df-defi>*{grid-column:1/-1;min-width:0}
  .df[data-scene] .df-defi>.df-scene{grid-column:1;grid-row:1/span 4;position:sticky;top:84px;align-self:start;width:100%;margin:0}
  .df[data-scene] .df-defi>.df-tete,.df[data-scene] .df-defi>.df-prog,.df[data-scene] .df-defi>.df-grace,.df[data-scene] .df-defi>.df-jour{grid-column:2}}
+/* l'annonce, au moment de composer : trois petites images de la scène et une phrase ; se replie en douceur pour 7 et 14 jours */
+.df-an{display:grid;grid-template-rows:0fr}
+.df-an.on{grid-template-rows:1fr}
+.df-an-c{display:grid;min-width:0;min-height:0;overflow:hidden}
+.df-an-b{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;padding:20px 6px 8px;opacity:0;visibility:hidden}
+.df-an-b.on{opacity:1;visibility:visible}
+.df-an.vif{transition:grid-template-rows .45s ease}
+.df-an.vif .df-an-b{transition:opacity .16s,visibility 0s .16s}
+.df-an.vif .df-an-b.on{transition:opacity .32s .1s,visibility 0s}
+.df-an-i{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:14px;flex:none}
+.df-an-i::before{content:"";position:absolute;left:24px;right:30px;bottom:34px;height:1px;background:linear-gradient(90deg,rgba(243,217,164,.25),rgba(243,217,164,.9))}
+.df-an-i i{position:relative;display:block;overflow:hidden;width:58px;aspect-ratio:4/5;border-radius:14px;background:linear-gradient(180deg,#8fb0e6,#f1d6bd 60%,#8fae4a);box-shadow:0 0 0 1px rgba(243,217,164,.55),0 14px 24px -14px rgba(0,0,0,.9)}
+.df-an-i i:nth-child(2){width:68px}
+.df-an-i i:nth-child(3){width:80px;box-shadow:0 0 0 1px rgba(243,217,164,.8),0 14px 24px -14px rgba(0,0,0,.9),0 0 30px -6px rgba(255,206,130,.7)}
+.df-an-i img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.df-an-i img.vu{opacity:1}
+.df-an-b.on .df-an-i i{animation:df-an .55s cubic-bezier(.2,.8,.2,1) both}
+.df-an-b.on .df-an-i i:nth-child(2){animation-delay:.12s}.df-an-b.on .df-an-i i:nth-child(3){animation-delay:.24s}
+@keyframes df-an{from{opacity:0;transform:translateY(10px) scale(.86)}to{opacity:1;transform:none}}
+.df-an-p{margin:0;font:600 20px/1.3 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.df-an-p span{display:block}
+@media(min-width:701px){.df-an-b{flex-direction:row;justify-content:center;gap:28px;padding-top:24px;text-align:left}.df-an-p{font-size:23px}}
 /* jour coché loin de la scène (téléphone) : la scène pousse dans un petit cadre en bas de l'écran, et on peut aller le voir */
 .df-sc-mini{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:190;display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:14px;box-sizing:border-box;width:min(420px,calc(100vw - 24px));
  margin:0;padding:10px 16px 10px 10px;border:1px solid rgba(243,217,164,.6);border-radius:22px;background:#1c1932;color:#fff7e8;text-align:left;cursor:pointer;
@@ -267,6 +319,7 @@ CSS = """
 .df-sc-mini b{display:block;font:600 20px/1.2 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums}
 .df-sc-mini small{display:block;margin:3px 0 0;font:400 14px/1.4 'Avenir Next','Segoe UI',system-ui,sans-serif;color:rgba(245,230,200,.78)}
 .df-sc-mini u{display:inline-block;margin:6px 0 0;font:600 13.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;color:#F3D9A4;text-underline-offset:3px}
-.df-fixe .df-sc-n,.df-fixe .df-sc-p{transition:none}
-@media(prefers-reduced-motion:reduce){.df-sc-mini{transition:none}}
+.df-fixe .df-sc-n,.df-fixe .df-sc-p,.df-fixe .df-an,.df-fixe .df-an-b,.df-fixe .df-an-i img{transition:none!important}
+.df-fixe .df-an-i i{animation:none!important}
+@media(prefers-reduced-motion:reduce){.df-sc-mini,.df .df-an,.df .df-an-b,.df .df-an-i img{transition:none!important}.df .df-an-i i{animation:none!important}}
 """

@@ -23,7 +23,7 @@
    - Pour un dessin qui suit le défi (arbre, jardin) : data-faits et data-jours sur la racine, --df-f (de 0 à 1), et l'événement
      « df:maj » sur la racine à chaque changement, detail = {faits, jours, jour, cle, theme, id} (jour : le jour d'aujourd'hui, qui
      peut être < 1 ou > jours ; id : celui du défi, autre défi = autre id). Sur la carte à télécharger : MDO_DEFIS.decor, voir
-     defis/suivi.js.
+     defis/suivi.js. Au moment de composer : « df:choix » {jours} dès que le composeur s'ouvre, puis à chaque choix.
    18-12 (soir) : la scène qui grandit, une étape par jour fait : l'arbre de 21 jours, le jardin de 30 jours (defis/scenes.js,
    window.MDO_SCENES, chargé avant ce script). Elle remplace la médaille à quatre stades du défi 21 jours ; la médaille montre le dessin du thème, comme pour les autres durées. */
 (function () {
@@ -191,8 +191,12 @@
     $$('input[name=df-m]').forEach(function (i) { i.disabled = ok.indexOf(+i.value) < 0; $('label[for="' + i.id + '"]').hidden = i.disabled; });
     if (ok.indexOf(v) < 0) coche('df-m', Math.max.apply(null, ok.filter(function (m) { return m < v; }).concat(ok[0] || 5)));
   }
+  function majChoix() {   // un choix vient de changer dans le composeur, ou il s'ouvre
+    majMinutes();
+    try { root.dispatchEvent(new CustomEvent('df:choix', { detail: { jours: FIXE || +val('df-n') } })); } catch (e) {}
+  }
   function compo() {   // 18-12 : un défi en cours reste à portée de main, tout en haut
-    vue('compo'); majMinutes();
+    vue('compo'); majChoix();
     var b = $('.df-reprendre'); b.hidden = !etat;
     if (etat) b.innerHTML = '<b>' + E(M.t(clos() ? 'sv_revoir' : 'reprendre')) + '</b><small>' + E(titreDefi() + ' · ' + etape()) + '</small>';
     S.passes('');
@@ -608,7 +612,7 @@
   }
 
   // ───────────── événements ─────────────
-  $('.df-compo').addEventListener('change', majMinutes);
+  $('.df-compo').addEventListener('change', majChoix);
   $('.df-compo').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var n = FIXE || +val('df-n'), th = val('df-th'), m = +val('df-m'), d = $('.df-debut').value || iso(new Date());

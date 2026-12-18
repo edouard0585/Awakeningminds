@@ -26,7 +26,7 @@ séances ouvertes passent d'abord et une séance déjà écoutée le dit.
 18-12-2026 (soir) : la scène qui grandit, une étape par jour fait (_tools/outils_ui/defis_scenes.py,
 assets/outils/defis/scenes.js). En haut d'un défi de 21 jours, une graine devient un arbre en fleurs ; en haut d'un défi de
 30 jours, une île de terre nue devient un jardin. Aussi sur la carte et dans les défis passés. Elle remplace la médaille à
-quatre stades du défi 21 jours."""
+quatre stades du défi 21 jours. Au moment de composer, une phrase et trois petites images l'annoncent (scenes.annonce)."""
 import json
 
 import defis_scenes as scenes
@@ -517,14 +517,15 @@ def rendu(c, o, cfg):
     o = libellés et banque (déjà typographiés) ; cfg = {durees, defaut, cle, fixe, semaines, suite}."""
     E = c.E
     fixe = cfg.get('fixe')
+    an = scenes.annonce(c, [fixe] if fixe else cfg['durees'], fixe or cfg['defaut'])   # ce qui va grandir : sous la durée, ou près du départ
     if fixe:   # défi à durée imposée (21 jours) : le chemin des trois semaines remplace le choix de la durée
         choix_n = (f'<div class="df-f"><p class="ot-k">{E(o["chemin_t"])}</p><ol class="df-chemin">' + ''.join(
             f'<li><span class="df-ci">{peint(c, ETAPE_IMG[i], 112, 112, 58, 58, o["etapes"][i])}</span><span><b>{E(o["etape_k"].replace("{n}", str(i + 1)).replace("{nom}", o["etapes"][i]))}</b>'
             f'<small>{E(t)}</small></span></li>' for i, t in enumerate(o['chemin'][:3])) + '</ol></div>')
     else:
         choix_n = (f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_duree"])}</legend><div class="df-durees">' + ''.join(
-            f'<input type="radio" name="df-n" id="df-n{n}" value="{n}"{" checked" if n == cfg.get("defaut") else ""}><label for="df-n{n}">'
-            f'<b>{n}</b><span>{E(o["jours"])}</span><small>{E(o["durees"][str(n)])}</small></label>' for n in cfg['durees']) + '</div></fieldset>')
+            f'<input type="radio" name="df-n" id="df-n{n}" value="{n}"{" checked" if n == cfg.get("defaut") else ""}{scenes.decrit(n)}><label for="df-n{n}">'
+            f'<b>{n}</b><span>{E(o["jours"])}</span><small>{E(o["durees"][str(n)])}</small></label>' for n in cfg['durees']) + f'</div>{an}</fieldset>')
     themes = ''.join(
         f'<input type="radio" name="df-th" id="df-t-{k}" value="{k}"{" checked" if k == "calme" else ""}><label for="df-t-{k}">'
         f'<i class="df-ico">{peint(c, THEME_IMG[k], 48, 96, 42, 42, o["banque"]["themes"][k]["nom"])}</i><span><b>{E(o["banque"]["themes"][k]["nom"])}</b><small>{E(o["banque"]["themes"][k]["aide"])}</small></span></label>'
@@ -562,7 +563,7 @@ def rendu(c, o, cfg):
         f'<form class="df-compo df-v" novalidate><button type="button" class="df-reprendre" hidden></button><p class="ot-h">{E(o["titre_compo"])}</p><p class="df-aide">{E(o["aide_compo"])}</p>'
         + choix_n +
         f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_theme"])}</legend><div class="df-themes">{themes}</div></fieldset>'
-        f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_min"])}</legend><div class="df-mins">{mins}</div></fieldset>'
+        f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_min"])}</legend><div class="df-mins">{mins}</div></fieldset>{an if fixe else ""}'
         f'<div class="df-go"><label class="df-date"><span>{E(o["debut_l"])}</span><input type="date" class="df-debut" required></label>'
         f'<button type="submit" class="ot-btn df-creer">{E(o["creer"])}</button></div></form>'
         # 2. le défi en cours

@@ -2,8 +2,8 @@
    le jardin du défi de 30 jours, de la terre nue au jardin en fleurs. Les défis de 7 et 14 jours n'en ont pas.
    Dépend de commun.js (window.MDO) et de defis/suivi.js (window.MDO_DEFIS). Se charge AVANT defis.js, pour recevoir son premier
    « df:maj ». Textes et style : _tools/outils_ui/defis_scenes.py. Aucune donnée lue ni gardée.
-   Réglages : MDO.D.defisScenes = {arbre: {n: 21, jours: [21], age: ['…', '… 1 jour', '… {n} jours'], p: [une phrase par étape],
-   revoir, voir : libellés}, jardin: {…}} ; seulement les scènes des durées que la page propose.
+   Réglages : MDO.D.defisScenes = {arbre: {n: 21, jours: [21], trois: [0, 11, 21], age: ['…', '… 1 jour', '… {n} jours'],
+   p: [une phrase par étape], revoir, voir : libellés}, jardin: {…}} ; seulement les scènes des durées que la page propose.
    Images : /assets/outils/defis/<scène>/etape-XX-720.webp. Une seule est chargée, puis la suivante d'avance ; toutes les autres
    n'arrivent qu'avec le bouton du dernier jour. etape-XX-1080.webp, en largeur, n'arrive qu'avec la carte à télécharger.
 
@@ -13,12 +13,15 @@
      la grande image attend qu'on la regarde ;
    - la phrase sous l'image dit toujours l'étape montrée ; elle remplace le texte alternatif ;
    - moins d'animations demandé → l'image change d'un coup.
-   Événements lus sur .df : « df:maj » {faits, jours, jour, id}. Envoyé : « df:pousse » {hote, fini} (lumières, defis/lumieres.js).
+   Au moment de composer (.df-an) : une phrase annonce la scène de la durée choisie, avec trois petites images (début, milieu,
+   fin : « trois »). Elles n'arrivent qu'une fois cette durée choisie. Une durée sans scène replie l'annonce en douceur.
+   Événements lus sur .df : « df:maj » {faits, jours, jour, id} et « df:choix » {jours}. Envoyé : « df:pousse » {hote, fini}
+   (lumières, defis/lumieres.js).
 
    Pour un autre script ou un essai (MDO_SCENES ; MDO_ARBRE et MDO_JARDIN : la même chose pour une seule scène) :
    MDO_SCENES.pour(jours)                        nom de la scène d'un défi de cette durée, ou ''
    MDO_SCENES.etape(nom, faits, jours)           étape atteinte (0 : avant le premier jour fait)
-   MDO_SCENES.adresse(nom, etape, taille)        adresse de l'image : 720 (la scène), 160 (défis passés), 1080 (en largeur, la carte)
+   MDO_SCENES.adresse(nom, etape, taille)        adresse de l'image : 720 (la scène), 160 (défis passés, annonce), 1080 (en largeur, la carte)
    MDO_SCENES.phrase(faits, jours)               la phrase de l'étape, ou ''
    MDO_SCENES.dessine(boite, nom, etape, {ms, fin})   montre une étape dans un élément (position relative), en fondu de ms
    MDO_SCENES.carte(nom, etape, largeur, hauteur, fin)   fin(canvas ou null) : l'étape en largeur, haut et bas fondus
@@ -88,8 +91,27 @@
     window['MDO_' + n.toUpperCase()] = { etapes: D[n].n, dessine: function (b, k, o) { dessine(b, n, k, o); }, carte: function (k, w, h, f) { carte(n, k, w, h, f); } };
   });
 
+  // ───────────── l'annonce, au moment de composer ─────────────
+  var root = document.querySelector('.df[data-v]'), an = root && root.querySelector('.df-an');
+  function trois(b, k) {   // une seule fois : les images de cette scène, dans leurs cadres
+    if (b.dfVu) return; b.dfVu = true;
+    Array.prototype.forEach.call(b.querySelectorAll('.df-an-i i'), function (f, i) {
+      var im = new Image(160, 200); im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
+      im.onload = function () { im.className = 'vu'; };
+      f.appendChild(im); im.src = adresse(k, D[k].trois[i], 160);
+    });
+  }
+  if (an) root.addEventListener('df:choix', function (ev) {
+    var k = pour((ev.detail || {}).jours);
+    Array.prototype.forEach.call(an.querySelectorAll('.df-an-b'), function (b) {
+      var oui = b.getAttribute('data-sc') === k; b.classList.toggle('on', oui); if (oui) trois(b, k);
+    });
+    an.classList.toggle('on', !!k);
+    setTimeout(function () { an.classList.add('vif'); }, 60);   // à l'arrivée, rien ne glisse
+  });
+
   // ───────────── dans la page du défi ─────────────
-  var root = document.querySelector('.df[data-v]'), fig = root && root.querySelector('.df-scene'); if (!fig) return;
+  var fig = root && root.querySelector('.df-scene'); if (!fig) return;
   var cadre = fig.querySelector('.df-sc-cadre'), tn = fig.querySelector('.df-sc-n'), tp = fig.querySelector('.df-sc-p'), rv = fig.querySelector('.df-sc-rv');
   var nom = '', id = null, d = null, ici = -1, joue = 0, film = 0, suivante = null, petit = null, petitT = 0;
   // nom : la scène montrée ; d : dernier « df:maj » ; ici : l'étape à l'écran ; joue : numéro du film en cours (0 : aucun) ;
