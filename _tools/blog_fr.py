@@ -125,8 +125,18 @@ def load():
     return json.load(open(QUEUE, encoding='utf-8'))
 
 
+def a_langue(a, lang):
+    """18-12 : l'article existe dans cette langue. « sans_fr » = version française en attente de sa photo (règle d'Edouard : seulement les
+    versions qui ont leur photo, langue par langue) ; les champs français restent dans l'entrée, aucune page française n'est écrite."""
+    return not a.get('sans_fr') if lang == 'fr' else bool(a.get(lang))
+
+
+def langues(a):
+    return [x for x in ('fr', 'en', 'es') if a_langue(a, x)]
+
+
 def published(arts, lang='fr'):
-    return [a for a in arts if a.get('published') and (lang == 'fr' or a.get(lang))]
+    return [a for a in arts if a.get('published') and a_langue(a, lang)]
 
 
 def V(a, lang):
@@ -293,10 +303,8 @@ def extrait(bb, a0, lang, url, body):
 def render_article(bb, a0, arts, lang='fr'):
     """bb = module blog_build (head, footer, CSS, T…). a0 = entrée de la file ; lang = 'fr' ou 'en'."""
     a = V(a0, lang); t = bb.T[lang]; BASE = bb.BASE
-    langs = ['fr'] + [x for x in ('en', 'es') if a0.get(x)]
-    paths = {'fr': f'/fr/blog/{a0["slug"]}.html'}
-    for x in ('en', 'es'):
-        if a0.get(x): paths[x] = f'/{x}/blog/{a0[x]["slug"]}.html'
+    langs = langues(a0)
+    paths = {x: f'/{x}/blog/{(a0 if x == "fr" else a0[x])["slug"]}.html' for x in langs}
     url = paths[lang]
     GL = {'fr': GROUP_LABEL, 'en': GROUP_LABEL_EN, 'es': GROUP_LABEL_ES}[lang]
     body = place_media(body_html(a0, lang), a, lang)
@@ -429,10 +437,9 @@ def index_items(arts, lang='fr'):
 
 def sitemap_urls(bb, arts):
     urls = []
-    for a in published(arts):
-        locs = {'fr': f'{bb.BASE}/fr/blog/{a["slug"]}.html'}
-        for x in ('en', 'es'):
-            if a.get(x): locs[x] = f'{bb.BASE}/{x}/blog/{a[x]["slug"]}.html'
+    for a in arts:
+        if not a.get('published'): continue
+        locs = {x: f'{bb.BASE}/{x}/blog/{(a if x == "fr" else a[x])["slug"]}.html' for x in langues(a)}
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{u}"/>' for x, u in locs.items())
         xd = bb.x_default(list(locs))   # 29-11 (M-04) : sans version anglaise, la française
         if xd: alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{locs[xd]}"/>'
@@ -448,9 +455,8 @@ def build(bb):
     arts = load()
     # feuille de style du blog, lue par l'éditeur visuel de l'espace privé (aperçu identique au site)
     open(f'{ROOT}/_tools/blog_preview.css', 'w', encoding='utf-8').write(bb.CSS + bb.POST_CSS + CSS_FR)
-    for a in published(arts):
-        open(f'{ROOT}/fr/blog/{a["slug"]}.html', 'w', encoding='utf-8').write(render_article(bb, a, arts))
-        for x in ('en', 'es'):
-            if a.get(x):
-                open(f'{ROOT}/{x}/blog/{a[x]["slug"]}.html', 'w', encoding='utf-8').write(render_article(bb, a, arts, x))
+    for a in arts:
+        if not a.get('published'): continue
+        for x in langues(a):
+            open(f'{ROOT}/{x}/blog/{(a if x == "fr" else a[x])["slug"]}.html', 'w', encoding='utf-8').write(render_article(bb, a, arts, x))
     return arts

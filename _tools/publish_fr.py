@@ -14,7 +14,7 @@ now = blog_fr.paris_now()
 if '--liste' in sys.argv:
     for a in arts:
         print(a['publish_at'].replace('T', ' '), '✓' if a.get('published') else ('⏸' if a.get('hold') else ' '), f"#{a['num']:<3}",
-              f"{len(a['schemas'])} schéma(s)", '+EN' if a.get('en') else '   ', a['seo_title'])
+              f"{len(a['schemas'])} schéma(s)", '/'.join(blog_fr.langues(a)).ljust(8), a['seo_title'])
     sys.exit(0)
 dus = [a for a in arts if not a.get('published') and not a.get('hold') and a['publish_at'] <= now.strftime('%Y-%m-%dT%H:%M')]
 if not dus:
@@ -26,4 +26,4 @@ for a in dus:
 json.dump(arts, open(blog_fr.QUEUE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 import blog_build
 blog_build.build()
-for a in dus: print(f"✓ publié : #{a['num']} — « {a['seo_title']} » → /fr/blog/{a['slug']}.html" + (f" + /en/blog/{a['en']['slug']}.html" if a.get('en') else ''))
+for a in dus: print(f"✓ publié : #{a['num']} — « {a['seo_title']} » → " + ' + '.join(f"/{x}/blog/{(a if x == 'fr' else a[x])['slug']}.html" for x in blog_fr.langues(a)))

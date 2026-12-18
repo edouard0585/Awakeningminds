@@ -37,7 +37,7 @@ def fiches(bb, lang):
         alt = bb.HERO_ALTS.get((a.get('image'), lang), a['title'][lang]) if img else ''
         out[f'/{lang}/blog/{a["slug"][lang]}.html'] = dict(title=a['title'][lang], desc=a['desc'][lang], img=img, alt=alt, date=a['published'])
     for a0 in blog_fr.load():
-        if not a0.get('published') or (lang != 'fr' and not a0.get(lang)): continue
+        if not a0.get('published') or not blog_fr.a_langue(a0, lang): continue
         a = blog_fr.V(a0, lang); ph = a.get('photo') or a0.get('photo') or {}
         out[f'/{lang}/blog/{a["slug"]}.html'] = dict(title=a.get('seo_title') or a['title'], desc=a['desc'], img=ph.get('vig') or ph.get('src_s') or ph.get('src'),
                                                      alt=ph.get('alt', ''), date=a.get('published') or a0['published'])

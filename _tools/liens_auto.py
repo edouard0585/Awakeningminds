@@ -38,6 +38,20 @@ def motif(mot):
     return re.compile(r'(?<![\w])' + r"[\s'’\-]+".join(parts) + r'(?![\w])', re.I)
 
 
+PLI = {ord(v): k for k, vs in ACC.items() for v in vs}
+
+
+def _plie(s):
+    """texte en minuscules, accents de la table ACC retirés : sert au tri rapide de lier()."""
+    return s.lower().translate(PLI)
+
+
+def _cle(mot):
+    """18-12 : les mots de l'expression, pliés comme le texte. S'il en manque un dans la page, l'expression n'y est pas non plus :
+    lier() ne la cherche alors même pas (même résultat, la construction prend quelques secondes au lieu de plusieurs minutes)."""
+    return sorted({_plie(w) for w in re.split(r"[\s'’\-]+", _sans_accents(mot.lower())) if w}, key=len, reverse=True)
+
+
 def _fichier(url):
     p = url.split('#')[0]
     return os.path.join(ROOT, p.lstrip('/') + ('index.html' if p.endswith('/') else ''))
@@ -59,8 +73,8 @@ def cibles(lang):
     for mot, url in d:
         if len(mot.split()) < 2 or not os.path.exists(_fichier(url)): continue
         rx = motif(mot)
-        if rx: out.append((len(mot), rx, url))
-    return [(rx, url) for _, rx, url in sorted(out, key=lambda x: -x[0])]
+        if rx: out.append((len(mot), rx, url, _cle(mot)))
+    return [(rx, url, cle) for _, rx, url, cle in sorted(out, key=lambda x: -x[0])]
 
 
 def _deja(url, hrefs):
@@ -149,7 +163,8 @@ def lier(page, lang, url_page, cib):
     if '/blog/' in url_page:   # 07-12 : jamais plus de TOTAL_BLOG liens internes dans le texte d'un article
         maxi = min(maxi, max(0, TOTAL_BLOG - _internes(parts)))
     textes = '\n'.join(p for p in parts if p and not p.startswith('<'))
-    cib = [(rx, url) for rx, url in cib if rx.search(textes)]   # 18-12 : seulement les mots présents quelque part dans la page (même résultat, plus vite)
+    plie = _plie(textes)
+    cib = [(rx, url) for rx, url, cle in cib if all(w in plie for w in cle) and rx.search(textes)]   # 18-12 : seulement les mots présents quelque part dans la page (même résultat, plus vite)
     pile, n, faits = [], 0, set()
     for k, p in enumerate(parts):
         if p.startswith('<'):
@@ -182,6 +197,10 @@ def lier(page, lang, url_page, cib):
 
 def main():
     total, pages = 0, 0
+    try:   # 18-12 : liens refusés à la relecture (l'expression a un autre sens dans cette page) : {page: [pages visées]}
+        refus = json.load(open(os.path.join(ROOT, '_tools', 'liens_cles_refus.json'), encoding='utf-8'))
+    except Exception:
+        refus = {}
     for lang in ('fr', 'en', 'es'):
         cib = cibles(lang)
         if not cib: continue
@@ -193,7 +212,8 @@ def main():
                 ch = os.path.join(dp, f)
                 s = open(ch, encoding='utf-8').read()
                 if 'http-equiv="refresh"' in s[:4000] or not re.search(r'<article[\s>]', s): continue
-                neuf, n = lier(s, lang, f'/{rel}/{f}', cib)
+                non = refus.get(f'/{rel}/{f}')
+                neuf, n = lier(s, lang, f'/{rel}/{f}', [x for x in cib if x[1].split('#')[0] not in non] if non else cib)
                 if neuf != s:
                     open(ch, 'w', encoding='utf-8').write(neuf)
                 total += n; pages += 1 if n else 0

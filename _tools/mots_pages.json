@@ -2564,21 +2564,9 @@
   "p": "reto 14 días",
   "s": "14 días de meditación"
  },
- "/fr/blog/comment-faire-une-meditation-4-minutes.html": {
-  "p": "comment faire une méditation",
-  "s": "comment faire de la méditation"
- },
  "/en/blog/meditation-script-4-minutes.html": {
   "p": "meditation script",
   "s": "guided meditation script"
- },
- "/es/blog/como-meditar-por-primera-vez-4-minutos.html": {
-  "p": "cómo meditar por primera vez",
-  "s": "cómo meditar"
- },
- "/fr/blog/reprendre-bonnes-habitudes-meditation.html": {
-  "p": "reprendre de bonnes habitudes",
-  "s": "changer ses habitudes"
  },
  "/en/blog/restart-meditation-practice-after-a-break.html": {
   "p": "meditation practice",
@@ -2588,10 +2576,6 @@
   "p": "ser constante",
   "s": "fuerza de voluntad"
  },
- "/fr/blog/routine-quotidienne-mediter-horaires-decales.html": {
-  "p": "routine quotidienne",
-  "s": "horaires décalés"
- },
  "/en/blog/habit-stacking-meditation-routine.html": {
   "p": "habit stacking",
   "s": "how to build a habit"
@@ -2599,10 +2583,6 @@
  "/es/blog/como-crear-un-habito-sin-horario-fijo.html": {
   "p": "cómo crear un hábito",
   "s": "crear hábitos"
- },
- "/fr/blog/meditation-10-minutes-duree-debutant.html": {
-  "p": "méditation 10 minutes",
-  "s": "durée méditation"
  },
  "/en/blog/how-long-should-you-meditate-beginners.html": {
   "p": "how long should you meditate",
@@ -2612,10 +2592,6 @@
   "p": "cuánto tiempo meditar",
   "s": "meditación 10 minutos"
  },
- "/fr/blog/reveil-nocturne-4h-du-matin.html": {
-  "p": "réveil nocturne",
-  "s": "réveil nocturne que faire"
- },
  "/en/blog/waking-up-at-3am-or-4am.html": {
   "p": "waking up at 3am",
   "s": "waking up at 4am"
@@ -2623,10 +2599,6 @@
  "/es/blog/despertarse-a-las-3-de-la-manana.html": {
   "p": "despertarse a las 3 de la mañana",
   "s": "despertar precoz"
- },
- "/fr/blog/reves-recurrents-signes-de-reve.html": {
-  "p": "rêves récurrents",
-  "s": "rêve récurrent"
  },
  "/en/blog/recurring-dreams-dream-signs.html": {
   "p": "recurring dreams",
@@ -2680,10 +2652,6 @@
   "p": "how many chakras are there",
   "s": "7 chakras"
  },
- "/es/blog/siete-chakras-cuantos-chakras-hay.html": {
-  "p": "siete chakras",
-  "s": "7 chakras"
- },
  "/fr/blog/couleur-des-chakras-origine.html": {
   "p": "couleur des chakras",
   "s": "chakras et couleurs"
@@ -2712,21 +2680,9 @@
   "p": "symbolique du dragon",
   "s": "dragon signification"
  },
- "/en/blog/dragon-mythology-symbolism-meaning.html": {
-  "p": "dragon mythology",
-  "s": "chinese dragon"
- },
- "/es/blog/significado-del-dragon-segun-la-cultura.html": {
-  "p": "significado del dragón",
-  "s": "dragón chino"
- },
  "/fr/blog/emerveillement-meditation-aurore-boreale.html": {
   "p": "émerveillement",
   "s": "aurore boréale"
- },
- "/en/blog/what-is-awe-northern-lights-meditation.html": {
-  "p": "what is awe",
-  "s": "awe meaning"
  },
  "/es/blog/asombro-meditacion-aurora-boreal.html": {
   "p": "asombro",
@@ -2756,10 +2712,6 @@
   "p": "cómo controlar las emociones",
   "s": "regulación emocional"
  },
- "/fr/blog/hyperactivite-mentale-comment-mediter.html": {
-  "p": "hyperactivité mentale",
-  "s": "arrêter de penser"
- },
  "/en/blog/meditation-for-overthinking-busy-mind.html": {
   "p": "meditation for overthinking",
   "s": "racing thoughts"
@@ -2767,10 +2719,6 @@
  "/es/blog/mente-inquieta-como-meditar.html": {
   "p": "mente inquieta",
   "s": "calmar la mente"
- },
- "/fr/blog/fermer-les-yeux-pour-mediter.html": {
-  "p": "fermer les yeux",
-  "s": "yeux mi-clos"
  },
  "/en/blog/meditating-with-eyes-open-or-closed.html": {
   "p": "meditating with eyes open",
@@ -2780,10 +2728,6 @@
   "p": "meditar con los ojos abiertos o cerrados",
   "s": "cómo se medita correctamente"
  },
- "/fr/blog/chaise-de-meditation-bien-s-asseoir.html": {
-  "p": "chaise de méditation",
-  "s": "posture assise"
- },
  "/en/blog/chair-meditation-how-to-set-up-your-seat.html": {
   "p": "chair meditation",
   "s": "meditating in a chair"
@@ -2791,10 +2735,6 @@
  "/es/blog/meditar-en-una-silla-postura-comoda.html": {
   "p": "meditar en una silla",
   "s": "silla para meditar"
- },
- "/fr/blog/angoisse-respiration-ancres-meditation.html": {
-  "p": "angoisse respiration",
-  "s": "méditation anxiété"
  },
  "/en/blog/manual-breathing-meditation-anchors.html": {
   "p": "manual breathing",
@@ -2804,10 +2744,6 @@
   "p": "ejercicios de meditación",
   "s": "métodos de meditación"
  },
- "/fr/blog/meditation-sonore-mediter-dans-le-bruit.html": {
-  "p": "méditation sonore",
-  "s": "bruit ambiant"
- },
  "/en/blog/mindfulness-of-sound-noisy-room.html": {
   "p": "mindfulness of sound",
   "s": "background noise"
@@ -2815,10 +2751,6 @@
  "/es/blog/meditar-con-ruido-alrededor.html": {
   "p": "meditar con ruido",
   "s": "vecinos ruidosos"
- },
- "/fr/blog/meditation-silencieuse-ou-guidee.html": {
-  "p": "méditation silencieuse",
-  "s": "méditation audio"
  },
  "/en/blog/best-meditation-for-beginners-guided-or-silent.html": {
   "p": "best meditation for beginners",
@@ -2828,10 +2760,6 @@
   "p": "meditación en silencio",
   "s": "beneficios del silencio"
  },
- "/fr/blog/trouver-le-temps-long-en-meditant.html": {
-  "p": "trouver le temps long",
-  "s": "impatience"
- },
  "/en/blog/checking-the-time-while-meditating.html": {
   "p": "checking the time",
   "s": "why is meditation so hard"
@@ -2839,10 +2767,6 @@
  "/es/blog/concentrarse-al-meditar-sin-mirar-la-hora.html": {
   "p": "cómo concentrarse al meditar",
   "s": "percepción del tiempo"
- },
- "/fr/blog/etat-meditatif-ce-que-l-on-ressent.html": {
-  "p": "état méditatif",
-  "s": "méditation profonde"
  },
  "/en/blog/what-does-meditation-feel-like-beginners.html": {
   "p": "what does meditation feel like",
@@ -2852,10 +2776,6 @@
   "p": "sensaciones al meditar",
   "s": "estado meditativo"
  },
- "/fr/blog/meditation-en-mouvement-bougeotte.html": {
-  "p": "méditation en mouvement",
-  "s": "bougeotte"
- },
  "/en/blog/cant-sit-still-moving-meditations.html": {
   "p": "can't sit still",
   "s": "restlessness"
@@ -2863,10 +2783,6 @@
  "/es/blog/meditacion-en-movimiento-personas-inquietas.html": {
   "p": "meditación en movimiento",
   "s": "inquietud"
- },
- "/fr/blog/respiration-consciente-compter-ses-souffles.html": {
-  "p": "respiration consciente",
-  "s": "méditation respiration"
  },
  "/en/blog/mindful-breathing-counting-breaths.html": {
   "p": "mindful breathing",
@@ -2876,10 +2792,6 @@
   "p": "ejercicios de concentración",
   "s": "mejorar la concentración"
  },
- "/fr/blog/se-recentrer-choisir-son-ancre.html": {
-  "p": "se recentrer",
-  "s": "s’ancrer"
- },
  "/en/blog/what-to-focus-on-when-meditating.html": {
   "p": "what to focus on when meditating",
   "s": "how to be present"
@@ -2887,10 +2799,6 @@
  "/es/blog/estar-presente-elegir-ancla-de-meditacion.html": {
   "p": "estar presente",
   "s": "aquí y ahora"
- },
- "/fr/blog/comment-regler-un-minuteur-meditation.html": {
-  "p": "comment régler un minuteur",
-  "s": "minuteur 10 minutes"
  },
  "/en/blog/clock-watching-meditation-timer.html": {
   "p": "clock watching",
@@ -2900,10 +2808,6 @@
   "p": "reloj para meditar",
   "s": "temporizador"
  },
- "/fr/blog/marche-urbaine-mediter-dans-la-rue.html": {
-  "p": "marche urbaine",
-  "s": "méditation marche"
- },
  "/en/blog/mindful-walking-on-a-real-street.html": {
   "p": "mindful walking",
   "s": "meditation walk"
@@ -2911,10 +2815,6 @@
  "/es/blog/salir-a-caminar-meditacion-en-la-calle.html": {
   "p": "salir a caminar",
   "s": "meditar caminando"
- },
- "/fr/blog/debit-de-parole-meditation-guidee.html": {
-  "p": "débit de parole",
-  "s": "voix douce"
  },
  "/en/blog/meditation-voice-speed-and-pauses.html": {
   "p": "meditation voice",
@@ -2924,10 +2824,6 @@
   "p": "voz para meditar",
   "s": "meditaciones guiadas"
  },
- "/fr/blog/comment-mediter-seul-sans-voix.html": {
-  "p": "comment méditer seule",
-  "s": "méditation silencieuse"
- },
  "/en/blog/self-guided-meditation-two-week-plan.html": {
   "p": "self guided meditation",
   "s": "unguided meditation"
@@ -2935,10 +2831,6 @@
  "/es/blog/meditar-solo-sin-guia-en-dos-semanas.html": {
   "p": "meditar solo",
   "s": "aprender meditación"
- },
- "/fr/blog/meditation-du-jour-laquelle-choisir.html": {
-  "p": "méditation du jour",
-  "s": "différentes méditations"
  },
  "/en/blog/best-meditation-for-how-you-feel.html": {
   "p": "best meditation",
@@ -2948,10 +2840,6 @@
   "p": "cuál es la mejor meditación",
   "s": "meditación del día"
  },
- "/fr/blog/se-gratter-pendant-la-meditation.html": {
-  "p": "se gratter",
-  "s": "démangeaison"
- },
  "/en/blog/how-to-ignore-an-itch-while-meditating.html": {
   "p": "how to ignore an itch",
   "s": "how to stop an itch"
@@ -2959,10 +2847,6 @@
  "/es/blog/picor-al-meditar-rascarse-o-esperar.html": {
   "p": "picor al meditar",
   "s": "hormigueo al meditar"
- },
- "/fr/blog/aphantasique-mediter-sans-image-mentale.html": {
-  "p": "aphantasique",
-  "s": "aphantasie test"
  },
  "/en/blog/aphantasia-meditation-without-images.html": {
   "p": "aphantasia",
@@ -2972,10 +2856,6 @@
   "p": "afantasía",
   "s": "aphantasia"
  },
- "/fr/blog/ennui-en-meditation-4-types.html": {
-  "p": "ennui",
-  "s": "que faire quand on s’ennuie"
- },
  "/en/blog/how-to-deal-with-boredom-in-meditation.html": {
   "p": "how to deal with boredom",
   "s": "boredom"
@@ -2983,10 +2863,6 @@
  "/es/blog/aburrimiento-al-meditar-cuatro-tipos.html": {
   "p": "aburrimiento",
   "s": "qué es el aburrimiento"
- },
- "/fr/blog/meditation-pleine-presence-ouverte.html": {
-  "p": "méditation pleine présence",
-  "s": "moment présent"
  },
  "/en/blog/open-awareness-meditation-how-to-practice.html": {
   "p": "open awareness meditation",
@@ -2996,10 +2872,6 @@
   "p": "conciencia abierta",
   "s": "meditación mindfulness"
  },
- "/fr/blog/rester-calme-apres-la-meditation.html": {
-  "p": "rester calme",
-  "s": "rester zen"
- },
  "/en/blog/how-to-end-a-meditation.html": {
   "p": "how to end a meditation",
   "s": "how to stay calm"
@@ -3007,10 +2879,6 @@
  "/es/blog/calma-mental-como-terminar-una-meditacion.html": {
   "p": "calma mental",
   "s": "calma interior"
- },
- "/fr/blog/texte-relaxation-body-scan-pour-dormir.html": {
-  "p": "texte relaxation",
-  "s": "relaxation pour s’endormir"
  },
  "/en/blog/body-scan-script-for-sleep.html": {
   "p": "body scan script",
@@ -3020,10 +2888,6 @@
   "p": "relajación para dormir",
   "s": "escaneo del cuerpo"
  },
- "/fr/blog/decompresser-apres-un-service-tardif.html": {
-  "p": "décompresser",
-  "s": "travail de nuit"
- },
  "/en/blog/wired-but-tired-after-late-shift.html": {
   "p": "wired but tired",
   "s": "tired but wired"
@@ -3031,10 +2895,6 @@
  "/es/blog/trabajar-de-noche-como-desconectar-y-dormir.html": {
   "p": "trabajar de noche",
   "s": "turno de noche"
- },
- "/fr/blog/mal-dormir-a-l-hotel-premiere-nuit.html": {
-  "p": "mal dormir",
-  "s": "je n’arrive pas à dormir"
  },
  "/en/blog/sleeping-in-hotels-first-night-ritual.html": {
   "p": "sleeping in hotels",
@@ -3044,10 +2904,6 @@
   "p": "dormir fuera de casa",
   "s": "dormir bien"
  },
- "/fr/blog/insomnie-stress-veille-d-un-grand-jour.html": {
-  "p": "insomnie stress",
-  "s": "stress avant un examen"
- },
  "/en/blog/how-to-sleep-when-anxious-big-day.html": {
   "p": "how to sleep when anxious",
   "s": "anticipatory anxiety"
@@ -3055,10 +2911,6 @@
  "/es/blog/no-puedo-dormir-por-los-nervios.html": {
   "p": "no puedo dormir por los nervios",
   "s": "no puedo dormir"
- },
- "/fr/blog/to-do-list-avant-de-dormir.html": {
-  "p": "to do list",
-  "s": "charge mentale"
  },
  "/en/blog/brain-dump-before-bed-to-do-list.html": {
   "p": "brain dump",
@@ -3068,10 +2920,6 @@
   "p": "pensamientos nocturnos",
   "s": "lista de tareas"
  },
- "/fr/blog/histoire-pour-dormir-choisir-le-decor.html": {
-  "p": "histoire pour dormir",
-  "s": "histoire pour dormir adulte"
- },
  "/en/blog/sleep-story-settings-how-to-choose.html": {
   "p": "sleep story",
   "s": "bedtime stories for adults"
@@ -3079,10 +2927,6 @@
  "/es/blog/elegir-un-cuento-para-dormir-adultos.html": {
   "p": "cómo elegir un cuento para dormir",
   "s": "cuentos para dormir"
- },
- "/fr/blog/bruit-pour-dormir-pluie-vagues-brun.html": {
-  "p": "bruit pour dormir",
-  "s": "bruit de pluie pour dormir"
  },
  "/en/blog/brown-noise-rain-or-waves-for-sleep.html": {
   "p": "brown noise",
@@ -3092,10 +2936,6 @@
   "p": "ruido marrón",
   "s": "ruido blanco para dormir"
  },
- "/fr/blog/meditation-a-deux-pour-dormir.html": {
-  "p": "méditation à deux",
-  "s": "écouteurs pour dormir"
- },
  "/en/blog/meditation-for-couples-at-bedtime.html": {
   "p": "meditation for couples",
   "s": "couples meditation"
@@ -3103,10 +2943,6 @@
  "/es/blog/dormir-en-pareja-meditar-sin-desvelar.html": {
   "p": "dormir en pareja",
   "s": "auriculares para dormir"
- },
- "/fr/blog/routine-de-sommeil-en-voyage.html": {
-  "p": "routine de sommeil",
-  "s": "dormir dans le train"
  },
  "/en/blog/sleep-routine-for-travel-offline.html": {
   "p": "sleep routine",
@@ -3116,10 +2952,6 @@
   "p": "meditaciones para descargar",
   "s": "rutina de sueño"
  },
- "/fr/blog/reve-dans-un-reve-faux-reveil.html": {
-  "p": "rêve dans un rêve",
-  "s": "faux réveil"
- },
  "/en/blog/false-awakening-dream-within-a-dream.html": {
   "p": "false awakening",
   "s": "false awakenings"
@@ -3127,10 +2959,6 @@
  "/es/blog/sueno-dentro-de-un-sueno-falso-despertar.html": {
   "p": "sueño dentro de un sueño",
   "s": "falso despertar"
- },
- "/fr/blog/rever-d-une-maison-inconnue-lieux.html": {
-  "p": "rêver d’une maison inconnue",
-  "s": "rêver de son ancienne maison"
  },
  "/en/blog/recurring-places-in-dreams-dream-map.html": {
   "p": "recurring places in dreams",
@@ -3140,10 +2968,6 @@
   "p": "soñar con el mismo lugar",
   "s": "soñar con una casa"
  },
- "/fr/blog/rever-de-retard-trois-questions.html": {
-  "p": "rêver de retard",
-  "s": "rêver de train"
- },
  "/en/blog/dream-about-being-late-three-questions.html": {
   "p": "dream about being late",
   "s": "anxiety dreams"
@@ -3151,10 +2975,6 @@
  "/es/blog/sonar-que-llegas-tarde-tres-preguntas.html": {
   "p": "soñar que llegas tarde",
   "s": "soñar con llegar tarde"
- },
- "/fr/blog/cauchemar-que-faire-au-reveil.html": {
-  "p": "cauchemar",
-  "s": "faire des cauchemars"
  },
  "/en/blog/nightmares-how-to-calm-down-after.html": {
   "p": "nightmares",
@@ -3164,10 +2984,6 @@
   "p": "pesadillas",
   "s": "pesadillas recurrentes"
  },
- "/fr/blog/la-nuit-porte-conseil-incubation-de-reves.html": {
-  "p": "la nuit porte conseil",
-  "s": "trouver l’inspiration"
- },
  "/en/blog/dream-incubation-creative-problem.html": {
   "p": "dream incubation",
   "s": "sleep on it"
@@ -3175,10 +2991,6 @@
  "/es/blog/como-ser-mas-creativo-incubacion-de-suenos.html": {
   "p": "cómo ser más creativo",
   "s": "creatividad"
- },
- "/fr/blog/art-onirique-creer-avec-ses-reves.html": {
-  "p": "art onirique",
-  "s": "onirique"
  },
  "/en/blog/dream-art-from-half-remembered-dreams.html": {
   "p": "dream art",
@@ -3188,10 +3000,6 @@
   "p": "arte onírico",
   "s": "proceso creativo"
  },
- "/fr/blog/rever-de-quelqu-un-souvent.html": {
-  "p": "rêver de quelqu’un",
-  "s": "rêver d’une personne"
- },
  "/en/blog/dream-characters-how-to-track-them.html": {
   "p": "dream characters",
   "s": "dreaming about someone"
@@ -3200,10 +3008,6 @@
   "p": "soñar con alguien",
   "s": "qué significa soñar con alguien"
  },
- "/fr/blog/reves-intenses-pourquoi-si-reels.html": {
-  "p": "rêves intenses",
-  "s": "pourquoi je rêve beaucoup"
- },
  "/en/blog/vivid-dreams-why-they-feel-so-real.html": {
   "p": "vivid dreams",
   "s": "what causes vivid dreams"
@@ -3211,10 +3015,6 @@
  "/es/blog/suenos-vividos-por-que-parecen-reales.html": {
   "p": "sueño vívido",
   "s": "sueños vívidos"
- },
- "/fr/blog/rever-du-passe-souvenirs-et-present.html": {
-  "p": "rêver du passé",
-  "s": "rêver de son patron"
  },
  "/en/blog/where-do-dreams-come-from-old-memories.html": {
   "p": "where do dreams come from",
@@ -3284,53 +3084,21 @@
   "p": "analizar los sueños",
   "s": "interpretar sueños"
  },
- "/fr/blog/reunion-en-visio-pause-sans-ecran.html": {
-  "p": "réunion en visio",
-  "s": "pause écran"
- },
  "/en/blog/zoom-fatigue-screen-break.html": {
   "p": "zoom fatigue",
   "s": "screen break"
- },
- "/es/blog/fatiga-digital-pausa-entre-videollamadas.html": {
-  "p": "fatiga digital",
-  "s": "fatiga mental"
- },
- "/fr/blog/equilibre-vie-pro-vie-perso-teletravail.html": {
-  "p": "équilibre vie pro vie perso",
-  "s": "déconnecter du travail"
  },
  "/en/blog/how-to-switch-off-from-work-at-home.html": {
   "p": "how to switch off from work",
   "s": "work life balance"
  },
- "/es/blog/desconectar-del-trabajo-en-casa.html": {
-  "p": "desconectar del trabajo",
-  "s": "teletrabajo"
- },
- "/fr/blog/enervement-avant-de-repondre-a-un-mail.html": {
-  "p": "énervement",
-  "s": "garder son sang-froid"
- },
  "/en/blog/how-to-calm-down-when-angry-email.html": {
   "p": "how to calm down when angry",
   "s": "how to calm down when mad"
  },
- "/es/blog/como-controlar-la-ira-antes-de-responder.html": {
-  "p": "cómo controlar la ira",
-  "s": "enojo"
- },
- "/fr/blog/trac-avant-de-parler-en-public.html": {
-  "p": "trac",
-  "s": "glossophobie"
- },
  "/en/blog/stage-fright-5-minute-warm-up.html": {
   "p": "stage fright",
   "s": "vocal warm ups"
- },
- "/es/blog/panico-escenico-calentamiento-de-5-minutos.html": {
-  "p": "pánico escénico",
-  "s": "manos temblorosas"
  },
  "/fr/blog/reunionite-pause-entre-deux-reunions.html": {
   "p": "réunionite",
@@ -3447,10 +3215,6 @@
  "/en/blog/clenched-jaw-60-second-check-in.html": {
   "p": "clenched jaw",
   "s": "jaw clenching"
- },
- "/es/blog/como-relajar-la-mandibula-en-60-segundos.html": {
-  "p": "cómo relajar la mandíbula",
-  "s": "relajar la mandíbula"
  },
  "/fr/blog/tension-epaules-pratique-assise-10-minutes.html": {
   "p": "tension épaules",
@@ -3728,10 +3492,6 @@
   "p": "sentimientos encontrados",
   "s": "ambivalencia"
  },
- "/fr/blog/compliment-l-accepter-en-deux-secondes.html": {
-  "p": "compliment",
-  "s": "répondre à un compliment"
- },
  "/en/blog/how-to-respond-to-a-compliment.html": {
   "p": "how to respond to a compliment",
   "s": "how to accept a compliment"
@@ -3876,10 +3636,6 @@
   "p": "mudra",
   "s": "mudras"
  },
- "/en/blog/mudra-meaning-hand-gestures.html": {
-  "p": "mudra",
-  "s": "mudras"
- },
  "/es/blog/mudras-significado-gestos-de-las-manos.html": {
   "p": "mudras",
   "s": "mudra"
@@ -3931,5 +3687,793 @@
  "/es/blog/zhan-zhuang-para-principiantes.html": {
   "p": "zhan zhuang",
   "s": "chi kung ejercicios"
+ },
+ "/fr/blog/sourire-interieur-meditation-taoiste.html": {
+  "p": "sourire intérieur",
+  "s": "méditation du sourire intérieur"
+ },
+ "/en/blog/taoist-meditation-inner-smile.html": {
+  "p": "taoist meditation",
+  "s": "inner smile meditation"
+ },
+ "/es/blog/meditacion-de-la-sonrisa-interior-taoista.html": {
+  "p": "meditación de la sonrisa interior",
+  "s": "sonrisa interior"
+ },
+ "/fr/blog/dantian-tan-tien-centre-en-qi-gong.html": {
+  "p": "dantian",
+  "s": "tan tien"
+ },
+ "/en/blog/dantian-finding-your-center-qigong.html": {
+  "p": "dantian",
+  "s": "lower dantian"
+ },
+ "/es/blog/dantian-inferior-que-es-donde-esta.html": {
+  "p": "dantian",
+  "s": "tan tien"
+ },
+ "/fr/blog/exercice-d-equilibre-transfert-de-poids.html": {
+  "p": "exercice d’équilibre",
+  "s": "travailler l’équilibre"
+ },
+ "/en/blog/balance-exercises-at-home-weight-shifting.html": {
+  "p": "balance exercises at home",
+  "s": "balance exercises"
+ },
+ "/es/blog/ejercicios-de-equilibrio-en-casa.html": {
+  "p": "ejercicios de equilibrio",
+  "s": "ejercicios de equilibrio en casa"
+ },
+ "/fr/blog/gym-sur-chaise-qi-gong-assis.html": {
+  "p": "gym sur chaise",
+  "s": "gymnastique sur chaise"
+ },
+ "/en/blog/seated-exercises-chair-qigong.html": {
+  "p": "seated exercises",
+  "s": "chair exercises"
+ },
+ "/es/blog/ejercicios-en-silla-qigong-suave.html": {
+  "p": "ejercicios en silla",
+  "s": "tai chi en silla"
+ },
+ "/fr/blog/wu-wei-lacher-prise-sans-forcer.html": {
+  "p": "wu wei",
+  "s": "lâcher prise"
+ },
+ "/en/blog/wu-wei-art-of-not-forcing.html": {
+  "p": "wu wei",
+  "s": "wu wei meaning"
+ },
+ "/es/blog/wu-wei-significado-no-forzar.html": {
+  "p": "wu wei",
+  "s": "dejar fluir"
+ },
+ "/fr/blog/petite-circulation-celeste-orbite-microcosmique.html": {
+  "p": "petite circulation céleste",
+  "s": "vaisseau gouverneur"
+ },
+ "/en/blog/microcosmic-orbit-taoist-small-circuit.html": {
+  "p": "microcosmic orbit",
+  "s": "governing vessel"
+ },
+ "/es/blog/orbita-microcosmica-pequeno-circuito-taoista.html": {
+  "p": "órbita microcósmica",
+  "s": "alquimia interna"
+ },
+ "/fr/blog/les-5-elements-chinois-wuxing.html": {
+  "p": "les 5 éléments",
+  "s": "wuxing"
+ },
+ "/en/blog/chinese-five-elements-wuxing-cycle.html": {
+  "p": "chinese five elements",
+  "s": "five elements"
+ },
+ "/es/blog/cinco-elementos-chinos-wuxing.html": {
+  "p": "cinco elementos",
+  "s": "wuxing"
+ },
+ "/fr/blog/koshas-cinq-couches-du-soi-en-yoga.html": {
+  "p": "koshas",
+  "s": "corps subtils"
+ },
+ "/en/blog/koshas-five-layers-of-the-self.html": {
+  "p": "koshas",
+  "s": "five koshas"
+ },
+ "/es/blog/koshas-cinco-capas-del-ser.html": {
+  "p": "koshas",
+  "s": "vedanta"
+ },
+ "/fr/blog/meditation-simple-creer-la-sienne.html": {
+  "p": "méditation simple",
+  "s": "comment méditer simplement"
+ },
+ "/es/blog/meditacion-personal-gesto-sonido-imagen.html": {
+  "p": "meditación personal",
+  "s": "meditación personalizada"
+ },
+ "/fr/blog/comment-contacter-ses-guides-spirituels.html": {
+  "p": "comment contacter ses guides spirituels",
+  "s": "contacter ses guides spirituels"
+ },
+ "/fr/blog/communiquer-avec-ses-guides-spirituels.html": {
+  "p": "communiquer avec ses guides spirituels",
+  "s": "communiquer avec son guide spirituel"
+ },
+ "/fr/blog/symbolique-du-renard-guide-interieur.html": {
+  "p": "symbolique du renard",
+  "s": "renard symbole"
+ },
+ "/fr/blog/syndrome-de-la-page-blanche-cinq-questions.html": {
+  "p": "syndrome de la page blanche",
+  "s": "manque d’inspiration"
+ },
+ "/fr/blog/imagination-active-jung-dialoguer-avec-une-image.html": {
+  "p": "imagination active",
+  "s": "carl jung"
+ },
+ "/es/blog/imaginacion-activa-jung-ejercicio-escrito.html": {
+  "p": "imaginación activa jung",
+  "s": "psicología junguiana"
+ },
+ "/fr/blog/liminal-space-espace-liminal.html": {
+  "p": "liminal space",
+  "s": "liminal"
+ },
+ "/es/blog/espacios-liminales-que-son.html": {
+  "p": "espacios liminales",
+  "s": "espacio liminal"
+ },
+ "/fr/blog/hommage-a-un-defunt-allumer-une-bougie.html": {
+  "p": "hommage à un défunt",
+  "s": "anniversaire de décès"
+ },
+ "/fr/blog/symbolique-de-la-porte-en-meditation.html": {
+  "p": "symbolique de la porte",
+  "s": "porte signification spirituelle"
+ },
+ "/fr/blog/symbolique-du-pont-recit-initiatique.html": {
+  "p": "symbolique du pont",
+  "s": "récit initiatique"
+ },
+ "/fr/blog/symbolique-de-l-eau-fleuve-et-changement.html": {
+  "p": "symbolique de l’eau",
+  "s": "accepter le changement"
+ },
+ "/fr/blog/symbolique-du-miroir-connaissance-de-soi.html": {
+  "p": "symbolique du miroir",
+  "s": "mythe de narcisse"
+ },
+ "/fr/blog/changer-de-vie-le-gardien-du-seuil.html": {
+  "p": "changer de vie",
+  "s": "résistance au changement"
+ },
+ "/es/blog/cruzar-el-umbral-guardian-cambio.html": {
+  "p": "cruzar el umbral",
+  "s": "miedo al cambio"
+ },
+ "/fr/blog/intuition-ou-schema-cache.html": {
+  "p": "intuition",
+  "s": "instinct"
+ },
+ "/es/blog/intuicion-corazonada-o-patron.html": {
+  "p": "intuición",
+  "s": "corazonada"
+ },
+ "/fr/blog/symbolique-du-heron-suivre-un-symbole.html": {
+  "p": "symbolique du héron",
+  "s": "héron signification spirituelle"
+ },
+ "/es/blog/senales-del-universo-registrar-simbolos.html": {
+  "p": "señales del universo",
+  "s": "soñar con una garza"
+ },
+ "/fr/blog/apophenie-voir-des-signes-partout.html": {
+  "p": "apophénie",
+  "s": "paréidolie"
+ },
+ "/es/blog/apofenia-que-es-coincidencias.html": {
+  "p": "apofenia",
+  "s": "pareidolia"
+ },
+ "/fr/blog/relativiser-visualisation-ile-flottante.html": {
+  "p": "relativiser",
+  "s": "prendre du recul"
+ },
+ "/es/blog/cambio-de-perspectiva-isla-flotante.html": {
+  "p": "cambio de perspectiva",
+  "s": "tomar distancia"
+ },
+ "/fr/blog/curiosite-bibliotheque-imaginaire.html": {
+  "p": "curiosité",
+  "s": "curiosité intellectuelle"
+ },
+ "/es/blog/curiosidad-despertarla-biblioteca-celeste.html": {
+  "p": "curiosidad",
+  "s": "qué es la curiosidad"
+ },
+ "/fr/blog/souvenirs-d-enfance-voyage-en-train.html": {
+  "p": "souvenirs d’enfance",
+  "s": "être nostalgique"
+ },
+ "/es/blog/recuerdos-de-la-infancia-tren-meditacion.html": {
+  "p": "recuerdos de la infancia",
+  "s": "buenos recuerdos"
+ },
+ "/fr/blog/calme-interieur-grotte-de-glace.html": {
+  "p": "calme intérieur",
+  "s": "grotte de glace"
+ },
+ "/es/blog/quietud-meditacion-cueva-de-hielo.html": {
+  "p": "quietud",
+  "s": "cueva de hielo"
+ },
+ "/fr/blog/temps-qui-passe-mediter-devant-une-ruine.html": {
+  "p": "temps qui passe",
+  "s": "ruines antiques"
+ },
+ "/es/blog/impermanencia-meditacion-ruinas-antiguas.html": {
+  "p": "impermanencia",
+  "s": "ruinas antiguas"
+ },
+ "/fr/blog/tao-te-king-meditation-de-la-montagne.html": {
+  "p": "tao te king",
+  "s": "paysage de montagne"
+ },
+ "/fr/blog/se-ressourcer-falaise-face-a-la-mer.html": {
+  "p": "se ressourcer",
+  "s": "bruit de la mer"
+ },
+ "/fr/blog/relaxation-guidee-oasis-10-minutes.html": {
+  "p": "relaxation guidée",
+  "s": "méditation du soir"
+ },
+ "/fr/blog/periode-de-transition-temple-dans-le-ciel.html": {
+  "p": "période de transition",
+  "s": "peur de l’inconnu"
+ },
+ "/es/blog/empezar-de-nuevo-visualizacion-templo.html": {
+  "p": "empezar de nuevo",
+  "s": "empezar de cero"
+ },
+ "/fr/blog/ressasser-trois-miroirs-pour-avancer.html": {
+  "p": "ressasser",
+  "s": "remise en question"
+ },
+ "/es/blog/pensamientos-en-bucle-sala-de-espejos.html": {
+  "p": "pensamientos en bucle",
+  "s": "pensamientos repetitivos"
+ },
+ "/fr/blog/meditation-de-la-nuit-sur-une-ile.html": {
+  "p": "méditation de la nuit",
+  "s": "coucher de soleil"
+ },
+ "/es/blog/visualizacion-para-dormir-isla-de-noche.html": {
+  "p": "visualización para dormir",
+  "s": "sonidos de la noche"
+ },
+ "/fr/blog/ouverture-d-esprit-observer-avant-de-juger.html": {
+  "p": "ouverture d’esprit",
+  "s": "préjugés"
+ },
+ "/es/blog/no-juzgar-meditacion-planeta-desconocido.html": {
+  "p": "no juzgar",
+  "s": "mente de principiante"
+ },
+ "/es/blog/arbol-bodhi-meditacion-mente-distraida.html": {
+  "p": "árbol bodhi",
+  "s": "bodhi"
+ },
+ "/es/blog/pagoda-japonesa-meditacion-reflejo-agua.html": {
+  "p": "pagoda japonesa",
+  "s": "pagoda"
+ },
+ "/es/blog/jardines-de-versalles-meditacion-guiada.html": {
+  "p": "jardines de versalles",
+  "s": "jardín francés"
+ },
+ "/es/blog/como-visualizar-una-escena-real.html": {
+  "p": "cómo visualizar",
+  "s": "ejercicios de visualización"
+ },
+ "/es/blog/imaginacion-auditiva-visualizar-con-sonidos.html": {
+  "p": "imaginación auditiva",
+  "s": "sonido ambiente"
+ },
+ "/es/blog/lugar-seguro-crear-refugio-interior.html": {
+  "p": "lugar seguro",
+  "s": "lugar feliz"
+ },
+ "/es/blog/paisajes-para-meditar-elegir-escenario.html": {
+  "p": "paisajes para meditar",
+  "s": "mundos imaginarios"
+ },
+ "/es/blog/memoria-espacial-lugares-imaginados.html": {
+  "p": "memoria espacial",
+  "s": "memoria visual"
+ },
+ "/es/blog/borobudur-meditacion-caminando-templo.html": {
+  "p": "borobudur",
+  "s": "templos budistas"
+ },
+ "/es/blog/contemplacion-visual-templos-de-bagan.html": {
+  "p": "contemplación",
+  "s": "bagan"
+ },
+ "/es/blog/retiro-espiritual-en-casa-cuevas.html": {
+  "p": "retiro espiritual en casa",
+  "s": "retiro espiritual"
+ },
+ "/es/blog/paisaje-sonoro-paseo-por-tu-barrio.html": {
+  "p": "paisaje sonoro",
+  "s": "sonidos de la ciudad"
+ },
+ "/es/blog/atencion-focalizada-o-monitorizacion-abierta.html": {
+  "p": "atención focalizada",
+  "s": "tipos de atención"
+ },
+ "/es/blog/test-de-atencion-mente-errante.html": {
+  "p": "test de atención",
+  "s": "mente errante"
+ },
+ "/es/blog/divagar-tipos-de-mente-errante.html": {
+  "p": "divagar",
+  "s": "ensoñación"
+ },
+ "/es/blog/metaconciencia-que-es-darse-cuenta.html": {
+  "p": "metaconciencia",
+  "s": "darse cuenta"
+ },
+ "/es/blog/descentramiento-ver-pensamientos-no-hechos.html": {
+  "p": "descentramiento",
+  "s": "defusión cognitiva"
+ },
+ "/fr/blog/accepter-des-excuses-que-repondre.html": {
+  "p": "accepter des excuses",
+  "s": "s’excuser"
+ },
+ "/en/blog/accepting-an-apology-what-to-say.html": {
+  "p": "accepting an apology",
+  "s": "accept apology"
+ },
+ "/es/blog/como-responder-a-una-disculpa.html": {
+  "p": "cómo responder a una disculpa",
+  "s": "aceptar disculpas"
+ },
+ "/fr/blog/etre-patient-quand-on-attend.html": {
+  "p": "être patient",
+  "s": "perdre patience"
+ },
+ "/en/blog/how-to-be-patient-when-waiting.html": {
+  "p": "how to be patient",
+  "s": "impatience"
+ },
+ "/es/blog/paciencia-practica-mientras-esperas.html": {
+  "p": "paciencia",
+  "s": "impaciencia"
+ },
+ "/fr/blog/anxiete-d-anticipation-attendre-des-nouvelles.html": {
+  "p": "anxiété d’anticipation",
+  "s": "incertitude"
+ },
+ "/en/blog/how-to-stop-worrying-waiting-for-news.html": {
+  "p": "how to stop worrying",
+  "s": "fear of the unknown"
+ },
+ "/es/blog/mantener-la-calma-esperando-noticias.html": {
+  "p": "mantener la calma",
+  "s": "incertidumbre"
+ },
+ "/fr/blog/se-justifier-faire-une-pause-avant.html": {
+  "p": "se justifier",
+  "s": "pourquoi je me justifie tout le temps"
+ },
+ "/en/blog/overexplaining-how-to-say-less.html": {
+  "p": "overexplaining",
+  "s": "over explaining"
+ },
+ "/es/blog/justificarse-dar-menos-explicaciones.html": {
+  "p": "justificarse",
+  "s": "necesidad de aprobación"
+ },
+ "/fr/blog/bienveillance-meditation-metta-avec-tes-mots.html": {
+  "p": "bienveillance",
+  "s": "metta"
+ },
+ "/en/blog/loving-kindness-meditation-phrases.html": {
+  "p": "loving kindness meditation phrases",
+  "s": "metta"
+ },
+ "/es/blog/frases-de-bondad-para-meditar.html": {
+  "p": "frases de bondad",
+  "s": "amabilidad"
+ },
+ "/fr/blog/honte-separer-l-evenement-du-verdict.html": {
+  "p": "honte",
+  "s": "culpabilité"
+ },
+ "/en/blog/guilt-vs-shame-six-minute-practice.html": {
+  "p": "guilt vs shame",
+  "s": "shame"
+ },
+ "/es/blog/verguenza-separar-hechos-y-veredicto.html": {
+  "p": "vergüenza",
+  "s": "qué es la vergüenza"
+ },
+ "/fr/blog/pardonner-sans-renouer.html": {
+  "p": "pardonner",
+  "s": "pardon"
+ },
+ "/en/blog/how-to-forgive-someone-without-reconnecting.html": {
+  "p": "how to forgive someone",
+  "s": "forgiveness"
+ },
+ "/es/blog/perdonar-sin-reconciliarse.html": {
+  "p": "perdonar",
+  "s": "el perdón"
+ },
+ "/fr/blog/nouveau-depart-traverser-l-entre-deux.html": {
+  "p": "nouveau départ",
+  "s": "tourner la page"
+ },
+ "/en/blog/how-to-start-over-between-chapters.html": {
+  "p": "how to start over",
+  "s": "starting over"
+ },
+ "/es/blog/sentirse-perdido-entre-dos-etapas.html": {
+  "p": "sentirse perdido",
+  "s": "cerrar etapas"
+ },
+ "/fr/blog/mood-tracker-journal-d-un-seul-mot.html": {
+  "p": "mood tracker",
+  "s": "journal d’humeur"
+ },
+ "/es/blog/registro-de-emociones-una-palabra.html": {
+  "p": "registro de emociones",
+  "s": "estado de ánimo"
+ },
+ "/fr/blog/journal-intime-quoi-ecrire.html": {
+  "p": "journal intime",
+  "s": "écrire un journal intime"
+ },
+ "/en/blog/journaling-prompts-for-ordinary-days.html": {
+  "p": "journaling prompts",
+  "s": "journal ideas"
+ },
+ "/es/blog/que-escribir-en-un-diario.html": {
+  "p": "qué escribir en un diario",
+  "s": "diario personal"
+ },
+ "/fr/blog/questions-existentielles-tenir-un-journal.html": {
+  "p": "questions existentielles",
+  "s": "questions sans réponse"
+ },
+ "/en/blog/reflective-journaling-unanswered-questions.html": {
+  "p": "reflective journaling",
+  "s": "questions to ask yourself"
+ },
+ "/fr/blog/ecrire-une-lettre-sans-l-envoyer.html": {
+  "p": "écrire une lettre",
+  "s": "comment exprimer ses sentiments"
+ },
+ "/en/blog/unsent-letter-how-to-write-one.html": {
+  "p": "unsent letter",
+  "s": "closure letter"
+ },
+ "/es/blog/escribir-una-carta-que-no-enviaras.html": {
+  "p": "escribir una carta",
+  "s": "cartas que nunca envié"
+ },
+ "/fr/blog/mauvaise-journee-ecrire-sans-la-revivre.html": {
+  "p": "mauvaise journée",
+  "s": "écriture thérapeutique"
+ },
+ "/en/blog/having-a-bad-day-how-to-journal.html": {
+  "p": "having a bad day",
+  "s": "bad day"
+ },
+ "/es/blog/desahogarse-por-escrito-tras-un-mal-dia.html": {
+  "p": "desahogarse",
+  "s": "un mal día"
+ },
+ "/fr/blog/surinterpreter-demeler-faits-et-histoires.html": {
+  "p": "surinterpréter",
+  "s": "distorsions cognitives"
+ },
+ "/en/blog/journaling-for-overthinking-facts-vs-stories.html": {
+  "p": "journaling for overthinking",
+  "s": "overanalyzing"
+ },
+ "/es/blog/registro-de-pensamientos-hechos-o-historias.html": {
+  "p": "registro de pensamientos",
+  "s": "hechos y opiniones"
+ },
+ "/fr/blog/comment-retrouver-de-l-energie-journal.html": {
+  "p": "comment retrouver de l’énergie",
+  "s": "coup de fatigue"
+ },
+ "/es/blog/recargar-energia-diario-semanal.html": {
+  "p": "recargar energía",
+  "s": "falta de energía"
+ },
+ "/fr/blog/journal-de-bord-de-meditation.html": {
+  "p": "journal de bord",
+  "s": "journal de méditation"
+ },
+ "/en/blog/meditation-journal-60-seconds.html": {
+  "p": "meditation journal",
+  "s": "mindfulness journal"
+ },
+ "/es/blog/diario-de-meditacion-60-segundos.html": {
+  "p": "diario de meditación",
+  "s": "diario mindfulness"
+ },
+ "/fr/blog/serenite-noter-un-moment-de-calme.html": {
+  "p": "sérénité",
+  "s": "quiétude"
+ },
+ "/en/blog/moments-of-peace-journal.html": {
+  "p": "moments of peace",
+  "s": "inner peace"
+ },
+ "/es/blog/momentos-de-calma-anotar-en-diario.html": {
+  "p": "momentos de calma",
+  "s": "tranquilidad"
+ },
+ "/fr/blog/note-vocale-journal-de-meditation.html": {
+  "p": "note vocale",
+  "s": "s’enregistrer"
+ },
+ "/en/blog/voice-journal-meditation-notes.html": {
+  "p": "voice journal",
+  "s": "voice notes"
+ },
+ "/es/blog/diario-de-voz-despues-de-meditar.html": {
+  "p": "diario de voz",
+  "s": "notas de voz"
+ },
+ "/fr/blog/etre-soi-meme-le-journal-des-lieux.html": {
+  "p": "être soi-même",
+  "s": "chez soi"
+ },
+ "/en/blog/how-to-find-yourself-place-journal.html": {
+  "p": "how to find yourself",
+  "s": "sense of place"
+ },
+ "/fr/blog/courage-journal-des-petits-actes.html": {
+  "p": "courage",
+  "s": "sortir de sa zone de confort"
+ },
+ "/en/blog/how-to-be-brave-courage-journal.html": {
+  "p": "how to be brave",
+  "s": "courage"
+ },
+ "/es/blog/valentia-diario-actos-valientes.html": {
+  "p": "valentía",
+  "s": "coraje"
+ },
+ "/fr/blog/regret-journal-apres-une-decision.html": {
+  "p": "regret",
+  "s": "prise de décision"
+ },
+ "/en/blog/decision-journal-after-a-choice.html": {
+  "p": "decision journal",
+  "s": "hindsight bias"
+ },
+ "/es/blog/tomar-decisiones-diario-de-decisiones.html": {
+  "p": "tomar decisiones",
+  "s": "toma de decisiones"
+ },
+ "/fr/blog/etre-fier-de-soi-petites-victoires.html": {
+  "p": "être fier de soi",
+  "s": "petites victoires"
+ },
+ "/en/blog/small-wins-journal.html": {
+  "p": "small wins",
+  "s": "small victories"
+ },
+ "/es/blog/logros-personales-diario-de-pequenos-logros.html": {
+  "p": "logros personales",
+  "s": "ejemplos de logros personales"
+ },
+ "/fr/blog/ancien-journal-intime-le-relire.html": {
+  "p": "ancien journal intime",
+  "s": "journal d’adolescence"
+ },
+ "/en/blog/old-journals-how-to-reread-them.html": {
+  "p": "old journals",
+  "s": "past self"
+ },
+ "/es/blog/crecimiento-personal-releer-tus-diarios.html": {
+  "p": "crecimiento personal",
+  "s": "reflexión personal"
+ },
+ "/fr/blog/tirage-de-cartes-journal-oracle.html": {
+  "p": "tirage de cartes",
+  "s": "cartes oracle"
+ },
+ "/en/blog/how-to-use-oracle-cards-journal.html": {
+  "p": "how to use oracle cards",
+  "s": "oracle cards"
+ },
+ "/es/blog/cartas-oraculo-diario-de-preguntas.html": {
+  "p": "cartas oráculo",
+  "s": "oráculo"
+ },
+ "/fr/blog/meilleure-meditation-guidee-ton-historique.html": {
+  "p": "meilleure méditation guidée",
+  "s": "quel type de méditation choisir"
+ },
+ "/es/blog/mejores-meditaciones-segun-tu-historial.html": {
+  "p": "mejores meditaciones",
+  "s": "mejores meditaciones guiadas"
+ },
+ "/fr/blog/vipassana-ou-shamatha.html": {
+  "p": "vipassana",
+  "s": "samatha"
+ },
+ "/es/blog/vipassana-y-shamatha-diferencias.html": {
+  "p": "vipassana",
+  "s": "meditación vipassana"
+ },
+ "/fr/blog/bouddhisme-zen-zazen-pour-debuter.html": {
+  "p": "bouddhisme zen",
+  "s": "posture zazen"
+ },
+ "/es/blog/zazen-que-es-como-sentarse.html": {
+  "p": "zazen",
+  "s": "meditación zazen"
+ },
+ "/fr/blog/zen-soto-shikantaza-simplement-s-asseoir.html": {
+  "p": "zen soto",
+  "s": "ne rien faire"
+ },
+ "/es/blog/shikantaza-simplemente-sentarse-zen.html": {
+  "p": "shikantaza",
+  "s": "soto zen"
+ },
+ "/fr/blog/koan-zen-question-sans-reponse.html": {
+  "p": "koan",
+  "s": "koans"
+ },
+ "/es/blog/koan-zen-que-es.html": {
+  "p": "koan",
+  "s": "koan zen"
+ },
+ "/fr/blog/marche-lente-kinhin-meditation-zen.html": {
+  "p": "marche lente",
+  "s": "kinhin"
+ },
+ "/es/blog/meditacion-caminando-zen-kinhin.html": {
+  "p": "meditación caminando zen",
+  "s": "kinhin"
+ },
+ "/fr/blog/bouddhisme-coreen-meditation-seon.html": {
+  "p": "bouddhisme coréen",
+  "s": "bouddhisme chan"
+ },
+ "/es/blog/budismo-coreano-meditacion-seon.html": {
+  "p": "budismo coreano",
+  "s": "templos coreanos"
+ },
+ "/fr/blog/compassion-pratiquer-tonglen.html": {
+  "p": "compassion",
+  "s": "pema chodron"
+ },
+ "/es/blog/meditacion-tonglen-dar-y-tomar.html": {
+  "p": "meditación tonglen",
+  "s": "compasión"
+ },
+ "/fr/blog/equanimite-les-quatre-incommensurables.html": {
+  "p": "équanimité",
+  "s": "équanimité définition"
+ },
+ "/es/blog/brahmaviharas-cuatro-inconmensurables.html": {
+  "p": "brahmaviharas",
+  "s": "ecuanimidad"
+ },
+ "/fr/blog/mudita-se-rejouir-du-bonheur-des-autres.html": {
+  "p": "mudita",
+  "s": "féliciter quelqu’un"
+ },
+ "/es/blog/mudita-alegrarse-por-los-demas.html": {
+  "p": "mudita",
+  "s": "felicidad ajena"
+ },
+ "/fr/blog/bol-tibetain-ou-cloche-de-meditation.html": {
+  "p": "bol tibétain",
+  "s": "village des pruniers"
+ },
+ "/en/blog/meditation-bell-why-it-rings.html": {
+  "p": "meditation bell",
+  "s": "buddhist bell"
+ },
+ "/es/blog/campana-budista-para-que-sirve.html": {
+  "p": "campana budista",
+  "s": "campana tibetana"
+ },
+ "/fr/blog/mala-108-perles-comment-l-utiliser.html": {
+  "p": "mala",
+  "s": "chapelet bouddhiste"
+ },
+ "/en/blog/mala-beads-how-to-use-them.html": {
+  "p": "mala beads",
+  "s": "prayer beads"
+ },
+ "/es/blog/japa-mala-para-que-sirve-como-usarlo.html": {
+  "p": "japa mala",
+  "s": "rosario budista"
+ },
+ "/fr/blog/introspection-naikan-trois-questions.html": {
+  "p": "introspection",
+  "s": "introspection définition"
+ },
+ "/en/blog/taking-someone-for-granted-naikan.html": {
+  "p": "taking someone for granted",
+  "s": "naikan"
+ },
+ "/es/blog/introspeccion-naikan-tres-preguntas.html": {
+  "p": "introspección",
+  "s": "naikan"
+ },
+ "/fr/blog/priere-silencieuse-priere-de-centrage.html": {
+  "p": "prière silencieuse",
+  "s": "comment faire oraison"
+ },
+ "/en/blog/centering-prayer-sacred-word.html": {
+  "p": "centering prayer",
+  "s": "contemplative prayer"
+ },
+ "/es/blog/oracion-centrante-palabra-sagrada.html": {
+  "p": "oración centrante",
+  "s": "thomas keating"
+ },
+ "/fr/blog/priere-juive-hitbodedout-rabbi-nahman.html": {
+  "p": "prière juive",
+  "s": "rabbi nahman"
+ },
+ "/en/blog/talking-to-god-hitbodedut.html": {
+  "p": "talking to god",
+  "s": "how to talk to god"
+ },
+ "/es/blog/hablar-con-dios-hitbodedut.html": {
+  "p": "hablar con dios",
+  "s": "cómo hablar con dios"
+ },
+ "/fr/blog/dhikr-souvenir-d-allah-explique.html": {
+  "p": "dhikr",
+  "s": "tasbih"
+ },
+ "/en/blog/dhikr-islamic-remembrance.html": {
+  "p": "dhikr",
+  "s": "tasbih"
+ },
+ "/es/blog/dhikr-que-es-recuerdo-de-dios.html": {
+  "p": "dhikr",
+  "s": "subhanallah"
+ },
+ "/fr/blog/waheguru-naam-simran-sikhs.html": {
+  "p": "waheguru",
+  "s": "gurdwara"
+ },
+ "/en/blog/waheguru-naam-simran-meaning.html": {
+  "p": "waheguru",
+  "s": "waheguru meaning"
+ },
+ "/es/blog/waheguru-naam-simran-sijismo.html": {
+  "p": "waheguru",
+  "s": "sijismo"
+ },
+ "/fr/blog/stoicisme-la-vue-d-en-haut.html": {
+  "p": "stoïcisme",
+  "s": "marc aurèle"
+ },
+ "/en/blog/stoic-meditation-view-from-above.html": {
+  "p": "stoic meditation",
+  "s": "stoic exercises"
+ },
+ "/es/blog/meditacion-estoica-vision-desde-arriba.html": {
+  "p": "meditación estoica",
+  "s": "estoicismo"
  }
 }
