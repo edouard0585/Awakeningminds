@@ -186,7 +186,7 @@ def articles_cat(bb, lang, cid, n=6):
         if not (a0.get('group') in c['groups'] or rx.search(a0['slug'])): continue
         if lang != 'fr' and not a0.get(lang): continue
         a = blog_fr.V(a0, lang); ph = a.get('photo') or a0.get('photo') or {}
-        out.append(dict(slug=a['slug'], title=a.get('seo_title') or a['title'], desc=a['desc'], img=ph.get('src_s') or ph.get('src'),
+        out.append(dict(slug=a['slug'], title=a.get('seo_title') or a['title'], desc=a['desc'], img=ph.get('vig') or ph.get('src_s') or ph.get('src'),
                         alt=ph.get('alt', ''), date=a0['published'], order=a0.get('publish_at', '')))
     out.sort(key=lambda x: (x['date'] or '', x['order']), reverse=True)
     vus, res = set(), []
@@ -1130,7 +1130,7 @@ def categorie_article(slug_fr, groupe=None):
     return GROUPE_CAT.get(groupe or 'bases', 'learningBasics')
 
 
-def practice_card(lang, slug_fr, groupe=None):
+def practice_card(lang, slug_fr, groupe=None, cid=None):
     """Encadré visible en haut d'un article : la catégorie de séances du sujet (vignette, nom, nombre et durées des
     séances, lien) et un bouton de téléchargement (/app/ ouvre le bon magasin selon l'appareil)."""
     try:
@@ -1139,7 +1139,7 @@ def practice_card(lang, slug_fr, groupe=None):
         return ''
     if lang not in P or lang not in CARTE_T:
         return ''
-    cid = categorie_article(slug_fr, groupe)
+    if cid not in cat['categories']: cid = categorie_article(slug_fr, groupe)   # 18-12 : catégorie choisie pour l'article (champ « cat »)
     c = cat['categories'].get(cid); pc = P[lang]['categories'].get(cid)
     if not c or not pc:
         return ''

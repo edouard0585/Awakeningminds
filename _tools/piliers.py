@@ -207,7 +207,7 @@ def articles(bb, lang, key):
         if lang != 'fr' and not a0.get(lang): continue
         a = blog_fr.V(a0, lang)
         ph = a.get('photo') or a0.get('photo') or {}
-        d = dict(slug=a['slug'], title=a.get('seo_title') or a['title'], desc=a['desc'], img=ph.get('src_s') or ph.get('src'),
+        d = dict(slug=a['slug'], title=a.get('seo_title') or a['title'], desc=a['desc'], img=ph.get('vig') or ph.get('src_s') or ph.get('src'),
                  alt=ph.get('alt', ''), date=a0.get('published'), order=a0.get('publish_at', ''))
         if a0.get('published') and a0['published'] <= today: pub.append(d)
         elif not a0.get('published'):

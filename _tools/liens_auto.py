@@ -148,6 +148,8 @@ def lier(page, lang, url_page, cib):
     maxi = MAX_LONG if len(re.sub(r'<[^>]+>', ' ', corps).split()) >= 1200 else MAX
     if '/blog/' in url_page:   # 07-12 : jamais plus de TOTAL_BLOG liens internes dans le texte d'un article
         maxi = min(maxi, max(0, TOTAL_BLOG - _internes(parts)))
+    textes = '\n'.join(p for p in parts if p and not p.startswith('<'))
+    cib = [(rx, url) for rx, url in cib if rx.search(textes)]   # 18-12 : seulement les mots présents quelque part dans la page (même résultat, plus vite)
     pile, n, faits = [], 0, set()
     for k, p in enumerate(parts):
         if p.startswith('<'):

@@ -252,7 +252,8 @@ def items(bb, lang):
         for a0 in blog_fr.published(blog_fr.load(), lang):
             a = blog_fr.V(a0, lang)
             by[a0['group']].append((a['published'], a0.get('publish_at', ''),
-                                    dict(slug=a['slug'], title=a['seo_title'], desc=a['desc'], img=a['photo']['src_s'],
+                                    dict(slug=a['slug'], title=a['seo_title'], desc=a['desc'], img=a['photo'].get('vig') or a['photo']['src_s'],   # 18-12 : vignette sans lettres quand la photo porte un titre
+                                         
                                          alt=a['photo'].get('alt', ''), inv=bool(a0.get('invite')))))
     for g in by: by[g].sort(key=lambda x: (x[0], x[1]), reverse=True)
     return by

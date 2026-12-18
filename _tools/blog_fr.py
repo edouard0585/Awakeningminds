@@ -102,6 +102,14 @@ article.invite .hero-photo img{aspect-ratio:auto;height:auto}
 """
 
 
+# 18-12 : série quotidienne (210 articles d'Edouard, num 2001 à 2210) : citations mises en forme, seulement dans les pages qui en ont.
+CSS_CIT = """
+article .body blockquote{margin:22px 0;padding:14px 20px 14px 22px;border-left:3px solid var(--gold);border-radius:0 14px 14px 0;background:linear-gradient(90deg,rgba(212,175,106,.10),rgba(212,175,106,0))}
+article .body blockquote p{margin:0 0 8px;color:var(--ink);font-style:italic}
+article .body blockquote p:last-child{margin-bottom:0}
+"""
+
+
 def paris_now():
     """Heure de Paris, sans tzdata : UTC+2 du dernier dimanche de mars au dernier dimanche d'octobre (1 h UTC)."""
     u = datetime.now(timezone.utc)
@@ -331,7 +339,7 @@ def render_article(bb, a0, arts, lang='fr'):
     # 07-12 : un invité sans logo (invite.logo absent) garde la mention seule ; signature sous le titre (ui.par) ; sa photo en tête de
     # l'article avec son crédit (invite.photo_en_tete, photo.legende) ; photo de profil dans la carte de l'auteur (invite.profil)
     inv2 = bool(inv and (not inv.get('logo') or inv.get('photo_en_tete') or inv.get('profil') or ui.get('par')))
-    h = h.replace('</style>', CSS_FR + (CSS_INV if inv2 else '') + '</style>', 1)
+    h = h.replace('</style>', CSS_FR + (CSS_INV if inv2 else '') + (CSS_CIT if '<blockquote' in body else '') + '</style>', 1)
     h += bb.header_html(lang, lambda x: f'../..{paths[x]}' if x in paths else f'../../{x}/blog/')
     import blog_hubs as hubs
     hl = hubs.group_link(lang, a['group'], getattr(bb, 'HUB_ACT', {}))
@@ -365,7 +373,7 @@ def render_article(bb, a0, arts, lang='fr'):
     # 06-11 : en haut de l'article, la catégorie de séances du sujet (lien visible) et le bouton de téléchargement
     try:
         import app_pages as _ap0
-        if not sans_app: h += _ap0.practice_card(lang, a0['slug'], a0.get('group'))
+        if not sans_app: h += _ap0.practice_card(lang, a0['slug'], a0.get('group'), a0.get('cat'))
     except Exception:
         pass
     h += toc + f'<div class="body">{body}</div>' + ext_html
@@ -401,7 +409,7 @@ def render_article(bb, a0, arts, lang='fr'):
     if rel:
         h += f'<section class="rel"><h2>{E(t["other"])}</h2><ul class="rel-grid">'
         for o in rel:
-            h += (f'<li><a href="{o["slug"]}.html"><img src="../../assets/blog/{o["photo"]["src_s"]}" alt="" loading="lazy" width="640" height="400">'
+            h += (f'<li><a href="{o["slug"]}.html"><img src="../../assets/blog/{o["photo"].get("vig") or o["photo"]["src_s"]}" alt="" loading="lazy" width="640" height="400">'
                   f'<h3>{E(o["seo_title"])}</h3></a></li>')
         h += '</ul></section>'
     h += '</article></main>' + bb.footer_html(lang) + '</body></html>'
@@ -414,7 +422,7 @@ def index_items(arts, lang='fr'):
     for a0 in published(arts, lang):
         a = V(a0, lang)
         out.append({'published': a['published'], 'order': a0.get('publish_at', ''), 'slug': a['slug'],
-                    'title': a['seo_title'], 'desc': a['desc'], 'thumb': a['photo']['src_s'],
+                    'title': a['seo_title'], 'desc': a['desc'], 'thumb': a['photo'].get('vig') or a['photo']['src_s'],
                     'alt': a['photo']['alt'], 'group': a0.get('group') or 'bases'})
     return out
 

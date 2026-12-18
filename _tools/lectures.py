@@ -39,7 +39,7 @@ def fiches(bb, lang):
     for a0 in blog_fr.load():
         if not a0.get('published') or (lang != 'fr' and not a0.get(lang)): continue
         a = blog_fr.V(a0, lang); ph = a.get('photo') or a0.get('photo') or {}
-        out[f'/{lang}/blog/{a["slug"]}.html'] = dict(title=a.get('seo_title') or a['title'], desc=a['desc'], img=ph.get('src_s') or ph.get('src'),
+        out[f'/{lang}/blog/{a["slug"]}.html'] = dict(title=a.get('seo_title') or a['title'], desc=a['desc'], img=ph.get('vig') or ph.get('src_s') or ph.get('src'),
                                                      alt=ph.get('alt', ''), date=a.get('published') or a0['published'])
     return out
 

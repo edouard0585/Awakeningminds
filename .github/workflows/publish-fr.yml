@@ -1,8 +1,9 @@
-name: Publier les articles français (mercredi 16 h, samedi 11 h)
+name: Publier les articles du blog (tous les jours 9 h, mercredi 16 h, samedi 11 h)
 on:
   schedule:
     # GitHub ne connaît que l'heure UTC : plusieurs passages couvrent l'heure d'été et d'hiver ;
     # publish_fr.py ne publie que les articles dont l'heure de Paris est atteinte.
+    - cron: '3,13,23,43 7-11 * * *' # 18-12 : série quotidienne trilingue, 9 h de Paris (7 h UTC l'été, 8 h l'hiver)
     - cron: '3,23,43 13-16 * * 3'   # mercredi
     - cron: '3,23,43 8-11 * * 6'    # samedi
   workflow_dispatch: {}
@@ -31,7 +32,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A
           git diff --cached --quiet && exit 0
-          git commit -m "blog: article du $(date +%A | sed 's/Wednesday/mercredi/;s/Saturday/samedi/')"
+          git commit -m "blog: article du $(date +%d-%m-%Y)"
           git pull --rebase && git push
       - name: Demander la reconstruction GitHub Pages
         if: steps.pub.outputs.nouveau == '1'
