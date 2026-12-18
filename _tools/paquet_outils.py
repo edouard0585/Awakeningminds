@@ -57,6 +57,9 @@ SCENE = re.compile(r'^(/assets/outils/defis/([a-z0-9-]+)/etape-\d\d)-(\d+(?:x\d+
 # {scène: empreinte des dessins acceptés}. Une scène absente d'ici, ou dont une image a changé, est retirée des pages de l'app, dans le
 # paquet comme dans le rafraîchissement silencieux. Après son oui : « paquet_outils.py dessins », puis par exemple {'lotus': '0123…'}.
 DESSINS = {}
+# Les petites icônes d'étape (graine, pousse, jeune arbre ; arbre en fleurs) sont du même ancien dessin : {nom: empreinte refusée}. Tant que
+# le site garde ces images-là, l'app montre le numéro de l'étape ; les nouvelles, sous n'importe quel nom, passeront d'elles-mêmes.
+ICONES_REFUSEES = {'graine-doree': '22e9305ea2bc63c9', 'jeune-pousse': '9281a6433c1dc0a9', 'jeune-arbre': 'd8859c4a1c8600e9', 'arbre-en-fleurs': 'ad5c1f5f14b3e012'}
 IMAGE = re.compile(r'\.(webp|png|jpe?g|gif|svg|avif)$')
 SON = re.compile(r'\.(mp3|m4a|ogg|wav)$')
 # une voix guidée (body scan, relaxation) : trop lourde pour le paquet, l'app la garde à part (src/lib/outilsVoix.ts)
@@ -228,6 +231,8 @@ class Paquet:
         self._portraits = {}
         self.scenes = self.dessins()   # toutes celles du site
         self.refusees = sorted(n for n, x in self.scenes.items() if DESSINS.get(n) != x[0])
+        self.icones = [n for n, e in ICONES_REFUSEES.items() if self.existe(f'/assets/outils/defis/{n}-112.webp')
+                       and md5(self.octets(f'/assets/outils/defis/{n}-112.webp'))[:16] == e]
 
     def chemin(self, adresse):
         return os.path.join(self.depot, adresse.lstrip('/'))
@@ -296,6 +301,18 @@ class Paquet:
                 scenes[s] = (md5(corps.encode())[:16], gardees, sum(os.path.getsize(self.chemin(a)) for a in gardees))
         return scenes
 
+    def sans_icones(self, h, nom):
+        """Retire d'une page de défi les trois anciennes icônes d'étape."""
+        for rang, n in enumerate(ICONES_REFUSEES, 1):
+            if n not in self.icones or f'/defis/{n}-' not in h:
+                continue
+            img = r'<img [^>]*/assets/outils/defis/' + n + r'-\d+\.webp[^>]*>'
+            h = re.sub(r'<template data-p="\d">' + img + '</template>', '', h)
+            h = re.sub(r'<span class="df-ci">' + img + '</span>', f'<span class="df-ci" style="font:600 32px/1 \'Cormorant Garamond\',Georgia,serif;background-color:#15132b">{rang}</span>', h)
+            if f'/defis/{n}-' in h:
+                raise Arret(f'{nom} : l’ancienne icône « {n} » reste dans la page, forme inconnue')
+        return h
+
     def sans_refusees(self, h, nom):
         """Retire d'une page les scènes pas encore acceptées : le réglage des scènes, l'image posée à l'arrivée, l'annonce au moment de
         composer. Le script des scènes reste : sans réglage, il ne fait rien, comme pour un défi sans dessin."""
@@ -348,7 +365,7 @@ class Paquet:
         if 'fonts.googleapis.com' in h:
             self.google.add(nom)
         h, scripts = reduit(h, nom)
-        h = self.sans_refusees(h, nom)
+        h = self.sans_icones(self.sans_refusees(h, nom), nom)
         images, libres = set(), set()
 
         # styles partagés
@@ -369,6 +386,8 @@ class Paquet:
             if '⟦' in js:
                 raise Arret(f'{s} : contient une marque ⟦')
             js = re.sub(r'</(script)', r'<\\/\1', js, flags=re.I).replace('<!--', '<\\!--')
+            if s == '/assets/outils/defis.js' and self.icones:   # carte à partager : sans son icône, le nom de l'étape se centre sur sa rangée
+                js = js.replace('ry + (deco ? 8 : 28)', 'ry + (deco || !pi ? 8 : 28)')
             self.texte(s, js)
             libres |= set(ADRESSE.findall(re.sub(r'/\*[\s\S]*?\*/|(?m:^\s*//.*$)', '', js)))
         bas = '⟦veille⟧' + ''.join(f'<script>⟦={s}⟧</script>' for s in scripts)
@@ -458,7 +477,7 @@ class Paquet:
                     self.image(a, nom)
         for d in dossiers - {'/assets/outils/', '/assets/outils/icones/', '/assets/outils/voix/'}:
             for n in sorted(os.listdir(self.chemin(d))) if os.path.isdir(self.chemin(d)) else []:
-                if n.endswith('.webp'):
+                if n.endswith('.webp') and not (d == '/assets/outils/defis/' and re.sub(r'-\d+\.webp$', '', n) in self.icones):
                     self.image(d + n, nom)
 
     def son(self, adresse, ou):
