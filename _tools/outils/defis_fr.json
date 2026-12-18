@@ -78,6 +78,7 @@
     "carte_m": "{m} min par jour",
     "carte_faits": "{f} sur {n} faits",
     "carte_serie": "Série en cours : {n}",
+    "carte_record": "Meilleure série : {n}",
     "ics_nom": "defi {theme} {n} jours",
     "ics_titre": "Défi {theme} · jour {j} : {titre}",
     "ics_ok": "Rappels prêts : ouvre le fichier pour les ajouter à ton agenda.",

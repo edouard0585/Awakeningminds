@@ -139,7 +139,7 @@
   ["Ce chronomètre en ligne est-il gratuit ?", "Oui, entièrement. Pas d’inscription, pas de publicité et rien à installer. Il marche sur téléphone, tablette et ordinateur."],
   ["Comment mettre le chronomètre en plein écran ?", "Touche le bouton en haut à droite du cadran, ou la touche F sur ordinateur. Le même bouton, ou la touche Échap, te ramène à la page."],
   ["Le chrono continue-t-il si je change d’onglet ?", "Oui. Il compte à partir de l’heure de départ : tu peux changer d’onglet, verrouiller l’écran ou fermer la page, le temps reste juste."],
-  ["À quoi sert la cloche ?", "Elle sonne toutes les minutes, ou toutes les 5, 10 ou 15 minutes. Pendant une méditation, elle te situe dans le temps sans ouvrir les yeux. Sur téléphone, garde l’écran allumé pour l’entendre."],
+  ["À quoi sert la cloche ?", "Elle sonne toutes les minutes, ou toutes les 5, 10, 15 ou 20 minutes. Pendant une méditation, elle te situe dans le temps sans ouvrir les yeux. Sur téléphone, garde l’écran allumé pour l’entendre."],
   ["Où sont gardées mes séances ?", "Dans ton navigateur, sur cet appareil. Rien n’est envoyé. Si tu effaces les données du site, le journal s’efface aussi."],
   ["Quels sont les raccourcis clavier ?", "Espace pour démarrer ou mettre en pause, L pour un tour, R pour remettre à zéro pendant une pause, F pour le plein écran."]
  ],
@@ -171,7 +171,8 @@
   "k_zero": "zéro",
   "k_plein": "plein écran",
   "cloche": "Une cloche toutes les",
-  "cloches": {"0": "Aucune", "1": "1 min", "5": "5 min", "10": "10 min", "15": "15 min"},
+  "cloches": {"0": "Aucune", "1": "1 min", "5": "5 min", "10": "10 min", "15": "15 min",
+   "20": "20 min"},
   "son": "Son de la cloche",
   "sons": {"bol": "Bol chantant", "gong": "Gong"},
   "noter": "Noter mes séances dans le journal",

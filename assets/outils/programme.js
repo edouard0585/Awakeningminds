@@ -303,7 +303,7 @@
         li1.querySelector('em').textContent = v2.m !== cur.m ? t('pg_suite_p', { min: v2.m }) : t('pg_suite_pn');
       }
     }
-    var th = (D.defi_th || {})[cur.o], dm = (D.defi_min || {})[String(cur.m)], a2 = li2 && li2.querySelector('a');
+    var th = (D.defi_th || {})[cur.o], dm = ((D.defi_min || {})[cur.o] || {})[String(cur.m)], a2 = li2 && li2.querySelector('a');
     if (li2) {
       li2.hidden = !(th && dm && a2 && a2.getAttribute('href'));
       if (!li2.hidden) {

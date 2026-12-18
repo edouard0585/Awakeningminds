@@ -45,7 +45,7 @@
    "steps": [
     ["Touche un son", "La tuile s’allume et le son démarre en douceur. Touche-la encore pour l’éteindre."],
     ["Règle les volumes", "Glisse le curseur sous chaque son. Le volume général règle tout le mélange d’un coup."],
-    ["Ajoute une minuterie", "De 15 à 90 minutes : le son baisse lentement pendant les 30 dernières secondes, puis s’arrête."],
+    ["Ajoute une minuterie", "De 10 à 90 minutes : le son baisse lentement pendant les 30 dernières secondes, puis s’arrête."],
     ["Garde ou partage ton mélange", "Ton dernier mélange t’attend à ta prochaine visite. Le bouton Partager crée un lien qui le rejoue tel quel."]
    ],
    "p2": [
@@ -177,7 +177,8 @@
   "pauser": "Pause",
   "maitre": "Volume général",
   "minuterie": "Arrêt automatique",
-  "minuteries": {"0": "Sans fin", "15": "15 min", "20": "20 min", "30": "30 min", "60": "60 min", "90": "90 min"},
+  "minuteries": {"0": "Sans fin", "10": "10 min",
+   "15": "15 min", "20": "20 min", "30": "30 min", "60": "60 min", "90": "90 min"},
   "partager": "Partager",
   "raz": "Tout éteindre",
   "relancer": "Relancer",

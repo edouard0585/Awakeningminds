@@ -484,7 +484,7 @@ ALT_DRAGON = {
 # Libellés envoyés au script (MDO.t) : ceux qui manquent dans les textes sont simplement ignorés
 LIBELLES = ('titre_defi', 'reprendre', 'sous', 'jour_x', 'jour_k', 'k_pratique', 'k_outil', 'k_app', 'k_habitude', 'app_t', 'app_c',
             'c_fait', 'c_defait', 'avenir', 'pc', 'serie_0', 'serie_1', 'serie_n', 'etat_ok', 'etat_auj', 'etat_passe', 'etat_futur',
-            'cell', 'cell_bilan', 'partage_txt', 'partage_fin', 'carte_k', 'carte_k_ok', 'carte_serie', 'carte_faits', 'carte_nom',
+            'cell', 'cell_bilan', 'partage_txt', 'partage_fin', 'carte_k', 'carte_k_ok', 'carte_serie', 'carte_record', 'carte_faits', 'carte_nom',
             'carte_m', 'carte_acq', 'carte_plus', 'ics_nom', 'ics_titre', 'ics_ok', 'changer', 'changer_ok', 'fini', 'dragon_p',
             'dire_cree', 'dire_fait', 'dire_bilan', 'dire_final', 'ouvrir_outil', 'min_jour', 'commence', 'termine',
             'etape_k', 'semaine', 'pq_t', 'note_ok', 'note_jour', 'acq_1', 'acq_n', 'bilan_k', 'bilan_h', 'bilan_jours',

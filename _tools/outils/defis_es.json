@@ -78,6 +78,7 @@
     "carte_m": "{m} min al día",
     "carte_faits": "{f} de {n} hechos",
     "carte_serie": "Racha actual: {n}",
+    "carte_record": "Mejor racha: {n}",
     "ics_nom": "reto {theme} {n} dias",
     "ics_titre": "Reto {theme} · día {j}: {titre}",
     "ics_ok": "Recordatorios creados: abre el archivo para añadirlos a tu calendario.",

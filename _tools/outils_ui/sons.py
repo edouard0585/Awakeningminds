@@ -2,7 +2,7 @@
 """Bruit blanc et sons relaxants (08-12-2026) : un mélangeur d'ambiances. 16 sons en tuiles : les 13 boucles du dépôt
 (assets/outils/sons/<nom>.mp3, icônes assets/outils/icones/<nom>.webp) et trois bruits fabriqués en direct dans le
 navigateur (blanc, rose, brun : aucun fichier). Un toucher allume ou éteint un son, un curseur règle
-son volume ; volume général, minuterie d'arrêt (15 à 90 min, fondu de 30 s), mélanges prêts, mélange partageable par
+son volume ; volume général, minuterie d'arrêt (10 à 90 min, fondu de 30 s), mélanges prêts, mélange partageable par
 l'adresse (#pluie=60,feu=40), dernier mélange gardé dans le navigateur.
 Script : assets/outils/sons.js. Textes : _tools/outils/sons_<langue>.json (clé « outil »).
 
@@ -40,7 +40,7 @@ NIV = {'pluie': 0.1, 'ocean': 2.5, 'riviere': -1.0, 'foret': 3.3, 'oiseaux': -2.
 ECHELLE = {'blanc': 0.085, 'rose': 0.0527, 'brun': 1.86}
 DEFAUT = 60          # volume d'un son allumé pour la première fois (0 à 100)
 MAITRE = 80          # volume général de départ
-MINUTERIES = [0, 15, 20, 30, 60, 90]   # 20 : 12-12 (Edouard : « 15 et 20 minutes »)
+MINUTERIES = [0, 10, 15, 20, 30, 60, 90]   # 20 : 12-12, 10 : 18-12 (Edouard : « 10, 15 et 20 minutes »)
 # Mélanges prêts (noms dans chaque langue : clé « melanges » des textes)
 MELANGES = [
     ('pluie-foret', {'pluie': 60, 'foret': 45}),
@@ -102,6 +102,7 @@ CSS = """
 .so-reg{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
 .so-reg fieldset{border:0;margin:0;padding:0;min-width:0}
 .so-reg legend{padding:0;margin:0 0 9px}
+@media(max-width:779px){.so-reg .ot-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:520px}.so-reg .ot-seg label{padding:0 3px;white-space:nowrap}.so-reg .ot-seg label:first-of-type{grid-column:span 2}}
 .so-act{display:flex;flex-wrap:wrap;gap:8px}
 .so-act .ot-btn2{min-height:44px;padding:0 17px;font-size:14.5px}
 .so-act .ot-btn2[disabled]{opacity:.4;cursor:default;border-color:rgba(255,255,255,.2);color:var(--muted)!important;background:none}
@@ -169,8 +170,7 @@ CSS = """
 @media(max-width:560px){.so{gap:18px}.so-console{padding:14px 14px 10px;gap:10px 14px}.so-play{width:62px;height:62px}
  .so-tu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.so-m{min-height:56px;padding:8px 10px;gap:9px;font-size:13.5px}
  .so-mi img{width:28px;height:28px}.so-reg{gap:12px}.so-reg fieldset{width:100%}
- .so-reg .ot-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- .so-reg .ot-seg label{min-height:40px;padding:0 3px;font-size:13px;white-space:nowrap}
+ .so-reg .ot-seg label{min-height:40px;font-size:13px}
  .so-act{width:100%;display:grid;grid-template-columns:1fr 1fr}.so-act .ot-btn2{justify-content:center;padding:0 10px}}
 /* 12-12 : tes ambiances (mélanges gardés), écran de nuit */
 .so-mes li{position:relative}

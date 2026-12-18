@@ -440,7 +440,7 @@ def carte(cle, lang):
 def versions(cle, lang):
     """Les autres durées de la séance : [(minutes, carte)], dans l'ordre (18-12)."""
     out = []
-    for m in (15, 20):
+    for m in (10, 15, 20):
         f = os.path.join(RACINE, 'assets', 'outils', cle, f'carte-{lang}-{m}.json')
         if os.path.exists(f): out.append((m, json.load(open(f, encoding='utf-8'))))
     return out
@@ -485,7 +485,7 @@ def lecteur(c, cle, chap, duree, scene_plus='', defs='', dessous='', dedans='', 
     durees = '' if not vs else (
         f'<fieldset class="ga-dur"><legend class="ot-k">{E(o["duree_l"])}</legend><div class="ot-seg" role="radiogroup">'
         + ''.join(f'<input type="radio" name="ga-duree" id="ga-duree-{v}" value="{v}"' + (' checked' if not v else '') + f'><label for="ga-duree-{v}">{m} min</label>'
-                  for v, m in [(0, int(duree // 60))] + [(m, m) for m, _ in vs]) + '</div></fieldset>')
+                  for v, m in sorted([(0, int(duree // 60))] + [(m, m) for m, _ in vs], key=lambda x: x[1])) + '</div></fieldset>')   # 18-12 : de la plus courte à la plus longue
     return (
         f'<div class="ga ga-{cle}" data-etat="repos" data-z="" data-ph="">'
         f'<div class="ga-scene">{avant_scene}{silhouette(defs, dessous, dedans, dessus, lueur)}{scene_plus}</div>'

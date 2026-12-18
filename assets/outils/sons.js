@@ -40,7 +40,7 @@
   if (G.v) for (var k in G.v) if (est(k)) vol[k] = borne(G.v[k]);
   (G.s || []).forEach(function (id) { if (est(id) && vol[id] > 0) sel[id] = true; });
   var maitre = G.m == null ? (C.maitre || 80) : borne(G.m);
-  var minuterie = [0, 15, 20, 30, 60, 90].indexOf(G.t) >= 0 ? G.t : 0;   // 20 : 12-12 (MINUTERIES de sons.py)
+  var minuterie = [0, 10, 15, 20, 30, 60, 90].indexOf(G.t) >= 0 ? G.t : 0;   // 20 : 12-12, 10 : 18-12 (MINUTERIES de sons.py)
   var joue = false, h = {}, fin = 0, reste = 0, fondu = 1, debut = 0, ecoute = 0, tic = null, partage = false, mesure = false;
 
   function liste() { return TOUS.filter(function (id) { return sel[id]; }); }

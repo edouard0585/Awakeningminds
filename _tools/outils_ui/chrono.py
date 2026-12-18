@@ -23,7 +23,7 @@ import math
 
 SEANCES_THEME = ['learningBasics', 'worldMeditations']   # 18-12 : le silence et l’attention (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'chrono']
-CLOCHES = [0, 1, 5, 10, 15]        # une cloche toutes les N minutes (0 : aucune)
+CLOCHES = [0, 1, 5, 10, 15, 20]    # 20 : 18-12. Une cloche toutes les N minutes (0 : aucune)
 SONS = ['bol', 'gong']             # assets/outils/gongs/<nom>.mp3
 FONDS = ['aucun', 'pluie', 'riviere', 'feu', 'bols', 'f432']   # assets/outils/sons/<nom>.mp3 (CC0, f432 d'Edouard)
 # Niveaux des boucles (dB) : les mêmes que l'outil des sons (sons.py, NIV : -18 LUFS à plein volume, feu -20 LUFS)
@@ -154,7 +154,8 @@ CSS = """
 .ch-bloc fieldset[disabled]{opacity:.42}
 .ch-bloc legend{margin:0 0 9px;padding:0}
 .ch-r .ot-seg label{min-height:40px;padding:0 14px;font-size:14px}
-.ch-clf .ot-seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ch-clf .ot-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(min-width:561px) and (max-width:880px),(min-width:1200px){.ch-clf .ot-seg{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .ch-clf .ot-seg label{padding:0 4px;white-space:nowrap}
 .ch-sonf .ot-seg label{gap:8px;padding-left:7px}
 .ch-sonf label img{width:28px;height:28px;margin:0;border:0;border-radius:50%;flex:none;object-fit:cover;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
@@ -210,12 +211,10 @@ CSS = """
 .ch-fin-a .ot-btn,.ch-fin-a .ot-btn2{min-height:46px}
 .ch-fin .ot-r-t{margin:6px 0 0}
 @media(max-width:880px){.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "f" "r"}}
-@media(max-width:420px){.ch-clf .ot-seg{grid-template-columns:repeat(6,minmax(0,1fr))}.ch-clf .ot-seg label{grid-column:span 2;font-size:14px}
- .ch-clf .ot-seg input:nth-of-type(n+4)+label{grid-column:span 3}}
 @media(max-width:560px){.ch{gap:16px}.ch-g{padding:20px 10px 14px;border-radius:22px;gap:14px}.ch-cadran{width:min(100%,318px)}
  .ch-temps{font-size:clamp(46px,14vw,58px)}.ch.ch-h .ch-temps{font-size:clamp(36px,11vw,46px)}
  .ch-bi{width:52px;height:52px}.ch-go .ch-bi{width:70px;height:70px}.ch-bw{height:72px}.ch-b{min-width:62px}
- .ch-bloc{padding:16px 14px 14px}.ch-clf .ot-seg label{padding:0 2px;font-size:13px}.ch-tours th,.ch-tours td{padding:8px 5px}}
+ .ch-bloc{padding:16px 14px 14px}.ch-tours th,.ch-tours td{padding:8px 5px}}
 @media(prefers-reduced-motion:reduce){.ch[data-etat="cours"] .ch-cs{visibility:hidden}.ch[data-etat="cours"] .ch-perle .h{animation:none}
  .ch-g .ch-cmd,.ch-g .ch-pl,.ch-g .ch-tours,.ch-g .ch-clav,.ch-g .ch-cadran,.ch-calme-t{transition:none}}
 """ + CSS_PLEIN

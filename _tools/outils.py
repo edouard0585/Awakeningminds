@@ -622,7 +622,7 @@ def respiration(ap, bb, lang, cat, P, alts):
         graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': sans_liens(ap, r)}}
                                                          for q, r in faq_ld]})
     ld = ap.ld_tag({'@context': 'https://schema.org', '@graph': graph})
-    page = ap.page(bb, lang, brut['seo'], brut['desc'], path, alts, src, ld, body, alt_img or brut['h1'])
+    page = polices(ap.page(bb, lang, brut['seo'], brut['desc'], path, alts, src, ld, body, alt_img or brut['h1']))
     return page.replace('</style>', CSS + SEA_CSS + GRILLE_CSS() + '</style>', 1)
 
 
@@ -903,6 +903,33 @@ def ver(rel):
         return '0'
 
 
+# ───────────────────────────── polices ─────────────────────────────
+# 18-12-2026 (Edouard : « Que tous les outils de app soient dispo en offline ») : les pages d'outils prennent leur police sur le
+# site (assets/polices, Cormorant Garamond 4.001, licence OFL jointe), plus chez Google. Mêmes graisses (500, 600, 500 italique) et
+# mêmes plages de caractères qu'avant : l'aspect ne change pas. Les lettres à signes du sanskrit sont à part (-ext), demandées
+# seulement quand la page en contient. Fichiers faits par le script noté dans assets/polices/LISEZ-MOI.txt.
+POLICE_LATIN = ('U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,'
+                'U+2193,U+2212,U+2215,U+FEFF,U+FFFD')
+POLICE_EXT = ('U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,'
+              'U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF')
+GOOGLE = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">.*?fonts\.googleapis\.com/css2[^>]*></noscript>', re.S)
+
+
+def polices(h):
+    """La page sans les polices de Google : celles du site, écrites à la fin de la page. Le texte s'affiche donc aussi vite qu'avant, avec
+    la police de secours de vitesse.py (mêmes largeurs). Dans l'en-tête, elles retardaient le premier affichage de 0,3 s (4G lente, WebKit)."""
+    faces = ''
+    for nom, style, graisse in (('500', 'normal', 500), ('600', 'normal', 600), ('500i', 'italic', 500)):
+        for plage, u in (('-ext', POLICE_EXT), ('', POLICE_LATIN)):
+            f = f'assets/polices/cormorant-garamond-{nom}{plage}.woff2'
+            faces += (f"@font-face{{font-family:'Cormorant Garamond';font-style:{style};font-weight:{graisse};font-display:swap;"
+                      f"src:url(/{f}?v={ver(f)}) format('woff2');unicode-range:{u}}}\n")
+    h, n = GOOGLE.subn('', h, count=1)
+    assert n == 1 and 'fonts.g' not in h, 'polices : liens de Google introuvables'
+    assert h.count('</body>') == 1, 'polices : fin de page introuvable'
+    return h.replace('</body>', '<style>' + faces.strip() + '</style></body>', 1)
+
+
 # ───────────────────────────── styles ─────────────────────────────
 OT_CSS = """
 .ot{--accc:rgb(var(--acc-rgb))}
@@ -916,7 +943,7 @@ OT_CSS = """
 .ot-hero .ot-hic{width:100px;height:100px}.ot-hic img.ot-ic{width:88px;height:88px}
 img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .ot-hero .pl-eye{justify-content:center;margin-bottom:12px}
-.ot-hero h1{font-size:clamp(33px,4.9vw,56px);line-height:1.06;letter-spacing:-.01em;margin:0 auto 14px;max-width:20ch;text-wrap:balance;
+.ot-hero h1{font-size:clamp(33px,4.9vw,56px);line-height:1.06;letter-spacing:-.01em;margin:0 auto 6px;padding-bottom:8px;max-width:20ch;text-wrap:balance;
  background:linear-gradient(180deg,#fff9ec 35%,#E9CF98);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ot-hero .pl-lead{margin:0 auto;max-width:62ch;text-wrap:pretty}
 .ot-stage{position:relative;max-width:1100px;margin:0 auto;padding:0 20px;scroll-margin-top:80px}
@@ -1475,7 +1502,7 @@ def enveloppe(ap, bb, lang, title, desc, me, alts, src, ld, body, img_alt, css):
     h = h.replace('</style>', ap.CSS + piliers.CSS + OT_CSS + (SEA_CSS if 'class="ot-sea"' in body else '') + css + '</style>', 1)
     h += ap.header(lang, me, lambda x: alts.get(x, f'/{x}/'))
     foot = bb.footer_html(lang).replace('href="../"', f'href="/{lang}/"').replace('href="./"', f'href="/{lang}/blog/"')
-    return h + '<main class="plm">' + body + '</main>' + foot + '</body></html>'
+    return polices(h + '<main class="plm">' + body + '</main>' + foot + '</body></html>')
 
 
 def type_lien(lang, p):

@@ -45,7 +45,7 @@
    "steps": [
     ["Tap a sound", "The tile lights up and the sound fades in. Tap it again to turn it off."],
     ["Set each volume", "Drag the slider under each sound. The master volume moves the whole mix at once."],
-    ["Add a sleep timer", "From 15 to 90 minutes. The sound fades out over the last 30 seconds, then stops."],
+    ["Add a sleep timer", "From 10 to 90 minutes. The sound fades out over the last 30 seconds, then stops."],
     ["Keep or share your mix", "Your last mix is waiting next time you visit. The Share button creates a link that plays it back exactly."]
    ],
    "p2": [
@@ -177,7 +177,8 @@
   "pauser": "Pause",
   "maitre": "Master volume",
   "minuterie": "Sleep timer",
-  "minuteries": {"0": "No end", "15": "15 min", "20": "20 min", "30": "30 min", "60": "60 min", "90": "90 min"},
+  "minuteries": {"0": "No end", "10": "10 min",
+   "15": "15 min", "20": "20 min", "30": "30 min", "60": "60 min", "90": "90 min"},
   "partager": "Share",
   "raz": "Turn all off",
   "relancer": "Play again",

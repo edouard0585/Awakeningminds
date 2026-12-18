@@ -17,7 +17,7 @@ premiers champs et reçoit sept chiffres de plus (calme-10-0-soir-1900-2013120) 
 à l'identique. Icônes : assets/outils/icones/q-*.webp (travail/humeur/icones/faire_icones.py).
 
 Tour 3 (12-12) : « Et après le jour 7 ? » sous les sept jours : une deuxième semaine (le même but, un temps de plus, ou des
-séances un peu plus avancées au temps le plus long) et le défi de 14 jours du thème voisin (DEFI_TH, DEFI_MIN : #calme-14-10).
+séances un peu plus avancées au temps le plus long) et le défi de 14 jours du thème voisin (DEFI_TH, defi_min : #calme-14-10).
 « Continuer sur un autre appareil » : un lien qui emporte le plan, sa date de départ et les jours faits
 (#pg-<plan>-r<aaaammjj>f<sept 0 ou 1>), partagé par le téléphone ou copié sur ordinateur, sans mesure d'audience."""
 import importlib.util, math, os, sys
@@ -515,10 +515,18 @@ def _ic(c, k, titre):
     return peint(c, PEINT[k], 32, 64, 36, 36, titre)
 
 
-# tour 3 (12-12) : « Et après le jour 7 ? » : le thème du défi voisin de chaque intention, et ses minutes (défis : 3, 5, 10, 15)
+# tour 3 (12-12) : « Et après le jour 7 ? » : le thème du défi voisin de chaque intention, et ses minutes (defi_min)
 DEFI_TH = {'calme': 'calme', 'stress': 'calme', 'sommeil': 'sommeil', 'concentration': 'concentration', 'emotions': 'gratitude',
            'energie': 'energie', 'explorer': 'confiance'}
-DEFI_MIN = {5: 5, 10: 10, 15: 15, 20: 15, 30: 15}
+
+
+def defi_min(c):
+    """Minutes du défi voisin, par intention : celles du programme, ou les plus longues que ce thème propose en dessous (18-12)."""
+    import defis
+    T = defis.minutes_theme(c)
+    return {o: {str(m): max(x for x in T[th] if x <= m) for m in MINUTES} for o, th in DEFI_TH.items()}
+
+
 LIEN_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" '
             'aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'
             '<path d="M2.5 9.5l2 2-2 2M21.5 9.5l-2 2 2 2"/></svg>')
@@ -611,7 +619,7 @@ def donnees(c):
                    'bonus': BONUS, 'malus': MALUS, 'fin': FIN_IDS,
                    'tips': o['tips'], 'pq': o['pq'], 'micro_sons': o['micro_sons'], 'plus_sons': o['plus_sons'],
                    # tour 3 : « Et après le jour 7 ? »
-                   'defi_th': DEFI_TH, 'defi_min': {str(k): v for k, v in DEFI_MIN.items()}, 'defi_noms': o['defi_th']},
+                   'defi_th': DEFI_TH, 'defi_min': defi_min(c), 'defi_noms': o['defi_th']},
             't': {'pg_plan_t': o['plan_t'], 'pg_plan_s': o['plan_s'], 'pg_jour': o['jour'], 'pg_auj': o['auj'], 'pg_fait': o['fait'],
                   'pg_fait_ok': o['fait_ok'], 'pg_prog0': o['prog0'], 'pg_prog1': o['prog1'], 'pg_progN': o['progN'],
                   'pg_micro_k': o['micro_k'], 'pg_plus': o['plus'], 'pg_plus_nuit': o['plus_nuit'], 'pg_ics_fichier': o['ics_fichier'],

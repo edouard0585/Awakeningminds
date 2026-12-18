@@ -1,0 +1,5 @@
+Polices du site, hébergées ici depuis le 18-12-2026 (outils hors ligne).
+Cormorant Garamond 4.001, licence libre OFL (OFL.txt). Découpées avec fontTools (pyftsubset) depuis les fichiers complets
+du paquet @expo-google-fonts/cormorant-garamond (500Medium, 600SemiBold, 500Medium_Italic).
+Nom simple : latin. « -ext » : lettres à signes (ā, ś, ṇ…). Plages de caractères : _tools/outils.py, POLICE_LATIN et POLICE_EXT.
+Options : --layout-features=ccmp,locl,calt,liga,clig,rlig,kern,mark,mkmk,lnum,onum,tnum,pnum --flavor=woff2

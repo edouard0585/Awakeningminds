@@ -476,7 +476,7 @@
     var serif = '"Cormorant Garamond", Georgia, serif', sans = '"Avenir Next", "Segoe UI", system-ui, sans-serif';
     var A = accent(), clair = A.map(function (n) { return Math.round(n + (255 - n) * 0.35); });
     var cols = wk || etat.n !== 30 ? 7 : 10, rows = Math.ceil(etat.n / cols), c = deco ? 56 : 66, gap = deco ? 14 : 20, gw = cols * c + (cols - 1) * gap;
-    var auj = jourAuj(), s = serie(), fini = boucle(), acq = acquis(1, etat.n, true).map(function (a) { return a.t; });
+    var auj = jourAuj(), best = clos() && tt('carte_record'), s = best ? record() : serie(), fini = boucle(), acq = acquis(1, etat.n, true).map(function (a) { return a.t; });
     x.font = '500 30px ' + sans;
     function range(l) {   // pastilles en lignes de 920 px au plus
       var L = [], cur = [], w = 0;
@@ -563,7 +563,7 @@
       var hf = x.createRadialGradient(W / 2, ay + 60, 4, W / 2, ay + 60, 110); hf.addColorStop(0, 'rgba(255,170,90,' + (s ? 0.45 : 0.12) + ')'); hf.addColorStop(1, 'rgba(255,150,70,0)'); x.fillStyle = hf; x.fillRect(W / 2 - 120, ay - 50, 240, 240);
       x.globalAlpha = s ? 1 : 0.4; x.drawImage(fl, W / 2 - fw / 2, ay + 14, fw, fh); x.globalAlpha = 1;
     }
-    x.fillStyle = '#fff7e8'; x.font = '600 46px ' + serif; x.fillText(M.t('carte_serie', { n: s }), W / 2, sy);
+    x.fillStyle = '#fff7e8'; x.font = '600 46px ' + serif; x.fillText(M.t(best ? 'carte_record' : 'carte_serie', { n: s }), W / 2, sy);   // défi terminé : sa meilleure série
     x.fillStyle = 'rgba(255,247,232,.5)'; x.font = '500 30px ' + sans; x.fillText(date(lit(etat.debut)) + ' – ' + date(ajoute(lit(etat.debut), etat.n - 1)), W / 2, sy + 56);
     cv.toBlob(function (b) { if (b) { telecharge(b, slug(M.t('ics_nom', { theme: nom(etat.th), n: etat.n })) + '.jpg'); if (tt('carte_ok')) M.bulle(M.t('carte_ok')); } }, 'image/jpeg', 0.92);
   }

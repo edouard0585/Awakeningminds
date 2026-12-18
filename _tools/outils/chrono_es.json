@@ -139,7 +139,7 @@
   ["¿Este cronómetro online es gratis?", "Sí, del todo. Sin registro, sin anuncios y sin nada que instalar. Funciona en móviles, tabletas y ordenadores."],
   ["¿Cómo pongo el cronómetro en pantalla completa?", "Toca el botón de arriba a la derecha de la esfera, o la tecla F en el ordenador. El mismo botón, o la tecla Esc, te devuelve a la página."],
   ["¿Sigue contando si cambio de pestaña?", "Sí. Cuenta desde la hora de inicio: puedes cambiar de pestaña, bloquear la pantalla o cerrar la página y el tiempo sigue siendo exacto."],
-  ["¿Para qué sirve la campana?", "Suena cada minuto, o cada 5, 10 o 15 minutos. Durante la meditación, te sitúa en el tiempo sin abrir los ojos. En el móvil, deja la pantalla encendida para oírla."],
+  ["¿Para qué sirve la campana?", "Suena cada minuto, o cada 5, 10, 15 o 20 minutos. Durante la meditación, te sitúa en el tiempo sin abrir los ojos. En el móvil, deja la pantalla encendida para oírla."],
   ["¿Dónde se guardan mis sesiones?", "En tu navegador, en este dispositivo. No se envía nada. Si borras los datos del sitio, el diario también se borra."],
   ["¿Qué atajos de teclado hay?", "Espacio para iniciar o pausar, L para una vuelta, R para poner a cero durante una pausa y F para la pantalla completa."]
  ],
@@ -171,7 +171,8 @@
   "k_zero": "cero",
   "k_plein": "pantalla completa",
   "cloche": "Una campana cada",
-  "cloches": {"0": "Nunca", "1": "1 min", "5": "5 min", "10": "10 min", "15": "15 min"},
+  "cloches": {"0": "Nunca", "1": "1 min", "5": "5 min", "10": "10 min", "15": "15 min",
+   "20": "20 min"},
   "son": "Sonido de la campana",
   "sons": {"bol": "Cuenco cantor", "gong": "Gong"},
   "noter": "Anotar mis sesiones en el diario",

@@ -214,12 +214,17 @@
   }
 
   // ───────────── écran allumé ─────────────
-  var verrou = null, veut = false;
+  var verrou = null, veut = false, demande = false;   // demande : réponse attendue (18-12 : jamais deux verrous à la fois)
   function eveil(oui) {
     veut = !!oui;
     if (veut) {
-      if ('wakeLock' in navigator && !verrou) {
-        navigator.wakeLock.request('screen').then(function (l) { verrou = l; l.addEventListener('release', function () { verrou = null; }); }).catch(function () {});
+      if ('wakeLock' in navigator && !verrou && !demande) {
+        demande = true;
+        navigator.wakeLock.request('screen').then(function (l) {
+          demande = false;
+          if (!veut) { try { l.release(); } catch (e) {} return; }   // arrêté entre-temps : l'écran peut s'éteindre
+          verrou = l; l.addEventListener('release', function () { if (verrou === l) verrou = null; });
+        }).catch(function () { demande = false; });
       }
     } else if (verrou) { try { verrou.release(); } catch (e) {} verrou = null; }
   }

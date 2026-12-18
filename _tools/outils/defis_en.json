@@ -79,6 +79,7 @@
     "carte_m": "{m} min a day",
     "carte_faits": "{f} of {n} done",
     "carte_serie": "Current streak: {n}",
+    "carte_record": "Best streak: {n}",
     "ics_nom": "{theme} challenge {n} days",
     "ics_titre": "{theme} challenge · day {j}: {titre}",
     "ics_ok": "Reminders ready: open the file to add them to your calendar.",

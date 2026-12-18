@@ -138,7 +138,7 @@
   ["Is this online stopwatch free?", "Yes, completely. No sign-up, no ads and nothing to install. It works on phones, tablets and computers."],
   ["How do I make the stopwatch full screen?", "Tap the button at the top right of the dial, or press F on a computer. The same button, or the Esc key, takes you back to the page."],
   ["Does it keep running if I switch tabs?", "Yes. It counts from the moment you started, so you can switch tabs, lock your screen or close the page and the time stays accurate."],
-  ["What is the bell for?", "It rings every minute, or every 5, 10 or 15 minutes. During meditation, it tells you where you are without opening your eyes. On a phone, keep the screen on to hear it."],
+  ["What is the bell for?", "It rings every minute, or every 5, 10, 15 or 20 minutes. During meditation, it tells you where you are without opening your eyes. On a phone, keep the screen on to hear it."],
   ["Where are my sessions stored?", "In your browser, on this device. Nothing is sent anywhere. If you clear this site’s data, the journal is cleared too."],
   ["What are the keyboard shortcuts?", "Space to start or pause, L for a lap, R to reset while paused, F for full screen."]
  ],
@@ -170,7 +170,8 @@
   "k_zero": "reset",
   "k_plein": "full screen",
   "cloche": "Ring a bell every",
-  "cloches": {"0": "Never", "1": "1 min", "5": "5 min", "10": "10 min", "15": "15 min"},
+  "cloches": {"0": "Never", "1": "1 min", "5": "5 min", "10": "10 min", "15": "15 min",
+   "20": "20 min"},
   "son": "Bell sound",
   "sons": {"bol": "Singing bowl", "gong": "Gong"},
   "noter": "Log my sessions in the journal",
