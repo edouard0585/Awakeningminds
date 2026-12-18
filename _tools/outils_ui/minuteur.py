@@ -29,6 +29,7 @@ import math
 
 from sons import CREDITS, CC_BY, CC_0   # une seule liste des sources des boucles (_tools/outils_ui/sons.py)
 
+SEANCES_THEME = ['learningBasics', 'worldMeditations', 'fourMin']   # 18-12 : le silence et l’attention (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'rappel', 'minuteur', 'minuteur/montre', 'minuteur/suite']
 DUREES = [5, 10, 15, 20, 30, 45, 60]
 DEFAUT = 10

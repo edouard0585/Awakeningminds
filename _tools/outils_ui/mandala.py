@@ -40,6 +40,7 @@ ETAPE = '2h'
 T2B = ETAPE >= '2b'                                   # les formes de la transe
 T2C = ETAPE >= '2c'                                   # motifs, couronne, colorier
 
+SEANCES_THEME = ['thirdEye', 'visualisation', 'trance', 'corpsc04', 'appren04', 'tradi02']   # 18-12 : le regard, les images intérieures, l’attention (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'mandala/mandala-peint']
 MODES = ['meditatif', 'transe', 'dessin']
 # le nuancier : chacun choisit de 1 à 10 couleurs. L'ordre de cette liste ne change jamais (les liens partagés notent les

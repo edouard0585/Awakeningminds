@@ -23,6 +23,7 @@ déployées : boutons collés au bas de l'écran comme dans bodyscan.py ; la jau
 « Écran sombre pendant la séance » aussi (assets/outils/bodyscan/sombre.js, lecteur commun)."""
 import bodyscan as ga
 
+SEANCES_THEME = ['calm', 'qigong', 'appren01', '4minut05', 'cons03']   # 18-12 : la détente du corps (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'rappel', 'guide-audio', 'jacobson', 'bodyscan/veille', 'bodyscan/sombre']
 # les étapes de la séance, illustrées par les images de l'app (textes alternatifs : ga.ALTS)
 IMAGES = {'installation': 'meditant-assis', 'souffle': 'souffle-expire', 'pieds': 'empreintes-de-pas', 'jambes': 'homme-qui-marche',

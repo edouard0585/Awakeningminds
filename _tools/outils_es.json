@@ -230,6 +230,16 @@
    }
   ],
   "seances_t": "Las sesiones de la app en torno a la respiración",
+  "bloc": {
+   "seances": ["appren02", "corps01", "corps04", "4minut04", "corpsc03"],
+   "pourquoi": {
+    "appren02": "Volver a la respiración, sin intentar respirar perfectamente.",
+    "corps01": "Sentir cómo la respiración se extiende por todo el cuerpo.",
+    "corps04": "Con cada inspiración, la luz baja por el cuerpo.",
+    "4minut04": "Cuatro minutos para que la respiración vuelva a su sitio.",
+    "corpsc03": "Para la noche: soltar todo esfuerzo y dejar que llegue el sueño."
+   }
+  },
   "faq": [
    [
     "¿Es como los ejercicios de respiración de Google?",

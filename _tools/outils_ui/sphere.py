@@ -42,6 +42,7 @@ feu ; jamais Océan ni Forêt, sous CC BY), au niveau de la page des sons (NIV) 
 Fin de séance : pastille « jours d'affilée » et bouton « Me le rappeler chaque jour » (assets/outils/sphere/suite.js,
 assets/outils/rappel.js : fichier d'agenda fait dans le navigateur, rien n'est envoyé)."""
 
+SEANCES_THEME = ['calm', 'fourMin', 'learningBasics']   # 18-12 : le souffle et le calme (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'respiration/femme', 'respiration/voix', 'ecran-sombre', 'rappel', 'sphere', 'sphere/suite']   # 11-12 au soir : la femme à la bulle de chewing-gum (avant : 'sphere/bulle-de-verre') ; 23 h : consignes par voix.js
 FEMME = ('femme-bulle-de-chewing-gum', [(680, 754), (880, 975)])   # image de la femme, deux tailles (téléphone, Retina)
 ATLAS = 'bulle-et-gomme.webp'                            # bulle, gomme éclatée et sourire, dans une seule image

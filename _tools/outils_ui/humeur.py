@@ -23,6 +23,7 @@ et second outil d'« aujourd'hui », séances et outil du soir ; deux phrases «
 Icônes peintes de l'app : assets/outils/icones/q-*.webp (144 px ; travail/humeur/icones/faire_icones.py). Les météos notées
 avant ce jour (sans ces réponses) se relisent comme avant."""
 
+SEANCES_THEME = ['emotionalGrowth', 'shadow', 'fourMin', 'corps07']   # 18-12 : les émotions (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'rappel', 'humeur', 'humeur/ciel-vivant']   # rappel : tour 3 (12-12), le rappel du soir
 
 CIELS = ['soleil', 'eclaircies', 'arcenciel', 'nuages', 'brouillard', 'pluie', 'orage', 'vent']

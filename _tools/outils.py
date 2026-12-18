@@ -365,7 +365,7 @@ def version(rel=None):
         return '0'
 
 
-def outil_html(o):
+def outil_html(o, bas=''):
     """Le guide de respiration, déjà dessiné dans son état de départ (première technique, durée par défaut) : rien ne bouge
     quand le script arrive. Ordre du balisage = ordre sur téléphone : techniques, durées, boutons (visibles sans faire
     défiler), femme qui respire, temps restant, son, message de fin ; sur grand écran la grille CSS met la femme à gauche.
@@ -418,7 +418,7 @@ def outil_html(o):
         f'<a class="resp-app" href="/app/" title="{E(o["fin_b"])}"><span aria-hidden="true">✦</span>{E(o["fin_b"])}</a>'   # 29-11 : lien lisible même quand le bloc de fin est masqué
         f'<button type="button" class="resp-rap">{CLOCHE}{E(o["rappel"])}</button><div class="resp-rap-p" aria-live="polite"></div></div>'   # 12-12
         '<span class="resp-sr resp-dire" role="status" aria-live="polite" aria-atomic="true"></span></div>'
-        + sansjs
+        + bas + sansjs                                        # bas : méditations du thème et séances faites, dans l'app (18-12)
         + '<script type="application/json" id="resp-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
         + f'<link rel="preload" as="image" href="/{FEMME_ATLAS}?v={version(FEMME_ATLAS)}">'
         + ''.join(f'<script src="/{s}?v={version(s)}" defer></script>' for s in COMMUN_JS)   # 12-12 : avant respiration.js
@@ -520,13 +520,15 @@ def respiration(ap, bb, lang, cat, P, alts):
         src = p_img or ap.img_world(IMAGE.split('/')[-1][:-4])
     secs = ''.join(section_html(ap, lang, x, o, cache, cat, P) for x in d['sections'])
     seances, titres = seances_html(ap, lang, cat, P, d['seances_t'])
+    b = d['bloc']; bas = contexte(ap, bb, lang, 'respiration', cat, P, d).bloc_seances(CATEGORIES, b['seances'], b['pourquoi'])   # 18-12
+    bas = bas.replace('"../../assets/', '"/assets/')   # 18-12 : cette page est un dossier plus haut que les outils
     hub = chemin(lang, None)   # 11-12 : la page entre dans la section « Outils » (fil d'Ariane + autres outils en bas)
     bc = [(ap.L[lang]['home'], f'/{lang}/')] + ([(COMMUN[lang]['outils'], hub)] if hub else []) + [(brut['fil'], None)]
     faq = [tuple(q) for q in d.get('faq', [])]
     body = (ap.crumbs(lang, bc) + insecable(
             f'<article class="ap-theme ol-page"><h1>{E(d["h1"])}</h1><p class="lead">{E(d["lead"])}</p>'
             '<script>document.documentElement.className+=" js"</script>'
-            + outil_html(o) + secs + seances + ap.cta(lang) + ap.faq_html(lang, faq) + liens_html(ap, lang, cat, P, 'respiration', secs) + '</article>')
+            + outil_html(o, bas) + secs + seances + ap.cta(lang) + ap.faq_html(lang, faq) + liens_html(ap, lang, cat, P, 'respiration', secs) + '</article>')
             + grille_autres(lang, 'respiration'))
     faq_ld = [tuple(q) for q in brut.get('faq', [])]
     graph = [
@@ -544,7 +546,7 @@ def respiration(ap, bb, lang, cat, P, alts):
                                                          for q, r in faq_ld]})
     ld = ap.ld_tag({'@context': 'https://schema.org', '@graph': graph})
     page = ap.page(bb, lang, brut['seo'], brut['desc'], path, alts, src, ld, body, alt_img or brut['h1'])
-    return page.replace('</style>', CSS + GRILLE_CSS() + '</style>', 1)
+    return page.replace('</style>', CSS + SEA_CSS + GRILLE_CSS() + '</style>', 1)
 
 
 def grille_autres(lang, cle):
@@ -1242,6 +1244,36 @@ def court(txt, n=58):
     return t.rstrip(' ,;:·—-')
 
 
+# ───────────────────────────── bas de l'outil dans l'app : méditations du thème et séances déjà faites (18-12) ─────────────────────────────
+SEA = {
+    'fr': {'m': 'Méditations sur ce thème', 'h': 'Tes séances sur ce thème', 'min': 'min', 'fois': '{n} fois', 'auj': 'Aujourd’hui', 'hier': 'Hier', 're': 'Réécouter « {t} »'},
+    'en': {'m': 'Meditations on this theme', 'h': 'Your sessions on this theme', 'min': 'min', 'fois': '{n} times', 'auj': 'Today', 'hier': 'Yesterday', 're': 'Listen again to “{t}”'},
+    'es': {'m': 'Meditaciones sobre este tema', 'h': 'Tus sesiones sobre este tema', 'min': 'min', 'fois': '{n} veces', 'auj': 'Hoy', 'hier': 'Ayer', 're': 'Volver a escuchar «{t}»'},
+}
+SEA_CSS = """
+/* 18-12 : bas de l'outil, dans l'app (C.bloc_seances). Rien n'y est « positionné » : le plein écran des outils passe toujours devant */
+.ot-sea{margin:26px 0 6px;text-align:left;font:15px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--ink)}
+.resp .ot-sea{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+.ot-sea[hidden],.ot-sea [hidden]{display:none!important}
+.ot-sea-m+.ot-sea-h{margin-top:26px}
+.ot-sea-t{margin:0 0 12px!important;font:600 23px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8;text-wrap:balance}
+.ot-sea ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.ot-sea li{margin:0;padding:0;min-width:0}
+.ot-sea li::before{display:none}
+.ot-sea a{display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:center;height:100%;box-sizing:border-box;padding:10px 12px;border-radius:16px;
+ border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);text-decoration:none;color:inherit}
+.ot-sea a:active{background:rgba(212,175,106,.1)}
+.ot-sea a:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
+.ot-sea img{display:block;width:50px;height:50px;margin:0;border:0;border-radius:12px;background:radial-gradient(circle,rgba(var(--acc-rgb,212,175,106),.2),rgba(0,0,0,0) 70%)}
+.ot-sea b{display:block;font:600 18.5px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.ot-sea em{display:block;margin-top:3px;font:normal 12.5px/1.35 'Avenir Next',system-ui,sans-serif;color:#E9CF98;font-variant-numeric:tabular-nums}
+.ot-sea span span{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.ot-sea-h a{grid-template-columns:minmax(0,1fr) 38px}
+.ot-sea-h a>i{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(212,175,106,.55);border-radius:50%}
+.ot-sea-h a>i::after{content:"";margin-left:3px;border:solid transparent;border-width:6.5px 0 6.5px 11px;border-left-color:#F3D9A4}
+"""
+
+
 # ───────────────────────────── contexte d'un outil ─────────────────────────────
 def contexte(ap, bb, lang, cle, cat, P, d):
     """Tout ce qu'un module _tools/outils_ui/<clé>.py peut utiliser pour dessiner son outil."""
@@ -1266,6 +1298,26 @@ def contexte(ap, bb, lang, cle, cat, P, d):
             f'<li><a href="{x["h"]}">{x["icone"] or "<span></span>"}<span><b>{E(x["titre"])}</b><em>{x["min"]} {E(cm["min"])} · {E(x["niveau"])} · {E(x["cat"])}</em>'
             + (f'<span>{E(ty((pourquoi or {}).get(x["id"], "")))}</span>' if (pourquoi or {}).get(x['id']) else '')
             + '</span></a></li>' for x in xs) + '</ul>'
+
+    def bloc_seances(theme, mids, pourquoi=None, site=False):
+        """18-12 : bas de l'outil, dans l'app : « Méditations sur ce thème » (3 à 5, chacune avec sa phrase de lien), puis « Tes
+        séances sur ce thème » (les dernières terminées : date, titre, minutes, lien pour réécouter ; caché s'il n'y en a pas).
+        theme : catégories du catalogue (_tools/app_catalog.json) ; un identifiant de méditation est accepté aussi. mids : les
+        méditations proposées, dans l'ordre (l'app met d'abord celles qui sont ouvertes, puis celles qui ne sont pas faites).
+        commun.js le dessine (blocs), et le redessine à chaque « mdo-seances ». Il doit être DANS la section de l'outil, la seule
+        visible dans l'app ; un <template> de résultat convient aussi : il se dessine quand la page l'ajoute. Sur le site il reste
+        caché (l'article montre déjà ces méditations), sauf site=True."""
+        xs = [x for x in (seance(m) for m in mids) if x]
+        if not xs: return ''
+        pc = P[lang].get('categories', {}); s = SEA[lang]
+        liens = {k: ap.u(lang, 'med', pc[k]['slug']) for k in theme if k in cat['categories'] and k in pc}
+        liens.update({x['id']: x['h'] for x in [y for y in (seance(k) for k in theme if k in meds) if y] + xs})
+        js = lambda v: E(json.dumps(v, ensure_ascii=False, separators=(',', ':')))
+        li = ''.join(f'<li data-id="{E(x["id"])}"><a href="{x["h"]}">{x["icone"] or "<i></i>"}<span><b>{E(x["titre"])}</b><em>{x["min"]} {E(cm["min"])} · {E(x["niveau"])}</em>'
+                     + (f'<span>{E(ty(pourquoi[x["id"]]))}</span>' if (pourquoi or {}).get(x['id']) else '') + '</span></a></li>' for x in xs)
+        titre = lambda t: f'<p class="ot-sea-t" role="heading" aria-level="2">{E(ty(t))}</p>'
+        return (f'<div class="ot-sea"{" data-site" if site else ""} data-liens="{js(liens)}" data-t="{js({k: ty(v) for k, v in s.items() if k not in ("m", "h")})}" hidden>'
+                f'<template><div class="ot-sea-m">{titre(s["m"])}<ul>{li}</ul></div><div class="ot-sea-h" hidden>{titre(s["h"])}<ul></ul></div></template></div>')
 
     def app(texte=None, ou='outil'):
         return f'<a class="ot-btn" href="/app/" data-ot-app="{E(cle)}-{E(ou)}"><span aria-hidden="true">✦</span>{E(texte or cm["app_b"])}</a>'
@@ -1303,7 +1355,7 @@ def contexte(ap, bb, lang, cle, cat, P, d):
     nombres = dict(meds=sum(len(c['meds']) for c in cat['categories'].values()), cats=len(cat['categories']), worlds=len(cat['worlds']))
     return SimpleNamespace(
         lang=lang, cle=cle, ap=ap, bb=bb, cat=cat, P=P, E=E, R=ap.piliers.rich, ty=ty, d=d, o=d.get('outil', {}), cm=cm,
-        chemin=lambda k=None: chemin(lang, k), seance=seance, seances=seances, app=app, badges=badges, bloc_app=bloc_app,
+        chemin=lambda k=None: chemin(lang, k), seance=seance, seances=seances, bloc_seances=bloc_seances, app=app, badges=badges, bloc_app=bloc_app,
         resultat=resultat, parcours=parcours, n=nombres, audio=AUDIO, base='/assets/outils/', icone=icone,
         icone_son=lambda k, nom, taille: icone_son(lang, k, nom, taille),
         sons=json.load(open(os.path.join(T, 'sons_app.json'), encoding='utf-8')))
@@ -1342,7 +1394,7 @@ def enveloppe(ap, bb, lang, title, desc, me, alts, src, ld, body, img_alt, css):
     import piliers
     langs = [x for x in LANGS if x in alts]
     h = bb.head(lang, title, desc, lambda x: alts[x], me, src, ld, img_alt=img_alt, og_type='website', langs=langs if langs != LANGS else None)
-    h = h.replace('</style>', ap.CSS + piliers.CSS + OT_CSS + css + '</style>', 1)
+    h = h.replace('</style>', ap.CSS + piliers.CSS + OT_CSS + (SEA_CSS if 'class="ot-sea"' in body else '') + css + '</style>', 1)
     h += ap.header(lang, me, lambda x: alts.get(x, f'/{x}/'))
     foot = bb.footer_html(lang).replace('href="../"', f'href="/{lang}/"').replace('href="./"', f'href="/{lang}/blog/"')
     return h + '<main class="plm">' + body + '</main>' + foot + '</body></html>'
@@ -1443,6 +1495,7 @@ def page_outil(ap, bb, lang, cle, cat, P, alts):
             f'<h1>{E(d["h1"])}</h1><p class="pl-lead">{ap.piliers.rich(d["lead"])}</p></div>' + bandeau_app(lang, cle)
             + f'<section class="ot-stage" id="outil" aria-label="{E(d.get("outil", {}).get("aria") or brut["court"])}"><script>document.documentElement.className+=" js"</script>'
             f'<div class="ot-card ot-{cle}"><div class="ot-ui">{widget}</div><p class="ot-nojs">{E(c["sansjs"])}</p></div>'
+            + (C.bloc_seances(U.SEANCES_THEME, apb.get('seances') or [], apb.get('pourquoi')) if getattr(U, 'SEANCES_THEME', None) else '')   # 18-12
             + '<script type="application/json" id="ot-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>' + js + '</section>'
             + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
             f'<div><b>{E(typo(ap, lang, app_t))}</b><span>{E(typo(ap, lang, app_p))}</span></div>{magasins_badges(lang, cle)}</div></aside><!--pt-ici-->'

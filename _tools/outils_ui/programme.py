@@ -22,6 +22,7 @@ séances un peu plus avancées au temps le plus long) et le défi de 14 jours du
 (#pg-<plan>-r<aaaammjj>f<sept 0 ou 1>), partagé par le téléphone ou copié sur ordinateur, sans mesure d'audience."""
 import importlib.util, math, os, sys
 
+SEANCES_THEME = ['learningBasics', 'fourMin', 'calm', 'emotionalGrowth']   # 18-12 : débuter et garder l’habitude (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'programme', 'defis/lumieres']   # 11-12 (soir) : lumières partagées avec les défis (braises, lanternes)
 
 

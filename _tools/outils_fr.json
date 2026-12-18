@@ -235,6 +235,16 @@
    }
   ],
   "seances_t": "Les séances de l’app autour du souffle",
+  "bloc": {
+   "seances": ["appren02", "corps01", "corps04", "4minut04", "corpsc03"],
+   "pourquoi": {
+    "appren02": "Revenir au souffle, sans chercher à respirer parfaitement.",
+    "corps01": "Sentir le souffle se répandre dans tout le corps.",
+    "corps04": "À chaque inspiration, une lumière descend dans le corps.",
+    "4minut04": "Quatre minutes pour que le souffle reprenne sa place.",
+    "corpsc03": "Pour le soir : relâcher tout effort et laisser venir le sommeil."
+   }
+  },
   "faq": [
    [
     "Existe-t-il une cohérence cardiaque gratuite, sans application ?",

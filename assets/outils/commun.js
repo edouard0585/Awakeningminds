@@ -29,6 +29,8 @@
      MDO.surSeancesApp(fn)              fn(liste) à chaque « mdo-seances » ; au chargement, la page lit MDO.seancesApp()
      MDO.seanceOuverte(id)              true ou false selon __mdApp.ouvertes, null si l'app ne le dit pas
      MDO.jourLocal(iso)                 'AAAA-MM-JJ' à l'heure du téléphone (sans argument : aujourd'hui ; illisible : '')
+     MDO.blocs(racine)                  dessine les blocs « Méditations sur ce thème » de racine (18-12, voir plus bas) ;
+                                        dans l'app, ceux de la page et ceux que les outils ajoutent se dessinent seuls
 */
 (function () {
   'use strict';
@@ -393,12 +395,12 @@
   function appDemarre() {   // une seule fois : tout le body, puis ce qui s'ajoute
     if (appParti || !document.body) return;
     appParti = true;
-    appArbre(document.body); arrets(document.body);
+    appArbre(document.body); arrets(document.body); blocs(document.body);
     try {
       new MutationObserver(function (ms) {
         for (var i = 0; i < ms.length; i++) {
           if (ms[i].type === 'characterData') appNoeudTexte(ms[i].target);
-          else for (var j = 0; j < ms[i].addedNodes.length; j++) { appArbre(ms[i].addedNodes[j]); arrets(ms[i].addedNodes[j]); }
+          else for (var j = 0; j < ms[i].addedNodes.length; j++) { appArbre(ms[i].addedNodes[j]); arrets(ms[i].addedNodes[j]); blocs(ms[i].addedNodes[j]); }
         }
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
@@ -481,6 +483,7 @@
   function surSeancesApp(fn) { if (typeof fn === 'function') abonnesSeances.push(fn); }
   window.addEventListener('mdo-seances', function () {
     for (var i = 0; i < abonnesSeances.length; i++) { try { abonnesSeances[i](seancesApp()); } catch (e) {} }
+    if (appVoit() && document.body) blocs(document.body);
   });
   function seanceOuverte(id) {   // null : l'app ne le dit pas (site, ou app sans pont v2)
     var A = window.__mdApp;
@@ -496,8 +499,77 @@
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (j < 10 ? '0' : '') + j;
   }
 
+  // ───────────── bas de l'outil : méditations du thème et séances déjà faites (18-12-2026) ─────────────
+  // Edouard (12-12) : des outils « reliés à des méditations appropriées », avec « un historique des méditations déjà faites en
+  // lien avec le thème de l'outil en bas de l'outil ». C.bloc_seances (_tools/outils.py) écrit <div class="ot-sea" data-liens
+  // data-t hidden><template>…</template></div> ; data-liens : {catégorie: sa page, méditation: sa page#id}. Dans l'app seulement
+  // (data-site : aussi sur le site, sans historique). Rien n'est gardé ni mesuré. Redessiné à chaque « mdo-seances » : sur Android,
+  // les séances arrivent parfois après la page.
+  //   « Méditations sur ce thème » : de 3 à 5 ; les ouvertes d'abord, puis celles qui ne sont pas encore faites. Une méditation
+  //     déjà citée dans « Tes séances » n'est pas répétée, tant qu'il en reste trois.
+  //   « Tes séances sur ce thème » : les 5 dernières méditations terminées du thème, une ligne chacune (date, minutes, nombre de
+  //     fois, lien pour la réécouter). Cachée quand il n'y en a pas ; une séance sans titre n'est jamais montrée.
+  var SEA_MAX = 5, SEA_MIN = 3;
+  function seaDate(iso, X) {
+    var j = jourLocal(iso), n = new Date(), d, o = { day: 'numeric', month: 'long' };
+    if (!j) return '';
+    if (j === jourLocal()) return X.auj;
+    if (j === jourLocal(new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1, 12).toISOString())) return X.hier;
+    d = new Date(+j.slice(0, 4), +j.slice(5, 7) - 1, +j.slice(8), 12);
+    if (d.getFullYear() !== n.getFullYear()) o.year = 'numeric';
+    try { return d.toLocaleDateString(lang, o); } catch (e) { return j; }
+  }
+  function seaLigne(f, X) {   // une méditation déjà faite
+    var x = f.x, li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'),
+      b = document.createElement('b'), em = document.createElement('em'), i = document.createElement('i'), q = [seaDate(x.d, X)];
+    if (+x.min > 0) q.push(Math.round(+x.min) + ' ' + X.min);
+    if (f.n > 1) q.push(X.fois.replace('{n}', f.n));
+    b.textContent = x.t; em.textContent = q.filter(Boolean).join(' · '); i.setAttribute('aria-hidden', 'true');
+    a.href = f.h; a.setAttribute('aria-label', X.re.replace('{t}', x.t) + (em.textContent ? ', ' + em.textContent : ''));
+    s.appendChild(b); s.appendChild(em); a.appendChild(s); a.appendChild(i); li.appendChild(a);
+    return li;
+  }
+  function bloc(el) {
+    if (!APP && !el.hasAttribute('data-site')) return;
+    var B = el.mdoBloc, m, s, i, x, h;
+    if (!B) {
+      m = el.querySelector('template'); if (!m) return;
+      el.appendChild(document.importNode(m.content, true));
+      B = el.mdoBloc = { L: {}, X: {}, m: el.querySelector('.ot-sea-m'), h: el.querySelector('.ot-sea-h') };
+      try { B.L = JSON.parse(el.getAttribute('data-liens')) || {}; B.X = JSON.parse(el.getAttribute('data-t')) || {}; } catch (e) {}
+      B.mu = B.m.querySelector('ul'); B.hu = B.h.querySelector('ul'); B.li = Array.prototype.slice.call(B.mu.children);
+    }
+    var faites = {}, F = [], cites = {};
+    for (s = APP ? seancesApp() : [], i = 0; i < s.length; i++) {
+      x = s[i]; h = x.id && (B.L[x.id] || (x.c && B.L[x.c] ? B.L[x.c] + '#' + encodeURIComponent(x.id) : ''));
+      if (!h || !x.t) continue;
+      if (faites[x.id]) faites[x.id].n++; else F.push(faites[x.id] = { x: x, h: h, n: 1 });
+    }
+    B.hu.textContent = '';
+    F.slice(0, SEA_MAX).forEach(function (f) { cites[f.x.id] = 1; B.hu.appendChild(seaLigne(f, B.X)); });
+    B.h.hidden = !F.length;
+    var ordre = function (a, b) { return a.f - b.f || a.v - b.v || a.k - b.k; };
+    var R = B.li.map(function (li, k) {
+      var id = li.getAttribute('data-id');
+      return { li: li, k: k, f: seanceOuverte(id) === false ? 1 : 0, v: faites[id] ? 1 : 0, c: cites[id] };
+    }).sort(ordre);
+    var choix = R.filter(function (r) { return !r.c; }).slice(0, SEA_MAX);
+    choix = choix.concat(R.filter(function (r) { return r.c; }).slice(0, Math.max(0, SEA_MIN - choix.length))).sort(ordre);
+    B.mu.textContent = '';
+    choix.forEach(function (r) { B.mu.appendChild(r.li); });
+    B.m.hidden = !choix.length;
+    el.hidden = !choix.length && !F.length;
+  }
+  function blocs(r) {
+    if (!r || (r.nodeType !== 1 && r.nodeType !== 9 && r.nodeType !== 11)) return;
+    var l = Array.prototype.slice.call(r.querySelectorAll('.ot-sea'));
+    if (r.nodeType === 1 && r.classList.contains('ot-sea')) l.push(r);
+    for (var i = 0; i < l.length; i++) { try { bloc(l[i]); } catch (e) {} }
+  }
+
   appVoit();
   document.addEventListener('DOMContentLoaded', appVoit);
+  blocs(document);   // data-site : les blocs montrés aussi sur le site (le script est « defer », la page est lue)
   if (document.readyState === 'complete') setTimeout(appVoit, 1000);
   else window.addEventListener('load', function () { appVoit(); setTimeout(appVoit, 1000); });
 
@@ -518,7 +590,7 @@
     D: D, lang: lang, ac: ac, debloque: debloque, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
     eveil: eveil, garde: garde, lit: lit, bulle: bulle, copie: copie, partage: partage, mesure: mesure,
     horloge: horloge, t: t, melange: melange, reduit: reduit, base: base, surReprise: surReprise, suit: suit,
-    seancesApp: seancesApp, surSeancesApp: surSeancesApp, seanceOuverte: seanceOuverte, jourLocal: jourLocal
+    seancesApp: seancesApp, surSeancesApp: surSeancesApp, seanceOuverte: seanceOuverte, jourLocal: jourLocal, blocs: blocs
   };
   try { Object.defineProperty(window.MDO, 'app', { get: appVoit, enumerable: true }); } catch (e) { window.MDO.app = appVoit(); }
 })();

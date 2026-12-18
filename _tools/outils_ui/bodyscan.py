@@ -40,6 +40,7 @@ la séance a commencé, arrondie à 5 minutes.
 sans geste, un voile noir couvre la page ; la voix continue, le premier toucher le retire (assets/outils/bodyscan/sombre.js)."""
 import hashlib, json, os, re
 
+SEANCES_THEME = ['calm', 'qigong', 'appren01', 'appren03', 'tradi07']   # 18-12 : le corps et les sensations (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'rappel', 'guide-audio', 'bodyscan', 'bodyscan/veille', 'bodyscan/sombre']
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(os.path.dirname(ICI))

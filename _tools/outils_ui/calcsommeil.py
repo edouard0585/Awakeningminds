@@ -17,6 +17,7 @@ sieste et sablier de l'app (assets/outils/calcsommeil/, fabrication :
 12-12-2026 : « Me le rappeler chaque soir » fabrique dans le navigateur un fichier d'agenda (.ics, rien n'est envoyé) :
 un rappel quotidien 15 minutes avant l'heure de coucher choisie, avec le résumé de la nuit. « 6 cycles » reste sur une ligne."""
 
+SEANCES_THEME = ['calm', 'appren01', 'tradi10', 'visual07']   # 18-12 : le sommeil et la détente du soir (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'calcsommeil', 'calcsommeil/ciel-nocturne']
 CYCLE = 90                     # minutes, durée moyenne d'un cycle
 CYCLES = (6, 5, 4)

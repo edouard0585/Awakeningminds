@@ -258,6 +258,16 @@
    }
   ],
   "seances_t": "Sessions in the app built around the breath",
+  "bloc": {
+   "seances": ["appren02", "corps01", "corps04", "4minut04", "corpsc03"],
+   "pourquoi": {
+    "appren02": "Come back to the breath, without trying to breathe perfectly.",
+    "corps01": "Feel the breath spread through your whole body.",
+    "corps04": "With each in-breath, light travels down through the body.",
+    "4minut04": "Four minutes for the breath to find its place again.",
+    "corpsc03": "For the evening: let go of all effort and let sleep come."
+   }
+  },
   "faq": [
    [
     "Are these guided breathing exercises free?",

@@ -21,6 +21,7 @@ Script : assets/outils/chrono.js. Textes : _tools/outils/chrono_<langue>.json (c
 - téléphone : le choix de la cloche passe sur deux rangées (3 + 2) sous 420 px, plus aucun libellé serré."""
 import math
 
+SEANCES_THEME = ['learningBasics', 'worldMeditations']   # 18-12 : le silence et l’attention (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'chrono']
 CLOCHES = [0, 1, 5, 10, 15]        # une cloche toutes les N minutes (0 : aucune)
 SONS = ['bol', 'gong']             # assets/outils/gongs/<nom>.mp3
