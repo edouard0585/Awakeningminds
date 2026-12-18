@@ -17,6 +17,7 @@ jobs:
         run: |
           git config user.name "meditadream-blog"
           git config user.email "actions@users.noreply.github.com"
+          python3 _tools/paquet_outils.py site . || true   # 18-12 : paquet des outils pour l'application, sans réseau (ne change rien si rien n'a changé)
           git add -A
           git diff --cached --quiet && echo "Rien à publier" && exit 0
           git commit -m "blog: article de la semaine"
