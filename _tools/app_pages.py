@@ -1149,6 +1149,7 @@ def practice_card(lang, slug_fr, groupe=None, cid=None):
     # 02-12 : le lien dit ce que contient la page (son H1, avec le mot recherché), au lieu de « Voir les séances »
     anc = ancre(pc, c['name'][lang]).replace('{n}', str(len(c['meds'])))
     if anc == c['name'][lang]: anc = voir
+    anc = re.sub(r' (?=[:;!?])', '\u00a0', anc)   # 18-12 : jamais de deux-points seul en début de ligne
     return (f'<aside class="ap-prat"><a class="ap-prat-c" href="{u(lang, "med", pc["slug"])}">{VIG_CAT(cid, lang)}'
             f'<span><em>{E(lab)}</em><b>{E(c["name"][lang])}</b><span>{E(n)}</span><i>{E(anc)} →</i></span></a>'
             f'<a class="ap-prat-dl" href="/app/">✦ {E(dl)}</a>{lien_programme(lang, slug_fr, cid)}</aside>')
