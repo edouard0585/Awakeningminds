@@ -1,0 +1,52 @@
+# -*- coding: utf-8 -*-
+"""L'en-tête se replie quand un défi est en cours (18-12-2026), pour les quatre pages : defis.py, defi21.py, defi7.py et
+defi14.py. Ce n'est pas un outil. Demande d'Edouard : l'image qui évolue « en gros, en haut ».
+- Un défi s'affiche (classe « defi-la » sur <html>) : fil d'Ariane et titre en petit, la scène du défi juste en dessous. Le
+  texte d'introduction passe en tête de l'article, sous la carte. Le bandeau de l'app aussi est sous la carte : c'est celui
+  qui y est déjà (« Continue ton défi dans l'app »), celui du haut ne fait pas doublon.
+- Pas de défi affiché (une première visite, un robot de recherche, le moment de composer) : rien ne change.
+- Sans saut : le petit script de la page (script) lit le défi gardé AVANT que l'en-tête se dessine. La scène prend sa place et
+  son image tout de suite (window.mdScene, appelé par defis_scenes.bloc) ; les textes arrivent avec le moteur du défi.
+- Ensuite, le moteur dit quand un défi s'ouvre ou se quitte : MDO_DEFIS.entete(oui) (defis/suivi.js), appelé par vue() dans
+  defis.js et defi7.js. La carte reste à sa place sous le doigt.
+Dans l'app, l'outil est seul à l'écran : l'en-tête et l'article y sont cachés, le repli ne s'y voit pas."""
+import json
+
+# K : clé du défi, N : durée imposée ou 0, S : scène de chaque durée. x : défi gardé, n : ses jours, f : jours faits, a : ancre.
+# Une ancre #thème-jours-minutes d'un autre défi, ou d'un défi terminé, ouvre le composeur (parLien dans defis.js) : pas de repli.
+JS = """(function(w,d){var h=d.documentElement,K=%s,N=%d,S=%s,a=/^#([a-z]+-\\d+-\\d+)$/.exec(location.hash),x,n,f,p;
+w.mdEntete=function(o){var t=d.querySelector('.pl-lead'),b=d.querySelector(o?'.pl-art':'.ot-hero'),c=h.classList.contains('defi-la')!==o;
+h.classList.toggle('defi-la',o);if(t&&b&&t.parentNode!==b)b.insertBefore(t,o?b.firstChild:null);return c};
+try{x=JSON.parse(localStorage.getItem('mdo_'+K))}catch(e){}
+if(!x||!/^\\d{4}-\\d\\d-\\d\\d$/.test(x.debut))return;
+n=N||+x.n;f=(x.faits||[]).length;p=x.debut.split('-');
+if(a&&(a[1]!==[x.th,n,x.m].join('-')||f>=n||new Date>=new Date(p[0],p[1]-1,+p[2]+n)))return;
+w.mdEntete(true);
+w.mdScene=function(){var g=d.querySelector('.df-scene'),r=g.closest('[data-v]'),i=new Image(720,900),k=Math.min(n,f);if(!S[n])return;
+r.setAttribute('data-scene',S[n]);for(var y=g;y!==r;y=y.parentNode)y.hidden=false;
+i.alt='';i.fetchPriority='high';i.src='/assets/outils/defis/'+S[n]+'/etape-'+(k<10?'0':'')+k+'-720.webp';g.querySelector('.df-sc-cadre').appendChild(i)}
+})(window,document)"""
+
+
+def script(cle, n, scenes):
+    """Le petit script, tout en haut du contenu. cle : defis, defi21, defi7 ou defi14 ; n : durée imposée, ou 0 ;
+    scenes : {durée: nom de la scène}."""
+    return '<script>' + JS % (json.dumps(cle), n, json.dumps(scenes, separators=(',', ':'))) + '</script>'
+
+
+CSS = """
+.ot-hero h1{padding-bottom:8px;margin-bottom:6px}   /* la lettre dorée n'est plus coupée en bas (y, j, p) */
+/* 18-12 : un défi en cours → l'en-tête se replie, la scène arrive tout en haut (defis_entete.py) */
+.defi-la main.plm{padding-top:8px}
+.defi-la .ot .crumbs{margin-bottom:0;font-size:12px}
+.defi-la .ot .crumbs a{padding:3px 0}
+.defi-la .ot-hero{display:flex;align-items:center;gap:12px;box-sizing:border-box;max-width:1100px;padding:4px 20px 14px;text-align:left}
+.defi-la .ot-hero .ot-hic{flex:none;width:44px;height:44px;margin:0}
+.defi-la .ot-hero .ot-hic img.ot-ic{width:38px;height:38px}
+.defi-la .ot-hero h1{margin:0 0 -4px;padding-bottom:4px;max-width:none;font-size:clamp(19px,2.2vw,26px);line-height:1.15}
+.defi-la .ot-hero .pl-eye,.defi-la .ot-hero .pl-lead,.defi-la .ot-bd{display:none}
+.defi-la .pl-art>.pl-lead{max-width:none;margin:0 0 22px}
+/* en attendant le moteur du défi : jamais le composeur ni le programme, et la place des textes est gardée */
+.defi-la [data-v=compo]>.df-compo,.defi-la [data-v=intro] .dj-depart{display:none}
+.defi-la [data-v=compo] .df-defi>*:not(.df-haut),.defi-la [data-v=compo] .df-haut>*:not(.df-scene),.defi-la [data-v=intro] .dj-tt{visibility:hidden}
+"""

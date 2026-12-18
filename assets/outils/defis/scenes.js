@@ -4,7 +4,8 @@
    « df:maj ». Textes et style : _tools/outils_ui/defis_scenes.py. Aucune donnée lue ni gardée.
    Réglages : MDO.D.defisScenes = {arbre: {n: 21, jours: [21], trois: [0, 11, 21], age: ['…', '… 1 jour', '… {n} jours'],
    p: [une phrase par étape], revoir, voir : libellés}, jardin: {…}} ; seulement les scènes des durées que la page propose.
-   Images : /assets/outils/defis/<scène>/etape-XX-720.webp. Une seule est chargée, puis la suivante d'avance ; toutes les autres
+   Images : /assets/outils/defis/<scène>/etape-XX-720.webp. Une seule est chargée (à l'arrivée sur la page, le petit script de
+   defis_entete.py l'a déjà posée, avant ce script), puis la suivante d'avance ; toutes les autres
    n'arrivent qu'avec le bouton du dernier jour. etape-XX-1080.webp, en largeur, n'arrive qu'avec la carte à télécharger.
 
    Dans la page (.df-scene) :
@@ -197,9 +198,14 @@
   }
   rv.addEventListener('click', rejoue);
 
+  function seul() {   // dans l'app, pas de menu du site : la scène peut monter plus haut
+    var m = document.querySelector('body>header'); root.classList.toggle('df-seul', !(m && m.getClientRects().length));
+  }
+  window.addEventListener('load', seul);
+
   root.addEventListener('df:maj', function (ev) {
     var x = ev.detail || {}, neuf = x.id !== id, k = pour(x.jours);
-    d = x; id = x.id;
+    d = x; id = x.id; seul();
     if (k !== nom) { nom = k; neuf = true; }
     if (nom) root.setAttribute('data-scene', nom); else root.removeAttribute('data-scene');
     fig.hidden = !nom; if (!nom) { range(); return; }

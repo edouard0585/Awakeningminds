@@ -24,6 +24,8 @@
                                             l'étape de ses jours faits
    MDO_DEFIS.note                           {MAX, propre(texte), compte(champ, compteur), hauteur(champ)}
    MDO_DEFIS.retour(cle, fn)                fn() au retour sur la page, ou quand un autre écran a changé ce défi
+   MDO_DEFIS.entete(oui)                    un défi s'affiche → l'en-tête de la page se replie ; on le quitte → il revient
+                                            (_tools/outils_ui/defis_entete.py). La carte reste à sa place à l'écran
    MDO_DEFIS.carteMeds(x, etat, dispo, plus) / .peinsMeds(x, m, cx, y)   toutes les méditations sur la carte à télécharger
    MDO_DEFIS.decor                          dessin de la carte du défi (arbre, jardin…), null tant que personne ne le pose :
         MDO_DEFIS.decor = function (o, rendre) { … rendre(image ou canvas, ou null) ; }
@@ -284,9 +286,16 @@
     window.addEventListener('storage', function (ev) { if (!ev.key || ev.key === 'mdo_' + cle || ev.key === 'mdo_' + ARCH) fn(); });
   }
 
+  // ───────────── en-tête de la page ─────────────
+  function entete(oui) {
+    var c = document.querySelector('.ot-card'), y = c ? c.getBoundingClientRect().top : 0;
+    if (!window.mdEntete || !window.mdEntete(oui) || !c || !window.pageYOffset) return;
+    window.scrollBy(0, c.getBoundingClientRect().top - y);
+  }
+
   window.MDO_DEFIS = {
     prepare: prepare, garde: garde, coche: coche, synchro: synchro, phrase: phrase, seances: seances, total: total, duree: duree,
-    jour: jour, histoire: histoire, archive: archive, passes: passes, note: note, retour: retour,
+    jour: jour, histoire: histoire, archive: archive, passes: passes, note: note, retour: retour, entete: entete,
     ouverte: ouverte, mentions: mentions, carteMeds: carteMeds, peinsMeds: peinsMeds, decor: null
   };
 })();

@@ -7,6 +7,7 @@ camp de base (jour 7), bilan final au sommet (jour 14).
 Même moteur que le défi 7 jours : _tools/outils_ui/defi7.py (rendu, config, CSS) et assets/outils/defi7.js.
 Textes : _tools/outils/defi14_<langue>.json. Ce navigateur seulement : mdo_defi14."""
 import defi7
+import defis_entete as tete
 
 JS = defi7.JS
 CFG = {'cle': 'defi14', 'mode': 'carte', 'suite': ['defi21', 'defis', 'app'], 'mi': 7,
@@ -16,6 +17,10 @@ CSS = defi7.CSS
 
 def widget(c):
     return defi7.rendu(c, CFG)
+
+
+def entete(c):
+    return tete.script(CFG['cle'], 14, {})
 
 
 def donnees(c):

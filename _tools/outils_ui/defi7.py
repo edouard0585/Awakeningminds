@@ -17,9 +17,11 @@ progression) ; « Écran sombre pendant le minuteur » sous le bol (éteinte par
 ecran-sombre.js) ; liens « pour t'aider » vers l'outil déjà réglé (REGLAGE).
 
 18-12-2026 : suivi commun aux quatre pages (_tools/outils_ui/defis_suivi.py, assets/outils/defis/suivi.js) : dans l'app,
-une méditation terminée coche son jour et rejoint l'historique du défi ; « Tes défis passés » en bas (mdo_defis_archive)."""
+une méditation terminée coche son jour et rejoint l'historique du défi ; « Tes défis passés » en bas (mdo_defis_archive).
+Dès qu'un défi est en cours, l'en-tête de la page se replie (defis_entete.py)."""
 import json
 
+import defis_entete as tete
 import defis_suivi as suivi
 
 JS = ['commun', 'ecran-sombre', 'defis/suivi', 'defi7']
@@ -541,7 +543,7 @@ CSS = """
 @media(prefers-reduced-motion:reduce){.dj-v,.dj-pop,.dj-complet .dj-feuille,.dj-ol .auj:not(.ok),.dj-sv .auj-b,.dj-sv .halo{animation:none!important}}
 .dj-fixe .dj-v,.dj-fixe .dj-pop,.dj-fixe.dj-complet .dj-feuille,.dj-fixe .dj-ol .auj:not(.ok),.dj-fixe .dj-sv .auj-b,.dj-fixe .dj-sv .halo{animation:none!important}
 .dj-fixe .dj-sv .pas,.dj-fixe .dj-ol button{transition:none}
-""" + suivi.CSS
+""" + suivi.CSS + tete.CSS
 
 
 def ld_cfg(c, cfg):
@@ -557,6 +559,10 @@ def ld_cfg(c, cfg):
 
 def widget(c):
     return rendu(c, CFG)
+
+
+def entete(c):
+    return tete.script(CFG['cle'], 7, {})
 
 
 def donnees(c):

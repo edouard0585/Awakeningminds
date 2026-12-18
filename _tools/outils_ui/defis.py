@@ -26,9 +26,11 @@ séances ouvertes passent d'abord et une séance déjà écoutée le dit.
 18-12-2026 (soir) : la scène qui grandit, une étape par jour fait (_tools/outils_ui/defis_scenes.py,
 assets/outils/defis/scenes.js). En haut d'un défi de 21 jours, une graine devient un arbre en fleurs ; en haut d'un défi de
 30 jours, une île de terre nue devient un jardin. Aussi sur la carte et dans les défis passés. Elle remplace la médaille à
-quatre stades du défi 21 jours. Au moment de composer, une phrase et trois petites images l'annoncent (scenes.annonce)."""
+quatre stades du défi 21 jours. Au moment de composer, une phrase et trois petites images l'annoncent (scenes.annonce). Dès qu'un
+défi est en cours, l'en-tête de la page se replie et la scène arrive tout en haut (defis_entete.py)."""
 import json
 
+import defis_entete as tete
 import defis_scenes as scenes
 import defis_suivi as suivi
 
@@ -437,7 +439,7 @@ CSS = """
 .df-fixe .df-v,.df-fixe .df-pop,.df-fixe .df-fl-v,.df-fixe .df-fl-h,.df-fixe .df-cl,.df-fixe .df-cg,.df-fixe .df-blr img,
 .df-fixe .auj::after,.df-fixe .df-medaille::before{animation:none!important}
 .df-fixe .df-cl{transition:none}
-""" + suivi.CSS + scenes.CSS
+""" + suivi.CSS + scenes.CSS + tete.CSS
 
 
 def duree(x):
@@ -567,7 +569,7 @@ def rendu(c, o, cfg):
         f'<div class="df-go"><label class="df-date"><span>{E(o["debut_l"])}</span><input type="date" class="df-debut" required></label>'
         f'<button type="submit" class="ot-btn df-creer">{E(o["creer"])}</button></div></form>'
         # 2. le défi en cours
-        f'<section class="df-defi" hidden aria-label="{E(o["defi_aria"])}">{scenes.bloc(c)}'
+        f'<section class="df-defi" hidden aria-label="{E(o["defi_aria"])}"><div class="df-haut">{scenes.bloc(c)}'
         f'<div class="df-tete"><div class="df-medaille" aria-hidden="true"></div><div class="df-tt"><p class="ot-k df-k"></p><h2 class="ot-r-h df-titre"></h2><p class="df-sous"></p></div>'
         f'<div class="df-serie zero">{flamme(c)}<b class="df-sn">0</b><span class="df-sl"></span></div></div>'
         '<div class="df-prog"><div class="ot-barre" aria-hidden="true"><i></i></div><span class="df-pc"></span></div>'
@@ -583,7 +585,7 @@ def rendu(c, o, cfg):
         '<p class="df-nm"><span class="df-ns" role="status"></span><span class="df-nn" aria-hidden="true"></span></p>'
         f'<p class="df-na" id="df-na">{E(o["note_aide"])}</p></div>'
         '<section class="df-bilan" aria-labelledby="df-blh" hidden></section>'
-        '<p class="df-fini" hidden></p></article>'
+        '<p class="df-fini" hidden></p></article></div>'
         f'<div class="df-gh"><p class="ot-k">{E(o["grille_t"])}</p><span class="df-leg">{leg}</span></div><ol class="df-grille"></ol>'
         f'<div class="df-acq"><p class="ot-k"><span>{E(o["acq_t"])}</span><span class="df-acqn"></span></p><ul class="df-chips df-acql"></ul>'
         f'<p class="df-acq0">{E(o["acq_0"])}</p></div>{suivi.histoire(c)}'
@@ -618,6 +620,10 @@ def config(c, o, cfg):
 
 def widget(c):
     return rendu(c, c.o, CFG)
+
+
+def entete(c):
+    return tete.script(CFG['cle'], 0, {n: scenes.de(n) for n in CFG['durees'] if scenes.de(n)})
 
 
 def donnees(c):

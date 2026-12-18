@@ -10,6 +10,8 @@ import json
 import os
 
 import defis
+import defis_entete as tete
+import defis_scenes as scenes
 
 JS = defis.JS
 TXT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'outils')
@@ -60,6 +62,10 @@ def textes(c):
 
 def widget(c):
     return defis.rendu(c, textes(c), CFG)
+
+
+def entete(c):
+    return tete.script(CFG['cle'], 21, {21: scenes.de(21)})
 
 
 def donnees(c):

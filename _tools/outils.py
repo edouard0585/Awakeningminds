@@ -1490,7 +1490,7 @@ def page_outil(ap, bb, lang, cle, cat, P, alts):
                      f'<span>{E(x["carte"])}</span><em>{E(c["ouvrir"])} →</em></span></a></li>' for x in liste(lang) if x['cle'] != cle)
     bc = [(ap.L[lang]['home'], f'/{lang}/'), (c['outils'], hub), (brut.get('fil') or brut['court'], None)]
     app_t = apb.get('t') or c['app_t']; app_p = apb.get('bandeau') or ''
-    body = (f'<div class="pl ot" style="--acc-rgb:{ACC[cle]}">' + ap.crumbs(lang, bc)
+    body = (f'<div class="pl ot" style="--acc-rgb:{ACC[cle]}">' + (U.entete(C) if hasattr(U, 'entete') else '') + ap.crumbs(lang, bc)   # entete : les défis (defis_entete.py)
             + f'<div class="ot-hero"><span class="ot-hic">{icone(cle, taille=88, lang=lang)}</span><p class="pl-eye"><span aria-hidden="true">✦</span>{E(d.get("eye") or c["eye"])}</p>'
             f'<h1>{E(d["h1"])}</h1><p class="pl-lead">{ap.piliers.rich(d["lead"])}</p></div>' + bandeau_app(lang, cle)
             + f'<section class="ot-stage" id="outil" aria-label="{E(d.get("outil", {}).get("aria") or brut["court"])}"><script>document.documentElement.className+=" js"</script>'

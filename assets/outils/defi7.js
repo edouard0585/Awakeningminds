@@ -86,6 +86,7 @@
     var d = v === 'defi';
     $('.dj-depart').hidden = d; $('.dj-encours').hidden = !d; $('.dj-fin2').hidden = !d; $('.dj-serie').hidden = !d; $('.dj-prog').hidden = !d;
     if (!d && $('.dj-grace')) $('.dj-grace').hidden = true;
+    S.entete(d);
     if (!d) { $('.dj-k').textContent = INTRO.k; $('.dj-titre').textContent = INTRO.h; $('.dj-sous').textContent = INTRO.p; }
     if (!M.reduit) { var m = d ? $('.dj-encours') : $('.dj-depart'); m.classList.remove('dj-v'); void m.offsetWidth; m.classList.add('dj-v'); }
   }

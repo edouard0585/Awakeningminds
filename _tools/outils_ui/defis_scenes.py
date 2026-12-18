@@ -234,7 +234,8 @@ def bloc(c):
     """La scène, tout en haut du défi en cours. Cachée tant que le script n'a pas de scène pour cette durée."""
     return ('<figure class="df-scene" hidden><div class="df-sc-cadre" aria-hidden="true"></div>'
             '<figcaption><p class="df-sc-n"></p><p class="df-sc-p"></p>'
-            '<button type="button" class="ot-btn2 df-sc-rv" hidden></button></figcaption></figure>')
+            '<button type="button" class="ot-btn2 df-sc-rv" hidden></button></figcaption></figure>'
+            '<script>window.mdScene&&mdScene()</script>')   # défi en cours : son image part tout de suite (defis_entete.py)
 
 
 def de(n):
@@ -268,25 +269,29 @@ def config(c, durees):
 
 CSS = """
 /* 18-12 : la scène qui grandit avec le défi (arbre, jardin) */
-.df-scene{margin:0 auto 24px;max-width:440px;scroll-margin-top:74px}
+.df-scene{margin:0 auto 24px;max-width:560px;scroll-margin-top:74px}
 .df-sc-cadre{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:24px;isolation:isolate;
  background:linear-gradient(180deg,#5f8bd8,#b4b3de 42%,#f1d6bd 60%,#9cbf55 74%,#86a83c);
  box-shadow:0 0 0 1px rgba(243,217,164,.5),0 26px 60px -32px rgba(0,0,0,.95),0 0 64px -22px rgba(255,206,130,.6)}
 .df[data-scene=jardin] .df-sc-cadre{background:linear-gradient(180deg,#7ea3e2,#c3bbe6 20%,#f5dde4 33%,#ebe2f0 58%,#c3cdef)}
 .df-sc-cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .df-scene figcaption{margin:14px 0 0;text-align:center}
-.df-sc-n{margin:0;text-wrap:balance;font:600 25px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8;font-variant-numeric:lining-nums}
+.df-sc-n{margin:0;min-height:1.2em;text-wrap:balance;font:600 25px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8;font-variant-numeric:lining-nums}
 .df-sc-p{display:flex;align-items:flex-start;justify-content:center;margin:5px auto 0;max-width:34ch;min-height:2.9em;font-size:15.5px;line-height:1.45;color:var(--muted);text-wrap:balance}
 .df-sc-n,.df-sc-p{transition:opacity .35s}
 .df-sc-change .df-sc-n,.df-sc-change .df-sc-p{opacity:0}
 .df-sc-rv{margin:8px 0 0}
 .df-sc-rv[disabled]{opacity:.6;cursor:default}
+@media(max-width:599px){.df-scene{margin:-10px -10px 22px;max-width:none;scroll-margin-top:68px}.df-sc-cadre{border-radius:22px}}   /* presque d'un bord à l'autre de la carte */
+/* sur ordinateur : à gauche, la scène reste à l'écran (image et phrase entières) pendant qu'on lit le jour à droite. Safari la
+   retient au bloc parent, pas à sa case : .df-haut s'arrête donc avec la carte du jour */
 @media(min-width:861px){
- .df[data-scene]{max-width:1000px}
- .df[data-scene] .df-defi:not([hidden]){display:grid;grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:36px}
- .df[data-scene] .df-defi>*{grid-column:1/-1;min-width:0}
- .df[data-scene] .df-defi>.df-scene{grid-column:1;grid-row:1/span 4;position:sticky;top:84px;align-self:start;width:100%;margin:0}
- .df[data-scene] .df-defi>.df-tete,.df[data-scene] .df-defi>.df-prog,.df[data-scene] .df-defi>.df-grace,.df[data-scene] .df-defi>.df-jour{grid-column:2}}
+ .defi-la .df[data-scene]{max-width:1000px}
+ .df[data-scene] .df-haut{display:grid;grid-template-columns:min(44%,clamp(340px,calc((100vh - 200px)*.8),460px)) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:36px}
+ .df[data-scene] .df-haut>*{grid-column:2;min-width:0}
+ .df[data-scene] .df-haut>.df-scene{grid-column:1;grid-row:1/span 4;position:sticky;top:84px;align-self:start;width:100%;margin:0}
+ .df.df-seul .df-haut>.df-scene{top:20px}}
+.df.df-seul .df-scene{scroll-margin-top:10px}
 /* l'annonce, au moment de composer : trois petites images de la scène et une phrase ; se replie en douceur pour 7 et 14 jours */
 .df-an{display:grid;grid-template-rows:0fr}
 .df-an.on{grid-template-rows:1fr}

@@ -177,8 +177,10 @@
 
   // ───────────── affichage ─────────────
   function vue(v) {
+    var la = v === 'defi' && !$('.df-defi').hidden;   // déjà à l'écran : sa scène est là depuis l'arrivée (defis_entete.py)
     root.setAttribute('data-v', v);
     $('.df-compo').hidden = v !== 'compo'; $('.df-defi').hidden = v !== 'defi';
+    S.entete(v === 'defi'); if (la) return;
     var el = v === 'compo' ? $('.df-compo') : $('.df-defi');
     el.classList.remove('df-v'); void el.offsetWidth; el.classList.add('df-v');
   }
