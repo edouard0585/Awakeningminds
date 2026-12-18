@@ -6,6 +6,8 @@ Le bilan : une lune-jauge peinte qui s'éclaire selon le score, le frein princip
 quatre barres des axes, la carte du sommeil (une lune peinte par habitude, rangées par axe), trois points forts, trois
 conseils choisis selon les réponses, le premier pas du soir, une note (plus appuyée si les nuits sont très difficiles),
 « Ce que tu as appris », trois outils du site et des séances de l'app.
+18-12 : « Ce que tes réponses disent ensemble » (LIENS), cinq séances choisies selon les réponses, chacune avec la réponse qui
+l'amène (seances_quiz.py), et la première des cinq juste après le premier pas du soir.
 NON MÉDICAL : questions écrites pour le site (aucune échelle clinique reprise), rien n'est envoyé, seul le dernier résultat
 reste dans le navigateur. Moteur : assets/outils/parcours.js (mode « score », bilan sur mesure data-si) ; calcul, jauge,
 carte, forts et ordre des conseils : assets/outils/sommeil.js (MDO_PC). Textes : _tools/outils/sommeil_<langue>.json.
@@ -18,6 +20,7 @@ trois conseils. Un ancien passage à 10 questions (max 30) garde son profil : le
 Jacobson avec l'écran sombre déjà allumé par #sombre, body scan au lit ; ces trois outils quittent la liste des outils) ;
 parmi les boutons de fin, « Refaire dans deux semaines » (un rendez-vous daté, rappel.js), qui ramène à la comparaison."""
 import re
+import seances_quiz as sq
 
 JS = ['commun', 'rappel', 'sommeil', 'parcours']   # 12-12 (tour 3) : rappel.js pour « Refaire dans deux semaines »
 # Habitudes dans l'ordre du quiz ; dans chaque question, les quatre réponses vont de la plus favorable (3) à la moins (0)
@@ -36,11 +39,76 @@ PRIORITE = ['horaires', 'ecrans', 'cafeine', 'pensees', 'lumiere', 'rituel', 'ho
 PALIERS = [(22, 'chouchouter'), (38, 'consolider'), (50, 'bonnes'), (60, 'belles')]
 # Nuits très difficiles (une réponse au plus bas sur un ressenti de la nuit) : note plus appuyée, invitation à consulter
 DIFFICILE = 'v:endormir=0 | v:reveils=0 | v:matin_tot=0 | v:forme=0'
-# Séances de l'app, dans l'ordre de priorité, avec leur condition (vide : toujours) ; les 4 premières restantes s'affichent
-SEANCES = [('corpsc03', ''), ('appren05', 'v:pensees<=1 | v:horloge<=1'), ('4minut05', 'v:tension<=1'),
-           ('tradi10', 'rang:endormissement=1'), ('corps01', 'rang:continuite=1 | v:reveils<=1'),
-           ('visual04', 'v:bruit<=1 | rang:continuite<=2'), ('visual07', 'rang:rythme<=2'), ('appren01', 'rang:jour<=2'),
-           ('corps05', 'rang:jour=1 | v:chaleur<=1'), ('reves02', '')]
+# Séances de fin de quiz (18-12, seances_quiz.py) : pour chaque habitude, la phrase quand elle est au plus bas (0), puis quand
+# elle est fragile (1 ; 2 pour les « parfois »), et ses séances, courtes et longues. Tout se passe au lit : seulement des séances
+# calmes (sq.CALMES). « ~ » : une séance pour la journée, une seule, en dernier, et sa phrase le dit.
+_PENSEES = 'consci06 consci03 ombre01 chi02'
+_TENSION, _RITUEL = '4minut05 appren01 corps05 tradi07 corps01', 'croiss03 tradi10 lieux02 guides01 cons06'
+_REVEILS, _BRUIT, _CHALEUR = 'reves02+ lieux04 corps04 corps01 lieux01', 'lieux02 lieux04', 'lieux06 corps05'
+SIGNES = {   # habitude : {valeurs: (clé, séances)}
+    'endormir': {'0,1,2': ('endormir', 'corpsc03+ guides05 reves02+ consci03 corps04')},
+    'pensees': {'0': ('pensees_0', 'appren05=trains_0 ' + _PENSEES), '1,2': ('pensees_1', 'appren05=trains_1 ' + _PENSEES)},
+    'tension': {'0': ('tension_0', _TENSION), '1,2': ('tension_1', _TENSION)},
+    'horloge': {'0': ('horloge_0', 'consci06=temps_0 lieux04=ocean_0 consci03=heures_0'), '1,2': ('horloge_1', 'consci06=temps_1 lieux04=ocean_1 consci03=heures_1')},
+    'rituel': {'0': ('rituel_0', _RITUEL), '1': ('rituel_1', _RITUEL)},
+    'reveils': {'0': ('reveils_0', _REVEILS), '1,2': ('reveils_1', _REVEILS)},
+    'matin_tot': {'0': ('matin_0', 'lieux03=aube_0 tradi07=sourire_0'), '1,2': ('matin_1', 'lieux03=aube_1 tradi07=sourire_1')},
+    'bruit': {'0': ('bruit_0', 'visual04=bol_0 ' + _BRUIT), '1,2': ('bruit_1', 'visual04=bol_1 ' + _BRUIT)},
+    'chaleur': {'0': ('chaleur_0', _CHALEUR), '1,2': ('chaleur_1', _CHALEUR)},
+    'chambre': {'0,1': ('chambre', '4minut01 visual07 shaman03')},
+    'horaires': {'0': ('horaires_0', 'tradi10=repere_0 croiss03=repere_0 cons06=repere_0'), '1': ('horaires_1', 'tradi10=repere_1 croiss03=repere_1 cons06=repere_1')},
+    'duree': {'0,1': ('duree', '4minut05=duree_courte tradi07 cons06 4minut01')},
+    'forme': {'0': ('forme_0', 'corps04=eveil_0 chi01~'), '1': ('forme_1', 'corps04=eveil_1 chi01~')},
+    'siestes': {'0': ('sieste_0', '4minut01=sieste_0'), '1': ('sieste_1', '4minut01=sieste_1')},
+    'lumiere': {'0': ('lumiere', 'tradi05=dehors_0~'), '1': ('lumiere', 'tradi05=dehors_1~')},
+    'mouvement': {'0': ('mouvement_0', 'tradi05=marche_0~ chi04~'), '1': ('mouvement_1', 'tradi05=marche_1~ chi04~')},
+    'cafeine': {'0,1': ('cafe_elan', '4minut10=cafe_elan~')},
+    'repas': {'0,1': ('repas_ventre', 'corps02=repas_ventre')},
+    'lumiere_soir': {'0,1': ('lumiere_soir', 'visual07=nuit_tombe lieux07=aurore visual06=etoiles_soir')},
+    'ecrans': {'0': ('ecrans_0', 'reves02+ miniav01=train_0 4minut02=souvenir_0 visual06=etoiles_0'), '1': ('ecrans_1', 'reves02+ miniav01=train_1 4minut02=souvenir_1 visual06=etoiles_1')},
+}
+assert sorted(SIGNES) == sorted(QUESTIONS)
+# Dans chaque temps de la nuit, de ce qu'une séance aide le plus à ce qu'elle aide le moins
+ORDRE_SIGNES = ['pensees', 'endormir', 'tension', 'horloge', 'rituel', 'reveils', 'bruit', 'chaleur', 'matin_tot', 'chambre',
+                'duree', 'horaires', 'siestes', 'forme', 'lumiere', 'ecrans', 'lumiere_soir', 'mouvement', 'repas', 'cafeine']
+assert sorted(ORDRE_SIGNES) == sorted(QUESTIONS)
+_VAL = lambda v: [(h, x) for h in ORDRE_SIGNES for vs, x in SIGNES[h].items() if str(v) in vs.split(',')]
+# Ce qui va déjà bien, pour les deux meilleurs profils : la séance prolonge une bonne habitude
+FORTS = [('rituel', 'fort_rituel', 'croiss03 guides01 lieux02 cons06'), ('ecrans', 'fort_ecrans', 'visual07 guides01 miniav01 visual06 lieux01'),
+         ('pensees', 'fort_pensees', 'lieux01 consci06 lieux03 learnFirstSilence'), ('horaires', 'fort_horaires', 'tradi10 croiss03 lieux04 4minut03'),
+         ('tension', 'fort_tension', 'corps01 chi02 tradi07 corps04'), ('endormir', 'fort_endormir', '4minut03 learnFirstSilence tradi07 cons06'),
+         ('duree', 'fort_duree', 'chi02 visual07 consci06 visual06')]
+REGLES = sq.regles([(f'rang:{AXE[h]}=1 & v:{h}={v}', *x) for v in (0, 1) for h, x in _VAL(v)]   # d'abord le temps qui freine le plus
+                   + [(f'v:{h}={v}', *x) for v in (0, 1, 2) for h, x in _VAL(v)]
+                   + [(f'cle:belles & v:{h}=3 | cle:bonnes & v:{h}=3', k, s) for h, k, s in FORTS])
+# Le profil du titre : toutes ces séances conviennent à la nuit, les plus simples d'abord quand les nuits sont difficiles
+_NUIT = 'corpsc03+ reves02+ appren05 consci03 visual04 lieux06 appren01 corps01 ombre01 tradi10 lieux03 4minut01 visual07'
+BASES = sq.bases({
+    'chouchouter': ('nuit_douce', 'corps05 4minut05 lieux04 lieux02 corps04 tradi07 guides05 cons06 ' + _NUIT),
+    'consolider': ('nuit_appuis', 'lieux02 corps04 tradi07 lieux04 guides05 4minut05 croiss03 corps05 cons06 ' + _NUIT),
+    'bonnes': ('nuit_bonnes', 'croiss03 lieux02 tradi07 guides05 lieux04 corps04 cons06 4minut03 ' + _NUIT),
+    'belles': ('nuit_belles', 'guides01 lieux01 4minut03 croiss03 visual06 cons06 lieux04 lieux02 corps04 ' + _NUIT),
+})
+EXCLUS_SEANCES = [('', '@lit'),   # au lit pour mieux dormir : rien qui réveille, sauf les « ~ »
+                  # moins de six heures pour la nuit : pas de longue séance qui retarde encore le sommeil
+                  ('v:duree=0', 'guides01 guides05 visual06 visual07 miniav01 consci03 consci06 chi02 shaman03')]
+VISE = {'chouchouter': 13, 'consolider': 14, 'bonnes': 15, 'belles': 17}
+MIX = [(0, 7), (20, 999)]   # dans chaque liste, une séance courte et une longue
+# « Ce que tes réponses disent ensemble » : deux croisements au plus, les plus parlants d'abord
+LIENS = [
+    ('v:horloge<=1 & v:pensees<=1', 'heure_pensees'), ('v:cafeine<=1 & v:endormir<=1', 'cafe_endormir'),
+    ('v:duree<=1 & v:forme<=1', 'duree_forme'), ('v:bruit<=1 & v:reveils<=1', 'bruit_reveils'),
+    ('v:chaleur<=1 & v:reveils<=1', 'chaleur_reveils'), ('v:siestes<=1 & v:endormir<=1', 'sieste_endormir'),
+    ('v:lumiere_soir<=1 & v:ecrans<=1', 'lumiere_ecrans'), ('v:horaires<=1 & v:forme<=1', 'horaires_forme'),
+    ('v:pensees<=1 & v:rituel>=2', 'rituel_pensees'), ('v:tension<=1 & v:mouvement<=1', 'bouger_tension'),
+    ('v:pensees<=1 & v:ecrans<=1', 'ecrans_pensees'), ('v:lumiere<=1 & v:endormir<=1', 'matin_soir'),
+    ('v:rituel<=1 & v:tension<=1', 'rituel_tension'), ('v:duree>=2 & v:forme<=1', 'duree_qualite'),
+    ('v:repas<=1 & v:reveils<=1', 'diner_reveils'), ('v:matin_tot<=1 & v:siestes<=1', 'matin_sieste'),
+    ('v:chambre<=1 & v:reveils<=1', 'chambre_reveils'), ('v:horaires>=2 & v:forme=3', 'horaires_ok'),
+    ('v:rituel>=2 & v:endormir=3', 'rituel_ok'), ('v:chambre=3 & v:reveils=3', 'chambre_ok'), ('v:mouvement>=2 & v:endormir=3', 'bouger_ok'),
+]
+# La séance qui suit le premier pas du soir : une phrase accordée au geste proposé (rang 5), sinon « une fois au lit »
+SOIR_M = ['ecrans', 'endormir', 'reveils', 'duree', 'rituel', 'tension', 'pensees', 'horloge', 'lumiere_soir', 'bruit']
 # Outils du site : un par axe (s'endormir : Jacobson si le corps est tendu, sinon la bulle d'« Inspirer, expirer ») ; les 3 axes les plus bas
 OUTILS = [('jacobson', 'endormissement', 'v:tension<=1'), ('sphere', 'endormissement', '!v:tension<=1'),
           ('sons', 'continuite', ''), ('calcsommeil', 'rythme', ''), ('bodyscan', 'jour', '')]
@@ -234,6 +302,8 @@ CSS = """
 .sm-soir-t{display:flex;align-items:center;gap:9px;margin:0 0 10px}
 .sm-soir-t img{flex:none;width:24px;height:24px;filter:drop-shadow(0 0 6px rgba(255,222,150,.75))}
 .sm-soir [data-soir] p{display:flex;gap:14px;align-items:center;margin:0;font:500 20px/1.4 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.sm-soir-m p{margin:12px 0 0;padding-top:11px;border-top:1px solid rgba(226,194,133,.22);font-size:15.5px;line-height:1.5;color:var(--ink)}
+.sm-soir-m a{color:#f3d9a4;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .sm-soir .sm-hi{width:54px;height:54px}.sm-soir .sm-hi img{width:46px;height:46px}
 /* la note : une lanterne peinte ; plus appuyée quand les nuits sont très difficiles */
 .sm-note{display:flex;gap:12px;align-items:center;margin:0 0 20px;padding:13px 16px;border-radius:16px;border:1px solid rgba(var(--acc-rgb),.35);
@@ -356,8 +426,13 @@ def soir_html(c):
     o, E, H = c.o, c.E, c.o['habitudes']
     ps = ''.join(f'<p data-h="{h}"{si(c, f"rang:{h}=5")}><span>{E(H[h]["soir"])}</span></p>' for h in QUESTIONS)
     titre = img(c, 'croissant-de-lune-dore', 24, 48, 24, o['images']['croissant'], o['soir_t'])
+    # 18-12 : puis la séance choisie pour ce soir (celle de cette habitude si elle est dans la liste, sinon la première)
+    lien = lambda cles: '<a data-medis-lien' + (f' data-medis-cles="{E(",".join(cles))}"' if cles else '') + '></a>'
+    cles = lambda h: sorted({y[1].lstrip('@') for x in SIGNES[h].values() for y in sq.suite(*x)})
+    ms = ''.join(f'<p{si(c, f"rang:{h}=5")}>{c.R(o["soir_m"][h]).replace("{m}", lien(cles(h)))}</p>' for h in SOIR_M)
+    ms = f'<div class="sm-soir-m" data-medis-un>{ms}<p data-sinon>{c.R(o["soir_m"]["lit"]).replace("{m}", lien([]))}</p></div>'
     return (f'<div class="sm-soir"><p class="sm-soir-t">{titre}<span>{E(o["soir_t"])}</span></p><div data-soir>{ps}'
-            f'<p data-sinon><span class="sm-hi">{icone(c, "rituel", 46)}</span><span>{E(o["soir_vide"])}</span></p></div></div>')
+            f'<p data-sinon><span class="sm-hi">{icone(c, "rituel", 46)}</span><span>{E(o["soir_vide"])}</span></p></div>{ms}</div>')
 
 
 def note_html(c):
@@ -394,15 +469,6 @@ def outils_html(c):
     return f'<div data-si-bloc><p class="ot-r-t">{c.E(o["outils_t"])}</p><ul class="sm-outils" data-outils>{out}</ul></div>' if out else ''
 
 
-def seances_html(c):
-    """Séances de l'app : chacune avec sa condition, les quatre premières restantes s'affichent."""
-    lis = ''
-    for mid, cond in SEANCES:
-        m = re.search(r'<li>(.*)</li>', c.seances([mid], c.o.get('pourquoi')), re.S)
-        if m: lis += f'<li{si(c, cond)}>{m.group(1)}</li>'
-    return f'<p class="ot-r-t">{c.E(c.o["seances_t"])}</p><ul class="ot-med" data-garde="4">{lis}</ul>' if lis else ''
-
-
 def titre_html(c, t):
     return re.sub(r'\*\*(.+?)\*\*', r'<em>\1</em>', c.E(t))
 
@@ -411,8 +477,9 @@ def resultat(c, k):
     o, E = c.o, c.E
     P = o['profils'][k]
     axes = f'<div class="sm-axes"><p class="ot-r-t">{E(o["axes_t"])}</p><div data-axes hidden></div></div>'
-    extra = (f'<p class="ot-r-p">{c.R(P["texte"])}</p>' + jauge_html(c) + frein_html(c) + axes + carte_html(c) + fp_html(c) + soir_html(c)
-             + routine_html(c) + note_html(c) + '<div data-appris hidden></div>' + outils_html(c) + seances_html(c))
+    extra = (f'<p class="ot-r-p">{c.R(P["texte"])}</p>' + jauge_html(c) + frein_html(c) + sq.liens_html(c, LIENS, o['liens_rep_t']) + axes
+             + carte_html(c) + fp_html(c) + soir_html(c) + sq.bloc_html(c, o['seances_t'], o['seances_p'])
+             + routine_html(c) + note_html(c) + '<div data-appris hidden></div>' + outils_html(c))
     return c.resultat(titre_html(c, P['titre']), '', (), (), None, app_texte=o['app'], extra=extra)
 
 
@@ -425,7 +492,7 @@ def widget(c):
     # tour 3 : « Refaire dans deux semaines », que sommeil.js ajoute aux boutons de fin du résultat (un rendez-vous daté)
     rap = (f'<template data-sm-rap><button type="button" class="ot-btn2 sm-rap">{CLOCHE}{c.E(o["rap_b"])}</button>'
            '<p class="sm-rap-p" aria-live="polite"></p></template>')
-    return '<div class="sm">' + html + rap + '</div>'
+    return '<div class="sm">' + html + sq.liste_html(c, REGLES, BASES) + rap + '</div>'
 
 
 def donnees(c):
@@ -436,7 +503,8 @@ def donnees(c):
     return {'parcours': {'mode': 'score', 'questions': qs, 'partage': o['partage'],
                          'axes': {a: {'nom': o['axes'][a]['nom']} for a in AXES},
                          'paliers': [{'max': hi, 'cle': k, 'nom': o['profils'][k]['nom']} for hi, k in PALIERS],
-                         'icones': descriptions_icones(c)},
+                         'icones': descriptions_icones(c),
+                         'medis': sq.config(c, REGLES, BASES, vise=VISE, mix=MIX, exclus=EXCLUS_SEANCES)},
             'sommeil': {'habitudes': {q: {k: H[q][k] for k in ('court', 'fort')} for q in QUESTIONS},
                         'icones': {q: icone(c, q, 38) for q in QUESTIONS},
                         'lunes': [lune(c, v, 44, alt=o['etats'][v]) for v in range(4)],
