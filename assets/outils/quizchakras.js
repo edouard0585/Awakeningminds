@@ -7,6 +7,10 @@
      sous-scores par chakra et pour l'histoire et le yoga (r.axes), réussite de chaque notion (r.pc) et r.ordre : les 7
      chakras du moins réussi au mieux réussi, puis les notions de la plus ratée à la mieux réussie. Les conseils du résultat
      s'en servent (data-si) : « rang:K=1 » = le chakra le moins connu, « rang:N=8 » = la notion à revoir.
+     Depuis le 18-12 : r.ordre finit par les paires de chakras confondus (étiquettes x01 à x56 des options, rangs 19, 20…, la plus
+     fréquente d'abord, puis celle du chakra le moins connu) ; r.pc compte ces paires (p:x34), donne la réussite du bas, du haut et
+     du milieu du corps (p:bas, p:haut, p:mil), des sept chakras (p:ch), et le nombre de questions de chaque notion (p:n_lieux) ;
+     r.dit = le bilan en une ou deux phrases ; r.suite = ce qu'il manque pour le rang suivant ; r.nt = bonnes réponses par notion.
    - MDO_PC.apres : score qui monte, mala de perles aux couleurs des chakras (une perle par question, allumée si la réponse
      est juste), lotus peint du rang qui éclot, Recommencer / Partager sous le score ; « 1/2 » au bout de chaque barre du
      bilan ; « Ta progression » ; un liseré à la couleur du chakra sur chaque ligne de « Ce que tu as appris » (le corrigé,
@@ -283,15 +287,41 @@
     svg.innerHTML = h;
   }
 
+  // ───── le bilan en phrases (18-12) : « Tu connais bien la racine et le cœur. La gorge t'a donné du mal. » ─────
+  var DIT = D.dit || {}, SR = D.suite_rang || {};
+  function noms(ks, maj) {   // « la racine, le cœur et la couronne », en gras ; maj : en début de phrase
+    var xs = ks.map(function (k, n) { var x = (DIT.noms || [])[CH.indexOf(k)] || ''; return '**' + (maj && !n ? x.charAt(0).toUpperCase() + x.slice(1) : x) + '**'; });
+    return xs.length > 1 ? xs.slice(0, -1).join(', ') + DIT.et + xs[xs.length - 1] : xs[0] || '';
+  }
+  function portrait(axes, ordre) {
+    if (!DIT.noms) return '';
+    var bien = [], moitie = [], mal = [];
+    CH.forEach(function (k) { var a = axes[k]; if (a) (a.score >= a.max ? bien : a.score ? moitie : mal).push(k); });
+    var n = bien.length, reste = CH.filter(function (k) { return axes[k] && bien.indexOf(k) < 0; });
+    if (!n && !reste.length) return '';
+    if (!reste.length) return DIT.tous;
+    if (n > 3) return fmt(DIT.presque, { n: (DIT.nombres || [])[n] || n, x: noms(reste) });
+    if (!n) return DIT.aucun + ' ' + (mal.length ? fmt(DIT.commence0, { x: noms([ordre[0]]) }) : DIT.moitie0);
+    return fmt(DIT.forts, { x: noms(bien) }) + ' ' + (!mal.length ? DIT.moitie
+      : mal.length > 3 ? fmt(DIT.commence, { x: noms([ordre[0]]) }) : fmt(mal.length > 1 ? DIT.mal : DIT.mal1, { X: noms(mal, true) }));
+  }
+  function suivant(cle, score, max, pals) {   // « Encore 2 bonnes réponses et ton bouton s'ouvre. »
+    if (!SR.n || max !== 20) return '';
+    if (score >= max) return SR.r5 || '';
+    var p = pals.filter(function (x) { return x.cle === cle; })[0], n = p ? Math.min(max, p.max + 1) - score : 0;
+    return n > 0 && SR[cle] ? fmt(n > 1 ? SR.n : SR.une, { n: n, x: SR[cle] }) : '';
+  }
+
   window.MDO_PC = {
     questions: function (cfg) { return semaine(cfg); },
     resultat: function (R, cfg, QQ) {
-      var score = 0, A = {}, G = {};
+      var score = 0, A = {}, G = {}, X = {}, ox = [];
       QQ.forEach(function (q, n) {
         var o = q.options[(R[n] || [])[0]], ok = !!(o && o.ok), a = q.ch != null && CH[q.ch] ? CH[q.ch] : 'tradition';
         if (ok) score++;
         a = A[a] || (A[a] = { score: 0, max: 0 }); a.max++; if (ok) a.score++;
         if (q.g) { var g = G[q.g] || (G[q.g] = { score: 0, max: 0 }); g.max++; if (ok) g.score++; }
+        ((o && o.tags) || []).forEach(function (t) { if (!X[t]) { X[t] = 0; ox.push(t); } X[t]++; });   // la réponse d'un autre chakra
       });
       var max = QQ.length, axes = {}, pc = {};
       Object.keys(cfg.axes || {}).forEach(function (k) { var x = A[k]; if (x) axes[k] = { score: x.score, max: x.max, pc: Math.round(x.score / x.max * 100) }; });
@@ -302,9 +332,19 @@
       }).concat(NO.slice().sort(function (a, b) {   // notions : la plus ratée d'abord (rang 8)
         return faux(b) - faux(a) || pc[a] - pc[b] || NO.indexOf(a) - NO.indexOf(b);
       }));
+      NO.forEach(function (g) { pc['n_' + g] = G[g] ? G[g].max : 0; });
+      [['bas', 0, 3], ['haut', 4, 7], ['mil', 1, 6], ['ch', 0, 7]].forEach(function (z) {   // bas, haut et milieu du corps, les sept chakras
+        var s = 0, m = 0; CH.slice(z[1], z[2]).forEach(function (k) { if (axes[k]) { s += axes[k].score; m += axes[k].max; } });
+        pc[z[0]] = m ? Math.round(s / m * 100) : 0;
+      });
+      var fort = function (t) { return Math.min(ordre.indexOf(CH[+t.charAt(1)]), ordre.indexOf(CH[+t.charAt(2)])); };   // le chakra le moins connu des deux
+      ox.sort(function (a, b) { return X[b] - X[a] || fort(a) - fort(b) || (a < b ? -1 : 1); });
+      ox.forEach(function (t) { pc[t] = X[t]; });
+      var dit = portrait(axes, ordre);
+      ordre = ordre.concat(ox);
       var s20 = max ? Math.round(score * 20 / max) : 0, pals = cfg.paliers || [];
       var pal = pals.filter(function (p) { return s20 <= p.max; })[0] || pals[pals.length - 1] || {};
-      return { cle: pal.cle, score: score, max: max, axes: axes, pc: pc, ordre: ordre,
+      return { cle: pal.cle, score: score, max: max, axes: axes, pc: pc, ordre: ordre, dit: dit, suite: suivant(pal.cle, score, max, pals), nt: G,
         resultat: tx('resultat_court', { score: score, max: max, n: NUM }) || (score + '/' + max) };
     },
     apres: function (el, r, R, QQ, info) {
@@ -314,6 +354,20 @@
       var fin = el.querySelector('.ot-pc-fin'), tete = res.querySelector('.qc-tete');
       if (fin && tete) tete.parentNode.insertBefore(fin, tete.nextSibling);
       rappel(el);
+      // le bilan en phrases, le rang suivant, et le compte de la notion à revoir (« 1 juste sur 3 »)
+      var di = res.querySelector('[data-qc-dit]'); if (di && r.dit) { di.innerHTML = riche(r.dit); di.hidden = false; }
+      var su = res.querySelector('[data-qc-suite]'); if (su && r.suite) { su.textContent = r.suite; su.hidden = false; }
+      var rv = res.querySelector('[data-qc-rev]'), nt = (r.nt || {})[(r.ordre || [])[CH.length]];
+      if (rv && nt && nt.score < nt.max && D.sur_n) { rv.textContent = fmt(D.sur_n, { a: nt.score, b: nt.max }); rv.hidden = false; }
+      // deux chakras confondus : la bonne réponse après celle qui a été donnée (« HAM » puis LAM, avec une coche)
+      chaque(res.querySelectorAll('.qc-lr li[data-echo]'), function (li) {
+        var t = (/tag:(x\d\d)/.exec(li.getAttribute('data-si')) || [])[1], ps = li.querySelectorAll('.ot-pc-eco>span'), k = 0;
+        QQ.forEach(function (q, n) {
+          var o = q.options[(R[n] || [])[0]], bon = q.options.filter(function (x) { return x.ok; })[0];
+          if (!o || !o.tags || o.tags.indexOf(t) < 0 || !bon || !ps[k]) return;
+          ps[k++].insertAdjacentHTML('beforeend', ' <b class="qc-bon"><span class="ot-sr">' + E(M.t('bonne_rep', { r: '' })) + '</span>' + E(bon.t) + '</b>');
+        });
+      });
       // le bilan : « 1/2 » au bout de chaque barre (dessinée par le moteur), l'emblème éteint quand rien n'est juste
       chaque(res.querySelectorAll('[data-axes] li[data-axe]'), function (li) {
         var a = (r.axes || {})[li.getAttribute('data-axe')], em = li.querySelector('em'); if (!a) return;

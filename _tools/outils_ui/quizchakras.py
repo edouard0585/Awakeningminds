@@ -4,14 +4,20 @@ parcours.js, mode « quiz »), les mêmes pour tout le monde du lundi au dimanch
 l'explication et un « Le savais-tu ? » (clé « savais » de chaque question).
 Résultat : le score, entouré d'un mala de 20 perles aux couleurs des chakras (une perle allumée par bonne réponse) et du lotus
 peint du rang (de la graine de lotus au lotus aux mille pétales) ; le bilan chakra par chakra (barres du moteur, data-axes) ;
-trois conseils choisis par data-si (la notion à revoir, une pratique pour le chakra le moins connu, une méditation de l'app) ;
-« Ta progression » (scores des semaines passées, gardés dans ce navigateur seulement) ; « Ce que tu as appris » (le corrigé) ;
-la fiche des 7 chakras (un seul <template data-qc-fiche>, posé dans le résultat par le script) et des séances de l'app.
+ce que les réponses disent ensemble ; deux conseils choisis par data-si (la notion à revoir, une pratique pour le chakra le
+moins connu) ; cinq méditations choisies d'après les réponses ; « Ta progression » (scores des semaines passées, gardés dans ce
+navigateur seulement) ; « Ce que tu as appris » (le corrigé) ; la fiche des 7 chakras (un seul <template data-qc-fiche>, posé
+dans le résultat par le script).
 Images peintes dans assets/outils/quizchakras/ (webp 1x et 2x). Script : assets/outils/quizchakras.js.
 Textes : _tools/outils/quizchakras_<langue>.json (clé « outil », questions par identifiant).
 Tour 3 (12-12) : « Me le rappeler chaque lundi » sous le score (les 8 prochains lundis, datés : rappel.js) ; « Mes semaines » à
 l'accueil, seulement pour qui a déjà joué (une perle par semaine, et « Ta progression » en dépliant) ; « Le savais-tu ? » dans le
 résultat : les faits de la semaine en cartes à faire défiler, repliés au départ (modèles <template data-qc-rap> et data-qc-sv).
+Bilan sur mesure (18-12) : une phrase sur les chakras sus et ceux à revoir (écrite par le script, r.dit) ; « Ce que tes réponses
+disent ensemble » : le grand dessin (bas ou haut du corps, chakras ou histoire), puis deux chakras confondus, avec la réponse
+donnée et une image pour ne plus les mélanger (MELANGES : à quel chakra appartient chaque mauvaise réponse) ; « À revoir »
+s'appuie sur ce que la personne sait déjà ; méditations : seances_quiz.py. Tout ce qui ne dépend pas du rang est écrit une seule
+fois dans la page (<template data-bloc="suite">).
 
 Tirage : une question par famille (20 familles : deux par chakra, six pour l'histoire et le yoga), à tour de rôle d'une
 semaine à l'autre (semaine 0 = lundi 7 décembre 2026) : 6 semaines pour faire le tour des questions de chakras, 3 pour
@@ -21,6 +27,8 @@ les difficultés (travail/quiz-chakras/assembler.py). Si le script ne trouve pas
 lui-même."""
 import random
 import re
+
+import seances_quiz as sq
 
 JS = ['commun', 'rappel', 'quizchakras', 'parcours']   # rappel.js : le rappel du lundi (12-12)
 EPOQUE = [2026, 12, 7]
@@ -190,10 +198,70 @@ COULEURS = ['#E0524F', '#F08A3C', '#F2C94C', '#5DBB7A', '#4FA3E0', '#5B5FD6', '#
 OR = '#E2C285'
 # rangs sur 20 (un passage plus court, gardé d'avant le 11-12, est ramené sur 20 par le script)
 RANGS = [('r1', 7), ('r2', 13), ('r3', 17), ('r4', 20)]
-SEANCES = ['chakra01', 'chakra02', 'cons02', 'corpsc01', '3emeoe04']
-# « À écouter » : une méditation de l'app pour le chakra le moins connu, sinon l'alignement des sept chakras
-ECOUTER = {'racine': 'chi03', 'sacre': 'corps05', 'plexus': 'croiss09', 'coeur': 'croiss04', 'gorge': 'visual04', 'oeil': '3emeoe01',
-           'couronne': 'learnFirstSilence', 'sinon': 'chakra02'}
+# À quel chakra appartient vraiment chaque mauvaise réponse (rangs 0 à 6, dans l'ordre de « faux » ; - : à aucun). Répondre
+# « L'air » pour la gorge, c'est l'avoir confondue avec le cœur : l'option porte l'étiquette x34.
+MELANGES = {x.split()[0]: x.split()[1].split(',') for x in """l5 2,3,4;y4 4,-,3;e1 2,3,1;c4 4,6,2;qu0 1,5,4;m1 4,3,1;pe0 1,-,3;n1 2,3,6;se0 1,2,4;pr0 4,-,-
+c1 4,6,3;qu1 2,5,0;mt1 0,2,4;n5 0,2,4;e2 0,2,4;l3 4,5,3;y5 -,0,-;o4 3,4,5;se1 0,3,2;pt1 0,2,3
+or2 1,3,4;y3 0,1,3;nm2 0,4,6;se2 1,4,0;pt2 1,3,4;e3 1,3,0;qu2 3,5,1;m3 1,4,0;l1 3,4,0;c5 5,3,0
+y1 0,1,4;c2 0,5,1;m2 2,0,5;li3 -,4,1;se3 2,1,0;e4 2,0,1;an3 0,-,-;n2 4,1,5;o1 1,4,6;fo3 0,1,4
+e5 2,0,1;se4 3,2,1;fo4 0,2,3;qu4 0,2,5;m4 3,2,0;n3 3,1,6;pr4 0,-,5;o3 2,6,1;pt4 -,2,3;co4 1,2,0
+y2 -,2,4;n4 0,2,3;qu5 0,1,3;or5 4,3,2;c3 2,0,3;m5 1,0,2;re5 -,0,-;el5 0,2,1;l2 6,3,-
+br6 5,3,2;l4 5,4,2;qu6 0,1,2;co6 0,1,3;or6 5,4,0;el6 3,1,0;nm6 1,4,2;si6 0,3,2""".replace('\n', ';').split(';')}
+
+
+def paire(ch, autre):
+    """« x34 » : le cœur (3) et la gorge (4), dans un sens ou dans l'autre ; None si la réponse n'est à aucun chakra."""
+    return None if autre == '-' else 'x%d%d' % tuple(sorted((ch, int(autre))))
+
+
+PAIRES = sorted({paire(ch, a) for qid, _, ch, _ in BANQUE for a in MELANGES.get(qid, ())} - {None})
+# ── « Ce que tes réponses disent ensemble » : le grand dessin (une phrase au plus), du plus parlant au plus courant. p:bas, p:haut
+# et p:mil : réussite des trois chakras du bas, des trois du haut, des cinq du milieu ; p:ch : des sept ; axe:tradition : histoire et yoga
+LIENS = [('score>=20', 'parfait'), ('p:bas>=83 & p:haut<=50', 'bas_fort'), ('p:haut>=83 & p:bas<=50', 'haut_fort'),
+         ('axe:racine=100 & axe:couronne=100 & p:mil<=40', 'bouts'), ('p:ch>=71 & axe:tradition<=33', 'ch_fort'),
+         ('axe:tradition>=67 & p:ch<=43', 'hist_fort'), ('score<=6 & p:ch<=36', 'debut'),
+         ('axe:coeur=100 & axe:gorge<100 & axe:plexus<100', 'coeur')]
+# « À revoir » : la notion la plus ratée, appuyée sur une notion sans faute (deux questions au moins), sinon le conseil général
+APPUIS = {'noms': 'lieux symboles', 'lieux': 'noms symboles', 'couleurs': 'lieux noms', 'elements': 'lieux noms', 'mantras': 'lieux noms',
+          'symboles': 'lieux noms', 'figures': 'lieux noms', 'pratiques': 'lieux', 'qualites': 'lieux noms', 'yoga': 'lieux histoire',
+          'histoire': 'yoga noms'}
+# ── méditations : séances de chaque chakra et de chaque notion, avec les questions qu'elles éclairent (élément, sens, place…) :
+# une question ratée appelle sa séance, et la phrase redonne ce qu'il fallait savoir. Phrases : outil.medis, « raison_thème_séance » ;
+# raisons c0, c1, cf : 0, 1 ou 2 bonnes réponses sur ce chakra ; n0, nf : la notion à revoir, la notion sans faute
+SC = {'racine': [('tradi05', 'se0'), ('chi03', 'e1 qu0 y4'), ('4minut04', 'l5 pr0')],
+      'sacre': [('corps05', 'e2 an1 mt1'), ('lieux02', 'y5 pt1'), ('chi04', 'l3 o4'), ('lieux04', 'qu1')],
+      'plexus': [('croiss09', 'qu2 nm2'), ('corps04', 'l1 or2 c5'), ('shaman02', 'e3 y3 m3'), ('4minut10', 'an2 s2')],
+      'coeur': [('croiss04', 'li3 o1'), ('cons06', 'qu3 c2'), ('tradi03', 'e4 m2'), ('visual03', 'se3'), ('guides01', 'an3 s3')],
+      'gorge': [('visual04', 'se4 m4'), ('croiss02', 'sn4 n3'), ('croiss07', 'qu4'), ('consci06', 'e5')],
+      'oeil': [('tradi02', 're5 el5 l2'), ('visual02', 'c3 bi5 y2'), ('savoir01', 'qu5 sn5'), ('visual04', 'm5'), ('3emeoe01', ''), ('3emeoe04', '')],
+      'couronne': [('learnFirstSilence', 'si6 s1 nm6'), ('corpsc01', 'br6 l4 or6'), ('consci06', 'el6 sm6'), ('visual06', 'qu6 un6 lr6'), ('lieux07', 'co6')]}
+SN = {'noms': [('chakra01', ''), ('cons02', '')], 'lieux': [('chakra01', ''), ('corpsc01', ''), ('corps04', '')],
+      'couleurs': [('cons02', ''), ('lieux07', 'co4 c2 co6')], 'elements': [('corps05', 'e2'), ('shaman02', 'e3'), ('chi03', 'e1')],
+      'mantras': [('cons02', ''), ('visual04', 'm5 si6')], 'symboles': [('chakra02', ''), ('corpsc04', 'y4 y3 fo4')],
+      'figures': [('visual03', 'se3'), ('visual04', 'se4'), ('tradi05', 'se0'), ('visual05', '')], 'pratiques': [('corps01', ''), ('chi02', '')],
+      'qualites': [('cons02', ''), ('croiss09', 'qu2'), ('cons06', '')], 'yoga': [('corpsc01', ''), ('chi02', '')],
+      'histoire': [('chakra02', ''), ('lieux01', '')]}
+
+
+def _rg(si, p, k, xs):
+    v, cle = int(p[1] == 'f'), lambda m: f'{p}_{k}_{m}'
+    return si, [(m, cle(m), '|'.join(f'v:{q}={v}' for q in qs.split())) for m, qs in xs if qs] + [(m, cle(m)) for m, _ in xs]
+
+
+# les chakras ex æquo vont de la racine à la couronne, comme dans r.ordre : le moins connu passe donc devant
+REGLES = sq.regles(
+    [_rg(f'rang:{g}=8 & p:{g}<100', 'n0', g, SN[g]) for g in NOTIONS]
+    + [_rg(f'rang:{k}<=2 & axe:{k}={v}', p, k, SC[k]) for p, v in (('c0', 0), ('c1', 50)) for k in CHAKRAS]
+    + [(f'rang:{t}=19', t, 'chakra01 cons02 chakra02' if int(t[2]) - int(t[1]) == 1 else 'cons02 chakra01 chakra02') for t in PAIRES]
+    + [('p:bas>=83 & p:haut<=50', 'haut', 'corpsc01=haut_corpsc01 consci06=haut_consci06'),
+       ('p:haut>=83 & p:bas<=50', 'bas', 'chi03=bas_chi03 chi04=bas_chi04')]
+    + [_rg(f'rang:{k}=7 & axe:{k}=100', 'cf', k, SC[k]) for k in CHAKRAS]
+    + [_rg(f'p:{g}=100 & p:n_{g}>=2', 'nf', g, SN[g]) for g in NOTIONS])
+# une de ces séances, qui parcourent tous les chakras, ouvre la liste ou la suit
+BASES = sq.bases({r: (r, ' '.join(f'{m}={r}_{m}' for m in xs.split())) for r, xs in (
+    ('r1', 'cons02 chakra01 corpsc01 chakra02'), ('r2', 'cons02 chakra01 chakra02 corpsc01'), ('r3', 'chakra02 cons02 corpsc01 chakra01'),
+    ('r4', 'chakra02 corpsc01 cons02 3emeoe04'))})
+VISE, MIX = {'r1': 18, 'r2': 20, 'r3': 22, 'r4': 22}, [(0, 7), (8, 16), (18, 999)]   # une courte, une moyenne, une longue
 B = '/assets/outils/quizchakras/'
 IMG = {   # clé : (fichier sans « .webp », côté de la version 1x ; la version 2x s'appelle <fichier>-2x.webp)
     'meditant': ('meditant-sept-chakras', 220),
@@ -202,7 +270,7 @@ IMG = {   # clé : (fichier sans « .webp », côté de la version 1x ; la versi
     'plexus': ('embleme-chakra-plexus-solaire-manipura', 96), 'coeur': ('embleme-chakra-coeur-anahata', 96),
     'gorge': ('embleme-chakra-gorge-vishuddha', 96), 'oeil': ('embleme-chakra-troisieme-oeil-ajna', 96),
     'couronne': ('embleme-chakra-couronne-sahasrara', 96),
-    'revoir': ('icone-conseil-revoir', 32), 'pratiquer': ('icone-conseil-pratiquer', 32), 'ecouter': ('icone-conseil-ecouter', 32),
+    'revoir': ('icone-conseil-revoir', 32), 'pratiquer': ('icone-conseil-pratiquer', 32),
 }
 # les sept chakras sur le méditant peint (en % de l'image), de la racine à la couronne
 POINTS = [(49.2, 77.5), (49.2, 72.5), (49.3, 63.5), (49.6, 57.0), (49.7, 46.5), (49.9, 36.0), (49.8, 30.5)]
@@ -277,7 +345,13 @@ CSS = """
 .qc-bc{display:grid;gap:6px 36px;margin:26px 0 4px}
 .qc-bc .ot-r-t{display:flex;align-items:center;gap:9px;margin:0 0 8px}
 .qc-bc .ot-r-t svg{flex:none;width:16px;height:16px}
+.qc-dit{margin:0 0 14px;font-size:16.5px;line-height:1.55;color:var(--ink)}.qc-dit strong{color:#fff7e8;font-weight:600}
 .qc-bilan-p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.qc-suite{margin:0 0 8px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.qc-lr{margin:0 0 20px}.qc-lr .ot-r-l{margin:0;gap:14px}.qc-lr .ot-r-l:empty{display:none}.qc-lr .ot-r-l:not(:empty)+.ot-r-l{margin-top:14px}
+.qc-lr strong{color:#fff7e8;font-weight:600}
+.qc-r .ot-pc-md>.ot-r-t{display:flex;align-items:center;gap:9px}.qc-r .ot-pc-md>.ot-r-t::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l2.1 7.1 7.1 2.1-7.1 2.1L12 20.2l-2.1-7.1L2.8 11l7.1-2.1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l2.1 7.1 7.1 2.1-7.1 2.1L12 20.2l-2.1-7.1L2.8 11l7.1-2.1z'/%3E%3C/svg%3E") center/contain no-repeat}
+.qc-bon{color:#8fe0a8;font-weight:600;white-space:normal}.qc-bon::before{content:"✓";margin:0 4px 0 6px}
 .qc-ax .ot-cl{margin:0 0 10px;gap:9px}
 .qc-ax .ot-cl li{grid-template-columns:minmax(0,1.55fr) minmax(0,1.2fr) 34px;gap:10px}
 .qc-ax .ot-cl li>span{display:flex;align-items:center;gap:9px;min-width:0;line-height:1.25}
@@ -291,6 +365,7 @@ CSS = """
 .qc-cons>.qc-co:nth-child(2){border-top:0;padding-top:2px}
 .qc-co>img{width:32px;height:32px;margin-top:1px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5)) drop-shadow(0 0 8px rgba(243,217,164,.2))}
 .qc-co-k{margin:0 0 3px;font:600 10.5px/1.3 'Avenir Next',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.qc-co-k span{letter-spacing:.04em;color:var(--muted);text-transform:none;font-size:12px}.qc-co-k span::before{content:"·";margin:0 6px}
 .qc-co-t p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .qc-co-t strong{color:#fff7e8;font-weight:600}
 .qc-co-t a{color:var(--gold)}
@@ -430,34 +505,60 @@ def si(c, cond):
     return f' data-si="{c.E(cond)}"'
 
 
-def med_li(c, mid, pq, attr):
-    """Une méditation de l'app, dessinée comme les séances du résultat (c.seances), avec sa condition."""
-    x = c.seance(mid)
-    if not x: raise ValueError(f'quizchakras : séance {mid} introuvable en {c.lang}')
-    return (f'<li{attr}><a href="{x["h"]}">{x["icone"] or "<span></span>"}<span><b>{c.E(x["titre"])}</b>'
-            f'<em>{x["min"]} {c.E(c.cm["min"])} · {c.E(x["niveau"])} · {c.E(x["cat"])}</em><span>{c.E(pq)}</span></span></a></li>')
+def ensemble_html(c):
+    """« Ce que tes réponses disent ensemble » : le grand dessin (une phrase), puis deux chakras confondus au plus, les plus souvent
+    d'abord (r.ordre, rangs 19 et 20), avec la réponse donnée (data-echo). Sans rien à dire, la partie disparaît (data-si-bloc)."""
+    o, T, K, N = c.o, c.o['liens_rep'], c.o['confus'], c.o['dit']['noms']
+    grand = ''.join(f'<li{si(c, cond)}>{riche(c, T[k])}</li>' for cond, k in LIENS)
+    deux = ''
+    for t in PAIRES:
+        a, b = int(t[1]), int(t[2])
+        x = riche(c, K['t'].replace('{a}', N[a]).replace('{b}', N[b])).replace('{n}', f'<span{si(c, f"p:{t}>1")}>{c.E(K["n"])}</span>')
+        deux += f'<li{si(c, f"rang:{t}<=20 & tag:{t}")} data-echo="2">{x} {riche(c, K["aides"][t[1:]])}</li>'
+    return (f'<section class="ot-pc-lr qc-lr" data-si-bloc aria-labelledby="qc-lr-t"><p class="ot-r-t" id="qc-lr-t">{ETOILE}<span>{c.E(o["liens_rep_t"])}</span></p>'
+            f'<ul class="ot-r-l" data-garde="1">{grand}</ul><ul class="ot-r-l" data-garde="2">{deux}</ul></section>')
 
 
-def bilan_html(c, cle):
-    """Le bilan chakra par chakra (barres des axes, dessinées par le moteur) et les trois conseils. Le script rend r.ordre :
-    les 7 chakras du moins réussi au mieux réussi, puis les notions de la plus ratée à la mieux réussie (rang 8 = la notion
-    à revoir) ; r.pc donne la réussite de chaque notion. Un seul conseil par ligne (data-garde), un repli sinon."""
+def bilan_html(c):
+    """Le bilan chakra par chakra (une phrase, puis les barres des axes, dessinées par le moteur), ce que les réponses disent
+    ensemble et les deux conseils. Le script rend r.ordre : les 7 chakras du moins réussi au mieux réussi, puis les notions de la
+    plus ratée à la mieux réussie (rang 8 = la notion à revoir), puis les chakras confondus ; r.pc donne la réussite de chaque
+    notion. Un seul conseil par ligne (data-garde), un repli sinon."""
     o, E = c.o, c.E
-    K, A, P, X = o['co_k'], o['a_revoir'], o['pratique'], o['ecouter']
-    rev = ''.join(f'<p{si(c, f"rang:{g}=8 & p:{g}<100")}>{riche(c, A[g])}</p>' for g in NOTIONS) + f'<p data-sinon>{riche(c, A["sinon"])}</p>'
-    pra = ''.join(f'<p{si(c, f"rang:{k}=1 & axe:{k}<100")}>{riche(c, P[k])}</p>' for k in CHAKRAS) + f'<p data-sinon>{riche(c, P["sinon"])}</p>'
-    eco = ''.join(med_li(c, ECOUTER[k], X[k], si(c, f'rang:{k}=1 & axe:{k}<100')) for k in CHAKRAS) + med_li(c, ECOUTER['sinon'], X['sinon'], ' data-sinon')
+    K, A, P = o['co_k'], o['a_revoir'], o['pratique']
+    rev = ''
+    for g in NOTIONS:
+        rate = f'rang:{g}=8 & p:{g}<100'
+        rev += ''.join(f'<p{si(c, f"{rate} & p:{y}=100 & p:n_{y}>=2")}>{riche(c, A[g + "_" + y])}</p>' for y in APPUIS[g].split())
+        rev += f'<p{si(c, rate)}>{riche(c, A[g])}</p>'
+    rev += f'<p data-sinon>{riche(c, A["sinon"])}</p>'
 
-    def ligne(k, corps):
-        return f'<div class="qc-co">{img(c, k, 32)}<div><p class="qc-co-k">{E(K[k])}</p>{corps}</div></div>'
-    return (f'<div class="qc-bc"><section class="qc-bilan" aria-labelledby="qc-bi-{cle}">'
-            f'<p class="ot-r-t" id="qc-bi-{cle}">{ETOILE}<span>{E(o["bilan_t"])}</span></p><p class="qc-bilan-p">{E(o["bilan_p"])}</p>'
-            f'<div class="qc-ax" data-axes hidden></div></section>'
-            f'<section class="qc-cons" aria-labelledby="qc-co-{cle}"><p class="ot-r-t" id="qc-co-{cle}">{ETOILE}<span>{E(o["conseils_t"])}</span></p>'
-            + ligne('revoir', f'<div class="qc-co-t" data-garde="1">{rev}</div>')
+    def puis(k):   # « Ensuite, écoute {m}. » : la méditation proposée plus bas pour ce chakra
+        cles = ','.join(f'{p}_{k}_{m}' for p in ('c0', 'c1') for m, _ in SC[k]) if k else ''
+        a = '<a data-medis-lien' + (f' data-medis-cles="{cles}"' if cles else '') + '></a>'
+        return f' <span data-medis-un>{c.R(o["ensuite"]).replace("{m}", a)}</span>'
+    pra = ''.join(f'<p{si(c, f"rang:{k}=1 & axe:{k}<100")}>{riche(c, P[k])}{puis(k)}</p>' for k in CHAKRAS) + f'<p data-sinon>{riche(c, P["sinon"])}{puis("")}</p>'
+
+    def ligne(k, corps, plus=''):
+        return f'<div class="qc-co">{img(c, k, 32)}<div><p class="qc-co-k">{E(K[k])}{plus}</p>{corps}</div></div>'
+    return (f'<div class="qc-bc"><section class="qc-bilan" aria-labelledby="qc-bi-t">'
+            f'<p class="ot-r-t" id="qc-bi-t">{ETOILE}<span>{E(o["bilan_t"])}</span></p><p class="qc-dit" data-qc-dit hidden></p>'
+            f'<div class="qc-ax" data-axes hidden></div><p class="qc-bilan-p">{E(o["bilan_p"])}</p></section>'
+            f'<div class="qc-droite">{ensemble_html(c)}'
+            f'<section class="qc-cons" aria-labelledby="qc-co-t"><p class="ot-r-t" id="qc-co-t">{ETOILE}<span>{E(o["conseils_t"])}</span></p>'
+            + ligne('revoir', f'<div class="qc-co-t" data-garde="1">{rev}</div>', '<span data-qc-rev hidden></span>')
             + ligne('pratiquer', f'<div class="qc-co-t" data-garde="1">{pra}</div>')
-            + ligne('ecouter', f'<ul class="ot-med" data-garde="1">{eco}</ul>')
-            + '</section></div>')
+            + '</section></div></div>')
+
+
+def suite_resultat(c):
+    """Tout ce qui ne dépend pas du rang, écrit une seule fois dans la page."""
+    o, E = c.o, c.E
+    return (f'{bilan_html(c)}{sq.bloc_html(c, o["seances_t"], o["seances_p"])}'
+            f'<section class="qc-prog" data-qc-prog hidden></section>'
+            f'<section class="ot-pc-ap qc-ap" aria-labelledby="qc-ap-t"><p class="ot-r-t" id="qc-ap-t">{ETOILE}<span>{E(libelle(c, "appris_t"))}</span></p>'
+            f'<p class="ot-pc-ap-p">{E(libelle(c, "appris_p"))}</p><ol class="ot-recap qc-recap" data-recap></ol></section>'
+            f'<div data-qc-fiche></div>{c.bloc_app(o["app"])}')
 
 
 def resultat(c, cle):
@@ -468,13 +569,8 @@ def resultat(c, cle):
             f'{img(c, cle, 150, "qc-lotus")}</div>'
             f'<div><p class="ot-k" data-qc-sem>{E(o["eyebrow"])}</p>'
             f'<p class="qc-nb" aria-hidden="true"><b data-qc-nb>{{score}}</b><small>/{{max}}</small></p><p class="ot-sr">{E(o["score_sr"])}</p>'
-            f'<p class="ot-r-h"><em>{E(x["nom"])}</em></p><p class="ot-r-p">{c.R(x["texte"])}</p><p class="qc-lundi" data-qc-lundi>{E(o["lundi_court"])}</p></div></div>'
-            f'{bilan_html(c, cle)}'
-            f'<section class="qc-prog" data-qc-prog hidden></section>'
-            f'<section class="ot-pc-ap qc-ap" aria-labelledby="qc-ap-{cle}"><p class="ot-r-t" id="qc-ap-{cle}">{ETOILE}<span>{E(libelle(c, "appris_t"))}</span></p>'
-            f'<p class="ot-pc-ap-p">{E(libelle(c, "appris_p"))}</p><ol class="ot-recap qc-recap" data-recap></ol></section>'
-            f'<div data-qc-fiche></div>'
-            f'<p class="ot-r-t">{E(o["seances_t"])}</p>{c.seances(SEANCES, o.get("pourquoi"))}{c.bloc_app(o["app"])}</div>')
+            f'<p class="ot-r-h"><em>{E(x["nom"])}</em></p><p class="ot-r-p">{c.R(x["texte"])}</p><p class="qc-suite" data-qc-suite hidden></p>'
+            f'<p class="qc-lundi" data-qc-lundi>{E(o["lundi_court"])}</p></div></div><div data-bloc-ici="suite"></div></div>')
 
 
 def libelle(c, k):
@@ -531,7 +627,7 @@ def widget(c):
     pc = c.parcours(o['intro_t'], o['intro_p'], o['go'], {k: resultat(c, k) for k, _ in RANGS}, o.get('meta', ()))
     marque = 'data-ecran="intro">'
     pc = pc.replace(marque, marque + art, 1) if marque in pc else art + pc
-    return f'<div class="qc">{pc}{fiche_html(c)}{suite_html(c)}</div>'
+    return f'<div class="qc">{pc}{fiche_html(c)}{suite_html(c)}{sq.bloc_commun("suite", suite_resultat(c))}{sq.liste_html(c, REGLES, BASES)}</div>'
 
 
 def questions(c):
@@ -540,11 +636,16 @@ def questions(c):
     for qid, fam, ch, g in BANQUE:
         x = c.o['questions'][qid]
         opts = [{'t': x['ok'], 'ok': True}] + [{'t': f} for f in x['faux']]
+        mel = [paire(ch, a) for a in MELANGES.get(qid, ())]
+        if mel and len(mel) != len(x['faux']): raise ValueError(f'mélanges : {qid} en attend {len(x["faux"])}')
+        for op, t in zip(opts[1:], mel):
+            if t: op['tags'] = [t]
         if len(ICONES_REPONSES[qid]) != len(opts): raise ValueError(f'icônes de réponse : {qid} en attend {len(opts)}')
         for op, ic in zip(opts, ICONES_REPONSES[qid]): op['ic'] = ic
         random.Random('qc-' + qid).shuffle(opts)
+        mot = c.o['courts'][{'s': 'sens', 'a': 'animal'}[qid[0]] if g == 'figures' else g] if mel else ''   # « Gorge · élément », au-dessus de la réponse citée dans le bilan
         out.append({'id': qid, 'slot': fam, 'ch': ch, 'g': g, 'axe': CHAKRAS[ch] if ch is not None else 'tradition',
-                    'q': x['q'], 'ic': ICONES[qid], 'options': opts, 'expl': x['expl'], **({'savais': x['savais']} if x.get('savais') else {})})
+                    **({'qc': f'{c.o["fiche"]["chakras"][ch]["nom"]} · {mot}'} if mel else {}), 'q': x['q'], 'ic': ICONES[qid], 'options': opts, 'expl': x['expl'], **({'savais': x['savais']} if x.get('savais') else {})})
     return out
 
 
@@ -567,11 +668,14 @@ def donnees(c):
     axes = {k: {'nom': o['fiche']['chakras'][i]['nom']} for i, k in enumerate(CHAKRAS)}
     axes['tradition'] = {'nom': o['axe_tradition']}
     qs = questions(c)
+    medis = sq.config(c, REGLES, BASES, vise=VISE, mix=MIX)
+    medis['s'].update(o['confus']['seances'])   # deux chakras confondus : ce que la séance apporte pour les distinguer
     return {'parcours': {'mode': 'quiz', 'questions': qs, 'tirage': {'n': 20, 'graine': 'semaine'}, 'axes': axes,
                          'icones': descriptions_icones(c, qs),
-                         'paliers': [{'max': m, 'cle': k, 'nom': o['rangs'][k]['nom']} for k, m in RANGS], 'partage': o['partage']},
+                         'paliers': [{'max': m, 'cle': k, 'nom': o['rangs'][k]['nom']} for k, m in RANGS], 'partage': o['partage'], 'medis': medis},
             'quizchakras': {'familles': FAMILLES, 'epoque': EPOQUE, 'couleurs': COULEURS, 'chakras': CHAKRAS, 'notions': NOTIONS,
-                            'total': len(BANQUE), 'sur': o.get('sur', '/'), 'prog': o.get('prog', {})},
+                            'total': len(BANQUE), 'sur': o.get('sur', '/'), 'prog': o.get('prog', {}),
+                            'dit': o['dit'], 'suite_rang': o['suite_rang'], 'sur_n': o['sur_n']},
             't': {k: o[k] for k in ('valider', 'voir_resultat', 'revoir', 'semaine', 'lundi', 'ta_rep', 'bonne_rep', 'resultat_court',
                                     'savais_t', 'appris_t', 'appris_p', 'appris_plus', 'appris_moins',
                                     'rap_titre', 'rap_desc', 'rap_fichier', 'rap_ok', 'mes_b', 'sv_b', 'sv_moins') if o.get(k)}}
