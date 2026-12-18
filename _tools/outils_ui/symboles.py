@@ -13,6 +13,8 @@ Tour 3 (12-12) : « Symbole du jour », une petite carte sous « Commencer » : 
 téléphone), avec son intention ; « Lire son sens » ouvre son sens et, sur le site, le lien vers sa fiche de la
 bibliothèque (symboles.js ; données : MDO.D.symboles.trads, sens, intentions)."""
 
+import seances_quiz as sq
+
 # ───────────────────────────── l'outil ─────────────────────────────
 JS = ['commun', 'symboles', 'parcours']
 ORDRE = ['lotus', 'roue', 'noeud', 'enso', 'unalome', 'om', 'mandala', 'arbre', 'fleur', 'hamsa', 'lune', 'triskele']
@@ -23,16 +25,142 @@ IMAGES = {   # nom de fichier (sans « .webp ») : <nom>.webp en 220 px, <nom>-9
     'mandala': 'mandala-tibetain-colore', 'arbre': 'arbre-de-vie-bodhi', 'fleur': 'fleur-de-vie-nacre-turquoise',
     'hamsa': 'hamsa-doree-oeil-turquoise', 'lune': 'croissant-de-lune-argent', 'triskele': 'triskele-grave-dans-la-pierre',
 }
-# Séances de l'app proposées avec chaque symbole (identifiants du catalogue, visibles dans les trois langues)
-SEANCES = {
-    'lotus': ['lieux02', 'buddhi07'], 'roue': ['lieux01', 'buddhi01'], 'noeud': ['cons06', 'tradi03'],
-    'enso': ['tradi06', 'learnFirstSilence'], 'unalome': ['tradi01', 'appren05'], 'om': ['visual04', 'tradi02'],
-    'mandala': ['3emeoe05', 'corpsc04'], 'arbre': ['chi03', 'croiss07'], 'fleur': ['corpsc04', 'corpsc02'],
-    'hamsa': ['shaman03', '4minut01'], 'lune': ['corpsc03', 'lieux07'], 'triskele': ['lieux04', 'lieux05'],
+# ───── séances de l'app (12-12 et 18-12 ; format : seances_quiz.py) ─────
+# Les séances de chaque symbole : l'une d'elles ouvre la liste (ou la suit, pour qui débute). Une courte pour qui manque de temps.
+BASES = {
+    'lotus': ('lotus', 'lieux02=s_lotus_pagode buddhi07=s_lotus_jardin tradi03=s_lotus_tonglen'),
+    'roue': ('roue', 'lieux01=s_roue_bodhi croiss08=s_roue_choix buddhi06=s_roue_voeux buddhi01=s_roue_sudhana'),
+    'noeud': ('noeud', 'guides01=s_noeud_merci cons06=s_noeud_paix tradi04=s_noeud_naikan'),
+    'enso': ('enso', 'tradi06=s_enso_zen learnFirstSilence=s_enso_silence corpsc02=s_enso_creer'),
+    'unalome': ('unalome', 'appren05=s_unalome_trains consci03=s_unalome_spirale tradi01=s_unalome_vipassana miniav01=s_unalome_souvenirs'),
+    'om': ('om', 'visual04=s_om_bol cons02=s_om_phrase tradi02=s_om_point'),
+    'mandala': ('mandala', 'corpsc04=s_mandala_point tradi02=s_mandala_centre chakra02=s_mandala_chakras'),
+    'arbre': ('arbre', 'lieux01=s_arbre_bodhi chi03=s_arbre_debout tradi05=s_arbre_marche 4minut04=s_arbre_sol'),
+    'fleur': ('fleur', 'corpsc04=s_fleur_formes lieux06=s_fleur_glace tradi07=s_fleur_sourire'),
+    'hamsa': ('hamsa', 'shaman03=s_hamsa_cercle 4minut01=s_hamsa_refuge guides03=s_hamsa_guide'),
+    'lune': ('lune', 'lieux07=s_lune_aurores corpsc03=s_lune_sommeil+ tradi10=s_lune_journee visual06=s_lune_etoiles'),
+    'triskele': ('triskele', 'lieux05=s_triskele_aube lieux04=s_triskele_falaise consci03=s_triskele_spirale tradi05=s_triskele_marche 4minut10=s_triskele_geste'),
 }
-# Une troisième séance selon la façon de méditer (question « pratique », dans l'ordre de ses options) ; sautée si le
-# symbole la propose déjà. Textes : outil.seances_pratique[id].
-SEANCE_PRATIQUE = ['appren04', 'appren02', 'visual04', 'chi04', 'corpsc02', 'learnFirstSilence']
+# Ce que dit chaque réponse, de la plus parlante à la moins parlante (outil.medis)
+REGLES = [
+    ('o:besoin=0', 'calme', 'visual04 learnFirstSilence lieux06 tradi02 consci06'),
+    ('o:besoin=1', 'elan', 'corps04 4minut10 croiss09 chi04'),
+    ('o:besoin=2', 'abri', 'shaman03 4minut01 guides03'),
+    ('o:besoin=3', 'clarte', 'croiss08 savoir01 guides02'),
+    ('o:besoin=4', 'lien', 'cons06 guides01 croiss04 tradi04'),
+    ('o:besoin=5', 'racines', '4minut04 chi03 corps01'),
+    ('o:besoin=6 & !o:moment=2', 'renouveau', 'corps05 croiss02 4minut02'),
+    ('o:besoin=6 & o:moment=2', 'renouveau_encore', 'corps05 croiss02 4minut02'),   # l'épreuve dure encore : pas « tu sors d'une période difficile »
+    ('o:besoin=7', 'repos', 'corpsc03+ 4minut05 corps05 reves02+'),
+    ('o:lieu=0', 'lac_pagode', 'lieux02=lac_pagode'), ('o:lieu=1', 'millenaire', 'lieux01=bodhi chi03 tradi05'), ('o:lieu=2', 'falaise_ecosse', 'lieux04=falaise_ecosse'),
+    ('o:lieu=3', 'tibet_point', 'tradi02=tibet_point tradi03=tibet_don'), ('o:lieu=4', 'zen', 'tradi06=zen'), ('o:lieu=5', 'aurores_cristaux', 'lieux07=aurores_cristaux'),
+    ('o:lieu=7', 'temple_aube', 'lieux03=temple_aube guides05=temple_marches'),
+    ('o:pratique=5', 'debut', 'learnFirstSilence appren08 appren02 4minut01'),
+    ('o:obstacle=0', 'pensees', 'appren05=trains appren08 buddhi03 consci06'),
+    ('o:obstacle=1', 'emotions', 'croiss01 tradi01 ombre01 appren03'),
+    ('o:obstacle=2', 'corps', 'tradi05=marche_corps 4minut05 chi01 chi04 corps03'),
+    ('o:obstacle=3', 'sommeil', 'appren04 tradi02=redresse chi03 tradi05 visual03'),
+    ('o:obstacle=4', 'vite_corps', '4minut05=vite_corps 4minut03=vite_merci 4minut01=vite_refuge'),
+    ('o:moment=0', 'commencement', 'croiss07 croiss09 lieux05 buddhi07'),
+    ('o:moment=1', 'fin', 'miniav01 tradi03 ombre01 savoir02'),
+    ('o:moment=2', 'epreuve', 'ombre01 4minut02 croiss02 tradi03 buddhi08'),
+    ('o:moment=3', 'choix', 'croiss08 guides02 buddhi06'),
+    ('o:moment=4', 'paisible', 'croiss03 4minut03 guides01'),
+    ('o:moment=5', 'changement', 'guides04=nom_objet tradi01 consci07 buddhi07'),
+    ('o:phrase=0', 'ph_abri', '4minut01 guides03 shaman03'),
+    ('o:phrase=1', 'ph_passe', 'lieux04=vagues tradi01 croiss01'),
+    ('o:phrase=2', 'ph_pas', 'consci03=marches 4minut10 tradi05 chi04'),
+    ('o:phrase=3', 'ph_relie', 'croiss04 cons06 tradi04 guides01'),
+    ('o:phrase=4', 'ph_fleurir', 'croiss05 tradi03 ombre04'),
+    ('o:phrase=5', 'ph_centre', 'chi02 appren08 tradi02 chakra02'),
+    ('o:phrase=6', 'ph_detours', 'consci04 miniav01 tradi01 buddhi01'),
+    ('o:phrase=7', 'ph_parfait', 'corpsc02 ombre04 learnFirstSilence buddhi06'),
+    ('o:quete=0', 'bouclier', 'shaman03 4minut01 buddhi08'),
+    ('o:quete=1', 'boussole', 'savoir01 croiss08 guides02'),
+    ('o:quete=2', 'ancre', 'tradi02 4minut04 chi03'),
+    ('o:quete=3', 'etincelle', 'corps04 croiss09=etincelle_faits 4minut10'),
+    ('o:quete=4', 'porte', 'miniav02=porte_planete lieux05=porte_aube croiss07'),
+    ('o:quete=5', 'miroir', 'consci04 tradi01 tradi04 ombre06'),
+    ('o:quete=6', 'fil', 'guides01 cons06 tradi04'),
+    ('o:quete=7', 'harmonie', 'tradi07 croiss04 chakra02'),
+    ('o:apaise=0', 'geste', 'visual03 appren06 chi01'),
+    ('o:apaise=1', 'foret', 'tradi05'),
+    ('o:apaise=2', 'nuit', 'lieux07 visual06'),
+    ('o:apaise=3', 'proches', 'guides01 4minut02 cons06'),
+    ('o:apaise=4', 'beaute', 'visual02 lieux02'),
+    ('o:apaise=5', 'creer', 'corpsc02 visual05'),
+    ('o:apaise=6', 'lire', 'buddhi06 consci01 buddhi01'),
+    ('o:apaise=7', 'eau', 'corps05 lieux04 guides05 lieux02'),
+    ('o:pratique=0', 'image', 'appren04 corpsc04 visual07'),
+    ('o:pratique=1', 'souffle', 'corps01 appren02 chi02'),
+    ('o:pratique=2', 'son', 'visual04 cons02 tradi08'),
+    ('o:pratique=3', 'bouger', 'tradi05 chi04 chi01'),
+    ('o:pratique=4', 'dessin', 'tradi04=feuille corpsc02'),
+    ('o:element=0', 'terre', 'chi03 4minut04'),
+    ('o:element=1', 'eau_e', 'corps05 lieux04 guides05'),
+    ('o:element=2', 'feu', 'shaman02 corps04'),
+    ('o:element=3', 'air', 'corps01 appren02'),
+    ('o:element=4', 'ciel', 'visual06 lieux07 miniav02'),
+]
+# Le sommeil te gagne : rien qui endort, sauf si tu demandes justement du repos. Un corps qui s'agite : pas de longue immobilité.
+# Le temps te manque : pas de séance pour s'endormir, longue par nature.
+EXCLUS_SEANCES = [('o:obstacle=4', 'corpsc03 reves02'), ('o:obstacle=3 & !o:besoin=7', 'corpsc03 reves02 consci03 guides05 visual06'), ('o:obstacle=2', 'chakra02 visual06 guides02 consci01 buddhi01')]
+VISE = {k: 15 for k in ORDRE}                        # sans question de temps : une quinzaine de minutes
+MIX = [(0, 7), (18, 999)]                            # et toujours une séance courte et une longue
+DEBUT = ('pratique', [1, 1, 1, 1, 1, 0])             # « je débute » : séances courtes et simples d'abord, jamais d'avancée
+PRESSE = ('obstacle', [(0,), (0,), (0,), (0,), (5, 0, 7)])   # « le manque de temps » : trois séances au moins de sept minutes au plus
+
+# « Ce que tes réponses disent ensemble » (outil.liens_rep) : deux réponses reliées, deux phrases au plus, jamais la même question
+LIENS = [
+    ('o:moment=3 & o:besoin=3', 'choix_clarte'), ('o:moment=3 & o:phrase=7', 'choix_parfait'), ('o:moment=3 & o:phrase=2', 'choix_pas'),
+    ('o:moment=3 & o:quete=1', 'choix_boussole'),
+    ('o:moment=2 & o:besoin=7', 'epreuve_repos'), ('o:moment=2 & o:besoin=2 | o:moment=2 & o:phrase=0', 'epreuve_abri'),
+    ('o:moment=2 & o:phrase=4', 'epreuve_fleurir'), ('o:moment=2 & o:besoin=4 | o:moment=2 & o:quete=6 | o:moment=2 & o:apaise=3', 'epreuve_aide'),
+    ('o:moment=2 & o:phrase=2 | o:moment=2 & o:besoin=1', 'epreuve_pas'), ('o:moment=2 & o:besoin=6', 'epreuve_neuf'),
+    ('o:moment=1 & o:besoin=4 | o:moment=1 & o:apaise=3', 'fin_lien'), ('o:moment=1 & o:phrase=1', 'fin_revient'),
+    ('o:moment=1 & o:besoin=6 | o:moment=1 & o:quete=4', 'fin_neuf'), ('o:moment=1 & o:obstacle=1', 'fin_emotions'),
+    ('o:moment=0 & o:besoin=1 | o:moment=0 & o:quete=3', 'debut_elan'), ('o:moment=0 & o:phrase=7', 'debut_parfait'),
+    ('o:moment=0 & o:besoin=3 | o:moment=0 & o:quete=1', 'debut_direction'), ('o:moment=0 & o:besoin=5 | o:moment=0 & o:quete=2', 'debut_appui'),
+    ('o:moment=5 & o:besoin=5 | o:moment=5 & o:quete=2', 'change_appui'), ('o:moment=5 & o:phrase=6', 'change_detours'),
+    ('o:moment=5 & o:quete=5 | o:moment=5 & o:besoin=3', 'change_comprendre'), ('o:moment=5 & o:besoin=7', 'change_repos'),
+    ('o:moment=5 & o:phrase=5', 'change_centre'),
+    ('o:moment=4 & o:besoin=0', 'paix_silence'), ('o:moment=4 & o:besoin=4 | o:moment=4 & o:quete=6 | o:moment=4 & o:phrase=3', 'paix_partage'),
+    ('o:moment=4 & o:besoin=1 | o:moment=4 & o:quete=3,4', 'paix_envie'), ('o:moment=4 & o:quete=7 | o:moment=4 & o:phrase=5', 'paix_garder'),
+    ('o:moment=3 & o:obstacle=0', 'choix_pensees'),
+    # le même besoin, dit deux fois
+    ('o:besoin=2 & o:quete=0 | o:besoin=2 & o:phrase=0 | o:quete=0 & o:phrase=0', 'deux_abris'), ('o:besoin=5 & o:quete=2', 'racines_ancre'),
+    ('o:besoin=3 & o:quete=1', 'clarte_boussole'), ('o:besoin=1 & o:quete=3', 'elan_etincelle'), ('o:besoin=6 & o:quete=4', 'neuf_porte'),
+    ('o:besoin=4 & o:quete=6 | o:besoin=4 & o:phrase=3 | o:quete=6 & o:phrase=3 | o:besoin=4 & o:apaise=3 | o:quete=6 & o:apaise=3 | o:phrase=3 & o:apaise=3', 'les_autres'),
+    # ce dont tu as besoin, avec ce qui te disperse
+    ('o:besoin=0 & o:obstacle=0', 'silence_pensees'), ('o:besoin=0 & o:obstacle=1', 'silence_emotions'), ('o:besoin=0 & o:obstacle=2', 'silence_corps'),
+    ('o:besoin=0 & o:obstacle=3', 'silence_sommeil'), ('o:besoin=0 & o:obstacle=4', 'silence_temps'),
+    ('o:besoin=1 & o:obstacle=0', 'elan_pensees'), ('o:besoin=1 & o:obstacle=2', 'elan_corps'), ('o:besoin=1 & o:obstacle=3', 'elan_sommeil'),
+    ('o:besoin=1 & o:obstacle=4', 'elan_temps'),
+    ('o:besoin=2 & o:obstacle=0', 'abri_pensees'), ('o:besoin=2 & o:obstacle=1', 'abri_emotions'), ('o:besoin=2 & o:obstacle=4', 'abri_temps'),
+    ('o:besoin=3 & o:obstacle=0', 'clarte_pensees'), ('o:besoin=3 & o:obstacle=1', 'clarte_emotions'), ('o:besoin=3 & o:obstacle=4', 'clarte_temps'),
+    ('o:besoin=4 & o:obstacle=0', 'lien_pensees'), ('o:besoin=4 & o:obstacle=1', 'lien_emotions'), ('o:besoin=4 & o:obstacle=4', 'lien_temps'),
+    ('o:besoin=5 & o:obstacle=0', 'racines_pensees'), ('o:besoin=5 & o:obstacle=1', 'racines_emotions'), ('o:besoin=5 & o:obstacle=2', 'racines_corps'),
+    ('o:besoin=5 & o:obstacle=4', 'racines_temps'),
+    ('o:besoin=6 & o:obstacle=0 & !o:moment=2', 'neuf_pensees'), ('o:besoin=6 & o:obstacle=1 & !o:moment=2', 'neuf_emotions'),
+    ('o:besoin=6 & o:obstacle=2 & !o:moment=2', 'neuf_corps'),
+    ('o:besoin=6 & o:obstacle=4 & !o:moment=2', 'neuf_temps'),
+    ('o:besoin=7 & o:obstacle=0', 'repos_pensees'), ('o:besoin=7 & o:obstacle=1', 'repos_emotions'), ('o:besoin=7 & o:obstacle=2', 'repos_corps'),
+    ('o:besoin=7 & o:obstacle=3', 'repos_sommeil'), ('o:besoin=7 & o:obstacle=4', 'repos_temps'),
+    # qui débute
+    ('o:pratique=5 & o:obstacle=0', 'debut_pensees'), ('o:pratique=5 & o:obstacle=1', 'debut_emotions'), ('o:pratique=5 & o:obstacle=2', 'debut_corps'),
+    ('o:pratique=5 & o:obstacle=3', 'debut_sommeil'), ('o:pratique=5 & o:obstacle=4', 'debut_temps'),
+    # ce qui revient d'une réponse à l'autre
+    ('o:apaise=7 & o:element=1 | o:apaise=7 & o:lieu=0,2 | o:element=1 & o:lieu=0,2', 'eau_revient'),
+    ('o:apaise=1 & o:lieu=1 | o:apaise=1 & o:image=1 | o:lieu=1 & o:image=1', 'arbres_reviennent'),
+    ('o:apaise=2 & o:lieu=5 | o:apaise=2 & o:element=4 | o:lieu=5 & o:element=4 | o:apaise=2 & o:image=2', 'ciel_revient'),
+    ('o:apaise=5 & o:pratique=4', 'carnet'), ('o:apaise=4 & o:pratique=0', 'beau_regard'), ('o:apaise=0 & o:lieu=4', 'geste_zen'),
+    ('o:lieu=3,7 & o:pratique=2', 'cloche'), ('o:apaise=1 & o:pratique=3', 'sentier'), ('o:apaise=2 & o:obstacle=3', 'nuit_sommeil'),
+    ('o:apaise=0 & o:obstacle=4', 'geste_temps'), ('o:apaise=3 & o:obstacle=4', 'proches_temps'), ('o:apaise=6 & o:obstacle=0', 'trois_lignes'),
+    ('o:apaise=7 & o:obstacle=1', 'eau_emotions'),
+    ('o:pratique=0 & o:obstacle=4', 'image_temps'), ('o:pratique=1 & o:obstacle=4', 'souffle_temps'), ('o:pratique=2 & o:obstacle=4', 'son_temps'),
+    ('o:pratique=3 & o:obstacle=4', 'bouge_temps'), ('o:pratique=4 & o:obstacle=4', 'dessin_temps'),
+]
+REGLES, BASES = sq.regles(REGLES), sq.bases(BASES)
 # Questions (textes : outil.questions[i], dans le même ordre) : points donnés à chaque symbole par chaque réponse.
 # Équilibre (simule.py, 200 000 parcours tirés au hasard) : chaque symbole sort de 7,6 % à 9,2 % des fois.
 QUESTIONS = [
@@ -260,28 +388,16 @@ def pourquoi_html(c, k):
             + (f'<span data-si="{E(rp)}">{c.R(o["pq_repli"])}</span>' if rp else '') + '</p>')
 
 
+def conseils_communs(c):
+    """Les conseils selon la façon de méditer, puis ce qui disperse : les mêmes pour les douze symboles, écrits une seule fois."""
+    o, hors = c.o, {}
+    for k, j in DOUBLONS.items(): hors.setdefault(j, []).append(f' & !cle:{k}')
+    return (''.join(f'<li data-si="o:pratique={j}{"".join(hors.get(j, []))}" data-echo="1">{c.R(t)}</li>'.replace(' & ', ' &amp; ') for j, t in enumerate(o['conseils_pratique']))
+            + ''.join(f'<li data-si="o:obstacle={j}" data-echo="1">{c.R(t)}</li>' for j, t in enumerate(o['conseils_obstacle'])))
+
+
 def conseils_html(c, k):
-    o = c.o
-    lis = f'<li>{c.R(o["symboles"][k]["conseil"])}</li>'
-    lis += ''.join(f'<li data-si="o:pratique={j}" data-echo="1">{c.R(t)}</li>' for j, t in enumerate(o['conseils_pratique']) if DOUBLONS.get(k) != j)
-    lis += ''.join(f'<li data-si="o:obstacle={j}" data-echo="1">{c.R(t)}</li>' for j, t in enumerate(o['conseils_obstacle']))
-    return f'<ul class="ot-r-l" data-garde="3">{lis}</ul>'
-
-
-def seances_html(c, k):
-    """Les deux séances du symbole, puis une troisième selon la façon de méditer (si elle est nouvelle et publiée)."""
-    o, E = c.o, c.E
-    ids = SEANCES[k]
-    h = c.seances(ids, dict(zip(ids, o['symboles'][k].get('seances', []))))
-    if not h: return ''
-    sp = o.get('seances_pratique', {})
-    plus = ''
-    for j, mid in enumerate(SEANCE_PRATIQUE):
-        if mid in ids or not sp.get(mid): continue
-        li = c.seances([mid], {mid: sp[mid]})
-        si = E(f'o:pratique={j}')
-        if li: plus += li[len('<ul class="ot-med">'):-len('</ul>')].replace('<li>', f'<li data-si="{si}">', 1)
-    return h[:-len('</ul>')] + plus + '</ul>'
+    return f'<ul class="ot-r-l" data-garde="3"><li>{c.R(c.o["symboles"][k]["conseil"])}</li><li data-bloc-ici="conseils"></li></ul>'
 
 
 def outils_html(c):
@@ -304,14 +420,14 @@ def resultat(c, cle):
             f'<svg class="sy-anneau" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="49" pathLength="100"/></svg>'
             f'<span class="sy-pose">{image(c, cle, "sy-grand", 220, "(max-width: 700px) 64vw, 240px")}</span></div>'
             f'<div><p class="ot-k">{E(o["eyebrow"])}</p><p class="ot-r-h"><em>{E(x["titre"])}</em></p><p class="sy-trad">{E(x["trad"])}</p>'
-            f'<p class="ot-r-p">{c.R(x["sens"])}</p>{pourquoi_html(c, cle)}</div></div>'
+            f'<p class="ot-r-p">{c.R(x["sens"])}</p>{pourquoi_html(c, cle)}</div></div><div data-bloc-ici="liens"></div>'
             f'<dl class="sy-fiche"><div><dt>{E(o["origine_t"])}</dt><dd>{c.R(x["origine"])}</dd></div>'
             f'<div class="sy-int"><dt>{E(o["intention_t"])}</dt><dd>{E(x["intention"])}</dd>'
-            f'<dd class="sy-soir"><b>{E(o["soir_t"])}</b>{c.R(x["soir"])}</dd></div>'
+            f'<dd class="sy-soir"><b>{E(o["soir_t"])}</b>{c.R(x["soir"])}<span data-medis-un> {c.R(o["soir_m"]).replace("{m}", "<a data-medis-lien></a>")}</span></dd></div>'
             f'<div class="sy-cs"><dt>{E(o["conseils_t"])}</dt><dd>{conseils_html(c, cle)}</dd></div></dl>'
-            f'<div class="sy-proches" data-proches hidden><p class="ot-r-t">{E(o["proches_t"])}</p><ul class="sy-pr"></ul></div><div data-appris hidden></div>'
-            f'<p class="ot-r-t">{E(o["seances_t"])}</p>{seances_html(c, cle)}{outils_html(c)}'
-            f'{c.bloc_app(o["app"])}</div>')
+            + sq.bloc_html(c, o['seances_t'], o['seances_p'])
+            + f'<div class="sy-proches" data-proches hidden><p class="ot-r-t">{E(o["proches_t"])}</p><ul class="sy-pr"></ul></div><div data-appris hidden></div>'
+            f'<div data-bloc-ici="outils"></div>{c.bloc_app(o["app"])}</div>')
 
 
 def bibliotheque(c):
@@ -337,7 +453,10 @@ def widget(c):
     pc = c.parcours(o['intro_t'], o['intro_p'], o['go'], {k: resultat(c, k) for k in ORDRE}, o.get('meta', ()))
     marque = 'data-ecran="intro">'
     pc = pc.replace(marque, marque + scene, 1) if marque in pc else scene + pc
-    return f'<div class="sy">{pc}</div>'
+    # écrits une seule fois dans la page, recopiés dans le résultat par parcours.js : les liens, les conseils, les outils et les séances
+    communs = (sq.bloc_commun('liens', sq.liens_html(c, LIENS, o['liens_rep_t'], une=True)) + sq.bloc_commun('conseils', conseils_communs(c))
+               + sq.bloc_commun('outils', outils_html(c)) + sq.liste_html(c, REGLES, BASES))
+    return f'<div class="sy">{pc}{communs}</div>'
 
 
 
@@ -369,7 +488,8 @@ def donnees(c):
     sy = {BASE + IMAGES[k] + '-96.webp': S[k]['alt'] for k in ORDRE}
     return {'parcours': {'mode': 'profil', 'questions': qs, 'profils': {k: {'nom': S[k]['nom']} for k in ORDRE},
                          'icones': descriptions_icones(c, qs, sy),
-                         'partage': o['partage'], 'n_classement': 3},
+                         'partage': o['partage'], 'n_classement': 3,
+                         'medis': sq.config(c, REGLES, BASES, niv=DEBUT, minutes=PRESSE, vise=VISE, mix=MIX, exclus=EXCLUS_SEANCES, nomme=True)},
             'symboles': {'ordre': ORDRE, 'titres': {k: S[k]['titre'] for k in ORDRE}, 'images': {k: BASE + IMAGES[k] for k in ORDRE}, 'alts': {k: S[k]['alt'] for k in ORDRE},
                          'proche': {k: S[k]['proche'] for k in ORDRE if S[k].get('proche')}, 'seuil': PROCHE, 'perles': PERLES,
                          # tour 3 : « Symbole du jour » (HTML déjà échappé, typographie de la langue)

@@ -28,6 +28,9 @@
    premiers enfants (écrire les conseils du plus important au moins important) ; un bloc data-si-bloc disparaît quand il
    ne contient plus aucun élément data-si ou data-sinon. En mode profil, r.pc donne la part de chaque profil et r.ordre le
    classement complet.
+   18-12 : data-garde-une à côté de data-garde : deux éléments gardés ne s'appuient jamais sur la même question (« Ce que tes
+   réponses disent ensemble » : deux phrases, quatre réponses différentes). <template data-bloc="X"> : un bloc écrit une seule
+   fois dans la page, recopié dans tout résultat qui contient un élément data-bloc-ici="X" (conseils, liens, outils communs).
    Libellés facultatifs de la page (clé « t » de donnees(c)) : « voir_resultat » (bouton de la dernière question),
    « valider » (quiz au clavier : on choisit avec les flèches, puis on valide), « revoir » (bouton qui remontre le dernier
    résultat, à côté du rappel « Ton dernier résultat » de l'écran d'accueil), « savais_t », « appris_t », « appris_p »
@@ -89,10 +92,13 @@
      niv {q, v} : réponse → 0 première fois, 1, 2 pratique installée ; sans question, dans l'app, 5 séances terminées → 1, 20 → 2
      vise {résultat: minutes}, mix [[au moins, au plus], …] : quiz sans question de temps (une séance au moins dans chaque plage)
      h  {plus, moins, plus2, moins2, debut, jour, ferme} : la mention ajoutée à la phrase ; n 5, plancher 3, court 7
+     nomme 1 : la séance du titre porte toujours sa phrase des bases (« Ton symbole est le lotus : … ») ; celle qui répond aussi à
+       une réponse de la personne passe devant, puis l'ordre écrit
    Choix (medisChoix), dans cet ordre :
      1. une séance et une raison (le début de la phrase, jusqu'aux deux-points) ne servent qu'une fois par liste ;
      2. le style du titre se voit tout de suite : une de ses séances ouvre la liste, ou la suit quand une autre doit passer
-        devant (une première fois commence court, une séance de sommeil plus longue) ; aucune de cette durée : la plus proche ;
+        devant (une première fois commence court, même sans question de temps ; une séance de sommeil plus longue) ; aucune de
+        cette durée : la plus proche ;
      3. le temps choisi : trois séances au moins, dont la première ; hors de ce temps, la phrase le dit ;
      4. ensuite les réponses, les plus fortes d'abord ; jamais de séance avancée sans pratique installée ;
      5. au lit pour dormir : rien qui réveille, sauf une séance au plus, en dernier, et sa phrase dit « dans la journée ».
@@ -569,6 +575,12 @@
     function vrai(expr, r, R, QQ) {
       return String(expr).split('|').some(function (g) { return g.split('&').every(function (a) { return atome(a.trim(), r, R, QQ); }); });
     }
+    function communs(res) {   // data-bloc-ici="X" : le contenu de <template data-bloc="X">, écrit une seule fois dans la page
+      chaque(res.querySelectorAll('[data-bloc-ici]'), function (x) {
+        var s = 'template[data-bloc="' + x.getAttribute('data-bloc-ici') + '"]', t = root.querySelector(s) || document.querySelector(s);
+        if (t && t.content) x.parentNode.replaceChild(t.content.cloneNode(true), x); else x.parentNode.removeChild(x);
+      });
+    }
     function surMesure(res, r, R, QQ) {   // data-si, data-sinon, data-garde, data-si-bloc (voir l'en-tête)
       var si = Array.prototype.slice.call(res.querySelectorAll('[data-si]'));
       if (!si.length && !res.querySelector('[data-garde],[data-sinon]')) return;
@@ -580,8 +592,12 @@
       });
       si.forEach(function (x) { if (!x._pcOk && x.parentNode) x.parentNode.removeChild(x); });
       chaque(res.querySelectorAll('[data-garde]'), function (x) {   // les N premiers enfants seulement (l'ordre d'écriture = la priorité)
-        var n = Math.max(0, +x.getAttribute('data-garde') || 0), k = 0;
-        Array.prototype.slice.call(x.children).forEach(function (y) { if (++k > n) x.removeChild(y); });
+        var n = Math.max(0, +x.getAttribute('data-garde') || 0), k = 0, une = x.hasAttribute('data-garde-une'), pris = {};
+        Array.prototype.slice.call(x.children).forEach(function (y) {
+          var qs = une && k < n && y.hasAttribute('data-si') ? traces(y.getAttribute('data-si'), r, R, QQ) : [];   // les questions sur lesquelles il s'appuie
+          if (k >= n || qs.some(function (t) { return pris[t[0]]; })) { x.removeChild(y); return; }
+          k++; qs.forEach(function (t) { pris[t[0]] = 1; });
+        });
       });
       chaque(res.querySelectorAll('[data-si-bloc]'), function (x) { if (x.parentNode && !x.querySelector('[data-si],[data-sinon]')) x.parentNode.removeChild(x); });
       chaque(res.querySelectorAll('[data-echo]'), function (x) { echo(x, r, R, QQ); });
@@ -768,7 +784,7 @@
       });
       var bs = baseMd(r.cle); bs.forEach(function (x) { TH[x[0]] = 1; }); regle(bs, 'b', true);
       tous.sort(function (a, b) { return a.c - b.c || (a.id < b.id ? -1 : 1); });
-      var out = [], tete = pl ? deb : null, style = null;
+      var out = [], tete = pl || exp === 0 ? deb : null, style = null;
       function libre(x, sauf) {   // une séance et une raison ne servent qu'une fois par liste : la suivante s'appuie sur une autre réponse, ou sur le résultat
         return !out.some(function (y) { return y !== sauf && (y === x || y.id === x.id || y.ra === x.ra || y.g === x.g); });
       }
@@ -776,14 +792,17 @@
       function dans(x) { return x.dans; }
       function bonne(x) { return x.ouv !== false && !x.jour; }
       function chacune(f, fermees) { tous.forEach(function (x) { if (out.length < N && !x.jour && (fermees || x.ouv !== false) && libre(x) && f(x)) out.push(x); }); }
+      function nomme(x) {   // « nomme » : une phrase des bases, de préférence pour une séance que tes réponses appellent aussi
+        return (x.base ? 0 : 99) + x.k + (x.vu ? 3 : 0) - (x.base && tous.some(function (y) { return !y.base && y.id === x.id; }) ? 2.5 : 0);
+      }
       // le style du titre se voit tout de suite : une de ses séances ouvre la liste, ou la suit quand une autre doit passer devant
-      var st = tous.filter(function (x) { return TH[x.id] && bonne(x); }).sort(function (a, b) { return ecart(a) - ecart(b) || a.c - b.c; });
+      var st = tous.filter(function (x) { return TH[x.id] && bonne(x); }).sort(function (a, b) { return ecart(a) - ecart(b) || (MD.nomme ? nomme(a) - nomme(b) : 0) || a.c - b.c; });
       if (pl) {   // le temps choisi : trois séances au moins, dont la première (une première fois commence court, une séance de sommeil plus longue peut passer devant)
         var un = tous.filter(function (x) { return bonne(x) && (x.dans || (x.dort && x.min > pl[1])); })[0] || null;
         tete = tete || (un && un.dort ? un : st[0] && st[0].dans ? st[0] : un);
-      } else tete = st[0] || null;
+      } else tete = tete || st[0] || null;
       if (tete) out.push(tete);
-      var la = tete && TH[tete.id] && (tete.dans || !st.some(dans));   // la première est déjà dans le style, et dans le temps choisi
+      var la = tete && TH[tete.id] && (tete.dans || !st.some(dans)) && (!MD.nomme || tete.base);   // la première est déjà dans le style, et dans le temps choisi
       if (!la) { style = st.filter(function (x) { return libre(x) && (x.dans || !st.some(dans)); })[0] || null; if (style) out.push(style); }
       if (pl) {
         var manque = function (x) { return x.dans && compte(dans) < MIN; };
@@ -934,6 +953,7 @@
       var html = r.html || (tpl ? remplace(tpl.innerHTML, r, true) : '');
       ecrans.res.innerHTML = html + '<div class="ot-pc-fin"><button type="button" class="ot-btn2" data-refaire>' + E(M.t('refaire')) + '</button>'
         + (cfg.partage ? '<button type="button" class="ot-btn2" data-pc-partage>' + E(M.t('partager')) + '</button>' : '') + '</div>';
+      communs(ecrans.res);
       surMesure(ecrans.res, r, R, QQ);
       chaque(ecrans.res.querySelectorAll('[data-rep]'), function (x) { x.textContent = reponseT(x.getAttribute('data-rep'), R, QQ); });
       medis(ecrans.res, r, R, QQ);

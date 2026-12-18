@@ -6,7 +6,7 @@
      vient du champ « ic » des options, posé par le moteur depuis le 11-12 au soir ; ce script ne le pose qu'à défaut) ;
      derrière les questions, en filigrane, le symbole qui se dessine avec tes réponses.
    - MDO_PC.apres : ton symbole apparaît (anneau d'or tracé, reflet de lumière, halo qui tourne), Recommencer / Partager
-     remontent sous la fiche, deux symboles proches (et une phrase quand le deuxième est tout près du premier).
+     remontent sous les séances proposées (18-12), deux symboles proches (et une phrase quand le deuxième est tout près du premier).
    - Accueil : la ronde des 12 symboles ; au centre, chacun apparaît à son tour (seulement quand on le voit).
    - Bibliothèque de l'article : chaque image s'éclaire quand elle arrive à l'écran.
    - Tour 3 (12-12) : « Symbole du jour » sous « Commencer » : un symbole par jour (date du téléphone, les 12 reviennent
@@ -123,8 +123,8 @@
     etape: function (i, R, QQ) { icones(QQ[i]); filigrane(i, R, QQ); },
     apres: function (el, r) {
       var fiche = el.querySelector('.sy-r'); if (!fiche) return;
-      var fin = el.querySelector('.ot-pc-fin'), dl = fiche.querySelector('.sy-fiche');
-      if (fin && dl) dl.parentNode.insertBefore(fin, dl.nextSibling);
+      var fin = el.querySelector('.ot-pc-fin'), dl = fiche.querySelector('[data-medis]') || fiche.querySelector('.sy-fiche');
+      if (fin && dl) dl.parentNode.insertBefore(fin, dl.nextSibling);   // Recommencer / Partager : juste après les séances proposées
       // proches : les 2ᵉ et 3ᵉ du classement ; une phrase quand le 2ᵉ a au moins « seuil » des points du 1er
       var pr = fiche.querySelector('[data-proches]'), ul = pr && pr.querySelector('ul');
       var autres = (r.classement || []).slice(1), pts = r.points || {}, k2 = (r.ordre || [])[1];

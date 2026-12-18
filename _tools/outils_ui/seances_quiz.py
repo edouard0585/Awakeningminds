@@ -130,11 +130,11 @@ def reponse(T, cle):
     return re.split(r'\s*:\s', T.get(cle) or '', maxsplit=1)[0]
 
 
-def config(c, regles, bases, niv=None, minutes=None, cle_textes='medis', vise=None, exclus=None, mix=None):
+def config(c, regles, bases, niv=None, minutes=None, cle_textes='medis', vise=None, exclus=None, mix=None, nomme=False):
     """cfg.medis pour donnees(c)['parcours'] : règles, bases, phrases de la langue de la page ; niv = (id de question,
     [expérience de chaque option]) ; minutes = (id de question, PLAGES) ; exclus = [(condition, 'id id …')], une réponse écarte
     des séances ; sans question de temps : vise = {résultat: minutes visées} et mix = [(minutes au moins, au plus), …], une
-    séance au moins dans chaque plage. Vérifie que chaque séance existe dans la langue et que chaque clé a sa phrase."""
+    séance au moins dans chaque plage ; nomme : la séance du titre garde sa phrase des bases (« Ton symbole est le lotus : … »). Vérifie que chaque séance existe dans la langue et que chaque clé a sa phrase."""
     T = c.o.get(cle_textes) or {}
     tous = [x for rg in regles for x in rg[1]] + [x for xs in bases.values() for x in xs]
     cles, comp = {x[1] for x in tous if x[1][:1] != '@'}, {x[1][1:] for x in tous if x[1][:1] == '@'}
@@ -154,7 +154,7 @@ def config(c, regles, bases, niv=None, minutes=None, cle_textes='medis', vise=No
         cfg['j'] = '\u00a0: ' if c.lang == 'fr' else ': '
     if niv: cfg['niv'] = {'q': niv[0], 'v': list(niv[1])}
     if minutes:
-        cfg['min'] = {'q': minutes[0], 'v': [x[0] for x in minutes[1]], 'p': [list(x[1:]) for x in minutes[1]]}
+        cfg['min'] = {'q': minutes[0], 'v': [x[0] for x in minutes[1]], 'p': [list(x[1:]) or None for x in minutes[1]]}   # (0,) : cette réponse ne dit rien du temps
         cfg['h'] = {k: c.ty(x) for k, x in HORS[c.lang].items()}
     if exclus:   # '@lit' : au lit pour mieux dormir, tout ce qui n'est pas calme
         agite = ' '.join(m for m in ids(regles, bases) if m not in CALMES)
@@ -162,6 +162,7 @@ def config(c, regles, bases, niv=None, minutes=None, cle_textes='medis', vise=No
     if vise or any(len(x) > 3 and x[3] == 2 for x in tous): cfg.setdefault('h', {k: c.ty(x) for k, x in HORS[c.lang].items()})
     if vise: cfg['vise'] = dict(vise)   # quiz sans question de temps : minutes visées selon le résultat
     if mix: cfg['mix'] = [list(x) for x in mix]
+    if nomme: cfg['nomme'] = 1
     return cfg
 
 
@@ -176,15 +177,21 @@ def _rep(h):
     return re.sub(r'\{r:([\w-]+)\}', r'<span data-rep="\1"></span>', h)
 
 
-def liens_html(c, liens, titre, n=2, cle_textes='liens_rep', f=None):
+def liens_html(c, liens, titre, n=2, cle_textes='liens_rep', f=None, une=False):
     """« Ce que tes réponses disent ensemble » : n croisements au plus, dans l'ordre de LIENS ; le bloc disparaît sans
     croisement vrai (data-si-bloc du moteur). Les réponses en cause sont dans la phrase : pas de pastille en plus.
-    f(texte) : remplacements propres à l'outil ({m:id}, {u:outil}) avant la mise en forme."""
+    f(texte) : remplacements propres à l'outil ({m:id}, {u:outil}) avant la mise en forme. une : deux phrases ne s'appuient
+    jamais sur la même question (data-garde-une)."""
     if not liens: return ''
     T = _phrases(c, liens, cle_textes)
     lis = ''.join(f'<li data-si="{c.E(si)}">{_rep(c.R(f(T[k]) if f else T[k]))}</li>' for si, k in liens)
     h = f'<p class="ot-r-t">{c.E(titre)}</p>' if titre else ''   # sans titre : posé dans une carte du quiz qui en a déjà un
-    return f'<div class="ot-pc-lr" data-si-bloc>{h}<ul class="ot-r-l" data-garde="{n}">{lis}</ul></div>'
+    return f'<div class="ot-pc-lr" data-si-bloc>{h}<ul class="ot-r-l" data-garde="{n}"{" data-garde-une" if une else ""}>{lis}</ul></div>'
+
+
+def bloc_commun(nom, html):
+    """Un bloc commun à tous les résultats, écrit une seule fois dans la page ; dans un résultat : <div data-bloc-ici="nom"></div>."""
+    return f'<template data-bloc="{nom}">{html}</template>' if html else ''
 
 
 def premier_html(c, premiers, titre, cle_textes='premiers_pas', f=None):
