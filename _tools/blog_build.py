@@ -1093,7 +1093,9 @@ def build():
     liens_morts()   # 27-11 : un lien vers un article pas encore paru devient du texte simple
     import suite; suite.main(sys.modules[__name__])   # 19-12 : « À lire ensuite » du même sujet, et liens vers les pages du site
     import lectures; lectures.main(sys.modules[__name__])  # 07-12 : articles du blog choisis pour le sujet de chaque page hors blog
+    import liens_sujet; liens_sujet.retirer()
     import liens_auto; liens_auto.main()  # 07-11 : liens internes automatiques vers les pages en ligne (mots-clés de la carte)
+    liens_sujet.main()   # 19-12 : ligne « Sur le même sujet » et questions ajoutées sur les pages du site
     import seo_medias; seo_medias.main()  # texte alternatif + titre de chaque image, sitemaps images et vidéos
     import mots_medias; mots_medias.main()  # 28-11 : mot principal de la page dans ses médias (image principale, partage, audio, sitemap images)
     import typo_fr; typo_fr.main()  # 29-11 (audit final) : apostrophe typographique ’ dans tout le texte lu des pages françaises
