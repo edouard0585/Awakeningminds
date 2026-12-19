@@ -131,7 +131,8 @@ def classes(e):
 def utile(e):
     """Dans ce qui est retiré, gardé quand même : modèles, données et scripts que l'outil peut lire."""
     if e['tag'] == 'script':
-        return e['attrs'].get('type') != 'application/ld+json'
+        # ecrans.js : les captures de l'app, montrées sur le site seulement
+        return e['attrs'].get('type') != 'application/ld+json' and '/ecrans/ecrans.js' not in (e['attrs'].get('src') or '')
     return e['tag'] in ('template', 'style')
 
 
