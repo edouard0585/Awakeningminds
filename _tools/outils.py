@@ -1347,7 +1347,7 @@ def vitrine(lang):
             f'<div class="otv-app"><p>{E(a["app"])}</p><a class="cta" href="/app/" data-ot-app="accueil">✦ {E(c["dans_app_b"])}</a></div></div></section>')
 
 
-EXCLUES = re.compile(r'/(legal|mentions|confidentialite|privacy|privacidad|terms|cgu|conditions|terminos|aviso)', re.I)
+EXCLUES = re.compile(r'/(partenaires|legal|mentions|confidentialite|privacy|privacidad|terms|cgu|conditions|terminos|aviso)', re.I)
 
 
 def injecte(path, h):

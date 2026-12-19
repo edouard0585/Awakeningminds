@@ -1,0 +1,58 @@
+{
+ "slug": "partenaires",
+ "seo": "Partenaires de MeditaDream : trouver un cours de yoga",
+ "desc": "Les partenaires de MeditaDream. Pour le yoga : Yoga dans ma ville, l’annuaire gratuit qui classe les professeurs par ville, partout en France.",
+ "h1": "Nos partenaires",
+ "lead": "D’un côté du pont, la méditation. De l’autre, de beaux chemins qui la prolongent.",
+ "decor": {
+  "alt": "Pont rouge au-dessus d’un bassin de lotus, entre une cascade et un pavillon",
+  "titre": "Le pont des partenaires"
+ },
+ "partenaires": [
+  {
+   "nom": "Yoga dans ma ville",
+   "genre": "Yoga",
+   "url": "https://www.yogadansmaville.fr",
+   "logo": "/assets/partenaires/yoga-dans-ma-ville-annuaire-yoga.webp",
+   "w": 660,
+   "h": 80,
+   "alt": "Yoga dans ma ville, annuaire gratuit des professeurs de yoga",
+   "h2": "Un cours de yoga près de chez toi",
+   "p": [
+    "Cet annuaire gratuit classe les professeurs de yoga par ville, partout en France.",
+    "Choisis la tienne, découvre les profils, puis écris au professeur qui te plaît."
+   ],
+   "bouton": "Trouver un cours",
+   "dessin": "france"
+  }
+ ],
+ "suite": {
+  "h2": "Avant et après ton cours",
+  "liens": [
+   {
+    "quand": "Avant",
+    "titre": "Respiration guidée",
+    "texte": "Cinq minutes pour ralentir, avant de dérouler ton tapis.",
+    "url": "/fr/exercice-de-respiration-coherence-cardiaque.html",
+    "icone": "/assets/outils/icones/outil-etirement-en-tailleur",
+    "alt": "Femme qui s’étire, assise en tailleur"
+   },
+   {
+    "quand": "Après",
+    "titre": "Body scan guidé",
+    "texte": "Au sol, la voix et la lumière passent sur chaque partie de ton corps.",
+    "url": "/fr/outils/body-scan-guide.html",
+    "icone": "/assets/outils/icones/outil-corps-allonge-tapis",
+    "alt": "Personne allongée sur un tapis de détente"
+   },
+   {
+    "quand": "Le soir",
+    "titre": "Yoga nidra",
+    "texte": "Le sommeil éveillé des yogis, à découvrir dans ton lit.",
+    "url": "/fr/blog/yoga-nidra-bienfaits-sommeil.html",
+    "icone": "/assets/outils/icones/outil-lune-sur-nuage",
+    "alt": "Croissant de lune posé sur un nuage"
+   }
+  ]
+ }
+}
