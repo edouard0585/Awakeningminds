@@ -631,7 +631,7 @@ def respiration(ap, bb, lang, cat, P, alts):
                                                          for q, r in faq_ld]})
     ld = ap.ld_tag({'@context': 'https://schema.org', '@graph': graph})
     page = polices(ap.page(bb, lang, brut['seo'], brut['desc'], path, alts, src, ld, body, alt_img or brut['h1']))
-    return page.replace('</style>', CSS + SEA_CSS + DESSIN_CSS + GRILLE_CSS() + '</style>', 1)
+    return page.replace('</style>', survol(CSS + SEA_CSS + DESSIN_CSS + GRILLE_CSS()) + '</style>', 1)
 
 
 def grille_autres(lang, cle):
@@ -642,6 +642,25 @@ def grille_autres(lang, cle):
     li = ''.join(f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"], taille=46, lang=lang)}</span><span><b>{E(x["nom"])}</b>'
                  f'<span>{E(x["carte"])}</span><em>{E(c["ouvrir"])} →</em></span></a></li>' for x in L)
     return f'<nav class="ot-autres" data-otx aria-label="{E(c["autres"])}"><h2>{E(c["autres"])}</h2><ul class="ot-grid">{li}</ul></nav>'
+
+
+def survol(css):
+    """19-12 (essai complet) : sur un téléphone, l'endroit touché garde l'effet de survol. Dans les outils à questions, la réponse placée
+    sous le dernier toucher paraissait déjà choisie. Ces effets ne valent donc plus que pour une vraie souris ; les règles restent à leur place."""
+    def morceaux(sel):   # les sélecteurs d'une liste, sans couper dans « :not(a, b) »
+        xs, p, d = [], 0, 0
+        for i, ch in enumerate(sel):
+            if ch == '(': p += 1
+            elif ch == ')': p -= 1
+            elif ch == ',' and not p: xs.append(sel[d:i]); d = i + 1
+        return xs + [sel[d:]]
+
+    def regle(m):
+        avant = re.match(r'(?:\s|/\*[\s\S]*?\*/)*', m.group(1)).group(0)   # les commentaires d'avant la règle
+        xs = morceaux(m.group(1)[len(avant):])
+        a, b = [x for x in xs if ':hover' not in x], [x for x in xs if ':hover' in x]
+        return avant + (f'{",".join(a)}{{{m.group(2)}}}' if a else '') + f'@media(hover:hover) and (pointer:fine){{{",".join(b)}{{{m.group(2)}}}}}'
+    return re.sub(r'((?:/\*[\s\S]*?\*/|[^{}/])*:hover(?:/\*[\s\S]*?\*/|[^{}/])*)\{([^{}]*)\}', regle, css)
 
 
 def GRILLE_CSS():
@@ -1512,7 +1531,7 @@ def enveloppe(ap, bb, lang, title, desc, me, alts, src, ld, body, img_alt, css):
     import piliers
     langs = [x for x in LANGS if x in alts]
     h = bb.head(lang, title, desc, lambda x: alts[x], me, src, ld, img_alt=img_alt, og_type='website', langs=langs if langs != LANGS else None)
-    h = h.replace('</style>', ap.CSS + piliers.CSS + OT_CSS + DESSIN_CSS + (SEA_CSS if 'class="ot-sea"' in body else '') + css + '</style>', 1)
+    h = h.replace('</style>', ap.CSS + piliers.CSS + survol(OT_CSS + DESSIN_CSS + (SEA_CSS if 'class="ot-sea"' in body else '') + css) + '</style>', 1)
     h += ap.header(lang, me, lambda x: alts.get(x, f'/{x}/'))
     foot = bb.footer_html(lang).replace('href="../"', f'href="/{lang}/"').replace('href="./"', f'href="/{lang}/blog/"')
     return polices(h + '<main class="plm">' + body + '</main>' + foot + '</body></html>')

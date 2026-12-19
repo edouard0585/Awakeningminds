@@ -181,7 +181,7 @@
     /* bouton qui déplie une longue liste */
     '.ot-pc-plus{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 0;padding:10px 18px;border-radius:99px;border:1px solid rgba(212,175,106,.55);',
     ' background:rgba(212,175,106,.05);color:var(--gold);font:600 14.5px/1.2 "Avenir Next","Segoe UI",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}',
-    '.ot-pc-plus:hover{background:rgba(212,175,106,.12)}',
+    '@media(hover:hover) and (pointer:fine){.ot-pc-plus:hover{background:rgba(212,175,106,.12)}}',
     '.ot-pc-plus:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}',
     '.ot-pc-plus::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}',
     '.ot-pc-plus[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}',

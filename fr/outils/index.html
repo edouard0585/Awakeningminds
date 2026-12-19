@@ -769,18 +769,18 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .ot-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:7px 26px;border:0;border-radius:99px;cursor:pointer;
  background:linear-gradient(135deg,#E2C285,#b8934f);color:#161122!important;font:600 16px/1.15 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:none;
  box-shadow:0 12px 30px -12px rgba(212,175,106,.75);transition:filter .15s,transform .15s}
-.ot-btn:hover{filter:brightness(1.07)}.ot-btn:active{transform:translateY(1px)}
+@media(hover:hover) and (pointer:fine){.ot-btn:hover{filter:brightness(1.07)}}.ot-btn:active{transform:translateY(1px)}
 .ot-btn[disabled]{opacity:.45;cursor:default;box-shadow:none;filter:none}
 .ot-btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px 20px;border:1px solid rgba(212,175,106,.55);border-radius:99px;
  background:transparent;color:var(--ink)!important;font:500 15px/1.15 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
-.ot-btn2:hover{border-color:var(--gold);color:var(--gold)!important;background:rgba(212,175,106,.06)}
+@media(hover:hover) and (pointer:fine){.ot-btn2:hover{border-color:var(--gold);color:var(--gold)!important;background:rgba(212,175,106,.06)}}
 .ot-btn:focus-visible,.ot-btn2:focus-visible,.ot-card button:focus-visible,.ot-card a:focus-visible{outline:2px solid #F3D9A4;outline-offset:3px}
 .ot-seg{display:flex;flex-wrap:wrap;gap:8px}
 .ot-seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .ot-seg label{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.16);border-radius:99px;cursor:pointer;
  background:rgba(255,255,255,.03);color:var(--muted);font:500 14.5px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;
  transition:border-color .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
-.ot-seg label:hover{border-color:rgba(212,175,106,.5);color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.ot-seg label:hover{border-color:rgba(212,175,106,.5);color:var(--ink)}}
 .ot-seg input:checked+label{border-color:var(--gold);background:rgba(212,175,106,.15);color:#fff7e8}
 .ot-seg input:focus-visible+label{outline:2px solid #F3D9A4;outline-offset:2px}
 .ot-switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font-size:14.5px;cursor:pointer}
@@ -819,7 +819,7 @@ html:not(.js) .ot-nojs{display:block}html:not(.js) .ot-ui{display:none}
 .ot-med{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .ot-med a{display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:center;height:100%;box-sizing:border-box;padding:10px 12px;border-radius:16px;
  border:1px solid var(--line);background:rgba(255,255,255,.025);text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
-.ot-med a:hover{border-color:rgba(var(--acc-rgb),.65);background:rgba(var(--acc-rgb),.06)}
+@media(hover:hover) and (pointer:fine){.ot-med a:hover{border-color:rgba(var(--acc-rgb),.65);background:rgba(var(--acc-rgb),.06)}}
 .ot-med img{width:50px;height:50px;margin:0;border:0;border-radius:12px;background:radial-gradient(circle,rgba(var(--acc-rgb),.2),rgba(0,0,0,0) 70%)}
 .ot-med b{display:block;font:600 18.5px/1.2 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;color:#fff7e8}
 .ot-med em{display:block;margin-top:3px;font:normal 12.5px/1.35 'Avenir Next',sans-serif;color:var(--accc);font-variant-numeric:tabular-nums}
@@ -834,7 +834,7 @@ html:not(.js) .ot-nojs{display:block}html:not(.js) .ot-ui{display:none}
 .ot-pc-top{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ot-pc-top .ot-barre{flex:1}
 .ot-pc-ret{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;font-size:17px;line-height:1}
-.ot-pc-ret:hover{border-color:var(--gold);color:var(--gold)}
+@media(hover:hover) and (pointer:fine){.ot-pc-ret:hover{border-color:var(--gold);color:var(--gold)}}
 .ot-pc-n{flex:none}.ot-pc-n b{color:#fff7e8;font-weight:600}
 .ot-pc fieldset{border:0;margin:20px 0 0;padding:0;min-width:0}
 .ot-pc-quest{display:block;float:none;width:100%;padding:0;margin:0 0 6px;font:600 clamp(23px,2.9vw,30px)/1.2 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;color:#fff7e8;text-wrap:balance;outline:none}
@@ -844,7 +844,7 @@ html:not(.js) .ot-nojs{display:block}html:not(.js) .ot-ui{display:none}
 .ot-pc-opts input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .ot-pc-opts label{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border:1px solid rgba(255,255,255,.14);border-radius:16px;cursor:pointer;
  background:rgba(255,255,255,.03);color:var(--ink);font-size:16px;line-height:1.35;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
-.ot-pc-opts label:hover{border-color:rgba(var(--acc-rgb),.7);background:rgba(var(--acc-rgb),.07)}
+@media(hover:hover) and (pointer:fine){.ot-pc-opts label:hover{border-color:rgba(var(--acc-rgb),.7);background:rgba(var(--acc-rgb),.07)}}
 .ot-pc-c{position:relative;flex:0 0 22px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:1.5px solid rgba(255,255,255,.38);transition:background .15s,border-color .15s}
 .ot-pc-opts input[type=checkbox]+label .ot-pc-c{border-radius:7px}
 .ot-pc-opts input:checked+label{border-color:var(--accc);background:rgba(var(--acc-rgb),.15)}
@@ -894,10 +894,10 @@ html:not(.js) .ot-nojs{display:block}html:not(.js) .ot-ui{display:none}
 .ot-fig figcaption{font:13.5px/1.5 'Avenir Next',sans-serif;color:var(--dim);margin-top:8px;text-align:center}
 .pl-art .ot-go{display:inline-flex;align-items:center;gap:8px;margin:6px 0 10px;padding:11px 20px;border:1px solid rgba(212,175,106,.6);border-radius:99px;
  text-decoration:none;font:600 14.5px/1.3 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--gold)}
-.pl-art .ot-go:hover{background:rgba(212,175,106,.12)}
+@media(hover:hover) and (pointer:fine){.pl-art .ot-go:hover{background:rgba(212,175,106,.12)}}
 .ot-lies{list-style:none;padding:0;margin:14px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .ot-lies a{display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-decoration:none}
-.ot-lies a:hover{border-color:rgba(212,175,106,.6)}
+@media(hover:hover) and (pointer:fine){.ot-lies a:hover{border-color:rgba(212,175,106,.6)}}
 .ot-lies em{font:600 11px/1 'Avenir Next',sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--accc)}
 .ot-lies b{font:600 19px/1.25 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;color:#fff7e8}
 .pl-art .ot-lies a{color:inherit}
@@ -908,7 +908,7 @@ html:not(.js) .ot-nojs{display:block}html:not(.js) .ot-ui{display:none}
 .ot-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .ot-grid a{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;height:100%;box-sizing:border-box;padding:16px;border-radius:20px;
  border:1px solid rgba(var(--acc-rgb),.3);background:linear-gradient(180deg,rgba(var(--acc-rgb),.08),rgba(255,255,255,.01));text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
-.ot-grid a:hover{border-color:rgba(var(--acc-rgb),.75);box-shadow:0 18px 40px -26px rgba(var(--acc-rgb),.85);transform:translateY(-2px)}
+@media(hover:hover) and (pointer:fine){.ot-grid a:hover{border-color:rgba(var(--acc-rgb),.75);box-shadow:0 18px 40px -26px rgba(var(--acc-rgb),.85);transform:translateY(-2px)}}
 .ot-gi{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;color:rgb(var(--acc-rgb));border:1px solid rgba(var(--acc-rgb),.45);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.22),rgba(var(--acc-rgb),.03) 70%)}
 .ot-gi svg{width:26px;height:26px}
 .ot-grid .ot-gi{width:54px;height:54px;flex:none}.ot-gi img.ot-ic{width:46px;height:46px}
@@ -918,7 +918,7 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .ot-grid em{display:inline-block;margin-top:8px;font:600 12.5px/1 'Avenir Next',sans-serif;font-style:normal;color:rgb(var(--acc-rgb))}
 .ot-grid a[aria-current]{border-style:dashed;opacity:.6}
 @media(max-width:560px){.ot-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.ot-grid a{transition:none}.ot-grid a:hover{transform:none}.ot-barre i{transition:none}}
+@media(prefers-reduced-motion:reduce){.ot-grid a{transition:none}@media(hover:hover) and (pointer:fine){.ot-grid a:hover{transform:none}}.ot-barre i{transition:none}}
 
 /* 18-12 (soir) : une séance que l'app seule connaît (commun.js, dessinApp) : médaillon « lecture », ou l'image d'une séance du dragon */
 .ot-med a>span:first-child:empty,.ot-sea a>span:first-child:empty{width:50px;height:50px;border-radius:50%;box-sizing:border-box;border:1.5px solid rgba(243,217,164,.5);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.8v10.4l8.6-5.2z' fill='%23F3D9A4'/%3E%3C/svg%3E") center/26px no-repeat,radial-gradient(circle at 50% 35%,rgba(243,217,164,.26),rgba(243,217,164,.05))}
@@ -936,7 +936,7 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .ot-orb a{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;color:rgb(var(--acc-rgb));text-decoration:none;
  border:1px solid rgba(var(--acc-rgb),.55);background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.28),#0f0e1c 72%);box-shadow:0 0 24px -6px rgba(var(--acc-rgb),.7);
  animation:ot-tour 120s linear infinite reverse;transition:transform .2s}
-.ot-orb a:hover,.ot-orb a:focus-visible{transform:scale(1.14)}
+.ot-orb a:focus-visible{transform:scale(1.14)}@media(hover:hover) and (pointer:fine){.ot-orb a:hover{transform:scale(1.14)}}
 .ot-orb svg{width:26px;height:26px}
 .ot-orb a img.ot-ic{width:48px;height:48px}
 .ot-orb .c{position:absolute;inset:38%;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#F3D9A4}

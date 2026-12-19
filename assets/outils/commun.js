@@ -358,8 +358,27 @@
       [/\bUn rappel par jour dans ton agenda\b/g, 'Un rappel par jour sur ton téléphone'],
       [/\bSept rendez[-‑]vous dans ton agenda, avec un rappel doux à l’heure choisie\./g, 'Sept rappels doux sur ton téléphone, à l’heure choisie.'],
       [/\bTélécharger ma carte\b/g, 'Enregistrer ma carte'], [/\bCarte téléchargée\b/g, 'Carte prête'],
-      [/\s*:\s*regarde dans tes téléchargements\./g, '.']],   // « Image créée. » (mandala)
-    en: [[/\bin the browser on your phone or (?:on )?your computer\b/g, 'in the app'],
+      [/\s*:\s*regarde dans tes téléchargements\./g, '.'],   // « Image créée. » (mandala)
+      [/\bavec ton doigt ou ta souris\b/g, 'avec ton doigt'],   // 19-12 : pas de souris sur un téléphone
+      // 19-12 (essai complet) : les phrases écrites pour un visiteur du site, qui n'a pas encore l'app
+      [/\bl’Oracle de l’app MeditaDream\b/g, 'l’Oracle'], [/\s*Elles t’attendent dans l’app MeditaDream, gratuite et en français\./g, ''],
+      [/^(\s*·?\s*)dans l’app$/, '$1une séance guidée'],   // météo des émotions, « Ce soir · … »
+      [/\bouvre une séance de l’app sans attendre\b/g, 'ouvre une séance sans attendre'],
+      [/\bDans l’app, ton Passeport Zen\b/g, 'Ton Passeport Zen'], [/\bcoute-la dans l’app, puis\b/g, 'coute-la, puis'],
+      [/\bcoute cette méditation dans l’app MeditaDream\./g, 'coute cette méditation.'],
+      [/\bUne séance guidée dans l’app\b/g, 'Une séance guidée'], [/\bséance de l’app\b/g, 'séance guidée'],
+      [/\bséances de l’app choisies\b/g, 'séances choisies'], [/\bditation de l’app\b/g, 'ditation guidée'],
+      [/\bLe body scan de l’app\b/g, 'Le body scan'], [/ à retrouver dans l’app avec /g, ' rangé avec '],
+      [/^(\s*)Outil gratuit(\s*)$/, '$1Outil$2'], [/^(\s*)Dans l’app MeditaDream(\s*)$/, '$1Méditation guidée$2']],
+    en: [[/\bin the browser on your phone or (?:on )?your computer\b/g, 'in the app'], [/\bwith your finger or mouse\b/g, 'with your finger'],
+      [/\bthe Oracle in the MeditaDream app\b/g, 'the Oracle'], [/\s*They are waiting in the MeditaDream app, free with no account\./g, ''],
+      [/^(\s*·?\s*)in the app$/, '$1a guided session'], [/\bopen a session in the app without waiting\b/g, 'open a session without waiting'],
+      [/\bIn the app, your Zen Passport\b/g, 'Your Zen Passport'], [/\blisten to it in the app, then\b/g, 'listen to it, then'],
+      [/\bListen to this meditation in the MeditaDream app\./g, 'Listen to this meditation.'],
+      [/\bA guided session in the app\b/g, 'A guided session'], [/\bapp session\b/g, 'guided session'], [/\bApp sessions picked\b/g, 'Sessions picked'],
+      [/\bApp meditation\b/g, 'Guided meditation'], [/\bThe app’s body scan\b/g, 'The body scan'],
+      [/\bready in the app with your other sessions\b/g, 'ready with your other sessions'],
+      [/^(\s*)Free tool(\s*)$/, '$1Tool$2'], [/^(\s*)In the MeditaDream app(\s*)$/, '$1Guided meditation$2'],
       [/\b([Ii])n (?:this|your) browser\b/g, '$1n the app'], [/\bon (?:this|your) browser\b/g, 'in the app'],
       [/\bby your browser\b/g, 'by the app'], [/\bin each person’s own browser\b/g, 'in each person’s own app'],
       [/\bThis browser\b/g, 'The app'], [/\bthis browser\b/g, 'the app'],
@@ -371,7 +390,16 @@
       [/\bSeven events in your calendar, each with a gentle reminder at your chosen time\./g, 'Seven gentle reminders on your phone, at your chosen time.'],
       [/\bDownload my card\b/g, 'Save my card'], [/\bCard downloaded\b/g, 'Card ready'],
       [/:\s*check your downloads\./g, '.']],
-    es: [[/\ben el navegador de (?:tu teléfono o de cualquier otro dispositivo|cualquier dispositivo)\b/g, 'en la app'],
+    es: [[/\bcon el dedo o el ratón/g, 'con el dedo'],
+      [/\bel Oráculo de la app MeditaDream\b/g, 'el Oráculo'], [/\s*Te esperan en la app MeditaDream, gratis y en español\./g, ''],
+      [/^(\s*·?\s*)en la app$/, '$1una sesión guiada'], [/\babre una sesión de la app sin esperar\b/g, 'abre una sesión sin esperar'],
+      [/\bEn la app, tu Pasaporte Zen\b/g, 'Tu Pasaporte Zen'], [/\bescúchala en la app y luego\b/g, 'escúchala y luego'],
+      [/\bEscucha esta meditación en la app MeditaDream\./g, 'Escucha esta meditación.'],
+      [/\bUna sesión guiada en la app\b/g, 'Una sesión guiada'], [/\bsesión de la app\b/g, 'sesión guiada'],
+      [/\bSesiones de la app elegidas\b/g, 'Sesiones elegidas'], [/\bMeditación de la app\b/g, 'Meditación guiada'],
+      [/\bEl escaneo corporal de la app\b/g, 'El escaneo corporal'], [/ en la app junto a tus otras sesiones\b/g, ' junto a tus otras sesiones'],
+      [/^(\s*)Herramienta gratis(\s*)$/, '$1Herramienta$2'], [/^(\s*)En la app MeditaDream(\s*)$/, '$1Meditación guiada$2'],
+      [/\ben el navegador de (?:tu teléfono o de cualquier otro dispositivo|cualquier dispositivo)\b/g, 'en la app'],
       [/\b([Ee])n (?:este|tu) navegador\b/g, '$1n la app'], [/\bpor tu navegador\b/g, 'por la app'],
       [/\ben el navegador de\b/g, 'en la app de'], [/\bEste navegador\b/g, 'La app'], [/\beste navegador\b/g, 'la app'],
       [/\s*Abre el archivo para añadir(?:lo|los) a tu calendario\./g, ''],
@@ -391,7 +419,7 @@
     return APP;
   }
   function appTexte(s) {
-    if (!APP || !s || !/navigateur|browser|navegador|fichier|file|archivo|agenda|calendar|charg|download|descarg/i.test(s)) return s;
+    if (!APP || !s || !/navigateur|browser|navegador|fichier|file|archivo|agenda|calendar|charg|download|descarg|souris|mouse|ratón|\bapp\b|outil gratuit|free tool|herramienta gratis/i.test(s)) return s;
     for (var i = 0; i < RA.length; i++) s = s.replace(RA[i][0], RA[i][1]);
     return s;
   }
@@ -609,6 +637,18 @@
     s.appendChild(b); s.appendChild(em); a.appendChild(dessinApp(p.x.id)); a.appendChild(s); li.appendChild(a);
     return li;
   }
+  // 19-12 (essai complet) : dans l'app, la fin de cinq outils (mandala, body scan, relaxation musculaire, chronomètre, sons)
+  // montrait les mêmes méditations que « Méditations sur ce thème », juste au-dessous. Cette liste de fin s'efface avec son titre.
+  // Le site garde la sienne : il ne montre pas le bloc du thème. Une recommandation seule (météo des émotions, défis) reste.
+  function finSansDouble(ids) {
+    Array.prototype.forEach.call(document.querySelectorAll('ul.ot-med'), function (u) {
+      var a = Array.prototype.slice.call(u.querySelectorAll('a[href*="#"]')), t;
+      if (a.length < 2 || !a.every(function (x) { return ids.indexOf(x.getAttribute('href').split('#')[1]) >= 0; })) return;
+      u.style.setProperty('display', 'none', 'important');
+      t = u.previousElementSibling || u.parentNode.previousElementSibling;   // chronomètre : la liste est dans un bloc à part
+      if (t && t.classList.contains('ot-r-t')) t.style.setProperty('display', 'none', 'important');
+    });
+  }
   function bloc(el) {
     if (!APP && !el.hasAttribute('data-site')) return;
     var B = el.mdoBloc, m, s, i, x, h;
@@ -618,6 +658,7 @@
       B = el.mdoBloc = { L: {}, X: {}, m: el.querySelector('.ot-sea-m'), h: el.querySelector('.ot-sea-h') };
       try { B.L = JSON.parse(el.getAttribute('data-liens')) || {}; B.X = JSON.parse(el.getAttribute('data-t')) || {}; } catch (e) {}
       B.mu = B.m.querySelector('ul'); B.hu = B.h.querySelector('ul'); B.li = Array.prototype.slice.call(B.mu.children);
+      if (APP) finSansDouble(B.li.map(function (li) { return li.getAttribute('data-id'); }));
     }
     var plus = {}, cle = (window.__mdApp || {}).cle;   // 18-12 (soir) : les séances de l'app à proposer avec cet outil
     if (APP) autresApp().forEach(function (g) { g.l.forEach(function (y) { if (Array.isArray(y.o) && y.o.indexOf(cle) >= 0) plus[y.id] = { x: y, n: g.n }; }); });
