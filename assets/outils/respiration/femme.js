@@ -65,7 +65,7 @@
   window.MDFemme = function (o) {
     var cv = o.cv, G = o.geo, IW = G.img[0], IH = G.img[1], V = o.vue && o.vue.length === 4 ? o.vue : VUE, api = { ok: false, gl: false, vue: V };
     var gl = null, prog, U = {}, A = {}, texF = null, texA = null, tampons = {}, dyn = null, imgA = null, g2 = null, dernier = null;
-    var morceaux = null;
+    var morceaux = null, monte = false, rates = 0;
 
     // ───── maillages ─────
     function grille(b, a, nx, ny, tw, th) {       // b : boîte dans le dessin ; a : boîte dans la texture (x, y, l, h)
@@ -94,6 +94,32 @@
       else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       return t;
     }
+    // 19-12 : sur iPhone, l'image n'arrive pas toujours dans la carte graphique et se dessinait alors en rectangle noir (une
+    // ouverture sur deux). Chaque image envoyée est relue en tout petit : absente ou toute unie, elle est renvoyée par une copie.
+    function bonne(t, w, h) {
+      var n = 0, p, i, mi = 255, ma = 0, f = gl.createFramebuffer(), bon = false;
+      if (api.gl2) while (Math.max(w, h) >> n > 32) n++;
+      w = Math.max(1, w >> n); h = Math.max(1, h >> n);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, n);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) {
+        p = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p);
+        for (i = 3; i < p.length; i += 4) { if (p[i] < mi) mi = p[i]; if (p[i] > ma) ma = p[i]; }
+        bon = ma - mi > 60;                          // les deux images ont du vide et du plein
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f);
+      return bon;
+    }
+    function envoie(img) {
+      var t, i, c, w = img.naturalWidth, h = img.naturalHeight;
+      for (i = 0; i < 2; i++) {
+        if (i) { c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0); }
+        t = texture(i ? c : img); t.w = w; t.h = h;
+        if (bonne(t, w, h)) return t;
+        gl.deleteTexture(t);
+      }
+      return null;
+    }
+    function oublie() { texF = texA = dyn = null; tampons = {}; rates = 0; }
     function montage() {
       var opt = { alpha: true, premultipliedAlpha: true, antialias: true, depth: false, stencil: false, powerPreference: 'low-power' };
       try { gl = cv.getContext('webgl2', opt); api.gl2 = !!gl; if (!gl) gl = cv.getContext('webgl', opt) || cv.getContext('experimental-webgl', opt); } catch (e) { gl = null; }
@@ -109,18 +135,19 @@
       gl.clearColor(0, 0, 0, 0);
       return true;
     }
-    function charge() {
+    function charge() {              // 1 : tout est là ; 0 : une image manque encore ; -1 : impossible
       try {
-        texF = texture(o.img);
-        tampons.femme = tampon(grille([0, 0, IW, IH], [0, 0, 1, 1], 26, 30, 1, 1));
-        if (imgA) {
-          texA = texture(imgA);
+        if (!texF) { texF = envoie(o.img); if (!texF) return 0; }
+        tampons.femme = tampons.femme || tampon(grille([0, 0, IW, IH], [0, 0, 1, 1], 26, 30, 1, 1));
+        if (imgA && !texA) {
+          texA = envoie(imgA);
+          if (!texA) return rates < 5 ? 0 : 1;       // au dernier essai : elle respire sans le ruban de souffle
           var aw = G.atlas[0], ah = G.atlas[1];
           ['ruban', 'bulle', 'gomme', 'sourire'].forEach(function (k) { if (G[k]) tampons[k] = tampon(grille(G[k].b, G[k].a, k === 'ruban' ? 24 : 8, 8, aw, ah)); });
           dyn = tampon(new Float32Array(7 * 6 * 80), true);
         }
-        return true;
-      } catch (e) { return false; }
+        return 1;
+      } catch (e) { return -1; }
     }
     function pose(t) {
       gl.bindBuffer(gl.ARRAY_BUFFER, t.t);
@@ -270,7 +297,10 @@
     // ───── chargement : l'image de la page (déjà là) puis l'atlas des calques ─────
     function pret() {
       if (api.ok) return;
-      api.gl = montage() && charge();
+      if (!monte) monte = montage();
+      var r = monte ? charge() : -1;
+      if (!r) { if (rates++ < 5) setTimeout(pret, 140 * rates); return; }       // en attendant, l'image fixe de la page reste affichée
+      api.gl = r > 0;
       if (!api.gl) { gl = null; try { g2 = cv.getContext('2d'); } catch (e) { g2 = null; } if (!g2) return; }
       api.ok = true; api.taille();
       if (o.pret) o.pret(api);
@@ -280,6 +310,12 @@
       img.addEventListener('load', suite, { once: true });
     }
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); api.ok = false; if (o.perdu) o.perdu(); });
+    cv.addEventListener('webglcontextrestored', function () { monte = false; oublie(); pret(); });
+    document.addEventListener('visibilitychange', function () {       // au retour dans l'app : les images sont-elles toujours là ?
+      if (document.hidden || !api.ok || !api.gl || gl.isContextLost()) return;
+      if (bonne(texF, texF.w, texF.h) && (!texA || bonne(texA, texA.w, texA.h))) return;
+      api.ok = false; if (o.perdu) o.perdu(); oublie(); pret();
+    });
     attends(o.img, function () {
       var dec = o.img.decode ? o.img.decode().catch(function () {}) : Promise.resolve();
       dec.then(function () {

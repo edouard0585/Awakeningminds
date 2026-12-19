@@ -327,7 +327,19 @@
     try { this.installe(); } catch (e) { if (window.console) console.error(e); return null; }
     toile.addEventListener('webglcontextlost', function (e) { e.preventDefault(); moi.perdu = true; }); toile.addEventListener('webglcontextrestored', function () { moi.perdu = false; moi.installe(); moi.peins(moi.vu, 0, 0); });
   }
-  Plante.prototype.portrait = function () { var gl = this.gl; gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); var t = this.moine = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, V_MOINE.i); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
+  /* 19-12 : sur iPhone, l'image n'arrive pas toujours dans la carte graphique (rectangle noir) : relue en tout petit, puis renvoyée par une copie ; sans elle, le moine n'est pas dessiné. */
+  Plante.prototype.portrait = function () {
+    var I = V_MOINE.i, c, moi = this; this.envoie(I); if (this.vientBien(I)) { this.ratesM = 0; return; }
+    c = document.createElement('canvas'); c.width = I.naturalWidth || I.width; c.height = I.naturalHeight || I.height; c.getContext('2d').drawImage(I, 0, 0); this.envoie(c); if (this.vientBien(I)) { this.ratesM = 0; return; }
+    this.moine = null; this.ratesM = (this.ratesM || 0) + 1; if (this.ratesM < 6) setTimeout(function () { if (!moi.perdu && !moi.moine) { moi.portrait(); if (moi.moine && moi.vu !== undefined) moi.peins(moi.vu, moi.tv || 0, 0); } }, 140 * this.ratesM);
+  };
+  Plante.prototype.vientBien = function (I) {
+    var gl = this.gl, n = 0, w = I.naturalWidth || I.width, h = I.naturalHeight || I.height, f = gl.createFramebuffer(), p, i, mi = 255, ma = 0; while (Math.max(w, h) >> n > 32) n++; w = Math.max(1, w >> n); h = Math.max(1, h >> n);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.moine, n);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) { p = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, p); for (i = 3; i < p.length; i += 4) { if (p[i] < mi) mi = p[i]; if (p[i] > ma) ma = p[i]; } }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); return ma - mi > 60;
+  };
+  Plante.prototype.envoie = function (source) { if (this.moine) this.gl.deleteTexture(this.moine); var gl = this.gl; gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); var t = this.moine = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
   /* Le méditant respire : le ventre et la poitrine se gonflent, les épaules et la tête montent un peu ; les jambes ne bougent pas. b : souffle, 0 (vide) à 1 (plein) ; n : léger salut de la tête */
   Plante.prototype.medite = function (o, b, n) {
     var F = FILET, c = 0, i, j, gl = this.gl; for (j = 0; j <= MH; j++) {
