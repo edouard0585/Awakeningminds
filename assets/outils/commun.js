@@ -60,7 +60,8 @@
     var c = ac(); if (!c) return;
     geste = performance.now();
     try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {}
-    if (!carteT) carte({ titre: document.title.split(/ ?: | \| | · /)[0] });   // le nom de l'outil, sauf si l'outil dit mieux (sons.js)
+    // le nom de l'outil, sauf si l'outil dit mieux (sons.js) ; dans l'app, celui qu'elle affiche en haut de l'écran
+    if (!carteT) carte({ titre: window.__mdApp && window.__mdApp.nom || document.title.split(/ ?: | \| | · /)[0] });
   }
   // 19-12 (essai iPhone) : écran verrouillé, casque, montre. Le téléphone n'affichait que « meditadream.com », sans image ni bouton.
   // MDO.carte({titre, image, joue, lire, pause}) : ce qui joue, son image, et les boutons lecture et pause de l'outil.

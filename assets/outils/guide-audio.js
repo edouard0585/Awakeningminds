@@ -371,7 +371,7 @@
     }
     if (MS) {
       try {
-        MS.metadata = new window.MediaMetadata({ title: G.titre, artist: 'MeditaDream', artwork: [
+        MS.metadata = new window.MediaMetadata({ title: window.__mdApp && window.__mdApp.nom || G.titre, artist: 'MeditaDream', artwork: [
           { src: '/assets/brand/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/brand/icon-512.png', sizes: '512x512', type: 'image/png' }] });
       } catch (e) {}
       var act = function (n, f) { try { MS.setActionHandler(n, f); } catch (e) {} };
