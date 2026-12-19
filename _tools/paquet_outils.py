@@ -11,8 +11,16 @@ offline »). Ce script lit les pages construites du site, telles qu'elles sont p
       au sien et ne prend que ce qui a changé. À lancer APRÈS la construction du site, AVANT l'envoi. Mêmes pages, mêmes
       octets : rien n'est touché si rien n'a changé. --verifier : n'écrit rien, rend 1 si le dossier est en retard.
   python3 paquet_outils.py dessins <dépôt du site>
-      donne l'empreinte des dessins des défis, à recopier dans DESSINS (plus bas) une fois qu'Edouard les a acceptés. Les autres ne
-      vont jamais dans l'app : ses pages montrent alors la barre de progression, comme un défi sans dessin.
+      donne l'empreinte des anciens dessins des défis (une image par étape), à recopier dans DESSINS (plus bas) si Edouard en accepte un.
+      Les autres ne vont jamais dans l'app : ses pages montrent alors la barre de progression, comme un défi sans dessin.
+  python3 paquet_outils.py poids <dépôt du site> <outilsPaquet.json d'un aperçu>
+      dit, par langue, ce que prendra un téléphone qui a cet aperçu. Rend 1 au-delà de 8 Mo : il ne prendrait alors que les pages,
+      sans les dessins.
+
+Les plantes vivantes des défis (18-12, acceptées par Edouard : « mets les défis sur le site et dans mon aperçu ») ne passent pas par DESSINS :
+vivant.js, et leurs images de assets/outils/defis/vivant/ (décor, annonce, vignettes, moine) entrent avec les pages qui les citent. Les
+grandes planches de secours jours-*.webp ne sont citées par aucune page (scenes.js en déduit l'adresse) : elles restent en ligne, et sans
+réseau une page qui ne peut pas animer la plante montre la vignette du jour.
 
 Un fichier introuvable, une page sans outil ou une forme inconnue arrêtent tout (code 2), et rien n'est écrit : l'app garde ce
 qu'elle a.
@@ -46,6 +54,11 @@ CHEMINS = {
     'sons': ('fr/outils/bruit-blanc-sons-relaxants.html', 'en/tools/white-noise-nature-sounds.html', 'es/herramientas/ruido-blanco-sonidos-relajantes.html'),
 }
 # une image par étape, trois tailles sur le site : la scène (en hauteur), la vignette, la carte (en largeur). L'app garde la scène.
+# Le plus petit dessin en hauteur d'au moins cette largeur : le cadre fait 335 points, soit 1 005 pixels sur un iPhone à trois pixels
+# par point ; en 720, le trait d'encre devient flou. Les quatre défis pèsent alors plus de 8 Mo : ils entrent avec un aperçu, et le
+# rafraîchissement ne porte ensuite que les changements.
+LARGEUR_SCENE = 1080
+PLAFOND = 8_000_000   # celui de src/lib/outilsRafraichir.ts
 SCENE = re.compile(r'^(/assets/outils/defis/([a-z0-9-]+)/etape-\d\d)-(\d+(?:x\d+)?)\.webp$')
 # 18-12 : Edouard voit les dessins des défis avant qu'ils n'entrent dans l'app, et refuse les premiers (arbre et jardin en 3D).
 # {scène: empreinte des dessins acceptés}. Une scène absente d'ici, ou dont une image a changé, est retirée des pages de l'app, dans le
@@ -136,6 +149,16 @@ def utile(e):
     return e['tag'] in ('template', 'style')
 
 
+def tete_sans_blancs(h):
+    """20-12 : dans l'en-tête, les blancs entre deux balises ne comptent pas. La construction complète et le robot du blog n'y rangent
+    pas la mesure au même endroit : le blanc déplacé donnait un autre nom au même contenu, donc un téléchargement pour rien."""
+    fin = h.find('</head>')
+    if fin < 0:
+        return h
+    bouts = re.split(r'(<(?:script|style|title)\b[\s\S]*?</(?:script|style|title)>)', h[:fin])
+    return ''.join(b if i % 2 else re.sub(r'\s*(<[^>]+>)\s*', r'\1', b).strip() for i, b in enumerate(bouts)) + h[fin:]
+
+
 def coupe(s, trous):
     """Le texte sans les passages [a, b, remplacement]."""
     out, i = [], 0
@@ -210,6 +233,7 @@ def reduit(h, nom):
             return ''
         return f'<script>⟦={a.group(1)}⟧</script>'
     h = re.sub(r'<script\b([^>]*)>([\s\S]*?)</script>', script, h)
+    h = tete_sans_blancs(h)
     if re.search(r'googletagmanager|clarity\.ms|fonts\.g(oogleapis|static)\.com', h):
         raise Arret(f'{nom} : il reste une adresse de mesure ou de police externe')
     return h, fin
@@ -275,7 +299,7 @@ class Paquet:
         return garde if adresse in self._membres[base] else (adresse if self.existe(adresse) else None)
 
     def portrait(self, etape):
-        """La plus grande image en hauteur d'une étape de défi, quel que soit le nom de sa taille."""
+        """L'image en hauteur d'une étape de défi que l'app garde, quel que soit le nom de sa taille."""
         if etape not in self._portraits:
             dossier, debut = etape.rsplit('/', 1)
             hautes = []
@@ -283,7 +307,8 @@ class Paquet:
                 d = n.startswith(debut + '-') and SCENE.match(f'{dossier}/{n}') and dimensions(self.octets(f'{dossier}/{n}'))
                 if d and d[1] > d[0]:
                     hautes.append((d, f'{dossier}/{n}'))
-            self._portraits[etape] = max(hautes)[1] if hautes else None
+            larges = [x for x in hautes if x[0][0] >= LARGEUR_SCENE]
+            self._portraits[etape] = min(larges)[1] if larges else max(hautes)[1] if hautes else None
         return self._portraits[etape]
 
     def dessins(self):
@@ -735,12 +760,28 @@ def mode_site(depot, verifier):
     return 0
 
 
+def mode_poids(depot, paquet):
+    P, trop = Paquet(depot).lire(), False
+    with open(paquet, encoding='utf-8') as f:
+        la = {k: x[4] for k, x in json.load(f)['t'].items()}
+    for l, x in index_site(P, contenu(P))[0].items():
+        m = {v[0]: (v[1], bool(SCENE.match(k))) for k, v in x['t'].items() if la.get(k) != v[0]}
+        n = sum(o for o, _ in m.values())
+        trop = trop or n > PLAFOND
+        print(f'{l} : {len(m)} fichiers à prendre, {n / 1e6:.2f} Mo, dont {sum(o for o, d in m.values() if d) / 1e6:.2f} Mo de dessins'
+              + (' · TROP : au-delà de 8 Mo, le téléphone laisse les dessins de côté' if n > PLAFOND else ''))
+    prudence(P)
+    return 1 if trop else 0
+
+
 def main(a):
     if len(a) >= 3 and a[0] == 'app':
         mode_app(a[1], a[2], '--refaire' in a[3:])
         return 0
     if len(a) >= 2 and a[0] == 'site':
         return mode_site(a[1], '--verifier' in a[2:])
+    if len(a) == 3 and a[0] == 'poids':
+        return mode_poids(a[1], a[2])
     if len(a) == 2 and a[0] == 'dessins':
         for s, (e, l, o) in Paquet(a[1]).scenes.items():
             print(f"{s} : '{e}', {len(l)} images, {ko(o)}, " + ('accepté' if DESSINS.get(s) == e else 'pas dans l’app'))
