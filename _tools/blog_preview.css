@@ -381,6 +381,13 @@ article.post .cta a:hover{transform:translateY(-2px)}
 .rel-grid .n{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--gold);background:linear-gradient(135deg,#1b1631,#261d44)}
 .rel-grid h3{font-size:19px!important;line-height:1.25;color:#fff3da!important;margin:14px 16px 16px!important;font-weight:500}
 @media(max-width:720px){.rel-grid{grid-template-columns:1fr}.rel-grid a{flex-direction:row}.rel-grid img,.rel-grid .n{width:120px;aspect-ratio:1;flex:0 0 120px}.rel-grid h3{font-size:17px!important;margin:12px 14px!important}}
+.rel .rel-grid li{margin:0}
+article.post .rel a{text-decoration:none}
+.rel-l{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:24px 0 0;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.rel-l b{flex:0 0 100%;text-align:center;font-weight:500;font-size:15px;color:#cfc3a4;margin:0 0 3px}
+article.post .rel-l a{padding:8px 15px;border:1px solid rgba(212,175,106,.3);border-radius:999px;color:#f3e6c4;font-size:15px;line-height:1.3;transition:border-color .25s}
+article.post .rel-l a:hover{border-color:rgba(212,175,106,.75)}
+@media(max-width:720px){.rel{margin-top:38px}.rel>h2{font-size:25px;margin-bottom:16px}.rel-grid{gap:11px}.rel-grid a{align-items:center}.rel-grid img,.rel-grid .n{width:96px;flex-basis:96px}.rel-l{margin-top:20px;gap:8px}}
 .bidx .alist{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .bidx .alist li{margin:0}
 .bidx .alist a{flex-direction:column;gap:0;padding:0;overflow:hidden;height:100%;border-radius:20px;border-color:rgba(212,175,106,.16);transition:transform .25s,border-color .25s}

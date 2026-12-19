@@ -63,6 +63,12 @@ def cibles(lang):
         d = json.load(open(os.path.join(ROOT, '_tools', 'liens_cles.json'), encoding='utf-8')).get(lang, [])
     except Exception:
         return []
+    try:   # 19-12 : mots de la 2e page de Google (11 à 20) et mots partagés par plusieurs pages : une seule page par mot, et ce fichier passe devant
+        p = json.load(open(os.path.join(ROOT, '_tools', 'liens_cles_portee.json'), encoding='utf-8')).get(lang, [])
+        deja = {m.lower() for m, _ in p}
+        d = p + [x for x in d if x[0].lower() not in deja]
+    except Exception:
+        deja = set()
     try:   # 09-12 : mots des outils gratuits (fichier à part : la carte des mots-clés réécrit liens_cles.json sans les connaître)
         pris = {m.lower() for m, _ in d}
         d = d + [x for x in json.load(open(os.path.join(ROOT, '_tools', 'liens_cles_outils.json'), encoding='utf-8')).get(lang, [])
@@ -73,8 +79,8 @@ def cibles(lang):
     for mot, url in d:
         if len(mot.split()) < 2 or not os.path.exists(_fichier(url)): continue
         rx = motif(mot)
-        if rx: out.append((len(mot), rx, url, _cle(mot)))
-    return [(rx, url, cle) for _, rx, url, cle in sorted(out, key=lambda x: -x[0])]
+        if rx: out.append((len(mot), rx, url, _cle(mot), mot.lower() in deja))
+    return [(rx, url, cle, devant) for _, rx, url, cle, devant in sorted(out, key=lambda x: -x[0])]
 
 
 def _deja(url, hrefs):
@@ -164,34 +170,40 @@ def lier(page, lang, url_page, cib):
         maxi = min(maxi, max(0, TOTAL_BLOG - _internes(parts)))
     textes = '\n'.join(p for p in parts if p and not p.startswith('<'))
     plie = _plie(textes)
-    cib = [(rx, url) for rx, url, cle in cib if all(w in plie for w in cle) and rx.search(textes)]   # 18-12 : seulement les mots présents quelque part dans la page (même résultat, plus vite)
-    pile, n, faits = [], 0, set()
-    for k, p in enumerate(parts):
-        if p.startswith('<'):
-            m = re.match(r'<\s*(/)?\s*([a-zA-Z0-9]+)([^>]*)>', p)
-            if not m: continue
-            tag = m.group(2).lower()
-            if tag in VIDES or p.endswith('/>'): continue
-            if m.group(1):
-                while pile and pile.pop()[0] != tag: pass
-            else:
-                pile.append((tag, m.group(3)))
-            continue
-        if n >= maxi: break
-        if not p.strip(): continue
-        tags = {t for t, _ in pile}
-        if not tags & {'p', 'li'} or tags & INTERDITS: continue
-        if any(x in a for _, a in pile for x in EXCLUS): continue
-        q = par.get(k)
-        if q is not None and nb.get(q, 0) >= PAR_MAX: continue   # 11-12 : paragraphe déjà à 2 liens internes
-        for rx, url in cib:
-            if url == url_page or url in faits or _deja(url, hrefs): continue
-            m = rx.search(p)
-            if m:
-                parts[k] = p[:m.start()] + f'<a href="{url}" class="lien-cle">' + p[m.start():m.end()] + '</a>' + p[m.end():]
-                faits.add(url); n += 1
-                if q is not None: nb[q] = nb.get(q, 0) + 1
-                break
+    cib = [(rx, url, devant) for rx, url, cle, devant in cib if all(w in plie for w in cle) and rx.search(textes)]   # 18-12 : seulement les mots présents quelque part dans la page (même résultat, plus vite)
+    n, faits = 0, set()
+    for premiers in (True, False):   # 19-12 : d'abord les mots proches de la première page (liens_cles_portee.json), puis tous les autres
+        lot = [(rx, url) for rx, url, devant in cib if devant or not premiers]
+        if not lot or n >= maxi: continue
+        if not premiers:   # les liens du premier passage sont dans le texte : on redécoupe
+            parts = TAG.split(''.join(parts)); par, nb = _paragraphes(parts, url_page)
+        pile = []
+        for k, p in enumerate(parts):
+            if p.startswith('<'):
+                m = re.match(r'<\s*(/)?\s*([a-zA-Z0-9]+)([^>]*)>', p)
+                if not m: continue
+                tag = m.group(2).lower()
+                if tag in VIDES or p.endswith('/>'): continue
+                if m.group(1):
+                    while pile and pile.pop()[0] != tag: pass
+                else:
+                    pile.append((tag, m.group(3)))
+                continue
+            if n >= maxi: break
+            if not p.strip(): continue
+            tags = {t for t, _ in pile}
+            if not tags & {'p', 'li'} or tags & INTERDITS: continue
+            if any(x in a for _, a in pile for x in EXCLUS): continue
+            q = par.get(k)
+            if q is not None and nb.get(q, 0) >= PAR_MAX: continue   # 11-12 : paragraphe déjà à 2 liens internes
+            for rx, url in lot:
+                if url == url_page or url in faits or _deja(url, hrefs): continue
+                m = rx.search(p)
+                if m:
+                    parts[k] = p[:m.start()] + f'<a href="{url}" class="lien-cle">' + p[m.start():m.end()] + '</a>' + p[m.end():]
+                    faits.add(url); n += 1
+                    if q is not None: nb[q] = nb.get(q, 0) + 1
+                    break
     return page[:i] + ''.join(parts) + page[j:], n
 
 

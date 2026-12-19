@@ -762,9 +762,9 @@ ICONES_APP = {
     'symboles': ('noeud-sans-fin', {'fr': 'Nœud sans fin doré', 'en': 'Golden endless knot', 'es': 'Nudo infinito dorado'}),
     'programme': ('escalier-lanternes', {'fr': 'Escalier fleuri bordé de lanternes', 'en': 'Flowered stairway lined with lanterns', 'es': 'Escalera florida con faroles'}),
     'defi7': ('lotus-rose', {'fr': 'Lotus rose ouvert sur ses feuilles', 'en': 'Pink lotus open on its leaves', 'es': 'Loto rosa abierto sobre sus hojas'}),   # 18-12 : l'icône de chaque défi est sa plante
-    'defi14': ('bambous', {'fr': 'Tiges de bambou et leurs feuilles', 'en': 'Bamboo stems with their leaves', 'es': 'Tallos de bambú con sus hojas'}),
+    'defi14': ('bosquet-fontaine-bambou', {'fr': 'Bosquet de bambous et sa fontaine', 'en': 'Bamboo grove with its little fountain', 'es': 'Bosquecillo de bambú con su fuente'}),   # 19-12 : Edouard n'aimait pas les icônes 14 et 21 jours
     'defis': ('jardin-pont-rouge', {'fr': 'Jardin japonais avec un pont rouge', 'en': 'Japanese garden with a red bridge', 'es': 'Jardín japonés con un puente rojo'}),
-    'defi21': ('grand-arbre', {'fr': 'Grand arbre au feuillage vert', 'en': 'Tall tree with green leaves', 'es': 'Gran árbol de hojas verdes'}),
+    'defi21': ('arbre-ile-cascade', {'fr': 'Grand arbre sur son île, avec une cascade', 'en': 'Tall tree on its island, with a waterfall', 'es': 'Gran árbol en su isla, con una cascada'}),
     'mandala': ('mandala-colore', {'fr': 'Mandala coloré aux motifs tibétains', 'en': 'Colorful Tibetan-style mandala', 'es': 'Mandala colorido de estilo tibetano'}),
     'chrono': ('sablier-bois-laiton', {'fr': 'Sablier en bois et laiton', 'en': 'Wood and brass hourglass', 'es': 'Reloj de arena de madera y latón'}),
     'hub': ('coffre-aux-tresors', {'fr': 'Coffre aux trésors ouvert', 'en': 'Open treasure chest', 'es': 'Cofre del tesoro abierto'}),
