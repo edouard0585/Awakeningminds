@@ -349,7 +349,7 @@
   function pseudo(on) {
     el.g.classList.toggle('ch-plein', on);
     var st = root.closest('.ot-stage'); if (st) st.style.zIndex = on ? '100' : '';   // passe devant l'en-tête collant du site
-    document.documentElement.style.overflow = on ? 'hidden' : '';
+    document.documentElement.style.overflow = on ? 'hidden' : ''; document.documentElement.classList.toggle('ch-fs-on', on);   // 19-12 : l'app cache son en-tête
     document.body.style.overflow = on ? 'hidden' : '';
     majPlein();
   }

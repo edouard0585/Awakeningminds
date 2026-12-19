@@ -222,6 +222,11 @@
       : debut ? M.t('st_pause')
       : M.t(n === 1 ? 'st_pret1' : 'st_pret', { n: n });
     el.part.disabled = !n; el.raz.disabled = !n; el.nuitb.disabled = !n;
+    if (n && debut) {   // 19-12 : l'écran verrouillé montre les sons choisis, et ses boutons commandent le mélange
+      var un = tu[liste()[0]], ci = un && un.el.querySelector('img');
+      M.carte({ titre: liste().slice(0, 3).map(nom).join(', '), image: ci && (ci.currentSrc || ci.src), joue: joue,
+        lire: function () { if (!joue) joueTout(); }, pause: function () { pauseTout(); } });
+    }
     var cur = n ? cleMel(actuel()) : '';
     Array.prototype.forEach.call(el.mesUl.querySelectorAll('.so-m'), function (b) {
       var fv = favs[+b.getAttribute('data-f')];
@@ -344,7 +349,7 @@
     if (nuitOn || !liste().length) return;
     nuitOn = true;
     if (nuit.el.parentNode !== document.body) document.body.appendChild(nuit.el);   // hors de la page : rien ne le recouvre
-    nuit.el.hidden = false; document.documentElement.classList.add('so-nuit-ouvert');
+    nuit.el.hidden = false; document.documentElement.classList.add('so-nuit-ouvert', 'md-noir');   // md-noir : l'app éteint aussi son titre
     if (!joue) joueTout(); else M.eveil(true);
     var rq = nuit.el.requestFullscreen || nuit.el.webkitRequestFullscreen;
     nuitPlein = false;
@@ -363,7 +368,7 @@
     if (!nuitOn) return;
     nuitOn = false; clearTimeout(nuitT); clearTimeout(aideT);
     nuit.el.hidden = true; nuit.el.classList.remove('vu', 'aide', 'eveil');
-    document.documentElement.classList.remove('so-nuit-ouvert');
+    document.documentElement.classList.remove('so-nuit-ouvert', 'md-noir');
     M.eveil(false);
     var fe = document.fullscreenElement || document.webkitFullscreenElement;
     if (fe === nuit.el) { var ex = document.exitFullscreen || document.webkitExitFullscreen; try { ex.call(document); } catch (e) {} }

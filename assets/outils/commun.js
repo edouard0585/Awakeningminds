@@ -60,6 +60,25 @@
     var c = ac(); if (!c) return;
     geste = performance.now();
     try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {}
+    if (!carteT) carte({ titre: document.title.split(/ ?: | \| | · /)[0] });   // le nom de l'outil, sauf si l'outil dit mieux (sons.js)
+  }
+  // 19-12 (essai iPhone) : écran verrouillé, casque, montre. Le téléphone n'affichait que « meditadream.com », sans image ni bouton.
+  // MDO.carte({titre, image, joue, lire, pause}) : ce qui joue, son image, et les boutons lecture et pause de l'outil.
+  var MS = navigator.mediaSession, carteT = '', carteB = false;
+  function carte(o) {
+    if (!MS) return;
+    try {
+      if (o.titre && o.titre !== carteT && window.MediaMetadata) {
+        carteT = o.titre;
+        MS.metadata = new window.MediaMetadata({ title: o.titre, artist: 'MeditaDream', artwork: o.image ? [{ src: o.image }]
+          : [{ src: '/assets/brand/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/brand/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+      }
+      if (o.lire && !carteB) {
+        carteB = true;
+        [['play', o.lire], ['pause', o.pause], ['stop', o.pause]].forEach(function (x) { try { MS.setActionHandler(x[0], x[1]); } catch (e) {} });
+      }
+      if (o.joue != null) MS.playbackState = o.joue ? 'playing' : 'paused';
+    } catch (e) {}
   }
   function tampon(url) {
     var c = ac(); if (!c) return Promise.reject(new Error('audio'));
@@ -655,7 +674,7 @@
   });
 
   window.MDO = {
-    D: D, lang: lang, ac: ac, debloque: debloque, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
+    D: D, lang: lang, ac: ac, debloque: debloque, carte: carte, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
     eveil: eveil, garde: garde, lit: lit, bulle: bulle, copie: copie, partage: partage, mesure: mesure,
     horloge: horloge, t: t, melange: melange, reduit: reduit, base: base, surReprise: surReprise, suit: suit,
     seancesApp: seancesApp, surSeancesApp: surSeancesApp, seanceOuverte: seanceOuverte, autresApp: autresApp, minutesDe: minutesDe, dessinApp: dessinApp, jourLocal: jourLocal, blocs: blocs

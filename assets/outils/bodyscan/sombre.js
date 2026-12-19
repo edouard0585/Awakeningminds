@@ -32,6 +32,7 @@
     voile(); v.style.transitionDuration = ''; v.classList.remove('vu', 'part');
     void v.offsetWidth;   // la transition part de l'état visible
     v.classList.add('on'); r.classList.add('ga-voilee');
+    document.documentElement.classList.add('md-noir');   // 19-12 : l'app éteint aussi son titre
     clearTimeout(H); H = setTimeout(function () { if (couvert()) v.classList.add('vu'); }, 7000);   // la consigne s'efface
   }
   function retire(lent) {
@@ -39,7 +40,7 @@
     r.classList.remove('ga-voilee');
     if (!v) return;
     v.style.transitionDuration = lent ? '3s' : '';
-    v.classList.remove('on');
+    v.classList.remove('on'); document.documentElement.classList.remove('md-noir');
   }
   function arme() { clearTimeout(T); if (on && lecture()) T = setTimeout(couvre, 8000); }
   function reveil() {

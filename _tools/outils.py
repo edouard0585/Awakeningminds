@@ -1481,7 +1481,7 @@ def contexte(ap, bb, lang, cle, cat, P, d):
 # 11-12 : pictogrammes des sons d'ambiance (minuteur, sons, body scan, Jacobson, mandala) : nom de fichier, texte
 # alternatif et titre descriptifs dans la langue de la page (audit des images : ni alt vide ni nom d'un seul mot).
 FICHIER_SON = {'pluie': 'son-pluie', 'ocean': 'son-ocean', 'riviere': 'son-riviere', 'foret': 'son-foret',
-               'oiseaux': 'son-oiseaux', 'nuit': 'son-rossignol', 'feu': 'son-feu-de-bois', 'bols': 'son-bols-de-cristal',
+               'oiseaux': 'son-oiseaux', 'nuit': 'son-rossignol-nuit', 'feu': 'son-feu-de-bois', 'bols': 'son-bols-de-cristal',
                'carillons': 'son-carillons', 'monocorde': 'son-monocorde', 'aum': 'son-aum',
                'f432': 'son-nappe-432-hz', 'f528': 'son-nappe-528-hz'}
 ALT_SON = {'fr': 'Pictogramme du son « {n} »', 'en': '{n} sound icon', 'es': 'Pictograma del sonido «{n}»'}

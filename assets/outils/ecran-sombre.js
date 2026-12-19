@@ -41,6 +41,8 @@
     }
     function actif() { try { return !!o.actif(); } catch (e) { return false; } }
     function couvert() { return !!v && v.classList.contains('on'); }
+    // 19-12 : la page dit qu'elle est noire (classe md-noir) : l'app éteint alors aussi son titre et sa barre du haut
+    function noir(x) { document.documentElement.classList.toggle('md-noir', x); }
     function voile() {
       if (v) return v;
       if (!document.getElementById('md-voile-css')) {
@@ -59,7 +61,7 @@
       var hote = document.fullscreenElement || document.webkitFullscreenElement || document.body;
       if (v.parentNode !== hote) hote.appendChild(v);
       void v.offsetWidth;   // la transition part de l'état visible
-      v.classList.add('on');
+      v.classList.add('on'); noir(true);
       if (o.quand) try { o.quand(true); } catch (e) {}
       clearTimeout(H); H = setTimeout(function () { if (couvert()) v.classList.add('vu'); }, 7000);
     }
@@ -67,7 +69,7 @@
       clearTimeout(T); clearTimeout(H);
       if (!v) return;
       v.style.transitionDuration = lent ? '3s' : '';
-      v.classList.remove('on');
+      v.classList.remove('on'); noir(false);
       if (o.quand) try { o.quand(false); } catch (e) {}
     }
     function arme() { clearTimeout(T); if (on && actif()) T = setTimeout(couvre, delai); }
