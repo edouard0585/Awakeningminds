@@ -422,7 +422,7 @@ CSS = """
 .df-bas{margin-top:26px}
 @media(max-width:700px){
  .df-themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .df-themes label{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:12px 8px}
+ .df-themes label{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:12px 4px}
  .df-themes small{display:none}
  .df-mins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .df-mins label{min-width:0;padding:10px 6px}
@@ -431,8 +431,9 @@ CSS = """
  .df-serie{min-width:58px}
  .df-jour{padding:16px 14px 18px}
  .df-jc{font-size:16px}
- .df-stades img{width:62px;height:62px}
- .df-stades::before{top:31px}
+ .df-stades{grid-template-columns:repeat(4,minmax(min-content,1fr));gap:8px 5px}
+ .df-stades img{width:100%;max-width:62px;height:auto;aspect-ratio:1}
+ .df-stades::before{top:28px}
  .df-stades b{font-size:14.5px}
  .df-go .ot-btn{width:100%}
 }

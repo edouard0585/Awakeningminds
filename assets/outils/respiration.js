@@ -763,6 +763,9 @@
   choisir(tech, false);
   cocherSon();
   cocherVitesse();
+  /* 19-12 : texte agrandi au maximum : si les trois colonnes des techniques débordent de la carte, elles passent à deux. */
+  function ranger() { el.tech.classList.remove('deux'); if (el.tech.scrollWidth > el.tech.clientWidth + 1) el.tech.classList.add('deux'); }
+  if (el.tech) { ranger(); window.addEventListener('resize', ranger); if (document.fonts && document.fonts.ready) document.fonts.ready.then(ranger); }
   var ra = document.getElementById('resp-a-' + ambiance); if (ra) ra.checked = true;   // tour 2 (12-12)
   window.addEventListener('hashchange', function () {
     var x = (location.hash || '').slice(1);
