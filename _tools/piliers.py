@@ -368,6 +368,8 @@ def app_block(ap, lang, key, s, cat, P):
     c = CFG[key]; t = ap.L[lang]; lb = LBL[lang]; cats = cat['categories']
     a = s.get('app', {})
     h = f'<section id="app" class="pl-app"><h2>{E(a.get("h2", lb["practice"]))}</h2>' + ''.join(f'<p>{rich(x)}</p>' for x in a.get('intro', []))
+    import ecrans   # 19-12 : les écrans de l'app qui parlent de ce thème
+    h += ecrans.bloc(lang, ecrans.PILIERS.get(key))
     if c['cats']:
         h += f'<h3>{E(lb["app_cats"])}</h3><ul class="pl-catg">'
         for cid in c['cats']:

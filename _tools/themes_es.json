@@ -11,6 +11,9 @@
     "p": [
      "La familia de la naturaleza reúne cinco grabaciones reales, sin melodía, que no piden nada a tu atención. «Sotobosque» te lleva a un bosque de los Países Bajos lleno de pájaros. «Gran bosque» suena a un bosque inmenso del norte, con sus cantos de aves. Son dos sonidos del bosque para dormir o para leer. Para una meditación, sonidos de la naturaleza así dejan todo el espacio a la voz.",
      "Si buscas sonidos de lluvia para dormir, empieza por «Tras la lluvia»: el agua cae sobre una selva tropical. «Torrente» es un arroyo de las Tierras Altas de Escocia. «Olas» es un sonido de olas para dormir: el vaivén del océano, sin melodía. Hay quien lo prefiere a cualquier música para meditar: olas del mar y nada más. Si el canto de los pájaros te distrae por la noche, quédate con el agua."
+    ],
+    "ecrans": [
+     "ambiances"
     ]
    },
    {
@@ -39,6 +42,9 @@
     "p": [
      "Con «Ambiente con tiempo», escuchas un sonido solo durante el tiempo que elijas: 5, 10, 15, 20, 30 o 45 minutos, o una hora. Al final, el sonido se apaga en un fundido de seis segundos, sin corte brusco. Y sigue sonando aunque la pantalla se bloquee. Sirve para leer, para una siesta o para el rato antes de dormir. Y puedes cambiar de sonido cada noche.",
      "Durante las meditaciones guiadas, estos mismos sonidos pueden acompañar la voz como una capa suave. Una meditación, lluvia de fondo, el teléfono en modo avión: así empiezan muchas noches. Gran parte de lo que se encuentra para meditar está en inglés; aquí la voz te habla en español. Las meditaciones se descargan una vez y luego funcionan sin conexión: solo la primera escucha necesita internet."
+    ],
+    "ecrans": [
+     "sons"
     ]
    },
    {
@@ -122,6 +128,9 @@
      "Date las gracias también a ti: por un esfuerzo, una decisión, un paso adelante.",
      "Si un día no sale nada, escribe una sola línea. La constancia importa más que la cantidad.",
      "Relee de vez en cuando las páginas anteriores, sin juzgarlas."
+    ],
+    "ecrans": [
+     "gratitude"
     ]
    },
    {
@@ -199,7 +208,6 @@
   "sections": [
    {
     "h2": "¿Cómo funciona este oráculo de meditación?",
-    "shot": "es-03-oraculo.webp",
     "p": [
      "En la pantalla hay una sola pregunta: «¿Cómo te sientes?». Respondes como le hablarías a un amigo: «estoy agobiado en el trabajo», «no puedo dormir», «me siento triste y sola».",
      "El Oráculo te contesta con una frase, escrita letra a letra, y aparecen tres cartas. Toca una carta para ver la meditación y su duración, y empezar la sesión."
@@ -208,6 +216,9 @@
      "El botón «Sorpréndeme» saca tres meditaciones al azar.",
      "Puedes volver a preguntar todas las veces que quieras.",
      "Todo ocurre en tu teléfono: nada de lo que escribes se envía."
+    ],
+    "ecrans": [
+     "oracle"
     ]
    },
    {
@@ -224,6 +235,9 @@
     "p": [
      "Debajo de las cartas, el Oráculo te ofrece consejos para el día. Cuanto más usas la app, más se parecen a ti: se basan en tus diarios, en las impresiones que anotas tras las sesiones, en tus guías y tus favoritos, y a veces retoman tus propias palabras.",
      "Al principio, cuando aún te conoce poco, elige entre casi un centenar de consejos sobre catorce temas: respiración, sueño, gratitud, atención al cuerpo…"
+    ],
+    "ecrans": [
+     "progression"
     ]
    },
    {
@@ -270,7 +284,6 @@
   "sections": [
    {
     "h2": "¿Cómo crece tu dragón compañero?",
-    "shot": "es-01-inicio.webp",
     "p": [
      "Crece con el total de tus minutos de meditación, en once etapas. El huevo eclosiona a los 10 minutos, el dragón joven llega tras una hora de práctica, el explorador a los 300 minutos, el guardián a los 1000 y el dragón cósmico, la última etapa, a los 4000 minutos."
     ],
@@ -292,6 +305,9 @@
      "young",
      "guardian",
      "cosmic"
+    ],
+    "ecrans": [
+     "dragon"
     ]
    },
    {
@@ -299,6 +315,10 @@
     "p": [
      "Tu dragón vive en una isla suspendida en el cielo, que evoluciona con él: una roca, una pradera, un arbolito, un gran árbol, una cascada, cristales, un templo y, al final, una isla cósmica.",
      "Se posa, cambia de sitio, medita en el suelo y luego sale a volar. El cielo sigue tu hora: día, atardecer, noche estrellada con sus planetas, una aurora algunas noches y visitantes que cruzan el cielo."
+    ],
+    "ecrans": [
+     "survol",
+     "passeport"
     ]
    },
    {
@@ -358,13 +378,15 @@
   "sections": [
    {
     "h2": "¿Qué diarios hay en la app?",
-    "shot": "es-06-diarios.webp",
     "ul": [
      "El diario de sueños, para anotar tus sueños al despertar: sus lugares, sus personajes, lo que te hicieron sentir y los que se repiten.",
      "El diario de gratitud, para guardar cada día lo que te hizo bien y lo que te llevas de ello.",
      "El diario emocional, para poner nombre a lo que sientes, buscar el porqué y ver cómo evoluciona.",
      "El diario de señales, o diario de sincronicidades, para las coincidencias que te llaman la atención, lo que pensaste en el momento y después, con perspectiva.",
      "El diario espiritual, para relatar tus experiencias interiores y las tomas de conciencia que dejan."
+    ],
+    "ecrans": [
+     "journaux"
     ]
    },
    {
@@ -374,6 +396,9 @@
      "Para anotar los sueños, no intentes contarlo todo. Escribe lo que quede, aunque sea un fragmento: una imagen, un lugar, una emoción.",
      "Añade una palabra sobre lo que el sueño te hizo sentir.",
      "Relee tus notas cada semana: los sueños que se repiten y los símbolos insistentes aparecen solos. Es también el primer paso hacia los sueños lúcidos."
+    ],
+    "ecrans": [
+     "journalreves"
     ]
    },
    {
@@ -384,7 +409,6 @@
    },
    {
     "h2": "El historial de tus sesiones",
-    "shot": "es-08-historial.webp",
     "p": [
      "Cada meditación que terminas entra en tu historial, con su fecha y su duración: es tu diario de meditación. Puedes anotar tus impresiones, sobre ocho temas de reflexión, y releerlas más tarde para ver el camino recorrido."
     ]
@@ -428,12 +452,14 @@
   "sections": [
    {
     "h2": "¿Cómo hacer una meditación guiada en la app?",
-    "shot": "es-07-mis-meditaciones.webp",
     "ol": [
      "Ponle un título, elige el idioma (español, francés o inglés) y la categoría donde guardarla.",
      "Escribe tu texto, una frase por línea. La vista previa te indica cuántas frases tiene y la duración estimada.",
      "Añade silencios: una línea «3 sec» sola entre dos frases, o [10] para diez segundos. Una línea vacía también deja respirar el texto.",
      "Pulsa reproducir: una voz de tu teléfono te lee la meditación, incluso sin conexión."
+    ],
+    "ecrans": [
+     "mesmeditations"
     ]
    },
    {
@@ -733,7 +759,6 @@
    },
    {
     "h2": "MeditaDream: 144 meditaciones en español, sin suscripción",
-    "shot": "es-01-inicio.webp",
     "p": [
      "Sí, 100 % gratis: sin meditaciones de pago, sin suscripción, sin anuncios, sin compras dentro de la app.",
      "La mitad de las meditaciones y los 17 mundos están abiertos desde la instalación. El resto se abre a los 40 puntos, que se ganan practicando y nunca se compran. Una meditación cuenta a partir de la mitad."
@@ -742,6 +767,9 @@
      "144 meditaciones guiadas en 20 categorías.",
      "Dos voces en español, y también en francés e inglés.",
      "Un Oráculo que elige tres meditaciones según cómo te sientes."
+    ],
+    "ecrans": [
+     "accueil"
     ]
    },
    {
@@ -926,6 +954,88 @@
    [
     "MeditaDream: ¿dónde leer opiniones de usuarios?",
     "En las fichas de la app en el App Store y en Google Play: allí cualquier persona puede valorarla y contar su experiencia. Si ya la usas, tu opinión ayuda a otras personas a decidirse. Y si algo no funciona, escríbenos desde la página de soporte: leemos cada mensaje."
+   ]
+  ]
+ },
+ "ecrans": {
+  "slug": "app-de-meditacion-en-imagenes",
+  "seo": "App de meditación en imágenes: MeditaDream por dentro",
+  "desc": "Mira cómo es la app de meditación MeditaDream antes de descargarla: inicio, herramientas de respiración y sueño, retos, dragón, meditaciones y diarios.",
+  "h1": "App de meditación en imágenes: así es MeditaDream por dentro",
+  "lead": "¿Quieres ver la app antes de descargarla? Aquí tienes MeditaDream en 24 pantallas, cuatro por grupo. Toca una imagen para verla en grande.",
+  "sections": [
+   {
+    "id": "essentiel",
+    "h2": "Lo esencial: tu inicio, el Oráculo y los mundos",
+    "p": [
+     "Cada día empieza en tu panel de inicio. Ahí están tu progreso, la sesión que te aconseja el [Oráculo](/es/oraculo-meditacion.html) y tu dragón.",
+     "Después abres la [biblioteca de meditaciones guiadas](/es/meditaciones/) o entras en uno de los [mundos de meditación](/es/mundos/). Cada sesión se descarga una vez y se escucha donde quieras."
+    ],
+    "galerie": "essentiel"
+   },
+   {
+    "id": "outils",
+    "h2": "Herramientas: respiración, body scan y mandala",
+    "p": [
+     "[[avant]]Estas herramientas llegan a la app con la próxima actualización. Ya puedes probarlas todas aquí, en la página de [herramientas de meditación](/es/herramientas/).",
+     "Cada herramienta cabe en una sola pantalla. Una mujer respira contigo, una luz recorre tu cuerpo, un mandala se abre y se cierra."
+    ],
+    "galerie": "outils"
+   },
+   {
+    "id": "defis",
+    "h2": "Retos: una planta que crece con tu práctica",
+    "p": [
+     "Un reto dura entre 7 y 30 días. Con cada sesión terminada, el dibujo avanza: la semilla brota, el tallo sube y todo florece.",
+     "¿Empiezas ahora? Prueba el [reto de 7 días](/es/herramientas/reto-7-dias.html). ¿Quieres algo más largo? Crea tu [reto de 30 días](/es/herramientas/reto-30-dias.html).",
+     "[[avant]]Los retos llegan a la app con la próxima actualización y ya funcionan en esta web."
+    ],
+    "galerie": "defis"
+   },
+   {
+    "id": "dragon",
+    "h2": "Tu dragón, sus viajes y tu pasaporte",
+    "p": [
+     "Sale del huevo tras 10 minutos de meditación y cambia contigo. La página del [dragón compañero](/es/dragon-companero-meditacion.html) cuenta sus once etapas.",
+     "Tú eliges adónde te lleva: un mundo, un lugar sagrado, el Taj Mahal. Cada familia de meditaciones deja además un sello en tu pasaporte."
+    ],
+    "galerie": "dragon"
+   },
+   {
+    "id": "meditations",
+    "h2": "Meditaciones guiadas, tema por tema",
+    "p": [
+     "Cada tema se abre con un dibujo y una frase clara. Por la noche, ve a las [meditaciones para dormir](/es/meditaciones/meditacion-guiada-para-dormir.html). Entre dos reuniones, haz una [meditación de 4 minutos](/es/meditaciones/meditacion-corta-4-minutos.html).",
+     "También puedes ir más lejos: chakras, lugares sagrados o [viaje astral](/es/viaje-astral.html)."
+    ],
+    "galerie": "meditations"
+   },
+   {
+    "id": "journaux",
+    "h2": "Tus diarios y tus propias meditaciones",
+    "p": [
+     "Lo que escribes se queda en tu teléfono. Los [diarios](/es/diario-de-suenos-y-diarios.html) guardan tus sueños, tu gratitud y tus emociones.",
+     "También puedes [crear tu propia meditación](/es/crea-tu-propia-meditacion.html) y dejar que la app te la lea. Un refugio interior y tus [guías espirituales](/es/guias-espirituales.html) completan tu universo."
+    ],
+    "galerie": "journaux"
+   }
+  ],
+  "faq": [
+   [
+    "¿Son pantallas reales de la app?",
+    "Sí. Son de la versión en español, en un iPhone. Solo se han reducido algunos espacios vacíos para que cada dibujo se vea entero. Los sueños y las notas de los diarios son ejemplos."
+   ],
+   [
+    "[[avant]]¿Por qué algunas pantallas dicen «Próxima actualización»?",
+    "Las herramientas, los retos y las sesiones con tu dragón están listos, pero todavía no están en las tiendas. Mientras tanto, las herramientas y los retos ya funcionan en esta web."
+   ],
+   [
+    "¿La app es igual en Android?",
+    "Sí. Tienes las mismas sesiones, las mismas voces y los mismos diarios. Solo cambia la barra de arriba, según el teléfono."
+   ],
+   [
+    "¿Por qué pantalla empiezo?",
+    "Por el Oráculo. Escribe cómo te sientes y te dará tres cartas. Toca la que más te atraiga y empieza tu sesión."
    ]
   ]
  }

@@ -11,6 +11,9 @@
     "p": [
      "The nature family brings together five real recordings. After Rain mixes falling rain with rainforest sounds, for sleep or for a quiet break. The Ocean Waves sound is the ocean itself, wave after wave: plain ocean waves, sounds for sleep at their simplest. Highland Stream carries the steady flow of a stream in the Scottish Highlands.",
      "Two forests complete the family. Woodland was recorded in a forest in the Netherlands, alive with birds. Northwoods takes you to a vast northern forest full of birdsong. Both are gentle forest sounds for sleep, lively without being loud. If you like rain noise for sleep, start with After Rain, then try Ocean Waves on another evening."
+    ],
+    "ecrans": [
+     "ambiances"
     ]
    },
    {
@@ -32,6 +35,9 @@
     "p": [
      "Timed Ambience plays a single sound, with no voice, for the length of time you pick: from 5 minutes to an hour. At the end, the sound fades out over six seconds, then stops. Locking the screen does not interrupt it, so you can put your phone down and close your eyes.",
      "The timer is handy beyond bedtime too. Try ocean waves for relaxation during a break, or half an hour of Highland Stream while you read. On waking, Chinese Flute makes gentle morning meditation music."
+    ],
+    "ecrans": [
+     "sons"
     ]
    },
    {
@@ -118,6 +124,9 @@
      "Think of people too, and what they brought to your day.",
      "Keep it private. It is easier to be honest when no one else will read it.",
      "If you miss a day, simply start again the next one. To keep count, our [21 day gratitude challenge](/en/tools/21-day-challenge.html) gives you a grid to tick, one day at a time."
+    ],
+    "ecrans": [
+     "gratitude"
     ]
    },
    {
@@ -216,7 +225,6 @@
   "sections": [
    {
     "h2": "How the Oracle answers “Which meditation is right for me?”",
-    "shot": "en-03-oracle.webp",
     "p": [
      "The screen asks one question: “How are you feeling?” You answer the way you would talk to a friend: “I feel anxious before a big meeting”, “I can’t sleep, my mind is racing”, “I feel lonely tonight”.",
      "The Oracle replies with a sentence, written letter by letter, then three cards appear. The three cards are guided meditation recommendations: tap one to see the meditation and its length, and start the session."
@@ -225,6 +233,9 @@
      "“Surprise me” draws three meditations at random.",
      "Ask again as many times as you like.",
      "Everything happens on your phone: nothing you write is sent anywhere."
+    ],
+    "ecrans": [
+     "oracle"
     ]
    },
    {
@@ -242,6 +253,9 @@
     "p": [
      "Below the cards, the Oracle offers tips for the day. The more you use the app, the more personal they get: they draw on your journals, the reflections you note after sessions, your guides and your favorites, sometimes in your own words. That makes MeditaDream a personalized meditation app with no account: everything is worked out on your phone.",
      "At first, when it barely knows you, it picks from nearly a hundred tips across fourteen themes: breath, sleep, gratitude, body awareness and more."
+    ],
+    "ecrans": [
+     "progression"
     ]
    },
    {
@@ -284,7 +298,6 @@
   "sections": [
    {
     "h2": "How does dragon meditation work?",
-    "shot": "en-01-home.webp",
     "p": [
      "Your dragon grows with your total minutes of meditation, across eleven stages. The egg hatches after 10 minutes, the young dragon arrives after one hour of practice, the explorer at 300 minutes, the guardian at 1,000, and the cosmic dragon, the final stage, at 4,000 minutes."
     ],
@@ -306,6 +319,9 @@
      "young",
      "guardian",
      "cosmic"
+    ],
+    "ecrans": [
+     "dragon"
     ]
    },
    {
@@ -313,6 +329,10 @@
     "p": [
      "Your dragon lives on an island floating in the sky, and the island evolves with it: a rock, a meadow, a sapling, a great tree, a waterfall, crystals, a temple, then a cosmic island.",
      "It lands, moves around, meditates on the ground, then takes off for a flight. The sky follows your clock: daylight, sunset, a starry night with planets, an aurora on some nights, and visitors crossing the sky."
+    ],
+    "ecrans": [
+     "survol",
+     "passeport"
     ]
    },
    {
@@ -377,13 +397,15 @@
   "sections": [
    {
     "h2": "Which journals are in the app?",
-    "shot": "en-06-journals.webp",
     "ul": [
      "The dream journal, or dream diary, to write down your dreams on waking: places, characters, feelings and the ones that keep coming back.",
      "The gratitude journal, to keep what did you good each day and what you take from it. Sections such as Emotional Growth work as journal prompts for self-growth. They also suit future self journaling.",
      "The emotional journal, to name what you feel, look for why, and watch how it changes. On anxious evenings, try a few lines of journaling: anxiety often feels smaller once it is written down.",
      "The signs journal, for the coincidences that strike you, what you made of them at the time, and later on.",
      "The spiritual journal, to record your inner experiences and the insights they leave behind."
+    ],
+    "ecrans": [
+     "journaux"
     ]
    },
    {
@@ -393,11 +415,13 @@
      "Write down what remains, even a fragment: an image, a place, a feeling. Do not try to tell the whole story.",
      "Add a word about how the dream made you feel.",
      "Read your notes back every week: recurring dreams and insistent symbols show up on their own. Over time, these notes become a personalized dream journal. Many people keep a lucid dream journal this way, as a first step toward lucid dreaming."
+    ],
+    "ecrans": [
+     "journalreves"
     ]
    },
    {
     "h2": "Your session history",
-    "shot": "en-08-history.webp",
     "p": [
      "Every meditation you finish goes into your history, with its date and length. You can note your reflections there, across eight themes, each with a short question. These meditation journal prompts, such as “What became clear or surprised you?”, make journaling for meditation easy. Read your notes later to see how far you have come. At a computer, our online stopwatch keeps a [meditation log](/en/tools/online-stopwatch.html) too, with bars for the past week."
     ]
@@ -453,7 +477,6 @@
   "sections": [
    {
     "h2": "How to write a guided meditation script of your own",
-    "shot": "en-07-my-meditations.webp",
     "p": [
      "Here is how to create a meditation script in the app, in four steps:"
     ],
@@ -462,6 +485,9 @@
      "Write your script, one sentence per line. The preview shows how many sentences you have and the estimated length.",
      "Add silences: a line “3 sec” on its own between two sentences, or [10] for ten seconds. An empty line also lets the script breathe.",
      "Press play: a voice on your phone reads your meditation, even offline."
+    ],
+    "ecrans": [
+     "mesmeditations"
     ]
    },
    {
@@ -537,7 +563,6 @@
   "sections": [
    {
     "h2": "How does the meditation timer app work?",
-    "shot": "en-11-meditation-timer.webp",
     "p": [
      "Tap Timer on the home screen, then choose how long you want to sit: 5, 10, 15, 20, 30, 45, 60, 90 or 120 minutes.",
      "Under “Chime every”, pick a bell every 1, 2, 5 or 10 minutes, or “Off — only at the end”. With a bell, it becomes a meditation interval timer. Press Start: the countdown begins, and you can stop at any time."
@@ -546,6 +571,9 @@
      "The bells still ring when your phone is locked.",
      "It works offline: no account and no connection needed.",
      "This meditation timer app is free, with no ads and no subscription."
+    ],
+    "ecrans": [
+     "minuteurvendu"
     ]
    },
    {
@@ -570,10 +598,12 @@
    },
    {
     "h2": "Timed ambience: one sound, then silence",
-    "shot": "en-12-timed-ambience.webp",
     "p": [
      "Timed ambience plays one ambient sound on its own, with no voice: woodland, after rain, ocean waves, a Chinese flute or a deep drone. For a Buddhist bell sound, pick Resonance, a singing bowl every four minutes.",
      "Choose 5 minutes to 1 hour and set the volume. When the time is up, the sound fades out. It is a gentle way to fall asleep, or to read in calm."
+    ],
+    "ecrans": [
+     "ambiances"
     ]
    },
    {
@@ -848,7 +878,6 @@
    },
    {
     "h2": "MeditaDream, a free Headspace alternative: no subscription, no ads, no account",
-    "shot": "en-01-home.webp",
     "p": [
      "100% free: no paid meditations, no subscription, no ads, no in-app purchases and no premium tier.",
      "Half of the meditations and all 17 worlds are open from the moment you install. The rest opens at 40 points, which you earn by practicing and can never buy. A meditation counts once you are halfway through."
@@ -859,6 +888,9 @@
      "An Oracle that picks three meditations for how you feel right now.",
      "Sleep sounds on a timer that fades out: rain, ocean waves, flutes.",
      "A silent meditation timer with interval bells."
+    ],
+    "ecrans": [
+     "accueil"
     ]
    },
    {
@@ -1047,6 +1079,88 @@
    [
     "Where can I read MeditaDream reviews?",
     "On the app's page in the App Store and on Google Play, where people who use MeditaDream leave their ratings and reviews. You can add your own there. To tell us something directly, write to us from the Support page."
+   ]
+  ]
+ },
+ "ecrans": {
+  "slug": "meditation-app-screenshots",
+  "seo": "Meditation App Screenshots: A Full Look Inside MeditaDream",
+  "desc": "See the MeditaDream meditation app before you download it: dashboard, breathing and sleep tools, challenges, dragon, guided meditations and journals.",
+  "h1": "Meditation app screenshots: MeditaDream from the inside",
+  "lead": "Curious what the app looks like? Here is MeditaDream in 24 screens, four for each family. Tap any picture to see it full size.",
+  "sections": [
+   {
+    "id": "essentiel",
+    "h2": "The essentials: dashboard, Oracle and worlds",
+    "p": [
+     "Your dashboard is where every day starts. Your progress, the session picked by the [meditation Oracle](/en/meditation-oracle.html) and your dragon are all there.",
+     "From there, open the [guided meditation library](/en/meditations/) or step into one of the [meditation worlds](/en/worlds/). Download a session once and it plays anywhere."
+    ],
+    "galerie": "essentiel"
+   },
+   {
+    "id": "outils",
+    "h2": "Tools for breathing, body scan and mandalas",
+    "p": [
+     "[[avant]]These tools are coming to the app in the next update. You can already use all of them here, on the [online meditation tools](/en/tools/) page.",
+     "Each tool fits on a single screen. A woman breathes with you, a light travels through your body, a mandala opens and closes."
+    ],
+    "galerie": "outils"
+   },
+   {
+    "id": "defis",
+    "h2": "Challenges: a plant that grows with your practice",
+    "p": [
+     "A challenge runs from 7 to 30 days. Every session you finish moves the drawing forward: the seed sprouts, the stem climbs, then everything blooms.",
+     "New to meditation? Start with the [7-day challenge](/en/tools/7-day-challenge.html). Want something longer? Build your own [30-day challenge](/en/tools/30-day-challenge.html).",
+     "[[avant]]Challenges join the app with the next update, and they already work on this site."
+    ],
+    "galerie": "defis"
+   },
+   {
+    "id": "dragon",
+    "h2": "Your dragon, its trips and your passport",
+    "p": [
+     "It hatches after 10 minutes of meditation, then changes along with you. Read about its eleven stages on the [dragon companion](/en/meditation-dragon-companion.html) page.",
+     "You decide where it takes you: a world, a sacred place, the Taj Mahal. Every family of meditations also leaves a stamp in your passport."
+    ],
+    "galerie": "dragon"
+   },
+   {
+    "id": "meditations",
+    "h2": "Guided meditations, theme by theme",
+    "p": [
+     "Each theme opens with a drawing and one clear sentence. At night, head for the [guided sleep meditations](/en/meditations/guided-sleep-meditation.html). Between two meetings, take a [4-minute meditation](/en/meditations/4-minute-meditation.html).",
+     "You can also travel further: chakras, sacred places or [astral projection](/en/astral-projection.html)."
+    ],
+    "galerie": "meditations"
+   },
+   {
+    "id": "journaux",
+    "h2": "Your journals and your own meditations",
+    "p": [
+     "What you write stays on your phone. The [journals](/en/dream-journal-app.html) keep your dreams, your gratitude and your emotions.",
+     "You can also [write your own guided meditation](/en/write-your-own-meditation.html) and let the app read it to you. An inner refuge and your [spirit guides](/en/spirit-guides.html) complete the picture."
+    ],
+    "galerie": "journaux"
+   }
+  ],
+  "faq": [
+   [
+    "Are these real screens from the app?",
+    "Yes. They come from the English version of the app, on an iPhone. We only tightened a few empty spaces so that every drawing fits in full. The dreams and notes in the journals are examples."
+   ],
+   [
+    "[[avant]]Why do some screens say “Coming in the next update”?",
+    "The tools, the challenges and the dragon sessions are ready, but they are not in the stores yet. Until then, the tools and the challenges already work on this website."
+   ],
+   [
+    "Does the app look the same on Android?",
+    "Yes. You get the same sessions, the same voices and the same journals. Only the bar at the very top changes from one phone to another."
+   ],
+   [
+    "Which screen should I open first?",
+    "The Oracle. Type how you feel and it hands you three cards. Tap the one that draws you in and your session begins."
    ]
   ]
  }

@@ -604,7 +604,8 @@ def respiration(ap, bb, lang, cat, P, alts):
     else:
         p_img, alt_img, _ = ap.media(IMAGE, lang, 960)
         src = p_img or ap.img_world(IMAGE.split('/')[-1][:-4])
-    secs = ''.join(section_html(ap, lang, x, o, cache, cat, P) for x in d['sections'])
+    import ecrans   # 19-12 : l'outil dans l'app, à la fin de la dernière partie
+    secs = ''.join(section_html(ap, lang, x, o, cache, cat, P) for x in d['sections']) + ecrans.bloc(lang, ecrans.OUTILS['respiration'])
     seances, titres = seances_html(ap, lang, cat, P, d['seances_t'])
     b = d['bloc']; bas = contexte(ap, bb, lang, 'respiration', cat, P, d).bloc_seances(CATEGORIES, b['seances'], b['pourquoi'])   # 18-12
     bas = bas.replace('"../../assets/', '"/assets/')   # 18-12 : cette page est un dossier plus haut que les outils
@@ -1581,6 +1582,7 @@ def section_outil(ap, lang, x, c):
               + ''.join('<tr>' + ''.join(f'<th scope="row">{R(k)}</th>' if i == 0 else f'<td>{R(k)}</td>' for i, k in enumerate(r)) + '</tr>' for r in tb['rows'])
               + '</tbody></table></div>')
     h += ''.join(f'<p>{R(q)}</p>' for q in x.get('p2', []))
+    h += x.get('_ecrans', '')   # 19-12 : écrans de l'app
     if x.get('seances'): h += c.seances(x['seances'], x.get('pourquoi'))
     if x.get('essayer'):
         h += f'<a class="ot-go" href="#outil"{(" data-ot=" + chr(34) + E(x.get("essayer_v", "")) + chr(34)) if x.get("essayer_v") else ""}><span aria-hidden="true">↑</span>{E(x["essayer"])}</a>'
@@ -1610,12 +1612,17 @@ def page_outil(ap, bb, lang, cle, cat, P, alts):
     secs = d.get('sections', [])
     for i, x in enumerate(secs):
         if tag and i == 1: x['_avant'] = f'<figure class="ot-fig">{tag}<figcaption>{E(d.get("legende") or "")}</figcaption></figure>' if d.get('legende') else f'<figure class="ot-fig">{tag}</figure>'
+    import ecrans   # 19-12 : l'outil tel qu'il est dans l'app, dans la partie « Dans l'app »
+    vues = ecrans.bloc(lang, ecrans.OUTILS.get(cle))
+    if not (d.get('app') or {}).get('seances'):
+        for x in secs:
+            if x['id'] == 'app': x['_ecrans'] = vues
     corps = ''.join(section_outil(ap, lang, x, C) for x in secs)
     toc = [(x['id'], x.get('toc') or x['h2']) for x in secs]
     apb = d.get('app') or {}
     if apb.get('seances'):
         corps += (f'<section id="app"><h2>{E(apb.get("h2") or c["seances_app"])}</h2>' + ''.join(f'<p>{ap.piliers.rich(q)}</p>' for q in apb.get('p', []))
-                  + C.seances(apb['seances'], apb.get('pourquoi')) + '</section>')
+                  + vues + C.seances(apb['seances'], apb.get('pourquoi')) + '</section>')
         toc.append(('app', apb.get('toc') or apb.get('h2') or c['seances_app']))
     lies = lies_html(ap, lang, brut.get('liens'), cle)
     if lies:
@@ -1721,6 +1728,8 @@ def page_hub(ap, bb, lang, cat, P):
                     f'<li><a href="{x["h"]}" style="--acc-rgb:{x["acc"]}"><span class="ot-gi">{icone(x["cle"], taille=46, lang=lang)}</span><span><h3>{E(x["nom"])}</h3>'
                     f'<span>{E(x["carte"])}</span><em>{E(c["ouvrir"])} →</em></span></a></li>' for x in xs) + '</ul></section>')
     secs = d.get('sections', [])
+    import ecrans   # 19-12 : les outils tels qu'ils sont dans l'app
+    if secs: secs[-1]['_ecrans'] = ecrans.galerie(lang, 'outils')
     C = SimpleNamespace(seances=lambda *a, **k: '')
     corps = ''.join(section_outil(ap, lang, x, C) for x in secs)
     toc = [(x['id'], x.get('toc') or x['h2']) for x in secs]

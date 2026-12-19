@@ -12,6 +12,7 @@ Données : _tools/app_catalog.json (exporté de l'application) + _tools/pages_{f
 écrits pour chaque langue). Même charte que le blog. Appelé par blog_build.build(). Stdlib uniquement.
 """
 import json, os, html, re, sys
+import ecrans   # 19-12 : écrans de l'application (une seule source : assets/shots/manifest.json)
 import piliers   # 23-10 : pages piliers (mondes, voyage astral, chakras, qi gong, rêve lucide, transe, visualisation, guides, émotions)
 E = html.escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -69,11 +70,11 @@ XL = {  # libellés des blocs ajoutés le 09-10 (mondes étoffés, pages thémat
 }
 # Pages thématiques (mots-clés des recherches réelles, 09-10) : textes dans _tools/themes_<langue>.json ;
 # séances et sons ajoutés ici depuis les données de l'app (jamais recopiés à la main).
-THEMES = ('sons', 'gratitude', 'oracle', 'dragon', 'journaux', 'creer', 'minuteur', 'video', 'alternative', 'apropos')   # 27-11 : page « À propos » (confiance : qui est derrière, comment c'est fait)   # 15-11 : page vidéo et page « alternative gratuite » (pistes 2 et 3 du SEO)   # 23-10 : « reve » et « chakras » sont devenues des pages piliers ; 06-11 : pages des fonctionnalités ; 07-11 : minuteur (anglais seulement : « meditation timer », 1 000-10 000 recherches)
+THEMES = ('sons', 'gratitude', 'oracle', 'dragon', 'journaux', 'creer', 'minuteur', 'video', 'alternative', 'ecrans', 'apropos')   # 19-12 : « L’application en images »   # 27-11 : page « À propos » (confiance : qui est derrière, comment c'est fait)   # 15-11 : page vidéo et page « alternative gratuite » (pistes 2 et 3 du SEO)   # 23-10 : « reve » et « chakras » sont devenues des pages piliers ; 06-11 : pages des fonctionnalités ; 07-11 : minuteur (anglais seulement : « meditation timer », 1 000-10 000 recherches)
 THEME_PILIERS = {'sons': ['reve', 'mondes', 'chakras'], 'gratitude': ['emotions', 'guides', 'visualisation'],
                  'oracle': ['emotions', 'guides'], 'dragon': ['mondes'], 'journaux': ['reve', 'emotions', 'guides'], 'creer': ['visualisation', 'mondes'],
                  'minuteur': ['qigong', 'emotions'], 'video': ['mondes', 'emotions', 'reve'], 'alternative': ['emotions', 'reve', 'mondes'],
-                 'apropos': ['mondes', 'emotions', 'guides']}
+                 'ecrans': ['mondes', 'chakras', 'astral'], 'apropos': ['mondes', 'emotions', 'guides']}
 PILIERS_T = {'fr': 'Les guides par thème', 'en': 'Guides by theme', 'es': 'Guías por tema'}
 THEME_IMG = {'sons': 'assets/worlds/mushroomForest.jpg', 'reve': 'assets/cats/catart-trance.png',
              'chakras': 'assets/cats/catart-calm.png', 'gratitude': 'assets/cats/catart-emotionalGrowth.png',
@@ -88,7 +89,7 @@ THEME_CATS = {'sons': ['calm', 'fourMin'], 'reve': ['calm', 'trance'], 'chakras'
               'oracle': ['fourMin', 'emotionalGrowth', 'calm'], 'dragon': ['learningBasics', 'fourMin'],
               'journaux': ['calm', 'emotionalGrowth', 'shadow'], 'creer': ['learningBasics', 'visualisation'],
               'minuteur': ['learningBasics', 'fourMin', 'buddhist', 'calm'], 'video': ['learningBasics', 'fourMin', 'calm'], 'alternative': ['learningBasics', 'calm', 'fourMin'],
-              'apropos': ['learningBasics', 'calm', 'fourMin']}
+              'ecrans': ['learningBasics', 'calm', 'fourMin'], 'apropos': ['learningBasics', 'calm', 'fourMin']}
 # 06-11 : captures d'écran (assets/shots/manifest.json : alt et légende par langue) et stades du dragon dans les sections
 try:
     SHOTS = {x['f']: x for l, xs in json.load(open(os.path.join(ROOT, 'assets', 'shots', 'manifest.json'), encoding='utf-8')).items() for x in xs}
@@ -111,7 +112,9 @@ def ancre(entree, nom):
 
 def section_theme(x, lang):
     """Une section de page thématique : h2, capture d'écran (shot), paragraphes, listes (ul, ol), stades du dragon."""
-    h = f'<h2>{E(x["h2"])}</h2>'
+    h = f'<h2{(" id=" + chr(34) + E(x["id"]) + chr(34)) if x.get("id") else ""}>{E(x["h2"])}</h2>'
+    ec = x.get('ecrans') or []   # 19-12 : un écran à droite du texte, ou une rangée sous le texte
+    if len(ec) == 1: h += ecrans.bloc(lang, ec)
     sh = SHOTS.get(x.get('shot') or '')
     if sh:
         h += (f'<figure class="ap-shot"><img src="/assets/shots/{sh["f"]}" alt="{E(sh["alt"])}" title="{E(sh["titre"])}" width="{sh["w"]}" height="{sh["h"]}" '
@@ -135,6 +138,8 @@ def section_theme(x, lang):
             nom = E(DRAGON_NOMS.get(lang, {}).get(d, d))
             figs.append(f'<figure>{img_tag(k, lang, 240, "/" + k, 1, paresseux)}<figcaption>{nom}</figcaption></figure>')
         h += '<div class="ap-dstrip">' + ''.join(figs) + '</div>'
+    if len(ec) > 1: h += ecrans.bloc(lang, ec)
+    if x.get('galerie'): h += ecrans.galerie(lang, x['galerie'])   # 19-12 : tous les écrans d'une famille
     return h + '<div class="ap-clear"></div>'
 
 # 06-11 (Edouard : « pour les pages des guides, mets en bas de chaque page les articles publiés au fur et à mesure,
@@ -356,8 +361,8 @@ CSS = EXT_CSS + """
 .ap-chap b{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:500;color:#fff7e8}.ap-chap button.on b{color:var(--gold)}
 .ap-chap p{margin:4px 0 0 46px;font-size:15px;line-height:1.55}.ap-chap li:has(button.on){border-color:rgba(212,175,106,.7);background:rgba(212,175,106,.1)}
 @media(max-width:760px){.ap-video{grid-template-columns:1fr}.ap-v-player{max-width:300px;margin:0 auto;width:100%}}
-.ap-dstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 6px}.ap-dstrip figure{margin:0;text-align:center}
-.ap-dstrip img{width:100%;height:auto;max-width:150px}.ap-dstrip figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.ap-dstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0 10px;clear:both}.ap-dstrip figure{margin:0;text-align:center}
+.ap-dstrip img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;padding:8px;box-sizing:border-box;display:block}.ap-dstrip figcaption{font-size:13px;color:var(--muted);margin-top:4px}
 ol.ap-etapes{counter-reset:etape;list-style:none;padding:0;margin:12px 0 18px}ol.ap-etapes li{counter-increment:etape;position:relative;padding:4px 0 10px 46px}
 ol.ap-etapes li::before{content:counter(etape);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px}
 @media(max-width:640px){.ap-shot{float:none;width:min(72%,250px);margin:10px auto 18px}.ap-dstrip{grid-template-columns:repeat(2,1fr)}}
@@ -740,6 +745,7 @@ def _write(path, html_):
         html_ = outils.injecte(path, html_)
     except Exception:
         pass
+    html_ = ecrans.complete(html_)   # 19-12 : CSS et script des écrans, seulement sur les pages qui en montrent
     open(f'{ROOT}{path}', 'w', encoding='utf-8').write(html_)
     key = path[:-len('index.html')] if path.endswith('index.html') else path
     hsh = hashlib.sha1(html_.encode('utf-8')).hexdigest()[:16]
@@ -954,12 +960,15 @@ def themes(bb, cat, P):
         t = L[lang]; xl = XL[lang]; p = P[lang]
         for key in THEMES:
             if key not in D: continue
-            s = D[key]; path = f'/{lang}/{s["slug"]}.html'
+            s = ecrans.texte(D[key]); path = f'/{lang}/{s["slug"]}.html'
             alts = {x: theme_path(x, key) for x in P if theme_path(x, key)}
             vd = s.get('video') if key == 'video' else None
             if vd:   # 15-11 (piste 2 du SEO) : la visite filmée est le contenu principal de la page
                 src = f'/assets/video/{vd["fichier"]}.webp'; alt_img = titre_img = vd['name']
                 hero = video_bloc(s, vd)
+            elif key == 'ecrans':   # 19-12 : les familles d'écrans en pastilles ; image de partage faite de cinq écrans
+                src = f'/assets/shots/{lang}-{s["slug"]}.jpg'; alt_img = s['h1']
+                hero = ecrans.menu(lang)
             else:
                 ik = THEME_IMG[key]
                 p_img, alt_img, titre_img = media(ik, lang, 960 if 'worlds' in ik else 640)
