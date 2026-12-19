@@ -1,0 +1,725 @@
+/* MeditaDream · outils en ligne : fonctions communes (08-12-2026). Aucune dépendance, aucun cookie.
+   Chargé avant le script de chaque outil (attribut defer, même ordre). Expose window.MDO :
+     MDO.D            réglages de la page (balise <script type="application/json" id="ot-donnees">)
+     MDO.lang         langue de la page
+     MDO.ac()         contexte Web Audio (créé au premier geste), MDO.debloque() à appeler dans un clic
+     MDO.son(url, {gain, quand})        joue un fichier court (gong, voix) → Promise
+     MDO.gong(nom, gain)                /assets/outils/gongs/<nom>.mp3
+     MDO.voix(nom, gain)                /assets/outils/voix/<langue>/<nom>.mp3 (consignes de souffle)
+     MDO.boucle(url, volume)            ambiance en boucle, fondu enchaîné sans coupure → {volume(v), stop(fondu)}
+     MDO.eveil(oui)                     garde l'écran allumé pendant l'exercice (si le navigateur le permet)
+     MDO.garde(cle, valeur) / MDO.lit(cle, defaut)   préférences dans ce navigateur seulement (clé « mdo_… »)
+     MDO.partage({titre, texte, url})   réseaux sociaux (assets/partage.js), sinon partage natif ou copie du lien → Promise
+     MDO.copie(texte)                   copie dans le presse-papiers → Promise
+     MDO.bulle(texte)                   petit message en bas de l'écran
+     MDO.mesure(etape, params)          événement Analytics « outil » (seulement si la mesure est acceptée)
+     MDO.horloge(s)                     « 4:05 » ou « 1:02:03 »
+     MDO.t(cle, {n: 3})                 libellé commun de la page, avec ses variables
+     MDO.melange(tableau, graine)       ordre pseudo-aléatoire reproductible
+     MDO.surReprise(fn, ctxFn)          au retour (onglet rendu, signal de l'app, son qui repart) : fn({retard, tard, marche,
+                                        cause, tol}) ; l'outil y recale ses sons sur l'horloge réelle (12-12, voir plus bas)
+     MDO.suit(ctx)                      un contexte audio propre à l'outil, suivi comme celui de MDO.ac (respiration.js)
+     Signal de l'app à la reprise : window.dispatchEvent(new Event('mdo-reprise')).
+     MDO.app                            vrai dans l'app MeditaDream (window.__mdApp, relu jusqu'à 1 s après load) : le texte
+                                        y dit « l’app », pas « ce navigateur »
+     « Arrêter mes rappels »            dans l'app seulement, sous le bouton de rappel des outils (12-12, voir plus bas)
+     Pont v2 avec l'app (12-12, travail/contrat-pont-v2/CONTRAT.md) :
+     MDO.seancesApp()                   copie des séances terminées dans l'app, {id, t, c, min, d}, la plus récente
+                                        d'abord ; [] sur le site ou dans une app sans pont v2
+     MDO.surSeancesApp(fn)              fn(liste) à chaque « mdo-seances » ; au chargement, la page lit MDO.seancesApp()
+     MDO.seanceOuverte(id)              true ou false selon __mdApp.ouvertes, null si l'app ne le dit pas
+     MDO.autresApp()                    les séances que l'app seule connaît, par catégorie (__mdApp.autres) ; [] sur le site
+     MDO.jourLocal(iso)                 'AAAA-MM-JJ' à l'heure du téléphone (sans argument : aujourd'hui ; illisible : '')
+     MDO.blocs(racine)                  dessine les blocs « Méditations sur ce thème » de racine (18-12, voir plus bas) ;
+                                        dans l'app, ceux de la page et ceux que les outils ajoutent se dessinent seuls
+*/
+(function () {
+  'use strict';
+  var D = {};
+  try { D = JSON.parse(document.getElementById('ot-donnees').textContent) || {}; } catch (e) { D = {}; }
+  var lang = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2);
+  var T = D.t || {};
+
+  // ───────────── audio ─────────────
+  var ctx = null, sortie = null, memo = {};
+  function ac() {
+    if (!ctx) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // iPhone : le son passe même en mode silencieux
+      ctx = new C();
+      sortie = ctx.createGain(); sortie.connect(ctx.destination);
+      suit(ctx);
+    }
+    if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    releve(ctx);
+    return ctx;
+  }
+  var geste = -1e9;   // 12-12 (B3) : heure du dernier geste qui ouvre le son
+  function debloque() {   // à appeler dans un geste (clic) : iOS n'ouvre le son qu'ainsi
+    var c = ac(); if (!c) return;
+    geste = performance.now();
+    try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {}
+    // le nom de l'outil, sauf si l'outil dit mieux (sons.js) ; dans l'app, celui qu'elle affiche en haut de l'écran
+    if (!carteT) carte({ titre: window.__mdApp && window.__mdApp.nom || document.title.split(/ ?: | \| | · /)[0] });
+  }
+  // 19-12 (essai iPhone) : écran verrouillé, casque, montre. Le téléphone n'affichait que « meditadream.com », sans image ni bouton.
+  // MDO.carte({titre, image, joue, lire, pause}) : ce qui joue, son image, et les boutons lecture et pause de l'outil.
+  var MS = navigator.mediaSession, carteT = '', carteB = false;
+  function carte(o) {
+    if (!MS) return;
+    try {
+      if (o.titre && o.titre !== carteT && window.MediaMetadata) {
+        carteT = o.titre;
+        MS.metadata = new window.MediaMetadata({ title: o.titre, artist: 'MeditaDream', artwork: o.image ? [{ src: o.image }]
+          : [{ src: 'data:image/jpeg;base64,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', sizes: '256x256', type: 'image/jpeg' }] });
+      }
+      if (o.lire && !carteB) {
+        carteB = true;
+        [['play', o.lire], ['pause', o.pause], ['stop', o.pause]].forEach(function (x) { try { MS.setActionHandler(x[0], x[1]); } catch (e) {} });
+      }
+      if (o.joue != null) MS.playbackState = o.joue ? 'playing' : 'paused';
+    } catch (e) {}
+  }
+  function tampon(url) {
+    var c = ac(); if (!c) return Promise.reject(new Error('audio'));
+    if (!memo[url]) {
+      memo[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(function (a) { return new Promise(function (ok, ko) { c.decodeAudioData(a, ok, ko); }); });
+      memo[url].catch(function () { delete memo[url]; });
+    }
+    return memo[url];
+  }
+  function son(url, o) {
+    o = o || {};
+    var c = ac(); if (!c) return Promise.resolve(null);
+    // 12-12 (revue B3) : un son « tout de suite » demandé quand l'horloge audio est arrêtée (app en pause, téléphone
+    // verrouillé), hors d'un geste, partirait au retour, en retard : par exemple le bol de fin d'un exercice fini pendant
+    // l'absence. Il est abandonné. Juste après un geste, ou avant le tout premier départ du son, il joue.
+    if (!o.quand && c.state !== 'running' && c.currentTime > 0 && performance.now() - geste > 1500) return Promise.resolve(null);
+    return tampon(url).then(function (b) {
+      var s = c.createBufferSource(), g = c.createGain(), q = Math.max(o.quand || 0, c.currentTime);
+      s.buffer = b; g.gain.value = o.gain == null ? 1 : o.gain;
+      s.connect(g); g.connect(o.vers || sortie);
+      s.start(o.quand || 0);
+      return { source: s, gain: g, duree: b.duration, quand: q };   // quand : heure audio où il part (12-12)
+    }).catch(function () { return null; });
+  }
+  var base = '/assets/outils/';
+  function gong(nom, gain) { return son(base + 'gongs/' + (nom || 'gong') + '.mp3', { gain: gain == null ? 0.9 : gain }); }
+  function voix(nom, gain) { return son(base + 'voix/' + lang + '/' + nom + '.mp3', { gain: gain == null ? 1 : gain }); }
+  function prepare(urls) { if (ac()) urls.forEach(function (u) { tampon(u).catch(function () {}); }); }
+
+  // ───────────── retour après une pause (12-12, revue B3) ─────────────
+  // L'app met l'outil en pause (un écran par-dessus), ou l'onglet est caché : l'horloge audio peut s'arrêter, celle de la
+  // page continue. Au retour, les sons déjà programmés partiraient en retard, ou tous ensemble. L'écart entre l'horloge de la
+  // page et celle du son grandit du temps où le son est resté arrêté : c'est le retard. Deux horloges de la page, le plus
+  // grand des deux écarts : performance.now (elle s'arrête quand l'appareil dort) et Date.now (elle continue).
+  // Trois déclencheurs : l'onglet rendu (visibilitychange), le signal de l'app (événement « mdo-reprise » sur window) et le
+  // son qui repart (statechange). Le dernier suffit sans le signal : l'app suspend l'horloge audio, puis la relance.
+  // MDO.surReprise(fn, ctxFn) : fn({retard, tard, marche, cause, tol}) à chaque retour.
+  //   retard : secondes perdues par l'horloge audio depuis l'appel précédent. tard : retard > tol (0,35 s).
+  //   marche : l'horloge audio tourne. Sinon, un nouvel appel suivra quand elle repartira.
+  //   cause : 'visible', 'app' ou 'son'. ctxFn : le contexte audio propre à l'outil, sinon celui de MDO.ac.
+  // L'outil retire alors ses sons programmés et reprogramme ses repères à venir sur l'horloge réelle.
+  var TOL = 0.35, reprises = [], suivis = [];
+  function ecart(c) { var t = c.currentTime; return { m: performance.now() / 1000 - t, w: Date.now() / 1000 - t }; }
+  function releve(c) {   // premier repère, pris dès que l'horloge audio tourne
+    if (c && !c.__mdoBase && c.state === 'running' && c.currentTime > 0) c.__mdoBase = ecart(c);
+  }
+  function suit(c) {
+    if (!c || c.__mdoSuivi) return c;
+    c.__mdoSuivi = true; suivis.push(c); releve(c);
+    try {
+      c.addEventListener('statechange', function () {
+        if (c.state === 'running') reprise('son');
+        else if (!c.__mdoBase && c.currentTime > 0) c.__mdoBase = ecart(c);   // le son s'arrête avant le premier repère
+      });
+    } catch (e) {}
+    return c;
+  }
+  function reprise(cause) {
+    var vus = [], infos = [];
+    function info(c) {
+      var i = vus.indexOf(c);
+      if (i < 0) {
+        releve(c);
+        var b = c.__mdoBase, e = ecart(c), r = b ? Math.max(e.m - b.m, e.w - b.w) : 0;
+        vus.push(c); infos.push({ retard: r, tard: r > TOL, marche: c.state === 'running', cause: cause, tol: TOL });
+        i = vus.length - 1;
+      }
+      return infos[i];
+    }
+    reprises.forEach(function (x) {
+      var c = x.ctx ? x.ctx() : ctx;
+      if (c && c.state !== 'closed') { try { x.fn(info(c)); } catch (e) {} }
+    });
+    vus.forEach(function (c) { if (c.state === 'running' && c.currentTime > 0) c.__mdoBase = ecart(c); });   // nouveau repère
+  }
+  function surReprise(fn, ctxFn) { if (typeof fn === 'function') reprises.push({ fn: fn, ctx: ctxFn || null }); }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') reprise('visible');
+    else suivis.forEach(function (c) {   // la page se cache : nouveau repère si le son tourne (l'écart d'avant ne compte plus)
+      if (c.state === 'running' && c.currentTime > 0) c.__mdoBase = ecart(c);
+    });
+  });
+  window.addEventListener('mdo-reprise', function () { reprise('app'); });
+
+  // Courbes de fondu à puissance constante (aucun creux au milieu du fondu enchaîné)
+  function courbe(monte) {
+    var n = 64, a = new Float32Array(n);
+    for (var i = 0; i < n; i++) { var x = i / (n - 1); a[i] = monte ? Math.sin(x * Math.PI / 2) : Math.cos(x * Math.PI / 2); }
+    return a;
+  }
+  var MONTE = courbe(true), DESCEND = courbe(false);
+
+  // Ambiance en boucle : chaque passage commence X s avant la fin du précédent, en fondu enchaîné.
+  // (les boucles sont déjà cousues à la fabrication ; ce fondu efface en plus le silence qu'ajoute le format MP3)
+  // 11-12 : une boucle décodée pèse ~23 Mo ; elle quitte la mémoire quand plus aucune boucle ne la joue (13 sons essayés
+  // l'un après l'autre ne s'accumulent plus sur un téléphone). Les gongs et voix, courts, restent gardés.
+  // 12-12 : les passages sont programmés au moins AVANCE s à l'avance (2 à 4 passages). Une minuterie freinée (onglet caché,
+  // écran éteint, retour d'une autre app, temps virtuel d'un tournage) ne fait plus de trou. Un passage qui arrive quand même
+  // en retard repart de maintenant, en fondu, au lieu d'une date passée : les deux courbes ne se chevauchent plus, et une
+  // courbe refusée par le navigateur laisse ce passage à plein volume au lieu d'arrêter la boucle.
+  var usage = {}, AVANCE = 150;
+  function libere(url) { usage[url] = (usage[url] || 1) - 1; if (usage[url] <= 0) { delete usage[url]; delete memo[url]; } }
+  function boucle(url, volume) {
+    var c = ac();
+    var faux = { volume: function () {}, stop: function () {}, pret: Promise.resolve(false) };
+    if (!c) return faux;
+    usage[url] = (usage[url] || 0) + 1;
+    var out = c.createGain(), actif = true, minuterie = null, sources = [], X = 3;
+    out.gain.value = 0; out.connect(sortie);
+    out.gain.setTargetAtTime(volume == null ? 0.7 : volume, c.currentTime, 0.5);
+    var pret = tampon(url).then(function (b) {
+      var d = b.duration, premier = true, prochain = 0;
+      if (!actif || !(d > 1)) return false;   // arrêtée entre-temps, ou fichier vide
+      X = Math.min(X, d / 4);   // une boucle très courte garde ses deux fondus séparés
+      function lance(t) {   // programme un passage à t (ou maintenant s'il est en retard) → début du passage suivant
+        var mtn = c.currentTime;
+        if (!(t >= mtn + 0.02)) t = mtn + 0.05;
+        var s = c.createBufferSource(), g = c.createGain();
+        s.buffer = b; s.connect(g); g.connect(out);
+        try {
+          if (premier) g.gain.setValueAtTime(1, t);
+          else g.gain.setValueCurveAtTime(MONTE, t, X);
+          g.gain.setValueCurveAtTime(DESCEND, t + d - X, X);
+        } catch (e) { try { g.gain.cancelScheduledValues(0); g.gain.value = 1; } catch (e2) {} }
+        premier = false;
+        s.start(t); s.stop(t + d + 0.05);
+        sources.push(s);
+        s.onended = function () { var i = sources.indexOf(s); if (i >= 0) sources.splice(i, 1); try { g.disconnect(); } catch (e) {} };
+        return t + d - X;
+      }
+      function suite() {   // complète la file, puis se réveille quand il ne reste que AVANCE s programmées
+        if (!actif) return;
+        for (var n = 0; n < 12 && prochain < c.currentTime + AVANCE + d - X; n++) prochain = lance(prochain);
+        minuterie = setTimeout(suite, Math.max(1, prochain - AVANCE - c.currentTime) * 1000);
+      }
+      suite();
+      return true;
+    }).catch(function () { return false; });
+    return {
+      pret: pret,
+      volume: function (v) { if (actif) out.gain.setTargetAtTime(v, c.currentTime, 0.12); },
+      stop: function (fondu) {
+        if (!actif) return; actif = false; clearTimeout(minuterie);
+        var f = fondu == null ? 1.2 : fondu;
+        function fin() { sources.forEach(function (s) { try { s.stop(); } catch (e) {} }); sources = []; try { out.disconnect(); } catch (e) {} libere(url); }
+        if (c.state !== 'running') { fin(); return; }   // 12-12 (B3) : horloge audio arrêtée (app en pause) : rien ne repartira au retour
+        out.gain.cancelScheduledValues(c.currentTime);
+        out.gain.setTargetAtTime(0, c.currentTime, Math.max(0.02, f / 4));
+        setTimeout(fin, f * 1000 + 300);
+      }
+    };
+  }
+
+  // ───────────── écran allumé ─────────────
+  var verrou = null, veut = false, demande = false;   // demande : réponse attendue (18-12 : jamais deux verrous à la fois)
+  function eveil(oui) {
+    veut = !!oui;
+    if (veut) {
+      if ('wakeLock' in navigator && !verrou && !demande) {
+        demande = true;
+        navigator.wakeLock.request('screen').then(function (l) {
+          demande = false;
+          if (!veut) { try { l.release(); } catch (e) {} return; }   // arrêté entre-temps : l'écran peut s'éteindre
+          verrou = l; l.addEventListener('release', function () { if (verrou === l) verrou = null; });
+        }).catch(function () { demande = false; });
+      }
+    } else if (verrou) { try { verrou.release(); } catch (e) {} verrou = null; }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && veut) eveil(true); });
+
+  // ───────────── préférences locales ─────────────
+  function garde(k, v) { try { localStorage.setItem('mdo_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }   // faux : mémoire refusée ou pleine
+  function lit(k, d) { try { var v = localStorage.getItem('mdo_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+
+  // ───────────── message, copie, partage ─────────────
+  var bulleEl = null, bulleT = null;
+  // 12-12 : une page sans style .ot-bulle (l'exercice de respiration guidé) montrait la bulle en texte brut, en bas de la
+  // page, sans jamais l'effacer ; l'app y affiche pourtant ses messages par MDO.bulle. Si rien ne place la bulle, ce style
+  // par défaut est posé une fois : les deux règles des pages d'outils (_tools/outils.py), à l'identique. Largeur : celle du
+  // texte, 90 % de l'écran au plus (avant, left:50 % la bornait à la moitié droite : 180 px, 4 lignes sur téléphone).
+  var BULLE_CSS = '.ot-bulle{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,16px);opacity:0;pointer-events:none;'
+    + 'box-sizing:border-box;width:max-content;max-width:90vw;padding:12px 18px;border-radius:14px;border:1px solid rgba(212,175,106,.5);background:#1d1b33;'
+    + 'color:#fff7e8;font:500 14.5px/1.4 \'Avenir Next\',\'Segoe UI\',system-ui,sans-serif;box-shadow:0 20px 40px -18px #000;'
+    + 'transition:opacity .25s,transform .25s}.ot-bulle.on{opacity:1;transform:translate(-50%,0)}';
+  function bulle(txt) {
+    if (!bulleEl) {
+      bulleEl = document.createElement('div'); bulleEl.className = 'ot-bulle';
+      bulleEl.setAttribute('role', 'status'); bulleEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(bulleEl);
+      try {
+        if (getComputedStyle(bulleEl).position !== 'fixed') {
+          var st = document.createElement('style'); st.id = 'ot-bulle-css'; st.textContent = BULLE_CSS;
+          (document.head || document.documentElement).appendChild(st);
+        }
+        void bulleEl.offsetWidth;   // style lu avant « on » : la bulle arrive en fondu dès la première fois
+      } catch (e) {}
+    }
+    bulleEl.textContent = txt; bulleEl.classList.add('on');
+    clearTimeout(bulleT); bulleT = setTimeout(function () { bulleEl.classList.remove('on'); }, 2600);
+  }
+  function copie(txt) {
+    function secours() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); return ok;
+    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(function () { return true; }, function () { return secours(); });
+    return Promise.resolve(secours());
+  }
+  function partage(o) {
+    o = o || {};
+    var url = o.url || (location.origin + location.pathname);
+    if (window.MDPartage) {   // 11-12 : réseaux sociaux (feuille de partage sur ordinateur, partage du système sur téléphone)
+      var tact = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      mesure('partage', { via: navigator.share && tact ? 'natif' : 'feuille' });
+      return window.MDPartage.partage({ titre: o.titre || document.title, texte: o.texte || '', url: url });
+    }
+    mesure('partage', { via: navigator.share ? 'natif' : 'copie' });
+    if (navigator.share) {
+      return navigator.share({ title: o.titre || document.title, text: o.texte || '', url: url }).catch(function () {});
+    }
+    return copie((o.texte ? o.texte + '\n' : '') + url).then(function (ok) { bulle(ok ? (T.copie || 'Lien copié') : url); });
+  }
+
+  // ───────────── mesure d'audience (rien sans accord du visiteur : gtag n'existe qu'après « Accepter ») ─────────────
+  function mesure(etape, p) {
+    try {
+      var x = { outil: D.cle || '', etape: etape };
+      if (p) for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) x[k] = p[k];
+      if (window.gtag) window.gtag('event', 'outil', x);
+    } catch (e) {}
+  }
+
+  // ───────────── petits outils ─────────────
+  function horloge(s) {
+    s = Math.max(0, Math.round(s));
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x;
+  }
+  function t(cle, v) {
+    var s = T[cle] == null ? cle : String(T[cle]);
+    if (v) for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) s = s.split('{' + k + '}').join(v[k]);
+    return appVoit() ? appTexte(s) : s;
+  }
+  function melange(a, graine) {   // Fisher-Yates avec un générateur à graine (mulberry32)
+    var g = graine >>> 0, r = a.slice();
+    function rnd() { g |= 0; g = g + 0x6D2B79F5 | 0; var x = Math.imul(g ^ g >>> 15, 1 | g); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }
+    for (var i = r.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), y = r[i]; r[i] = r[j]; r[j] = y; }
+    return r;
+  }
+  var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ───────────── dans l'app (12-12-2026) ─────────────
+  // L'app MeditaDream pose window.__mdApp : avant la page sur iOS, parfois après les scripts sur Android (evaluateJavascript).
+  // Il est donc relu ici, à DOMContentLoaded, à load et 1 s après load (appVoit). Le texte affiché n'y parle plus du navigateur :
+  // « dans ce navigateur » → « dans l’app », "in this browser" → "in the app", « en este navegador » → « en la app »,
+  // avec leurs variantes (ton / your / tu, par / by / por). Ni fichier ni agenda non plus (12-12) : « Ouvre le fichier pour
+  // l’ajouter à ton agenda. » s'efface, « Télécharger les rappels » devient « Programmer les rappels », « Télécharger ma
+  // carte » « Enregistrer ma carte » (l'app pose les rappels et range les images). Textes de la page, modèles <template>, libellés MDO.t,
+  // puis tout ce que les outils ajoutent ensuite (MutationObserver). Scripts, styles et champs de saisie : jamais.
+  // Sur le site (pas de window.__mdApp), rien ne change.
+  var APP = false, RA = [], appParti = false;
+  var REGLES = {
+    fr: [[/\bdans le navigateur de ton téléphone ou de ton ordinateur\b/g, 'dans l’app'],   // exercice de respiration guidé
+      [/\b([Dd])ans (?:ce|ton) navigateur\b/g, '$1ans l’app'], [/\bsur (?:ce|ton) navigateur\b/g, 'dans l’app'],
+      [/\bpar ton navigateur\b/g, 'par l’app'], [/\bdans le navigateur de\b/g, 'dans l’app de'],
+      [/\bCe navigateur\b/g, 'L’app'], [/\bce navigateur\b/g, 'l’app'],
+      // 12-12 : dans l'app, ni fichier ni agenda. L'app pose elle-même les rappels du fichier .ics et range les images :
+      // les phrases qui disent d'ouvrir le fichier s'effacent, les boutons « Télécharger » et « agenda » changent de nom
+      [/\s*Ouvre le fichier pour (?:l’|l'|les )ajouter à ton agenda\./g, ''],
+      [/\s*:\s*ouvre le fichier pour les ajouter à ton agenda\./g, '.'],   // « Rappels prêts. » (défis)
+      [/Choisis l’heure, puis ouvre le fichier téléchargé\.\s+Ton agenda ajoute un rappel pour/g, 'Choisis l’heure. L’app t’envoie un rappel pour'],
+      [/\bTélécharger les rappels\b/g, 'Programmer les rappels'], [/\bAjouter à mon agenda\b/g, 'Programmer les rappels'],
+      [/\bUn rappel par jour dans ton agenda\b/g, 'Un rappel par jour sur ton téléphone'],
+      [/\bSept rendez[-‑]vous dans ton agenda, avec un rappel doux à l’heure choisie\./g, 'Sept rappels doux sur ton téléphone, à l’heure choisie.'],
+      [/\bTélécharger ma carte\b/g, 'Enregistrer ma carte'], [/\bCarte téléchargée\b/g, 'Carte prête'],
+      [/\s*:\s*regarde dans tes téléchargements\./g, '.'],   // « Image créée. » (mandala)
+      [/\bavec ton doigt ou ta souris\b/g, 'avec ton doigt'],   // 19-12 : pas de souris sur un téléphone
+      // 19-12 (essai complet) : les phrases écrites pour un visiteur du site, qui n'a pas encore l'app
+      [/\bl’Oracle de l’app MeditaDream\b/g, 'l’Oracle'], [/\s*Elles t’attendent dans l’app MeditaDream, gratuite et en français\./g, ''],
+      [/^(\s*·?\s*)dans l’app$/, '$1une séance guidée'],   // météo des émotions, « Ce soir · … »
+      [/\bouvre une séance de l’app sans attendre\b/g, 'ouvre une séance sans attendre'],
+      [/\bDans l’app, ton Passeport Zen\b/g, 'Ton Passeport Zen'], [/\bcoute-la dans l’app, puis\b/g, 'coute-la, puis'],
+      [/\bcoute cette méditation dans l’app MeditaDream\./g, 'coute cette méditation.'],
+      [/\bUne séance guidée dans l’app\b/g, 'Une séance guidée'], [/\bséance de l’app\b/g, 'séance guidée'],
+      [/\bséances de l’app choisies\b/g, 'séances choisies'], [/\bditation de l’app\b/g, 'ditation guidée'],
+      [/\bLe body scan de l’app\b/g, 'Le body scan'], [/ à retrouver dans l’app avec /g, ' rangé avec '],
+      [/^(\s*)Outil gratuit(\s*)$/, '$1Outil$2'], [/^(\s*)Dans l’app MeditaDream(\s*)$/, '$1Méditation guidée$2']],
+    en: [[/\bin the browser on your phone or (?:on )?your computer\b/g, 'in the app'], [/\bwith your finger or mouse\b/g, 'with your finger'],
+      [/\bthe Oracle in the MeditaDream app\b/g, 'the Oracle'], [/\s*They are waiting in the MeditaDream app, free with no account\./g, ''],
+      [/^(\s*·?\s*)in the app$/, '$1a guided session'], [/\bopen a session in the app without waiting\b/g, 'open a session without waiting'],
+      [/\bIn the app, your Zen Passport\b/g, 'Your Zen Passport'], [/\blisten to it in the app, then\b/g, 'listen to it, then'],
+      [/\bListen to this meditation in the MeditaDream app\./g, 'Listen to this meditation.'],
+      [/\bA guided session in the app\b/g, 'A guided session'], [/\bapp session\b/g, 'guided session'], [/\bApp sessions picked\b/g, 'Sessions picked'],
+      [/\bApp meditation\b/g, 'Guided meditation'], [/\bThe app’s body scan\b/g, 'The body scan'],
+      [/\bready in the app with your other sessions\b/g, 'ready with your other sessions'],
+      [/^(\s*)Free tool(\s*)$/, '$1Tool$2'], [/^(\s*)In the MeditaDream app(\s*)$/, '$1Guided meditation$2'],
+      [/\b([Ii])n (?:this|your) browser\b/g, '$1n the app'], [/\bon (?:this|your) browser\b/g, 'in the app'],
+      [/\bby your browser\b/g, 'by the app'], [/\bin each person’s own browser\b/g, 'in each person’s own app'],
+      [/\bThis browser\b/g, 'The app'], [/\bthis browser\b/g, 'the app'],
+      [/\s*Open the file to add (?:it|them) to your calendar\./g, ''],
+      [/:\s*open the file to add them to your calendar\./g, '.'],
+      [/Pick a time, then open the downloaded file\.\s+Your calendar adds a reminder for/g, 'Pick a time. The app sends you a reminder for'],
+      [/\bDownload (the )?reminders\b/g, 'Schedule $1reminders'], [/\bAdd to my calendar\b/g, 'Schedule reminders'],
+      [/\bA daily reminder in your calendar\b/g, 'A daily reminder on your phone'],
+      [/\bSeven events in your calendar, each with a gentle reminder at your chosen time\./g, 'Seven gentle reminders on your phone, at your chosen time.'],
+      [/\bDownload my card\b/g, 'Save my card'], [/\bCard downloaded\b/g, 'Card ready'],
+      [/:\s*check your downloads\./g, '.']],
+    es: [[/\bcon el dedo o el ratón/g, 'con el dedo'],
+      [/\bel Oráculo de la app MeditaDream\b/g, 'el Oráculo'], [/\s*Te esperan en la app MeditaDream, gratis y en español\./g, ''],
+      [/^(\s*·?\s*)en la app$/, '$1una sesión guiada'], [/\babre una sesión de la app sin esperar\b/g, 'abre una sesión sin esperar'],
+      [/\bEn la app, tu Pasaporte Zen\b/g, 'Tu Pasaporte Zen'], [/\bescúchala en la app y luego\b/g, 'escúchala y luego'],
+      [/\bEscucha esta meditación en la app MeditaDream\./g, 'Escucha esta meditación.'],
+      [/\bUna sesión guiada en la app\b/g, 'Una sesión guiada'], [/\bsesión de la app\b/g, 'sesión guiada'],
+      [/\bSesiones de la app elegidas\b/g, 'Sesiones elegidas'], [/\bMeditación de la app\b/g, 'Meditación guiada'],
+      [/\bEl escaneo corporal de la app\b/g, 'El escaneo corporal'], [/ en la app junto a tus otras sesiones\b/g, ' junto a tus otras sesiones'],
+      [/^(\s*)Herramienta gratis(\s*)$/, '$1Herramienta$2'], [/^(\s*)En la app MeditaDream(\s*)$/, '$1Meditación guiada$2'],
+      [/\ben el navegador de (?:tu teléfono o de cualquier otro dispositivo|cualquier dispositivo)\b/g, 'en la app'],
+      [/\b([Ee])n (?:este|tu) navegador\b/g, '$1n la app'], [/\bpor tu navegador\b/g, 'por la app'],
+      [/\ben el navegador de\b/g, 'en la app de'], [/\bEste navegador\b/g, 'La app'], [/\beste navegador\b/g, 'la app'],
+      [/\s*Abre el archivo para añadir(?:lo|los) a tu calendario\./g, ''],
+      [/:\s*abre el archivo para añadirlos a tu calendario\./g, '.'],
+      [/Elige la hora y abre el archivo descargado\.\s+Tu calendario añade un recordatorio para/g, 'Elige la hora. La app te envía un recordatorio para'],
+      [/\bDescargar los recordatorios\b/g, 'Programar recordatorios'], [/\bAñadir a mi calendario\b/g, 'Programar recordatorios'],
+      [/\bUn recordatorio al día en tu calendario\b/g, 'Un recordatorio al día en tu móvil'],
+      [/\bSiete citas en tu calendario, con un recordatorio suave a la hora elegida\./g, 'Siete recordatorios suaves en tu móvil, a la hora elegida.'],
+      [/\bDescargar mi tarjeta\b/g, 'Guardar mi tarjeta'], [/\bTarjeta descargada\b/g, 'Tarjeta lista'],
+      [/:\s*mira en tus descargas\./g, '.']]
+  };
+  function appVoit() {   // vrai dans l'app ; la première fois, le texte de la page change aussitôt
+    if (!APP && window.__mdApp) {
+      APP = true; RA = REGLES[lang] || [];
+      if (document.body) appDemarre(); else document.addEventListener('DOMContentLoaded', appDemarre);
+    }
+    return APP;
+  }
+  function appTexte(s) {
+    if (!APP || !s || !/navigateur|browser|navegador|fichier|file|archivo|agenda|calendar|charg|download|descarg|souris|mouse|ratón|\bapp\b|outil gratuit|free tool|herramienta gratis/i.test(s)) return s;
+    for (var i = 0; i < RA.length; i++) s = s.replace(RA[i][0], RA[i][1]);
+    return s;
+  }
+  var HORS = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|INPUT|SELECT)$/, ATTR = ['title', 'aria-label', 'placeholder', 'alt'];
+  function appNoeudTexte(n) {
+    if (HORS.test((n.parentNode && n.parentNode.nodeName) || '')) return;
+    var v = appTexte(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v;
+  }
+  function appAttr(e) {
+    for (var i = 0; i < ATTR.length; i++) {
+      var a = e.getAttribute(ATTR[i]), v = a && appTexte(a);
+      if (a && v !== a) e.setAttribute(ATTR[i], v);
+    }
+  }
+  function appArbre(r) {   // élément, fragment (contenu d'un <template>) ou nœud texte
+    if (r.nodeType === 3) { appNoeudTexte(r); return; }
+    if ((r.nodeType !== 1 && r.nodeType !== 11) || (r.nodeType === 1 && HORS.test(r.nodeName))) return;
+    var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT, null), n, l, i;
+    while ((n = w.nextNode())) appNoeudTexte(n);
+    if (r.nodeType === 1) appAttr(r);
+    l = r.querySelectorAll('[title],[aria-label],[placeholder],[alt]');
+    for (i = 0; i < l.length; i++) appAttr(l[i]);
+    l = r.querySelectorAll('template');
+    for (i = 0; i < l.length; i++) appArbre(l[i].content);
+  }
+  // 18-12 (nuit) : les minutes d'une séance sont celles de l'app, dans sa langue (window.__mdApp.minutes : {id: minutes}) ; une app plus
+  // ancienne ne les donne pas : celles de la page restent. Avant, la même séance faisait 30 min ici et 39 sur sa fiche (espagnol).
+  function minutesDe(id, m) { var L = (window.__mdApp || {}).minutes, v = L && (L[id] || L['world_' + id]); return v > 0 ? Math.round(v) : m; }
+  function minutesApp(r) {
+    if (!(window.__mdApp || {}).minutes || !r || (r.nodeType !== 1 && r.nodeType !== 11)) return;
+    var S = 'a[href*="#"]', l = Array.prototype.slice.call(r.querySelectorAll(S)), i, em, n, v;
+    if (r.nodeType === 1 && r.matches(S)) l.push(r);
+    for (i = 0; i < l.length; i++) {
+      em = l[i].querySelector('em'); n = em && em.firstChild; if (!n || n.nodeType !== 3) continue;
+      v = /^\s*(\d+)(?=\s*min)/.exec(n.nodeValue); if (!v) continue;
+      var m = minutesDe(l[i].getAttribute('href').split('#')[1], +v[1]); if (m !== +v[1]) n.nodeValue = n.nodeValue.replace(/\d+/, m);
+    }
+    l = r.querySelectorAll('template'); for (i = 0; i < l.length; i++) minutesApp(l[i].content);
+  }
+  function appDemarre() {   // une seule fois : tout le body, puis ce qui s'ajoute
+    if (appParti || !document.body) return;
+    appParti = true;
+    appArbre(document.body); minutesApp(document.body); arrets(document.body); blocs(document.body);
+    try {
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) {
+          if (ms[i].type === 'characterData') appNoeudTexte(ms[i].target);
+          else for (var j = 0; j < ms[i].addedNodes.length; j++) { appArbre(ms[i].addedNodes[j]); minutesApp(ms[i].addedNodes[j]); arrets(ms[i].addedNodes[j]); blocs(ms[i].addedNodes[j]); }
+        }
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    } catch (e) {}
+  }
+
+  // « Arrêter mes rappels » (12-12) : dans l'app seulement, sous le bouton de rappel des outils qui posent un rappel quotidien
+  // (respiration, minuteur, sphère, body scan, Jacobson, météo des émotions, calculateur de sommeil). Il demande à l'app
+  // d'annuler les rappels de cet outil (window.__mdApp.annuleRappels : nombre annulé, ou null sans réponse en 5 s), puis le
+  // dit par la bulle. Le petit texte « Rappel… à 8 h » de l'outil s'efface. App sans cette fonction (plus ancienne) : rien.
+  // Les Réglages de l'app ont leur propre section : ce bouton la complète. Sur le site : rien ne change.
+  var RAPPELS = [['.resp-rap', '.resp-rap-p'], ['.mi-agenda', '.mi-agenda-p'], ['.sp-rap', '.sp-rap-p'], ['.ga-rap', '.ga-rap-p'],
+    ['.hu-rap', '.hu-rap-p'], ['.cs-rapb', '.cs-rap-p']];   // [bouton de rappel, petit texte qui le confirme]
+  var ARRET = {   // bouton, rappels annulés, aucun rappel, pas de réponse
+    fr: ['Arrêter mes rappels', 'Tes rappels de cet outil sont arrêtés.', 'Aucun rappel à arrêter pour cet outil.',
+      'L’app n’a pas répondu. Réessaie dans un instant.'],
+    en: ['Turn off my reminders', 'Your reminders for this tool are off.', 'No reminders to turn off for this tool.',
+      'The app didn’t respond. Try again in a moment.'],
+    es: ['Desactivar mis recordatorios', 'Tus recordatorios de esta herramienta están desactivados.',
+      'No hay recordatorios que desactivar en esta herramienta.', 'La app no respondió. Inténtalo de nuevo en un momento.']
+  };
+  var ARRET_CSS = '.ot-arret{display:block;margin:6px auto 0;min-height:44px;padding:0 14px;background:none;border:0;'
+    + 'color:var(--dim,currentColor);font:inherit;font-size:13.5px;line-height:1.3;text-decoration:underline;'
+    + 'text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + '.ot-arret:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}'
+    + '.ot-arret[disabled]{opacity:.55;cursor:default}'
+    + '.hu-rap-z .ot-arret{margin-left:0}';   // météo des émotions : son bouton de rappel est à gauche
+  function arrets(r) {
+    var A = window.__mdApp;
+    if (!A || typeof A.annuleRappels !== 'function' || !r || r.nodeType !== 1 || r.className === 'ot-arret') return;
+    for (var k = 0; k < RAPPELS.length; k++) {
+      var l = r.matches && r.matches(RAPPELS[k][0]) ? [r] : r.querySelectorAll(RAPPELS[k][0]);
+      for (var i = 0; i < l.length; i++) arret(l[i], RAPPELS[k][1]);
+    }
+  }
+  function arret(b, sel) {
+    if (b.__mdArret || !b.parentNode) return;
+    b.__mdArret = true;
+    var X = ARRET[lang] || ARRET.fr, p = null, e = b.parentNode;
+    for (var n = 0; e && e.querySelector && n < 3 && !p; n++, e = e.parentNode) p = e.querySelector(sel);   // le petit texte, tout près
+    if (!document.getElementById('ot-arret-css')) {
+      var st = document.createElement('style'); st.id = 'ot-arret-css'; st.textContent = ARRET_CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'ot-arret'; x.textContent = X[0];
+    var la = p || b;
+    la.parentNode.insertBefore(x, la.nextSibling);
+    var voit = function () { x.hidden = !!b.hidden; };   // caché avec le bouton de rappel (outil sans rappel possible)
+    voit();
+    try { new MutationObserver(voit).observe(b, { attributes: true, attributeFilter: ['hidden'] }); } catch (er) {}
+    x.addEventListener('click', function () {
+      var A = window.__mdApp;
+      if (x.disabled || !A || typeof A.annuleRappels !== 'function') return;
+      x.disabled = true;
+      var fin = function (n) {
+        x.disabled = false;
+        if (typeof n === 'number' && p) p.textContent = '';   // le rappel annoncé n'existe plus
+        var M = window.MDO;   // celle de l'app quand elle l'a remplacée
+        (M && typeof M.bulle === 'function' ? M.bulle : bulle)(typeof n !== 'number' ? X[3] : n > 0 ? X[1] : X[2]);
+      };
+      try { Promise.resolve(A.annuleRappels()).then(fin, function () { fin(null); }); } catch (er) { fin(null); }
+    });
+  }
+  // ───────────── pont v2 avec l'app (12-12-2026, travail/contrat-pont-v2/CONTRAT.md, qui fait foi) ─────────────
+  // L'app pose window.__mdApp.seances (séances terminées, de la plus récente à la plus ancienne, 400 jours et 500 séances au
+  // plus : {id, t, c, min, d}) et __mdApp.ouvertes (id du catalogue ouverts pour cette personne). Au retour sur l'outil, ou
+  // quand une séance se termine dessous, elle les remplace puis envoie « mdo-seances » (après « mdo-reprise »).
+  // Rien n'est gardé ici : chaque appel relit window.__mdApp (posé parfois après les scripts sur Android).
+  function seancesApp() {   // une copie : la page peut la trier ou la couper sans toucher à celle de l'app
+    var A = window.__mdApp, s = A && Array.isArray(A.seances) ? A.seances : [], r = [];
+    for (var i = 0; i < s.length; i++) {
+      var x = s[i], y = {};
+      if (!x || typeof x !== 'object') continue;
+      for (var k in x) if (Object.prototype.hasOwnProperty.call(x, k)) y[k] = x[k];
+      r.push(y);
+    }
+    return r;
+  }
+  var abonnesSeances = [];
+  function surSeancesApp(fn) { if (typeof fn === 'function') abonnesSeances.push(fn); }
+  window.addEventListener('mdo-seances', function () {
+    if (document.body) minutesApp(document.body);   // sur Android, les minutes de l'app arrivent parfois après la page
+    for (var i = 0; i < abonnesSeances.length; i++) { try { abonnesSeances[i](seancesApp()); } catch (e) {} }
+    if (appVoit() && document.body) blocs(document.body);
+  });
+  // 18-12 (soir) : __mdApp.autres, les séances que l'app a et que le site ne présente pas (méditations avec le dragon, mondes, « Mes
+  // méditations ») : [{c, n: nom de la catégorie, r: rang dans la liste, l: [{id, t, min, h: adresse que l'app sait ouvrir, f: 1 si elle est
+  // verrouillée, q: sa phrase, th: [thèmes des défis], j: {défi: [jours]}, o: [outils où la proposer]}]}]. Vide sur le site.
+  function autresApp() {
+    var A = window.__mdApp, l = A && Array.isArray(A.autres) ? A.autres : [];
+    return l.filter(function (g) { return g && g.n && Array.isArray(g.l); }).map(function (g) {
+      return { c: String(g.c || ''), n: String(g.n), r: g.r, l: g.l.filter(function (x) { return x && x.id && x.t && x.h; }) };
+    });
+  }
+  // Le dessin d'une séance de l'app, devant son titre : l'image d'Edouard pour une séance du dragon (une planche de 4 × 3 cases), sinon
+  // un <span> vide, que la feuille de style montre en médaillon « lecture »
+  // Sa planche passe par une Image : hors ligne, l'app met à sa place l'adresse gardée dans le téléphone, ce qu'elle ne peut pas faire
+  // pour une adresse écrite dans un fond. 19-12 : une règle pour toutes les cartes, et non un fond posé sur chacune : les défis recopient
+  // leurs cartes en texte, et celle recopiée avant l'arrivée de la planche restait vide.
+  var planche = null;
+  function dessinApp(id) {
+    var s = document.createElement('span'), n = /^dragon(\d\d)$/.test(id) ? +id.slice(6) - 1 : -1;
+    if (n >= 0 && n < 12) {
+      s.className = 'ot-dr';
+      s.style.backgroundPosition = n % 4 * 100 / 3 + '% ' + (n >> 2) * 50 + '%';
+      if (!planche) {
+        planche = new Image();
+        planche.addEventListener('load', function () {
+          var c = document.createElement('style');
+          c.textContent = '.ot-dr{background-image:url("' + planche.src + '")!important}';
+          document.head.appendChild(c);
+        });
+        planche.src = '/assets/outils/dragon-vignettes.webp';
+      }
+    }
+    return s;
+  }
+  function seanceOuverte(id) {   // null : l'app ne le dit pas (site, ou app sans pont v2)
+    var A = window.__mdApp, v = null;
+    if (!A || !Array.isArray(A.ouvertes)) return null;
+    autresApp().forEach(function (g) { g.l.forEach(function (x) { if (x.id === id) v = !x.f; }); });
+    if (v !== null) return v;
+    for (var i = 0; i < A.ouvertes.length; i++) if (String(A.ouvertes[i]) === String(id)) return true;
+    return false;
+  }
+  function jourLocal(iso) {   // 'AAAA-MM-JJ' à l'heure du téléphone
+    if (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;   // déjà un jour (sinon lu en UTC)
+    var d = iso == null ? new Date() : new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var m = d.getMonth() + 1, j = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (j < 10 ? '0' : '') + j;
+  }
+
+  // ───────────── bas de l'outil : méditations du thème et séances déjà faites (18-12-2026) ─────────────
+  // Edouard (12-12) : des outils « reliés à des méditations appropriées », avec « un historique des méditations déjà faites en
+  // lien avec le thème de l'outil en bas de l'outil ». C.bloc_seances (_tools/outils.py) écrit <div class="ot-sea" data-liens
+  // data-t hidden><template>…</template></div> ; data-liens : {catégorie: sa page, méditation: sa page#id}. Dans l'app seulement
+  // (data-site : aussi sur le site, sans historique). Rien n'est gardé ni mesuré. Redessiné à chaque « mdo-seances » : sur Android,
+  // les séances arrivent parfois après la page.
+  //   « Méditations sur ce thème » : de 3 à 5 ; les ouvertes d'abord, puis celles qui ne sont pas encore faites. Une méditation
+  //     déjà citée dans « Tes séances » n'est pas répétée, tant qu'il en reste trois.
+  //   « Tes séances sur ce thème » : les 5 dernières méditations terminées du thème, une ligne chacune (date, minutes, nombre de
+  //     fois, lien pour la réécouter). Cachée quand il n'y en a pas ; une séance sans titre n'est jamais montrée.
+  var SEA_MAX = 5, SEA_MIN = 3;
+  function seaDate(iso, X) {
+    var j = jourLocal(iso), n = new Date(), d, h, o = { day: 'numeric', month: 'long' };
+    if (!j) return '';
+    if (j === jourLocal()) return X.auj;
+    if (j === jourLocal(new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1, 12).toISOString())) return X.hier;
+    d = new Date(+j.slice(0, 4), +j.slice(5, 7) - 1, +j.slice(8), 12);
+    if (d.getFullYear() !== n.getFullYear()) o.year = 'numeric';
+    try { h = d.toLocaleDateString(lang, o); return lang === 'fr' ? h.replace(/^1(?=\s)/, '1er') : h; } catch (e) { return j; }
+  }
+  function seaLigne(f, X) {   // une méditation déjà faite
+    var x = f.x, li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'),
+      b = document.createElement('b'), em = document.createElement('em'), i = document.createElement('i'), q = [seaDate(x.d, X)];
+    if (+x.min > 0) q.push(Math.round(+x.min) + ' ' + X.min);
+    if (f.n > 1) q.push(X.fois.replace('{n}', f.n));
+    b.textContent = x.t; em.textContent = q.filter(Boolean).join(' · '); i.setAttribute('aria-hidden', 'true');
+    a.href = f.h; a.setAttribute('aria-label', X.re.replace('{t}', x.t) + (em.textContent ? ', ' + em.textContent : ''));
+    s.appendChild(b); s.appendChild(em); a.appendChild(s); a.appendChild(i); li.appendChild(a);
+    return li;
+  }
+  function seaPlus(p, X) {   // une séance que l'app seule connaît, dessinée comme les autres (médaillon « lecture » à la place de l'icône)
+    var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'), b = document.createElement('b'), em = document.createElement('em');
+    li.setAttribute('data-id', p.x.id); a.href = p.x.h; b.textContent = p.x.t; em.textContent = Math.round(+p.x.min || 1) + '\u00a0' + X.min + ' · ' + p.n;
+    s.appendChild(b); s.appendChild(em); a.appendChild(dessinApp(p.x.id)); a.appendChild(s); li.appendChild(a);
+    return li;
+  }
+  // 19-12 (essai complet) : dans l'app, la fin de cinq outils (mandala, body scan, relaxation musculaire, chronomètre, sons)
+  // montrait les mêmes méditations que « Méditations sur ce thème », juste au-dessous. Cette liste de fin s'efface avec son titre.
+  // Le site garde la sienne : il ne montre pas le bloc du thème. Une recommandation seule (météo des émotions, défis) reste.
+  function finSansDouble(ids) {
+    Array.prototype.forEach.call(document.querySelectorAll('ul.ot-med'), function (u) {
+      var a = Array.prototype.slice.call(u.querySelectorAll('a[href*="#"]')), t;
+      if (a.length < 2 || !a.every(function (x) { return ids.indexOf(x.getAttribute('href').split('#')[1]) >= 0; })) return;
+      u.style.setProperty('display', 'none', 'important');
+      t = u.previousElementSibling || u.parentNode.previousElementSibling;   // chronomètre : la liste est dans un bloc à part
+      if (t && t.classList.contains('ot-r-t')) t.style.setProperty('display', 'none', 'important');
+    });
+  }
+  function bloc(el) {
+    if (!APP && !el.hasAttribute('data-site')) return;
+    var B = el.mdoBloc, m, s, i, x, h;
+    if (!B) {
+      m = el.querySelector('template'); if (!m) return;
+      el.appendChild(document.importNode(m.content, true));
+      B = el.mdoBloc = { L: {}, X: {}, m: el.querySelector('.ot-sea-m'), h: el.querySelector('.ot-sea-h') };
+      try { B.L = JSON.parse(el.getAttribute('data-liens')) || {}; B.X = JSON.parse(el.getAttribute('data-t')) || {}; } catch (e) {}
+      B.mu = B.m.querySelector('ul'); B.hu = B.h.querySelector('ul'); B.li = Array.prototype.slice.call(B.mu.children);
+      if (APP) finSansDouble(B.li.map(function (li) { return li.getAttribute('data-id'); }));
+    }
+    var plus = {}, cle = (window.__mdApp || {}).cle;   // 18-12 (soir) : les séances de l'app à proposer avec cet outil
+    if (APP) autresApp().forEach(function (g) { g.l.forEach(function (y) { if (Array.isArray(y.o) && y.o.indexOf(cle) >= 0) plus[y.id] = { x: y, n: g.n }; }); });
+    if (!B.plus) { B.plus = {}; }
+    Object.keys(plus).forEach(function (id) {
+      if (!B.li.length || B.plus[id] || B.li.some(function (li) { return li.getAttribute('data-id') === id; })) return;
+      B.li.splice(Math.min(2, B.li.length), 0, B.plus[id] = seaPlus(plus[id], B.X));
+    });
+    var faites = {}, F = [], cites = {};
+    for (s = APP ? seancesApp() : [], i = 0; i < s.length; i++) {
+      x = s[i]; h = x.id && (B.L[x.id] || (plus[x.id] ? plus[x.id].x.h : x.c && B.L[x.c] ? B.L[x.c] + '#' + encodeURIComponent(x.id) : ''));
+      if (!h || !x.t) continue;
+      if (faites[x.id]) faites[x.id].n++; else F.push(faites[x.id] = { x: x, h: h, n: 1 });
+    }
+    B.hu.textContent = '';
+    F.slice(0, SEA_MAX).forEach(function (f) { cites[f.x.id] = 1; B.hu.appendChild(seaLigne(f, B.X)); });
+    B.h.hidden = !F.length;
+    var ordre = function (a, b) { return a.f - b.f || a.v - b.v || a.k - b.k; };
+    var R = B.li.map(function (li, k) {
+      var id = li.getAttribute('data-id');
+      return { li: li, k: k, f: seanceOuverte(id) === false ? 1 : 0, v: faites[id] ? 1 : 0, c: cites[id] };
+    }).sort(ordre);
+    var choix = R.filter(function (r) { return !r.c; }).slice(0, SEA_MAX);
+    choix = choix.concat(R.filter(function (r) { return r.c; }).slice(0, Math.max(0, SEA_MIN - choix.length))).sort(ordre);
+    B.mu.textContent = '';
+    choix.forEach(function (r) { B.mu.appendChild(r.li); });
+    B.m.hidden = !choix.length;
+    el.hidden = !choix.length && !F.length;
+  }
+  function blocs(r) {
+    if (!r || (r.nodeType !== 1 && r.nodeType !== 9 && r.nodeType !== 11)) return;
+    var l = Array.prototype.slice.call(r.querySelectorAll('.ot-sea'));
+    if (r.nodeType === 1 && r.classList.contains('ot-sea')) l.push(r);
+    for (var i = 0; i < l.length; i++) { try { bloc(l[i]); } catch (e) {} }
+  }
+
+  appVoit();
+  document.addEventListener('DOMContentLoaded', appVoit);
+  blocs(document);   // data-site : les blocs montrés aussi sur le site (le script est « defer », la page est lue)
+  if (document.readyState === 'complete') setTimeout(appVoit, 1000);
+  else window.addEventListener('load', function () { appVoit(); setTimeout(appVoit, 1000); });
+
+  // Boutons « Partager » génériques : <button data-ot-partage data-texte="…">
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ot-partage]');
+    if (!b) return;
+    e.preventDefault();
+    partage({ texte: b.getAttribute('data-texte') || '', titre: document.title });
+  });
+  // Liens vers l'app : mesure du clic (le lien /app/ choisit le bon magasin)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-ot-app]');
+    if (a) mesure('app', { lien: a.getAttribute('data-ot-app') });
+  });
+
+  window.MDO = {
+    D: D, lang: lang, ac: ac, debloque: debloque, carte: carte, son: son, gong: gong, voix: voix, prepare: prepare, boucle: boucle,
+    eveil: eveil, garde: garde, lit: lit, bulle: bulle, copie: copie, partage: partage, mesure: mesure,
+    horloge: horloge, t: t, melange: melange, reduit: reduit, base: base, surReprise: surReprise, suit: suit,
+    seancesApp: seancesApp, surSeancesApp: surSeancesApp, seanceOuverte: seanceOuverte, autresApp: autresApp, minutesDe: minutesDe, dessinApp: dessinApp, jourLocal: jourLocal, blocs: blocs
+  };
+  try { Object.defineProperty(window.MDO, 'app', { get: appVoit, enumerable: true }); } catch (e) { window.MDO.app = appVoit(); }
+})();

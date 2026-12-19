@@ -22,7 +22,7 @@ Ce que devient une page (la « recette ») : le même HTML, réduit à l'outil. 
 pied de page, la mesure d'audience et les polices de Google ; c'est ce que l'app cachait déjà (outilsSiteModeApp.ts, isole()).
 Les styles et les scripts sont partagés entre les pages. Les images gardent une seule taille, la plus grande. Marques :
 ⟦=clé⟧ un texte du paquet (style, script), ⟦/assets/…⟧ une image, ⟦veille⟧ l'endroit où l'app se met à l'écoute."""
-import hashlib, io, json, os, re, struct, sys, zipfile, zlib
+import base64, hashlib, io, json, os, re, struct, sys, zipfile, zlib
 from html.parser import HTMLParser
 
 FORMAT = 1
@@ -61,6 +61,10 @@ VOIX = re.compile(r'"src": ?"(https://audio\.meditadream\.com/am-social/[^"]+\.m
 # une adresse du site, entière ou relative à la page (« ../../assets/… ») ; « ?v=… » laissé de côté
 ADRESSE = re.compile(r'(?:https://meditadream\.com|(?:\.\.)(?:/\.\.)*)?(/assets/[A-Za-z0-9_./-]+\.[a-z0-9]{2,5})(?:\?[A-Za-z0-9=&._-]*)?')
 VOIDES = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+
+
+# les deux icônes de la marque que les scripts donnent à l'écran verrouillé (commun.js, guide-audio.js)
+ICONE_VERROU = re.compile(r"\{ src: '/assets/brand/icon-192\.png'[^}]*\}, \{ src: '/assets/brand/icon-512\.png'[^}]*\}")
 
 
 class Arret(Exception):
@@ -382,6 +386,11 @@ class Paquet:
             js = re.sub(r'</(script)', r'<\\/\1', js, flags=re.I).replace('<!--', '<\\!--')
             if s == '/assets/outils/defis.js' and self.icones:   # carte à partager : sans son icône, le nom de l'étape se centre sur sa rangée
                 js = js.replace('ry + (deco ? 8 : 28)', 'ry + (deco || !pi ? 8 : 28)')
+            if s in ('/assets/outils/commun.js', '/assets/outils/guide-audio.js'):
+                # 19-12 (essai iPhone) : l'image de l'écran verrouillé restait vide sans réseau ; dans l'app, elle est dans le script
+                js, n = ICONE_VERROU.subn(lambda m: "{ src: 'data:image/jpeg;base64," + self.icone_verrou() + "', sizes: '256x256', type: 'image/jpeg' }", js)
+                if n != 1:
+                    raise Arret(f"{s} : l'image de l'écran verrouillé a changé de forme ({n})")
             self.texte(s, js)
             libres |= set(ADRESSE.findall(re.sub(r'/\*[\s\S]*?\*/|(?m:^\s*//.*$)', '', js)))
         bas = '⟦veille⟧' + ''.join(f'<script>⟦={s}⟧</script>' for s in scripts)
@@ -478,6 +487,10 @@ class Paquet:
         if not self.existe(adresse):
             raise Arret(f'{ou} : son absent du site, {adresse}')
         self.fichiers.setdefault(adresse, md5(self.octets(adresse)))
+
+    def icone_verrou(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'outils', 'icone-ecran-verrouille.jpg'), 'rb') as f:
+            return base64.b64encode(f.read()).decode()
 
     def communs(self):
         """Les sons, gongs et voix du souffle sont demandés par leur nom : les dossiers entiers. Les scènes des défis : chaque étape."""
