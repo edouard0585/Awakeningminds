@@ -1,5 +1,187 @@
 [
  {
+  "slug": "mediter-avec-les-phases-de-la-lune",
+  "title": "Méditer avec les phases de la lune : un cycle de quatre semaines avec le tarot",
+  "seo_title": "Phases de la lune : méditer 4 semaines avec le tarot",
+  "desc": "Les phases de la lune et leur signification, une carte de tarot pour chacune et quatre pratiques simples : un mois de méditation, sans prédiction.",
+  "lead": "Quatre phases, quatre cartes, quatre semaines. Un fil lent et lumineux à suivre, de la nouvelle lune au dernier quartier.",
+  "kw": "phases de la lune, les 4 phases de la lune, phase lunaire aujourd’hui, nouvelle lune signification, pleine lune signification, premier quartier de lune, dernier quartier de lune, rituel nouvelle lune, méditation pleine lune, calendrier lunaire 2027, tarot et lune",
+  "photo": {
+   "src": "invites/pleine-lune-ciel-de-nuit.webp",
+   "src_s": "invites/pleine-lune-ciel-de-nuit-640.webp",
+   "w": 1200,
+   "h": 800,
+   "credit": "Amar Preciado / Pexels",
+   "createur": "Amar Preciado",
+   "createur_type": "Person",
+   "vig": "lune/quatre-cartes-tarot-pleine-lune.webp",
+   "alt": "Pleine lune blanche entourée d’un halo dans un ciel de nuit noir",
+   "legende": "Photo : Amar Preciado / Pexels"
+  },
+  "schemas": [],
+  "insert": null,
+  "faq": [
+   [
+    "Quelles sont les 4 phases de la lune, dans l’ordre ?",
+    "La nouvelle lune, le premier quartier, la pleine lune, puis le dernier quartier. Environ une semaine sépare deux phases, et le cycle entier dure un peu plus de 29 jours."
+   ],
+   [
+    "Quelle est la signification de chaque phase de la lune ?",
+    "Dans cette pratique, la nouvelle lune sert à poser une intention, le premier quartier à passer à l’action, la pleine lune à regarder ce qui se montre et le dernier quartier à faire le tri."
+   ],
+   [
+    "Faut-il un jeu de tarot pour méditer avec la lune ?",
+    "Non. Une image de la carte choisie, affichée ou imprimée, suffit. La carte sert d’image d’appui, pas de prédiction."
+   ],
+   [
+    "Combien de temps dure chaque séance ?",
+    "De quinze à vingt minutes, le soir où la phase commence ou dans les deux jours qui suivent. Les autres jours, la pratique habituelle suffit."
+   ],
+   [
+    "Que faire si l’on saute une phase ?",
+    "Rien de particulier. Le cycle suivant revient toujours : il suffit de reprendre à la phase en cours, sans culpabiliser."
+   ]
+  ],
+  "sources": [],
+  "modified": "2026-12-19",
+  "num": 1003,
+  "group": "bases",
+  "photos": [],
+  "publish_at": "2026-12-19T19:23",
+  "published": "2026-12-19",
+  "invite": {
+   "sans_app": true,
+   "site": "https://tarot-free.com/",
+   "auteur": "Mystic Moon",
+   "type": "Person",
+   "initiales": "MM",
+   "photo_en_tete": true,
+   "profil": {
+    "src": "lune/lune-pleine-280.webp",
+    "w": 280,
+    "h": 280
+   },
+   "ui": {
+    "fr": {
+     "kicker": "Article invité",
+     "par": "Par Mystic Moon, Tarot-Free",
+     "auteur": "Mystic Moon",
+     "role": "Plume invitée · tarot-free.com",
+     "profil_alt": "Pleine lune dorée, l’image de profil de Mystic Moon",
+     "note": "Cartes, lunes et calendrier dessinés par MeditaDream."
+    },
+    "en": {
+     "kicker": "Guest article",
+     "par": "By Mystic Moon, Tarot-Free",
+     "auteur": "Mystic Moon",
+     "role": "Guest author · tarot-free.com",
+     "profil_alt": "Golden full moon, the profile picture of Mystic Moon",
+     "note": "English version written by MeditaDream from an idea by Mystic Moon. Cards, moons and calendar drawn by MeditaDream."
+    },
+    "es": {
+     "kicker": "Artículo invitado",
+     "par": "Por Mystic Moon, Tarot-Free",
+     "auteur": "Mystic Moon",
+     "role": "Firma invitada · tarot-free.com",
+     "profil_alt": "Luna llena dorada, la imagen de perfil de Mystic Moon",
+     "note": "Versión en español escrita por MeditaDream a partir de una idea de Mystic Moon. Cartas, lunas y calendario dibujados por MeditaDream."
+    }
+   }
+  },
+  "en": {
+   "slug": "moon-phases-meaning-tarot-meditation",
+   "title": "Moon Phases Meaning: A Month of Meditation With Four Tarot Cards",
+   "seo_title": "Moon Phases Meaning: A Tarot Meditation for Each Phase",
+   "desc": "Moon phases meaning made simple: what each of the 4 main phases stands for, one tarot card to picture it, and a 15-minute meditation for each week.",
+   "lead": "Dark, half, full, half again. Every moon phase has a mood of its own, and one tarot card draws it better than a long explanation.",
+   "kw": "moon phases meaning, moon phases spiritual meaning, moon meditation, new moon meditation, full moon meditation, first quarter moon meaning, last quarter moon meaning, new moon intentions, moon phase today meaning, tarot and moon phases",
+   "photo": {
+    "src": "invites/pleine-lune-ciel-de-nuit.webp",
+    "src_s": "invites/pleine-lune-ciel-de-nuit-640.webp",
+    "w": 1200,
+    "h": 800,
+    "credit": "Amar Preciado / Pexels",
+    "createur": "Amar Preciado",
+    "createur_type": "Person",
+    "vig": "lune/quatre-cartes-tarot-pleine-lune.webp",
+    "alt": "White full moon with a soft halo in a black night sky",
+    "legende": "Photo: Amar Preciado / Pexels"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [
+    [
+     "What are the 4 main moon phases in order?",
+     "New moon, first quarter, full moon, last quarter. They follow each other about a week apart, and the whole cycle takes around 29 and a half days."
+    ],
+    [
+     "What does each moon phase mean?",
+     "New moon: begin. First quarter: take a first step. Full moon: see things as they are. Last quarter: let go of what you no longer need. These are cues for your week, not predictions."
+    ],
+    [
+     "What is the spiritual meaning of the moon phases?",
+     "It is the meaning you give them. In this guide, the moon marks the time and the cards give your attention a place to rest. Nothing here tells the future."
+    ],
+    [
+     "How long should a moon meditation last?",
+     "Fifteen to twenty minutes, on the night of the phase or on one of the two nights after it. Between two phases, your usual practice is enough."
+    ],
+    [
+     "Do I need a tarot deck?",
+     "No. One picture of each card is enough, printed or on a screen. You only need four cards: the High Priestess, the Chariot, the Moon and the Star."
+    ]
+   ],
+   "sources": [],
+   "modified": "2026-12-19"
+  },
+  "es": {
+   "slug": "fases-de-la-luna-significado-tarot",
+   "title": "Las 4 fases de la luna y su significado: medita cada semana con una carta del tarot",
+   "seo_title": "Las 4 fases de la luna y su significado, con tarot",
+   "desc": "Las 4 fases de la luna y su significado, una carta del tarot para cada una y cuatro prácticas cortas. También para quien la mira desde el hemisferio sur.",
+   "lead": "La luna tarda un mes en contar su historia. Cuatro fases, cuatro cartas y un rato de silencio bastan para seguirla.",
+   "kw": "fases de la luna, las 4 fases de la luna y su significado, luna nueva, cuarto creciente, luna llena, cuarto menguante, luna llena significado, ritual luna nueva, fases de la luna hemisferio sur, calendario lunar 2027, tarot y luna",
+   "photo": {
+    "src": "invites/pleine-lune-ciel-de-nuit.webp",
+    "src_s": "invites/pleine-lune-ciel-de-nuit-640.webp",
+    "w": 1200,
+    "h": 800,
+    "credit": "Amar Preciado / Pexels",
+    "createur": "Amar Preciado",
+    "createur_type": "Person",
+    "vig": "lune/quatre-cartes-tarot-pleine-lune.webp",
+    "alt": "Luna llena blanca con un halo suave en un cielo negro de noche",
+    "legende": "Foto: Amar Preciado / Pexels"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [
+    [
+     "¿Cuáles son las 4 fases de la luna?",
+     "Luna nueva, cuarto creciente, luna llena y cuarto menguante, siempre en ese orden. Entre una y la siguiente pasan unos siete días."
+    ],
+    [
+     "¿Qué significa cada fase de la luna?",
+     "En esta práctica, la luna nueva invita a sembrar, el cuarto creciente a dar el primer paso, la luna llena a mirar de frente y el cuarto menguante a soltar."
+    ],
+    [
+     "¿Cuánto dura el ciclo de la luna?",
+     "Unos 29 días y medio, de una luna nueva a la siguiente. Por eso las fechas cambian un poco cada mes."
+    ],
+    [
+     "¿Las fases de la luna son iguales en el hemisferio sur?",
+     "La fase es la misma en todo el mundo. Lo que cambia es el dibujo: en el sur, el cuarto creciente ilumina la mitad izquierda, y en el norte, la derecha."
+    ],
+    [
+     "¿Necesito una baraja de tarot?",
+     "No. Te sirve una imagen de cada carta, impresa o en la pantalla. Solo hacen falta cuatro: la Sacerdotisa, el Carro, la Luna y la Estrella."
+    ]
+   ],
+   "sources": [],
+   "modified": "2026-12-19"
+  }
+ },
+ {
   "slug": "mediter-avec-le-tarot",
   "title": "Méditer avec le tarot : un rituel simple autour de la carte du jour",
   "seo_title": "Méditer avec le tarot : le rituel de la carte du jour",
@@ -813,7 +995,7 @@
     "C. G. Jung — <em>Two Essays on Analytical Psychology</em>, foundational texts on analytical psychology, the ego, the unconscious and individuation.",
     "Jacob G.A., Arntz A. — contemporary work on the schema mode approach, which studies emotional and behavioral modes formed from early experiences; experimental research is nonetheless still clarifying the mechanisms specific to these modes."
    ],
-   "modified": "2026-11-29"
+   "modified": "2026-12-19"
   },
   "photos": [
    "p46",
@@ -869,9 +1051,9 @@
     "C. G. Jung — <em>Two Essays on Analytical Psychology</em>, textos fundamentales sobre la psicología analítica, el yo, el inconsciente y la individuación.",
     "Jacob G.A., Arntz A. — trabajos contemporáneos sobre el modelo de los esquemas, enfoque que estudia en particular modos emocionales y conductuales formados a partir de experiencias tempranas; no obstante, la investigación experimental sigue precisando los mecanismos propios de estos modos."
    ],
-   "modified": "2026-11-29"
+   "modified": "2026-12-19"
   },
-  "modified": "2026-11-29"
+  "modified": "2026-12-19"
  },
  {
   "num": 63,
@@ -1899,7 +2081,7 @@
     "Scullin M.K. et al. (2018) — experimental study on writing a to-do list before bed and sleep onset latency.",
     "Walker W.H. et al. — research and reviews on the relationships between light, circadian rhythms, melatonin and sleep."
    ],
-   "modified": "2026-11-29"
+   "modified": "2026-12-19"
   },
   "photos": [
    "p40",
@@ -1958,9 +2140,9 @@
     "Scullin M.K. et al. (2018) — estudio experimental sobre escribir una lista de tareas antes de acostarse y la latencia del sueño.",
     "Walker W.H. et al. — trabajos y revisiones sobre las relaciones entre la luz, los ritmos circadianos, la melatonina y el sueño."
    ],
-   "modified": "2026-11-29"
+   "modified": "2026-12-19"
   },
-  "modified": "2026-11-29"
+  "modified": "2026-12-19"
  },
  {
   "num": 33,
@@ -3497,7 +3679,7 @@
     "Arendt J. — reference work on melatonin, the pineal gland and circadian rhythms; see in particular <em>Melatonin and the Mammalian Pineal Gland</em>.",
     "Kahneman D. — <em>Thinking, Fast and Slow</em>, for the distinction between fast intuitive processing, judgment and cognitive biases."
    ],
-   "modified": "2026-11-29"
+   "modified": "2026-12-19"
   },
   "photos": [
    "p18",
@@ -3565,9 +3747,9 @@
     "Arendt J. — trabajos de referencia sobre la melatonina, la glándula pineal y los ritmos circadianos; véase en particular <em>Melatonin and the Mammalian Pineal Gland</em>.",
     "Kahneman D. — <em>Thinking, Fast and Slow</em>, para la distinción entre el procesamiento intuitivo rápido, el juicio y los sesgos cognitivos."
    ],
-   "modified": "2026-11-29"
+   "modified": "2026-12-19"
   },
-  "modified": "2026-11-29"
+  "modified": "2026-12-19"
  },
  {
   "num": 151,
