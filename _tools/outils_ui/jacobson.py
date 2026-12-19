@@ -131,7 +131,7 @@ CSS = ga.GA_CSS + """
 .jc-leg{position:absolute;z-index:4;left:-7px;width:36px;bottom:45%;height:0;border-top:1px solid rgba(255,236,196,.8)}
 .jc-leg::after{content:"";position:absolute;right:-4px;top:-4.5px;width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,#FFF3D2,#C99A52);
  box-shadow:0 0 6px rgba(243,217,164,.6)}
-.jc-leg span{position:absolute;left:calc(100% + 8px);top:-.64em;font:italic 500 14.5px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--muted);white-space:nowrap}
+.jc-leg span{position:absolute;left:calc(100% + 13px);top:-.64em;font:italic 500 14.5px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--muted);white-space:nowrap}
 .jc-lab{margin:0;font:600 10.5px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
 .jc-sec{min-height:1.2em;margin:0;font:600 26px/1 'Cormorant Garamond',Georgia,serif;color:#FFB48A;font-variant-numeric:tabular-nums;transition:opacity .5s;
  text-shadow:0 0 14px rgba(255,138,92,.45)}
@@ -147,7 +147,7 @@ CSS = ga.GA_CSS + """
 @media(max-width:420px){.ga-jacobson{--hx:347px}}
 @supports(height:1svh){@media(max-width:600px){.ga-jacobson{--h:min(clamp(380px,100svh - var(--hx),560px),(100vw - 172px) * 3.05)}}}
 @media(max-width:420px){.jc-ph{width:84px;gap:8px}.jc-mot{font-size:18.5px}.ga-jacobson .ga-scene{gap:10px}.jc-jauge{width:18px}.jc-jauge::before{width:26px;height:26px;margin-left:-13px;bottom:-12px}
- .jc-leg span{left:calc(100% + 6px);font-size:13.5px}}
+ .jc-leg span{left:calc(100% + 11px);font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.ga-jacobson .ga-g.on,.jc-o{animation:none!important}.jc-tube i,.jc-niv{transition:none!important}.jc-mot.neuf{animation:none!important}}
 """
 # la bande « légère » : un repère doré à 45 % (la contraction reste douce, jamais à fond)

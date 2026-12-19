@@ -137,6 +137,7 @@ main.wrap:has(.ol-page){padding-top:24px}
 .resp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .resp input[type=radio]{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .resp label,.resp button{-webkit-tap-highlight-color:transparent;cursor:pointer}
+.resp{touch-action:manipulation}
 .resp button{font-family:inherit}
 .resp input:focus-visible+label,.resp button:focus-visible,.resp a:focus-visible,.resp-fin:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
 .resp-tech{display:grid;grid-template-columns:repeat(3,minmax(min-content,1fr));gap:8px}
@@ -985,6 +986,7 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
  radial-gradient(1px 1px at 33% 30%,rgba(255,255,255,.3),transparent 60%),radial-gradient(1px 1px at 72% 64%,rgba(255,255,255,.28),transparent 60%)}
 .ot-card [hidden]{display:none!important}
 .ot-card button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.ot-card{touch-action:manipulation}
 .ot-card a{color:var(--gold)}
 .ot-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .ot-k{font:600 11.5px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}

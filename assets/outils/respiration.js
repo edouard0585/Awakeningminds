@@ -351,9 +351,9 @@
     var l = el.duree.querySelectorAll('label');
     TECH[tech].choix.forEach(function (c, i) { l[i].textContent = c.t; });
   }
-  function choisir(nom, retenir) {
+  function choisir(nom, retenir, rang) {
     if (!TECH[nom]) return;
-    tech = nom; choix = TECH[nom].defaut;
+    tech = nom; choix = rang >= 0 ? rang : TECH[nom].defaut;
     marque('data-nez', TECH[nom].cotes); marque('data-sous', TECH[nom].sous);   // 18-12
     var r = document.getElementById('resp-t-' + nom);
     if (r) r.checked = true;
@@ -636,13 +636,13 @@
     return n;
   }
   /* « Trois rappels par jour », matin, midi et soir (C.rappels, minutes depuis minuit) : un fichier
-     d'agenda fait ici (assets/outils/rappel.js) ; le lien rouvre la même technique. Rien n'est envoyé. */
+     d'agenda fait ici (assets/outils/rappel.js) ; le lien rouvre la même technique et la même durée. Rien n'est envoyé. */
   function rappeler() {
     var R = window.MDO_RAPPEL, H = C.rappels || [];
     if (!R || H.length < 3) return;
     var m = Math.max(1, Math.round(totalMs / 60000));
     R.ics({min: H, duree: m, titre: T.rappel_titre.replace('{nom}', TECH[tech].nom).replace('{m}', String(m)), texte: T.rappel_desc,
-      fichier: T.rappel_fichier, url: location.origin + location.pathname + '#' + tech});
+      fichier: T.rappel_fichier, url: location.origin + location.pathname + '#' + tech + '-' + codeDuree(TECH[tech].choix[choix])});
     if (!el.rapP) return;
     el.rapP.textContent = '';
     setTimeout(function () { el.rapP.textContent = T.rappel_ok.replace('{h1}', R.heure(H[0])).replace('{h2}', R.heure(H[1])).replace('{h3}', R.heure(H[2])); }, 60);
@@ -757,10 +757,18 @@
 
   /* ---------- départ ---------- */
   try { var m = localStorage.getItem(CLE); if (m && TECH[m]) tech = m; } catch (e) {}
-  /* 11-12 : une adresse #coherence, #478, #carree, #soupir (liens des outils et du blog) ouvre directement cette technique. */
-  var ha = (location.hash || '').slice(1);
-  if (TECH[ha]) tech = ha;
-  choisir(tech, false);
+  /* 11-12 : une adresse #coherence, #478, #carree, #soupir (liens des outils et du blog) ouvre directement cette technique.
+     19-12 : #soupir-1min, #478-4cycles (rappels) l'ouvre sur cette durée ; une durée inconnue laisse celle d'habitude. */
+  function codeDuree(c) { return c.min ? c.min + 'min' : c.c + 'cycles'; }
+  function lireAdresse() {
+    var m = /^#([a-z0-9]+)(?:-(\d+(?:min|cycles)))?$/i.exec(location.hash || ''), t = m && TECH[m[1]], rang = -1;
+    if (!t) return null;
+    if (m[2]) t.choix.forEach(function (c, i) { if (codeDuree(c) === m[2].toLowerCase()) rang = i; });
+    return {nom: m[1], rang: rang};
+  }
+  var ha = lireAdresse();
+  if (ha) tech = ha.nom;
+  choisir(tech, false, ha ? ha.rang : -1);
   cocherSon();
   cocherVitesse();
   /* 19-12 : texte agrandi au maximum : si les trois colonnes des techniques débordent de la carte, elles passent à deux. */
@@ -768,7 +776,9 @@
   if (el.tech) { ranger(); window.addEventListener('resize', ranger); if (document.fonts && document.fonts.ready) document.fonts.ready.then(ranger); }
   var ra = document.getElementById('resp-a-' + ambiance); if (ra) ra.checked = true;   // tour 2 (12-12)
   window.addEventListener('hashchange', function () {
-    var x = (location.hash || '').slice(1);
-    if (TECH[x] && (x !== tech || etat === 'fin')) { choisir(x, true); try { racine.scrollIntoView({block: 'start'}); } catch (e) {} }
+    var x = lireAdresse();
+    if (x && (x.nom !== tech || etat === 'fin' || (x.rang >= 0 && x.rang !== choix && etat === 'repos'))) {
+      choisir(x.nom, true, x.rang); try { racine.scrollIntoView({block: 'start'}); } catch (e) {}
+    }
   });
 })();
