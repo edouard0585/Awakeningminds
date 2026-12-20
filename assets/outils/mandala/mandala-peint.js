@@ -128,7 +128,8 @@
   function hash(t) { var h = 2166136261; t = String(t); for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a < 0 ? 0 : a > 1 ? 1 : a).toFixed(3) + ')'; }
   function mix(a, b, t) { return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)]; }
-  function toile0(n) { var cv = document.createElement('canvas'); cv.width = cv.height = n; return cv; }
+  var TOILES = null;                     // les toiles du mandala en préparation, pour les rendre s'il est abandonné
+  function toile0(n) { var cv = document.createElement('canvas'); cv.width = cv.height = n; if (TOILES) TOILES.push(cv); return cv; }
   var NOIR = [0, 0, 0], BLANC = [255, 255, 255], OR = [[120, 80, 24], [212, 164, 74], [255, 234, 168]];
 
   // ───────────── les couleurs choisies (1 à 10) ─────────────
@@ -172,7 +173,8 @@
     return p;
   }
   var TUI = {};
-  function tuile(cle, n, f) { if (TUI[cle]) return TUI[cle]; var cv = toile0(n), x = cv.getContext('2d'); f(x, n, alea(hash(cle))); return (TUI[cle] = cv); }
+  var RELU = { willReadFrequently: true };   // ces toiles restent en mémoire simple : relire leurs pixels ne fait plus attendre la carte graphique
+  function tuile(cle, n, f) { if (TUI[cle]) return TUI[cle]; var cv = toile0(n), x = cv.getContext('2d', RELU); f(x, n, alea(hash(cle))); return (TUI[cle] = cv); }
 
   // ───────────── dégradés et formes de base ─────────────
   function lin(x, a, b, st) { var q = x.createLinearGradient(a, 0, b, 0); for (var i = 0; i < st.length; i++) q.addColorStop(st[i][0], st[i][1]); return q; }
@@ -285,7 +287,13 @@
   function tuileCrayon(c, dens) {   // la pression du crayon : un voile léger, puis des traits presque parallèles qui s'effilent
     var cle = 'cr' + c + '|' + dens;
     if (!TUI[cle] && ++nTUI > 260) { for (var q in TUI) if (q.charAt(0) === 'c' && q.charAt(1) === 'r') delete TUI[q]; nTUI = 1; }
-    return tuile(cle, 128, function (x, n, r) {
+    return tuile(cle, 128, function (x, n) {   // la couleur prend la forme des traits : même résultat que de les dessiner dans cette couleur
+      x.drawImage(traitsCrayon(dens, hash(cle) % 4), 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = rgba(c, 1); x.fillRect(0, 0, n, n); x.globalCompositeOperation = 'source-over';
+    });
+  }
+  function traitsCrayon(dens, v) {        // les traits eux-mêmes, en blanc, dessinés une seule fois : quatre variantes par pression
+    var c = BLANC;
+    return tuile('mc' + dens + '|' + v, 128, function (x, n, r) {
       var i, dx, dy;
       x.fillStyle = rgba(c, Math.min(0.9, 0.15 * dens)); x.fillRect(0, 0, n, n);
       x.lineCap = 'round';
@@ -318,7 +326,7 @@
     var q = tsl(c); return q[2] > 0.62 ? mix(c, [168, 74, 34], 0.42) : mix(c, [36, 20, 44], 0.38);
   }
   function deuxCouches(rmax, u, k) {     // le dessin à l'encre (cv) et, dessous, le coloriage (co), dans le même repère
-    var cs = Math.ceil(2 * rmax * u + 34 * k), a = toile0(cs), b = toile0(cs), t = a.getContext('2d'), c = b.getContext('2d');
+    var cs = Math.ceil(2 * rmax * u + 34 * k), a = toile0(cs), b = toile0(cs), t = a.getContext('2d', RELU), c = b.getContext('2d', RELU);
     [t, c].forEach(function (x) { x.translate(cs / 2, cs / 2); x.scale(u, u); x.lineJoin = 'round'; x.lineCap = 'round'; });
     return { cv: a, co: b, t: t, c: c };
   }
@@ -390,11 +398,11 @@
     return c;
   }
 
-  function construitLotus(S, graine, p, avecSpirale, unique) {
+  function* construitLotus(S, graine, p, avecSpirale, unique) {
     var r = alea(graine), type = TYPES[Math.floor(r() * TYPES.length)], u = S / 2 * U, k = Math.max(0.6, S / 800), gs = Math.max(0.8, S / 1000);
     var pick = function (a) { return a[Math.floor(r() * a.length)]; };
-    B = { p: p, u: u, k: k, px: 1 / u, r: r, gr: Math.max(1, S / 560), eclats: [], ci: 0 };
-    CR = { P: PAP[type], z: gs / u, px: gs / u, rt: alea(graine * 7 + 3) };
+    B = { p: p, u: u, k: k, px: 1 / u, r: r, gr: Math.max(1, S / 560), eclats: [], ci: 0 }; yield;
+    CR = { P: PAP[type], z: gs / u, px: gs / u, rt: alea(graine * 7 + 3) }; yield;
     var dec = Math.floor(r() * p.teintes.length), s0 = r(), N = pick([8, 10, 12, 12, 16]), i, j;
     var arc = r() < 0.55;                // les couleurs : en arc-en-ciel tout autour, ou alternées
     var Tn = function (i) { return teinte(p, i + dec); }, Sw = function (f) { return degrade(p, f + s0); };
@@ -404,42 +412,42 @@
     var blancGel = [255, 252, 244], sombre = CR.P.clair ? [34, 28, 38] : [10, 8, 12];
 
     // ── le cœur : une fleur à deux rangs de pétales, un bouton au centre ──
-    L = Ls[0];
+    L = Ls[0]; yield;
     var nR = N <= 10 ? N : N / 2, wR = largeur(0.11, nR, 1.1);
-    for (i = 0; i < nR; i++) tourne(L, (i + 0.5) * TAU / nR, function () {
+    for (i = 0; i < nR; i++) { tourne(L, (i + 0.5) * TAU / nR, function () {
       ch = pLotus(0.05, 0.212, wR * 0.8, 0.9); colorie(L, ch, { c: Cc(i, nR, 0.5), a: 0.05, b: 0.212, lw: 0.012, ang: 0.5 }); encre(L, ch, 1.9);
-    });
-    for (i = 0; i < nR; i++) tourne(L, i * TAU / nR, function () {
+    }); yield; } yield;
+    for (i = 0; i < nR; i++) { tourne(L, i * TAU / nR, function () {
       ch = pRond(0.045, 0.165, wR); cc = Cc(i, nR);
       colorie(L, ch, { c: cc, c2: Cc(i + 1, nR, 0.25), a: 0.045, b: 0.165, vers: 'base', lw: 0.013, ang: 0.6, cache: 2, lum: [0.118, -wR * 0.28, wR * 0.5] });
       encre(L, ch, 2.1); encre(L, pRond(0.062, 0.14, wR * 0.5), 1.1);
       gel(L, 0.15, 0, 0.0055, blancGel, 0.9);
-    });
-    ch = cercleP(0.056); colorie(L, ch, { c: Tn(2), c2: Tn(5), a: 0, b: 0.056, vers: 'base', lw: 0.01, ang: 0.3, cache: 2, lum: [-0.015, -0.018, 0.03] }); encre(L, ch, 2.2);
-    ch = cercleP(0.026); colorie(L, ch, { c: Tn(4), lw: 0.007, ang: 1.2, cache: 1 }); encre(L, ch, 1.6);
-    gel(L, -0.008, -0.009, 0.0065, blancGel, 0.92);
-    for (i = 0; i < 2 * nR; i++) { a0 = (i + 0.5) * TAU / (2 * nR); L.t.save(); L.t.rotate(a0); gel(L, 0.205, 0, 0.0075, Cc(i, 2 * nR, 0.3), 0.95); L.t.restore(); }
-    ch = anneauP(0.228, 0.243); colorie(L, ch, { c: Tn(6), lw: 0, ang: 0.2, regle: 'evenodd', deborde: 0, cache: 1 });
-    encre(L, cercleP(0.228), 1.6); encre(L, cercleP(0.243), 1.1);
+    }); yield; } yield;
+    ch = cercleP(0.056); yield; colorie(L, ch, { c: Tn(2), c2: Tn(5), a: 0, b: 0.056, vers: 'base', lw: 0.01, ang: 0.3, cache: 2, lum: [-0.015, -0.018, 0.03] }); yield; encre(L, ch, 2.2); yield;
+    ch = cercleP(0.026); yield; colorie(L, ch, { c: Tn(4), lw: 0.007, ang: 1.2, cache: 1 }); yield; encre(L, ch, 1.6); yield;
+    gel(L, -0.008, -0.009, 0.0065, blancGel, 0.92); yield;
+    for (i = 0; i < 2 * nR; i++) { a0 = (i + 0.5) * TAU / (2 * nR); L.t.save(); L.t.rotate(a0); gel(L, 0.205, 0, 0.0075, Cc(i, 2 * nR, 0.3), 0.95); L.t.restore();  yield; } yield;
+    ch = anneauP(0.228, 0.243); yield; colorie(L, ch, { c: Tn(6), lw: 0, ang: 0.2, regle: 'evenodd', deborde: 0, cache: 1 }); yield;
+    encre(L, cercleP(0.228), 1.6); yield; encre(L, cercleP(0.243), 1.1); yield;
 
     // ── la deuxième couronne : gouttes et cœurs, ou éventails ──
-    L = Ls[1];
+    L = Ls[1]; yield;
     var styleB = r() < 0.5 ? 'gouttes' : 'eventails', n1 = 2 * N > 20 ? N : 2 * N;
     if (styleB === 'gouttes') {
       var wg = largeur(0.36, n1, 0.62);
-      for (i = 0; i < n1; i++) tourne(L, i * TAU / n1, function () {
+      for (i = 0; i < n1; i++) { tourne(L, i * TAU / n1, function () {
         ch = pGoutte(0.265, 0.445, wg); cc = Cc(i, n1, 0.1);
         colorie(L, ch, { c: cc, c2: Cc(i + 3, n1, 0.45), a: 0.265, b: 0.445, vers: 'pointe', lw: 0.012, ang: 0.8, lum: [0.3, -wg * 0.3, wg * 0.75] });
         encre(L, ch, 2); encre(L, pGoutte(0.29, 0.415, wg * 0.55), 1);
         gel(L, 0.3, -wg * 0.25, 0.0045, blancGel, 0.92);
-      });
-      for (i = 0; i < n1; i++) tourne(L, (i + 0.5) * TAU / n1, function () {
+      }); yield; }
+      for (i = 0; i < n1; i++) { tourne(L, (i + 0.5) * TAU / n1, function () {
         ch = pCoeur(0.405, 0.022); colorie(L, ch, { c: Cc(i, n1, 0.6), lw: 0.006, ang: 0.4 }); encre(L, ch, 1.4);
         gel(L, 0.355, 0, 0.0055, Cc(i, n1, 0.85), 0.95);
-      });
+      }); yield; }
     } else {
       var we = largeur(0.4, n1, 0.98);
-      for (i = 0; i < n1; i++) tourne(L, i * TAU / n1, function () {
+      for (i = 0; i < n1; i++) { tourne(L, i * TAU / n1, function () {
         ch = pRond(0.255, 0.455, we); cc = Cc(i, n1, 0.15);
         var dedans = pRond(0.255, 0.415, we * 0.8), bande = new Path2D(); bande.addPath(ch); bande.addPath(dedans);
         colorie(L, dedans, { c: mix(cc, BLANC, 0.2), a: 0.255, b: 0.415, lw: 0.008, ang: 0.6, deborde: 0 });
@@ -449,20 +457,20 @@
         for (j = 0; j < 9; j++) { var aj = (j / 8 - 0.5) * 1.9; trait(L, 0.262, 0, 0.262 + 0.2 * Math.cos(aj), 0.2 * Math.sin(aj), 0.8, 0.85); }
         L.t.restore();
         gel(L, 0.435, 0, 0.0055, blancGel, 0.9);
-      });
-    }
+      }); yield; }
+    } yield;
     // la bande sombre semée de points de couleur
-    ch = anneauP(0.462, 0.497);
-    colorie(L, ch, { c: sombre, lw: 0, ang: 0.3, regle: 'evenodd', deborde: 0 });
-    colorie(L, ch, { c: sombre, lw: 0, ang: 1.6, regle: 'evenodd', deborde: 0 });
-    encre(L, cercleP(0.462), 1.6); encre(L, cercleP(0.497), 1.6);
+    ch = anneauP(0.462, 0.497); yield;
+    colorie(L, ch, { c: sombre, lw: 0, ang: 0.3, regle: 'evenodd', deborde: 0 }); yield;
+    colorie(L, ch, { c: sombre, lw: 0, ang: 1.6, regle: 'evenodd', deborde: 0 }); yield;
+    encre(L, cercleP(0.462), 1.6); yield; encre(L, cercleP(0.497), 1.6); yield;
     var nd = Math.round(TAU * 0.48 / 0.03);
-    for (i = 0; i < nd; i++) { a0 = i * TAU / nd; L.t.save(); L.t.rotate(a0); gel(L, 0.4795, 0, 0.0088, Sw(i / nd), 0.97); gel(L, 0.4795 - 0.0025, -0.0025, 0.0024, blancGel, 0.8); L.t.restore(); }
+    for (i = 0; i < nd; i++) { a0 = i * TAU / nd; L.t.save(); L.t.rotate(a0); gel(L, 0.4795, 0, 0.0088, Sw(i / nd), 0.97); gel(L, 0.4795 - 0.0025, -0.0025, 0.0024, blancGel, 0.8); L.t.restore();  yield; } yield;
 
     // ── la troisième couronne : grands pétales ornés, et derrière eux des triangles à bandes ou d'autres pétales ──
-    L = Ls[2];
+    L = Ls[2]; yield;
     var wP = largeur(0.64, N, 0.88), derriere = r() < 0.5 ? 'triangles' : 'petales';
-    for (i = 0; i < N; i++) tourne(L, (i + 0.5) * TAU / N, function () {
+    for (i = 0; i < N; i++) { tourne(L, (i + 0.5) * TAU / N, function () {
       if (derriere === 'triangles') {
         var tri = pPoly([[0.505, -wP * 0.62], [0.76, 0], [0.505, wP * 0.62]]), nb = 6, Lt = 0.255;
         for (j = 0; j < nb; j++) {
@@ -477,8 +485,8 @@
         colorie(L, ch, { c: Cc(i + 3, N, 0.65), c2: Cc(i + 5, N, 0.2), a: 0.5, b: 0.785, vers: 'pointe', lw: 0.014, ang: 0.5 });
         encre(L, ch, 2); encre(L, pLotus(0.52, 0.755, wP * 0.66, 0.95), 1); encre(L, pLotus(0.54, 0.72, wP * 0.34, 0.95), 0.9);
       }
-    });
-    for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+    }); yield; } yield;
+    for (i = 0; i < N; i++) { tourne(L, i * TAU / N, function () {
       ch = pLotus(0.5, 0.765, wP, 0.92); cc = Cc(i, N);
       colorie(L, ch, { c: cc, c2: Cc(i + 1, N, 0.3), a: 0.5, b: 0.765, vers: 'base', lw: 0.016, ang: 0.65, cache: 2, lum: [0.6, -wP * 0.4, wP * 0.62] });
       encre(L, ch, 2.3);
@@ -489,45 +497,47 @@
       gel(L, 0.515, 0, 0.0085, Cc(i, N, 0.5), 0.97); gel(L, 0.512, -0.003, 0.0026, blancGel, 0.85);
       for (j = 0; j < 7; j++) { var ar = (j / 6 - 0.5) * 2.4; trait(L, 0.502 + 0.045 * Math.cos(ar), 0.045 * Math.sin(ar), 0.502 + 0.062 * Math.cos(ar), 0.062 * Math.sin(ar), 1); }
       gel(L, 0.745, 0, 0.0045, blancGel, 0.9);
-    });
+    }); yield; } yield;
 
     // ── la couronne du bord : bande de points, pétales, spirales, points au bout ──
-    L = Ls[3];
+    L = Ls[3]; yield;
     var n3 = N * 3, wD = largeur(0.9, n3, 0.92);
-    ch = anneauP(0.79, 0.83); colorie(L, ch, { c: Tn(7), c2: Tn(1), a: 0.79, b: 0.83, lw: 0, ang: 0.4, regle: 'evenodd', deborde: 0 });
+    ch = anneauP(0.79, 0.83); yield; colorie(L, ch, { c: Tn(7), c2: Tn(1), a: 0.79, b: 0.83, lw: 0, ang: 0.4, regle: 'evenodd', deborde: 0 }); yield;
     var n4 = Math.round(TAU * 0.81 / 0.026);
     for (i = 0; i < n4; i++) {
       a0 = (i + 0.5) * TAU / n4; ch = cercleP(0.0085);
       L.t.save(); L.c.save(); L.t.rotate(a0); L.c.rotate(a0); L.t.translate(0.81, 0); L.c.translate(0.81, 0);
       colorie(L, ch, { c: Sw(i / n4 + 0.5), lw: 0.003, ang: 0.6, deborde: 0, cache: 1 }); encre(L, ch, 1.1);
       L.t.restore(); L.c.restore();
-    }
-    encre(L, cercleP(0.79), 1.8); encre(L, cercleP(0.83), 1.8);
-    for (i = 0; i < n3; i++) tourne(L, (i + 0.5) * TAU / n3, function () {
+     yield; } yield;
+    encre(L, cercleP(0.79), 1.8); yield; encre(L, cercleP(0.83), 1.8); yield;
+    for (i = 0; i < n3; i++) { tourne(L, (i + 0.5) * TAU / n3, function () {
       ch = pLotus(0.845, 0.965, wD, 0.85); cc = Cc(i, n3, 0.05);
       colorie(L, ch, { c: cc, c2: Cc(i + 1, n3, 0.4), a: 0.845, b: 0.965, vers: 'pointe', lw: 0.009, ang: 0.7, lum: [0.885, -wD * 0.3, wD * 0.7] });
       encre(L, ch, 1.9); trait(L, 0.86, 0, 0.93, 0, 0.8, 0.85);
       gel(L, 0.988, 0, 0.0062, Cc(i, n3, 0.5), 0.97); gel(L, 0.9865, -0.0018, 0.0018, blancGel, 0.85);
-    });
-    for (i = 0; i < n3; i++) tourne(L, i * TAU / n3, function () {
+    }); yield; } yield;
+    for (i = 0; i < n3; i++) { tourne(L, i * TAU / n3, function () {
       encre(L, spiraleP(0.858, 0, 0.012, 1.6, i % 2 ? 1 : -1), 1);
       if (CR.P.clair) gel(L, 0.94, 0, 0.0042, CR.P.encre, 0.9); else gel(L, 0.94, 0, 0.0042, blancGel, 0.85);
-    });
+    }); yield; } yield;
 
-    for (i = 0; i < 4; i++) finitCrayon(Ls[i], gs);
+    yield 3;                             // les traits finissent de se poser avant que l'on relise les pixels
+    for (i = 0; i < 4; i++) { yield* finitEtapes(Ls[i], gs); yield; }
     var res = {
       S: S, n: N, fam: 'lotus', type: type, e: [], spi: null, bras: N, clair: CR.P.clair, lueur: 0, crayon: true,
       c: Ls.map(function (q, i) { return { cv: q.cv, v: [0.55, -0.8, 0.62, -0.42][i] }; }), fond: toileDeFond(S, p, type, unique)
     };
-    B = null; CR = null;
-    if (avecSpirale) spirale(res, p);
+    B = null; yield; CR = null; yield;
+    if (avecSpirale) spirale(res, p); yield;
     return res;
   }
-  function finitCrayon(L, gs) {          // le grain du papier dans le crayon (et un peu dans l'encre), puis le coloriage glissé sous l'encre
-    finitCouleur(L.co, gs);               // selon la technique : crayon, pastel ou peinture
-    crayonne(L.cv, 1.7, gs);
-    var t = L.t; t.save(); t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = 'destination-over'; t.drawImage(L.co, 0, 0); t.restore();
-    L.co.width = L.co.height = 1;
+  function finitCrayon(L, gs) { var g = finitEtapes(L, gs); while (!g.next().done); }
+  function* finitEtapes(L, gs) {         // le grain du papier dans le crayon (et un peu dans l'encre), puis le coloriage glissé sous l'encre
+    finitCouleur(L.co, gs); yield;        // selon la technique : crayon, pastel ou peinture
+    crayonne(L.cv, 1.7, gs); yield;
+    var a = toile0(L.cv.width), x = a.getContext('2d'); x.drawImage(L.co, 0, 0); x.drawImage(L.cv, 0, 0);
+    L.co.width = L.co.height = L.cv.width = L.cv.height = 1; L.cv = a;
   }
   function papierFond(S, f, guides, rayons) {   // la feuille : papier blanc, crème ou noir, son grain, la lumière, les traits de construction (cercles guides, rayons)
     var P = PAP[f] || PAP.blanc, cv = toile0(S), x = cv.getContext('2d'), m = S / 2, k = Math.max(0.6, S / 800), u = m * U, gs = Math.max(0.8, S / 1000), j;
@@ -576,14 +586,15 @@
     var Tn = function (i) { return teinte(p, i + dec); }, Sw = function (f) { return degrade(p, f + s0); };
     return { Tn: Tn, Sw: Sw, Cc: function (i, n, dd) { return arc ? Sw(i / n + (dd || 0)) : Tn(i + Math.round((dd || 0) * 7)); } };
   }
-  function termine4(S, q, Ls, N, p, avecSpirale, unique, fam, guides) {
-    for (var i = 0; i < 4; i++) finitCrayon(Ls[i], q.gs);
+  function* termine4(S, q, Ls, N, p, avecSpirale, unique, fam, guides) {
+    yield 3;                             // les traits finissent de se poser avant que l'on relise les pixels
+    for (var i = 0; i < 4; i++) { yield* finitEtapes(Ls[i], q.gs); yield; }
     var res = {
       S: S, n: N, fam: fam, type: q.type, e: [], spi: null, bras: N, clair: CR.P.clair, lueur: 0, crayon: true,
       c: Ls.map(function (L, i) { return { cv: L.cv, v: [0.55, -0.8, 0.62, -0.42][i] }; }), fond: toileDeFond(S, p, q.type, unique, guides, fam)
     };
     CR = null;
-    if (avecSpirale) spirale(res, p);
+    if (avecSpirale) { yield; spirale(res, p); }
     return res;
   }
   function quatre(u, k, r2) { return [deuxCouches(0.27, u, k), deuxCouches(0.5, u, k), deuxCouches(r2 || 0.78, u, k), deuxCouches(1.02, u, k)]; }
@@ -662,31 +673,31 @@
       encre(L, ch, 1.5);
     });
   }
-  function construitEtoile(S, graine, p, avecSpirale, unique) {
+  function* construitEtoile(S, graine, p, avecSpirale, unique) {
     var q = debut(S, graine, 'etoile'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
     var N = pick([8, 12, 12, 16]), n0 = pick([6, 8, 8, 12]), v1 = pick(['losanges', 'triangles']), cadre = pick(['palais', 'palais', 'etoile8', 'aucun']);
     var libre = cadre === 'aucun', L2 = libre ? 0.765 : 0.618, Ls = quatre(q.u, q.k, L2 + 0.03), L, i, ch, sombre = sombreDe();
     var dm = Math.PI / n0;
 
     // ── le cœur : une étoile à facettes devant une autre, un polygone, le point central ──
-    L = Ls[0];
-    for (i = 0; i < n0; i++) tourne(L, (i + 0.5) * TAU / n0, function () {
+    L = Ls[0]; yield;
+    for (i = 0; i < n0; i++) { tourne(L, (i + 0.5) * TAU / n0, function () {
       facettes(L, 0.05, 0.1, dm * 0.62, 0.178, Cc(i, n0, 0.5), ombreDe(Cc(i + 3, n0, 0.75)), 1.6);
-    });
-    for (i = 0; i < n0; i++) tourne(L, i * TAU / n0, function () {
+    }); yield; } yield;
+    for (i = 0; i < n0; i++) { tourne(L, i * TAU / n0, function () {
       facettes(L, 0.04, 0.105, dm * 0.6, 0.245, Cc(i, n0), ombreDe(Cc(i, n0)), 2, true);
       gel(L, 0.253, 0, 0.0058, Cc(i, n0, 0.5), 0.96);
-    });
-    ch = polyReg(n0, 0.07, dm); colorie(L, ch, { c: Tn(2), c2: Tn(5), a: 0, b: 0.07, vers: 'base', lw: 0.008, ang: 0.3, cache: 2 }); encre(L, ch, 2);
-    ch = cercleP(0.044); colorie(L, ch, { c: Tn(4), lw: 0.006, ang: 1.1, cache: 2, lum: [-0.012, -0.014, 0.026] }); encre(L, ch, 1.7);
-    encre(L, polyReg(3, 0.034, -Math.PI / 2), 1); encre(L, polyReg(3, 0.034, Math.PI / 2), 1);
-    gel(L, 0, 0, 0.0085, Tn(1), 0.97); gel(L, -0.0025, -0.0025, 0.0026, BLANCGEL, 0.85);
+    }); yield; } yield;
+    ch = polyReg(n0, 0.07, dm); yield; colorie(L, ch, { c: Tn(2), c2: Tn(5), a: 0, b: 0.07, vers: 'base', lw: 0.008, ang: 0.3, cache: 2 }); yield; encre(L, ch, 2); yield;
+    ch = cercleP(0.044); yield; colorie(L, ch, { c: Tn(4), lw: 0.006, ang: 1.1, cache: 2, lum: [-0.012, -0.014, 0.026] }); yield; encre(L, ch, 1.7); yield;
+    encre(L, polyReg(3, 0.034, -Math.PI / 2), 1); yield; encre(L, polyReg(3, 0.034, Math.PI / 2), 1); yield;
+    gel(L, 0, 0, 0.0085, Tn(1), 0.97); yield; gel(L, -0.0025, -0.0025, 0.0026, BLANCGEL, 0.85); yield;
 
     // ── deuxième couronne : losanges à quatre facettes, ou triangles gigognes ──
-    L = Ls[1];
+    L = Ls[1]; yield;
     if (v1 === 'losanges') {
       var hw = largeur(0.385, N, 0.95);
-      for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+      for (i = 0; i < N; i++) { tourne(L, i * TAU / N, function () {
         var c = Cc(i, N, 0.2), cs = ombreDe(c), tout = pPoly([[0.285, 0], [0.385, hw], [0.49, 0], [0.385, -hw]]);
         colorie(L, pPoly([[0.285, 0], [0.385, hw], [0.385, 0]]), { c: c, lw: 0.006, ang: 0.3, deborde: 0, lum: [0.35, hw * 0.35, 0.05] });
         colorie(L, pPoly([[0.385, 0], [0.385, hw], [0.49, 0]]), { c: cs, lw: 0.006, ang: 1.2, deborde: 0 });
@@ -694,73 +705,73 @@
         colorie(L, pPoly([[0.285, 0], [0.385, 0], [0.385, -hw]]), { c: cs, lw: 0.006, ang: 1.6, deborde: 0 });
         encre(L, tout, 2); trait(L, 0.285, 0, 0.49, 0, 1, 0.9); trait(L, 0.385, -hw, 0.385, hw, 1, 0.9);
         gel(L, 0.385, 0, 0.0075, Cc(i, N, 0.6), 0.97); gel(L, 0.3825, -0.0025, 0.0023, BLANCGEL, 0.85);
-      });
-      for (i = 0; i < N; i++) tourne(L, (i + 0.5) * TAU / N, function () {
+      }); yield; }
+      for (i = 0; i < N; i++) { tourne(L, (i + 0.5) * TAU / N, function () {
         facettes(L, 0.415, 0.452, Math.PI / N * 0.42, 0.495, Cc(i + 1, N, 0.7), ombreDe(Cc(i + 1, N, 0.7)), 1.5);
         gel(L, 0.312, 0, 0.0068, Cc(i, N, 0.4), 0.96);
-      });
+      }); yield; }
     } else {
       var s0 = Math.PI / N, c0 = Math.cos(s0), z0 = Math.sin(s0);
-      for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+      for (i = 0; i < N; i++) { tourne(L, i * TAU / N, function () {
         triangle(L, [[0.29 * c0, 0.29 * z0], [0.488, 0], [0.29 * c0, -0.29 * z0]], Cc(i, N), Cc(i + 3, N, 0.6), 0.4);
-      });
-      for (i = 0; i < N; i++) tourne(L, (i + 0.5) * TAU / N, function () {
+      }); yield; }
+      for (i = 0; i < N; i++) { tourne(L, (i + 0.5) * TAU / N, function () {
         triangle(L, [[0.49 * c0, 0.49 * z0], [0.292, 0], [0.49 * c0, -0.49 * z0]], Cc(i, N, 0.45), Cc(i + 2, N, 0.15), 1.2);
-      });
+      }); yield; }
       encre(L, cercleP(0.29), 1.6); encre(L, cercleP(0.49), 1.6);
-    }
+    } yield;
 
     // ── troisième couronne : un damier, puis de grandes pointes à facettes, longues et courtes ──
-    L = Ls[2];
+    L = Ls[2]; yield;
     var b0 = 0.505;
-    if (libre) { damier(L, 0.505, 0.551, Math.round(TAU * 0.528 / 0.03 / 2) * 2, Tn(5), sombre); b0 = 0.551; }
-    for (i = 0; i < N; i++) tourne(L, (i + 0.5) * TAU / N, function () {
+    if (libre) { damier(L, 0.505, 0.551, Math.round(TAU * 0.528 / 0.03 / 2) * 2, Tn(5), sombre); b0 = 0.551; } yield;
+    for (i = 0; i < N; i++) { tourne(L, (i + 0.5) * TAU / N, function () {
       var lg = i % 2 === 0, r1 = lg ? L2 : b0 + (L2 - b0) * 0.62, cc = Cc(i, N, lg ? 0 : 0.5);
       facettes(L, b0, b0 + (L2 - b0) * (libre ? 0.23 : 0.28), Math.PI / N * (lg ? 0.8 : 0.62), r1, cc, ombreDe(cc), 2, true);
       gel(L, r1 + 0.0085, 0, 0.0058, Cc(i + 2, N, 0.3), 0.96);
-    });
-    if (!libre) rang(L, 0.503, Math.round(TAU * 0.503 / 0.024), 0.0042, function (j) { return Cc(j, 40, 0.5); });
+    }); yield; } yield;
+    if (!libre) rang(L, 0.503, Math.round(TAU * 0.503 / 0.024), 0.0042, function (j) { return Cc(j, 40, 0.5); }); yield;
 
     // ── la couronne du bord : un cadre carré à quatre portes, ou une étoile à huit pointes, ou des losanges ──
-    L = Ls[3];
+    L = Ls[3]; yield;
     var nf = Math.min(64, 4 * N), e0 = 0.662, e1 = 0.7, gw = 0.075, gh = 0.06, gt = 0.115, gb = 0.032;
-    flammes(L, 0.918, 0.995, nf, Cc);
-    encre(L, cercleP(0.918), 1.6);
+    flammes(L, 0.918, 0.995, nf, Cc); yield;
+    encre(L, cercleP(0.918), 1.6); yield;
     if (cadre === 'palais') {
       var dehors = new Path2D(); dehors.arc(0, 0, 0.918, 0, TAU); boucle(dehors, contourPalais(e1, gw, gh, gt, gb));
       colorie(L, dehors, { c: pale(Tn(6)), lw: 0, ang: 0.5, regle: 'evenodd', clip: cercleP(0.918), deborde: 0, cache: 1 });
       var cour = new Path2D(); cour.rect(-e0, -e0, 2 * e0, 2 * e0); cour.moveTo(0.655, 0); cour.arc(0, 0, 0.655, 0, TAU, true);
       colorie(L, cour, { c: pale(Tn(3)), lw: 0, ang: 1.1, regle: 'evenodd', deborde: 0, cache: 1 });
-      for (i = 0; i < 4; i++) tourne(L, Math.PI / 4 + i * Math.PI / 2, function () {
+      for (i = 0; i < 4; i++) { tourne(L, Math.PI / 4 + i * Math.PI / 2, function () {
         facettes(L, 0.72, 0.775, 0.12, 0.885, Tn(5), ombreDe(Tn(5)), 1.6);
         gel(L, 0.705, 0, 0.0075, Tn(0), 0.96);
-      });
+      }); yield; }
       ch = carreP(e0, e1); colorie(L, ch, { c: Tn(1), lw: 0.006, ang: 0.2, regle: 'evenodd', cache: 2, deborde: 0 }); encre(L, ch, 2);
-      for (i = 0; i < 4; i++) tourne(L, i * Math.PI / 2, function () {
+      for (i = 0; i < 4; i++) { tourne(L, i * Math.PI / 2, function () {
         var porte = pPoly([[e0, -gw], [e1 + gh, -gw], [e1 + gh, -gt], [e1 + gh + gb, -gt], [e1 + gh + gb, gt], [e1 + gh, gt], [e1 + gh, gw], [e0, gw]]);
         colorie(L, porte, { c: Tn(4), lw: 0.007, ang: 0.8, cache: 2, deborde: 0, lum: [e1 + gh * 0.5, 0, gt * 0.9] }); encre(L, porte, 2);
         var inn = rectP(e0 + 0.012, -gw * 0.52, e1 + gh - 0.012, gw * 0.52);
         colorie(L, inn, { c: Tn(7), lw: 0.005, ang: 1.4, cache: 1, deborde: 0 }); encre(L, inn, 1.1);
         gel(L, e1 + gh + gb * 0.5, 0, 0.0072, Tn(2), 0.96); gel(L, e1 + gh + gb * 0.5 - 0.002, -0.002, 0.0022, BLANCGEL, 0.85);
-      });
+      }); yield; }
     } else if (cadre === 'etoile8') {
       var tout8 = anneauP(0.655, 1.0), qA = new Path2D(); qA.rect(-e1, -e1, 2 * e1, 2 * e1);
       colorie(L, qA, { c: pale(Tn(6)), lw: 0, ang: 0.5, clip: tout8, deborde: 0, cache: 2 });
       tourne(L, Math.PI / 4, function () { colorie(L, qA, { c: pale(Tn(3)), lw: 0, ang: 0.9, clip: tout8, deborde: 0, cache: 2 }); });
       ch = carreP(e0, e1); colorie(L, ch, { c: Tn(1), lw: 0.006, ang: 0.2, regle: 'evenodd', cache: 2, deborde: 0 }); encre(L, ch, 2);
       tourne(L, Math.PI / 4, function () { colorie(L, ch, { c: Tn(4), lw: 0.006, ang: 1.0, regle: 'evenodd', cache: 2, deborde: 0 }); encre(L, ch, 2); });
-      for (i = 0; i < 8; i++) tourne(L, i * Math.PI / 4, function () {
+      for (i = 0; i < 8; i++) { tourne(L, i * Math.PI / 4, function () {
         gel(L, 0.9, 0, 0.0085, i % 2 ? Tn(2) : Tn(5), 0.96); gel(L, 0.8975, -0.0025, 0.0026, BLANCGEL, 0.85);
-      });
+      }); yield; }
     } else {
       var n3 = 2 * N;
-      for (i = 0; i < n3; i++) tourne(L, i * TAU / n3, function () {
+      for (i = 0; i < n3; i++) { tourne(L, i * TAU / n3, function () {
         facettes(L, 0.785, 0.84, Math.PI / n3 * 0.9, 0.9, Cc(i, n3, 0.3), ombreDe(Cc(i, n3, 0.3)), 1.8);
-      });
+      }); yield; }
       rang(L, 0.79, n3, 0.0058, function (j) { return Cc(j, n3, 0.8); }, 0.5);
-    }
-    if (!libre) damier(L, 0.632, 0.652, Math.round(TAU * 0.642 / 0.022 / 2) * 2, Tn(5), sombre);
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'etoile', [0.044, 0.07, 0.178, 0.245, 0.29, 0.385, 0.49, 0.505, L2, 0.918, 0.995]);
+    } yield;
+    if (!libre) damier(L, 0.632, 0.652, Math.round(TAU * 0.642 / 0.022 / 2) * 2, Tn(5), sombre); yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'etoile', [0.044, 0.07, 0.178, 0.245, 0.29, 0.385, 0.49, 0.505, L2, 0.918, 0.995]);
   }
 
   // ── les entrelacs : des rubans fermés qui passent tour à tour dessus et dessous ──
@@ -849,43 +860,43 @@
     if (rmax && R + ro + w / 2 > rmax) { R = (rmax - w / 2) / (1 + sn / rapport); ro = R * sn / rapport; }
     return { R: R, ro: ro };
   }
-  function construitEntrelacs(S, graine, p, avecSpirale, unique) {
+  function* construitEntrelacs(S, graine, p, avecSpirale, unique) {
     var q = debut(S, graine, 'entrelacs'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
     var N = pick([8, 10, 12, 12, 16]), n0 = pick([5, 6, 7, 8]), v1 = pick(['chaine', 'tresse']), v2 = pick(['lacs', 'tresse']), v3 = pick(['tresse', 'chaine']);
     var Ls = quatre(q.u, q.k), L, i, rb, w, ch, g0;
 
     // ── le cœur : des anneaux en rond, chacun passe dessus puis dessous ses voisins ──
-    L = Ls[0]; w = 0.03;
-    g0 = anneauxEnRond(0.13, n0, n0 === 5 ? 0.8 : pick([0.72, 0.8]), w, 0.236);
-    rb = []; for (i = 0; i < n0; i++) { var a = i * TAU / n0; rb.push({ p: cerclePts(g0.R * Math.cos(a), g0.R * Math.sin(a), g0.ro, 120), c: Cc(i, n0) }); }
-    tisse(L, rb, w, r);
-    for (i = 0; i < n0; i++) { var a1 = i * TAU / n0; gel(L, g0.R * Math.cos(a1), g0.R * Math.sin(a1), 0.0085, Cc(i, n0, 0.5), 0.96); }
+    L = Ls[0]; yield; w = 0.03; yield;
+    g0 = anneauxEnRond(0.13, n0, n0 === 5 ? 0.8 : pick([0.72, 0.8]), w, 0.236); yield;
+    rb = []; yield; for (i = 0; i < n0; i++) { var a = i * TAU / n0; rb.push({ p: cerclePts(g0.R * Math.cos(a), g0.R * Math.sin(a), g0.ro, 120), c: Cc(i, n0) });  yield; } yield;
+    tisse(L, rb, w, r); yield;
+    for (i = 0; i < n0; i++) { var a1 = i * TAU / n0; gel(L, g0.R * Math.cos(a1), g0.R * Math.sin(a1), 0.0085, Cc(i, n0, 0.5), 0.96);  yield; } yield;
     var rc = g0.R - g0.ro - w / 2 - 0.008;
-    if (rc > 0.016) { ch = cercleP(rc); colorie(L, ch, { c: Tn(4), lw: 0.006, ang: 0.8, cache: 2, lum: [-rc * 0.3, -rc * 0.35, rc * 0.6] }); encre(L, ch, 1.8); }
-    gel(L, 0, 0, 0.0095, Tn(2), 0.97); gel(L, -0.003, -0.003, 0.0028, BLANCGEL, 0.85);
-    bandeRonde(L, 0.246, 0.258, Tn(6), 1.4);
+    if (rc > 0.016) { ch = cercleP(rc); colorie(L, ch, { c: Tn(4), lw: 0.006, ang: 0.8, cache: 2, lum: [-rc * 0.3, -rc * 0.35, rc * 0.6] }); encre(L, ch, 1.8); } yield;
+    gel(L, 0, 0, 0.0095, Tn(2), 0.97); yield; gel(L, -0.003, -0.003, 0.0028, BLANCGEL, 0.85); yield;
+    bandeRonde(L, 0.246, 0.258, Tn(6), 1.4); yield;
 
     // ── deuxième couronne : une chaîne d'anneaux, ou une tresse à trois brins ──
-    L = Ls[1];
+    L = Ls[1]; yield;
     if (v1 === 'chaine') {
       var n1 = pick([16, 20]), g1 = anneauxEnRond(0.383, n1, n1 === 16 ? 0.8 : 0.72, 0.03, 0.492);
-      rb = []; for (i = 0; i < n1; i++) { var b1 = i * TAU / n1; rb.push({ p: cerclePts(g1.R * Math.cos(b1), g1.R * Math.sin(b1), g1.ro, 110), c: i % 2 ? Tn(1) : Tn(5) }); }
+      rb = []; for (i = 0; i < n1; i++) { var b1 = i * TAU / n1; rb.push({ p: cerclePts(g1.R * Math.cos(b1), g1.R * Math.sin(b1), g1.ro, 110), c: i % 2 ? Tn(1) : Tn(5) });  yield; }
       tisse(L, rb, 0.03, r);
-      for (i = 0; i < n1; i++) { var b2 = i * TAU / n1; gel(L, g1.R * Math.cos(b2), g1.R * Math.sin(b2), 0.0075, Cc(i, n1, 0.3), 0.96); }
+      for (i = 0; i < n1; i++) { var b2 = i * TAU / n1; gel(L, g1.R * Math.cos(b2), g1.R * Math.sin(b2), 0.0075, Cc(i, n1, 0.3), 0.96);  yield; }
     } else {
       var k1 = Math.min(6, N / 2);
       rb = [0, 1, 2].map(function (j) { return { p: ondePts(0.383, 0.075, k1, j * TAU / 3, 70 * k1), c: Tn(j * 3 + 1) }; });
       tisse(L, rb, 0.032, r);
-    }
+    } yield;
 
     // ── troisième couronne : des lacs pris entre deux cercles, ou une tresse à deux brins ──
-    L = Ls[2];
+    L = Ls[2]; yield;
     if (v2 === 'lacs') {
       var bl = Math.min(0.075, 0.45 * Math.PI * 0.64 / N);
       rb = [{ p: cerclePts(0, 0, 0.578, 300), c: Tn(2) }, { p: cerclePts(0, 0, 0.702, 360), c: Tn(6) }];
-      for (i = 0; i < N; i++) { var b3 = (i + 0.5) * TAU / N; rb.push({ p: ellipsePts(0.64 * Math.cos(b3), 0.64 * Math.sin(b3), 0.118, bl, b3, 110), c: Cc(i, N, 0.3) }); }
+      for (i = 0; i < N; i++) { var b3 = (i + 0.5) * TAU / N; rb.push({ p: ellipsePts(0.64 * Math.cos(b3), 0.64 * Math.sin(b3), 0.118, bl, b3, 110), c: Cc(i, N, 0.3) });  yield; }
       tisse(L, rb, 0.032, r);
-      for (i = 0; i < N; i++) { var b4 = (i + 0.5) * TAU / N; gel(L, 0.64 * Math.cos(b4), 0.64 * Math.sin(b4), 0.0085, Cc(i + 2, N, 0.6), 0.96); }
+      for (i = 0; i < N; i++) { var b4 = (i + 0.5) * TAU / N; gel(L, 0.64 * Math.cos(b4), 0.64 * Math.sin(b4), 0.0085, Cc(i + 2, N, 0.6), 0.96);  yield; }
       rang(L, 0.64, N, 0.006, function (j) { return Cc(j, N, 0.8); });
     } else {
       var k2 = N, a2 = Math.min(0.095, 0.4096 / (k2 * k2 * 0.026));
@@ -893,10 +904,10 @@
       tisse(L, rb, 0.034, r);
       rang(L, 0.64, k2, 0.0095, function (j) { return Cc(j, k2, 0.5); }, 0.25);
       rang(L, 0.64, k2, 0.0095, function (j) { return Cc(j + 3, k2, 0.5); }, 0.75);
-    }
+    } yield;
 
     // ── la couronne du bord : une tresse, ou une chaîne de petits anneaux, puis un rang de points ──
-    L = Ls[3];
+    L = Ls[3]; yield;
     if (v3 === 'tresse') {
       var k3 = Math.min(24, 2 * N);
       rb = [{ p: ondePts(0.888, 0.062, k3, 0, 30 * k3), c: Tn(3) }, { p: ondePts(0.888, 0.062, k3, Math.PI, 30 * k3), c: Tn(7) }];
@@ -905,110 +916,110 @@
       rang(L, 0.888, k3, 0.0085, function (j) { return Cc(j, k3, 0.9); }, 0.75);
     } else {
       var g3 = anneauxEnRond(0.89, 48, 0.777, 0.024, 0.978);
-      rb = []; for (i = 0; i < 48; i++) { var b5 = i * TAU / 48; rb.push({ p: cerclePts(g3.R * Math.cos(b5), g3.R * Math.sin(b5), g3.ro, 90), c: i % 2 ? Tn(3) : Tn(7) }); }
+      rb = []; for (i = 0; i < 48; i++) { var b5 = i * TAU / 48; rb.push({ p: cerclePts(g3.R * Math.cos(b5), g3.R * Math.sin(b5), g3.ro, 90), c: i % 2 ? Tn(3) : Tn(7) });  yield; }
       tisse(L, rb, 0.024, r);
-      for (i = 0; i < 48; i++) { var b6 = i * TAU / 48; gel(L, g3.R * Math.cos(b6), g3.R * Math.sin(b6), 0.006, Cc(i, 48, 0.5), 0.96); }
-    }
-    rang(L, 0.988, 4 * N, 0.0058, function (j) { return Cc(j, 4 * N, 0.2); });
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'entrelacs', [g0.R, 0.236, 0.252, 0.383, 0.5, 0.578, 0.64, 0.702, 0.888, 0.988]);
+      for (i = 0; i < 48; i++) { var b6 = i * TAU / 48; gel(L, g3.R * Math.cos(b6), g3.R * Math.sin(b6), 0.006, Cc(i, 48, 0.5), 0.96);  yield; }
+    } yield;
+    rang(L, 0.988, 4 * N, 0.0058, function (j) { return Cc(j, 4 * N, 0.2); }); yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'entrelacs', [g0.R, 0.236, 0.252, 0.383, 0.5, 0.578, 0.64, 0.702, 0.888, 0.988]);
   }
 
   // ── le soleil : un disque à spirale, des flammes qui ondulent, des rayons fins, des pales en tourbillon ──
-  function construitSoleil(S, graine, p, avecSpirale, unique) {
+  function* construitSoleil(S, graine, p, avecSpirale, unique) {
     var q = debut(S, graine, 'soleil'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
     var N = pick([8, 10, 12, 12, 16]), v1 = pick(['rayons', 'flammes']), v2 = pick(['tourbillon', 'tourbillon', 'rayons']), v3 = pick(['dents', 'aiguilles']);
     var ond = r() < 0.5 ? 1 : -1, sens = r() < 0.5 ? 1 : -1, cb = 0.5 + r() * 0.25;
     var Ls = quatre(q.u, q.k), L, i, ch, n0 = N <= 12 ? N : N / 2;
 
     // ── le cœur : des rayons fins, des flammes qui ondulent, le disque du soleil et sa spirale ──
-    L = Ls[0];
-    for (i = 0; i < n0; i++) tourne(L, (i + 0.5) * TAU / n0, function () {
+    L = Ls[0]; yield;
+    for (i = 0; i < n0; i++) { tourne(L, (i + 0.5) * TAU / n0, function () {
       ch = pRayon(0.08, 0.25, largeur(0.1, n0, 0.42));
       colorie(L, ch, { c: Cc(i, n0, 0.5), c2: Cc(i + 2, n0, 0.8), a: 0.08, b: 0.25, vers: 'pointe', lw: 0.006, ang: 0.2 });
       encre(L, ch, 1.6); trait(L, 0.1, 0, 0.215, 0, 0.8, 0.8);
       gel(L, 0.258, 0, 0.0052, Cc(i, n0, 0.2), 0.96);
-    });
-    for (i = 0; i < n0; i++) tourne(L, i * TAU / n0, function () {
+    }); yield; } yield;
+    for (i = 0; i < n0; i++) { tourne(L, i * TAU / n0, function () {
       ch = pFlamme(0.07, 0.232, largeur(0.1, n0, 0.95), ond);
       colorie(L, ch, { c: Cc(i, n0), c2: Cc(i + 1, n0, 0.3), a: 0.07, b: 0.232, vers: 'pointe', lw: 0.01, ang: 0.6, cache: 2, lum: [0.12, 0, 0.032] });
       encre(L, ch, 2); encre(L, pFlamme(0.095, 0.2, largeur(0.1, n0, 0.42), ond), 1, 0.9);
-    });
-    ch = cercleP(0.088); colorie(L, ch, { c: Tn(3), c2: Tn(1), a: 0, b: 0.088, vers: 'base', lw: 0.01, ang: 0.4, cache: 2, lum: [-0.025, -0.03, 0.045] }); encre(L, ch, 2.2);
-    encre(L, cercleP(0.07), 1.1);
-    rang(L, 0.079, 18, 0.0042, function (j) { return Cc(j, 18, 0.5); });
-    encre(L, spiraleP(0, 0, 0.058, 2.6, ond), 1.4);
-    gel(L, 0, 0, 0.007, Tn(6), 0.97);
+    }); yield; } yield;
+    ch = cercleP(0.088); yield; colorie(L, ch, { c: Tn(3), c2: Tn(1), a: 0, b: 0.088, vers: 'base', lw: 0.01, ang: 0.4, cache: 2, lum: [-0.025, -0.03, 0.045] }); yield; encre(L, ch, 2.2); yield;
+    encre(L, cercleP(0.07), 1.1); yield;
+    rang(L, 0.079, 18, 0.0042, function (j) { return Cc(j, 18, 0.5); }); yield;
+    encre(L, spiraleP(0, 0, 0.058, 2.6, ond), 1.4); yield;
+    gel(L, 0, 0, 0.007, Tn(6), 0.97); yield;
 
     // ── deuxième couronne : des festons, puis des rayons longs et courts, ou des flammes ──
-    L = Ls[1];
+    L = Ls[1]; yield;
     var n1 = 2 * N > 24 ? N : 2 * N;
     if (v1 === 'rayons') {
-      for (i = 0; i < n1; i++) tourne(L, i * TAU / n1, function () {
+      for (i = 0; i < n1; i++) { tourne(L, i * TAU / n1, function () {
         var lg = i % 2 === 0, r1 = lg ? 0.495 : 0.43;
         ch = pRayon(0.3, r1, largeur(0.3, n1, 0.62));
         colorie(L, ch, { c: Cc(i, n1, lg ? 0 : 0.4), c2: Cc(i + 3, n1, 0.6), a: 0.3, b: r1, vers: 'pointe', lw: 0.007, ang: 0.3, cache: 1, lum: [0.33 + (r1 - 0.3) * 0.25, 0, 0.03] });
         encre(L, ch, 1.8); trait(L, 0.315, 0, r1 - 0.03, 0, 0.8, 0.75);
         if (!lg) gel(L, r1 + 0.013, 0, 0.0068, Cc(i, n1, 0.8), 0.96);
-      });
+      }); yield; }
     } else {
-      for (i = 0; i < n1; i++) tourne(L, i * TAU / n1, function () {
+      for (i = 0; i < n1; i++) { tourne(L, i * TAU / n1, function () {
         var lg = i % 2 === 0, r1 = lg ? 0.495 : 0.44;
         ch = pFlamme(0.3, r1, largeur(0.32, n1, lg ? 1.05 : 0.8), ond);
         colorie(L, ch, { c: Cc(i, n1, lg ? 0 : 0.5), c2: Cc(i + 2, n1, 0.7), a: 0.3, b: r1, vers: 'pointe', lw: 0.008, ang: 0.5, cache: 2, lum: [0.35, 0, 0.028] });
         encre(L, ch, 1.8); encre(L, pFlamme(0.33, r1 - 0.045, largeur(0.32, n1, lg ? 0.45 : 0.32), ond), 0.9, 0.85);
-      });
-    }
-    for (i = 0; i < n1; i++) tourne(L, (i + 0.5) * TAU / n1, function () {
+      }); yield; }
+    } yield;
+    for (i = 0; i < n1; i++) { tourne(L, (i + 0.5) * TAU / n1, function () {
       ch = pDemi(0.272, largeur(0.272, n1, 0.98));
       colorie(L, ch, { c: Cc(i, n1, 0.7), lw: 0.006, ang: 0.4, deborde: 0, cache: 2 }); encre(L, ch, 1.6);
       gel(L, 0.284, 0, 0.0045, BLANCGEL, 0.85);
-    });
+    }); yield; } yield;
 
     // ── troisième couronne : des pales qui tournent toutes dans le même sens, ou des rayons et des flammes ──
-    L = Ls[2];
+    L = Ls[2]; yield;
     if (v2 === 'tourbillon') {
-      for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+      for (i = 0; i < N; i++) { tourne(L, i * TAU / N, function () {
         var lm = pLame(0.512, 0.772, largeur(0.56, N, 1.0), sens * cb);
         colorie(L, lm.ch, { c: Cc(i, N), c2: Cc(i + 2, N, 0.4), a: 0.512, b: 0.772, vers: 'base', lw: 0.012, ang: 0.7, cache: 2, lum: [0.6, 0, 0.04] });
         encre(L, lm.ch, 2.1); encre(L, lm.mi, 0.9, 0.85);
         gel(L, lm.bout[0], lm.bout[1], 0.0062, Cc(i, N, 0.5), 0.96);
-      });
-      for (i = 0; i < N; i++) tourne(L, (i + 0.5) * TAU / N, function () { gel(L, 0.535, 0, 0.0075, Cc(i, N, 0.75), 0.96); gel(L, 0.5328, -0.0022, 0.0023, BLANCGEL, 0.85); });
+      }); yield; }
+      for (i = 0; i < N; i++) { tourne(L, (i + 0.5) * TAU / N, function () { gel(L, 0.535, 0, 0.0075, Cc(i, N, 0.75), 0.96); gel(L, 0.5328, -0.0022, 0.0023, BLANCGEL, 0.85); }); yield; }
     } else {
-      for (i = 0; i < N; i++) tourne(L, (i + 0.5) * TAU / N, function () {
+      for (i = 0; i < N; i++) { tourne(L, (i + 0.5) * TAU / N, function () {
         ch = pFlamme(0.515, 0.7, largeur(0.56, N, 0.75), ond);
         colorie(L, ch, { c: Cc(i, N, 0.5), c2: Cc(i + 1, N, 0.9), a: 0.515, b: 0.7, vers: 'pointe', lw: 0.008, ang: 0.5, lum: [0.57, 0, 0.035] });
         encre(L, ch, 1.8);
-      });
-      for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+      }); yield; }
+      for (i = 0; i < N; i++) { tourne(L, i * TAU / N, function () {
         ch = pRayon(0.512, 0.775, largeur(0.512, N, 0.5));
         colorie(L, ch, { c: Cc(i, N), c2: Cc(i + 3, N, 0.4), a: 0.512, b: 0.775, vers: 'pointe', lw: 0.009, ang: 0.3, cache: 2, lum: [0.56, 0, 0.035] });
         encre(L, ch, 2); trait(L, 0.53, 0, 0.74, 0, 0.9, 0.8);
-      });
-    }
-    rang(L, 0.508, Math.round(TAU * 0.508 / 0.026), 0.0042, function (j) { return Cc(j, 40, 0.3); });
+      }); yield; }
+    } yield;
+    rang(L, 0.508, Math.round(TAU * 0.508 / 0.026), 0.0042, function (j) { return Cc(j, 40, 0.3); }); yield;
 
     // ── la couronne du bord : une bande, puis des dents ou des aiguilles, et des points ──
-    L = Ls[3];
+    L = Ls[3]; yield;
     if (v3 === 'dents') {
       var n3 = 3 * N > 36 ? 2 * N : 3 * N, w3 = 0.805 * Math.sin(Math.PI / n3);
-      for (i = 0; i < n3; i++) tourne(L, i * TAU / n3, function () {
+      for (i = 0; i < n3; i++) { tourne(L, i * TAU / n3, function () {
         triangle(L, [[0.805, -w3], [0.948, 0], [0.805, w3]], Cc(i, n3), Cc(i + 2, n3, 0.5), 0.6);
         gel(L, 0.963, 0, 0.0058, Cc(i, n3, 0.5), 0.96);
-      });
-      for (i = 0; i < n3; i++) tourne(L, (i + 0.5) * TAU / n3, function () { gel(L, 0.83, 0, 0.0052, BLANCGEL, 0.8); });
+      }); yield; }
+      for (i = 0; i < n3; i++) { tourne(L, (i + 0.5) * TAU / n3, function () { gel(L, 0.83, 0, 0.0052, BLANCGEL, 0.8); }); yield; }
     } else {
       var n4 = 4 * N;
-      for (i = 0; i < n4; i++) tourne(L, i * TAU / n4, function () {
+      for (i = 0; i < n4; i++) { tourne(L, i * TAU / n4, function () {
         var lg = i % 2 === 0, r1 = lg ? 0.985 : 0.9;
         ch = pRayon(0.805, r1, largeur(0.805, n4, lg ? 0.75 : 0.55));
         colorie(L, ch, { c: Cc(i, n4, lg ? 0 : 0.5), c2: Cc(i + 2, n4, 0.7), a: 0.805, b: r1, vers: 'pointe', lw: 0.006, ang: 0.4, cache: 1 });
         encre(L, ch, 1.6);
         if (!lg) gel(L, r1 + 0.012, 0, 0.0058, Cc(i, n4, 0.8), 0.96);
-      });
-    }
-    bandeRonde(L, 0.784, 0.8, Tn(7), 1.6);
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'soleil', [0.07, 0.088, 0.232, 0.25, 0.272, 0.43, 0.495, 0.508, 0.772, 0.792, 0.948]);
+      }); yield; }
+    } yield;
+    bandeRonde(L, 0.784, 0.8, Tn(7), 1.6); yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'soleil', [0.07, 0.088, 0.232, 0.25, 0.272, 0.43, 0.495, 0.508, 0.772, 0.792, 0.948]);
   }
 
   var FAB = { lotus: construitLotus, etoile: construitEtoile, entrelacs: construitEntrelacs, soleil: construitSoleil,
@@ -1017,9 +1028,14 @@
   function papiersDe(p, fam) {   // le papier de la palette s'il est fixé ; sinon celui du style (vrais mandalas) ; sinon blanc, noir ou crème selon la graine
     return p.papier && PAP[p.papier] ? [p.papier] : PAPF[fam] || PAPIERS;
   }
-  function construit(S, graine, fam, p, avecSpirale, unique) {   // le papier (s'il est fixé) et la lueur sont ceux de la palette
+  function construit(S, graine, fam, p, avecSpirale, unique) {   // d'un seul coup : l'image à enregistrer, ou « mouvement réduit »
+    var g = etapes(S, graine, fam, p, avecSpirale, unique), r;
+    do r = g.next(); while (!r.done);
+    return r.value;
+  }
+  function* etapes(S, graine, fam, p, avecSpirale, unique) {     // le papier (s'il est fixé) et la lueur sont ceux de la palette
     TYPES = papiersDe(p, fam);
-    var m = (FAB[fam] || FAB.lotus)(S, graine, p, avecSpirale, unique);
+    var m = yield* (FAB[fam] || FAB.lotus)(S, graine, p, avecSpirale, unique);
     m.lu = p.lueur || OR; m.arc = C.palettes[p.k] && C.palettes[p.k].anneaux === 'teintes' ? p.ordre : null;
     return m;
   }
@@ -1069,50 +1085,50 @@
     var tout = A.concat(arc(r1, a0 + e, a0 + da + e), Bq.slice().reverse(), r0 > 0.001 ? arc(r0, a0 + da, a0) : []);
     return { ch: pPoly(tout), bord: chemin(A), mi: cote(a0 + da / 2) };
   }
-  function construitSpirale(S, graine, p, avecSpirale, unique) {
+  function* construitSpirale(S, graine, p, avecSpirale, unique) {
     var q = debut(S, graine, 'spirale'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
     var N = pick([8, 10, 12, 12, 16]), K0 = pick([3, 4, 5, 6]), sens = r() < 0.5 ? 1 : -1, bord = pick(['volutes', 'volutes', 'gouttes']);
     var Ls = quatre(q.u, q.k), L, i, j, b, ch, n1 = N <= 10 ? N : N / 2;
 
     // ── le cœur : K0 larges bandes qui s'enroulent presque un tour, et un bouton au centre ──
-    L = Ls[0];
+    L = Ls[0]; yield;
     for (i = 0; i < K0; i++) {
       b = bandeSp(K0, i, 0.052, 0.245, 0.9, sens);
       colorie(L, b.ch, { c: Cc(i, K0, 0.1), lw: 0.012, ang: 0.4 + i * 0.7, deborde: 0, lum: polP(0.16, (i + 0.5) * TAU / K0 + sens * 0.55 * TAU).concat([0.05]) });
       encre(L, b.bord, 2);
-      for (j = 2; j < b.mi.length - 2; j += 7) gel(L, b.mi[j][0], b.mi[j][1], 0.0042 + 0.006 * j / b.mi.length, BLANCGEL, 0.75);
-    }
-    ch = cercleP(0.056); colorie(L, ch, { c: Tn(2), lw: 0.01, ang: 0.3, cache: 2, lum: [-0.016, -0.018, 0.034] }); encre(L, ch, 2.2);
-    encre(L, spiraleP(0, 0, 0.042, 2.2, sens), 1.3);
-    gel(L, -0.008, -0.009, 0.0065, BLANCGEL, 0.9);
-    bandeRonde(L, 0.247, 0.26, Tn(5), 1.5);
+      for (j = 2; j < b.mi.length - 2; j += 7) { gel(L, b.mi[j][0], b.mi[j][1], 0.0042 + 0.006 * j / b.mi.length, BLANCGEL, 0.75); yield; }
+     yield; } yield;
+    ch = cercleP(0.056); yield; colorie(L, ch, { c: Tn(2), lw: 0.01, ang: 0.3, cache: 2, lum: [-0.016, -0.018, 0.034] }); yield; encre(L, ch, 2.2); yield;
+    encre(L, spiraleP(0, 0, 0.042, 2.2, sens), 1.3); yield;
+    gel(L, -0.008, -0.009, 0.0065, BLANCGEL, 0.9); yield;
+    bandeRonde(L, 0.247, 0.26, Tn(5), 1.5); yield;
 
     // ── deuxième couronne : des bandes plus serrées, semées de perles sur leur milieu ──
-    L = Ls[1];
+    L = Ls[1]; yield;
     for (i = 0; i < n1; i++) {
       b = bandeSp(n1, i, 0.275, 0.49, 0.34, sens);
       colorie(L, b.ch, { c: Cc(i, n1, 0.35), lw: 0.01, ang: 1.1 + i * 0.5, deborde: 0 });
       encre(L, b.bord, 1.8);
       perles(L, [b.mi[Math.round(b.mi.length * 0.3)], b.mi[Math.round(b.mi.length * 0.62)]], 0.0105, function () { return Cc(i + 3, n1, 0.7); }, 1.1);
-    }
-    encre(L, cercleP(0.275), 1.6); encre(L, cercleP(0.49), 1.6);
+     yield; } yield;
+    encre(L, cercleP(0.275), 1.6); yield; encre(L, cercleP(0.49), 1.6); yield;
 
     // ── troisième couronne : N bandes fines, chacune avec sa ligne d'encre au milieu, puis un rang de perles ──
-    L = Ls[2];
+    L = Ls[2]; yield;
     for (i = 0; i < N; i++) {
       b = bandeSp(N, i, 0.505, 0.765, 0.22, sens);
       colorie(L, b.ch, { c: i % 2 ? Cc(i, N, 0.6) : Tn(Math.floor(i / 2) + 1), lw: 0.009, ang: 0.6 + i * 0.4, deborde: 0 });
       encre(L, b.bord, 1.8); encre(L, chemin(b.mi.slice(3, b.mi.length - 3)), 0.8, 0.7);
-    }
-    encre(L, cercleP(0.505), 1.6); encre(L, cercleP(0.765), 1.6);
-    perles(L, cercleDe(0.5, Math.round(TAU * 0.5 / 0.03)), 0.0068, function (j) { return Cc(j, 24, 0.2); }, 1);
+     yield; } yield;
+    encre(L, cercleP(0.505), 1.6); yield; encre(L, cercleP(0.765), 1.6); yield;
+    perles(L, cercleDe(0.5, Math.round(TAU * 0.5 / 0.03)), 0.0068, function (j) { return Cc(j, 24, 0.2); }, 1); yield;
 
     // ── le bord : un anneau sombre semé de points, puis des volutes (un rond, une spirale d'encre dedans) ou des gouttes enroulées ──
-    L = Ls[3];
-    bandeRonde(L, 0.785, 0.812, sombreDe(), 1.6);
-    perles(L, cercleDe(0.7985, Math.round(TAU * 0.8 / 0.028), 0.5), 0.0058, function (j) { return Cc(j, 30, 0.5); }, 0.9);
+    L = Ls[3]; yield;
+    bandeRonde(L, 0.785, 0.812, sombreDe(), 1.6); yield;
+    perles(L, cercleDe(0.7985, Math.round(TAU * 0.8 / 0.028), 0.5), 0.0058, function (j) { return Cc(j, 30, 0.5); }, 0.9); yield;
     var n3 = 2 * N > 24 ? N + N / 2 : 2 * N, R3 = Math.min(0.068, 0.9 * Math.sin(Math.PI / n3) * 0.92);
-    for (i = 0; i < n3; i++) tourne(L, i * TAU / n3, function () {
+    for (i = 0; i < n3; i++) { tourne(L, i * TAU / n3, function () {
       if (bord === 'volutes') {
         ch = new Path2D(); ch.arc(0.895, 0, R3, 0, TAU);
         colorie(L, ch, { c: Cc(i, n3, 0.15), lw: 0.008, ang: 0.5, deborde: 0, cache: 2, lum: [0.895 - R3 * 0.3, -R3 * 0.3, R3 * 0.6] });
@@ -1123,9 +1139,9 @@
         encre(L, vg, 1.8);
         gel(L, 0.858, 0, R3 * 0.32, BLANCGEL, 0.85);
       }
-    });
-    for (i = 0; i < n3; i++) tourne(L, (i + 0.5) * TAU / n3, function () { gel(L, 0.975, 0, 0.0062, Cc(i, n3, 0.6), 0.96); gel(L, 0.973, -0.002, 0.002, BLANCGEL, 0.85); });
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'spirale', [0.052, 0.245, 0.275, 0.49, 0.505, 0.765, 0.785, 0.812, 0.895, 0.975]);
+    }); yield; } yield;
+    for (i = 0; i < n3; i++) { tourne(L, (i + 0.5) * TAU / n3, function () { gel(L, 0.975, 0, 0.0062, Cc(i, n3, 0.6), 0.96); gel(L, 0.973, -0.002, 0.002, BLANCGEL, 0.85); }); yield; } yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'spirale', [0.052, 0.245, 0.275, 0.49, 0.505, 0.765, 0.785, 0.812, 0.895, 0.975]);
   }
 
   // ── le tourbillon : des graines de tournesol au cœur, des virgules, des faucilles qui se chevauchent ──
@@ -1148,59 +1164,59 @@
     }
     return { ch: pPoly(h.concat(b.reverse())), mi: chemin(m), bout: polP(r1, cb) };
   }
-  function construitTourbillon(S, graine, p, avecSpirale, unique) {
+  function* construitTourbillon(S, graine, p, avecSpirale, unique) {
     var q = debut(S, graine, 'tourbillon'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
     var N = pick([8, 10, 12, 12]), F = pick([8, 13, 13, 21]), sens = r() < 0.5 ? 1 : -1, v2 = pick(['faucilles', 'faucilles', 'double']);
     var Ls = quatre(q.u, q.k), L, i, ch;
 
     // ── le cœur : des graines de tournesol (angle d'or) ; leurs couleurs dessinent des spirales dans les deux sens ──
-    L = Ls[0];
+    L = Ls[0]; yield;
     var nS = 96, ga = Math.PI * (3 - Math.sqrt(5)), cR = 0.236 / Math.sqrt(nS + 0.6), pts = [], tailles = [];
-    for (i = 0; i < nS; i++) { var rr0 = cR * Math.sqrt(i + 0.6), a = sens * i * ga; pts.push(polP(rr0, a)); tailles.push(cR * (0.4 + 0.12 * Math.sqrt(i / nS))); }
+    for (i = 0; i < nS; i++) { var rr0 = cR * Math.sqrt(i + 0.6), a = sens * i * ga; pts.push(polP(rr0, a)); tailles.push(cR * (0.4 + 0.12 * Math.sqrt(i / nS)));  yield; } yield;
     var lt = lot(L), tout = new Path2D();
     for (i = nS - 1; i >= 0; i--) {
       ch = new Path2D(); ch.arc(pts[i][0], pts[i][1], tailles[i], 0, TAU);
       var cc = Cc(i % F, F, 0.05); lt.add(String(cc), ch, { c: cc, lw: tailles[i] * 0.28, ang: 0.6, deborde: 0 });
       if (tout.addPath) tout.addPath(ch);
-    }
-    lt.fin(); encre(L, tout, 1.1);
-    for (i = 0; i < nS; i++) gel(L, pts[i][0] - tailles[i] * 0.3, pts[i][1] - tailles[i] * 0.3, tailles[i] * 0.28, BLANCGEL, 0.8);
-    bandeRonde(L, 0.248, 0.26, Tn(3), 1.5);
+     yield; } yield;
+    lt.fin(); yield; encre(L, tout, 1.1); yield;
+    for (i = 0; i < nS; i++) { gel(L, pts[i][0] - tailles[i] * 0.3, pts[i][1] - tailles[i] * 0.3, tailles[i] * 0.28, BLANCGEL, 0.8); yield; } yield;
+    bandeRonde(L, 0.248, 0.26, Tn(3), 1.5); yield;
 
     // ── deuxième couronne : des virgules qui s'enroulent toutes dans le même sens ──
-    L = Ls[1];
+    L = Ls[1]; yield;
     var wv = largeur(0.33, N, 0.62);
-    for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+    for (i = 0; i < N; i++) { tourne(L, i * TAU / N, function () {
       ch = pVirgule(0.272, 0.492, wv, sens * 1.0);
       colorie(L, ch, { c: Cc(i, N, 0.2), lw: 0.011, ang: 0.5, deborde: 0, cache: 2, lum: [0.3, 0, wv * 0.8] });
       encre(L, ch, 2);
       var dedans = pVirgule(0.29, 0.44, wv * 0.45, sens * 0.92);
       colorie(L, dedans, { c: pale(Cc(i + 2, N, 0.6)), lw: 0.006, ang: 1.3, deborde: 0, cache: 1 }); encre(L, dedans, 1);
       gel(L, 0.3, 0, 0.0085, Cc(i + 4, N, 0.4), 0.96); gel(L, 0.2975, -0.0025, 0.0026, BLANCGEL, 0.85);
-    });
+    }); yield; } yield;
 
     // ── troisième couronne : des faucilles qui se chevauchent (celle de devant cache l'autre), comme l'eau qui tourne ──
-    L = Ls[2];
+    L = Ls[2]; yield;
     var n2 = v2 === 'double' ? 2 * N : N + N / 2, wf = largeur(0.64, n2, v2 === 'double' ? 1.1 : 0.95);
-    for (i = 0; i < n2; i++) tourne(L, i * TAU / n2, function () {
+    for (i = 0; i < n2; i++) { tourne(L, i * TAU / n2, function () {
       var f = pFaucille(0.508, 0.772, wf, sens * 1.05);
       colorie(L, f.ch, { c: i % 2 ? Cc(i, n2, 0.5) : Tn(Math.floor(i / 2) + 2), lw: 0.012, ang: 0.4 + i * 0.3, deborde: 0, cache: 2, lum: [0.62, 0, wf * 0.7] });
       encre(L, f.ch, 2); encre(L, f.mi, 0.8, 0.7);
       gel(L, f.bout[0], f.bout[1], 0.0058, Cc(i, n2, 0.8), 0.96);
-    });
-    perles(L, cercleDe(0.505, Math.round(TAU * 0.505 / 0.028)), 0.0064, function (j) { return Cc(j, 20, 0.4); }, 1);
+    }); yield; } yield;
+    perles(L, cercleDe(0.505, Math.round(TAU * 0.505 / 0.028)), 0.0064, function (j) { return Cc(j, 20, 0.4); }, 1); yield;
 
     // ── le bord : une bande, puis un rang de petites virgules, comme une vague qui court tout autour ──
-    L = Ls[3];
-    bandeRonde(L, 0.786, 0.808, Tn(6), 1.6);
+    L = Ls[3]; yield;
+    bandeRonde(L, 0.786, 0.808, Tn(6), 1.6); yield;
     var n3 = 3 * N, w3 = largeur(0.86, n3, 0.62);
-    for (i = 0; i < n3; i++) tourne(L, i * TAU / n3, function () {
+    for (i = 0; i < n3; i++) { tourne(L, i * TAU / n3, function () {
       ch = pVirgule(0.83, 0.985, w3, sens * 0.62);
       colorie(L, ch, { c: Cc(i, n3, 0.3), lw: 0.008, ang: 0.6, deborde: 0, cache: 2, lum: [0.85, 0, w3 * 0.7] });
       encre(L, ch, 1.7); gel(L, 0.85, 0, w3 * 0.3, BLANCGEL, 0.85);
-    });
-    perles(L, cercleDe(0.797, n3, 0.5), 0.0055, function (j) { return Cc(j + 1, n3, 0.7); }, 0.9);
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'tourbillon', [0.06, 0.12, 0.18, 0.248, 0.272, 0.492, 0.508, 0.772, 0.797, 0.985]);
+    }); yield; } yield;
+    perles(L, cercleDe(0.797, n3, 0.5), 0.0055, function (j) { return Cc(j + 1, n3, 0.7); }, 0.9); yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'tourbillon', [0.06, 0.12, 0.18, 0.248, 0.272, 0.492, 0.508, 0.772, 0.797, 0.985]);
   }
 
   // ── les ondes : des anneaux qui ondulent, couleur après couleur, comme l'eau autour d'une pierre ──
@@ -1213,45 +1229,45 @@
     for (j = 0; j < cs.length; j++) { var c = new Path2D(); boucle(c, cs[j]); encre(L, c, j === 0 || j === cs.length - 1 ? 1.7 : 1.4); }
   }
   function sommets(R, A, k, ph, dec) { var t = []; for (var i = 0; i < k; i++) { var th = (i + (dec || 0)) * TAU / k - ph / k + Math.PI / 2 / k; t.push(polP(R + A, th)); } return t; }
-  function construitOndes(S, graine, p, avecSpirale, unique) {
+  function* construitOndes(S, graine, p, avecSpirale, unique) {
     var q = debut(S, graine, 'ondes'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
     var N = pick([6, 8, 8, 10, 12]), acc = pick(['meme', 'oppose', 'oppose']), k2 = pick([N / 2, N, N]) | 0, v3 = pick(['festons', 'perles']);
     var Ls = quatre(q.u, q.k), L, ph1 = acc === 'meme' ? 0 : Math.PI, i;
     var D = function (j) { return Tn(j); };
 
     // ── le cœur : un disque, puis trois anneaux qui ondulent de plus en plus ──
-    L = Ls[0];
+    L = Ls[0]; yield;
     var n0 = Math.max(5, N - 2);
     var c0 = [onde(0.062, 0), onde(0.115, 0.012, n0, 0), onde(0.172, 0.016, n0, ph1), onde(0.226, 0.012, 2 * n0, 0), onde(0.249, 0)];
-    anneauxOndes(L, c0, function (j) { return Cc(j, 4, 0.15); });
-    var dq = cercleP(0.062); colorie(L, dq, { c: Tn(4), lw: 0.01, ang: 0.8, cache: 2, lum: [-0.018, -0.02, 0.04] }); encre(L, dq, 2);
-    encre(L, cercleP(0.034), 1, 0.85); gel(L, 0, 0, 0.0085, Tn(1), 0.96); gel(L, -0.0026, -0.0026, 0.0026, BLANCGEL, 0.85);
-    perles(L, sommets(0.172, 0.016, n0, ph1), 0.0068, function (j) { return Cc(j + 2, n0, 0.7); }, 1);
+    anneauxOndes(L, c0, function (j) { return Cc(j, 4, 0.15); }); yield;
+    var dq = cercleP(0.062); colorie(L, dq, { c: Tn(4), lw: 0.01, ang: 0.8, cache: 2, lum: [-0.018, -0.02, 0.04] }); yield; encre(L, dq, 2); yield;
+    encre(L, cercleP(0.034), 1, 0.85); yield; gel(L, 0, 0, 0.0085, Tn(1), 0.96); yield; gel(L, -0.0026, -0.0026, 0.0026, BLANCGEL, 0.85); yield;
+    perles(L, sommets(0.172, 0.016, n0, ph1), 0.0068, function (j) { return Cc(j + 2, n0, 0.7); }, 1); yield;
 
     // ── deuxième couronne : quatre ondes serrées, à N bosses ──
-    L = Ls[1];
+    L = Ls[1]; yield;
     var c1 = [onde(0.272, 0), onde(0.325, 0.02, N, 0), onde(0.382, 0.024, N, ph1), onde(0.44, 0.02, N, 0), onde(0.494, 0)];
-    anneauxOndes(L, c1, function (j) { return Cc(j + 1, 4, 0.45); });
-    perles(L, sommets(0.382, 0.024, N, ph1), 0.0075, function (j) { return Tn(j + 5); }, 1);
+    anneauxOndes(L, c1, function (j) { return Cc(j + 1, 4, 0.45); }); yield;
+    perles(L, sommets(0.382, 0.024, N, ph1), 0.0075, function (j) { return Tn(j + 5); }, 1); yield;
 
     // ── troisième couronne : de grandes ondes ; en opposition, elles dessinent des chaînes de lentilles ──
-    L = Ls[2];
+    L = Ls[2]; yield;
     var c2 = [onde(0.506, 0), onde(0.585, 0.038, k2, 0), onde(0.668, 0.04, k2, ph1), onde(0.738, 0.03, k2, 0), onde(0.774, 0)];
-    anneauxOndes(L, c2, function (j) { return j % 2 ? Cc(j + 2, 4, 0.7) : D(j + 3); });
-    perles(L, sommets(0.627, 0, k2, 0, acc === 'meme' ? 0 : 0.5), 0.009, function (j) { return Cc(j, k2, 0.25); }, 1.1);
+    anneauxOndes(L, c2, function (j) { return j % 2 ? Cc(j + 2, 4, 0.7) : D(j + 3); }); yield;
+    perles(L, sommets(0.627, 0, k2, 0, acc === 'meme' ? 0 : 0.5), 0.009, function (j) { return Cc(j, k2, 0.25); }, 1.1); yield;
 
     // ── le bord : deux ondes fines, puis des festons ou un rang de perles ──
-    L = Ls[3];
+    L = Ls[3]; yield;
     var n3 = 2 * N, c3 = [onde(0.786, 0), onde(0.84, 0.016, n3, 0), onde(0.895, 0.016, n3, Math.PI), onde(0.935, 0)];
-    anneauxOndes(L, c3, function (j) { return Cc(j + 3, 3, 0.85); });
+    anneauxOndes(L, c3, function (j) { return Cc(j + 3, 3, 0.85); }); yield;
     if (v3 === 'festons') {
-      for (i = 0; i < n3; i++) tourne(L, (i + 0.5) * TAU / n3, function () {
+      for (i = 0; i < n3; i++) { tourne(L, (i + 0.5) * TAU / n3, function () {
         var fe = pDemi(0.935, largeur(0.935, n3, 0.98));
         colorie(L, fe, { c: Cc(i, n3, 0.4), lw: 0.006, ang: 0.4, deborde: 0, cache: 2, lum: [0.95, 0, 0.02] }); encre(L, fe, 1.6);
         gel(L, 0.953, 0, 0.005, BLANCGEL, 0.85);
-      });
-    } else perles(L, cercleDe(0.958, Math.round(TAU * 0.958 / 0.04), 0.5), 0.0145, function (j) { return Cc(j, 24, 0.5); }, 1.3);
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'ondes', [0.062, 0.115, 0.172, 0.249, 0.272, 0.382, 0.494, 0.506, 0.627, 0.774, 0.786, 0.935]);
+      }); yield; }
+    } else perles(L, cercleDe(0.958, Math.round(TAU * 0.958 / 0.04), 0.5), 0.0145, function (j) { return Cc(j, 24, 0.5); }, 1.3); yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'ondes', [0.062, 0.115, 0.172, 0.249, 0.272, 0.382, 0.494, 0.506, 0.627, 0.774, 0.786, 0.935]);
   }
 
   // ── le cristal : un kaléidoscope de facettes, une gemme taillée au cœur ──
@@ -1269,13 +1285,13 @@
     }
     lt.fin(); encre(L, tout, 1.3);
   }
-  function construitCristal(S, graine, p, avecSpirale, unique) {
+  function* construitCristal(S, graine, p, avecSpirale, unique) {
     var q = debut(S, graine, 'cristal'), r = q.r, pick = q.pick, K = teintes(r, p), Tn = K.Tn, Cc = K.Cc;
     var N = pick([8, 8, 12, 12]), n0 = pick([6, 8, 8]), v2 = pick(['eclats', 'prismes']), clair = function (c) { return mix(c, BLANC, 0.3); };
     var Ls = quatre(q.u, q.k), L, i, ch, sombre = sombreDe(), dm = Math.PI / n0;
 
     // ── le cœur : une gemme taillée vue de dessus (table, étoile, losanges, couronne de facettes) ──
-    L = Ls[0];
+    L = Ls[0]; yield;
     var rt = 0.08, rs = 0.158, rg = 0.244;
     for (i = 0; i < n0; i++) {
       var a = i * TAU / n0, Vi = polP(rt, a), Vj = polP(rt, a + 2 * dm), Si = polP(rs, a + dm), Sm = polP(rs, a - dm), Gi = polP(rg, a), Gh = polP(rg, a + dm), Gj = polP(rg, a + 2 * dm);
@@ -1286,31 +1302,31 @@
       colorie(L, pPoly([Si, Gh, Gj]), { c: clair(c1), lw: 0.005, ang: 0.2, deborde: 0 });
       colorie(L, pPoly([Vi, Vj, Si]), { c: Cc(i + 4, n0, 0.8), lw: 0.005, ang: 0.8, deborde: 0, cache: 1 });
       encre(L, pPoly([Vi, Si, Gi, Sm]), 1.4); encre(L, pPoly([Si, Gi, Gh]), 1.2); encre(L, pPoly([Si, Gh, Gj]), 1.2); encre(L, pPoly([Vi, Vj, Si]), 1.4);
-    }
-    ch = polyReg(n0, rt, 0); colorie(L, ch, { c: Tn(1), lw: 0.008, ang: 0.5, cache: 1, lum: [-0.02, -0.025, 0.05] }); encre(L, ch, 2);
-    encre(L, polyReg(n0, rt * 0.55, dm), 1, 0.8);
-    encre(L, polyReg(2 * n0, rg, 0), 2);
-    gel(L, -0.014, -0.018, 0.009, BLANCGEL, 0.85); gel(L, 0.02, 0.012, 0.004, BLANCGEL, 0.7);
-    bandeRonde(L, 0.249, 0.261, sombre, 1.5);
+     yield; } yield;
+    ch = polyReg(n0, rt, 0); yield; colorie(L, ch, { c: Tn(1), lw: 0.008, ang: 0.5, cache: 1, lum: [-0.02, -0.025, 0.05] }); yield; encre(L, ch, 2); yield;
+    encre(L, polyReg(n0, rt * 0.55, dm), 1, 0.8); yield;
+    encre(L, polyReg(2 * n0, rg, 0), 2); yield;
+    gel(L, -0.014, -0.018, 0.009, BLANCGEL, 0.85); yield; gel(L, 0.02, 0.012, 0.004, BLANCGEL, 0.7); yield;
+    bandeRonde(L, 0.249, 0.261, sombre, 1.5); yield;
 
     // ── deuxième couronne : une mosaïque de triangles en miroir (losanges en chevrons) ──
-    L = Ls[1];
+    L = Ls[1]; yield;
     var n1 = 2 * N;
     mosaique(L, [0.272, 0.345, 0.418, 0.492], n1, 0, function (ii, jj, s) {
       var c = (Math.floor(ii / 2) + jj) % 2 ? Cc(ii, n1, 0.3) : Tn(jj + 2);
       return s ? ombreDe(c) : clair(c);
-    });
+    }); yield;
 
     // ── troisième couronne : de grands éclats taillés (quatre facettes) ou des prismes à trois faces, et des pointes derrière ──
-    L = Ls[2];
+    L = Ls[2]; yield;
     var w2 = largeur(0.64, N, 0.62);
-    for (i = 0; i < N; i++) tourne(L, (i + 0.5) * TAU / N, function () {
+    for (i = 0; i < N; i++) { tourne(L, (i + 0.5) * TAU / N, function () {
       var c = Cc(i, N, 0.55), P0 = [0.53, 0], P1 = [0.69, w2 * 0.62], P2 = [0.735, 0], P3 = [0.69, -w2 * 0.62];
       colorie(L, pPoly([P0, P1, P2]), { c: clair(c), lw: 0.005, ang: 0.3, deborde: 0 });
       colorie(L, pPoly([P0, P2, P3]), { c: ombreDe(c), lw: 0.005, ang: 1.3, deborde: 0 });
       encre(L, pPoly([P0, P1, P2, P3]), 1.6); trait(L, P0[0], 0, P2[0], 0, 0.9, 0.85);
-    });
-    for (i = 0; i < N; i++) tourne(L, i * TAU / N, function () {
+    }); yield; } yield;
+    for (i = 0; i < N; i++) { tourne(L, i * TAU / N, function () {
       var c = Cc(i, N), E0 = [0.505, 0], E1 = [0.56, w2], E2 = [0.7, w2 * 0.9], E3 = [0.775, 0], E4 = [0.7, -w2 * 0.9], E5 = [0.56, -w2], Mx = [0.62, 0];
       masque(L, pPoly([E0, E1, E2, E3, E4, E5]), 'nonzero', true);
       if (v2 === 'eclats') {
@@ -1327,20 +1343,20 @@
         encre(L, pPoly([E0, E1, E2, E3, E4, E5]), 2); trait(L, E0[0], 0, E3[0], 0, 1, 0.85); encre(L, tb, 1.2);
       }
       gel(L, 0.788, 0, 0.0068, Cc(i + 2, N, 0.3), 0.96); gel(L, 0.786, -0.002, 0.0021, BLANCGEL, 0.85);
-    });
+    }); yield; } yield;
 
     // ── le bord : une mosaïque plus fine, puis des dents taillées ──
-    L = Ls[3];
+    L = Ls[3]; yield;
     var n3 = 4 * N;
     mosaique(L, [0.8, 0.862, 0.922], n3, 0, function (ii, jj, s) {
       var c = (ii + jj) % 4 < 2 ? Cc(ii, n3, 0.2) : Tn(jj + 5);
       return s ? ombreDe(c) : clair(c);
-    });
-    for (i = 0; i < n3; i++) tourne(L, (i + 0.5) * TAU / n3, function () {
+    }); yield;
+    for (i = 0; i < n3; i++) { tourne(L, (i + 0.5) * TAU / n3, function () {
       var hw = 0.922 * Math.sin(Math.PI / n3) * 0.98;
       facettes(L, 0.922, 0.95, Math.atan2(hw * 0.6, 0.95), 0.99, Cc(i, n3, 0.6), ombreDe(Cc(i, n3, 0.6)), 1.3);
-    });
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'cristal', [rt, rs, rg, 0.272, 0.345, 0.418, 0.492, 0.505, 0.775, 0.8, 0.862, 0.922]);
+    }); yield; } yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'cristal', [rt, rs, rg, 0.272, 0.345, 0.418, 0.492, 0.505, 0.775, 0.8, 0.862, 0.922]);
   }
 
   // ───────────── les vrais mandalas (12-12, demande d'Edouard : « tes styles ne ressemblent pas à de vrais mandalas ») ─────────────
@@ -1447,36 +1463,36 @@
     return t;
   }
   // ── poser une couronne : n formes autour du centre, coloriées par couleur d'un seul geste ──
-  function vCouronne(L, n, dec, forme, coul, o) {   // o.c2(i) : une deuxième couleur fondue vers o.vers ('base' ou 'pointe'), entre o.r0 et o.r1 ;
-    o = o || {};                                     // o.lum : un reflet [x, y, rayon] dans chaque forme
+  function* vCouronne(L, n, dec, forme, coul, o) {   // o.c2(i) : une deuxième couleur fondue vers o.vers ('base' ou 'pointe'), entre o.r0 et o.r1 ;
+    o = o || {}; yield;                                     // o.lum : un reflet [x, y, rayon] dans chaque forme
     var gr = {}, ordre = [], tout = vB(0), i, j = 0, pinceau = TECH === 'peinture';
     for (i = 0; i < n; i++) {
       var a = (i + (dec || 0)) * TAU / n, c = coul ? coul(i) : null, c2 = c && o.c2 ? o.c2(i) : null;
-      tout.tourne(a); forme(tout, i);
+      tout.tourne(a); yield; forme(tout, i); yield;
       if (c) {
         var k = c + '|' + c2;
-        if (!gr[k]) { gr[k] = { b: vB(0), c: c, c2: c2, an: [], ps: [] }; ordre.push(k); }
-        if (pinceau) { var bi = vB(0).tourne(a); forme(bi, i); gr[k].ps.push(bi.p); }   // la peinture : chaque forme à part
-        else { gr[k].b.tourne(a); forme(gr[k].b, i); }
-        gr[k].an.push(a);
+        if (!gr[k]) { gr[k] = { b: vB(0), c: c, c2: c2, an: [], ps: [] }; yield; ordre.push(k); yield; }
+        if (pinceau) { var bi = vB(0).tourne(a); forme(bi, i); yield; gr[k].ps.push(bi.p); yield; }   // la peinture : chaque forme à part
+        else { gr[k].b.tourne(a); yield; forme(gr[k].b, i); yield; }
+        gr[k].an.push(a); yield;
       }
     }
     if (o.cache) masque(L, tout.p, 'nonzero', o.cache === 2);
-    ordre.forEach(function (k) {
-      var g = gr[k], an = (o.ang == null ? 0.5 : o.ang) + 0.7 * j++;
+    for (var io = 0; io < ordre.length; io++) {
+      var g = gr[ordre[io]], an = (o.ang == null ? 0.5 : o.ang) + 0.7 * j++;
       if (pinceau) {                     // les coups de pinceau suivent chaque forme, de la base vers la pointe
-        g.ps.forEach(function (P, m) {
-          var a = g.an[m];
-          colorie(L, P, { c: g.c, lw: o.lw == null ? 0.006 : o.lw, ang: a, deborde: o.deborde == null ? 0 : o.deborde, regle: o.regle, clip: o.clip });
-          if (g.c2) vDeg(L, P, g.c2, o.r0, o.r1, o.vers, a);
-          if (o.lum) vLum(L, P, [a], o.lum, g.c);
-        });
-        return;
+        for (var m = 0; m < g.ps.length; m++) {
+          var P = g.ps[m], am = g.an[m];
+          colorie(L, P, { c: g.c, lw: o.lw == null ? 0.006 : o.lw, ang: am, deborde: o.deborde == null ? 0 : o.deborde, regle: o.regle, clip: o.clip }); yield;
+          if (g.c2) vDeg(L, P, g.c2, o.r0, o.r1, o.vers, am);
+          if (o.lum) vLum(L, P, [am], o.lum, g.c);
+        }
+        continue;
       }
-      colorie(L, g.b.p, { c: g.c, lw: o.lw == null ? 0.006 : o.lw, ang: an, deborde: o.deborde == null ? 0 : o.deborde, regle: o.regle, clip: o.clip });
+      colorie(L, g.b.p, { c: g.c, lw: o.lw == null ? 0.006 : o.lw, ang: an, deborde: o.deborde == null ? 0 : o.deborde, regle: o.regle, clip: o.clip }); yield;
       if (g.c2) vDeg(L, g.b.p, g.c2, o.r0, o.r1, o.vers, an);
       if (o.lum) vLum(L, g.b.p, g.an, o.lum, g.c);
-    });
+    }
     return tout.p;
   }
   function vDeg(L, P, c2, r0, r1, vers, ang) {   // la deuxième couleur, en trois passages de plus en plus larges depuis la base (ou la pointe)
@@ -1542,7 +1558,7 @@
     m = Math.min(n, m); for (var i = 0; i < m; i++) W.push(O[(((d0 + sd * i) % n) + n) % n]);
     return W;
   }
-  function construitJoyau(S, graine, p, avecSpirale, unique) {
+  function* construitJoyau(S, graine, p, avecSpirale, unique) {
     // des rangs de pétales pointus qui se chevauchent comme des écailles (le rang du dedans couvre la base du rang du dehors),
     // chacun avec son détail (pétale intérieur, goutte, nervure, cœur d'encre à points blancs, rayures), sur un fond pâle ou sombre
     var q = vDebut(S, graine, 'joyau'), r = q.r, pick = q.pick;
@@ -1551,44 +1567,44 @@
     var pale = function (c) { return clair ? vClair(c, 0.82) : mix(c, CR.P.fond, 0.62); };
     var base = function (c) { return vFonce(c, 0.55); }, voisin = function (c) { var j = W.indexOf(c); return vClair(j < 0 ? c : Cj(j + 1), 0.3); };
     var Ls = [deuxCouches(0.25, q.u, q.k), deuxCouches(0.5, q.u, q.k), deuxCouches(0.775, q.u, q.k), deuxCouches(1.02, q.u, q.k)];
-    var couronneF = function (L2, nn, dec, forme, c, r0, r1, ang) {   // la forme entière, la pointe fondue vers la couleur voisine,
+    var couronneF = function* (L2, nn, dec, forme, c, r0, r1, ang) {   // la forme entière, la pointe fondue vers la couleur voisine,
       var b = vB(0), an = [], k;                                     // la base appuyée deux fois, un reflet au milieu
-      for (k = 0; k < nn; k++) { an.push((k + dec) * TAU / nn); b.tourne(an[k]); forme(b, k); }
-      masque(L2, b.p, 'nonzero', true);
-      colorie(L2, b.p, { c: c, lw: 0.006, ang: ang, deborde: 0 });
-      vDeg(L2, b.p, voisin(c), r0, r1, 'pointe', ang);
-      colorie(L2, b.p, { c: base(c), lw: 0, ang: ang + 0.25, deborde: 0, clip: anneauP(0, r0 + 0.42 * (r1 - r0)) });
-      colorie(L2, b.p, { c: base(c), lw: 0, ang: ang - 0.2, deborde: 0, clip: anneauP(0, r0 + 0.2 * (r1 - r0)) });
-      vLum(L2, b.p, an, [r0 + 0.6 * (r1 - r0), 0, (r1 - r0) * 0.2], c);
+      for (k = 0; k < nn; k++) { an.push((k + dec) * TAU / nn); yield; b.tourne(an[k]); yield; forme(b, k); yield; }
+      masque(L2, b.p, 'nonzero', true); yield;
+      colorie(L2, b.p, { c: c, lw: 0.006, ang: ang, deborde: 0 }); yield;
+      vDeg(L2, b.p, voisin(c), r0, r1, 'pointe', ang); yield;
+      colorie(L2, b.p, { c: base(c), lw: 0, ang: ang + 0.25, deborde: 0, clip: anneauP(0, r0 + 0.42 * (r1 - r0)) }); yield;
+      colorie(L2, b.p, { c: base(c), lw: 0, ang: ang - 0.2, deborde: 0, clip: anneauP(0, r0 + 0.2 * (r1 - r0)) }); yield;
+      vLum(L2, b.p, an, [r0 + 0.6 * (r1 - r0), 0, (r1 - r0) * 0.2], c); yield;
       return b.p;
     };
-    var detail = function (L2, o, wb, w, jc) {   // ce qu'il y a dans chaque pétale d'un rang
+    var detail = function* (L2, o, wb, w, jc) {   // ce qu'il y a dans chaque pétale d'un rang
       var n = o.n, d = o.dec, r0 = o.r0, r1 = o.r1, k = o.k, Lr = r1 - r0, Pi;
       if (o.det === 'double' || o.det === 'triple') {
-        Pi = vTrace(n, d, function (b) { fPetale(b, r0 + 0.1 * Lr, r1 - 0.09 * Lr, wb * 0.6, w * 0.58, k); });
-        colorie(L2, Pi, { c: vClair(Cj(jc), 0.62), lw: 0.004, ang: 0.6, deborde: 0, cache: 1 }); encre(L2, Pi, 0.9);
+        Pi = vTrace(n, d, function (b) { fPetale(b, r0 + 0.1 * Lr, r1 - 0.09 * Lr, wb * 0.6, w * 0.58, k); }); yield;
+        colorie(L2, Pi, { c: vClair(Cj(jc), 0.62), lw: 0.004, ang: 0.6, deborde: 0, cache: 1 }); yield; encre(L2, Pi, 0.9); yield;
         if (o.det === 'triple') {
-          Pi = vTrace(n, d, function (b) { fPetale(b, r0 + 0.2 * Lr, r1 - 0.24 * Lr, wb * 0.3, w * 0.28, k); });
-          colorie(L2, Pi, { c: Cj(jc + 2), lw: 0.004, ang: 0.2, deborde: 0, cache: 1 }); encre(L2, Pi, 0.8);
+          Pi = vTrace(n, d, function (b) { fPetale(b, r0 + 0.2 * Lr, r1 - 0.24 * Lr, wb * 0.3, w * 0.28, k); }); yield;
+          colorie(L2, Pi, { c: Cj(jc + 2), lw: 0.004, ang: 0.2, deborde: 0, cache: 1 }); yield; encre(L2, Pi, 0.8); yield;
         } else encre(L2, vTrace(n, d, function (b) { vVeine(b, r0 + 0.2 * Lr, r1 - 0.2 * Lr, 3, w * 0.22); }), 0.7, 0.9);
       } else if (o.det === 'goutte') {
-        Pi = vTrace(n, d, function (b) { fGoutte(b, r0 + 0.16 * Lr, r1 - 0.12 * Lr, w * 0.3); });
-        colorie(L2, Pi, { c: Cj(jc + 1), lw: 0.004, ang: 1.1, deborde: 0, cache: 1 }); encre(L2, Pi, 1);
-        vEclats(L2, n, d, [[r0 + 0.16 * Lr + Math.min(w * 0.3, 0.72 * Lr * 0.42) * 0.8, 0]], Math.max(0.0028, w * 0.07));
+        Pi = vTrace(n, d, function (b) { fGoutte(b, r0 + 0.16 * Lr, r1 - 0.12 * Lr, w * 0.3); }); yield;
+        colorie(L2, Pi, { c: Cj(jc + 1), lw: 0.004, ang: 1.1, deborde: 0, cache: 1 }); yield; encre(L2, Pi, 1); yield;
+        vEclats(L2, n, d, [[r0 + 0.16 * Lr + Math.min(w * 0.3, 0.72 * Lr * 0.42) * 0.8, 0]], Math.max(0.0028, w * 0.07)); yield;
       } else if (o.det === 'noir') {
-        Pi = vTrace(n, d, function (b) { fPetale(b, r0 + 0.1 * Lr, r1 - 0.13 * Lr, wb * 0.42, w * 0.4, k); });
-        vNoir(L2, Pi);
-        vSemis(L2, n, d, [[r0 + 0.24 * Lr, 0, 0.0042], [r0 + 0.4 * Lr, 0, 0.0036], [r0 + 0.55 * Lr, 0, 0.003], [r0 + 0.68 * Lr, 0, 0.0024]], 0, BLANCGEL, 0.95);
+        Pi = vTrace(n, d, function (b) { fPetale(b, r0 + 0.1 * Lr, r1 - 0.13 * Lr, wb * 0.42, w * 0.4, k); }); yield;
+        vNoir(L2, Pi); yield;
+        vSemis(L2, n, d, [[r0 + 0.24 * Lr, 0, 0.0042], [r0 + 0.4 * Lr, 0, 0.0036], [r0 + 0.55 * Lr, 0, 0.003], [r0 + 0.68 * Lr, 0, 0.0024]], 0, BLANCGEL, 0.95); yield;
       } else if (o.det === 'rayures') {
-        encre(L2, vTrace(n, d, function (b) { fPetale(b, r0, r1 - 0.13 * Lr, wb * 0.74, w * 0.72, k); fPetale(b, r0, r1 - 0.28 * Lr, wb * 0.48, w * 0.45, k); }), 0.85);
-        vEclats(L2, n, d, [[r1 - 0.2 * Lr, 0]], 0.0034);
+        encre(L2, vTrace(n, d, function (b) { fPetale(b, r0, r1 - 0.13 * Lr, wb * 0.74, w * 0.72, k); fPetale(b, r0, r1 - 0.28 * Lr, wb * 0.48, w * 0.45, k); }), 0.85); yield;
+        vEclats(L2, n, d, [[r1 - 0.2 * Lr, 0]], 0.0034); yield;
       } else encre(L2, vTrace(n, d, function (b) { vVeine(b, r0 + 0.08 * Lr, r1 - 0.1 * Lr, 4, w * 0.34); }), 0.75, 0.9);
     };
-    var rang = function (L2, o) {                 // un rang : n pétales entre r0 et r1, tournés de dec (en demi-pas)
+    var rang = function* (L2, o) {                 // un rang : n pétales entre r0 et r1, tournés de dec (en demi-pas)
       var wb = largeur(o.r0, o.n, o.fb || 0.96), w = largeur(o.r0 + 0.42 * (o.r1 - o.r0), o.n, o.fw || 0.95), jc = o.j;
-      var P = couronneF(L2, o.n, o.dec, function (b) { fPetale(b, o.r0, o.r1, wb, w, o.k); }, Cj(jc), o.r0, o.r1, 0.3 + 0.9 * r());
-      encre(L2, P, o.ep || 1.8);
-      detail(L2, o, wb, w, jc);
+      var P = yield* couronneF(L2, o.n, o.dec, function (b) { fPetale(b, o.r0, o.r1, wb, w, o.k); }, Cj(jc), o.r0, o.r1, 0.3 + 0.9 * r());
+      encre(L2, P, o.ep || 1.8); yield;
+      yield* detail(L2, o, wb, w, jc); yield;
       if (o.perles) vSemis(L2, o.n, o.dec, petalePts(o.r0, o.r1 + 0.011, wb, w + 0.01, o.k, o.perles), 0.0029);
     };
     var DETS = ['double', 'goutte', 'nervure', 'noir', 'triple', 'rayures'];
@@ -1600,140 +1616,140 @@
     };
     var sombre = p.teintes.reduce(function (s, c) { return tsl(c)[2] < tsl(s)[2] ? c : s; }, p.teintes[0]);
     var modes = [pick(['pale', 'pale', 'sombre']), pick(['pale', 'sombre', 'rien']), pick(['pale', 'pale', 'rien'])];
-    if (!clair) modes = ['rien', 'rien', 'rien'];              // sur papier noir, le papier fait le fond sombre
+    if (!clair) modes = ['rien', 'rien', 'rien']; yield;              // sur papier noir, le papier fait le fond sombre
     var points = function (i) { return modes[i] === 'sombre' || !clair; };   // des points blancs dans les creux
     var k1 = pick([0.35, 0.5, 0.65]), L, n, k2;
 
     // ── calque 3 (le bord) : deux rangs de grands pétales, perles au bout, des points blancs dans les creux ──
-    L = Ls[3]; n = 2 * N;
-    fond(L, 0.777, 0.94, modes[0], Cj(j0 + 3)); if (modes[0] !== 'rien') encre(L, cercleP(0.94), 1.4);
-    rang(L, { r0: 0.825, r1: 0.972, n: n, dec: 0, k: k1, fw: 0.72, j: j0, det: det(), perles: 7, ep: 2 });
-    rang(L, { r0: 0.777, r1: 0.91, n: n, dec: 0.5, k: k1, fw: 0.86, j: j0 + 1, det: det(), ep: 1.8 });
-    perles(L, cercleDe(0.981, n, 0), 0.0092, function () { return Cj(j0 + 2); }, 1.1);
-    if (points(0)) vSemis(L, n, 0.5, [[0.922, 0, 0.0042]], 0, BLANCGEL, 0.95);
-    vBande(L, 0.758, 0.777, Cj(j0 + 2), 1.3, 1.6); vPoints(L, 0.7675, 3 * N, 0.0031, BLANCGEL, 0.9);
+    L = Ls[3]; yield; n = 2 * N; yield;
+    fond(L, 0.777, 0.94, modes[0], Cj(j0 + 3)); yield; if (modes[0] !== 'rien') encre(L, cercleP(0.94), 1.4); yield;
+    yield* rang(L, { r0: 0.825, r1: 0.972, n: n, dec: 0, k: k1, fw: 0.72, j: j0, det: det(), perles: 7, ep: 2 }); yield;
+    yield* rang(L, { r0: 0.777, r1: 0.91, n: n, dec: 0.5, k: k1, fw: 0.86, j: j0 + 1, det: det(), ep: 1.8 }); yield;
+    perles(L, cercleDe(0.981, n, 0), 0.0092, function () { return Cj(j0 + 2); }, 1.1); yield;
+    if (points(0)) vSemis(L, n, 0.5, [[0.922, 0, 0.0042]], 0, BLANCGEL, 0.95); yield;
+    vBande(L, 0.758, 0.777, Cj(j0 + 2), 1.3, 1.6); yield; vPoints(L, 0.7675, 3 * N, 0.0031, BLANCGEL, 0.9); yield;
 
     // ── calque 2 : trois rangs qui se chevauchent ──
-    L = Ls[2]; k2 = pick([0.3, 0.45, 0.6]);
-    fond(L, 0.497, 0.758, modes[1], Cj(j0));
-    rang(L, { r0: 0.6, r1: 0.752, n: n, dec: 0, k: k2, fw: 0.74, j: j0 + 2, det: det(), perles: 6, ep: 1.9 });
-    rang(L, { r0: 0.54, r1: 0.69, n: n, dec: 0.5, k: k2, fw: 0.88, j: j0 + 3, det: det(), ep: 1.7 });
-    rang(L, { r0: 0.497, r1: 0.6, n: n, dec: 0, k: k2, fw: 0.96, j: j0 + 1, det: 'nervure', ep: 1.5 });
-    if (points(1)) vSemis(L, n, 0.5, [[0.715, 0, 0.0042], [0.735, 0, 0.003]], 0, BLANCGEL, 0.95);
-    vBande(L, 0.478, 0.497, vFonce(Cj(j0 + 3), 0.4), 1.3, 1.5); vPoints(L, 0.4875, 4 * N, 0.0027, BLANCGEL, 0.9);
+    L = Ls[2]; yield; k2 = pick([0.3, 0.45, 0.6]); yield;
+    fond(L, 0.497, 0.758, modes[1], Cj(j0)); yield;
+    yield* rang(L, { r0: 0.6, r1: 0.752, n: n, dec: 0, k: k2, fw: 0.74, j: j0 + 2, det: det(), perles: 6, ep: 1.9 }); yield;
+    yield* rang(L, { r0: 0.54, r1: 0.69, n: n, dec: 0.5, k: k2, fw: 0.88, j: j0 + 3, det: det(), ep: 1.7 }); yield;
+    yield* rang(L, { r0: 0.497, r1: 0.6, n: n, dec: 0, k: k2, fw: 0.96, j: j0 + 1, det: 'nervure', ep: 1.5 }); yield;
+    if (points(1)) vSemis(L, n, 0.5, [[0.715, 0, 0.0042], [0.735, 0, 0.003]], 0, BLANCGEL, 0.95); yield;
+    vBande(L, 0.478, 0.497, vFonce(Cj(j0 + 3), 0.4), 1.3, 1.5); yield; vPoints(L, 0.4875, 4 * N, 0.0027, BLANCGEL, 0.9); yield;
 
     // ── calque 1 : deux rangs de pétales plus larges ──
-    L = Ls[1];
-    fond(L, 0.25, 0.478, modes[2], Cj(j0 + 1));
-    rang(L, { r0: 0.33, r1: 0.474, n: N, dec: 0.5, k: 0.45, fw: 0.78, j: j0, det: det(), perles: 6, ep: 1.9 });
-    rang(L, { r0: 0.25, r1: 0.42, n: N, dec: 0, k: 0.4, fw: 0.98, j: j0 + 2, det: det(), ep: 1.9 });
-    vBande(L, 0.232, 0.25, vFonce(Cj(j0 + 1), 0.4), 1.3, 1.6); vPoints(L, 0.241, 3 * N, 0.0027, BLANCGEL, 0.9);
+    L = Ls[1]; yield;
+    fond(L, 0.25, 0.478, modes[2], Cj(j0 + 1)); yield;
+    yield* rang(L, { r0: 0.33, r1: 0.474, n: N, dec: 0.5, k: 0.45, fw: 0.78, j: j0, det: det(), perles: 6, ep: 1.9 }); yield;
+    yield* rang(L, { r0: 0.25, r1: 0.42, n: N, dec: 0, k: 0.4, fw: 0.98, j: j0 + 2, det: det(), ep: 1.9 }); yield;
+    vBande(L, 0.232, 0.25, vFonce(Cj(j0 + 1), 0.4), 1.3, 1.6); yield; vPoints(L, 0.241, 3 * N, 0.0027, BLANCGEL, 0.9); yield;
 
     // ── calque 0 (le cœur) : deux rangs de petits pétales, un anneau de points, la pierre ──
-    L = Ls[0];
+    L = Ls[0]; yield;
     var n0 = N > 12 ? N / 2 : N;
-    rang(L, { r0: 0.13, r1: 0.232, n: 2 * n0, dec: 0, k: 0.4, fw: 0.86, j: j0 + 3, det: 'nervure', ep: 1.4 });
-    rang(L, { r0: 0.056, r1: 0.172, n: n0, dec: 0.5, k: 0.55, fw: 0.96, j: j0 + 1, det: pick(['double', 'goutte', 'noir']), ep: 1.6 });
-    var P = cercleP(0.056); colorie(L, P, { c: clair ? [252, 250, 244] : [40, 36, 46], lw: 0, deborde: 0, cache: 2 }); encre(L, P, 1.3);
-    vPoints(L, 0.048, 2 * n0, 0.0032, null, 1);
-    P = cercleP(0.038); colorie(L, P, { c: pierre, lw: 0.012, ang: 0.6, deborde: 0, cache: 2, lum: [-0.012, -0.013, 0.03] }); encre(L, P, 2);
-    gel(L, -0.012, -0.013, 0.011, BLANCGEL, 0.75); gel(L, 0.013, 0.012, 0.004, BLANCGEL, 0.6);
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'joyau', [0.038, 0.056, 0.13, 0.241, 0.4875, 0.7675, 0.981]);
+    yield* rang(L, { r0: 0.13, r1: 0.232, n: 2 * n0, dec: 0, k: 0.4, fw: 0.86, j: j0 + 3, det: 'nervure', ep: 1.4 }); yield;
+    yield* rang(L, { r0: 0.056, r1: 0.172, n: n0, dec: 0.5, k: 0.55, fw: 0.96, j: j0 + 1, det: pick(['double', 'goutte', 'noir']), ep: 1.6 }); yield;
+    var P = cercleP(0.056); colorie(L, P, { c: clair ? [252, 250, 244] : [40, 36, 46], lw: 0, deborde: 0, cache: 2 }); yield; encre(L, P, 1.3); yield;
+    vPoints(L, 0.048, 2 * n0, 0.0032, null, 1); yield;
+    P = cercleP(0.038); yield; colorie(L, P, { c: pierre, lw: 0.012, ang: 0.6, deborde: 0, cache: 2, lum: [-0.012, -0.013, 0.03] }); yield; encre(L, P, 2); yield;
+    gel(L, -0.012, -0.013, 0.011, BLANCGEL, 0.75); yield; gel(L, 0.013, 0.012, 0.004, BLANCGEL, 0.6); yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'joyau', [0.038, 0.056, 0.13, 0.241, 0.4875, 0.7675, 0.981]);
   }
 
   // ── Rangoli : aplats francs cernés de sombre, pétales pointus, cachemire, bandes à rayures, éventails ──
   // Trois couronnes (ogives, éventails et festons, lobes à cachemire) qui changent de place d'un mandala à l'autre.
-  function construitRangoli(S, graine, p, avecSpirale, unique) {
+  function* construitRangoli(S, graine, p, avecSpirale, unique) {
     var q = vDebut(S, graine, 'rangoli'), r = q.r, pick = q.pick;
     var N = pick([8, 8, 12, 12, 16]), R1 = vProche(p, [214, 40, 44]), T = vProche(p, [30, 162, 160], [R1]), Or = vProche(p, [246, 140, 30], [R1, T]);
     var rl = [R1, T, Or], pm = pick([[0, 1, 2], [1, 0, 2], [0, 2, 1], [2, 1, 0], [1, 2, 0]]);   // qui joue quel rôle
-    R1 = rl[pm[0]]; T = rl[pm[1]]; Or = rl[pm[2]];
+    R1 = rl[pm[0]]; yield; T = rl[pm[1]]; yield; Or = rl[pm[2]]; yield;
     var Y = vProche(p, [246, 210, 70], [R1, T, Or]), CRM = CR.P.clair ? [244, 226, 186] : [226, 206, 166], enc = CR.P.encre;
     var Ls = [deuxCouches(0.27, q.u, q.k), deuxCouches(0.51, q.u, q.k), deuxCouches(0.78, q.u, q.k), deuxCouches(1.02, q.u, q.k)], L, P, wb, w;
     var o1 = { lw: 0.007, ang: 0.5 };
-    var mOgives = function (L, a, b) {          // pétales en ogive (pétale intérieur, goutte), feuilles entre eux, une bande jaune dessous
+    var mOgives = function* (L, a, b) {          // pétales en ogive (pétale intérieur, goutte), feuilles entre eux, une bande jaune dessous
       var R = vRemap(a, b, 0.755, 0.988), n = vCompte(N, 2, a, b, 0.755, 0.988), wb = largeur(R(0.775), n, 1.0), w = largeur(R(0.85), n, 0.98), P;
-      P = vCouronne(L, n, 0.5, function (bb) { fFeuille(bb, R(0.79), R(0.955), largeur(R(0.86), n, 0.42)); }, function () { return T; }, o1);
-      encre(L, P, 1.6); encre(L, vTrace(n, 0.5, function (bb) { bb.m(R(0.8), 0).l(R(0.94), 0); }), 0.8, 0.9);
-      P = vCouronne(L, n, 0, function (bb) { fPetale(bb, R(0.775), R(0.975), wb, w, 0.12); }, function () { return R1; }, { lw: 0.008, ang: 0.4, cache: 2 });
-      encre(L, P, 2.2);
-      P = vTrace(n, 0, function (bb) { fPetale(bb, R(0.795), R(0.93), wb * 0.66, w * 0.62, 0.12); });
-      colorie(L, P, { c: Or, lw: 0.005, ang: 1.2, deborde: 0, cache: 1 }); encre(L, P, 1.3);
-      P = vTrace(n, 0, function (bb) { fGoutte(bb, R(0.81), R(0.905), w * 0.3); });
-      colorie(L, P, { c: T, lw: 0.004, ang: 0.2, deborde: 0, cache: 1 }); encre(L, P, 1.1);
-      vSemis(L, n, 0, [[R(0.835), 0]], 0.0048, CRM, 1);
-      vSemis(L, n, 0, [[R(0.988), 0]], 0.0055);
-      vBande(L, a, R(0.775), Y, 1.4, 1.8);
-      vPoints(L, R(0.765), 2 * n, 0.0034, enc, 1, 0.5);
+      P = yield* vCouronne(L, n, 0.5, function (bb) { fFeuille(bb, R(0.79), R(0.955), largeur(R(0.86), n, 0.42)); }, function () { return T; }, o1); yield;
+      encre(L, P, 1.6); yield; encre(L, vTrace(n, 0.5, function (bb) { bb.m(R(0.8), 0).l(R(0.94), 0); }), 0.8, 0.9); yield;
+      P = yield* vCouronne(L, n, 0, function (bb) { fPetale(bb, R(0.775), R(0.975), wb, w, 0.12); }, function () { return R1; }, { lw: 0.008, ang: 0.4, cache: 2 }); yield;
+      encre(L, P, 2.2); yield;
+      P = vTrace(n, 0, function (bb) { fPetale(bb, R(0.795), R(0.93), wb * 0.66, w * 0.62, 0.12); }); yield;
+      colorie(L, P, { c: Or, lw: 0.005, ang: 1.2, deborde: 0, cache: 1 }); yield; encre(L, P, 1.3); yield;
+      P = vTrace(n, 0, function (bb) { fGoutte(bb, R(0.81), R(0.905), w * 0.3); }); yield;
+      colorie(L, P, { c: T, lw: 0.004, ang: 0.2, deborde: 0, cache: 1 }); yield; encre(L, P, 1.1); yield;
+      vSemis(L, n, 0, [[R(0.835), 0]], 0.0048, CRM, 1); yield;
+      vSemis(L, n, 0, [[R(0.988), 0]], 0.0055); yield;
+      vBande(L, a, R(0.775), Y, 1.4, 1.8); yield;
+      vPoints(L, R(0.765), 2 * n, 0.0034, enc, 1, 0.5); yield;
     };
-    var mEventails = function (L, a, b) {       // un fond pâle, grandes ogives à éventail, devant elles les festons crème à rayures
+    var mEventails = function* (L, a, b) {       // un fond pâle, grandes ogives à éventail, devant elles les festons crème à rayures
       var R = vRemap(a, b, 0.475, 0.757), s = R.s, n = vCompte(N, 1, a, b, 0.475, 0.757), wb, w, P;
-      colorie(L, anneauP(R(0.497), R(0.757)), { c: CR.P.clair ? vClair(Y, 0.72) : mix(Y, CR.P.fond, 0.5), lw: 0, ang: 0.3, regle: 'evenodd', deborde: 0 });
-      wb = largeur(R(0.495), n, 0.98); w = largeur(R(0.62), n, 0.98);
-      P = vCouronne(L, n, 0.5, function (bb) { fPetale(bb, R(0.495), R(0.755), wb, w, 0.12); }, function () { return Or; }, { lw: 0.008, ang: 0.7 });
-      encre(L, P, 2.2);
+      colorie(L, anneauP(R(0.497), R(0.757)), { c: CR.P.clair ? vClair(Y, 0.72) : mix(Y, CR.P.fond, 0.5), lw: 0, ang: 0.3, regle: 'evenodd', deborde: 0 }); yield;
+      wb = largeur(R(0.495), n, 0.98); yield; w = largeur(R(0.62), n, 0.98); yield;
+      P = yield* vCouronne(L, n, 0.5, function (bb) { fPetale(bb, R(0.495), R(0.755), wb, w, 0.12); }, function () { return Or; }, { lw: 0.008, ang: 0.7 }); yield;
+      encre(L, P, 2.2); yield;
       var f0 = R(0.62), fl = 0.11 * s, ov = Math.min(0.085, 0.8 * w / fl / 5);
-      encre(L, vTrace(n, 0.5, function (bb) { for (var k = -5; k <= 5; k++) { var t2 = k * ov; bb.m(f0, 0).l(f0 + fl * Math.cos(t2), fl * Math.sin(t2)); } }), 0.9, 0.9);
-      P = vTrace(n, 0.5, function (bb) { fGoutte(bb, R(0.6), R(0.735), w * 0.2); });
-      colorie(L, P, { c: T, lw: 0.004, ang: 0.3, deborde: 0, cache: 1 }); encre(L, P, 1.2);
-      vSemis(L, n, 0.5, [[R(0.625), 0]], 0.006, CRM, 1);
-      wb = largeur(R(0.495), 2 * n, 0.98); w = largeur(R(0.56), 2 * n, 0.98);
-      P = vTrace(2 * n, 0, function (bb) { fRond(bb, R(0.495), R(0.64), wb, w); });
-      colorie(L, P, { c: CRM, lw: 0.005, ang: 0.4, deborde: 0, cache: 2 });
+      encre(L, vTrace(n, 0.5, function (bb) { for (var k = -5; k <= 5; k++) { var t2 = k * ov; bb.m(f0, 0).l(f0 + fl * Math.cos(t2), fl * Math.sin(t2)); } }), 0.9, 0.9); yield;
+      P = vTrace(n, 0.5, function (bb) { fGoutte(bb, R(0.6), R(0.735), w * 0.2); }); yield;
+      colorie(L, P, { c: T, lw: 0.004, ang: 0.3, deborde: 0, cache: 1 }); yield; encre(L, P, 1.2); yield;
+      vSemis(L, n, 0.5, [[R(0.625), 0]], 0.006, CRM, 1); yield;
+      wb = largeur(R(0.495), 2 * n, 0.98); yield; w = largeur(R(0.56), 2 * n, 0.98); yield;
+      P = vTrace(2 * n, 0, function (bb) { fRond(bb, R(0.495), R(0.64), wb, w); }); yield;
+      colorie(L, P, { c: CRM, lw: 0.005, ang: 0.4, deborde: 0, cache: 2 }); yield;
       var Rr = vTrace(2 * n, 0, function (bb) { fRond(bb, R(0.495), R(0.615), wb * 0.78, w * 0.76); fRond(bb, R(0.495), R(0.585), wb * 0.54, w * 0.52); fRond(bb, R(0.495), R(0.555), wb * 0.3, w * 0.28); });
-      vRayures(L, Rr, R1, 0.011);
-      encre(L, P, 2); encre(L, Rr, 0.7, 0.8);
-      vBande(L, a, R(0.497), vFonce(R1, 0.3), 1.6, 1.6);
-      vPoints(L, R(0.486), 4 * n, 0.0042, CRM, 1);
+      vRayures(L, Rr, R1, 0.011); yield;
+      encre(L, P, 2); yield; encre(L, Rr, 0.7, 0.8); yield;
+      vBande(L, a, R(0.497), vFonce(R1, 0.3), 1.6, 1.6); yield;
+      vPoints(L, R(0.486), 4 * n, 0.0042, CRM, 1); yield;
     };
-    var mLobes = function (L, a, b) {           // grands lobes à cachemire, pétales pointus à rayures entre eux
+    var mLobes = function* (L, a, b) {           // grands lobes à cachemire, pétales pointus à rayures entre eux
       var R = vRemap(a, b, 0.237, 0.475), n = vCompte(N, 1, a, b, 0.237, 0.475), wb, w, P;
-      wb = largeur(R(0.255), n, 0.7); w = largeur(R(0.36), n, 0.5);
-      P = vCouronne(L, n, 0.5, function (bb) { fPetale(bb, R(0.255), R(0.475), wb, w, 0.3); }, function () { return Or; }, o1);
-      encre(L, P, 1.9);
-      vRayures(L, vTrace(n, 0.5, function (bb) { bb.m(R(0.29), -wb * 0.4).l(R(0.44), 0); bb.m(R(0.29), wb * 0.4).l(R(0.44), 0); bb.m(R(0.275), 0).l(R(0.455), 0); }), R1, 0.006);
-      wb = largeur(R(0.255), n, 0.98); w = largeur(R(0.37), n, 1.02);
-      P = vCouronne(L, n, 0, function (bb) { fRond(bb, R(0.255), R(0.47), wb, w); }, function () { return T; }, { lw: 0.008, ang: 0.4, cache: 2 });
-      encre(L, P, 2.2);
-      encre(L, vTrace(n, 0, function (bb) { fRond(bb, R(0.27), R(0.452), wb * 0.86, w * 0.86); }), 0.9);
+      wb = largeur(R(0.255), n, 0.7); yield; w = largeur(R(0.36), n, 0.5); yield;
+      P = yield* vCouronne(L, n, 0.5, function (bb) { fPetale(bb, R(0.255), R(0.475), wb, w, 0.3); }, function () { return Or; }, o1); yield;
+      encre(L, P, 1.9); yield;
+      vRayures(L, vTrace(n, 0.5, function (bb) { bb.m(R(0.29), -wb * 0.4).l(R(0.44), 0); bb.m(R(0.29), wb * 0.4).l(R(0.44), 0); bb.m(R(0.275), 0).l(R(0.455), 0); }), R1, 0.006); yield;
+      wb = largeur(R(0.255), n, 0.98); yield; w = largeur(R(0.37), n, 1.02); yield;
+      P = yield* vCouronne(L, n, 0, function (bb) { fRond(bb, R(0.255), R(0.47), wb, w); }, function () { return T; }, { lw: 0.008, ang: 0.4, cache: 2 }); yield;
+      encre(L, P, 2.2); yield;
+      encre(L, vTrace(n, 0, function (bb) { fRond(bb, R(0.27), R(0.452), wb * 0.86, w * 0.86); }), 0.9); yield;
       var sd = r() < 0.5 ? 1 : -1, wc = Math.min(w * 0.36, (R(0.43) - R(0.29)) * 0.4), xc = R(0.29) + wc;
-      P = vTrace(n, 0, function (bb) { fCachemire(bb, R(0.29), R(0.43), wc, sd); });
-      colorie(L, P, { c: R1, lw: 0.006, ang: 0.9, deborde: 0, cache: 1 }); encre(L, P, 1.4);
-      P = vTrace(n, 0, function (bb) { bb.rond(xc, 0, wc * 0.47); });
-      colorie(L, P, { c: Y, lw: 0.004, ang: 0.2, deborde: 0, cache: 1 }); encre(L, P, 1);
-      vSemis(L, n, 0, [[xc, 0, wc * 0.17]], 0, enc, 1);
-      vSemis(L, n, 0, petalePts(R(0.272), R(0.452), wb * 0.86, w * 0.86 - 0.012, 0.9, 7), 0.0032, CRM, 1);
-      vBande(L, a, R(0.257), Y, 1.5, 1.8);
-      vPoints(L, R(0.247), 3 * n, 0.0036, R1, 1);
+      P = vTrace(n, 0, function (bb) { fCachemire(bb, R(0.29), R(0.43), wc, sd); }); yield;
+      colorie(L, P, { c: R1, lw: 0.006, ang: 0.9, deborde: 0, cache: 1 }); yield; encre(L, P, 1.4); yield;
+      P = vTrace(n, 0, function (bb) { bb.rond(xc, 0, wc * 0.47); }); yield;
+      colorie(L, P, { c: Y, lw: 0.004, ang: 0.2, deborde: 0, cache: 1 }); yield; encre(L, P, 1); yield;
+      vSemis(L, n, 0, [[xc, 0, wc * 0.17]], 0, enc, 1); yield;
+      vSemis(L, n, 0, petalePts(R(0.272), R(0.452), wb * 0.86, w * 0.86 - 0.012, 0.9, 7), 0.0032, CRM, 1); yield;
+      vBande(L, a, R(0.257), Y, 1.5, 1.8); yield;
+      vPoints(L, R(0.247), 3 * n, 0.0036, R1, 1); yield;
     };
     var bandes = [[0.755, 0.988, 3], [0.475, 0.757, 2], [0.237, 0.475, 1]], mots = vMelange(r, [mOgives, mEventails, mLobes]);
-    bandes.forEach(function (bd, i) { mots[i](Ls[bd[2]], bd[0], bd[1]); });
+    for (var ib = 0; ib < 3; ib++) { yield* mots[ib](Ls[bandes[ib][2]], bandes[ib][0], bandes[ib][1]); yield; } yield;
 
     // ── calque 0 (le cœur) : couronne de pétales à goutte, petits pétales, rosace ──
-    L = Ls[0];
-    wb = largeur(0.098, N, 0.6); w = largeur(0.15, N, 0.45);
-    P = vCouronne(L, N, 0.5, function (b) { fPetale(b, 0.098, 0.2, wb, w, 0.4); }, function () { return Or; }, o1);
-    encre(L, P, 1.6);
-    wb = largeur(0.098, N, 0.98); w = largeur(0.15, N, 0.98);
-    P = vCouronne(L, N, 0, function (b) { fPetale(b, 0.098, 0.225, wb, w, 0.45); }, function () { return T; }, { lw: 0.007, ang: 0.3, cache: 2 });
-    encre(L, P, 2);
-    P = vTrace(N, 0, function (b) { fGoutte(b, 0.12, 0.2, w * 0.34); });
-    colorie(L, P, { c: R1, lw: 0.004, ang: 1.1, deborde: 0, cache: 1 }); encre(L, P, 1.1);
-    vSemis(L, N, 0, [[0.11, 0]], 0.0045, CRM, 1);
-    vBande(L, 0.08, 0.098, R1, 1.4, 1.8);
-    vPoints(L, 0.089, 2 * N, 0.0034, CRM, 1);
+    L = Ls[0]; yield;
+    wb = largeur(0.098, N, 0.6); yield; w = largeur(0.15, N, 0.45); yield;
+    P = yield* vCouronne(L, N, 0.5, function (b) { fPetale(b, 0.098, 0.2, wb, w, 0.4); }, function () { return Or; }, o1); yield;
+    encre(L, P, 1.6); yield;
+    wb = largeur(0.098, N, 0.98); yield; w = largeur(0.15, N, 0.98); yield;
+    P = yield* vCouronne(L, N, 0, function (b) { fPetale(b, 0.098, 0.225, wb, w, 0.45); }, function () { return T; }, { lw: 0.007, ang: 0.3, cache: 2 }); yield;
+    encre(L, P, 2); yield;
+    P = vTrace(N, 0, function (b) { fGoutte(b, 0.12, 0.2, w * 0.34); }); yield;
+    colorie(L, P, { c: R1, lw: 0.004, ang: 1.1, deborde: 0, cache: 1 }); yield; encre(L, P, 1.1); yield;
+    vSemis(L, N, 0, [[0.11, 0]], 0.0045, CRM, 1); yield;
+    vBande(L, 0.08, 0.098, R1, 1.4, 1.8); yield;
+    vPoints(L, 0.089, 2 * N, 0.0034, CRM, 1); yield;
     var nr = pick([6, 8, 8]);
-    P = vTrace(nr, 0, function (b) { fRond(b, 0.028, 0.08, largeur(0.028, nr, 0.95), largeur(0.052, nr, 1.02)); });
-    colorie(L, P, { c: Y, lw: 0.006, ang: 0.6, deborde: 0, cache: 2 }); encre(L, P, 1.6);
-    encre(L, vTrace(nr, 0, function (b) { fRond(b, 0.036, 0.068, largeur(0.036, nr, 0.5), largeur(0.05, nr, 0.5)); }), 0.8);
-    P = cercleP(0.028); colorie(L, P, { c: Or, lw: 0.006, deborde: 0, cache: 2 }); encre(L, P, 1.7);
-    vPoints(L, 0, 1, 0.009, R1, 1); gel(L, -0.004, -0.004, 0.003, BLANCGEL, 0.8);
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'rangoli', [0.028, 0.089, 0.247, 0.486, 0.765, 0.975]);
+    P = vTrace(nr, 0, function (b) { fRond(b, 0.028, 0.08, largeur(0.028, nr, 0.95), largeur(0.052, nr, 1.02)); }); yield;
+    colorie(L, P, { c: Y, lw: 0.006, ang: 0.6, deborde: 0, cache: 2 }); yield; encre(L, P, 1.6); yield;
+    encre(L, vTrace(nr, 0, function (b) { fRond(b, 0.036, 0.068, largeur(0.036, nr, 0.5), largeur(0.05, nr, 0.5)); }), 0.8); yield;
+    P = cercleP(0.028); yield; colorie(L, P, { c: Or, lw: 0.006, deborde: 0, cache: 2 }); yield; encre(L, P, 1.7); yield;
+    vPoints(L, 0, 1, 0.009, R1, 1); yield; gel(L, -0.004, -0.004, 0.003, BLANCGEL, 0.8); yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'rangoli', [0.028, 0.089, 0.247, 0.486, 0.765, 0.975]);
   }
 
   // ── Henné : l'encre fine, des zones pleines d'encre, une seule couleur d'accent ──
   // Trois couronnes (arches à éventail, grands pétales à nervure, festons à coquille) qui changent de place d'un mandala à l'autre.
-  function construitHenne(S, graine, p, avecSpirale, unique) {
+  function* construitHenne(S, graine, p, avecSpirale, unique) {
     var q = vDebut(S, graine, 'henne'), r = q.r, pick = q.pick;
     var N = pick([12, 12, 16]), note = function (c) { var h = tsl(c); return h[1] * (1.15 - h[2]); };   // une couleur franche et assez foncée
     var tri = p.teintes.slice().sort(function (a, b) { return note(b) - note(a); });
@@ -1742,88 +1758,88 @@
     var blancs = function (L2, n, dec, pts, rr) { vSemis(L2, n, dec, pts, rr, papier, 1); };
     var volute = function (b, cx, cy, R0, tours, s) { b.m(cx + R0, cy); for (var k2 = 1; k2 <= 28; k2++) { var t2 = k2 / 28, a = t2 * tours * TAU, rr = R0 * (1 - t2 * 0.86); b.l(cx + rr * Math.cos(a), cy + s * rr * Math.sin(a)); } };
     var rayons = function (b, x0, R, nr, ouv) { for (var k2 = 0; k2 < nr; k2++) { var t2 = (k2 / (nr - 1) - 0.5) * ouv; b.m(x0, 0).l(x0 + R * Math.cos(t2), R * Math.sin(t2)); } };
-    var mArches = function (L, a, b) {          // arches à éventail, gouttes d'accent entre elles, une frise de festons au-dessus
+    var mArches = function* (L, a, b) {          // arches à éventail, gouttes d'accent entre elles, une frise de festons au-dessus
       var R = vRemap(a, b, 0.764, 1.0), s = R.s, n = vCompte(N, 2, a, b, 0.764, 1.0), n4 = 2 * n, wb, w, P;
-      encre(L, vTrace(n4, 0, function (bb) { fRond(bb, R(0.958), R(0.99), largeur(R(0.958), n4, 1.0), largeur(R(0.97), n4, 1.0)); }), 1.4);
-      vSemis(L, n4, 0, [[R(0.972), 0]], 0.0034); vSemis(L, n4, 0.5, [[R(0.998), 0]], 0.0026);
-      encre(L, cercleP(R(0.958)), 1.6);
-      wb = largeur(R(0.775), n, 1.0); w = largeur(R(0.85), n, 1.0);
-      P = vTrace(n, 0, function (bb) { fRond(bb, R(0.775), R(0.935), wb, w); }); masque(L, P, 'nonzero', true); encre(L, P, 2.2);
-      encre(L, vTrace(n, 0, function (bb) { fRond(bb, R(0.775), R(0.905), wb * 0.8, w * 0.78); }), 1.1);
-      encre(L, vTrace(n, 0, function (bb) { rayons(bb, R(0.782), 0.1 * s, 9, Math.min(1.3, 1.5 * w / (0.1 * s))); }), 0.75, 0.95);
-      vNoir(L, vTrace(n, 0, function (bb) { fCoquille(bb, R(0.776), R(0.812), w * 0.36); }));
-      vSemis(L, n, 0, [[R(0.92), 0]], 0.0042);
-      P = vTrace(n, 0.5, function (bb) { fGoutteI(bb, R(0.9), R(0.952), 0.012 * s); });
-      colorie(L, P, { c: A, lw: 0.004, ang: 0.6, deborde: 0, cache: 1 }); encre(L, P, 1.3);
-      vSemis(L, n, 0.5, [[R(0.888), 0]], 0.0028);
-      encre(L, cercleP(R(0.775)), 2.2); encre(L, cercleP(R(0.764)), 1);
-      vPoints(L, R(0.7695), n4, 0.0024);
+      encre(L, vTrace(n4, 0, function (bb) { fRond(bb, R(0.958), R(0.99), largeur(R(0.958), n4, 1.0), largeur(R(0.97), n4, 1.0)); }), 1.4); yield;
+      vSemis(L, n4, 0, [[R(0.972), 0]], 0.0034); yield; vSemis(L, n4, 0.5, [[R(0.998), 0]], 0.0026); yield;
+      encre(L, cercleP(R(0.958)), 1.6); yield;
+      wb = largeur(R(0.775), n, 1.0); yield; w = largeur(R(0.85), n, 1.0); yield;
+      P = vTrace(n, 0, function (bb) { fRond(bb, R(0.775), R(0.935), wb, w); }); yield; masque(L, P, 'nonzero', true); yield; encre(L, P, 2.2); yield;
+      encre(L, vTrace(n, 0, function (bb) { fRond(bb, R(0.775), R(0.905), wb * 0.8, w * 0.78); }), 1.1); yield;
+      encre(L, vTrace(n, 0, function (bb) { rayons(bb, R(0.782), 0.1 * s, 9, Math.min(1.3, 1.5 * w / (0.1 * s))); }), 0.75, 0.95); yield;
+      vNoir(L, vTrace(n, 0, function (bb) { fCoquille(bb, R(0.776), R(0.812), w * 0.36); })); yield;
+      vSemis(L, n, 0, [[R(0.92), 0]], 0.0042); yield;
+      P = vTrace(n, 0.5, function (bb) { fGoutteI(bb, R(0.9), R(0.952), 0.012 * s); }); yield;
+      colorie(L, P, { c: A, lw: 0.004, ang: 0.6, deborde: 0, cache: 1 }); yield; encre(L, P, 1.3); yield;
+      vSemis(L, n, 0.5, [[R(0.888), 0]], 0.0028); yield;
+      encre(L, cercleP(R(0.775)), 2.2); yield; encre(L, cercleP(R(0.764)), 1); yield;
+      vPoints(L, R(0.7695), n4, 0.0024); yield;
     };
-    var mPetales = function (L, a, b) {         // grands pétales (cœur d'accent, nervure, deux rangs de points), petits pétales d'encre derrière
+    var mPetales = function* (L, a, b) {         // grands pétales (cœur d'accent, nervure, deux rangs de points), petits pétales d'encre derrière
       var R = vRemap(a, b, 0.5, 0.77), s = R.s, n = vCompte(N, 1, a, b, 0.5, 0.77), wb, w, P, k;
-      wb = largeur(R(0.5), n, 0.62); w = largeur(R(0.6), n, 0.42);
-      P = vTrace(n, 0.5, function (bb) { fPetale(bb, R(0.5), R(0.672), wb, w, 0.3); }); vNoir(L, P);
-      blancs(L, n, 0.5, [[R(0.53), 0, 0.0062], [R(0.56), 0, 0.005], [R(0.587), 0, 0.004], [R(0.61), 0, 0.0032], [R(0.63), 0, 0.0025]]);
-      encre(L, vTrace(n, 0.5, function (bb) { volute(bb, R(0.715), 0.018 * s, 0.016 * s, 1.5, 1); volute(bb, R(0.715), -0.018 * s, 0.016 * s, 1.5, -1); }), 1.2);
-      vSemis(L, n, 0.5, [[R(0.69), 0, 0.0042], [R(0.745), 0, 0.0034]], 0);
-      wb = largeur(R(0.5), n, 0.98); w = largeur(R(0.61), n, 0.96);
-      P = vTrace(n, 0, function (bb) { fPetale(bb, R(0.5), R(0.755), wb, w, 0.3); });
-      masque(L, P, 'nonzero', true); encre(L, P, 2.2);
+      wb = largeur(R(0.5), n, 0.62); yield; w = largeur(R(0.6), n, 0.42); yield;
+      P = vTrace(n, 0.5, function (bb) { fPetale(bb, R(0.5), R(0.672), wb, w, 0.3); }); yield; vNoir(L, P); yield;
+      blancs(L, n, 0.5, [[R(0.53), 0, 0.0062], [R(0.56), 0, 0.005], [R(0.587), 0, 0.004], [R(0.61), 0, 0.0032], [R(0.63), 0, 0.0025]]); yield;
+      encre(L, vTrace(n, 0.5, function (bb) { volute(bb, R(0.715), 0.018 * s, 0.016 * s, 1.5, 1); volute(bb, R(0.715), -0.018 * s, 0.016 * s, 1.5, -1); }), 1.2); yield;
+      vSemis(L, n, 0.5, [[R(0.69), 0, 0.0042], [R(0.745), 0, 0.0034]], 0); yield;
+      wb = largeur(R(0.5), n, 0.98); yield; w = largeur(R(0.61), n, 0.96); yield;
+      P = vTrace(n, 0, function (bb) { fPetale(bb, R(0.5), R(0.755), wb, w, 0.3); }); yield;
+      masque(L, P, 'nonzero', true); yield; encre(L, P, 2.2); yield;
       var Pi = vTrace(n, 0, function (bb) { fPetale(bb, R(0.528), R(0.7), wb * 0.6, w * 0.58, 0.3); });
-      colorie(L, Pi, { c: A, lw: 0.005, ang: 0.8, deborde: 0 }); encre(L, Pi, 1.2);
-      encre(L, vTrace(n, 0, function (bb) { vVeine(bb, R(0.545), R(0.685), 5, 0.012 * s); }), 0.8, 0.95);
-      var dots = []; for (k = 0; k < 8; k++) { var x = R(0.532 + k * 0.024), e = (w * 0.79) * Math.sin(Math.PI * (k + 1) / 9.4); dots.push([x, e]); dots.push([x, -e]); }
-      vSemis(L, n, 0, dots, 0.0033);
-      vSemis(L, n, 0, petalePts(R(0.5), R(0.77), wb, w + 0.012, 0.3, 9), 0.0026);
-      encre(L, cercleP(R(0.5)), 2.2);
+      colorie(L, Pi, { c: A, lw: 0.005, ang: 0.8, deborde: 0 }); yield; encre(L, Pi, 1.2); yield;
+      encre(L, vTrace(n, 0, function (bb) { vVeine(bb, R(0.545), R(0.685), 5, 0.012 * s); }), 0.8, 0.95); yield;
+      var dots = []; for (k = 0; k < 8; k++) { var x = R(0.532 + k * 0.024), e = (w * 0.79) * Math.sin(Math.PI * (k + 1) / 9.4); dots.push([x, e]); yield; dots.push([x, -e]); yield; }
+      vSemis(L, n, 0, dots, 0.0033); yield;
+      vSemis(L, n, 0, petalePts(R(0.5), R(0.77), wb, w + 0.012, 0.3, 9), 0.0026); yield;
+      encre(L, cercleP(R(0.5)), 2.2); yield;
     };
-    var mFestons = function (L, a, b) {         // pétales festonnés à coquille, volutes entre eux, bande d'encre semée de points, gouttes
+    var mFestons = function* (L, a, b) {         // pétales festonnés à coquille, volutes entre eux, bande d'encre semée de points, gouttes
       var R = vRemap(a, b, 0.255, 0.5), s = R.s, n = vCompte(N, 1, a, b, 0.255, 0.5), n2 = 2 * n, wb, w, P;
-      P = vTrace(n2, 0, function (bb) { fGoutte(bb, R(0.473), R(0.5), 0.0098 * s); });
-      vNoir(L, vTrace(n, 0, function (bb) { fGoutte(bb, R(0.473), R(0.5), 0.0098 * s); })); encre(L, P, 1.2);
-      vNoir(L, anneauP(R(0.446), R(0.468)), null, 'evenodd'); vPoints(L, R(0.457), n2 * 2, 0.0034, papier, 1, 0.25);
-      encre(L, cercleP(R(0.468)), 1.2);
-      wb = largeur(R(0.255), n, 0.98); w = largeur(R(0.35), n, 0.98);
-      P = vTrace(n, 0, function (bb) { fRond(bb, R(0.255), R(0.442), wb, w); }); masque(L, P, 'nonzero', true); encre(L, P, 2.2);
-      encre(L, vTrace(n, 0, function (bb) { fRond(bb, R(0.255), R(0.418), wb * 0.84, w * 0.84); }), 1.2);
-      encre(L, vTrace(n, 0, function (bb) { fRond(bb, R(0.255), R(0.392), wb * 0.68, w * 0.68); }), 0.9);
-      encre(L, vTrace(n, 0, function (bb) { rayons(bb, R(0.262), 0.115 * s, 11, Math.min(1.7, 1.6 * w / (0.115 * s))); }), 0.6, 0.9);
-      vNoir(L, vTrace(n, 0, function (bb) { fCoquille(bb, R(0.256), R(0.3), w * 0.34); }));
-      vSemis(L, n, 0, [[R(0.405), 0, 0.0055], [R(0.43), 0, 0.0034]], 0);
-      encre(L, vTrace(n, 0.5, function (bb) { volute(bb, R(0.405), 0.016 * s, 0.017 * s, 1.6, 1); volute(bb, R(0.405), -0.016 * s, 0.017 * s, 1.6, -1); }), 1.2);
-      vNoir(L, vTrace(n, 0.5, function (bb) { fGoutte(bb, R(0.33), R(0.378), 0.011 * s); }));
-      vSemis(L, n, 0.5, [[R(0.312), 0, 0.0045], [R(0.296), 0, 0.003]], 0);
-      encre(L, cercleP(R(0.255)), 2.2);
+      P = vTrace(n2, 0, function (bb) { fGoutte(bb, R(0.473), R(0.5), 0.0098 * s); }); yield;
+      vNoir(L, vTrace(n, 0, function (bb) { fGoutte(bb, R(0.473), R(0.5), 0.0098 * s); })); yield; encre(L, P, 1.2); yield;
+      vNoir(L, anneauP(R(0.446), R(0.468)), null, 'evenodd'); yield; vPoints(L, R(0.457), n2 * 2, 0.0034, papier, 1, 0.25); yield;
+      encre(L, cercleP(R(0.468)), 1.2); yield;
+      wb = largeur(R(0.255), n, 0.98); yield; w = largeur(R(0.35), n, 0.98); yield;
+      P = vTrace(n, 0, function (bb) { fRond(bb, R(0.255), R(0.442), wb, w); }); yield; masque(L, P, 'nonzero', true); yield; encre(L, P, 2.2); yield;
+      encre(L, vTrace(n, 0, function (bb) { fRond(bb, R(0.255), R(0.418), wb * 0.84, w * 0.84); }), 1.2); yield;
+      encre(L, vTrace(n, 0, function (bb) { fRond(bb, R(0.255), R(0.392), wb * 0.68, w * 0.68); }), 0.9); yield;
+      encre(L, vTrace(n, 0, function (bb) { rayons(bb, R(0.262), 0.115 * s, 11, Math.min(1.7, 1.6 * w / (0.115 * s))); }), 0.6, 0.9); yield;
+      vNoir(L, vTrace(n, 0, function (bb) { fCoquille(bb, R(0.256), R(0.3), w * 0.34); })); yield;
+      vSemis(L, n, 0, [[R(0.405), 0, 0.0055], [R(0.43), 0, 0.0034]], 0); yield;
+      encre(L, vTrace(n, 0.5, function (bb) { volute(bb, R(0.405), 0.016 * s, 0.017 * s, 1.6, 1); volute(bb, R(0.405), -0.016 * s, 0.017 * s, 1.6, -1); }), 1.2); yield;
+      vNoir(L, vTrace(n, 0.5, function (bb) { fGoutte(bb, R(0.33), R(0.378), 0.011 * s); })); yield;
+      vSemis(L, n, 0.5, [[R(0.312), 0, 0.0045], [R(0.296), 0, 0.003]], 0); yield;
+      encre(L, cercleP(R(0.255)), 2.2); yield;
     };
     var bandes = [[0.764, 1.0, 3], [0.5, 0.77, 2], [0.255, 0.5, 1]], mots = vMelange(r, [mArches, mPetales, mFestons]);
-    bandes.forEach(function (bd, i) { mots[i](Ls[bd[2]], bd[0], bd[1]); });
+    for (var ib = 0; ib < 3; ib++) { yield* mots[ib](Ls[bandes[ib][2]], bandes[ib][0], bandes[ib][1]); yield; } yield;
 
     // ── calque 0 (le cœur) : lotus de face, pétales pleins d'encre, festons, rangs de points ──
-    L = Ls[0];
-    wb = largeur(0.195, N, 0.98); w = largeur(0.228, N, 0.86);
-    P = vTrace(N, 0, function (b) { fPetale(b, 0.195, 0.262, wb, w, 0.35); }); vNoir(L, P);
-    P = vTrace(N, 0, function (b) { fGoutte(b, 0.208, 0.25, w * 0.34); });
-    L.t.fillStyle = rgba(papier, 1); L.t.fill(P);
-    vSemis(L, N, 0, [[0.229, 0, 0.0038]], 0);
-    encre(L, cercleP(0.186), 2.2); encre(L, cercleP(0.195), 0.9);
+    L = Ls[0]; yield;
+    wb = largeur(0.195, N, 0.98); yield; w = largeur(0.228, N, 0.86); yield;
+    P = vTrace(N, 0, function (b) { fPetale(b, 0.195, 0.262, wb, w, 0.35); }); yield; vNoir(L, P); yield;
+    P = vTrace(N, 0, function (b) { fGoutte(b, 0.208, 0.25, w * 0.34); }); yield;
+    L.t.fillStyle = rgba(papier, 1); yield; L.t.fill(P); yield;
+    vSemis(L, N, 0, [[0.229, 0, 0.0038]], 0); yield;
+    encre(L, cercleP(0.186), 2.2); yield; encre(L, cercleP(0.195), 0.9); yield;
     var n1 = 2 * N;
-    P = vTrace(n1, 0, function (b) { fRond(b, 0.152, 0.183, largeur(0.152, n1, 0.98), largeur(0.165, n1, 0.98)); }); encre(L, P, 1.3);
-    vSemis(L, n1, 0, [[0.165, 0]], 0.0038);
-    encre(L, cercleP(0.152), 1.2); vPoints(L, 0.142, n1, 0.0036); encre(L, cercleP(0.131), 2);
+    P = vTrace(n1, 0, function (b) { fRond(b, 0.152, 0.183, largeur(0.152, n1, 0.98), largeur(0.165, n1, 0.98)); }); yield; encre(L, P, 1.3); yield;
+    vSemis(L, n1, 0, [[0.165, 0]], 0.0038); yield;
+    encre(L, cercleP(0.152), 1.2); yield; vPoints(L, 0.142, n1, 0.0036); yield; encre(L, cercleP(0.131), 2); yield;
     var nc = pick([6, 8, 8]);
-    P = vTrace(nc, 0.5, function (b) { fPetale(b, 0.042, 0.128, largeur(0.042, nc, 0.6), largeur(0.085, nc, 0.85), 0.35); });
-    colorie(L, P, { c: A, lw: 0.006, ang: 0.6, deborde: 0 }); encre(L, P, 1.6);
-    encre(L, vTrace(nc, 0.5, function (b) { b.m(0.06, 0).l(0.11, 0); }), 0.9);
-    P = vTrace(nc, 0, function (b) { fRond(b, 0.036, 0.104, largeur(0.036, nc, 0.98), largeur(0.07, nc, 1.02)); });
-    masque(L, P, 'nonzero', true); encre(L, P, 1.9);
-    encre(L, vTrace(nc, 0, function (b) { fRond(b, 0.036, 0.088, largeur(0.036, nc, 0.66), largeur(0.065, nc, 0.66)); fRond(b, 0.036, 0.072, largeur(0.036, nc, 0.36), largeur(0.055, nc, 0.36)); }), 0.9);
-    vSemis(L, nc, 0, [[0.094, 0, 0.0034]], 0);
-    encre(L, cercleP(0.036), 1.7); vPoints(L, 0.027, 10, 0.0032); vPoints(L, 0, 1, 0.014);
-    return termine4(S, q, Ls, N, p, avecSpirale, unique, 'henne', [0.036, 0.131, 0.186, 0.255, 0.446, 0.5, 0.775, 0.958]);
+    P = vTrace(nc, 0.5, function (b) { fPetale(b, 0.042, 0.128, largeur(0.042, nc, 0.6), largeur(0.085, nc, 0.85), 0.35); }); yield;
+    colorie(L, P, { c: A, lw: 0.006, ang: 0.6, deborde: 0 }); yield; encre(L, P, 1.6); yield;
+    encre(L, vTrace(nc, 0.5, function (b) { b.m(0.06, 0).l(0.11, 0); }), 0.9); yield;
+    P = vTrace(nc, 0, function (b) { fRond(b, 0.036, 0.104, largeur(0.036, nc, 0.98), largeur(0.07, nc, 1.02)); }); yield;
+    masque(L, P, 'nonzero', true); yield; encre(L, P, 1.9); yield;
+    encre(L, vTrace(nc, 0, function (b) { fRond(b, 0.036, 0.088, largeur(0.036, nc, 0.66), largeur(0.065, nc, 0.66)); fRond(b, 0.036, 0.072, largeur(0.036, nc, 0.36), largeur(0.055, nc, 0.36)); }), 0.9); yield;
+    vSemis(L, nc, 0, [[0.094, 0, 0.0034]], 0); yield;
+    encre(L, cercleP(0.036), 1.7); yield; vPoints(L, 0.027, 10, 0.0032); yield; vPoints(L, 0, 1, 0.014); yield;
+    return yield* termine4(S, q, Ls, N, p, avecSpirale, unique, 'henne', [0.036, 0.131, 0.186, 0.255, 0.446, 0.5, 0.775, 0.958]);
   }
 
   // ── Tibétain : le lotus au cœur, le palais carré à quatre portes, les anneaux de pétales, de vajras, de flammes, d'or ──
-  function construitTibetain(S, graine, p, avecSpirale, unique) {
+  function* construitTibetain(S, graine, p, avecSpirale, unique) {
     var q = vDebut(S, graine, 'tibetain'), r = q.r, pick = q.pick;
     var Bl = vProche(p, [36, 84, 196]), Rd = vProche(p, [212, 44, 40], [Bl]), Ye = vProche(p, [246, 198, 48], [Bl, Rd]), Gr = vProche(p, [38, 150, 84], [Bl, Rd, Ye]);
     var Wh = [244, 236, 216], nuit = CR.P.fond, d0 = Math.floor(r() * 4), dir = [Rd, Gr, Wh, Ye].slice(d0).concat([Rd, Gr, Wh, Ye].slice(0, d0));   // haut, droite, bas, gauche
@@ -1834,34 +1850,34 @@
     var orR = function (L2, Pp, w) { var x = L2.t; x.save(); x.lineWidth = w * CR.px; x.strokeStyle = rgba(ORF, 0.92); x.stroke(Pp); x.restore(); };
 
     // ── calque 3 (le bord) : l'anneau de flammes, l'anneau d'or à volutes ──
-    L = Ls[3];
-    P = anneauP(0.935, 0.998); colorie(L, P, { c: ORV, lw: 0, ang: 0.3, regle: 'evenodd', deborde: 0 });
-    colorie(L, P, { c: ORC, lw: 0, ang: 1.4, regle: 'evenodd', deborde: 0, clip: anneauP(0.955, 0.978) });
+    L = Ls[3]; yield;
+    P = anneauP(0.935, 0.998); yield; colorie(L, P, { c: ORV, lw: 0, ang: 0.3, regle: 'evenodd', deborde: 0 }); yield;
+    colorie(L, P, { c: ORC, lw: 0, ang: 1.4, regle: 'evenodd', deborde: 0, clip: anneauP(0.955, 0.978) }); yield;
     var Pv = new Path2D();
     for (i = 0; i < nv; i++) {
       var a = i * TAU / nv, cx = 0.9665 * Math.cos(a), cy = 0.9665 * Math.sin(a), s2 = i % 2 ? 1 : -1, R0 = 0.022;
       for (k = 0; k <= 26; k++) {
         var t = k / 26, an = a + Math.PI / 2 * s2 + s2 * t * 1.7 * TAU, rr = R0 * (1 - t * 0.82), x = cx + rr * Math.cos(an), y = cy + rr * Math.sin(an);
         if (k) Pv.lineTo(x, y); else Pv.moveTo(x, y);
-      }
-    }
-    orR(L, Pv, 1.5);
-    encre(L, cercleP(0.935), 1.6); encre(L, cercleP(0.998), 2);
+       yield; }
+     yield; } yield;
+    orR(L, Pv, 1.5); yield;
+    encre(L, cercleP(0.935), 1.6); yield; encre(L, cercleP(0.998), 2); yield;
     var cf = feu ? [Rd, vProche(p, [240, 120, 30], [Rd]), Ye, vProche(p, [240, 120, 30], [Rd])] : [Rd, Ye, Gr, Bl];
-    colorie(L, anneauP(0.8, 0.935), { c: vFonce(Rd, 0.55), lw: 0, ang: 0.6, regle: 'evenodd', deborde: 0 });
-    P = vCouronne(L, nf, 0.5, function (b, i2) { fFlamme(b, 0.8, 0.915, largeur(0.84, nf, 0.85), i2 % 2 ? -1 : 1); }, function (i2) { return vClair(cf[(i2 + 2) % 4], 0.25); }, { lw: 0.005, ang: 1.1 });
-    encre(L, P, 1);
-    P = vCouronne(L, nf, 0, function (b, i2) { fFlamme(b, 0.8, 0.936, largeur(0.85, nf, 1.05), i2 % 2 ? 1 : -1); }, function (i2) { return cf[i2 % 4]; }, { lw: 0.006, ang: 0.5, cache: 2 });
-    encre(L, P, 1.3);
-    P = vTrace(nf, 0, function (b, i2) { fFlamme(b, 0.805, 0.885, largeur(0.82, nf, 0.42), i2 % 2 ? 1 : -1); });
-    colorie(L, P, { c: Ye, lw: 0, ang: 0.2, deborde: 0 });
-    vBande(L, 0.785, 0.8, Wh, 1.4, 1.4);
+    colorie(L, anneauP(0.8, 0.935), { c: vFonce(Rd, 0.55), lw: 0, ang: 0.6, regle: 'evenodd', deborde: 0 }); yield;
+    P = yield* vCouronne(L, nf, 0.5, function (b, i2) { fFlamme(b, 0.8, 0.915, largeur(0.84, nf, 0.85), i2 % 2 ? -1 : 1); }, function (i2) { return vClair(cf[(i2 + 2) % 4], 0.25); }, { lw: 0.005, ang: 1.1 }); yield;
+    encre(L, P, 1); yield;
+    P = yield* vCouronne(L, nf, 0, function (b, i2) { fFlamme(b, 0.8, 0.936, largeur(0.85, nf, 1.05), i2 % 2 ? 1 : -1); }, function (i2) { return cf[i2 % 4]; }, { lw: 0.006, ang: 0.5, cache: 2 }); yield;
+    encre(L, P, 1.3); yield;
+    P = vTrace(nf, 0, function (b, i2) { fFlamme(b, 0.805, 0.885, largeur(0.82, nf, 0.42), i2 % 2 ? 1 : -1); }); yield;
+    colorie(L, P, { c: Ye, lw: 0, ang: 0.2, deborde: 0 }); yield;
+    vBande(L, 0.785, 0.8, Wh, 1.4, 1.4); yield;
 
     // ── calque 2 : l'anneau de pétales de lotus, celui des vajras ──
-    L = Ls[2];
+    L = Ls[2]; yield;
     var v0 = vajraDehors ? 0.7 : 0.625, v1 = v0 + 0.072, l0 = vajraDehors ? 0.625 : 0.7, l1 = l0 + 0.075, vx = (v0 + v1) / 2;
-    P = anneauP(v0, v1); colorie(L, P, { c: vFonce(Bl, 0.35), lw: 0, ang: 0.3, regle: 'evenodd', deborde: 0, cache: 2 });
-    encre(L, cercleP(v0), 1.5); encre(L, cercleP(v1), 1.5);
+    P = anneauP(v0, v1); yield; colorie(L, P, { c: vFonce(Bl, 0.35), lw: 0, ang: 0.3, regle: 'evenodd', deborde: 0, cache: 2 }); yield;
+    encre(L, cercleP(v0), 1.5); yield; encre(L, cercleP(v1), 1.5); yield;
     var Pj = vTrace(nj, 0, function (b) {
       var x = vx;
       b.rond(x, 0, 0.0065);
@@ -1872,22 +1888,22 @@
         b.m(x - 0.008, s3 * 0.011).l(x + 0.008, s3 * 0.011);
       });
     });
-    encre(L, Pj, 1.4);
-    vSemis(L, nj, 0.5, [[vx, 0, 0.0042]], 0, ORV, 1);
+    encre(L, Pj, 1.4); yield;
+    vSemis(L, nj, 0.5, [[vx, 0, 0.0042]], 0, ORV, 1); yield;
     var cl = [Rd, Wh, Bl, Wh, Ye, Wh, Gr, Wh];
     var wbl = largeur(l0, nl, 0.98), wl = largeur(l0 + 0.035, nl, 1.0);
-    P = vCouronne(L, nl, 0.5, function (b) { fPetale(b, l0, l1 - 0.01, wbl * 0.8, wl * 0.8, 0.4); }, function (i2) { return vClair(cl[(i2 + 1) % 8], 0.45); }, { lw: 0.005, ang: 1.0 });
-    encre(L, P, 1.1);
-    P = vCouronne(L, nl, 0, function (b) { fPetale(b, l0, l1, wbl, wl, 0.5); }, function (i2) { return i2 % 2 ? Wh : vClair(cl[i2 % 8], 0.12); }, { lw: 0.006, ang: 0.4, cache: 2 });
-    encre(L, P, 1.5); encre(L, vTrace(nl, 0, function (b) { fPetale(b, l0 + 0.007, l1 - 0.016, wbl * 0.55, wl * 0.55, 0.5); }), 0.8);
-    encre(L, cercleP(l0), 1.8);
+    P = yield* vCouronne(L, nl, 0.5, function (b) { fPetale(b, l0, l1 - 0.01, wbl * 0.8, wl * 0.8, 0.4); }, function (i2) { return vClair(cl[(i2 + 1) % 8], 0.45); }, { lw: 0.005, ang: 1.0 }); yield;
+    encre(L, P, 1.1); yield;
+    P = yield* vCouronne(L, nl, 0, function (b) { fPetale(b, l0, l1, wbl, wl, 0.5); }, function (i2) { return i2 % 2 ? Wh : vClair(cl[i2 % 8], 0.12); }, { lw: 0.006, ang: 0.4, cache: 2 }); yield;
+    encre(L, P, 1.5); yield; encre(L, vTrace(nl, 0, function (b) { fPetale(b, l0 + 0.007, l1 - 0.016, wbl * 0.55, wl * 0.55, 0.5); }), 0.8); yield;
+    encre(L, cercleP(l0), 1.8); yield;
 
     // ── calque 1 : le palais (quartiers, portes, murs aux cinq couleurs, frise de guirlandes), nuages et arches ──
-    L = Ls[1];
+    L = Ls[1]; yield;
     for (j = 0; j < 4; j++) {                    // le jardin autour du palais : un quart de cercle par direction, plus sombre
       var a0 = -Math.PI / 2 + j * Math.PI / 2;
       colorie(L, secteur(0.2, 0.6, a0 - Math.PI / 4, a0 + Math.PI / 4), { c: mix(dir[j], nuit, dir[j] === Wh ? 0.22 : 0.42), lw: 0, ang: 0.4 + j, deborde: 0 });
-    }
+     yield; } yield;
     var nuages = new Path2D(), volutes = new Path2D();
     for (j = 0; j < 8; j++) {                    // huit nuages, de part et d'autre des portes
       var an2 = j * Math.PI / 4 + Math.PI / 8 * (j % 2 ? -1 : 1) * 0.0 + Math.PI / 8, rc = 0.505, ncx = rc * Math.cos(an2), ncy = rc * Math.sin(an2), sc = 0.03;
@@ -1897,27 +1913,27 @@
         var R2 = c3[2] * sc * 0.6; volutes.moveTo(px + R2, py);
         for (k = 1; k <= 16; k++) { var t2 = k / 16, a3 = t2 * 1.4 * TAU, r3 = R2 * (1 - t2 * 0.8); volutes.lineTo(px + r3 * Math.cos(a3), py + r3 * Math.sin(a3)); }
       });
-    }
-    colorie(L, nuages, { c: [236, 240, 248], lw: 0.006, ang: 0.3, deborde: 0 });
-    colorie(L, nuages, { c: vClair(Bl, 0.35), lw: 0, ang: 1.2, deborde: 0, clip: anneauP(0.505, 0.6) });
-    encre(L, nuages, 1.1); encre(L, volutes, 0.8);
+     yield; } yield;
+    colorie(L, nuages, { c: [236, 240, 248], lw: 0.006, ang: 0.3, deborde: 0 }); yield;
+    colorie(L, nuages, { c: vClair(Bl, 0.35), lw: 0, ang: 1.2, deborde: 0, clip: anneauP(0.505, 0.6) }); yield;
+    encre(L, nuages, 1.1); yield; encre(L, volutes, 0.8); yield;
     var arches = vTrace(4, 0, function (b) {   // au-dessus de chaque porte : une arche, et la roue au milieu
       var x = e + gh + gb;
       b.m(x, -gt * 0.92).c(x + 0.05, -gt * 0.9, x + 0.095, -gt * 0.45, x + 0.1, 0).c(x + 0.095, gt * 0.45, x + 0.05, gt * 0.9, x, gt * 0.92).z();
     });
-    colorie(L, arches, { c: ORV, lw: 0.006, ang: 0.5, deborde: 0, cache: 1 }); encre(L, arches, 1.5);
+    colorie(L, arches, { c: ORV, lw: 0.006, ang: 0.5, deborde: 0, cache: 1 }); yield; encre(L, arches, 1.5); yield;
     var roues = vTrace(4, 0, function (b) { var x = e + gh + gb + 0.045; b.rond(x, 0, 0.022); });
-    colorie(L, roues, { c: Rd, lw: 0.004, ang: 0.2, deborde: 0, cache: 1 }); encre(L, roues, 1.2);
-    encre(L, vTrace(4, 0, function (b) { var x = e + gh + gb + 0.045; for (k = 0; k < 8; k++) { var a4 = k * Math.PI / 4; b.m(x, 0).l(x + 0.02 * Math.cos(a4), 0.02 * Math.sin(a4)); } b.rond(x, 0, 0.006); }), 0.8);
+    colorie(L, roues, { c: Rd, lw: 0.004, ang: 0.2, deborde: 0, cache: 1 }); yield; encre(L, roues, 1.2); yield;
+    encre(L, vTrace(4, 0, function (b) { var x = e + gh + gb + 0.045; for (k = 0; k < 8; k++) { var a4 = k * Math.PI / 4; b.m(x, 0).l(x + 0.02 * Math.cos(a4), 0.02 * Math.sin(a4)); } b.rond(x, 0, 0.006); }), 0.8); yield;
     // les murs : cinq bandes de couleur qui suivent le contour du palais (blanc, jaune, rouge, vert, bleu), puis la frise
     var mur = function (d) { return contourPalais(e - d, gw - d, gh + 0, gt - d, gb); };
     var cmur = [Wh, Ye, Rd, Gr, Bl];
     for (j = 0; j < 5; j++) {
       var Pm = new Path2D(); boucle(Pm, mur(j * dw)); boucle(Pm, mur((j + 1) * dw).slice().reverse());
       colorie(L, Pm, { c: cmur[j], lw: 0, ang: 0.3 + j * 0.6, regle: 'evenodd', deborde: 0, cache: 1 });
-    }
-    var dF = 5 * dw, dF2 = dF + 0.046, Pf = new Path2D(); boucle(Pf, mur(dF)); boucle(Pf, mur(dF2).slice().reverse());
-    colorie(L, Pf, { c: vFonce(Rd, 0.25), lw: 0, ang: 0.9, regle: 'evenodd', deborde: 0, cache: 1 });
+     yield; } yield;
+    var dF = 5 * dw, dF2 = dF + 0.046, Pf = new Path2D(); boucle(Pf, mur(dF)); yield; boucle(Pf, mur(dF2).slice().reverse()); yield;
+    colorie(L, Pf, { c: vFonce(Rd, 0.25), lw: 0, ang: 0.9, regle: 'evenodd', deborde: 0, cache: 1 }); yield;
     var g = new Path2D(), e2 = e - dF - 0.006;      // les guirlandes de perles blanches, festons qui pendent sous le mur
     for (j = 0; j < 4; j++) {
       var ca2 = Math.cos(j * Math.PI / 2), sa2 = Math.sin(j * Math.PI / 2);
@@ -1927,32 +1943,32 @@
         var X0 = e2, X1 = e2 - 0.028;
         var P0 = [X0 * ca2 - y0 * sa2, X0 * sa2 + y0 * ca2], Pmid = [X1 * ca2 - ym * sa2, X1 * sa2 + ym * ca2], P1 = [X0 * ca2 - y1 * sa2, X0 * sa2 + y1 * ca2];
         g.moveTo(P0[0], P0[1]); g.quadraticCurveTo(2 * Pmid[0] - (P0[0] + P1[0]) / 2, 2 * Pmid[1] - (P0[1] + P1[1]) / 2, P1[0], P1[1]);
-      }
-    }
-    L.t.save(); L.t.lineWidth = 2.2 * CR.px; L.t.strokeStyle = rgba(Wh, 0.95); L.t.setLineDash([0.0001, 3.2 * CR.px]); L.t.stroke(g); L.t.restore();
-    for (j = 0; j < 6; j++) encre(L, pPoly(mur(j * dw)), j === 0 || j === 5 ? 1.6 : 0.7);
-    encre(L, pPoly(mur(dF2)), 1.4);
+       yield; }
+     yield; } yield;
+    L.t.save(); yield; L.t.lineWidth = 2.2 * CR.px; yield; L.t.strokeStyle = rgba(Wh, 0.95); yield; L.t.setLineDash([0.0001, 3.2 * CR.px]); yield; L.t.stroke(g); yield; L.t.restore(); yield;
+    for (j = 0; j < 6; j++) { encre(L, pPoly(mur(j * dw)), j === 0 || j === 5 ? 1.6 : 0.7); yield; } yield;
+    encre(L, pPoly(mur(dF2)), 1.4); yield;
     var e3 = e - dF2, Pq;                     // l'intérieur : quatre triangles aux couleurs des directions, et les diagonales
     for (j = 0; j < 4; j++) {
       var aa = -Math.PI / 2 + j * Math.PI / 2, c1 = Math.cos(aa - Math.PI / 4) * e3 * Math.SQRT2, s1 = Math.sin(aa - Math.PI / 4) * e3 * Math.SQRT2;
       var c2 = Math.cos(aa + Math.PI / 4) * e3 * Math.SQRT2, s4 = Math.sin(aa + Math.PI / 4) * e3 * Math.SQRT2;
       Pq = pPoly([[0, 0], [c1, s1], [c2, s4]]);
       colorie(L, Pq, { c: dir[j], lw: 0.008, ang: 0.4 + j * 0.8, deborde: 0, clip: anneauP(0.19, 2) });
-    }
-    encre(L, vTrace(4, 0.5, function (b) { b.m(0.2, 0).l(e3 * Math.SQRT2, 0); }), 1.3);
+     yield; } yield;
+    encre(L, vTrace(4, 0.5, function (b) { b.m(0.2, 0).l(e3 * Math.SQRT2, 0); }), 1.3); yield;
     encre(L, vTrace(4, 0, function (b) {         // les portes : marches et linteaux
       for (k = 1; k <= 3; k++) b.m(e - dF2 + 0.004, -gw + k * 0.004).l(e + gh + gb - 0.006 * k, -gw + k * 0.004);
       b.m(e + gh, -gt + 0.012).l(e + gh, gt - 0.012);
-    }), 0.8);
-    encre(L, cercleP(0.6), 2); encre(L, cercleP(0.612), 1);
-    encre(L, cercleP(0.2), 1.6);
+    }), 0.8); yield;
+    encre(L, cercleP(0.6), 2); yield; encre(L, cercleP(0.612), 1); yield;
+    encre(L, cercleP(0.2), 1.6); yield;
 
     // ── calque 0 (le cœur) : le lotus à huit pétales, la roue d'or ──
-    L = Ls[0];
-    P = cercleP(0.196); colorie(L, P, { c: Bl, lw: 0.01, ang: 0.4, deborde: 0, cache: 2 });
+    L = Ls[0]; yield;
+    P = cercleP(0.196); yield; colorie(L, P, { c: Bl, lw: 0.01, ang: 0.4, deborde: 0, cache: 2 }); yield;
     var nlc = 8, cc = [dir[2], dir[3], dir[0], dir[1]], Pr;
     if (coeur === 'roue') {                      // la roue à huit rayons, d'or, sur un lotus de seize pétales
-      P = vCouronne(L, 16, 0.5, function (b) { fPetale(b, 0.1, 0.178, largeur(0.1, 16, 0.9), largeur(0.13, 16, 0.98), 0.5); }, function (i2) { return vClair(cc[i2 % 4], 0.15); }, { lw: 0.006, ang: 0.6 });
+      P = yield* vCouronne(L, 16, 0.5, function (b) { fPetale(b, 0.1, 0.178, largeur(0.1, 16, 0.9), largeur(0.13, 16, 0.98), 0.5); }, function (i2) { return vClair(cc[i2 % 4], 0.15); }, { lw: 0.006, ang: 0.6 });
       encre(L, P, 1.3);
       P = cercleP(0.11); colorie(L, P, { c: ORV, lw: 0.01, ang: 0.5, deborde: 0, cache: 2, lum: [-0.03, -0.035, 0.07] }); encre(L, P, 1.7);
       P = vTrace(8, 0, function (b) { fFeuille(b, 0.03, 0.098, 0.012); });
@@ -1961,7 +1977,7 @@
       vSemis(L, 8, 0.5, [[0.105, 0, 0.0045]], 0, ORF, 0.9);
       P = cercleP(0.022); colorie(L, P, { c: Rd, lw: 0.004, deborde: 0, cache: 2 }); orR(L, P, 1.2);
     } else {
-      P = vCouronne(L, nlc, 0, function (b) { fRond(b, 0.062, 0.17, largeur(0.062, nlc, 0.95), largeur(0.115, nlc, 1.02)); }, function (i2) { return cc[i2 % 4]; }, { lw: 0.008, ang: 0.6 });
+      P = yield* vCouronne(L, nlc, 0, function (b) { fRond(b, 0.062, 0.17, largeur(0.062, nlc, 0.95), largeur(0.115, nlc, 1.02)); }, function (i2) { return cc[i2 % 4]; }, { lw: 0.008, ang: 0.6 });
       encre(L, P, 1.6);
       encre(L, vTrace(nlc, 0, function (b) { fRond(b, 0.075, 0.148, largeur(0.062, nlc, 0.55), largeur(0.11, nlc, 0.6)); }), 0.9);
       vSemis(L, nlc, 0.5, [[0.15, 0, 0.007]], 0, ORV, 1);
@@ -1972,16 +1988,16 @@
           Pjx.arc(rj * Math.cos(aj), rj * Math.sin(aj), j < 4 ? 0.017 : 0.019, 0, TAU);
           colorie(L, Pjx, { c: j < 4 ? dir[j] : Bl, lw: 0.004, ang: 0.3 + j, deborde: 0, cache: 1, lum: [rj * Math.cos(aj) - 0.005, rj * Math.sin(aj) - 0.005, 0.012] });
           orR(L, Pjx, 1.1);
-        }
+         yield; }
       } else {
         P = cercleP(0.062); colorie(L, P, { c: ORV, lw: 0.01, ang: 0.5, deborde: 0, cache: 2, lum: [-0.018, -0.02, 0.04] }); encre(L, P, 1.7);
         orR(L, vTrace(8, 0, function (b) { b.m(0.012, 0).l(0.05, 0); }), 1.3);
         Pr = new Path2D(); Pr.arc(0, 0, 0.05, 0, TAU); Pr.moveTo(0.013, 0); Pr.arc(0, 0, 0.013, 0, TAU); orR(L, Pr, 1.2);
       }
-    }
-    vPoints(L, 0.183, 32, 0.0032, ORC, 0.95);
-    encre(L, cercleP(0.196), 1.8);
-    return termine4(S, q, Ls, 16, p, avecSpirale, unique, 'tibetain', [0.062, 0.196, 0.6, 0.625, 0.7, 0.772, 0.8, 0.935]);
+    } yield;
+    vPoints(L, 0.183, 32, 0.0032, ORC, 0.95); yield;
+    encre(L, cercleP(0.196), 1.8); yield;
+    return yield* termine4(S, q, Ls, 16, p, avecSpirale, unique, 'tibetain', [0.062, 0.196, 0.6, 0.625, 0.7, 0.772, 0.8, 0.935]);
   }
 
   // ───────────── la technique (12-12, demande d'Edouard : « respecte le style crayon, rajoute pastel, peinture avec trait pinceau visible ») ─────────────
@@ -3039,7 +3055,7 @@
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, S, S);
     if (reg.mode === 'dessin') composeDessin(g, S, true); else { compose(g, S, tb, mand, angs, angS, kT); evoDessine(); }
     if (ancien) {
-      var f = (performance.now() - fondu0) / 900;
+      var f = (performance.now() - fondu0) / 420;
       if (f >= 1 || M.reduit) { ancien.width = ancien.height = 1; ancien = null; } else { g.globalAlpha = 1 - f * f * (3 - 2 * f); g.drawImage(ancien, 0, 0, S, S); g.globalAlpha = 1; }
     }
     if (reg.mode !== 'dessin') aideDessine();
@@ -3061,7 +3077,91 @@
     }
     return m;
   }
-  function regenere() { if (!S) return; if (reg.mode !== 'dessin') mand = mandDe(reg.mode); aria(); }
+  // Le mandala se prépare par petits morceaux (20-12, Edouard : « le temps de réponse est lent »). Il demande de 100 ms à plus
+  // d'une seconde de dessin selon le téléphone. Avant, tout se faisait d'un coup et la page restait figée. Maintenant il se
+  // prépare entre deux images : le bouton répond tout de suite, le mandala affiché continue de tourner, et le dernier choix
+  // l'emporte. Le prochain « Nouveau mandala » et celui de l'autre mode sont prêts d'avance : ils viennent aussitôt.
+  var TACHE = null, nPasse = 0, PRETS = {}, SUIV = {}, tApres = 0;
+  function dansTache(t, f) {             // le hasard, le crayon et la technique du mandala en préparation, le temps d'un morceau
+    var a = CR, b = B, c = TYPES, d = TECH, e = TOILES;
+    CR = t.CR; B = t.B; TYPES = t.TYPES; TECH = t.tech; TOILES = t.toiles;
+    try { return f(); } finally { t.CR = CR; t.B = B; t.TYPES = TYPES; CR = a; B = b; TYPES = c; TECH = d; TOILES = e; }
+  }
+  function prochaine() {                 // le morceau suivant : à la prochaine image, ou un peu plus tard si la page n'en dessine pas
+    var n = ++nPasse, f = function () { if (n === nPasse) { nPasse++; morceau(); } };
+    requestAnimationFrame(f); setTimeout(f, 90);
+  }
+  function morceau() {
+    var t = TACHE, m = null; if (!t) return;
+    var vide = !mand;            // rien n'est encore affiché : de plus grands morceaux, sans attendre
+    if (t.attend > 0 && !vide) { t.attend--; prochaine(); return; }
+    try {
+      dansTache(t, function () {
+        var d = performance.now(), r;
+        do { r = t.g.next(); if (r.done) m = r.value; else if (r.value && !vide) { t.attend = r.value; break; } } while (!r.done && performance.now() - d < (vide ? 60 : 8));
+      });
+    } catch (e) { arreteTache(); if (window.console) console.error(e); return; }
+    if (!m) { prochaine(); return; }
+    TACHE = null; m.cle = t.cle; t.fin(m);
+  }
+  function lanceTache(t) {               // une seule préparation à la fois : la plus récente
+    arreteTache(); TACHE = t; t.tech = TECH; t.TYPES = TYPES; t.CR = t.B = null; t.toiles = []; t.attend = 1;   // une image d'abord : le bouton se montre pressé
+    t.g = etapes(S, t.graine, t.fam, t.p, t.md === 'transe'); prochaine();
+  }
+  function arreteTache() {               // un choix plus récent : le mandala abandonné rend la mémoire de ses toiles
+    var t = TACHE; TACHE = null; nPasse++; el.scene.classList.remove('md-prep');
+    if (t) rend(t.toiles);
+  }
+  function cleDe(md, fam, graine, p) { return S + '|' + fam + '|' + graine + '|' + p.cle + '|' + reg.tech; }
+  function cleMand(md) { var o = reg.m[md]; return cleDe(md, o.fam, o.graine, palVue(md)); }
+  function demandeMand() {               // le mandala du mode affiché : tout de suite s'il est prêt, sinon par morceaux
+    if (!S) return;
+    clearTimeout(tApres);
+    if (reg.mode === 'dessin') { arreteTache(); aria(); return; }
+    var md = reg.mode, cle = cleMand(md), m = mands[md], o = reg.m[md];
+    if (m && m.cle === cle) { arreteTache(); if (mand !== m) { instantane(); finEvoA(); mand = m; } aria(); demande(); apres(); return; }
+    if (M.reduit) { mand = mandDe(md); aria(); demande(); return; }
+    if (PRETS[cle]) { m = PRETS[cle]; delete PRETS[cle]; arreteTache(); montreMand(md, m); return; }
+    if (TACHE && TACHE.cle === cle) TACHE.fin = function (m) { montreMand(md, m); };   // déjà en route
+    else lanceTache({ cle: cle, md: md, fam: o.fam, graine: o.graine, p: palVue(md), fin: function (m) { montreMand(md, m); } });
+    el.scene.classList.add('md-prep');   // le mandala affiché se retire un peu : on voit que le choix est pris
+  }
+  function montreMand(md, m) {           // le mandala prêt prend la place de l'ancien, en fondu
+    var vieux = mands[md];
+    el.scene.classList.remove('md-prep');
+    if (reg.mode === md) { instantane(); finEvoA(); mand = m; }
+    mands[md] = m;
+    if (vieux && vieux !== m && vieux !== evoA) libereMand(vieux);
+    aria(); demande(); apres();
+  }
+  function tireSuivant(md) {             // une variante neuve de la forme choisie (au hasard : une autre forme du même mode)
+    var o = reg.m[md], fam = o.style === 'hasard' ? autreFam(md, o.fam) : o.style, s = tire(), essai = 0;
+    TYPES = papiersDe(pal(md), fam);                // dans le même style, la variante neuve prend aussi un autre papier (s'il y a le choix)
+    var t0 = fam === o.fam && TYPES.length > 1 ? typeDe(o.graine, fam) : null;
+    while (t0 && typeDe(s, fam) === t0 && ++essai < 12) s = tire();
+    var r = EVO[md] ? EVO[md].r : 0, p = palEvo(pal(md), r);
+    return { fam: fam, graine: s, r: r, p: p, cle: cleDe(md, fam, s, p), bon: o.style + '|' + pal(md).cle + '|' + reg.tech + '|' + S };
+  }
+  function suivantBon(md) { var n = SUIV[md]; return n && n.bon === reg.m[md].style + '|' + pal(md).cle + '|' + reg.tech + '|' + S ? n : null; }
+  function jette(cle) { var m = PRETS[cle]; delete PRETS[cle]; if (m) libereMand(m); }
+  function apres() {                     // au calme : le mandala de l'autre mode, puis le prochain « Nouveau mandala »
+    clearTimeout(tApres); if (M.reduit || reg.mode === 'dessin') return;
+    tApres = setTimeout(function () {
+      if (!S || document.hidden || !visible || TACHE || ancien || evoA) { apres(); return; }
+      var md = reg.mode, au = md === 'transe' ? 'meditatif' : 'transe', n, cle;
+      for (cle in PRETS) if (!(suivantBon(md) && SUIV[md].cle === cle)) jette(cle);
+      if (C.modes.indexOf(au) >= 0 && !(mands[au] && mands[au].cle === cleMand(au))) {
+        cle = cleMand(au);
+        lanceTache({ cle: cle, md: au, fam: reg.m[au].fam, graine: reg.m[au].graine, p: palVue(au), fin: function (m) {
+          var v = mands[au]; mands[au] = m; if (v && v !== evoA) libereMand(v); apres();
+        } });
+      } else if (!suivantBon(md)) {
+        n = SUIV[md] = tireSuivant(md);
+        lanceTache({ cle: n.cle, md: md, fam: n.fam, graine: n.graine, p: n.p, fin: function (m) { PRETS[n.cle] = m; } });
+      }
+    }, 600);
+  }
+  function apresPeinture(f) { requestAnimationFrame(function () { setTimeout(f, 0); }); }   // le bouton se montre pressé avant un long calcul
   function taille() {
     var w = el.scene.clientWidth; if (!w) return;
     var s = Math.min(1800, Math.round(w * Math.min(window.devicePixelRatio || 1, 2)));
@@ -3069,7 +3169,7 @@
     var premier = !S; S = s; el.cv.width = el.cv.height = S; ancien = null;
     clearTimeout(tRe);
     var refait = function () {
-      mands = {}; mand = null; regenere();
+      mands = {}; mand = null; PRETS = {}; SUIV = {}; demandeMand();
       if (!couche) couche = document.createElement('canvas');
       couche.width = couche.height = S; refaitCouche(); aria(); dessine(); demande();
     };
@@ -3229,7 +3329,7 @@
     nuUI(true); garde(); if (/^#m=/.test(location.hash)) lien(); aria();
     clearTimeout(tCoul);
     if (reg.mode === 'dessin') { construitBarre(); return; }   // le dessin : la barre des couleurs suit tout de suite
-    tCoul = setTimeout(function () { evoRaz(true); instantane(); regenere(); demande(); }, 140);
+    tCoul = setTimeout(function () { evoRaz(true); demandeMand(); }, 30);
   }
   function basculeCouleur(k) {
     if (reg.mode === 'dessin') { prendCouleur(k); return; }   // 2e : en Dessin, toucher une couleur la prend pour dessiner
@@ -3251,8 +3351,9 @@
       if (v === reg.mode) return;
       choisi('mode');
       if (TRK && v === 'dessin') trkFin(true);
-      evoRaz(); evoRazD(0); libereD(); instantane(); reg.mode = v; kT = v === 'transe' ? 1 : 0;   // le fondu enchaîné fait la transition d'un mandala à l'autre
-      regenere(); modeUI(); if (/^#m=/.test(location.hash)) lien();
+      evoRaz(); evoRazD(0); libereD(); instantane(); finEvoA(); reg.mode = v; kT = v === 'transe' ? 1 : 0;   // le fondu enchaîné fait la transition d'un mandala à l'autre
+      if (v !== 'dessin') mand = mands[v] && mands[v].cle === cleMand(v) ? mands[v] : null;   // pas encore prêt : l'image d'avant reste le temps de le préparer
+      demandeMand(); modeUI(); if (/^#m=/.test(location.hash)) lien();
     }
     else if (nom === 'pal') { o = cur(); if (o.pal === v) return; choisi('pal', reg.mode); o.pal = v; o.coul = deLaPalette(v); couleurs(); couleursChangent(); return; }
     else if (nom === 'duree') { reg.duree = +v; tic(); }
@@ -3278,7 +3379,7 @@
       dire(M.t('tech_dire', { t: (T.techs || {})[v] || v }));
       setTimeout(peintPastilles, 40);
       if (reg.mode === 'dessin') { refaitCouche(); if (pkB.length) construitBarre(); demande(); return; }
-      evoRaz(); instantane(); regenere(); demande(); return;
+      evoRaz(); demandeMand(); return;
     }
     else return;
     garde(); demande();
@@ -3301,17 +3402,17 @@
   if (el.vit) el.vit.addEventListener('input', function () { reg.vit = VITS[+el.vit.value] || 1; vitUI(); garde(); demande(); });
   function nouveau() {          // une variante neuve de la forme choisie (au hasard : une autre forme du même mode)
     if (reg.mode === 'dessin') return;
-    evoRaz(); instantane();
-    var md = mt(reg.mode), o = reg.m[md], fam = o.style === 'hasard' ? autreFam(md, o.fam) : o.style, s = tire(), essai = 0;
-    TYPES = papiersDe(pal(md), fam);                // dans le même style, la variante neuve prend aussi un autre papier (s'il y a le choix)
-    var t0 = fam === o.fam && TYPES.length > 1 ? typeDe(o.graine, fam) : null;
-    while (t0 && typeDe(s, fam) === t0 && ++essai < 12) s = tire();
-    o.fam = fam; o.graine = s;
-    garde(); regenere(); lien(); demande();
+    evoRaz();
+    var md = mt(reg.mode), o = reg.m[md], n = suivantBon(md);   // préparé d'avance, il vient aussitôt
+    if (!n || (n.fam === o.fam && n.graine === o.graine)) n = tireSuivant(md);
+    SUIV[md] = null; o.fam = n.fam; o.graine = n.graine; if (EVO[md]) EVO[md].r = n.r;
+    garde(); demandeMand(); if (TACHE && TACHE.cle === cleMand(md)) TACHE.neuf = true; lien();
     dire(M.t('dire_style', { f: nomStyle(o.fam) }));
     M.mesure('nouveau', { style: o.fam });
   }
-  function enregistre() {       // une image JPEG de 2048 px (qualité 0,92), créée seulement maintenant, à la demande
+  var SAUVE = null;
+  function enregistre(bt) {     // une image JPEG de 2048 px (qualité 0,92), créée seulement maintenant, à la demande
+    if (SAUVE) return;          // une image se prépare déjà
     if (reg.mode === 'dessin' && !traits.length) { M.bulle(M.t('rien')); return; }
     if (reg.mode === 'dessin') evoTouche();   // 2f : un toucher : la métamorphose s'arrête et ton dessin revient tel quel
     var Z = 2048, cv = toile0(Z), x = cv.getContext('2d');
@@ -3321,8 +3422,26 @@
       var e = etatGab(), et = { n: 0 };     // 2f : ton dessin tel que tu l'as fait (la métamorphose ne change que l'affichage)
       if (e.fam) { var gb = rendGabarit(e.fam, vueRempli(e, et), Z, true); x.drawImage(gb, -gb.width / 2, -gb.width / 2); }
       var P = papierDessin(); vueTraits(et).forEach(function (tr) { peintTrait(x, tr, Z / 2 * U, Z / 800, P); }); x.restore();
-    } else { var o = reg.m[mt(reg.mode)]; compose(x, Z, tb, construit(Z, o.graine, o.fam, palVue(), kT > 0.01, true), angs, angS, kT); }
+    }
     var nom = (reg.mode === 'dessin' ? 'kaleidoscope' : 'mandala-' + cur().fam + '-' + cur().graine.toString(36)) + '-meditadream.jpg';
+    if (reg.mode === 'dessin') livreImage(cv, nom);
+    else {                      // le mandala tel qu'il est à cet instant, refait en grand entre deux images : la page ne se fige plus
+      var o = reg.m[mt(reg.mode)], vue = [tb, angs.slice(), angS, kT];
+      var t = SAUVE = { g: etapes(Z, o.graine, o.fam, palVue(), kT > 0.01, true), tech: TECH, TYPES: TYPES, CR: null, B: null, toiles: [] };
+      if (bt) bt.setAttribute('aria-busy', 'true');
+      var finit = function () { SAUVE = null; if (bt) bt.removeAttribute('aria-busy'); rend(t.toiles); };
+      var suite = function () {
+        var m = null;
+        try { dansTache(t, function () { var d = performance.now(), r; do { r = t.g.next(); if (r.done) m = r.value; } while (!r.done && performance.now() - d < 24); }); }
+        catch (e) { finit(); cv.width = cv.height = 1; if (window.console) console.error(e); return; }
+        if (!m) { setTimeout(suite, 4); return; }
+        compose(x, Z, vue[0], m, vue[1], vue[2], vue[3]); livreImage(cv, nom); finit();
+      };
+      suite();
+    }
+    M.mesure('image', { mode: reg.mode, style: famEnCours() });
+  }
+  function livreImage(cv, nom) {
     cv.toBlob(function (b) {
       cv.width = cv.height = 1;
       if (!b) return;
@@ -3330,7 +3449,6 @@
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 8000);
       M.bulle(M.t('image_ok'));
     }, 'image/jpeg', 0.92);
-    M.mesure('image', { mode: reg.mode, style: famEnCours() });
   }
   root.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b || !root.contains(b)) return;
@@ -3341,8 +3459,8 @@
     else if (b === el.pk0) versBarre();
     else if (b.classList.contains('md-co')) { nuB.forEach(function (q) { q.tabIndex = q === b ? 0 : -1; }); basculeCouleur(b.getAttribute('data-c')); }
     else if (b.classList.contains('md-pk')) choisitCouleur(b.getAttribute('data-c'));
-    else if (b.classList.contains('md-nouveau')) nouveau();
-    else if (b.classList.contains('md-enr')) enregistre();
+    else if (b.classList.contains('md-nouveau')) { if (!(TACHE && TACHE.neuf)) nouveau(); }   // touché deux fois : le nouveau se prépare déjà, il arrive
+    else if (b.classList.contains('md-enr')) apresPeinture(function () { enregistre(b); });
     else if (b.classList.contains('md-part')) M.partage({ titre: document.title, texte: M.t('partage_m'), url: location.origin + location.pathname + ancre() });
     else if (b === el.annuler) annule();
     else if (b === el.retablir) retablit();
@@ -3416,18 +3534,23 @@
     if (reg.mode === 'dessin') { evolueD(); return; }
     if (!mand || !S) return;
     var md = mt(reg.mode), o = reg.m[md], e = EVO[md];
-    e.n++;
     var fam = o.fam, s = tire(), essai = 0;   // une forme neuve du même style (jamais un autre, même « Au hasard »), sur le même papier
     TYPES = papiersDe(pal(md), fam); var t0 = typeDe(o.graine, fam);
     while (typeDe(s, fam) !== t0 && ++essai < 40) s = tire();
-    o.graine = s; garde();
-    if (pal(md).ordre.length > 1) e.r++;      // 2f : et, dans le même pas, les couleurs glissent d'un cran
-    if (evoA) finEvoA();
-    if (!M.reduit) { evoA = mand; evo0 = performance.now(); evoD = fonduEvo(); }
-    regenere(); if (/^#m=/.test(location.hash)) lien(); demande();
+    var r = pal(md).ordre.length > 1 ? e.r + 1 : e.r, p = palEvo(pal(md), r), cle = cleDe(md, fam, s, p);   // 2f : et, dans le même pas, les couleurs glissent d'un cran
+    var fin = function (m) {
+      var vieux = mands[md];
+      m.cle = cle; e.n++; e.r = r; o.graine = s; garde();
+      if (evoA) finEvoA();
+      if (!M.reduit) { evoA = mand; evo0 = performance.now(); evoD = fonduEvo(); }
+      mands[md] = mand = m; if (vieux && vieux !== m && vieux !== evoA) libereMand(vieux);
+      aria(); if (/^#m=/.test(location.hash)) lien(); demande(); apres();
+    };
+    if (M.reduit) fin(construit(S, s, fam, p, md === 'transe'));
+    else { clearTimeout(tApres); lanceTache({ cle: cle, md: md, fam: fam, graine: s, p: p, evo: true, fin: fin }); }
   }
   function evoRaz(couleurs) {            // un choix de la personne : la métamorphose repart de là (et ses couleurs, si elle vient de les choisir)
-    tEvo = 0; finEvoA();
+    tEvo = 0; if (TACHE && TACHE.evo) arreteTache();   // un fondu commencé va au bout, ou le prochain mandala part de lui
     if (couleurs && EVO[mt(reg.mode)]) EVO[mt(reg.mode)].r = 0;
   }
   function libereVoile() { if (voile) { voile.width = voile.height = 1; voile = null; } }
@@ -3438,12 +3561,15 @@
     if (a && a !== mands.meditatif && a !== mands.transe) libereMand(a);
   }
   function libereMand(m) {               // ses toiles, sauf celles qui servent encore (mandalas gardés, papiers, textures)
-    var garde = [], l = [], k;
+    var l = []; toilesDe(m, l); rend(l, m);
+  }
+  function rend(l, m) {
+    var garde = [], k;
     for (k in mands) toilesDe(mands[k], garde);
+    for (k in PRETS) toilesDe(PRETS[k], garde);
     if (evoA && evoA !== m) toilesDe(evoA, garde);
     for (k in fonds) garde.push(fonds[k]);
     for (k in TUI) garde.push(TUI[k]);
-    toilesDe(m, l);
     l.forEach(function (cv) { if (garde.indexOf(cv) < 0) cv.width = cv.height = 1; });
   }
   function toilesDe(m, l, d) {           // les toiles d'un mandala : ses couronnes, leurs lueurs, sa spirale
@@ -3460,7 +3586,7 @@
     if (!reg.evol || TRK) return;        // pendant le trataka, le mandala ne change pas
     if (reg.mode === 'dessin') { evoPasD(dt); return; }
     tEvo += dt;
-    if (tEvo >= periodeEvo() && !evoA) { tEvo = 0; evolue(); }
+    if (tEvo >= periodeEvo() && !evoA && !TACHE) { tEvo = 0; evolue(); }
   }
   function evoDessine() {                // pendant le fondu : l'ancien mandala, qui tourne encore, s'efface sur le nouveau
     if (!evoA) return;
@@ -3490,7 +3616,7 @@
     clearInterval(tEvoR); clearTimeout(tEvoR1); tEvoR = tEvoR1 = 0;
     tEvo = reg.evol ? Math.max(0, periodeEvo() - EVO_1) : 0; tEvoD = 0;   // 2f : 1,5 s après la case, ou dès que le mandala tourne
     if (dit && reg.evol) evoCase = performance.now() / 1000;
-    if (!reg.evol) { finEvoA(); evoRazD(1200); }
+    if (!reg.evol) { finEvoA(); if (TACHE && TACHE.evo) arreteTache(); evoRazD(1200); }
     else if (M.reduit) {
       var pas = function () { if (!document.hidden && visible && !TRK && (reg.mode !== 'dessin' || pretD())) { evolue(); dessine(); } };
       if (dit) tEvoR1 = setTimeout(pas, EVO_1 * 1000 + 60);
@@ -3739,6 +3865,7 @@
   palUI(); couleurs(); volUI(); vitUI(); nuUI(false); papierUI(); etatUI('repos'); boutons();
   if (el.nu && document.getElementById('md-cn-d')) el.nu.setAttribute('aria-describedby', reg.mode === 'dessin' ? 'md-cn-d' : 'md-cn');
   if (reg.mode === 'dessin') construitBarre();
+  root.addEventListener('touchstart', function () {}, { passive: true });   // iPhone : le bouton se montre pressé dès qu'on le touche
   taille(); demande();
   setTimeout(peintPastilles, 40);        // les pastilles coloriées viennent juste après le premier mandala
 })();

@@ -390,7 +390,13 @@ CSS = """
 .md-g{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
 .md-scene{position:relative;width:min(100%,480px);aspect-ratio:1;touch-action:manipulation}
 .md-scene::before{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 24px 60px -18px rgba(0,0,0,.9),0 0 70px 4px rgba(var(--md-h),.14);pointer-events:none}
-.md-cv{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%}
+.md-cv{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;transition:opacity .3s ease}
+.md-prep .md-cv{opacity:.62;transition:opacity .35s ease .12s}
+.md button,.md label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.md .ot-seg label{transition:transform .09s,background .15s,border-color .15s,color .15s}
+.md .ot-seg label:active{transform:scale(.95);border-color:#d4af6a;background:rgba(212,175,106,.28)}
+.md button:active{filter:brightness(1.35)}
+.md-enr[aria-busy=true]{opacity:.55}
 .md[data-mode=dessin] .md-scene{touch-action:none}
 .md[data-mode=dessin] .md-cv{cursor:crosshair}
 .md-aide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58%;margin:0;text-align:center;pointer-events:none;

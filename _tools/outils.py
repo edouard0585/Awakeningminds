@@ -787,7 +787,7 @@ ICONES_APP = {
     'defi7': ('lotus-rose', {'fr': 'Lotus rose ouvert sur ses feuilles', 'en': 'Pink lotus open on its leaves', 'es': 'Loto rosa abierto sobre sus hojas'}),   # 18-12 : l'icône de chaque défi est sa plante
     'defi14': ('bosquet-fontaine-bambou', {'fr': 'Bosquet de bambous et sa fontaine', 'en': 'Bamboo grove with its little fountain', 'es': 'Bosquecillo de bambú con su fuente'}),   # 19-12 : Edouard n'aimait pas les icônes 14 et 21 jours
     'defis': ('jardin-pont-rouge', {'fr': 'Jardin japonais avec un pont rouge', 'en': 'Japanese garden with a red bridge', 'es': 'Jardín japonés con un puente rojo'}),
-    'defi21': ('arbre-ile-cascade', {'fr': 'Grand arbre sur son île, avec une cascade', 'en': 'Tall tree on its island, with a waterfall', 'es': 'Gran árbol en su isla, con una cascada'}),
+    'defi21': ('bouddha-sous-arbre', {'fr': 'Bouddha doré sous l’arbre de la Bodhi, entouré de lanternes', 'en': 'Golden Buddha under the Bodhi tree, with lanterns', 'es': 'Buda dorado bajo el árbol Bodhi, con farolillos'}),   # 20-12 : Edouard n'aimait pas l'arbre sur son île
     'mandala': ('mandala-colore', {'fr': 'Mandala coloré aux motifs tibétains', 'en': 'Colorful Tibetan-style mandala', 'es': 'Mandala colorido de estilo tibetano'}),
     'chrono': ('sablier-bois-laiton', {'fr': 'Sablier en bois et laiton', 'en': 'Wood and brass hourglass', 'es': 'Reloj de arena de madera y latón'}),
     'hub': ('coffre-aux-tresors', {'fr': 'Coffre aux trésors ouvert', 'en': 'Open treasure chest', 'es': 'Cofre del tesoro abierto'}),
