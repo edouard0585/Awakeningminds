@@ -634,7 +634,7 @@ def footer_html(lang):
             outil = f'<a href="/{lang}/{ou["slug"]}.html">{E(ou["fil"])}</a>'
     except Exception:
         outil = ''
-    return f'<footer><div class="wrap"><span>MeditaDream</span><a href="../">meditadream.com/{lang}</a><a href="./">{E(T[lang]["blog"])}</a>{villes}{outil}{apropos}{partenaires.lien_pied(lang)}</div></footer>'   # 19-12 : lien discret vers les partenaires (fr)
+    return f'<footer><div class="wrap"><span>MeditaDream</span><a href="../">meditadream.com/{lang}</a><a href="./">{E(T[lang]["blog"])}</a>{villes}{outil}{apropos}{partenaires.lien_pied(lang)}</div></footer>'   # 19-12 : lien discret vers les partenaires (20-12 : dans les trois langues)
 
 # 27-11 : article du lundi → séance dont l'extrait s'écoute dans l'article
 EXTRAIT_ARTICLE = {'intro': 'appren08', 'scan': 'appren01', 'dormir': 'corpsc03', 'cinqminutes': '4minut01', 'chakras': 'chakra01',

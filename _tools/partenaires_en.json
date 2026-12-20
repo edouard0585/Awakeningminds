@@ -1,0 +1,90 @@
+{
+ "slug": "partners",
+ "seo": "MeditaDream Partners: Free Tarot Cards and Yoga in France",
+ "desc": "Meet the MeditaDream partners: Tarot-Free, for a free tarot card online, and Yoga dans ma ville, to find a yoga teacher in any town in France.",
+ "h1": "Our partners",
+ "lead": "For the days when you want more than a meditation: a few places we are happy to send you.",
+ "decor": {
+  "alt": "Red bridge over a lotus pond, with a waterfall on one side and a pavilion on the other",
+  "titre": "The partners’ bridge"
+ },
+ "partenaires": [
+  {
+   "nom": "Tarot-Free",
+   "genre": "Tarot",
+   "url": "https://tarot-free.com/",
+   "h2": "A free tarot card, whenever you like",
+   "p": [
+    "Draw one card or three, online, with nothing to pay and no sign-up. All 78 cards are explained, upright and reversed.",
+    "The Tarot-Free team is also a guest on our blog. Their two guides are at the bottom of this page."
+   ],
+   "bouton": "Draw a card",
+   "dessin": "cartes",
+   "cartes": [
+    {
+     "img": "/assets/blog/lune/carte-papesse",
+     "w": 480,
+     "alt": "The High Priestess tarot card, a book open on her lap",
+     "titre": "The High Priestess"
+    },
+    {
+     "img": "/assets/blog/lune/carte-lune",
+     "w": 480,
+     "alt": "The Moon tarot card, two dogs under a sleeping moon",
+     "titre": "The Moon"
+    },
+    {
+     "img": "/assets/blog/lune/carte-etoile",
+     "w": 480,
+     "alt": "The Star tarot card, a woman pouring water at night",
+     "titre": "The Star"
+    }
+   ]
+  },
+  {
+   "nom": "Yoga dans ma ville",
+   "genre": "Yoga in France",
+   "url": "https://www.yogadansmaville.fr",
+   "logo": "/assets/partenaires/yoga-dans-ma-ville-annuaire-yoga.webp",
+   "w": 660,
+   "h": 80,
+   "alt": "Yoga dans ma ville, a free directory of yoga teachers in France",
+   "h2": "Find a yoga teacher in France",
+   "p": [
+    "Living in France, or going there on a trip? This free directory lists yoga teachers town by town.",
+    "Pick a place, read the profiles and write to the teacher you like. The website is in French."
+   ],
+   "bouton": "See the directory",
+   "dessin": "france"
+  }
+ ],
+ "suite": {
+  "h2": "Meanwhile, on MeditaDream",
+  "liens": [
+   {
+    "quand": "Right now",
+    "titre": "Breathing bubble",
+    "texte": "A bubble of gum grows and shrinks. Breathe with it until your mind slows down.",
+    "url": "/en/tools/breathing-bubble.html",
+    "icone": "/assets/outils/icones/outil-femme-bulle-rose",
+    "alt": "Woman blowing a pink bubble"
+   },
+   {
+    "quand": "In the morning",
+    "titre": "Tarot meditation",
+    "texte": "Ten minutes, one card, one question. No predictions.",
+    "url": "/en/blog/tarot-meditation-card-of-the-day.html",
+    "icone": "/assets/outils/icones/outil-sphere-cristal-mer",
+    "alt": "Crystal ball above a calm sea"
+   },
+   {
+    "quand": "Tonight",
+    "titre": "Moon phases",
+    "texte": "Which moon is it this evening? Each phase has its own tarot card and its own meditation.",
+    "url": "/en/blog/moon-phases-meaning-tarot-meditation.html",
+    "icone": "/assets/outils/icones/outil-lune-sur-nuage",
+    "alt": "Crescent moon resting on a cloud"
+   }
+  ]
+ }
+}

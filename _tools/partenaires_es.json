@@ -1,0 +1,102 @@
+{
+ "slug": "colaboradores",
+ "seo": "Colaboradores de MeditaDream: comunidad, libros y yoga",
+ "desc": "Los colaboradores de MeditaDream: El Templo del Alma, para crecer en comunidad; Aprendeblog, para seguir aprendiendo; y un directorio de yoga en Francia.",
+ "h1": "Nuestros colaboradores",
+ "lead": "Un puente tiene sentido cuando hay alguien al otro lado. Estos son los proyectos que nos acompañan.",
+ "decor": {
+  "alt": "Puente rojo sobre un estanque de lotos, entre una cascada y un pabellón",
+  "titre": "El puente de los colaboradores"
+ },
+ "partenaires": [
+  {
+   "nom": "El Templo del Alma",
+   "genre": "Comunidad",
+   "url": "https://templodelalma.life/",
+   "h2": "Crecer por dentro, en compañía",
+   "p": [
+    "El Templo del Alma reúne a personas, profesionales y proyectos en torno a cuatro pilares: cuerpo, mente, alma y sociedad.",
+    "Su punto de partida es sencillo: el cambio empieza dentro de cada persona."
+   ],
+   "bouton": "Conocer el proyecto",
+   "dessin": "temple",
+   "mots": [
+    "Cuerpo",
+    "Mente",
+    "Alma",
+    "Sociedad"
+   ],
+   "dessin_alt": "Templo dibujado con estrellas: cuatro columnas, cuerpo, mente, alma y sociedad, y una luz en la puerta"
+  },
+  {
+   "nom": "Aprendeblog",
+   "genre": "Conocimiento",
+   "url": "https://aprendeblog.com/",
+   "logo": "/assets/partenaires/aprendeblog-comunidad-del-conocimiento.webp",
+   "w": 600,
+   "h": 164,
+   "largeur": 220,
+   "alt": "Logotipo de Aprendeblog, la comunidad del conocimiento",
+   "h2": "Siempre queda algo por aprender",
+   "p": [
+    "Autores, conversaciones, libros, pódcast y cursos: Aprendeblog te acerca a personas e ideas que ayudan a crecer, a cualquier edad.",
+    "Su fundador cuenta cómo nació el proyecto [[en un artículo de nuestro blog|/es/blog/aprendeblog-comunidad-del-conocimiento.html]]."
+   ],
+   "bouton": "Descubrir Aprendeblog",
+   "dessin": "livre",
+   "mots": [
+    "Autores",
+    "Libros",
+    "Conversaciones",
+    "Pódcast",
+    "Cursos"
+   ],
+   "dessin_alt": "Libro abierto del que suben cinco estrellas: autores, libros, conversaciones, pódcast y cursos"
+  },
+  {
+   "nom": "Yoga dans ma ville",
+   "genre": "Yoga en Francia",
+   "url": "https://www.yogadansmaville.fr",
+   "logo": "/assets/partenaires/yoga-dans-ma-ville-annuaire-yoga.webp",
+   "w": 660,
+   "h": 80,
+   "alt": "Yoga dans ma ville, directorio gratuito de profesores de yoga en Francia",
+   "h2": "Clases de yoga por toda Francia",
+   "p": [
+    "¿Vives en Francia o vas de viaje? Este directorio gratuito presenta a los profesores de yoga, ciudad por ciudad.",
+    "Elige la tuya, mira los perfiles y escribe a quien más te guste. La web está en francés."
+   ],
+   "bouton": "Ver el directorio",
+   "dessin": "france"
+  }
+ ],
+ "suite": {
+  "h2": "Un primer paso, hoy mismo",
+  "liens": [
+   {
+    "quand": "Ahora",
+    "titre": "Inhala, exhala",
+    "texte": "Una pompa de chicle crece y se desinfla. Respira con ella un minuto.",
+    "url": "/es/herramientas/inhala-exhala.html",
+    "icone": "/assets/outils/icones/outil-femme-bulle-rose",
+    "alt": "Mujer que hace una pompa de chicle rosa"
+   },
+   {
+    "quand": "Esta semana",
+    "titre": "Programa de 7 días",
+    "texte": "Responde a doce preguntas y tendrás una meditación para cada día.",
+    "url": "/es/herramientas/programa-de-meditacion.html",
+    "icone": "/assets/outils/icones/outil-escalier-lanternes",
+    "alt": "Escalera iluminada por farolillos"
+   },
+   {
+    "quand": "Con los demás",
+    "titre": "Meditación metta",
+    "texte": "Cuatro frases para desear el bien, primero a ti y después a todos.",
+    "url": "/es/blog/meditacion-metta-bondad-amorosa.html",
+    "icone": "/assets/outils/icones/outil-lotus-rose",
+    "alt": "Flor de loto rosa"
+   }
+  ]
+ }
+}

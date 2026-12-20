@@ -899,7 +899,7 @@ fetch('https://formsubmit.co/ajax/edouard@meditadream.com',{method:'POST',header
     written += objectifs.build(sys.modules[__name__], bb, cat, P)
     import formation_pages  # formations par ville (fr), liées depuis le pied de page
     written += formation_pages.build(bb, sys.modules[__name__])
-    import partenaires   # 19-12 : page « Nos partenaires » (fr), discrète : liée seulement depuis le pied de page
+    import partenaires   # 19-12 : page « Nos partenaires », discrète : liée seulement depuis le pied de page
     written += partenaires.build(bb, sys.modules[__name__])
     import outils   # 27-11 : outils en ligne (exercice de respiration guidé, 3 langues) : _tools/outils.py + outils_<langue>.json
     written += outils.build(sys.modules[__name__], bb, P)
