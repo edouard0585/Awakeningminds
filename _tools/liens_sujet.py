@@ -38,6 +38,10 @@ def _fichier(url):
 
 def _pages():
     L, F, P = _lire('liens_sujet.json'), _lire('faq_mots.json'), _lire('liens_sujet_plus.json')   # 20-12 : « plus » = liens écrits à la main vers les pages peu reliées
+    for lang, R in _lire('liens_renfort.json').items():   # 20-12 (soir) : pages que Google a cessé de montrer, ou tout près de la première page
+        for url, x in R.items():
+            vus = {u for u, _ in P.setdefault(lang, {}).get(url, [])}
+            P[lang][url] = P[lang].get(url, []) + [y for y in x if y[0] not in vus]
     for lang in ('fr', 'en', 'es'):
         for url in sorted(set(L.get(lang, {})) | set(F.get(lang, {})) | set(P.get(lang, {}))):
             f = _fichier(url)
