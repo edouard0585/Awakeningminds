@@ -1100,6 +1100,7 @@ def build():
     import seo_medias; seo_medias.main()  # texte alternatif + titre de chaque image, sitemaps images et vidéos
     import mots_medias; mots_medias.main()  # 28-11 : mot principal de la page dans ses médias (image principale, partage, audio, sitemap images)
     import typo_fr; typo_fr.main()  # 29-11 (audit final) : apostrophe typographique ’ dans tout le texte lu des pages françaises
+    import redirections; redirections.main()  # 20-12 : renvoi des anciennes adresses d'articles (publications programmées avant le changement du 28-11)
     import mesure; mesure.main(False)  # balise Google Analytics + consentement sur toutes les pages
 
 if __name__ == '__main__':
