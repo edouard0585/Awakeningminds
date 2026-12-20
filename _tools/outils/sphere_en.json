@@ -63,7 +63,7 @@
  "sections": [
   {"id": "what-is-a-breathing-bubble", "h2": "What is a breathing bubble?", "toc": "What it is",
    "def": "A **breathing bubble** is a shape that grows and shrinks at a calm pace while you breathe along. Here it is a bubble of gum: breathe out to blow it up, breathe in to let it shrink.",
-   "p": ["It works like a breathing GIF, with more freedom. You choose the rhythm, the length and the colors.",
+   "p": ["It works as a breathing pacer: like a breathing GIF, with more freedom. You choose the rhythm, the length and the colors.",
          "Breathe in, breathe out: the gesture is so simple that we forget it. Slowing it down for a few minutes often helps the mind settle."]},
   {"id": "how-to-use", "h2": "Breathe in, breathe out: how to use the bubble", "toc": "How to use it", "howto": true,
    "steps": [["Choose a rhythm", "Soothe (4-6) is a good place to start. Custom sets each step to the second. The pace setting stretches or shortens every step."],
@@ -85,7 +85,7 @@
    "essayer": "Try the 4-7-8 evening rhythm", "essayer_v": "478"},
   {"id": "breathe-with-me", "h2": "Breathe with me: why a longer exhale feels calming", "toc": "A longer exhale",
    "p": ["Each time you breathe in, your heart speeds up a tiny bit. Each time you breathe out, it slows down. This is a natural rhythm of the body.",
-         "A longer exhale gives more time to that slowing down. That’s why so many calming breathing rhythms stretch the out-breath. Our [stress level test](/en/tools/stress-level-test.html) ends with three tips and calming sessions, if you want more than breathing.",
+         "A longer exhale gives more time to that slowing down. That’s why so many relaxing breathing rhythms stretch the out-breath. Our [stress level test](/en/tools/stress-level-test.html) ends with three tips and calming sessions, if you want more than breathing.",
          "Paced breathing also helps you notice how you feel. Thoughts often turn a little more slowly."],
    "p2": ["This bubble helps you pause. It doesn’t replace medical advice. If stress lasts or worries you, talk to a doctor."],
    "essayer": "Breathe for 3 minutes at 4-6", "essayer_v": "46"},
@@ -121,11 +121,11 @@
            "/en/tools/meditation-timer-online.html", "/en/tools/mandala-meditation.html"],
  "faq": [
   ["How do you breathe in and breathe out correctly?", "Breathe in through your nose and let your belly rise. Then breathe out slowly, without forcing. Keep your shoulders low and your jaw soft."],
-  ["How long should I breathe like this?", "Three minutes already make a real break. You can go up to 20 minutes, or choose Endless and stop whenever you like."],
+  ["How long should I breathe like this?", "Three minutes already make a real break. The breathing timer goes up to 20 minutes, or choose Endless and stop whenever you like."],
   ["I feel a little dizzy. Is that normal?", "It can happen when you breathe too hard or too fast. Go back to a normal breath and pick a gentler rhythm, like Relax. If it doesn’t pass, stop the exercise."],
   ["Do I have to hold my breath?", "No, it’s optional. The Relax, Soothe and Balance rhythms have no hold at all. With Custom, set the hold to 0 if it bothers you."],
   ["Can I use the bubble to fall asleep?", "Yes. Choose the Night colors and the Sleep rhythm, then dim your screen. You can also close your eyes and just follow the voice."],
   ["Is it better than a breathing GIF?", "A GIF loops at one fixed speed. The bubble lets you set the rhythm, the pace and the length. A calm voice can guide you with your eyes closed."],
-  ["Is the breathing bubble free?", "Yes, completely. No sign-up, no ads and nothing to install. Your settings stay in this browser."]
+  ["Is this calm breathing exercise free?", "Yes, completely. No sign-up, no ads and nothing to install. Your settings stay in this browser."]
  ]
 }

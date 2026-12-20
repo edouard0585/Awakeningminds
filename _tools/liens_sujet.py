@@ -37,11 +37,13 @@ def _fichier(url):
 
 
 def _pages():
-    L, F = _lire('liens_sujet.json'), _lire('faq_mots.json')
+    L, F, P = _lire('liens_sujet.json'), _lire('faq_mots.json'), _lire('liens_sujet_plus.json')   # 20-12 : « plus » = liens écrits à la main vers les pages peu reliées
     for lang in ('fr', 'en', 'es'):
-        for url in sorted(set(L.get(lang, {})) | set(F.get(lang, {}))):
+        for url in sorted(set(L.get(lang, {})) | set(F.get(lang, {})) | set(P.get(lang, {}))):
             f = _fichier(url)
-            if os.path.exists(f): yield lang, url, f, L.get(lang, {}).get(url, []), F.get(lang, {}).get(url, [])
+            if not os.path.exists(f): continue
+            liens = L.get(lang, {}).get(url, []); vus = {x[0] for x in liens}
+            yield lang, url, f, liens + [x for x in P.get(lang, {}).get(url, []) if x[0] not in vus], F.get(lang, {}).get(url, [])
 
 
 def _faq_ld(s, ajout, retrait=()):

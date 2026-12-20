@@ -653,7 +653,7 @@
     }
   },
   "sections": [
-    {"id": "el-test", "h2": "¿Qué tipo de meditación te conviene?", "toc": "El test",
+    {"id": "el-test", "h2": "¿Cómo saber qué tipo de meditación me conviene?", "toc": "El test",
      "def": "Este test en español revela **qué tipo de meditación te conviene** más. Te sitúa en un mapa de ocho estilos, del silencio zen al viaje interior. No es un veredicto, sino un espejo para elegir mejor.",
      "p": ["Cada pregunta describe una situación de la vida cotidiana. Elige tu reacción más natural, sin pensarlo demasiado.",
            "Las tres últimas preguntas tratan de tu tiempo, tu lugar y tu experiencia. Afinan tus consejos sin cambiar tu estilo.",
@@ -680,7 +680,7 @@
      "ul": ["**Escucha tus ganas**: una práctica que te atrae se mantiene con más facilidad.",
             "**Piensa en tu ritmo**: cinco minutos al día valen más que una sesión larga de vez en cuando.",
             "**Prueba tu segundo estilo**: suele aportar lo que le falta al primero."],
-     "p2": ["Para elegir una sesión según lo que necesitas hoy, haz también nuestro [test de meditación en 7 preguntas](/es/herramientas/test-de-meditacion.html)."]},
+     "p2": ["Para elegir una sesión según lo que necesitas hoy, haz también nuestro [test de meditación en 14 preguntas](/es/herramientas/test-de-meditacion.html)."]},
     {"id": "un-espejo", "h2": "Un test espiritual, no un veredicto", "toc": "Un espejo",
      "p": ["Este test espiritual es un espejo del momento. Tus respuestas pueden cambiar con las estaciones y con tu práctica.",
            "Nadie pertenece a un único estilo. Muchas personas combinan varias familias a lo largo de los años."]},
@@ -706,7 +706,7 @@
             "/es/qigong.html", "/es/visualizacion.html", "/es/viaje-astral.html", "/es/blog/meditacion-caminando.html"],
   "faq": [
     ["¿Este test espiritual es gratis?", "Sí. Es gratis, sin registro y sin anuncios. Las sesiones propuestas también son gratis en la app MeditaDream."],
-    ["¿Cuánto dura el test?", "Unos seis minutos. Son veintidós preguntas, y puedes volver atrás en cualquier momento."],
+    ["¿Cuánto dura este quiz espiritual?", "Unos seis minutos. Son veintidós preguntas, y puedes volver atrás en cualquier momento."],
     ["¿Es un test de personalidad de verdad?", "Es un espejo lúdico escrito por el equipo de MeditaDream. No es una herramienta científica ni un consejo médico."],
     ["¿Puede cambiar mi resultado?", "Sí. Tu estilo evoluciona con tu práctica y con tu vida. Repite el test dentro de unos meses y verás moverse tu constelación."],
     ["¿Qué diferencia hay con el test de meditación?", "El test de meditación parte de lo que necesitas ahora. Este describe tu estilo profundo, a partir de situaciones concretas."],

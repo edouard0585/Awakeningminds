@@ -399,7 +399,7 @@ def render_article(bb, a0, arts, lang='fr'):
             pass
     if a.get('faq'):
         qa = ''.join(f'<details><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in a['faq'])
-        h += f'<section class="afaq"><h2>{E(bb.FAQ_LABEL[lang])}</h2>{qa}</section>'
+        h += f'<section class="afaq"><h2>{E(a.get("faq_titre") or bb.FAQ_LABEL[lang])}</h2>{qa}</section>'   # 20-12 : faq_titre = intertitre propre à l'article (mot principal)
     if inv:
         pr = inv.get('profil')
         av = (f'<span class="inv-av ph"><img src="../../assets/blog/{pr["src"]}" alt="{E(ui.get("profil_alt") or "")}" width="{pr["w"]}" height="{pr["h"]}" '

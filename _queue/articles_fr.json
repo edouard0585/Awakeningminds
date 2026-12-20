@@ -40,6 +40,18 @@
    [
     "Que faire si l’on saute une phase ?",
     "Rien de particulier. Le cycle suivant revient toujours : il suffit de reprendre à la phase en cours, sans culpabiliser."
+   ],
+   [
+    "Pleine lune : signification et méditation, que retenir ?",
+    "La pleine lune évoque ce qui arrive à maturité. Pour une méditation de pleine lune, s’asseoir cinq à dix minutes près d’une fenêtre, nommer ce qui a grandi depuis deux semaines, puis terminer par un merci simple."
+   ],
+   [
+    "Nouvelle lune : signification et rituel, que retenir ?",
+    "La nouvelle lune évoque le commencement. Le rituel de nouvelle lune le plus simple : écrire une seule intention sur une feuille, la lire à voix haute, puis la garder jusqu’à la pleine lune."
+   ],
+   [
+    "Quelle est la phase lunaire aujourd’hui ?",
+    "Le calendrier lunaire 2027 de cette page donne toutes les dates. Sans calendrier, il suffit de lever les yeux : dans l’hémisphère nord, la lune grandit quand sa partie éclairée est à droite, et décroît quand elle est à gauche."
    ]
   ],
   "sources": [],
@@ -129,10 +141,15 @@
     [
      "Do I need a tarot deck?",
      "No. One picture of each card is enough, printed or on a screen. You only need four cards: the High Priestess, the Chariot, the Moon and the Star."
+    ],
+    [
+     "How do I find the moon phase today and its meaning?",
+     "Use the 2027 calendar on this page, or look up. In the northern hemisphere, the moon is growing when its right side is lit and fading when its left side is lit. Growing suits beginnings, fading suits letting go."
     ]
    ],
    "sources": [],
-   "modified": "2026-12-19"
+   "modified": "2026-12-19",
+   "faq_titre": "Moon phases meaning: frequently asked questions"
   },
   "es": {
    "slug": "fases-de-la-luna-significado-tarot",
@@ -175,11 +192,16 @@
     [
      "¿Necesito una baraja de tarot?",
      "No. Te sirve una imagen de cada carta, impresa o en la pantalla. Solo hacen falta cuatro: la Sacerdotisa, el Carro, la Luna y la Estrella."
+    ],
+    [
+     "Luna llena: ¿qué significado tiene?",
+     "Es el punto más luminoso del ciclo. Suele leerse como un momento de plenitud: lo que empezó con la luna nueva se ve con claridad y se agradece."
     ]
    ],
    "sources": [],
    "modified": "2026-12-19"
-  }
+  },
+  "faq_titre": "Phases de la lune : questions fréquentes"
  },
  {
   "slug": "mediter-avec-le-tarot",
@@ -211,6 +233,10 @@
    [
     "Combien de temps doit durer une méditation avec une carte ?",
     "Dix minutes suffisent largement pour commencer. Si vous manquez de temps, gardez seulement l’étape d’observation : trois minutes face à la carte, c’est déjà une vraie pause."
+   ],
+   [
+    "Qu’est-ce que le tarot sans prédiction ?",
+    "Une façon de regarder les cartes sans chercher l’avenir. L’image sert de miroir : on note ce qu’elle évoque, puis on referme le jeu."
    ]
   ],
   "sources": [],
@@ -286,6 +312,14 @@
     [
      "How long should a meditation with one card last?",
      "Ten minutes are more than enough to begin. If you are short on time, keep only the observation step: three minutes in front of the card is already a real break."
+    ],
+    [
+     "How can a daily tarot card support meditation?",
+     "Draw one card in the morning and look at it for a minute without naming it. Notice one detail, close your eyes and let it stay for a few breaths. In the evening, write one line about it."
+    ],
+    [
+     "What is tarot without predictions?",
+     "A way to look at the cards without asking about the future. The image works as a mirror: you notice what it stirs in you, then you put the deck away."
     ]
    ],
    "sources": [],
@@ -321,6 +355,10 @@
     [
      "¿Cuánto debe durar una meditación con una carta?",
      "Diez minutos bastan de sobra para empezar. Si te falta tiempo, quédate solo con el paso de observación: tres minutos frente a la carta ya son una verdadera pausa."
+    ],
+    [
+     "¿Qué es el tarot sin predicciones?",
+     "Una forma de mirar las cartas sin preguntar por el futuro. La imagen funciona como un espejo: anotas lo que te despierta y luego guardas la baraja."
     ]
    ],
    "sources": [],
@@ -686,7 +724,8 @@
     "Dutta A. et al. — <em>Efficacy of Yoga Nidra in Managing Sleep Disorders: A Systematic Review of Randomized Controlled Trials</em>, 2026.",
     "Singh S. et al. — <em>Effect of yoga Nidra (yogic sleep) in sleep disturbances and insomnia: systematic review and metanalysis</em>, <em>Sleep and Breathing</em>, 2026."
    ],
-   "modified": "2026-11-29"
+   "modified": "2026-11-29",
+   "faq_titre": "Yoga nidra para dormir: preguntas frecuentes"
   },
   "modified": "2026-11-29"
  },
@@ -1259,7 +1298,8 @@
    ],
    "modified": "2026-12-02"
   },
-  "modified": "2026-11-29"
+  "modified": "2026-11-29",
+  "faq_titre": "La transe, définition et questions fréquentes"
  },
  {
   "num": 98,
@@ -1400,7 +1440,7 @@
    "slug": "peregrinacion-sin-religion-camino-santiago-shikoku",
    "title": "El Camino de Santiago como experiencia espiritual sin religión: caminar para transformarte, también en Shikoku",
    "seo_title": "Camino de Santiago como experiencia espiritual sin religión",
-   "desc": "El Camino de Santiago como experiencia espiritual, sin ser creyente. Del Camino a los 88 templos de Shikoku: la peregrinación como búsqueda personal.",
+   "desc": "Camino de Santiago: experiencia espiritual, aun sin ser creyente. Del Camino a los 88 templos de Shikoku, la peregrinación como búsqueda personal.",
    "kw": "camino de santiago experiencia espiritual, camino de santiago significado espiritual, camino de santiago sin ser creyente, peregrinación sin religión, peregrinación camino de santiago, camino de santiago qué es, por qué hacer el camino de santiago, camino de santiago solo, camino de santiago japonés, 88 templos de shikoku, camino de shikoku",
    "photo": {
     "src": "es/peregrinacion-sin-religion-camino-santiago-shikoku.webp",
@@ -1455,6 +1495,10 @@
     [
      "¿Qué es la Variante Espiritual del Camino de Santiago?",
      "Es un tramo alternativo del Camino Portugués, en Galicia. Sale de Pontevedra, pasa por el monasterio de Armenteira y llega a Vilanova de Arousa; desde allí se puede remontar la ría de Arousa en barco hasta Pontecesures, junto a Padrón, siguiendo el recorrido que la tradición atribuye al traslado de los restos del apóstol. «Espiritual» es aquí el nombre de una ruta: el Camino de Santiago como experiencia espiritual, la de este artículo, puede vivirse en cualquier itinerario."
+    ],
+    [
+     "¿Por qué el Camino de Santiago es una experiencia espiritual?",
+     "Porque andar durante días deja sitio al silencio, a las preguntas y a los encuentros. Cada etapa tiene un gesto sencillo: salir, avanzar, llegar. No hace falta ser creyente para sentirlo."
     ]
    ],
    "sources": [
@@ -1462,7 +1506,8 @@
     "Tourism Shikoku — documentación oficial del Shikoku Henro, su historia, sus 88 templos y las motivaciones actuales de los peregrinos. (<a href=\"https://shikoku-tourism.com/en/shikoku-henro/shikoku-henro\" target=\"_blank\" rel=\"noopener nofollow\">ツーリズム四国</a>)",
     "Reader I. — <em>Making Pilgrimages: Meaning and Practice in Shikoku</em>, estudio de referencia dedicado a la historia y las prácticas actuales de la peregrinación de Shikoku."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-28",
+   "faq_titre": "El Camino de Santiago, experiencia espiritual: preguntas frecuentes"
   },
   "modified": "2026-11-28"
  },
@@ -3390,7 +3435,8 @@
    ],
    "modified": "2026-11-29"
   },
-  "modified": "2026-11-29"
+  "modified": "2026-11-29",
+  "faq_titre": "S’endormir pendant la méditation : questions fréquentes"
  },
  {
   "num": 82,
@@ -3510,7 +3556,7 @@
    "slug": "suenos-lucidos-tecnicas-para-principiantes",
    "title": "Cómo tener sueños lúcidos: las 4 técnicas de inducción que de verdad se han estudiado",
    "seo_title": "Cómo tener sueños lúcidos: 4 técnicas que se han estudiado",
-   "desc": "Cómo tener sueños lúcidos con las 4 técnicas estudiadas: pruebas de realidad, MILD, WBTB y WILD, y un plan realista que no sacrifica tu descanso.",
+   "desc": "Técnicas para tener sueños lúcidos, las 4 que se han estudiado: pruebas de realidad, MILD, WBTB y WILD, y un plan realista que no sacrifica tu descanso.",
    "kw": "técnicas para tener sueños lúcidos, cómo tener sueños lúcidos, pruebas de realidad, qué es un sueño lúcido, cómo tener un sueño lúcido esta misma noche, sueños lúcidos para principiantes, técnica MILD, técnica WBTB, técnica WILD, estado hipnagógico",
    "photo": {
     "src": "es/suenos-lucidos-tecnicas-para-principiantes.webp",
@@ -3549,6 +3595,10 @@
     [
      "¿Cómo tener un sueño lúcido esta misma noche?",
      "Nadie puede garantizarlo, pero puedes empezar hoy. Deja una libreta junto a la cama y apunta lo que recuerdes al despertar. Si te despiertas después de un sueño, practica MILD antes de volver a dormirte."
+    ],
+    [
+     "¿Qué técnica conviene para empezar con los sueños lúcidos?",
+     "Las pruebas de realidad y un diario de sueños, porque no interrumpen tu descanso. Cuando recuerdes tus sueños casi cada mañana, añade MILD. Entre las técnicas de sueños lúcidos para principiantes, WBTB y WILD vienen después."
     ]
    ],
    "sources": [
@@ -3556,7 +3606,8 @@
     "Aspy D.J. et al. — <em>Reality testing and the mnemonic induction of lucid dreams: Findings from the national Australian lucid dream induction study</em>, importante estudio comparativo sobre las técnicas de inducción.",
     "Konkoly K.R. et al. (2021) — <em>Real-time dialogue between experimenters and dreamers during REM sleep</em>, <em>Current Biology</em>, demostración experimental de comunicación bidireccional con algunos soñadores durante el sueño REM."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-28",
+   "faq_titre": "Técnicas para tener sueños lúcidos: preguntas frecuentes"
   },
   "modified": "2026-11-28"
  },
@@ -3740,6 +3791,10 @@
     [
      "¿Qué significa ver colores al meditar?",
      "Casi siempre, que tu sistema visual sigue activo con los ojos cerrados. Es frecuente ver luces al meditar, o manchas y colores: pueden ser fosfenos o imágenes que surgen cuando te acercas al sueño. Por sí solos no indican que el tercer ojo se abra ni que ocurra nada extraordinario. Anota lo que ves, por ejemplo «luz azul», y vuelve con calma a tu punto de atención."
+    ],
+    [
+     "¿Para qué sirve el tercer ojo y dónde se encuentra?",
+     "La tradición del yoga lo sitúa entre las cejas, un poco por encima. Es el chakra Ajna, ligado a la intuición y a la claridad. La glándula pineal, en cambio, es un órgano real, en el centro del cerebro."
     ]
    ],
    "sources": [
@@ -3747,7 +3802,8 @@
     "Arendt J. — trabajos de referencia sobre la melatonina, la glándula pineal y los ritmos circadianos; véase en particular <em>Melatonin and the Mammalian Pineal Gland</em>.",
     "Kahneman D. — <em>Thinking, Fast and Slow</em>, para la distinción entre el procesamiento intuitivo rápido, el juicio y los sesgos cognitivos."
    ],
-   "modified": "2026-12-19"
+   "modified": "2026-12-19",
+   "faq_titre": "Glándula pineal y tercer ojo: preguntas frecuentes"
   },
   "modified": "2026-12-19"
  },
@@ -4182,6 +4238,10 @@
     [
      "Is Past Life Regression Safe?",
      "The main risks concern memory and emotion rather than the body: false memories, strong feelings that are hard to put down, and big decisions built on a single scene. Choose a practitioner who asks open questions, never tells you what you “saw,” and lets you stop at any time. If a painful memory comes up, slow down rather than dig deeper."
+    ],
+    [
+     "Who is Brian Weiss in past life regression?",
+     "An American psychiatrist and the author of Many Lives, Many Masters, published in 1988. The book made past life regression widely known. It tells the story of one patient: a moving account, not a scientific proof of reincarnation."
     ]
    ],
    "sources": [
@@ -4189,7 +4249,8 @@
     "Ian Stevenson — <em>Twenty Cases Suggestive of Reincarnation</em>, a classic and controversial work examining spontaneous memories reported by children.",
     "2026 critical review of hypnotic age regression, highlighting issues surrounding memory accuracy and the insufficient evidence available for past-life regression."
    ],
-   "modified": "2026-11-28"
+   "modified": "2026-11-28",
+   "faq_titre": "What is past life regression? Frequently asked questions"
   },
   "photos": [
    "p33",
@@ -4419,6 +4480,10 @@
     [
      "¿Qué significa la palabra chamán?",
      "Designa al especialista ritual que media entre los humanos y los espíritus: dirige ceremonias, practica la adivinación y acompaña a su comunidad en los momentos difíciles. La traducción popular «el que sabe» se repite a menudo, pero los lingüistas la discuten. Fuera de Siberia, la palabra se aplica hoy a figuras muy distintas."
+    ],
+    [
+     "¿Qué hace un chamán evenki?",
+     "Entre los evenki, un pueblo de Siberia, hace de puente entre la comunidad y los espíritus. Canta, toca el tambor y acompaña los momentos difíciles."
     ]
    ],
    "sources": [
@@ -4428,7 +4493,8 @@
    ],
    "modified": "2026-11-28"
   },
-  "modified": "2026-11-28"
+  "modified": "2026-11-28",
+  "faq_titre": "Origine du chamanisme : questions fréquentes"
  },
  {
   "num": 10,
@@ -10526,6 +10592,14 @@
     [
      "How can you know for sure that you left your body?",
      "There is currently no subjective criterion that can prove it. Objective proof would require a verifiable perception of information out of reach of the ordinary senses."
+    ],
+    [
+     "What is the difference between lucid dreaming and astral projection?",
+     "In a lucid dream, you know you are dreaming and the scene can change with you. In astral projection, people describe leaving the body and seeing the room from outside. The first has been observed in the lab; the second remains a personal experience."
+    ],
+    [
+     "What is astral dreaming?",
+     "It is not a scientific term. People use it for a dream lived as a trip out of the body: floating, seeing the bedroom from above or traveling far away."
     ]
    ],
    "sources": [
@@ -10533,7 +10607,8 @@
     "Aspy, “Findings From the International Lucid Dream Induction Study,” Frontiers in Psychology, 2020.",
     "“Out-of-body experiences in relation to lucid dreaming and sleep paralysis: A theoretical review and conceptual model,” 2024."
    ],
-   "modified": "2026-11-27"
+   "modified": "2026-11-27",
+   "faq_titre": "Astral dreaming: frequently asked questions"
   },
   "es": {
    "slug": "viaje-astral-o-sueno-lucido",
@@ -10566,6 +10641,10 @@
     [
      "¿Cómo saber con certeza que he salido de mi cuerpo?",
      "Hoy no existe ningún criterio subjetivo que permita demostrarlo. Una prueba objetiva exigiría percibir, de forma verificable, información inaccesible para los sentidos corrientes."
+    ],
+    [
+     "¿Cuál es la diferencia entre sueño lúcido y viaje astral?",
+     "En un sueño lúcido sabes que estás soñando y la escena puede cambiar contigo. En un viaje astral, la persona siente que sale del cuerpo y ve su habitación desde fuera. El primero se ha observado en laboratorio; el segundo sigue siendo una vivencia personal."
     ]
    ],
    "sources": [
@@ -10573,7 +10652,8 @@
     "Aspy, «Findings From the International Lucid Dream Induction Study», Frontiers in Psychology, 2020.",
     "«Out-of-body experiences in relation to lucid dreaming and sleep paralysis: A theoretical review and conceptual model», 2024."
    ],
-   "modified": "2026-11-27"
+   "modified": "2026-11-27",
+   "faq_titre": "¿Viaje astral o sueño lúcido? Preguntas frecuentes"
   },
   "modified": "2026-11-28"
  },
@@ -14113,14 +14193,28 @@
    },
    "schemas": [],
    "insert": null,
-   "faq": [],
-   "sources": []
+   "faq": [
+    [
+     "Why do I wake up at 4am every night?",
+     "Sleep is lighter in the second half of the night, so small things surface more easily: a noise, a vivid dream, a warm room or a busy mind. Irregular hours and late coffee play a part too."
+    ],
+    [
+     "How to go back to sleep after waking up at night?",
+     "Keep the lights low and leave the clock alone. Feel one point where the bed holds you, listen to one sound, then come back to that point. Resting this way counts, even if sleep takes its time."
+    ],
+    [
+     "Is waking up too early the same as early morning awakening?",
+     "It is the same idea: the night ends before the alarm and sleep does not return. Once in a while, it is ordinary. If it happens most mornings and leaves you exhausted, talk to a doctor or a sleep specialist."
+    ]
+   ],
+   "sources": [],
+   "faq_titre": "Waking up at 3am or 4am: frequently asked questions"
   },
   "es": {
    "slug": "despertarse-a-las-3-de-la-manana",
    "title": "¿Despierto a las 4:47? Una meditación tumbado para cuando te despiertas demasiado pronto",
    "seo_title": "Despertarse a las 3 de la mañana: qué hacer sin levantarte",
-   "desc": "¿Te despiertas a las 3 de la mañana y no puedes volver a dormir? Una meditación en la cama, en tres pasos sencillos, para descansar sin luchar con el sueño.",
+   "desc": "Despertarse a las 3 de la mañana y no poder volver a dormir: una meditación en la cama, en tres pasos sencillos, para descansar sin luchar con el sueño.",
    "kw": "despertarse a las 3 de la mañana, despertar precoz, despertares nocturnos, por qué me despierto a las 3 de la mañana, me despierto a las 3 de la mañana, me despierto a las 4 de la mañana, insomnio de madrugada, me despierto y no puedo volver a dormir, cómo volver a dormir",
    "photo": {
     "src": "es/despertarse-a-las-3-de-la-manana.webp",
@@ -14132,8 +14226,26 @@
    },
    "schemas": [],
    "insert": null,
-   "faq": [],
-   "sources": []
+   "faq": [
+    [
+     "¿Por qué me despierto a las 3 de la mañana?",
+     "En la segunda mitad de la noche el sueño es más ligero. Un ruido, el calor, un sueño intenso o una preocupación bastan para despertarte. Si pasa de vez en cuando, es normal."
+    ],
+    [
+     "Me despierto y no puedo volver a dormir: ¿qué hago?",
+     "Olvida el reloj y el móvil. Siente un punto donde te sostiene la cama, escucha un sonido y vuelve a ese punto. Descansar así ya cuenta, aunque el sueño tarde."
+    ],
+    [
+     "¿Cómo volver a dormir si me despierto a las 4 de la mañana?",
+     "Alarga la exhalación: inhala en cuatro tiempos y exhala en seis, unas cuantas veces. Si falta menos de una hora para la alarma, levantarte con calma puede sentarte mejor."
+    ],
+    [
+     "¿Qué diferencia hay entre despertares nocturnos y despertar precoz?",
+     "Los despertares nocturnos son breves y casi siempre se olvidan. El despertar precoz termina la noche antes de tiempo y el sueño no vuelve. Si este insomnio de madrugada se repite y te agota, habla con un médico."
+    ]
+   ],
+   "sources": [],
+   "faq_titre": "Despertarse a las 3 de la mañana: preguntas frecuentes"
   }
  },
  {
@@ -14525,7 +14637,7 @@
   "slug": "aum-signification-mantra-om",
   "title": "Pourquoi chanter Om ? Ce qu’une seule syllabe fait à une pièce, à ton souffle et à ton esprit vagabond",
   "seo_title": "Aum : signification du mantra Om et pourquoi le chanter",
-  "desc": "Aum, ou Om : une signification sacrée dans un temple, une cloche d’ouverture au yoga. Ce que ce mantra fait à ton attention, et une pratique de cinq minutes.",
+  "desc": "Aum, signification et pratique : une syllabe sacrée au temple, une cloche d’ouverture au yoga. Ce que ce mantra fait à ton attention, en cinq minutes.",
   "kw": "aum signification, symbole om, om signification, mantra om, om yoga, méditation om, chanter om, que veut dire om",
   "photo": {
    "src": "fr/aum-signification-mantra-om.webp",
@@ -14537,7 +14649,24 @@
   },
   "schemas": [],
   "insert": null,
-  "faq": [],
+  "faq": [
+   [
+    "Que veut dire Om, ou Aum ?",
+    "C’est la même syllabe sacrée, écrite de deux façons. La Mandukya Upanishad relie ses trois sons, A, U et M, à la veille, au rêve et au sommeil profond. Le silence qui suit évoque la conscience pure."
+   ],
+   [
+    "À quoi ressemble le symbole Om ?",
+    "Trois courbes, un croissant et un point. On lit souvent dans les courbes la veille, le rêve et le sommeil profond, et dans le point ce qui les dépasse."
+   ],
+   [
+    "Pourquoi chante-t-on Om au yoga ?",
+    "Pour marquer le début ou la fin du cours. Un seul son partagé rassemble le groupe et aide chacun à laisser sa journée derrière lui."
+   ],
+   [
+    "Comment faire une méditation avec le Om ?",
+    "Assieds-toi, prends une respiration ordinaire et laisse le son durer le temps d’une expiration. Répète-le 5 à 9 fois, puis reste en silence une minute ou deux."
+   ]
+  ],
   "sources": [],
   "group": "energie",
   "cat": "worldMeditations",
@@ -14564,8 +14693,26 @@
    },
    "schemas": [],
    "insert": null,
-   "faq": [],
-   "sources": []
+   "faq": [
+    [
+     "What does Om mean?",
+     "Om, also written Aum, is a sacred syllable in Hinduism, chanted by Buddhists and Jains too. The Mandukya Upanishad links its sounds A, U and M to waking, dreaming and deep sleep. The silence after them points to pure awareness."
+    ],
+    [
+     "Is Om a mantra?",
+     "Yes, one of the shortest. It is chanted on its own, or it opens a longer mantra such as Om mani padme hum."
+    ],
+    [
+     "What does the Om symbol look like?",
+     "Three curves, a crescent and a dot. The curves are often read as waking, dreaming and deep sleep, and the dot as what lies beyond them."
+    ],
+    [
+     "How long should Om chanting last?",
+     "Five to nine rounds are plenty to begin with. Let each one last as long as a relaxed out-breath, then sit in silence for a minute or two."
+    ]
+   ],
+   "sources": [],
+   "faq_titre": "Om meaning: frequently asked questions"
   },
   "es": {
    "slug": "mantra-om-por-que-se-canta",
@@ -14583,9 +14730,28 @@
    },
    "schemas": [],
    "insert": null,
-   "faq": [],
-   "sources": []
-  }
+   "faq": [
+    [
+     "¿Qué significa om?",
+     "También se escribe aum. La Mandukya Upanishad relaciona sus tres sonidos con la vigilia, el soñar y el sueño profundo, y el silencio que sigue con la conciencia pura."
+    ],
+    [
+     "¿Para qué sirve el mantra om?",
+     "Da a la atención un sonido que seguir y marca el comienzo de una práctica. En el hinduismo, el budismo y el jainismo tiene además un sentido sagrado."
+    ],
+    [
+     "¿Por qué se canta om en yoga?",
+     "Para abrir o cerrar la clase. Un único sonido compartido reúne al grupo y ayuda a dejar atrás el día."
+    ],
+    [
+     "¿Cómo usar el om en meditación?",
+     "Siéntate, toma aire con normalidad y deja que el sonido dure lo que dura una exhalación. Repítelo de 5 a 9 veces y quédate en silencio uno o dos minutos."
+    ]
+   ],
+   "sources": [],
+   "faq_titre": "Mantra om: preguntas frecuentes"
+  },
+  "faq_titre": "Aum, signification et symbole : questions fréquentes"
  },
  {
   "num": 2132,
@@ -17655,7 +17821,7 @@
   "num": 2049,
   "slug": "se-rendormir-et-reprendre-son-reve",
   "title": "Peut-on retourner dans un rêve après s’être réveillé ? Comment reprendre là où il s’est arrêté",
-  "seo_title": "Se rendormir et reprendre son rêve : la technique",
+  "seo_title": "Se rendormir et reprendre son rêve : la technique pas à pas",
   "desc": "Le réveil a coupé ton rêve ? Pour te rendormir et y retourner, ne bouge pas, choisis un seul détail, laisse le sommeil faire. Ou termine-le toi-même, éveillé.",
   "kw": "se rendormir, comment continuer un rêve, rêve interrompu, retourner dans un rêve, reprendre un rêve, refaire le même rêve, continuer un rêve, refaire un rêve, comment refaire le même rêve",
   "photo": {
@@ -22123,7 +22289,7 @@
   "num": 2128,
   "slug": "symbole-de-la-porte-en-meditation",
   "title": "La porte qui revient sans cesse : que faire d’une porte récurrente en méditation",
-  "seo_title": "Symbole de la porte : que faire si elle revient ?",
+  "seo_title": "Symbole de la porte : que faire si elle revient toujours ?",
   "desc": "Le symbole de la porte dépend d’abord de toi. Une porte revient dans tes méditations ? Décris-la, choisis la distance et fais-en une question utile.",
   "kw": "symbole porte, symbolique de la porte, porte symbole, porte signification spirituelle, rêver d’une porte fermée, rêver d’une porte, rêver d’une porte ouverte, images pendant la méditation, que signifie rêver d’une porte",
   "photo": {
@@ -22742,7 +22908,16 @@
   },
   "schemas": [],
   "insert": null,
-  "faq": [],
+  "faq": [
+   [
+    "Comment se détendre le soir en dix minutes ?",
+    "Pose d’abord ton sac et ton téléphone, puis assieds-toi. Imagine le passage du sable chaud à l’ombre, dépose ce que tu portes et écoute l’eau. Les soirs difficiles, trois minutes suffisent."
+   ],
+   [
+    "Peut-on enregistrer ce script de relaxation ?",
+    "Oui. Lis-le lentement, avec une pause après chaque étape, et garde l’enregistrement pour te relaxer les soirs de fatigue. Si tu préfères une voix toute prête, l’app propose le monde « L’Oasis du Désert »."
+   ]
+  ],
   "sources": [],
   "group": "lieux",
   "cat": "visualisation",
@@ -22752,7 +22927,8 @@
    "p08"
   ],
   "publish_at": "2026-12-19T00:05",
-  "published": "2026-12-19"
+  "published": "2026-12-19",
+  "faq_titre": "Relaxation guidée du soir : questions fréquentes"
  },
  {
   "num": 2146,

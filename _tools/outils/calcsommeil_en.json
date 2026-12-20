@@ -100,7 +100,7 @@
     {"id": "sleep-cycles", "h2": "Sleep cycles in a nutshell", "toc": "Sleep cycles",
      "def": "A **sleep cycle** is a sequence of stages that repeats several times a night. It lasts about 90 minutes on average. A night usually holds four to six cycles.",
      "p": ["Each cycle moves from light sleep to deep sleep, then to REM sleep, when the most vivid dreams happen. Deep sleep dominates early in the night. REM sleep grows longer toward morning."]},
-    {"id": "how-to-use", "h2": "How to use this bedtime calculator", "toc": "How to use it", "howto": true,
+    {"id": "how-to-use", "h2": "How to use this sleep calculator", "toc": "How to use it", "howto": true,
      "steps": [["Pick your starting point", "Your wake-up time, or the time you plan to go to bed."],
                ["Set the time", "Use the arrows, your keyboard or drag the digits up and down."],
                ["Adjust the settings", "Your age and the time you need to fall asleep, 15 minutes on average."],
@@ -143,6 +143,7 @@
             "/en/sessions/deep-sleep-meditation.html", "/en/blog/best-time-to-meditate-morning-or-evening.html", "/en/sleep-sounds.html"],
   "faq": [
     ["How long is a sleep cycle?", "About 90 minutes on average. Depending on the person and the night, it ranges from roughly 70 to 120 minutes."],
+    ["When should I go to bed to wake up at 6 a.m.?", "Around 10:15 p.m. for five full cycles, or 8:45 p.m. for six. Both times include 15 minutes to fall asleep. For any other hour, the calculator does the math for you."],
     ["How much sleep do I need?", "Most adults need 7 to 9 hours. Between 14 and 17, the need is often 8 to 10 hours."],
     ["Why add 15 minutes?", "It is the average time it takes to fall asleep. If you drift off faster or slower, change this setting in the tool."],
     ["Is it bad to wake up in the middle of a cycle?", "No. Waking up may feel heavier, but the feeling passes quickly. A little light and movement help."],

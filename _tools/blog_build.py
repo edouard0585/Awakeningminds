@@ -87,7 +87,7 @@ T = {
    cta_b="Découvrir l'application gratuite", other="À lire ensuite"),
  'en': dict(blog='The blog', back='← MeditaDream', idx_title="Learn how to meditate: the MeditaDream meditation blog",
    idx_seo="Meditation Blog: How to Meditate, Free Guides · MeditaDream",
-   idx_desc="A meditation and mindfulness blog for beginners, to learn how to meditate for free: guides, meditation tips and articles with diagrams, from MeditaDream.",
+   idx_desc="A free meditation blog for beginners: learn how to meditate with step-by-step guides, meditation tips, mindfulness and articles with diagrams.",
    read='min read', published_on='Published', soon="More articles are coming — one every week. Want to start practicing now? A [free meditation program](/en/tools/meditation-program.html) matches each guided session to your intention and your time. To make it stick, an online [habit tracker](/en/tools/21-day-challenge.html) walks you through three weeks, one small step at a time.",
    cta_t="Rather practice than read?",
    cta_p="Everything in this article can be practiced in MeditaDream, a free meditation app: {meds} guided meditations and {worlds} immersive worlds, with no subscription, no ads, no account, and offline once downloaded.",
@@ -751,7 +751,7 @@ def render_article(a, lang, arts):
     if not ext_haut: h += ext_html
     if (a.get('faq') or {}).get(lang):
         qa = ''.join(f'<details><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in a['faq'][lang])
-        h += f'<section class="afaq"><h2>{E(FAQ_LABEL[lang])}</h2>{qa}</section>'
+        h += f'<section class="afaq"><h2>{E((a.get("faq_titre") or {}).get(lang) or FAQ_LABEL[lang])}</h2>{qa}</section>'   # 20-12 : faq_titre = intertitre propre à l'article (mot principal)
     # 15-10 : chaque article renvoie vers les catégories de séances de son thème (maillage blog → pages de l'app)
     try:
         h += app_pages.practice_links(lang, blog_hubs.SERIES_GROUP.get(a['id'], 'bases'))
@@ -782,11 +782,11 @@ DERNIERS = {'fr': 'Derniers articles pour apprendre à méditer seul', 'en': 'La
 # 11-12 : page d'accueil du blog (grille de 4 aperçus par ligne + colonne des catégories)
 BX_N = 24   # aperçus visibles d'emblée (6 rangées) ; « Voir plus » en montre 24 de plus
 BX_T = {
-    'fr': {'eye': 'Le blog MeditaDream', 'tous': 'Tous', 'tous_t': 'Tous les articles', 'ordre': 'Du plus récent au plus ancien',
+    'fr': {'eye': 'Le blog MeditaDream', 'tous': 'Tous', 'tous_t': 'Blog de méditation : tous les articles', 'ordre': 'Du plus récent au plus ancien',
            'plus': 'Voir plus d’articles', 'cats': 'Les catégories', 'autres': 'Voir les {n} autres', 'autre1': 'Voir l’autre article'},
-    'en': {'eye': 'The MeditaDream blog', 'tous': 'All', 'tous_t': 'All articles', 'ordre': 'Newest first',
+    'en': {'eye': 'The MeditaDream blog', 'tous': 'All', 'tous_t': 'Meditation blog: all articles', 'ordre': 'Newest first',
            'plus': 'Show more articles', 'cats': 'Categories', 'autres': 'See {n} more', 'autre1': 'See one more'},
-    'es': {'eye': 'El blog de MeditaDream', 'tous': 'Todos', 'tous_t': 'Todos los artículos', 'ordre': 'Del más reciente al más antiguo',
+    'es': {'eye': 'El blog de MeditaDream', 'tous': 'Todos', 'tous_t': 'Blog de meditación: todos los artículos', 'ordre': 'Del más reciente al más antiguo',
            'plus': 'Ver más artículos', 'cats': 'Las categorías', 'autres': 'Ver {n} más', 'autre1': 'Ver el otro artículo'},
 }
 BX_K = {'bases': '212,175,106', 'sommeil': '142,167,255', 'energie': '178,128,236', 'psy': '240,146,160', 'transe': '200,150,255',
@@ -1100,6 +1100,7 @@ def build():
     import seo_medias; seo_medias.main()  # texte alternatif + titre de chaque image, sitemaps images et vidéos
     import mots_medias; mots_medias.main()  # 28-11 : mot principal de la page dans ses médias (image principale, partage, audio, sitemap images)
     import typo_fr; typo_fr.main()  # 29-11 (audit final) : apostrophe typographique ’ dans tout le texte lu des pages françaises
+    import llms_plus; llms_plus.main(sys.modules[__name__])   # 20-12 : outils, articles, villes et page entreprises dans llms.txt
     import redirections; redirections.main()  # 20-12 : renvoi des anciennes adresses d'articles (publications programmées avant le changement du 28-11)
     import mesure; mesure.main(False)  # balise Google Analytics + consentement sur toutes les pages
 

@@ -549,7 +549,7 @@
       "h2": "What does this sleep quiz look at?",
       "toc": "Definition",
       "def": "This **sleep quiz** is a short set of questions about your habits around the night. It shows what helps your sleep and what holds it back. It is not a medical test.",
-      "p": ["It was written by the MeditaDream team in everyday words. It is free, with no sign-up and no ads."]
+      "p": ["This sleep hygiene quiz was written by the MeditaDream team in everyday words. It is free, with no sign-up and no ads."]
     },
     {
       "id": "how-it-works",
@@ -640,7 +640,7 @@
   ],
   "faq": [
     [
-      "Is this sleep quiz medical?",
+      "Is this a medical sleep assessment?",
       "No. It looks at your habits and gives you simple ideas. If you have been sleeping badly for a long time, talk to a doctor."
     ],
     [
@@ -653,7 +653,7 @@
       "Most adults need seven to nine hours. Needs vary from one person to another. Our sleep calculator helps you choose your bedtime."
     ],
     ["Are my answers saved?", "No. Nothing is sent anywhere. Only your last attempt stays in this browser, to remind you next time."],
-    ["How often should I retake it?", "Every two weeks, for example. You will see your moons fill up as your habits change."],
+    ["How often should I retake this sleep quality test?", "Every two weeks, for example. You will see your moons fill up as your habits change."],
     ["How long does the quiz take?", "About four minutes. Twenty questions, one answer each."]
   ]
 }

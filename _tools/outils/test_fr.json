@@ -452,7 +452,7 @@
   "sections": [
     {"id": "definition", "h2": "Un test méditation, à quoi ça sert ?", "toc": "Définition",
      "def": "Un **test méditation** est une courte série de questions sur tes envies et ton quotidien. Il t’oriente vers une famille de séances qui te ressemble. Ce n’est pas un avis médical, juste une boussole pour bien commencer.",
-     "p": ["Il existe beaucoup de façons de méditer. Ce test t’évite de chercher au hasard. Il est gratuit, sans inscription et en français.",
+     "p": ["Il existe beaucoup de façons de méditer, et trouver sa méditation peut prendre du temps. Ce test t’évite de chercher au hasard. Il est gratuit, sans inscription et en français.",
            "Tes réponses restent dans ton navigateur. On n’y garde que ton dernier résultat, pour te le rappeler à ta prochaine visite."]},
     {"id": "mode-d-emploi", "h2": "Comment se passe ce quiz méditation ?", "toc": "Mode d’emploi", "howto": true,
      "steps": [["Réponds aux quatorze questions", "Une réponse par question. Après chacune, une courte découverte t’attend."],
@@ -476,7 +476,7 @@
             "**Si l’esprit s’égare**, reviens doucement au souffle. C’est normal, et c’est la pratique."],
      "p2": ["Pour avancer pas à pas, lis notre [guide pour apprendre à méditer](/fr/blog/apprendre-a-mediter-guide-debutant.html)."]},
     {"id": "selon-ton-besoin", "h2": "Quelle méditation faire selon ton besoin ?", "toc": "Selon ton besoin",
-     "p": ["Ton besoin change d’un jour à l’autre. Voici un repère simple pour choisir ta séance du moment."],
+     "p": ["Comment choisir sa méditation ? Ton besoin change d’un jour à l’autre. Voici un repère simple pour ta séance du moment."],
      "table": {"head": ["Ton besoin", "Famille conseillée", "Une séance pour commencer"],
                "rows": [["Te calmer vite", "Le souffle qui apaise", "Le refuge instantané"],
                         ["Mieux dormir", "La détente du corps", "Glissement vers le sommeil"],
@@ -512,6 +512,8 @@
             "/fr/blog/techniques-de-meditation-guide-complet.html", "/fr/meditations/visualisation-guidee.html", "/fr/blog/meditation-5-minutes.html"],
   "faq": [
     ["Ce test méditation est-il gratuit ?", "Oui. Il est gratuit, sans inscription et sans publicité. Les séances qu’il propose le sont aussi dans l’app MeditaDream."],
+    ["Parmi toutes ces pratiques, quelle méditation pour moi ?", "Le test part de ton souffle, de ton corps et de ce qui te freine. Tu reçois de trois à cinq séances choisies pour ces raisons : ta méditation personnalisée commence là."],
+    ["Quelle est la meilleure méditation guidée ?", "Celle qui répond à ton besoin du moment et que tu as envie de refaire demain. Une voix qui te plaît et une durée facile à tenir comptent plus que la technique."],
     ["Combien de temps dure le quiz méditation ?", "Environ quatre minutes. Il y a quatorze questions courtes, et tu peux revenir en arrière à tout moment."],
     ["Ce test remplace-t-il un avis médical ?", "Non. C’est une boussole pour choisir tes séances, pas un outil médical. Si tu traverses une période difficile, parles-en à un médecin."],
     ["Et si aucune famille ne me ressemble ?", "Regarde ton classement, car la deuxième famille est souvent très proche. Tu peux aussi refaire le test un autre jour."],
