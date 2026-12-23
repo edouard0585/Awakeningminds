@@ -173,6 +173,7 @@ def coupe(s, trous):
 def reduit(h, nom):
     """La page réduite à l'outil : (html, scripts à la fin dans l'ordre)."""
     h = re.sub(r'<!--mesure:debut-->[\s\S]*?<!--mesure:fin-->', '', h)
+    h = re.sub(r'<!--(suivante|precharge)-->[\s\S]*?<!--/\1-->', '', h)   # 23-12 : page suivante préparée, image annoncée : pour le site seulement
     A = Arbre(h)
     outil = next((e for e in A.tous if e['tag'] == 'section' and (e['attrs'].get('id') == 'outil' or {'ot-stage', 'resp'} & set(classes(e)))), None)
     if not outil:

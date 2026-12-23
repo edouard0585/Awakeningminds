@@ -930,7 +930,9 @@ def render_index(lang, arts):
 
     def carte(kind, a, g, k):
         u, ti, de, img, alt, d = infos(kind, a)
-        im = (f'<img src="../../assets/blog/{img}" alt="{E(alt)}" loading="{"eager" if k < 4 else "lazy"}" decoding="async" width="640" height="400">'
+        p = petite_ou_rien(img)
+        ss = f' srcset="../../assets/blog/{p} 320w, ../../assets/blog/{img} 640w" sizes="(max-width:520px) 105px, (max-width:760px) 46vw, 360px"' if p else ''
+        im = (f'<img src="../../assets/blog/{img}"{ss} alt="{E(alt)}" loading="{"eager" if k < 4 else "lazy"}" decoding="async" width="640" height="400">'
               if img else f'<span class="bx-ph" aria-hidden="true">✦</span>')
         return (f'<li data-c="{g}"' + (' hidden' if k >= BX_N else '') + f' style="--k:{BX_K.get(g, BX_K["bases"])}"><a href="{u}">'
                 f'<span class="bx-im">{im}<em>{E(CT[g][0])}</em></span><span class="bx-tx"><time datetime="{d}">{E(fmt_date(d, lang))}</time>'
@@ -938,6 +940,7 @@ def render_index(lang, arts):
 
     def mini(kind, a):
         u, ti, de, img, alt, d = infos(kind, a)
+        img = petite_ou_rien(img) or img
         im = f'<img src="../../assets/blog/{img}" alt="" loading="lazy" decoding="async" width="64" height="64">' if img else '<span class="bx-ph">✦</span>'
         return f'<li><a href="{u}">{im}<span><b>{E(ti)}</b><time datetime="{d}">{E(fmt_date(d, lang))}</time></span></a></li>'
 
@@ -1008,6 +1011,28 @@ def vignette(n, lang):
     """02-12 : le schéma en 640 px pour les cartes (960 px et jusqu'à 128 ko étaient chargés), sinon le fichier d'origine."""
     b = f'{SCHEMA_FILES[n][lang]}-{lang}'
     return b + ('-640.webp' if os.path.exists(f'{ROOT}/assets/blog/{b}-640.webp') else '.webp')
+
+
+def petite(img):
+    """23-12 (vitesse) : nom de la copie de 320 px d'une vignette de 640 : les cartes du téléphone (118 px) et les listes « par thème » (54 px)
+    chargeaient 35 à 72 Ko par image, 560 Ko par page."""
+    return re.sub(r'(?:-640|-vig|-vineta)?\.webp$', '-320.webp', img)
+
+
+def petite_ou_rien(img):
+    return petite(img) if img and os.path.exists(f'{ROOT}/assets/blog/{petite(img)}') else None
+
+
+def petites_a_faire():
+    """[(vignette, petite copie)] de tous les articles, publiés ou en attente : build_site.py les fabrique sur le Mac (le robot ne sait pas)."""
+    global SCHEMA_FILES
+    if not SCHEMA_FILES: SCHEMA_FILES = {int(k): v for k, v in _load_schema_files().items()}   # rempli par main() d'habitude
+    v = [vignette(n, l) for n in SCHEMA_FILES for l in LANGS]
+    f = os.path.join(ROOT, '_queue', 'articles_fr.json')
+    if os.path.exists(f):
+        a = json.load(open(f, encoding='utf-8'))
+        v += [x['photo'].get('vig') or x['photo']['src_s'] for x in (a if isinstance(a, list) else a['articles']) if x.get('photo')]
+    return sorted({(x, petite(x)) for x in v if x and x.endswith('.webp') and os.path.exists(f'{ROOT}/assets/blog/{x}')})
 
 
 HERO_ALTS = {}

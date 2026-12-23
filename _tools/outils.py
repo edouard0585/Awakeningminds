@@ -937,26 +937,16 @@ def ver(rel):
 # site (assets/polices, Cormorant Garamond 4.001, licence OFL jointe), plus chez Google. Mêmes graisses (500, 600, 500 italique) et
 # mêmes plages de caractères qu'avant : l'aspect ne change pas. Les lettres à signes du sanskrit sont à part (-ext), demandées
 # seulement quand la page en contient. Fichiers faits par le script noté dans assets/polices/LISEZ-MOI.txt.
-POLICE_LATIN = ('U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,'
-                'U+2193,U+2212,U+2215,U+FEFF,U+FFFD')
-POLICE_EXT = ('U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,'
-              'U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF')
-GOOGLE = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">.*?fonts\.googleapis\.com/css2[^>]*></noscript>', re.S)
+import vitesse   # 23-12 : plages, liens de Google et écriture des polices communs à tout le site (_tools/vitesse.py)
 
 
 def polices(h):
     """La page sans les polices de Google : celles du site, écrites à la fin de la page. Le texte s'affiche donc aussi vite qu'avant, avec
     la police de secours de vitesse.py (mêmes largeurs). Dans l'en-tête, elles retardaient le premier affichage de 0,3 s (4G lente, WebKit)."""
-    faces = ''
-    for nom, style, graisse in (('500', 'normal', 500), ('600', 'normal', 600), ('500i', 'italic', 500)):
-        for plage, u in (('-ext', POLICE_EXT), ('', POLICE_LATIN)):
-            f = f'assets/polices/cormorant-garamond-{nom}{plage}.woff2'
-            faces += (f"@font-face{{font-family:'Cormorant Garamond';font-style:{style};font-weight:{graisse};font-display:swap;"
-                      f"src:url(/{f}?v={ver(f)}) format('woff2');unicode-range:{u}}}\n")
-    h, n = GOOGLE.subn('', h, count=1)
+    h, n = vitesse.GOOGLE.subn('', h, count=1)
     assert n == 1 and 'fonts.g' not in h, 'polices : liens de Google introuvables'
     assert h.count('</body>') == 1, 'polices : fin de page introuvable'
-    return h.replace('</body>', '<style>' + faces.strip() + '</style></body>', 1)
+    return h.replace('</body>', '<style>' + vitesse.faces() + '</style></body>', 1)
 
 
 # ───────────────────────────── styles ─────────────────────────────
@@ -1644,7 +1634,7 @@ def page_outil(ap, bb, lang, cle, cat, P, alts):
             + (U.apres(C) if hasattr(U, 'apres') else '')   # 18-12 : sous la carte, dans la section (outils du sommeil)
             + (C.bloc_seances(U.SEANCES_THEME, apb.get('seances') or [], apb.get('pourquoi'), histo=hasattr(U, 'apres')) if getattr(U, 'SEANCES_THEME', None) else '')   # 18-12
             + '<script type="application/json" id="ot-donnees">' + json.dumps(D, ensure_ascii=False).replace('<', '\\u003c') + '</script>' + js + '</section>'
-            + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
+            + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.webp" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
             f'<div><b>{E(typo(ap, lang, app_t))}</b><span>{E(typo(ap, lang, app_p))}</span></div>{magasins_badges(lang, cle)}</div></aside><!--pt-ici-->'
             + f'<div class="pl-body"><nav class="pl-toc" aria-label="{E(c["sommaire"])}"><b>{E(c["sommaire"])}</b><ol>'
             + ''.join(f'<li><a href="#{E(i)}">{E(n)}</a></li>' for i, n in toc) + f'</ol></nav><article class="pl-art">{corps}{ap.cta(lang)}</article></div>'
@@ -1696,7 +1686,7 @@ BANDEAU_JS = (r'''<script>(function(){var s=document.currentScript,b=s&&s.previo
 def bandeau_app(lang, cle):
     import magasins
     aria, texte = BANDEAU_APP[lang]
-    return (f'<aside class="ot-bd" aria-label="{E(aria)}"><div><img class="ot-bd-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" '
+    return (f'<aside class="ot-bd" aria-label="{E(aria)}"><div><img class="ot-bd-i" src="/assets/brand/icone-app-meditadream.webp" alt="MeditaDream" '
             f'title="MeditaDream" width="40" height="40" loading="lazy" decoding="async"><p>{texte}</p>'
             f'{magasins.rangee(lang, 40, "0", f"bandeau-{cle}")}</div></aside>{BANDEAU_JS}')
 
@@ -1745,7 +1735,7 @@ def page_hub(ap, bb, lang, cat, P):
             f'<p class="pl-cta"><a class="b1" href="#{E(d.get("ancre") or "outils")}">{E(d["cta1"])} ↓</a><a class="b2" href="/app/" data-ot-app="hub">✦ {E(d["cta2"])}</a></p></div>'
             f'<div class="ot-orb" aria-label="{E(c["outils_t"])}"><span class="c">{icone("hub", taille=120, lang=lang)}</span><ol>{orb}</ol></div></div>'
             f'<div id="{E(d.get("ancre") or "outils")}">{grp}</div>'
-            + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.png" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
+            + f'<aside class="ot-app" aria-label="MeditaDream"><div><img class="ot-app-i" src="/assets/brand/icone-app-meditadream.webp" alt="MeditaDream" title="MeditaDream" width="58" height="58" loading="lazy" decoding="async">'
             f'<div><b>{E(d["app"]["t"])}</b><span>{E(d["app"]["p"])}</span></div>{magasins_badges(lang, "hub")}</div></aside>'
             + f'<div class="pl-body"><nav class="pl-toc" aria-label="{E(c["sommaire"])}"><b>{E(c["sommaire"])}</b><ol>'
             + ''.join(f'<li><a href="#{E(i)}">{E(n)}</a></li>' for i, n in toc)

@@ -379,7 +379,7 @@ def render_article(bb, a0, arts, lang='fr'):
               f'sizes="(max-width:800px) 100vw, 780px" alt="{E(p["alt"])}" width="{ban["w"]}" height="{ban["h"]}" decoding="async"></figure>')
     if not inv or (inv.get('photo_en_tete') and not ban):
         h += (f'<figure class="hero-photo"><img src="../../assets/blog/{p["src"]}" '
-              f'srcset="../../assets/blog/{p["src_s"]} 640w, {_moyenne(p)}../../assets/blog/{p["src"]} 1200w" sizes="(max-width:800px) 100vw, 780px" '
+              f'srcset="../../assets/blog/{p["src_s"]} 640w, {_moyenne(p)}../../assets/blog/{p["src"]} {p["w"]}w" sizes="(max-width:800px) 100vw, 780px" '
               f'alt="{E(p["alt"])}" width="{p["w"]}" height="{p["h"]}" fetchpriority="high" decoding="async"'
               + (f' title="{E(a["seo_title"])}"' if inv else '') + '>'   # article invité : sans encadré « À pratiquer », la passe des médias prendrait le titre du sommaire
               + (f'<figcaption>{E(p["legende"])}</figcaption>' if p.get('legende') else '') + '</figure>')
