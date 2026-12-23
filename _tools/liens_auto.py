@@ -90,6 +90,7 @@ def _deja(url, hrefs):
 
 EXCLUS = ('ap-prat', 'afaq', 'crumbs', 'ap-list', 'ob-med', 'ob-feat', 'ap-ob', 'ap-links', 'ap-blog', 'pl-blog', 'pl-app',
           'ob-tl', 'ob-road', 'objs', 'mnu', 'mdb', 'ap-shot', 'ob-hub', 'ob-others', 'ap-sons', 'cta',
+          'data-sans-liens',   # 23-12 : article invité avec « invite.sans_liens » : seulement les liens de son autrice
           'data-otx')   # 08-12 : panneaux « Outils gratuits » (_tools/outils.py), hors texte de l'article
 PANNEAUX = re.compile(r'<(aside|nav)\b[^>]*\bdata-otx\b[^>]*>.*?</\1>', re.S)
 

@@ -1,5 +1,81 @@
 [
  {
+  "num": 1004,
+  "slug": "meditation-et-confiance-en-soi-ainoa-espejo",
+  "title": "Méditation et confiance en soi (article invité d’Ainoa Espejo, en espagnol seulement)",
+  "seo_title": "Méditation et confiance en soi (invitée : Ainoa Espejo)",
+  "desc": "Article invité écrit en espagnol par Ainoa Espejo, Aihop Coaching. Il n’a pas de version française.",
+  "kw": "",
+  "photo": {
+   "src": "invites/mujer-meditando-espirales-de-luz.webp",
+   "src_s": "invites/mujer-meditando-espirales-de-luz-640.webp",
+   "vig": "invites/mujer-meditando-espirales-de-luz-vineta.webp",
+   "w": 896,
+   "h": 1200,
+   "alt": "Mujer de espaldas meditando sobre una roca, envuelta en espirales de luz dorada, con cerezos en flor, el sol y la luna"
+  },
+  "schemas": [],
+  "insert": null,
+  "faq": [],
+  "sources": [],
+  "sans_fr": true,
+  "group": "psy",
+  "photos": [
+   "p44"
+  ],
+  "publish_at": "2026-12-23T19:22",
+  "published": "2026-12-23",
+  "invite": {
+   "sans_app": true,
+   "sans_liens": true,
+   "site": "https://aihopcoaching.com/",
+   "auteur": "Ainoa Espejo",
+   "type": "Person",
+   "initiales": "AE",
+   "photo_en_tete": true,
+   "profil": {
+    "src": "invites/aihop-coaching-perfil.webp",
+    "w": 288,
+    "h": 288
+   },
+   "ui": {
+    "es": {
+     "kicker": "Artículo invitado",
+     "par": "Por Ainoa Espejo, Aihop Coaching",
+     "auteur": "Ainoa Espejo",
+     "role": "Coaching y grafología",
+     "profil_alt": "Logotipo de Aihop Coaching y Grafología, una nube de la que caen corazones",
+     "btn": "Visitar aihopcoaching.com"
+    }
+   }
+  },
+  "es": {
+   "slug": "meditacion-y-autoconfianza-autosabotaje",
+   "title": "Meditación y autoconfianza: cómo dejar de autosabotearte y aprender a confiar en ti",
+   "seo_title": "Meditación y autoconfianza: deja de autosabotearte",
+   "desc": "Autosabotaje, rumiación y miedo a no estar a la altura: cómo la meditación te ayuda a confiar en ti, con un ejercicio práctico de 4 pasos.",
+   "lead": "¿Alguna vez has tenido que enfrentarte a una situación importante y, justo cuando más necesitabas confiar en ti, tu mente ha empezado a jugar en tu contra?",
+   "kw": "meditación y autoconfianza, autosabotaje, cómo dejar de autosabotearte, confiar en ti, autocompasión, rumiación mental, alta sensibilidad, atención plena",
+   "photo": {
+    "src": "invites/mujer-meditando-espirales-de-luz.webp",
+    "src_s": "invites/mujer-meditando-espirales-de-luz-640.webp",
+    "vig": "invites/mujer-meditando-espirales-de-luz-vineta.webp",
+    "w": 896,
+    "h": 1200,
+    "alt": "Mujer de espaldas meditando sobre una roca, envuelta en espirales de luz dorada, con cerezos en flor, el sol y la luna"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": [],
+   "photos": [
+    "p44"
+   ],
+   "modified": "2026-12-23"
+  },
+  "modified": "2026-12-23"
+ },
+ {
   "slug": "mediter-avec-les-phases-de-la-lune",
   "title": "Méditer avec les phases de la lune : un cycle de quatre semaines avec le tarot",
   "seo_title": "Phases de la lune : méditer 4 semaines avec le tarot",

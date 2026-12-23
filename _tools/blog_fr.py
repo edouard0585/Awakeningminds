@@ -359,7 +359,7 @@ def render_article(bb, a0, arts, lang='fr'):
     hl = hubs.group_link(lang, a['group'], getattr(bb, 'HUB_ACT', {}))
     h += bb.PROGRESS_JS
     sans_app = bool(inv and inv.get('sans_app'))   # 25-11 : article invité sans bandeau ni bouton de téléchargement de l'app
-    h += (f'<main class="wrap post-main"><article class="post{" invite" if inv else ""}"{" data-sans-app" if sans_app else ""}><div class="post-head"><nav class="crumbs"><a href="../">MeditaDream</a>'
+    h += (f'<main class="wrap post-main"><article class="post{" invite" if inv else ""}"{" data-sans-app" if sans_app else ""}{" data-sans-liens" if inv and inv.get("sans_liens") else ""}><div class="post-head"><nav class="crumbs"><a href="../">MeditaDream</a>'
           f'<span>›</span><a href="./">{E(t["blog"])}</a>'
           + (f'<span>›</span><a href="{hl}">{E(hubs.HUBS[lang][a["group"]]["h1"])}</a>' if hl else '')
           + '</nav>'
