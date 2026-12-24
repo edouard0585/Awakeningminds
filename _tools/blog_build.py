@@ -414,6 +414,7 @@ article.post .cta a:hover{transform:translateY(-2px)}
 .rel-grid a{display:flex;flex-direction:column;height:100%;text-decoration:none;border:1px solid rgba(212,175,106,.18);border-radius:18px;overflow:hidden;
  background:rgba(255,255,255,.025);transition:transform .25s,border-color .25s}
 .rel-grid a:hover{transform:translateY(-4px);border-color:rgba(212,175,106,.5)}
+.rel-grid picture{display:contents}
 .rel-grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:0;border-radius:0;margin:0}
 .rel-grid .n{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--gold);background:linear-gradient(135deg,#1b1631,#261d44)}
 .rel-grid h3{font-size:19px!important;line-height:1.25;color:#fff3da!important;margin:14px 16px 16px!important;font-weight:500}
@@ -765,7 +766,7 @@ def render_article(a, lang, arts):
     if others:
         h += f'<section class="rel"><h2>{E(t["other"])}</h2><ul class="rel-grid">'
         for o in others:
-            th = (f'<img src="../../assets/blog/{_img_slug(o, lang)}" alt="" loading="lazy" width="640" height="400">'
+            th = (avec_carree(f'<img src="../../assets/blog/{_img_slug(o, lang)}" alt="" loading="lazy" width="640" height="400">', vignette(o['image'], lang), 720)
                   if o.get('image') is not None else '<span class="n">✦</span>')
             h += f'<li><a href="{o["slug"][lang]}.html">{th}<h3>{E(o["title"][lang])}</h3></a></li>'
         h += '</ul></section>'
@@ -823,13 +824,14 @@ header .wrap,footer .wrap{max-width:1500px}
  border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));transition:transform .25s,border-color .25s,box-shadow .25s}
 .bx-cards a:hover,.bx-cards a:focus-visible{transform:translateY(-4px);border-color:rgba(var(--k),.6);box-shadow:0 20px 44px -24px rgba(var(--k),.75)}
 .bx-im{position:relative;display:block;flex:none;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,rgba(var(--k),.38),#120f22 72%)}
+.bx-im picture{display:contents}
 .bx-im img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border:0;border-radius:0;transition:transform .6s}
 .bx-cards a:hover .bx-im img{transform:scale(1.05)}
 .bx-im::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(0deg,rgba(10,10,20,.5),rgba(10,10,20,0));pointer-events:none}
-.bx-im em{position:absolute;left:10px;top:10px;right:auto;z-index:1;max-width:calc(100% - 20px);box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 4px;border-radius:99px;
- background:rgba(10,10,20,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(var(--k),.5);
+.bx-tx em{position:relative;z-index:1;align-self:flex-start;margin:-26px 0 0 -6px;max-width:calc(100% + 12px);box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 4px;border-radius:99px;
+ background:#12101f;border:1px solid rgba(var(--k),.5);
  font:600 10.5px/1.25 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff7e8;font-style:normal}
-.bx-im em::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:rgb(var(--k))}
+.bx-tx em::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:rgb(var(--k))}
 .bx-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:34px/1 'Cormorant Garamond',Georgia,serif;color:rgb(var(--k,212,175,106))}
 .bx-tx{display:flex;flex-direction:column;gap:8px;padding:14px 16px 18px}
 .bx-tx time{font:600 11.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(var(--k),.95)}
@@ -868,7 +870,7 @@ header .wrap,footer .wrap{max-width:1500px}
 @media(max-width:760px){.bx-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.bx-tx h3{font-size:19px}.bx-w{padding-top:24px}}
 @media(max-width:520px){.bx-w{padding:20px 16px 6px}.bx-f{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 26px;padding:0 16px 18px;scrollbar-width:none}.bx-f::-webkit-scrollbar{display:none}
  .bx-f a{flex:none}.bx-cards{grid-template-columns:1fr;gap:12px}.bx-cards a{flex-direction:row;align-items:stretch;border-radius:16px}
- .bx-im{flex:0 0 116px;width:116px;aspect-ratio:auto;min-height:104px}.bx-im em{display:none}.bx-tx{padding:12px 14px;gap:6px;justify-content:center}.bx-tx h3{font-size:18.5px}
+ .bx-im{flex:0 0 116px;width:116px;aspect-ratio:auto;min-height:104px}.bx-tx em{display:none}.bx-tx{padding:12px 14px;gap:6px;justify-content:center}.bx-tx h3{font-size:18.5px}
  .bx-mh h2{font-size:27px}.bx-s{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.bx-cards a,.bx-im img,.bx-more{transition:none}.bx-cards a:hover{transform:none}.bx-cards a:hover .bx-im img{transform:none}}
 """
@@ -932,15 +934,15 @@ def render_index(lang, arts):
         u, ti, de, img, alt, d = infos(kind, a)
         p = petite_ou_rien(img)
         ss = f' srcset="../../assets/blog/{p} 320w, ../../assets/blog/{img} 640w" sizes="(max-width:520px) 105px, (max-width:760px) 46vw, 360px"' if p else ''
-        im = (f'<img src="../../assets/blog/{img}"{ss} alt="{E(alt)}" loading="{"eager" if k < 4 else "lazy"}" decoding="async" width="640" height="400">'
+        im = (avec_carree(f'<img src="../../assets/blog/{img}"{ss} alt="{E(alt)}" loading="{"eager" if k < 4 else "lazy"}" decoding="async" width="640" height="400">', img, 520)
               if img else f'<span class="bx-ph" aria-hidden="true">✦</span>')
         return (f'<li data-c="{g}"' + (' hidden' if k >= BX_N else '') + f' style="--k:{BX_K.get(g, BX_K["bases"])}"><a href="{u}">'
-                f'<span class="bx-im">{im}<em>{E(CT[g][0])}</em></span><span class="bx-tx"><time datetime="{d}">{E(fmt_date(d, lang))}</time>'
+                f'<span class="bx-im">{im}</span><span class="bx-tx"><em>{E(CT[g][0])}</em><time datetime="{d}">{E(fmt_date(d, lang))}</time>'
                 f'<h3>{E(ti)}</h3><p>{E(de)}</p></span></a></li>')
 
     def mini(kind, a):
         u, ti, de, img, alt, d = infos(kind, a)
-        img = petite_ou_rien(img) or img
+        img = carree(img) or petite_ou_rien(img) or img
         im = f'<img src="../../assets/blog/{img}" alt="" loading="lazy" decoding="async" width="64" height="64">' if img else '<span class="bx-ph">✦</span>'
         return f'<li><a href="{u}">{im}<span><b>{E(ti)}</b><time datetime="{d}">{E(fmt_date(d, lang))}</time></span></a></li>'
 
@@ -1023,6 +1025,19 @@ def petite_ou_rien(img):
     return petite(img) if img and os.path.exists(f'{ROOT}/assets/blog/{petite(img)}') else None
 
 
+def carree(img):
+    """24-12 : petite image carrée (264 px, 14 Ko) là où la carte est carrée : téléphone, listes « par thème », pages de thème. Le personnage
+    est entier et aucun mot du titre n'est coupé. Faite sur le Mac (atelier du blog, outils/faire_carres.py) ; sans elle, la vignette d'avant."""
+    m = re.sub(r'(?:-640|-vig|-vineta)?\.webp$', '-mini.webp', img) if img else ''
+    return m if m and os.path.exists(f'{ROOT}/assets/blog/{m}') else None
+
+
+def avec_carree(balise, img, px):
+    """La balise <img>, avec l'image carrée quand l'écran fait au plus px de large."""
+    m = carree(img)
+    return f'<picture><source media="(max-width: {px}px)" type="image/webp" srcset="../../assets/blog/{m}" width="264" height="264">{balise}</picture>' if m else balise
+
+
 def petites_a_faire():
     """[(vignette, petite copie)] de tous les articles, publiés ou en attente : build_site.py les fabrique sur le Mac (le robot ne sait pas)."""
     global SCHEMA_FILES
@@ -1031,8 +1046,9 @@ def petites_a_faire():
     f = os.path.join(ROOT, '_queue', 'articles_fr.json')
     if os.path.exists(f):
         a = json.load(open(f, encoding='utf-8'))
-        v += [x['photo'].get('vig') or x['photo']['src_s'] for x in (a if isinstance(a, list) else a['articles']) if x.get('photo')]
-    return sorted({(x, petite(x)) for x in v if x and x.endswith('.webp') and os.path.exists(f'{ROOT}/assets/blog/{x}')})
+        # 24-12 : les photos anglaises et espagnoles sont dans leur propre version ; elles avaient été oubliées le 23-12.
+        v += [q.get('vig') or q['src_s'] for x in (a if isinstance(a, list) else a['articles']) for q in (x.get('photo'), *((x.get(l) or {}).get('photo') for l in ('en', 'es'))) if q]
+    return sorted({(x, petite(x)) for x in v if x and x.endswith('.webp') and os.path.exists(f'{ROOT}/assets/blog/{x}') and not carree(x)})   # 24-12 : l'image carrée la remplace
 
 
 HERO_ALTS = {}

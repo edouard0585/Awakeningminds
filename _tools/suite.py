@@ -20,13 +20,13 @@ def _fichier(url):
     return os.path.join(ROOT, url.lstrip('/') + ('index.html' if url.endswith('/') else ''))
 
 
-def bloc(lang, x, F, titre):
+def bloc(lang, x, F, titre, bb):
     cartes = [a for a in x.get('a', []) if a in F and os.path.exists(_fichier(a))][:CARTES]
     if not cartes: return ''
     h = f'<section class="rel"><h2>{E(titre)}</h2><ul class="rel-grid">'
     for a in cartes:
         f = F[a]
-        img = (f'<img src="../../assets/blog/{f["img"]}" alt="" loading="lazy" width="640" height="400">' if f.get('img') else '<span class="n">✦</span>')
+        img = (bb.avec_carree(f'<img src="../../assets/blog/{f["img"]}" alt="" loading="lazy" width="640" height="400">', f['img'], 720) if f.get('img') else '<span class="n">✦</span>')
         h += f'<li><a href="{a.split("/")[-1]}">{img}<h3>{E(f["title"])}</h3></a></li>'
     h += '</ul>'
     liens = [(u, t) for u, t in x.get('l', []) if u not in cartes and os.path.exists(_fichier(u))][:LIENS]
@@ -50,7 +50,7 @@ def main(bb):
             s = open(ch, encoding='utf-8').read()
             m = REL.search(s)
             titre = re.search(r'<h2>(.*?)</h2>', m.group(0)).group(1) if m else E(T[lang][0])
-            h = bloc(lang, x, F, titre.replace('&amp;', '&'))
+            h = bloc(lang, x, F, titre.replace('&amp;', '&'), bb)
             if not h: continue
             if m: t = s[:m.start()] + h + s[m.end():]
             else:

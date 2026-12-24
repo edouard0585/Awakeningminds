@@ -328,7 +328,7 @@ def render(bb, lang, g, act, by):
           + (f'<h2>{E(H["h2"])}</h2>' if H.get('h2') else '')   # 20-11 : intertitre avec le mot principal (audit SEOptimer)
           + f'<p class="meta">{len(arts)} {E(L["n"])}</p><ul class="alist">')
     for _, _, x in arts:
-        th = (f'<span class="th"><img src="../../assets/blog/{x["img"]}" alt="{E(x.get("alt", ""))}" loading="lazy" width="88" height="88"></span>'
+        th = (f'<span class="th"><img src="../../assets/blog/{bb.carree(x["img"]) or x["img"]}" alt="{E(x.get("alt", ""))}" loading="lazy" width="88" height="88"></span>'
               if x['img'] else '<span class="th n">✦</span>')
         h += (f'<li><a href="{x["slug"]}.html">{th}<span class="tw"><h2>{E(x["title"])}</h2>'
               f'<p>{E(x["desc"])}</p></span></a></li>')

@@ -4507,5 +4507,565 @@
  "/es/blog/ser-uno-mismo-diario-de-lugares.html": {
   "p": "ser uno mismo",
   "s": "lugar favorito"
+ },
+ "/fr/blog/comment-faire-une-meditation-4-minutes.html": {
+  "p": "comment faire une méditation",
+  "s": "comment faire de la méditation"
+ },
+ "/fr/blog/hyperactivite-mentale-comment-mediter.html": {
+  "p": "hyperactivité mentale",
+  "s": "arrêter de penser"
+ },
+ "/fr/blog/fermer-les-yeux-pour-mediter.html": {
+  "p": "fermer les yeux",
+  "s": "yeux mi-clos"
+ },
+ "/fr/blog/chaise-de-meditation-bien-s-asseoir.html": {
+  "p": "chaise de méditation",
+  "s": "posture assise"
+ },
+ "/fr/blog/angoisse-respiration-ancres-meditation.html": {
+  "p": "angoisse respiration",
+  "s": "méditation anxiété"
+ },
+ "/fr/blog/meditation-sonore-mediter-dans-le-bruit.html": {
+  "p": "méditation sonore",
+  "s": "bruit ambiant"
+ },
+ "/fr/blog/meditation-silencieuse-ou-guidee.html": {
+  "p": "méditation silencieuse",
+  "s": "méditation audio"
+ },
+ "/fr/blog/trouver-le-temps-long-en-meditant.html": {
+  "p": "trouver le temps long",
+  "s": "impatience"
+ },
+ "/fr/blog/reprendre-bonnes-habitudes-meditation.html": {
+  "p": "reprendre de bonnes habitudes",
+  "s": "changer ses habitudes"
+ },
+ "/fr/blog/routine-quotidienne-mediter-horaires-decales.html": {
+  "p": "routine quotidienne",
+  "s": "horaires décalés"
+ },
+ "/fr/blog/meditation-10-minutes-duree-debutant.html": {
+  "p": "méditation 10 minutes",
+  "s": "durée méditation"
+ },
+ "/fr/blog/etat-meditatif-ce-que-l-on-ressent.html": {
+  "p": "état méditatif",
+  "s": "méditation profonde"
+ },
+ "/fr/blog/meditation-en-mouvement-bougeotte.html": {
+  "p": "méditation en mouvement",
+  "s": "bougeotte"
+ },
+ "/fr/blog/respiration-consciente-compter-ses-souffles.html": {
+  "p": "respiration consciente",
+  "s": "méditation respiration"
+ },
+ "/fr/blog/se-recentrer-choisir-son-ancre.html": {
+  "p": "se recentrer",
+  "s": "s’ancrer"
+ },
+ "/fr/blog/comment-regler-un-minuteur-meditation.html": {
+  "p": "comment régler un minuteur",
+  "s": "minuteur 10 minutes"
+ },
+ "/fr/blog/marche-urbaine-mediter-dans-la-rue.html": {
+  "p": "marche urbaine",
+  "s": "méditation marche"
+ },
+ "/fr/blog/debit-de-parole-meditation-guidee.html": {
+  "p": "débit de parole",
+  "s": "voix douce"
+ },
+ "/fr/blog/comment-mediter-seul-sans-voix.html": {
+  "p": "comment méditer seule",
+  "s": "méditation silencieuse"
+ },
+ "/fr/blog/meditation-du-jour-laquelle-choisir.html": {
+  "p": "méditation du jour",
+  "s": "différentes méditations"
+ },
+ "/fr/blog/se-gratter-pendant-la-meditation.html": {
+  "p": "se gratter",
+  "s": "démangeaison"
+ },
+ "/fr/blog/aphantasique-mediter-sans-image-mentale.html": {
+  "p": "aphantasique",
+  "s": "aphantasie test"
+ },
+ "/fr/blog/ennui-en-meditation-4-types.html": {
+  "p": "ennui",
+  "s": "que faire quand on s’ennuie"
+ },
+ "/fr/blog/meditation-pleine-presence-ouverte.html": {
+  "p": "méditation pleine présence",
+  "s": "moment présent"
+ },
+ "/fr/blog/rester-calme-apres-la-meditation.html": {
+  "p": "rester calme",
+  "s": "rester zen"
+ },
+ "/fr/blog/reveil-nocturne-4h-du-matin.html": {
+  "p": "réveil nocturne",
+  "s": "réveil nocturne que faire"
+ },
+ "/fr/blog/texte-relaxation-body-scan-pour-dormir.html": {
+  "p": "texte relaxation",
+  "s": "relaxation pour s’endormir"
+ },
+ "/fr/blog/mal-dormir-a-l-hotel-premiere-nuit.html": {
+  "p": "mal dormir",
+  "s": "je n’arrive pas à dormir"
+ },
+ "/fr/blog/insomnie-stress-veille-d-un-grand-jour.html": {
+  "p": "insomnie stress",
+  "s": "stress avant un examen"
+ },
+ "/fr/blog/to-do-list-avant-de-dormir.html": {
+  "p": "to do list",
+  "s": "charge mentale"
+ },
+ "/fr/blog/histoire-pour-dormir-choisir-le-decor.html": {
+  "p": "histoire pour dormir",
+  "s": "histoire pour dormir adulte"
+ },
+ "/fr/blog/bruit-pour-dormir-pluie-vagues-brun.html": {
+  "p": "bruit pour dormir",
+  "s": "bruit de pluie pour dormir"
+ },
+ "/fr/blog/meditation-a-deux-pour-dormir.html": {
+  "p": "méditation à deux",
+  "s": "écouteurs pour dormir"
+ },
+ "/fr/blog/routine-de-sommeil-en-voyage.html": {
+  "p": "routine de sommeil",
+  "s": "dormir dans le train"
+ },
+ "/fr/blog/reve-dans-un-reve-faux-reveil.html": {
+  "p": "rêve dans un rêve",
+  "s": "faux réveil"
+ },
+ "/fr/blog/rever-d-une-maison-inconnue-lieux.html": {
+  "p": "rêver d’une maison inconnue",
+  "s": "rêver de son ancienne maison"
+ },
+ "/fr/blog/rever-de-retard-trois-questions.html": {
+  "p": "rêver de retard",
+  "s": "rêver de train"
+ },
+ "/fr/blog/cauchemar-que-faire-au-reveil.html": {
+  "p": "cauchemar",
+  "s": "faire des cauchemars"
+ },
+ "/fr/blog/la-nuit-porte-conseil-incubation-de-reves.html": {
+  "p": "la nuit porte conseil",
+  "s": "trouver l’inspiration"
+ },
+ "/fr/blog/art-onirique-creer-avec-ses-reves.html": {
+  "p": "art onirique",
+  "s": "onirique"
+ },
+ "/fr/blog/rever-de-quelqu-un-souvent.html": {
+  "p": "rêver de quelqu’un",
+  "s": "rêver d’une personne"
+ },
+ "/fr/blog/reves-intenses-pourquoi-si-reels.html": {
+  "p": "rêves intenses",
+  "s": "pourquoi je rêve beaucoup"
+ },
+ "/fr/blog/rever-du-passe-souvenirs-et-present.html": {
+  "p": "rêver du passé",
+  "s": "rêver de son patron"
+ },
+ "/fr/blog/reunion-en-visio-pause-sans-ecran.html": {
+  "p": "réunion en visio",
+  "s": "pause écran"
+ },
+ "/fr/blog/equilibre-vie-pro-vie-perso-teletravail.html": {
+  "p": "équilibre vie pro vie perso",
+  "s": "déconnecter du travail"
+ },
+ "/fr/blog/enervement-avant-de-repondre-a-un-mail.html": {
+  "p": "énervement",
+  "s": "garder son sang-froid"
+ },
+ "/fr/blog/trac-avant-de-parler-en-public.html": {
+  "p": "trac",
+  "s": "glossophobie"
+ },
+ "/fr/blog/compliment-l-accepter-en-deux-secondes.html": {
+  "p": "compliment",
+  "s": "répondre à un compliment"
+ },
+ "/fr/blog/rester-concentre-arbre-de-la-bodhi.html": {
+  "p": "rester concentré",
+  "s": "bodhi"
+ },
+ "/fr/blog/reflet-dans-l-eau-pagode-japonaise.html": {
+  "p": "reflet dans l’eau",
+  "s": "pagode"
+ },
+ "/fr/blog/jardin-a-la-francaise-meditation-versailles.html": {
+  "p": "jardin à la française",
+  "s": "jardins de versailles"
+ },
+ "/fr/blog/imagination-rendre-un-lieu-imaginaire-reel.html": {
+  "p": "imagination",
+  "s": "comment visualiser"
+ },
+ "/fr/blog/voyage-sonore-construire-une-scene.html": {
+  "p": "voyage sonore",
+  "s": "ambiance sonore"
+ },
+ "/fr/blog/safe-place-creer-son-lieu-sur-interieur.html": {
+  "p": "safe place",
+  "s": "lieu sûr"
+ },
+ "/fr/blog/monde-imaginaire-lequel-choisir-pour-mediter.html": {
+  "p": "monde imaginaire",
+  "s": "expérience immersive"
+ },
+ "/fr/blog/memoire-visuelle-lieux-imaginaires.html": {
+  "p": "mémoire visuelle",
+  "s": "améliorer sa mémoire"
+ },
+ "/fr/blog/borobudur-marche-meditative.html": {
+  "p": "borobudur",
+  "s": "stupa"
+ },
+ "/fr/blog/contempler-un-paysage-temples-de-bagan.html": {
+  "p": "contempler",
+  "s": "contemplation"
+ },
+ "/fr/blog/retraite-spirituelle-chez-soi-grotte.html": {
+  "p": "retraite spirituelle",
+  "s": "ermite"
+ },
+ "/fr/blog/balade-sonore-parcours-d-ecoute.html": {
+  "p": "balade sonore",
+  "s": "écoute attentive"
+ },
+ "/fr/blog/attention-focalisee-ou-observation-ouverte.html": {
+  "p": "attention focalisée",
+  "s": "attention soutenue"
+ },
+ "/fr/blog/mind-wandering-mesurer-le-vagabondage.html": {
+  "p": "mind wandering",
+  "s": "pensées parasites"
+ },
+ "/fr/blog/reverie-choisie-ou-esprit-emporte.html": {
+  "p": "rêverie",
+  "s": "être dans la lune"
+ },
+ "/fr/blog/metacognition-meta-conscience-en-meditation.html": {
+  "p": "métacognition",
+  "s": "prise de conscience"
+ },
+ "/fr/blog/decentration-voir-une-pensee-autrement.html": {
+  "p": "décentration",
+  "s": "défusion cognitive"
+ },
+ "/en/blog/simple-meditation-you-design-yourself.html": {
+  "p": "simple meditation",
+  "s": "easy meditation"
+ },
+ "/en/blog/how-to-talk-to-your-spirit-guides.html": {
+  "p": "how to talk to your spirit guides",
+  "s": "meet your spirit guide"
+ },
+ "/en/blog/my-spirit-guide-did-not-show-up.html": {
+  "p": "my spirit guide",
+  "s": "spirit guide connection"
+ },
+ "/en/blog/animal-spirit-guides-unexpected-fox.html": {
+  "p": "animal spirit guides",
+  "s": "spirit guide animals"
+ },
+ "/en/blog/creative-block-five-questions.html": {
+  "p": "creative block",
+  "s": "writer's block"
+ },
+ "/en/blog/inner-guide-ask-a-better-question.html": {
+  "p": "inner guide",
+  "s": "setting intentions"
+ },
+ "/en/blog/active-imagination-jung-exercise.html": {
+  "p": "active imagination",
+  "s": "jung active imagination"
+ },
+ "/en/blog/liminal-spaces-why-they-feel-strange.html": {
+  "p": "liminal spaces",
+  "s": "liminal space"
+ },
+ "/en/blog/lighting-a-candle-for-the-dead.html": {
+  "p": "lighting a candle for the dead",
+  "s": "grief rituals"
+ },
+ "/en/blog/door-symbolism-recurring-door-meditation.html": {
+  "p": "door symbolism",
+  "s": "door meaning"
+ },
+ "/en/blog/bridge-symbolism-in-stories.html": {
+  "p": "bridge symbolism",
+  "s": "bridge meaning"
+ },
+ "/en/blog/river-symbolism-in-literature.html": {
+  "p": "river symbolism",
+  "s": "water symbolism"
+ },
+ "/en/blog/mirror-symbolism-self-knowledge.html": {
+  "p": "mirror symbolism",
+  "s": "mirror meaning"
+ },
+ "/en/blog/dragon-mythology-symbolism-meaning.html": {
+  "p": "dragon mythology",
+  "s": "chinese dragon"
+ },
+ "/en/blog/threshold-guardian-ready-for-change.html": {
+  "p": "threshold guardian",
+  "s": "crossing the threshold"
+ },
+ "/en/blog/intuition-gut-feeling-or-hidden-pattern.html": {
+  "p": "intuition",
+  "s": "gut feeling"
+ },
+ "/en/blog/recurring-symbols-one-week-log.html": {
+  "p": "recurring symbols",
+  "s": "dream symbols"
+ },
+ "/en/blog/apophenia-seeing-patterns-in-coincidences.html": {
+  "p": "apophenia",
+  "s": "pareidolia"
+ },
+ "/en/blog/feeling-stuck-floating-island-visualization.html": {
+  "p": "feeling stuck",
+  "s": "floating meditation"
+ },
+ "/en/blog/how-to-be-more-curious-library.html": {
+  "p": "how to be more curious",
+  "s": "intellectual curiosity"
+ },
+ "/en/blog/childhood-memories-train-meditation.html": {
+  "p": "childhood memories",
+  "s": "memory lane"
+ },
+ "/en/blog/stillness-meditation-ice-cave.html": {
+  "p": "stillness",
+  "s": "stillness meditation"
+ },
+ "/en/blog/impermanence-meditation-ancient-ruins.html": {
+  "p": "impermanence",
+  "s": "ancient ruins"
+ },
+ "/en/blog/inner-sanctuary-mountain-meditation.html": {
+  "p": "inner sanctuary",
+  "s": "taoist philosophy"
+ },
+ "/en/blog/what-is-awe-northern-lights-meditation.html": {
+  "p": "what is awe",
+  "s": "awe meaning"
+ },
+ "/en/blog/relaxing-meditation-desert-oasis.html": {
+  "p": "relaxing meditation",
+  "s": "evening meditation"
+ },
+ "/en/blog/life-transitions-guided-visualization.html": {
+  "p": "life transitions",
+  "s": "feeling lost in life"
+ },
+ "/en/blog/self-reflection-exercise-three-mirrors.html": {
+  "p": "self reflection",
+  "s": "how to change your perspective"
+ },
+ "/en/blog/night-meditation-island-after-dark.html": {
+  "p": "night meditation",
+  "s": "nighttime meditation"
+ },
+ "/en/blog/jumping-to-conclusions-planet-meditation.html": {
+  "p": "jumping to conclusions",
+  "s": "observation vs inference"
+ },
+ "/en/blog/wandering-mind-bodhi-tree-meditation.html": {
+  "p": "wandering mind",
+  "s": "bodhi tree"
+ },
+ "/en/blog/lake-meditation-pagoda-reflection.html": {
+  "p": "lake meditation",
+  "s": "japanese pagoda"
+ },
+ "/en/blog/garden-meditation-versailles-walk.html": {
+  "p": "garden meditation",
+  "s": "gardens of versailles"
+ },
+ "/en/blog/how-to-visualize-guided-imagery.html": {
+  "p": "how to visualize",
+  "s": "mental imagery"
+ },
+ "/en/blog/auditory-imagery-sound-visualization.html": {
+  "p": "auditory imagery",
+  "s": "sound imagery"
+ },
+ "/en/blog/peaceful-place-in-30-seconds.html": {
+  "p": "peaceful place",
+  "s": "happy place"
+ },
+ "/en/blog/meditation-ideas-by-feeling.html": {
+  "p": "meditation ideas",
+  "s": "meditation journey"
+ },
+ "/en/blog/spatial-memory-imagined-places.html": {
+  "p": "spatial memory",
+  "s": "mental map"
+ },
+ "/en/blog/borobudur-temple-walking-meditation.html": {
+  "p": "borobudur temple",
+  "s": "borobudur"
+ },
+ "/en/blog/bagan-temples-slow-looking.html": {
+  "p": "bagan temples",
+  "s": "bagan"
+ },
+ "/en/blog/monk-meditation-in-caves.html": {
+  "p": "monk meditation",
+  "s": "meditation space"
+ },
+ "/en/blog/soundwalk-listening-route-three-stops.html": {
+  "p": "soundwalk",
+  "s": "sound walk"
+ },
+ "/en/blog/focused-meditation-vs-open-monitoring.html": {
+  "p": "focused meditation",
+  "s": "concentration meditation"
+ },
+ "/en/blog/mind-wandering-how-it-is-measured.html": {
+  "p": "mind wandering",
+  "s": "why does my mind wander"
+ },
+ "/en/blog/daydreaming-types-of-mind-wandering.html": {
+  "p": "daydreaming",
+  "s": "zoning out"
+ },
+ "/en/blog/meta-awareness-meditation-practice.html": {
+  "p": "meta awareness",
+  "s": "metacognitive awareness"
+ },
+ "/en/blog/how-to-stop-overthinking-decentering.html": {
+  "p": "how to stop overthinking",
+  "s": "decentering"
+ },
+ "/en/blog/meditation-tracker-read-your-history.html": {
+  "p": "meditation tracker",
+  "s": "meditation stats"
+ },
+ "/en/blog/samatha-vs-vipassana-one-seat.html": {
+  "p": "samatha vs vipassana",
+  "s": "insight meditation"
+ },
+ "/en/blog/what-is-zazen-zen-sitting.html": {
+  "p": "what is zazen",
+  "s": "zazen"
+ },
+ "/en/blog/shikantaza-just-sitting.html": {
+  "p": "shikantaza",
+  "s": "just sitting"
+ },
+ "/en/blog/koan-how-a-zen-question-works.html": {
+  "p": "koan",
+  "s": "koans"
+ },
+ "/en/blog/zen-walking-meditation-kinhin.html": {
+  "p": "zen walking meditation",
+  "s": "slow walking"
+ },
+ "/en/blog/korean-buddhism-seon-meditation.html": {
+  "p": "korean buddhism",
+  "s": "korean zen"
+ },
+ "/en/blog/tonglen-tibetan-breath-practice.html": {
+  "p": "tonglen",
+  "s": "tibetan meditation"
+ },
+ "/en/blog/brahmaviharas-four-immeasurables.html": {
+  "p": "brahmaviharas",
+  "s": "equanimity"
+ },
+ "/en/blog/mudita-sympathetic-joy.html": {
+  "p": "mudita",
+  "s": "mudita meaning"
+ },
+ "/es/blog/como-meditar-por-primera-vez-4-minutos.html": {
+  "p": "cómo meditar por primera vez",
+  "s": "cómo meditar"
+ },
+ "/es/blog/fatiga-digital-pausa-entre-videollamadas.html": {
+  "p": "fatiga digital",
+  "s": "fatiga mental"
+ },
+ "/es/blog/desconectar-del-trabajo-en-casa.html": {
+  "p": "desconectar del trabajo",
+  "s": "teletrabajo"
+ },
+ "/es/blog/como-controlar-la-ira-antes-de-responder.html": {
+  "p": "cómo controlar la ira",
+  "s": "enojo"
+ },
+ "/es/blog/panico-escenico-calentamiento-de-5-minutos.html": {
+  "p": "pánico escénico",
+  "s": "manos temblorosas"
+ },
+ "/es/blog/como-relajar-la-mandibula-en-60-segundos.html": {
+  "p": "cómo relajar la mandíbula",
+  "s": "relajar la mandíbula"
+ },
+ "/es/blog/conectar-con-tu-guia-espiritual-preparacion.html": {
+  "p": "conectar con tu guía espiritual",
+  "s": "guía espiritual"
+ },
+ "/es/blog/no-veo-nada-al-meditar-guia-espiritual.html": {
+  "p": "no veo nada al meditar",
+  "s": "guías espirituales"
+ },
+ "/es/blog/zorro-significado-espiritual-al-meditar.html": {
+  "p": "zorro significado espiritual",
+  "s": "espíritu animal"
+ },
+ "/es/blog/bloqueo-creativo-preguntas-guia-interior.html": {
+  "p": "bloqueo creativo",
+  "s": "bloqueo mental"
+ },
+ "/es/blog/homenaje-a-un-ser-querido-fallecido-vela.html": {
+  "p": "homenaje a un ser querido fallecido",
+  "s": "encender una vela"
+ },
+ "/es/blog/visiones-al-meditar-puerta-recurrente.html": {
+  "p": "visiones al meditar",
+  "s": "puerta significado espiritual"
+ },
+ "/es/blog/metafora-del-puente-significado.html": {
+  "p": "metáfora del puente",
+  "s": "cambio personal"
+ },
+ "/es/blog/todo-fluye-rio-historias-de-cambio.html": {
+  "p": "todo fluye",
+  "s": "río de la vida"
+ },
+ "/es/blog/simbolismo-del-espejo-autoconocimiento.html": {
+  "p": "simbolismo del espejo",
+  "s": "mito de narciso"
+ },
+ "/es/blog/significado-del-dragon-segun-la-cultura.html": {
+  "p": "significado del dragón",
+  "s": "dragón chino"
+ },
+ "/es/blog/meditacion-de-la-montana-refugio-taoista.html": {
+  "p": "meditación de la montaña",
+  "s": "tao te ching"
+ },
+ "/es/blog/meditacion-para-relajarse-oasis-desierto.html": {
+  "p": "meditación para relajarse",
+  "s": "oasis en el desierto"
  }
 }

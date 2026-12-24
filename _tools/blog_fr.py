@@ -430,7 +430,9 @@ def render_article(bb, a0, arts, lang='fr'):
     if rel:
         h += f'<section class="rel"><h2>{E(t["other"])}</h2><ul class="rel-grid">'
         for o in rel:
-            h += (f'<li><a href="{o["slug"]}.html"><img src="../../assets/blog/{o["photo"].get("vig") or o["photo"]["src_s"]}" alt="" loading="lazy" width="640" height="400">'
+            v = o['photo'].get('vig') or o['photo']['src_s']
+            im = bb.avec_carree(f'<img src="../../assets/blog/{v}" alt="" loading="lazy" width="640" height="400">', v, 720)   # 24-12 : carré du téléphone
+            h += (f'<li><a href="{o["slug"]}.html">{im}'
                   f'<h3>{E(o["seo_title"])}</h3></a></li>')
         h += '</ul></section>'
     h += '</article></main>' + bb.footer_html(lang) + '</body></html>'

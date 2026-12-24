@@ -13979,18 +13979,17 @@
   "desc": "Comment faire une méditation quand on débute ? Suis ce script de 4 minutes, minute par minute : une chaise, une ancre, et des réponses si ça coince.",
   "kw": "comment faire une méditation, comment faire de la méditation, texte méditation guidée, première méditation, méditation facile, script méditation guidée, méditation simple, comment méditer la première fois",
   "photo": {
-   "src": "en/meditation-script-4-minutes.webp",
-   "src_s": "en/meditation-script-4-minutes-640.webp",
-   "vig": "en/meditation-script-4-minutes-vig.webp",
+   "src": "fr/comment-faire-une-meditation-4-minutes.webp",
+   "src_s": "fr/comment-faire-une-meditation-4-minutes-640.webp",
+   "vig": "fr/comment-faire-une-meditation-4-minutes-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman meditating beside an hourglass, with a sign along the garden path for each of the four minutes"
+   "alt": "Moine en robe orange assis sur un rocher moussu, une bougie allumée à ses pieds, face à une cascade"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "fourMin",
   "serie": "quotidien",
@@ -14018,6 +14017,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "es": {
+   "slug": "como-meditar-por-primera-vez-4-minutos",
+   "title": "Tu primera meditación de 4 minutos: un guion completo para practicar esta misma noche",
+   "seo_title": "Cómo meditar por primera vez: un guion de 4 minutos",
+   "desc": "¿Nunca has meditado? Aprende cómo meditar por primera vez con una silla, un temporizador y un guion de 4 minutos que te dice qué hacer en cada momento.",
+   "kw": "cómo meditar por primera vez, cómo meditar, cómo se medita, cómo hacer meditación, cómo hacer meditación en casa, cómo hacer meditación por primera vez, primera meditación, meditación de 4 minutos",
+   "photo": {
+    "src": "es/como-meditar-por-primera-vez-4-minutos.webp",
+    "src_s": "es/como-meditar-por-primera-vez-4-minutos-640.webp",
+    "vig": "es/como-meditar-por-primera-vez-4-minutos-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Mujer sentada en un cojín dentro de un invernadero de noche, con un reloj de arena y un cuaderno abierto"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -14028,18 +14046,17 @@
   "desc": "Reprendre de bonnes habitudes après des mois d’arrêt : un plan d’une semaine pour te remettre à la méditation, sans compter sur la seule motivation.",
   "kw": "reprendre de bonnes habitudes, changer ses habitudes, retrouver la motivation, reprendre la méditation, reprendre une habitude, se remettre à méditer, comment reprendre la méditation",
   "photo": {
-   "src": "en/restart-meditation-practice-after-a-break.webp",
-   "src_s": "en/restart-meditation-practice-after-a-break-640.webp",
-   "vig": "en/restart-meditation-practice-after-a-break-vig.webp",
+   "src": "fr/reprendre-bonnes-habitudes-meditation.webp",
+   "src_s": "fr/reprendre-bonnes-habitudes-meditation-640.webp",
+   "vig": "fr/reprendre-bonnes-habitudes-meditation-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman meditating on a stone terrace, with a broom, swept leaves, incense and a lantern beside her"
+   "alt": "Moine assis sur une natte au soleil levant, devant des rizières en terrasses et un petit pavillon"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -14096,18 +14113,17 @@
   "desc": "Une routine quotidienne qui survit aux horaires décalés : remplace l’heure fixe par un déclencheur et deux formats pour méditer tous les jours.",
   "kw": "routine quotidienne, horaires décalés, travail posté, créer une habitude, routine méditation, méditer au quotidien, comment créer une habitude, comment méditer tous les jours",
   "photo": {
-   "src": "en/habit-stacking-meditation-routine.webp",
-   "src_s": "en/habit-stacking-meditation-routine-640.webp",
-   "vig": "en/habit-stacking-meditation-routine-vig.webp",
+   "src": "fr/routine-quotidienne-mediter-horaires-decales.webp",
+   "src_s": "fr/routine-quotidienne-mediter-horaires-decales-640.webp",
+   "vig": "fr/routine-quotidienne-mediter-horaires-decales-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Traveler meditating on a rock with a backpack and lantern, between a sunrise village and a starry night"
+   "alt": "Moine assis sur un rocher entre deux grands arbres, un sentier et des montagnes claires derrière lui"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -14164,18 +14180,17 @@
   "desc": "Méditation 10 minutes, 5 ou 2 ? La durée idéale quand on débute est celle que tu referas demain. Un test simple et un plan de deux semaines pour la trouver.",
   "kw": "méditation 10 minutes, durée méditation, temps de méditation, méditation 15 minutes, méditation 20 minutes, méditer 10 minutes par jour, durée idéale méditation, combien de minutes méditer",
   "photo": {
-   "src": "en/how-long-should-you-meditate-beginners.webp",
-   "src_s": "en/how-long-should-you-meditate-beginners-640.webp",
-   "vig": "en/how-long-should-you-meditate-beginners-vig.webp",
+   "src": "fr/meditation-10-minutes-duree-debutant.webp",
+   "src_s": "fr/meditation-10-minutes-duree-debutant-640.webp",
+   "vig": "fr/meditation-10-minutes-duree-debutant-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Person in an orange robe meditating by a pond next to an hourglass, with cherry trees and a pavilion"
+   "alt": "Moine au centre d’un bassin rond, entouré d’un sablier, de bols chantants et d’une pile de galets"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -14232,18 +14247,17 @@
   "desc": "Un réveil nocturne à 4 h du matin et l’esprit déjà au travail ? Une méditation allongée en trois étapes, pour te reposer et laisser le sommeil revenir.",
   "kw": "réveil nocturne, réveil nocturne que faire, se rendormir, comment se rendormir, réveil à 4h du matin, se réveiller à 4h du matin, pourquoi je me réveille à 4h du matin, réveil précoce, insomnie matinale",
   "photo": {
-   "src": "en/waking-up-at-3am-or-4am.webp",
-   "src_s": "en/waking-up-at-3am-or-4am-640.webp",
-   "vig": "en/waking-up-at-3am-or-4am-vig.webp",
+   "src": "fr/reveil-nocturne-4h-du-matin.webp",
+   "src_s": "fr/reveil-nocturne-4h-du-matin-640.webp",
+   "vig": "fr/reveil-nocturne-4h-du-matin-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman in a knitted shawl meditating on a wooden porch at dawn, beside a lantern and a steaming cup"
+   "alt": "Moine étendu sur une natte, la tête sur un oreiller, sous un croissant de lune et des branches"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -14875,7 +14889,45 @@
    "p28"
   ],
   "publish_at": "2026-12-28T00:05",
-  "published": null
+  "published": null,
+  "en": {
+   "slug": "dragon-mythology-symbolism-meaning",
+   "title": "Rain-Bringer or Village-Burner? Why Dragons Mean Opposite Things Across Cultures",
+   "seo_title": "Dragon Mythology: Rain-Bringers, Guardians and Destroyers",
+   "desc": "Dragon mythology isn’t just good East, evil West. Compare a Chinese dragon that brings rain with Saint George’s foe, and read dragon symbolism for yourself.",
+   "kw": "dragon mythology, chinese dragon, dragon symbolism, dragon meaning, what do dragons symbolize, chinese dragon meaning, eastern vs western dragons, dragons in different cultures, dragon dream meaning",
+   "photo": {
+    "src": "en/dragon-mythology-symbolism-meaning.webp",
+    "src_s": "en/dragon-mythology-symbolism-meaning-640.webp",
+    "vig": "en/dragon-mythology-symbolism-meaning-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Green dragon holding a pearl in a storm cloud, facing a red dragon that breathes fire over a town"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "significado-del-dragon-segun-la-cultura",
+   "title": "¿Portador de lluvia o incendiario de aldeas? Por qué el dragón significa cosas opuestas según la cultura",
+   "seo_title": "Significado del dragón en Oriente y Occidente, sin tópicos",
+   "desc": "Un dragón chino trae la lluvia; el de San Jorge es la amenaza que hay que vencer. Aprende a leer el significado del dragón en cuadros, cuentos y sueños.",
+   "kw": "significado del dragón, dragón chino, tipos de dragones, dragones mitología, san jorge y el dragón, dragón oriental, dragón significado espiritual, qué simboliza el dragón, simbolismo del dragón",
+   "photo": {
+    "src": "es/significado-del-dragon-segun-la-cultura.webp",
+    "src_s": "es/significado-del-dragon-segun-la-cultura-640.webp",
+    "vig": "es/significado-del-dragon-segun-la-cultura-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Criatura dorada que vierte agua en una pila de piedra, frente a otra que enciende un brasero"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2144,
@@ -14918,6 +14970,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Persona abrigada sentada en la nieve junto a un farol, mirando el cielo verde y violeta sobre un lago"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "what-is-awe-northern-lights-meditation",
+   "title": "Northern Lights Meditation: Practicing Awe Under an Imagined Sky",
+   "seo_title": "What Is Awe? Feel It in a Northern Lights Meditation",
+   "desc": "What is awe, and how does it feel in your body? Explore it stage by stage in a northern lights meditation, then learn to spot small moments of awe by day.",
+   "kw": "what is awe, awe meaning, sense of awe, feeling of awe, sky meditation, northern lights meditation, aurora borealis meditation, night sky meditation",
+   "photo": {
+    "src": "en/what-is-awe-northern-lights-meditation.webp",
+    "src_s": "en/what-is-awe-northern-lights-meditation-640.webp",
+    "vig": "en/what-is-awe-northern-lights-meditation-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk sitting on a snowy rock beside a lantern, green and violet light waving above the pines"
    },
    "schemas": [],
    "insert": null,
@@ -15067,18 +15138,17 @@
   "desc": "Hyperactivité mentale, pensées qui ne se taisent jamais ? Médite sans vider ta tête : une consigne de trois mots et de nombreux retours, sans te juger.",
   "kw": "hyperactivité mentale, arrêter de penser, comment arrêter de trop penser, trop penser, calmer le mental, je n’arrive pas à méditer, comment calmer son mental, calmer son esprit, mental agité",
   "photo": {
-   "src": "en/meditation-for-overthinking-busy-mind.webp",
-   "src_s": "en/meditation-for-overthinking-busy-mind-640.webp",
-   "vig": "en/meditation-for-overthinking-busy-mind-vig.webp",
+   "src": "fr/hyperactivite-mentale-comment-mediter.webp",
+   "src_s": "fr/hyperactivite-mentale-comment-mediter-640.webp",
+   "vig": "fr/hyperactivite-mentale-comment-mediter-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monk sitting calmly under a tree while wind, leaves and a rushing waterfall swirl on the left side"
+   "alt": "Moine assis en lotus au bord de l’eau, entouré de rubans de couleurs qui tourbillonnent autour de lui"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15135,18 +15205,17 @@
   "desc": "Faut-il fermer les yeux pour méditer, les garder ouverts ou baisser le regard ? Compare les trois en dix minutes et garde la position qui te tient éveillé.",
   "kw": "fermer les yeux, yeux mi-clos, méditation yeux fermés, yeux ouverts ou fermés, méditer les yeux fermés, position des yeux en méditation, où regarder en méditant, faut-il fermer les yeux pour méditer",
   "photo": {
-   "src": "en/meditating-with-eyes-open-or-closed.webp",
-   "src_s": "en/meditating-with-eyes-open-or-closed-640.webp",
-   "vig": "en/meditating-with-eyes-open-or-closed-vig.webp",
+   "src": "fr/fermer-les-yeux-pour-mediter.webp",
+   "src_s": "fr/fermer-les-yeux-pour-mediter-640.webp",
+   "vig": "fr/fermer-les-yeux-pour-mediter-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman in an orange robe meditating with closed eyes beside a pond, lotus flowers and a stone bridge"
+   "alt": "Deux moines vus d’en haut dans deux cercles de pierre, l’un devant une bougie, l’autre sur un lotus"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15203,18 +15272,17 @@
   "desc": "La meilleure chaise de méditation est celle que tu oublies. Teste tes pieds, le dossier et tes mains, puis suis une pratique assise de sept minutes.",
   "kw": "chaise de méditation, posture assise, comment bien s’asseoir, bien s’asseoir sur une chaise, méditation assise, méditer sur une chaise, comment méditer assis sur une chaise",
   "photo": {
-   "src": "en/chair-meditation-how-to-set-up-your-seat.webp",
-   "src_s": "en/chair-meditation-how-to-set-up-your-seat-640.webp",
-   "vig": "en/chair-meditation-how-to-set-up-your-seat-vig.webp",
+   "src": "fr/chaise-de-meditation-bien-s-asseoir.webp",
+   "src_s": "fr/chaise-de-meditation-bien-s-asseoir-640.webp",
+   "vig": "fr/chaise-de-meditation-bien-s-asseoir-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman resting in a wooden armchair on a porch, hands in her lap and bare feet on a cushion, cat asleep"
+   "alt": "Moine assis bien droit sur une chaise en bois, les pieds nus posés sur des dalles, près d’un étang"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15271,18 +15339,17 @@
   "desc": "L’angoisse monte dès que tu observes ta respiration ? Essaie sept autres ancres, du bout des doigts à une phrase répétée, avec un premier essai de 5 minutes.",
   "kw": "angoisse respiration, méditation anxiété, méditation concentration, se concentrer sur sa respiration, observer sa respiration, méditer sans respiration, sur quoi se concentrer en méditant",
   "photo": {
-   "src": "en/manual-breathing-meditation-anchors.webp",
-   "src_s": "en/manual-breathing-meditation-anchors-640.webp",
-   "vig": "en/manual-breathing-meditation-anchors-vig.webp",
+   "src": "fr/angoisse-respiration-ancres-meditation.webp",
+   "src_s": "fr/angoisse-respiration-ancres-meditation-640.webp",
+   "vig": "fr/angoisse-respiration-ancres-meditation-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Person meditating by a waterfall with wind chimes, a singing bowl, a candle and birds close by"
+   "alt": "Moine sur une natte près d’un encensoir, au bord d’une rivière bordée de bambous et de lanternes"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15339,18 +15406,17 @@
   "desc": "Un souffleur de feuilles, des voisins, la rue ? La méditation sonore fait du bruit ton point d’attention : trois façons d’écouter au lieu de lutter.",
   "kw": "méditation sonore, bruit ambiant, méditation sons, méditer dans le bruit, supporter le bruit, se concentrer dans le bruit, peut-on méditer avec du bruit",
   "photo": {
-   "src": "en/mindfulness-of-sound-noisy-room.webp",
-   "src_s": "en/mindfulness-of-sound-noisy-room-640.webp",
-   "vig": "en/mindfulness-of-sound-noisy-room-vig.webp",
+   "src": "fr/meditation-sonore-mediter-dans-le-bruit.webp",
+   "src_s": "fr/meditation-sonore-mediter-dans-le-bruit-640.webp",
+   "vig": "fr/meditation-sonore-mediter-dans-le-bruit-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman meditating between two open windows above a busy market square, a cat asleep on the floor"
+   "alt": "Moine assis sur un rocher, des ondes autour de la tête, une cloche suspendue de l’autre côté du vide"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15407,18 +15473,17 @@
   "desc": "Méditation silencieuse ou avec une voix qui te guide ? Vois ce que chaque format t’apporte, puis teste les deux en deux jours pour choisir le tien.",
   "kw": "méditation silencieuse, méditation audio, méditation en silence, méditation guidée ou silencieuse, méditation sans guide, quelle méditation pour débuter, méditation guidée c’est quoi",
   "photo": {
-   "src": "en/best-meditation-for-beginners-guided-or-silent.webp",
-   "src_s": "en/best-meditation-for-beginners-guided-or-silent-640.webp",
-   "vig": "en/best-meditation-for-beginners-guided-or-silent-vig.webp",
+   "src": "fr/meditation-silencieuse-ou-guidee.webp",
+   "src_s": "fr/meditation-silencieuse-ou-guidee-640.webp",
+   "vig": "fr/meditation-silencieuse-ou-guidee-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Young traveler at a fork in the path: a teacher in a lit pavilion on one side, a lone meditator on a rock"
+   "alt": "Moine assis au milieu d’une cour, un maître et ses élèves dans le temple de gauche, un moine seul à droite"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15475,18 +15540,17 @@
   "desc": "Trouver le temps long et regarder l’heure sans arrêt, c’est courant quand on médite. Décode l’envie, puis choisis la solution qui y répond vraiment.",
   "kw": "trouver le temps long, impatience, perception du temps, être impatient, faire passer le temps, le temps passe lentement, comment ne plus être impatient",
   "photo": {
-   "src": "en/checking-the-time-while-meditating.webp",
-   "src_s": "en/checking-the-time-while-meditating-640.webp",
-   "vig": "en/checking-the-time-while-meditating-vig.webp",
+   "src": "fr/trouver-le-temps-long-en-meditant.webp",
+   "src_s": "fr/trouver-le-temps-long-en-meditant-640.webp",
+   "vig": "fr/trouver-le-temps-long-en-meditant-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Person meditating beside a small table with a pocket watch and an hourglass, a bird on a stone lantern"
+   "alt": "Moine assis au bord d’un rocher, une montre à gousset près de lui et un grand cadran pâle dans la brume"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15543,18 +15607,17 @@
   "desc": "L’état méditatif n’a rien d’une transe : un flot de pensées, l’ennui, la somnolence. Voici les six expériences les plus courantes quand on débute.",
   "kw": "état méditatif, méditation profonde, que se passe-t-il quand on médite, ressenti méditation, sensations pendant la méditation, que ressent-on pendant la méditation, comment savoir si on médite bien",
   "photo": {
-   "src": "en/what-does-meditation-feel-like-beginners.webp",
-   "src_s": "en/what-does-meditation-feel-like-beginners-640.webp",
-   "vig": "en/what-does-meditation-feel-like-beginners-vig.webp",
+   "src": "fr/etat-meditatif-ce-que-l-on-ressent.webp",
+   "src_s": "fr/etat-meditatif-ce-que-l-on-ressent-640.webp",
+   "vig": "fr/etat-meditatif-ce-que-l-on-ressent-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman meditating on a wooden deck over a pond while a fox sleeps and a deer rests nearby"
+   "alt": "Moine assis près d’un torrent, un baluchon et une tasse posés à côté de lui sur la natte"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15611,18 +15674,17 @@
   "desc": "Tu as la bougeotte ? La méditation en mouvement remplace l’immobilité par une marche dans le couloir, des tapotements de doigts ou un geste suivi d’une pause.",
   "kw": "méditation en mouvement, bougeotte, méditation active, méditation dynamique, agitation intérieure, ne pas tenir en place, méditer en bougeant, comment méditer quand on est agité, je n’arrive pas à rester en place",
   "photo": {
-   "src": "en/cant-sit-still-moving-meditations.webp",
-   "src_s": "en/cant-sit-still-moving-meditations-640.webp",
-   "vig": "en/cant-sit-still-moving-meditations-vig.webp",
+   "src": "fr/meditation-en-mouvement-bougeotte.webp",
+   "src_s": "fr/meditation-en-mouvement-bougeotte-640.webp",
+   "vig": "fr/meditation-en-mouvement-bougeotte-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman walking slowly along a garden path beside a stone labyrinth set in the grass"
+   "alt": "Moine qui marche pieds nus au bord d’un ruisseau, entre une lanterne et des feuilles portées par le vent"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15679,18 +15741,17 @@
   "desc": "La respiration consciente devient simple avec des chiffres : compte tes expirations de un à cinq, et repars à un si tu t’égares. Méthode et version du soir.",
   "kw": "respiration consciente, méditation respiration, respiration zen, compter pour s’endormir, méditation sur le souffle, compter ses respirations, comment se concentrer sur sa respiration, comment compter ses respirations",
   "photo": {
-   "src": "en/mindful-breathing-counting-breaths.webp",
-   "src_s": "en/mindful-breathing-counting-breaths-640.webp",
-   "vig": "en/mindful-breathing-counting-breaths-vig.webp",
+   "src": "fr/respiration-consciente-compter-ses-souffles.webp",
+   "src_s": "fr/respiration-consciente-compter-ses-souffles-640.webp",
+   "vig": "fr/respiration-consciente-compter-ses-souffles-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Person meditating with prayer beads in hand beside a pond with pink lotus flowers and an arched bridge"
+   "alt": "Moine assis face à une vallée de brume, des chiffres légers flottant devant lui comme un souffle"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15747,18 +15808,17 @@
   "desc": "Se recentrer demande un point précis où ramener l’attention. Passe ton ancre de méditation à quatre tests, compare-la à une autre, puis garde-la une semaine.",
   "kw": "se recentrer, s’ancrer, comment se recentrer sur soi, ancrage méditation, objet de méditation, focaliser son attention, support de méditation, ancre de méditation, point d’ancrage méditation",
   "photo": {
-   "src": "en/what-to-focus-on-when-meditating.webp",
-   "src_s": "en/what-to-focus-on-when-meditating-640.webp",
-   "vig": "en/what-to-focus-on-when-meditating-vig.webp",
+   "src": "fr/se-recentrer-choisir-son-ancre.webp",
+   "src_s": "fr/se-recentrer-choisir-son-ancre-640.webp",
+   "vig": "fr/se-recentrer-choisir-son-ancre-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman meditating by a lake, surrounded by a bell, a singing bowl, a boat anchor and a stack of stones"
+   "alt": "Moine assis sur un socle rond dans une cour de temple, une grande ancre de marine posée devant lui"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15815,18 +15875,17 @@
   "desc": "Comment régler un minuteur pour ne plus regarder l’heure en méditant ? Trois décisions avant de t’asseoir, une cloche testée et des chiffres cachés.",
   "kw": "comment régler un minuteur, minuteur 10 minutes, minuteur silencieux, timer méditation, gong méditation, minuteur avec gong, minuteur méditation gratuit, application minuteur méditation",
   "photo": {
-   "src": "en/clock-watching-meditation-timer.webp",
-   "src_s": "en/clock-watching-meditation-timer-640.webp",
-   "vig": "en/clock-watching-meditation-timer-vig.webp",
+   "src": "fr/comment-regler-un-minuteur-meditation.webp",
+   "src_s": "fr/comment-regler-un-minuteur-meditation-640.webp",
+   "vig": "fr/comment-regler-un-minuteur-meditation-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman meditating with closed eyes next to a wooden mantel clock turned away from her, willows around the pond"
+   "alt": "Silhouette de moine au coucher du soleil, une montre à gousset et un bol fumant posés sur le rocher"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15883,18 +15942,17 @@
   "desc": "Ta marche urbaine peut devenir une méditation : choisis deux pâtés de maisons, suis tes pas, respecte les passages piétons et note un détail en arrivant.",
   "kw": "marche urbaine, méditation marche, marche en pleine conscience, marche consciente, marcher en pleine conscience, comment méditer en marchant, marcher en ville, marcher pour se vider la tête",
   "photo": {
-   "src": "en/mindful-walking-on-a-real-street.webp",
-   "src_s": "en/mindful-walking-on-a-real-street-640.webp",
-   "vig": "en/mindful-walking-on-a-real-street-vig.webp",
+   "src": "fr/marche-urbaine-mediter-dans-la-rue.webp",
+   "src_s": "fr/marche-urbaine-mediter-dans-la-rue-640.webp",
+   "vig": "fr/marche-urbaine-mediter-dans-la-rue-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman walking slowly down a tree-lined city street, hands together, past brick houses and parked cars"
+   "alt": "Moine qui avance sur le trottoir d’une rue animée, parmi les passants, les vélos et les feux tricolores"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -15951,18 +16009,17 @@
   "desc": "Débit de parole trop rapide ou silences trop courts ? Trouve ce qui te gêne, puis ralentis la voix ou allonge les pauses de ta méditation guidée.",
   "kw": "débit de parole, voix douce, voix apaisante, ralentir un audio, vitesse de la voix, voix relaxante, voix pour méditation, pourquoi la méditation guidée va trop vite",
   "photo": {
-   "src": "en/meditation-voice-speed-and-pauses.webp",
-   "src_s": "en/meditation-voice-speed-and-pauses-640.webp",
-   "vig": "en/meditation-voice-speed-and-pauses-vig.webp",
+   "src": "fr/debit-de-parole-meditation-guidee.webp",
+   "src_s": "fr/debit-de-parole-meditation-guidee-640.webp",
+   "vig": "fr/debit-de-parole-meditation-guidee-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Gray-haired teacher playing a singing bowl beside an hourglass and a small gong, under a garden pavilion"
+   "alt": "Moine assis sur un socle de lotus, un grand bol chantant devant lui, entre deux petites cascades"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -16019,18 +16076,17 @@
   "desc": "Comment méditer seul quand la voix s’arrête ? Un plan de deux semaines pour passer de la méditation guidée au silence, avec une première séance de 3 minutes.",
   "kw": "comment méditer seule, méditation silencieuse, méditation non guidée, comment méditer en silence, comment méditer sans guide, méditer en silence, méditation sans paroles, méditation sans voix",
   "photo": {
-   "src": "en/self-guided-meditation-two-week-plan.webp",
-   "src_s": "en/self-guided-meditation-two-week-plan-640.webp",
-   "vig": "en/self-guided-meditation-two-week-plan-vig.webp",
+   "src": "fr/comment-mediter-seul-sans-voix.webp",
+   "src_s": "fr/comment-mediter-seul-sans-voix-640.webp",
+   "vig": "fr/comment-mediter-seul-sans-voix-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Traveler walking from a teacher’s pavilion toward a rock where a lone person meditates by a waterfall"
+   "alt": "Jardin zen vu d’en haut, un chemin de pierres numérotées qui traverse un pont entre deux pavillons"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -16087,18 +16143,17 @@
   "desc": "Quelle sera ta méditation du jour ? Trois questions en 30 secondes, un tableau selon ton état et cinq styles, du mouvement à la bienveillance.",
   "kw": "méditation du jour, différentes méditations, quelle méditation pour l’anxiété, quelle méditation faire, styles de méditation, choisir sa méditation, quelle méditation pour se détendre, quelle méditation pour le stress",
   "photo": {
-   "src": "en/best-meditation-for-how-you-feel.webp",
-   "src_s": "en/best-meditation-for-how-you-feel-640.webp",
-   "vig": "en/best-meditation-for-how-you-feel-vig.webp",
+   "src": "fr/meditation-du-jour-laquelle-choisir.webp",
+   "src_s": "fr/meditation-du-jour-laquelle-choisir-640.webp",
+   "vig": "fr/meditation-du-jour-laquelle-choisir-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Traveler on a bridge facing four scenes: a lakeside deck, a labyrinth, a hilltop and a flower arbor"
+   "alt": "Moine au bord d’une rivière, et trois autres plus loin, l’un en marche et deux assis près de l’eau"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -16155,18 +16210,17 @@
   "desc": "Se gratter, attendre ou observer ? Quand une démangeaison s’invite dans ta méditation, trois étapes te permettent de décider puis de revenir au calme.",
   "kw": "se gratter, démangeaison, démangeaisons nerveuses, démangeaisons le soir au coucher, envie de se gratter, comment ne pas se gratter, démangeaison méditation, pourquoi ça gratte quand on médite",
   "photo": {
-   "src": "en/how-to-ignore-an-itch-while-meditating.webp",
-   "src_s": "en/how-to-ignore-an-itch-while-meditating-640.webp",
-   "vig": "en/how-to-ignore-an-itch-while-meditating-vig.webp",
+   "src": "fr/se-gratter-pendant-la-meditation.webp",
+   "src_s": "fr/se-gratter-pendant-la-meditation-640.webp",
+   "vig": "fr/se-gratter-pendant-la-meditation-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monk sitting perfectly still beside a pond, soft circles of light spreading from his shoulder"
+   "alt": "Moine immobile sur un rocher, un petit insecte tout près de son visage et des pétales dans l’air"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -16223,18 +16277,17 @@
   "desc": "Tu es aphantasique et « imagine un lac » ne t’évoque rien ? Quatre ancrages sans image mentale et une grille pour remplacer chaque consigne visuelle.",
   "kw": "aphantasique, aphantasie test, image mentale, aphantasie définition, comment savoir si on est aphantasique, test de la pomme, aphantasie, aphantasie méditation, ne pas voir d’images dans sa tête",
   "photo": {
-   "src": "en/aphantasia-meditation-without-images.webp",
-   "src_s": "en/aphantasia-meditation-without-images-640.webp",
-   "vig": "en/aphantasia-meditation-without-images-vig.webp",
+   "src": "fr/aphantasique-mediter-sans-image-mentale.webp",
+   "src_s": "fr/aphantasique-mediter-sans-image-mentale-640.webp",
+   "vig": "fr/aphantasique-mediter-sans-image-mentale-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman meditating under a tree with a smooth stone in her hand, wind chimes and a singing bowl close by"
+   "alt": "Moine vu de dos devant une étendue d’eau presque effacée, une lanterne de pierre allumée sur la rive"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -16291,18 +16344,17 @@
   "desc": "L’ennui n’est pas un échec. Reconnais lequel des quatre types s’invite dans ta méditation, puis essaie l’expérience de cinq minutes pour l’apprivoiser.",
   "kw": "ennui, que faire quand on s’ennuie, s’ennuyer, pourquoi on s’ennuie, apprendre à s’ennuyer, bienfaits de l’ennui, sentiment d’ennui, ennui méditation, s’ennuyer en méditant",
   "photo": {
-   "src": "en/how-to-deal-with-boredom-in-meditation.webp",
-   "src_s": "en/how-to-deal-with-boredom-in-meditation-640.webp",
-   "vig": "en/how-to-deal-with-boredom-in-meditation-vig.webp",
+   "src": "fr/ennui-en-meditation-4-types.webp",
+   "src_s": "fr/ennui-en-meditation-4-types-640.webp",
+   "vig": "fr/ennui-en-meditation-4-types-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monk meditating between an hourglass and a clock while a snail crosses the warm stones"
+   "alt": "Moine assis au centre d’une cour, quatre autres sous les galeries, dont deux la tête dans la main"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -16359,18 +16411,17 @@
   "desc": "La méditation pleine présence laisse entrer les sons, les sensations et les pensées sans en suivre aucun. La pratique : resserrer, élargir, puis revenir.",
   "kw": "méditation pleine présence, moment présent, comment vivre le moment présent, pleine présence, observer ses pensées, comment observer ses pensées, présence ouverte, laisser passer ses pensées",
   "photo": {
-   "src": "en/open-awareness-meditation-how-to-practice.webp",
-   "src_s": "en/open-awareness-meditation-how-to-practice-640.webp",
-   "vig": "en/open-awareness-meditation-how-to-practice-vig.webp",
+   "src": "fr/meditation-pleine-presence-ouverte.webp",
+   "src_s": "fr/meditation-pleine-presence-ouverte-640.webp",
+   "vig": "fr/meditation-pleine-presence-ouverte-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Person sitting on a cliff with open eyes as leaves, birds and dandelion seeds drift over the valley"
+   "alt": "Moine assis de profil au bord d’une falaise, un ruban de vent et des feuilles qui passent devant lui"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -16427,18 +16478,17 @@
   "desc": "Pour rester calme toute la journée, termine bien ta méditation : une sortie en trois étapes, une version de cinq secondes et une prochaine action.",
   "kw": "rester calme, rester zen, garder son calme, après la méditation, comment rester calme toute la journée, comment terminer une méditation, fin de méditation, sortir de méditation",
   "photo": {
-   "src": "en/how-to-end-a-meditation.webp",
-   "src_s": "en/how-to-end-a-meditation-640.webp",
-   "vig": "en/how-to-end-a-meditation-vig.webp",
+   "src": "fr/rester-calme-apres-la-meditation.webp",
+   "src_s": "fr/rester-calme-apres-la-meditation-640.webp",
+   "vig": "fr/rester-calme-apres-la-meditation-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman on a wooden porch holding a warm cup after meditating, a garden path leading toward a house"
+   "alt": "Moine souriant assis près d’une lanterne, face à une vallée et une cascade au soleil couchant"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -16495,18 +16545,17 @@
   "desc": "Un texte de relaxation à lire ou à retenir pour t’endormir : le body scan va des orteils au front, avec trois parcours plus courts quand tu perds le fil.",
   "kw": "texte relaxation, relaxation pour s’endormir, exercice pour s’endormir, relaxation corporelle, body scan texte, script body scan, texte relaxation pour dormir, body scan pour dormir, comment détendre son corps pour dormir",
   "photo": {
-   "src": "en/body-scan-script-for-sleep.webp",
-   "src_s": "en/body-scan-script-for-sleep-640.webp",
-   "vig": "en/body-scan-script-for-sleep-vig.webp",
+   "src": "fr/texte-relaxation-body-scan-pour-dormir.webp",
+   "src_s": "fr/texte-relaxation-body-scan-pour-dormir-640.webp",
+   "vig": "fr/texte-relaxation-body-scan-pour-dormir-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Person lying in bed on an open porch at night, a ribbon of light moving from head to toes"
+   "alt": "Personne couchée sur un tapis, vue d’en haut, un chemin de lumière et de lotus tout le long du corps"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -16631,18 +16680,17 @@
   "desc": "Mal dormir la première nuit à l’hôtel est courant. Inspecte la chambre, emporte un repère de chez toi et suis une pratique simple, lumière éteinte.",
   "kw": "mal dormir, je n’arrive pas à dormir, impossible de dormir, dormir à l’hôtel, mal dormir à l’hôtel, effet première nuit, pourquoi on dort mal à l’hôtel, comment bien dormir à l’hôtel",
   "photo": {
-   "src": "en/sleeping-in-hotels-first-night-ritual.webp",
-   "src_s": "en/sleeping-in-hotels-first-night-ritual-640.webp",
-   "vig": "en/sleeping-in-hotels-first-night-ritual-vig.webp",
+   "src": "fr/mal-dormir-a-l-hotel-premiere-nuit.webp",
+   "src_s": "fr/mal-dormir-a-l-hotel-premiere-nuit-640.webp",
+   "vig": "fr/mal-dormir-a-l-hotel-premiere-nuit-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Traveler kneeling by a bed with a cup of tea, backpack on the floor, fire lit and moon in the window"
+   "alt": "Femme assise en tailleur sur un lit, bougie et encens allumés, la nuit sur les montagnes au loin"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -16699,18 +16747,17 @@
   "desc": "Insomnie de stress avant un entretien ou un examen ? Boucle la préparation, trie tes inquiétudes et suis une pratique de repos qui compte même éveillé.",
   "kw": "insomnie stress, stress avant un examen, stress entretien d’embauche, que faire la veille d’un examen, comment dormir quand on est stressé, stress avant un entretien, trop stressé pour dormir, veille d’examen",
   "photo": {
-   "src": "en/how-to-sleep-when-anxious-big-day.webp",
-   "src_s": "en/how-to-sleep-when-anxious-big-day-640.webp",
-   "vig": "en/how-to-sleep-when-anxious-big-day-vig.webp",
+   "src": "fr/insomnie-stress-veille-d-un-grand-jour.webp",
+   "src_s": "fr/insomnie-stress-veille-d-un-grand-jour-640.webp",
+   "vig": "fr/insomnie-stress-veille-d-un-grand-jour-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman resting on a porch sofa at dusk with a cup of tea, a lantern lit and a bed waiting behind her"
+   "alt": "Moine assis sur un socle de pierre au crépuscule, une lanterne allumée devant lui, sous les étoiles"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -16767,18 +16814,17 @@
   "desc": "Une to do list écrite en cinq minutes aide à vider sa tête avant de dormir : tout poser, trier, choisir un premier geste et finir par une phrase de clôture.",
   "kw": "to do list, charge mentale, liste de choses à faire, comment arrêter de penser pour dormir, comment vider son esprit avant de dormir, pensées avant de dormir, vider sa tête avant de dormir, trop penser le soir",
   "photo": {
-   "src": "en/brain-dump-before-bed-to-do-list.webp",
-   "src_s": "en/brain-dump-before-bed-to-do-list-640.webp",
-   "vig": "en/brain-dump-before-bed-to-do-list-vig.webp",
+   "src": "fr/to-do-list-avant-de-dormir.webp",
+   "src_s": "fr/to-do-list-avant-de-dormir-640.webp",
+   "vig": "fr/to-do-list-avant-de-dormir-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman in bed placing a handwritten list in a small wooden box under an oil lamp, moon at the window"
+   "alt": "Femme endormie sous un plaid, un chat roulé sur le tapis, un carnet ouvert et une tisane à côté"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -16835,18 +16881,17 @@
   "desc": "Chalet, littoral ou bibliothèque ? Choisis le décor de ton histoire pour dormir grâce à quatre questions, puis garde deux lieux favoris pour tes soirées.",
   "kw": "histoire pour dormir, histoire pour dormir adulte, histoire pour s’endormir, histoire apaisante pour dormir, histoire pour s’endormir adulte, histoire audio pour dormir, histoire relaxante pour dormir, histoire du soir adulte, quelle histoire écouter pour s’endormir",
   "photo": {
-   "src": "en/sleep-story-settings-how-to-choose.webp",
-   "src_s": "en/sleep-story-settings-how-to-choose-640.webp",
-   "vig": "en/sleep-story-settings-how-to-choose-vig.webp",
+   "src": "fr/histoire-pour-dormir-choisir-le-decor.webp",
+   "src_s": "fr/histoire-pour-dormir-choisir-le-decor-640.webp",
+   "vig": "fr/histoire-pour-dormir-choisir-le-decor-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman in bed on a porch facing a moonlit lake with a cottage, a rowboat, a lighthouse and a waterfall"
+   "alt": "Une maison de bois, des rayons de livres et une plage avec un phare, réunis autour d’une personne assise"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -16903,18 +16948,17 @@
   "desc": "Quel bruit pour dormir te convient ? Teste la pluie, les vagues et le bruit brun en trois nuits, et évite les trois détails qui gâchent un son.",
   "kw": "bruit pour dormir, bruit de pluie pour dormir, bruit des vagues pour dormir, son pour dormir, bruit rose, bruit brun, bruit marron, quel bruit pour bien dormir",
   "photo": {
-   "src": "en/brown-noise-rain-or-waves-for-sleep.webp",
-   "src_s": "en/brown-noise-rain-or-waves-for-sleep-640.webp",
-   "vig": "en/brown-noise-rain-or-waves-for-sleep-vig.webp",
+   "src": "fr/bruit-pour-dormir-pluie-vagues-brun.webp",
+   "src_s": "fr/bruit-pour-dormir-pluie-vagues-brun-640.webp",
+   "vig": "fr/bruit-pour-dormir-pluie-vagues-brun-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Person asleep in a small bed between three night scenes: rain on a pond, ocean waves and a waterfall"
+   "alt": "Femme endormie avec un casque, un chat près de sa lampe, la mer et une cascade derrière les fenêtres"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -16971,18 +17015,17 @@
   "desc": "Méditation à deux ou au casque : cinq options pour t’endormir sans gêner l’autre, de l’écoute avant la chambre à une pratique silencieuse partagée.",
   "kw": "méditation à deux, écouteurs pour dormir, casque pour dormir, dormir avec des écouteurs, méditation en couple, dormir à deux, comment dormir à deux, s’endormir à deux",
   "photo": {
-   "src": "en/meditation-for-couples-at-bedtime.webp",
-   "src_s": "en/meditation-for-couples-at-bedtime-640.webp",
-   "vig": "en/meditation-for-couples-at-bedtime-vig.webp",
+   "src": "fr/meditation-a-deux-pour-dormir.webp",
+   "src_s": "fr/meditation-a-deux-pour-dormir-640.webp",
+   "vig": "fr/meditation-a-deux-pour-dormir-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "One person asleep while the other sits up with an earbud and a tablet, dreaming of rain and waves"
+   "alt": "Femme assise en méditation à côté d’une personne endormie, sur une terrasse au bord d’un lac, la nuit"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -17039,18 +17082,17 @@
   "desc": "Garde ta routine de sommeil à l’hôtel, dans le train ou chez des amis : dix minutes avant le départ suffisent pour méditer hors ligne, en mode avion.",
   "kw": "routine de sommeil, dormir dans le train, méditation à télécharger, dormir en voyage, application méditation hors ligne, méditation sans internet, méditation en voyage, comment bien dormir en voyage",
   "photo": {
-   "src": "en/sleep-routine-for-travel-offline.webp",
-   "src_s": "en/sleep-routine-for-travel-offline-640.webp",
-   "vig": "en/sleep-routine-for-travel-offline-vig.webp",
+   "src": "fr/routine-de-sommeil-en-voyage.webp",
+   "src_s": "fr/routine-de-sommeil-en-voyage-640.webp",
+   "vig": "fr/routine-de-sommeil-en-voyage-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman meditating in a night train cabin, with earphones, a sleep mask and a lantern on her trunk"
+   "alt": "Femme assise avec un sac à dos et une lanterne, un train sur un viaduc et un lit en arrière-plan"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -17107,18 +17149,17 @@
   "desc": "Tu rêves que tu te réveilles ? Ce rêve dans un rêve s’appelle un faux réveil. Vois pourquoi il est si convaincant et comment en faire un rêve lucide.",
   "kw": "rêve dans un rêve, faux réveil, faux réveil en boucle, faux éveil, rêver de se réveiller, rêver qu’on se réveille, pourquoi je rêve que je me réveille, comment savoir si on est dans un rêve",
   "photo": {
-   "src": "en/false-awakening-dream-within-a-dream.webp",
-   "src_s": "en/false-awakening-dream-within-a-dream-640.webp",
-   "vig": "en/false-awakening-dream-within-a-dream-vig.webp",
+   "src": "fr/reve-dans-un-reve-faux-reveil.webp",
+   "src_s": "fr/reve-dans-un-reve-faux-reveil-640.webp",
+   "vig": "fr/reve-dans-un-reve-faux-reveil-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman sitting up in bed, looking at a door that opens onto another identical bedroom in the clouds"
+   "alt": "Personne assise dans son lit qui regarde ses mains, une horloge, des clés et des portes flottant autour"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "astralJourneys",
   "serie": "quotidien",
@@ -17175,18 +17216,17 @@
   "desc": "Rêver d’une maison inconnue ou toujours du même endroit : pourquoi ces lieux reviennent, et comment en dessiner la carte avec une note de 45 secondes.",
   "kw": "rêver d’une maison inconnue, rêver de son ancienne maison, rêver de sa maison d’enfance, rêver d’une maison, rêver du même endroit, rêver toujours du même lieu, lieux dans les rêves, pourquoi je rêve toujours du même endroit",
   "photo": {
-   "src": "en/recurring-places-in-dreams-dream-map.webp",
-   "src_s": "en/recurring-places-in-dreams-dream-map-640.webp",
-   "vig": "en/recurring-places-in-dreams-dream-map-vig.webp",
+   "src": "fr/rever-d-une-maison-inconnue-lieux.webp",
+   "src_s": "fr/rever-d-une-maison-inconnue-lieux-640.webp",
+   "vig": "fr/rever-d-une-maison-inconnue-lieux-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Person on a rock at night looking over a cottage, a clock tower and a lighthouse linked by paths"
+   "alt": "Personne assise devant une carte ancienne, face à une vallée où se croisent phare, ruines et temple"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -17243,18 +17283,17 @@
   "desc": "Rêver de retard, de train raté ou d’examen manqué : où allais-tu, qu’est-ce qui t’a arrêté, que ressentais-tu ? Trois questions pour lire ce rêve.",
   "kw": "rêver de retard, rêver de train, rêver de rater son train, rêver d’être en retard, rêver de rater un examen, rêver d’être en retard au travail, que signifie rêver d’être en retard, pourquoi je rêve que je suis en retard",
   "photo": {
-   "src": "en/dream-about-being-late-three-questions.webp",
-   "src_s": "en/dream-about-being-late-three-questions-640.webp",
-   "vig": "en/dream-about-being-late-three-questions-vig.webp",
+   "src": "fr/rever-de-retard-trois-questions.webp",
+   "src_s": "fr/rever-de-retard-trois-questions-640.webp",
+   "vig": "fr/rever-de-retard-trois-questions-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Sleeper under a willow dreaming of a man running over a bridge toward a clock tower and a train"
+   "alt": "Montre à gousset géante prise dans des racines, un homme qui court dans l’escalier, un moine assis en bas"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -17311,18 +17350,17 @@
   "desc": "Un cauchemar t’a réveillé ? Apaise d’abord ton corps, retrouve ta chambre, nomme l’émotion, puis rendors-toi. Et s’il revient souvent, réécris sa fin.",
   "kw": "cauchemar, faire des cauchemars, comment ne plus faire de cauchemars, cauchemars à répétition, cauchemar adulte, cauchemars récurrents, se rendormir après un cauchemar, que faire après un cauchemar",
   "photo": {
-   "src": "en/nightmares-how-to-calm-down-after.webp",
-   "src_s": "en/nightmares-how-to-calm-down-after-640.webp",
-   "vig": "en/nightmares-how-to-calm-down-after-vig.webp",
+   "src": "fr/cauchemar-que-faire-au-reveil.webp",
+   "src_s": "fr/cauchemar-que-faire-au-reveil-640.webp",
+   "vig": "fr/cauchemar-que-faire-au-reveil-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman wrapped in a shawl on a porch at sunrise, a notebook on the table as dark smoke drifts away"
+   "alt": "Personne assise en tailleur vue d’en haut, les mains sur le ventre, entre une tisane et une bougie"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -17330,7 +17368,7 @@
    "p33",
    "p15"
   ],
-  "publish_at": "2026-12-28T00:05",
+  "publish_at": "2027-06-28T00:05",
   "published": null,
   "en": {
    "slug": "nightmares-how-to-calm-down-after",
@@ -17379,18 +17417,17 @@
   "desc": "La nuit porte conseil, surtout si tu lui poses une question. L’incubation de rêves en cinq étapes, pour écrire, dessiner ou composer au réveil.",
   "kw": "la nuit porte conseil, trouver l’inspiration, comment choisir son rêve, comment trouver l’inspiration, choisir ses rêves, rêve créatif, sommeil et créativité, incubation de rêves, programmer ses rêves",
   "photo": {
-   "src": "en/dream-incubation-creative-problem.webp",
-   "src_s": "en/dream-incubation-creative-problem-640.webp",
-   "vig": "en/dream-incubation-creative-problem-vig.webp",
+   "src": "fr/la-nuit-porte-conseil-incubation-de-reves.webp",
+   "src_s": "fr/la-nuit-porte-conseil-incubation-de-reves-640.webp",
+   "vig": "fr/la-nuit-porte-conseil-incubation-de-reves-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman asleep next to a notebook with a question mark, dreaming of floating trees and a castle path"
+   "alt": "Femme endormie sur une terrasse, des partitions, un violon et une palette qui s’élèvent vers la lune"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -17447,18 +17484,17 @@
   "desc": "L’art onirique commence par un fragment : un chat dans un violoncelle suffit. Comment en tirer un dessin, une peinture ou un texte, sans raconter le rêve.",
   "kw": "art onirique, onirique, peinture onirique, univers onirique, dessin onirique, comment dessiner un rêve, dessiner ses rêves, s’inspirer de ses rêves, écrire un rêve",
   "photo": {
-   "src": "en/dream-art-from-half-remembered-dreams.webp",
-   "src_s": "en/dream-art-from-half-remembered-dreams-640.webp",
-   "vig": "en/dream-art-from-half-remembered-dreams-vig.webp",
+   "src": "fr/art-onirique-creer-avec-ses-reves.webp",
+   "src_s": "fr/art-onirique-creer-avec-ses-reves-640.webp",
+   "vig": "fr/art-onirique-creer-avec-ses-reves-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman at an outdoor desk painting on an easel while dream images float in a ribbon of light"
+   "alt": "Moine qui peint sur une petite table au bord de l’eau, pinceaux, rouleaux et croquis autour de lui"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -17515,18 +17551,17 @@
   "desc": "Rêver de quelqu’un, d’un inconnu ou toujours de la même personne : trois règles pour noter ces visages sans tirer de conclusions trop hâtives.",
   "kw": "rêver de quelqu’un, rêver d’une personne, rêver souvent de la même personne, pourquoi je rêve toujours de la même personne, rêver de la même personne, rêver d’un inconnu, personnages dans les rêves, que signifie rêver souvent d’une personne",
   "photo": {
-   "src": "en/dream-characters-how-to-track-them.webp",
-   "src_s": "en/dream-characters-how-to-track-them-640.webp",
-   "vig": "en/dream-characters-how-to-track-them-vig.webp",
+   "src": "fr/rever-de-quelqu-un-souvent.webp",
+   "src_s": "fr/rever-de-quelqu-un-souvent-640.webp",
+   "vig": "fr/rever-de-quelqu-un-souvent-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman sketching dream characters in a large notebook as a hooded figure and a masked one walk toward her"
+   "alt": "Moine assis près d’un pont où défilent un cavalier masqué, une femme en bleu, un vieil homme et un cerf"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -17583,18 +17618,17 @@
   "desc": "Rêves intenses une nuit, oubli total la suivante : le moment du réveil, l’émotion et un seul sens font la différence. Vérifie-le avec un carnet d’une semaine.",
   "kw": "rêves intenses, pourquoi je rêve beaucoup, rêves bizarres, rêver beaucoup, rêve réaliste, rêver toutes les nuits, rêve qui semble réel, rêves agités, pourquoi mes rêves sont si réels",
   "photo": {
-   "src": "en/vivid-dreams-why-they-feel-so-real.webp",
-   "src_s": "en/vivid-dreams-why-they-feel-so-real-640.webp",
-   "vig": "en/vivid-dreams-why-they-feel-so-real-vig.webp",
+   "src": "fr/reves-intenses-pourquoi-si-reels.webp",
+   "src_s": "fr/reves-intenses-pourquoi-si-reels-640.webp",
+   "vig": "fr/reves-intenses-pourquoi-si-reels-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Traveler with a spyglass at the edge of a pale misty scene that bursts into color, with a deer and lanterns"
+   "alt": "Moine endormi sur un socle de lotus, entouré de volutes de brume, de lanternes et d’arches sculptées"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -17651,18 +17685,17 @@
   "desc": "Rêver du passé avec ton patron actuel dans ton ancienne classe : trois façons dont les souvenirs s’invitent, et une méthode en trois colonnes pour les lire.",
   "kw": "rêver du passé, rêver de son patron, rêver du travail, pourquoi je rêve du passé, rêver d’un ancien ami, rêve et mémoire, rêver de son ancienne école, rêver d’anciens collègues",
   "photo": {
-   "src": "en/where-do-dreams-come-from-old-memories.webp",
-   "src_s": "en/where-do-dreams-come-from-old-memories-640.webp",
-   "vig": "en/where-do-dreams-come-from-old-memories-vig.webp",
+   "src": "fr/rever-du-passe-souvenirs-et-present.webp",
+   "src_s": "fr/rever-du-passe-souvenirs-et-present-640.webp",
+   "vig": "fr/rever-du-passe-souvenirs-et-present-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman asleep by an open window as a ribbon of light leads to a childhood swing, a clock and a village"
+   "alt": "Homme de dos assis à un pupitre d’écolier, face à un homme en costume qui montre le tableau noir"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "sommeil",
   "cat": "calm",
   "serie": "quotidien",
@@ -18054,18 +18087,17 @@
   "desc": "Entre deux réunions en visio, quatre minutes sans écran : regarde au loin, allonge l’expiration, bouge et choisis une seule chose pour la suite.",
   "kw": "réunion en visio, pause écran, zoom fatigue, fatigue des écrans, pause sans écran, fatigue visio, pourquoi les visios fatiguent, comment réduire la fatigue des visios",
   "photo": {
-   "src": "en/zoom-fatigue-screen-break.webp",
-   "src_s": "en/zoom-fatigue-screen-break-640.webp",
-   "vig": "en/zoom-fatigue-screen-break-vig.webp",
+   "src": "fr/reunion-en-visio-pause-sans-ecran.webp",
+   "src_s": "fr/reunion-en-visio-pause-sans-ecran-640.webp",
+   "vig": "fr/reunion-en-visio-pause-sans-ecran-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman with a cup of tea on a garden bench, an hourglass on the table and her laptop left inside the house"
+   "alt": "Personne en blanc assise en tailleur au bord d’un ruisseau, un sablier et une tasse fumante à côté"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "vie",
   "cat": "fourMin",
   "serie": "quotidien",
@@ -18093,6 +18125,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "es": {
+   "slug": "fatiga-digital-pausa-entre-videollamadas",
+   "title": "Cómo combatir la fatiga de Zoom: una pausa de cuatro minutos sin pantalla entre videollamadas",
+   "seo_title": "Fatiga digital: 4 minutos sin pantalla entre videollamadas",
+   "desc": "¿Por qué las videollamadas cansan tanto? Contra la fatiga digital, mira lejos, alarga la exhalación y mueve los hombros: cuatro minutos entre dos llamadas.",
+   "kw": "fatiga digital, fatiga mental, cansancio mental, fatiga de zoom, fatiga por videollamadas, cansancio por videollamadas, agotamiento por reuniones virtuales, cómo descansar entre videollamadas, por qué las videollamadas cansan tanto",
+   "photo": {
+    "src": "es/fatiga-digital-pausa-entre-videollamadas.webp",
+    "src_s": "es/fatiga-digital-pausa-entre-videollamadas-640.webp",
+    "vig": "es/fatiga-digital-pausa-entre-videollamadas-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Persona que estira los brazos en un balcón con flores, con el escritorio y el portátil detrás"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -18103,18 +18154,17 @@
   "desc": "Ton équilibre vie pro vie perso se joue à 18 h. En télétravail, ce rituel de fin de journée en cinq minutes remplace le trajet et ferme vraiment le bureau.",
   "kw": "équilibre vie pro vie perso, déconnecter du travail, fin de journée de travail, télétravail à la maison, bien vivre le télétravail, rituel de fin de journée, séparer vie pro et vie perso, comment déconnecter en télétravail",
   "photo": {
-   "src": "en/how-to-switch-off-from-work-at-home.webp",
-   "src_s": "en/how-to-switch-off-from-work-at-home-640.webp",
-   "vig": "en/how-to-switch-off-from-work-at-home-vig.webp",
+   "src": "fr/equilibre-vie-pro-vie-perso-teletravail.webp",
+   "src_s": "fr/equilibre-vie-pro-vie-perso-teletravail-640.webp",
+   "vig": "fr/equilibre-vie-pro-vie-perso-teletravail-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman resting on a bench by a stream, with a city skyline on one side and a stone cottage on the other"
+   "alt": "Chemin en boucle vu d’en haut, bordé de bancs et de jardins, qui part d’une maison au bureau éclairé"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "vie",
   "cat": "fourMin",
   "serie": "quotidien",
@@ -18142,6 +18192,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "es": {
+   "slug": "desconectar-del-trabajo-en-casa",
+   "title": "El trayecto ficticio: un ritual de cierre de cinco minutos para cuando teletrabajas",
+   "seo_title": "Desconectar del trabajo en casa: ritual de cinco minutos",
+   "desc": "Si tu oficina es un rincón del salón, la jornada nunca acaba. Inventa el trayecto de vuelta: un ritual de cinco minutos para desconectar del trabajo.",
+   "kw": "desconectar del trabajo, teletrabajo, home office, desconexión digital, trabajar desde casa consejos, cómo desconectar del trabajo, separar trabajo y vida personal, teletrabajo y salud mental, cómo desconectar del trabajo en casa",
+   "photo": {
+    "src": "es/desconectar-del-trabajo-en-casa.webp",
+    "src_s": "es/desconectar-del-trabajo-en-casa-640.webp",
+    "vig": "es/desconectar-del-trabajo-en-casa-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Persona que sale de su despacho mirando el reloj y camina por una calle empedrada llena de plantas"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -18152,18 +18221,17 @@
   "desc": "Un mail te met hors de toi ? Laisse passer l’énervement en trois minutes : les mains, l’expiration, l’émotion, puis réponds en gardant ton sang-froid.",
   "kw": "énervement, garder son sang-froid, comment se calmer, mail agressif, répondre à un mail agressif, énervé au travail, comment répondre à un mail désagréable, comment ne pas répondre sous le coup de la colère",
   "photo": {
-   "src": "en/how-to-calm-down-when-angry-email.webp",
-   "src_s": "en/how-to-calm-down-when-angry-email-640.webp",
-   "vig": "en/how-to-calm-down-when-angry-email-vig.webp",
+   "src": "fr/enervement-avant-de-repondre-a-un-mail.webp",
+   "src_s": "fr/enervement-avant-de-repondre-a-un-mail-640.webp",
+   "vig": "fr/enervement-avant-de-repondre-a-un-mail-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman with her eyes closed and a hand on her chest, in front of a laptop on a terrace by a stream"
+   "alt": "Moine près d’un ordinateur portable d’où sort un ruban rouge qui devient bleu en rejoignant la cascade"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "vie",
   "cat": "fourMin",
   "serie": "quotidien",
@@ -18191,6 +18259,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "es": {
+   "slug": "como-controlar-la-ira-antes-de-responder",
+   "title": "¿Un correo te ha puesto furioso? Tres minutos para calmarte antes de responder",
+   "seo_title": "Cómo controlar la ira ante un correo: espera 3 minutos",
+   "desc": "Te sube el calor a la cara y ya estás tecleando. Saca el borrador del correo, date tres minutos y descubre cómo controlar la ira antes de pulsar «Enviar».",
+   "kw": "cómo controlar la ira, enojo, calmarse, cómo calmar el enojo, cómo controlar el enojo, cómo calmarse, qué hacer cuando estás enojado, correo agresivo, cómo responder a un correo grosero",
+   "photo": {
+    "src": "es/como-controlar-la-ira-antes-de-responder.webp",
+    "src_s": "es/como-controlar-la-ira-antes-de-responder-640.webp",
+    "vig": "es/como-controlar-la-ira-antes-de-responder-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Chico inclinado sobre el lavabo con el grifo abierto, un cronómetro al lado y el portátil en el espejo"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -18201,18 +18288,17 @@
   "desc": "Mains tremblantes, bouche sèche ? Contre le trac, cinq minutes d’échauffement du corps et de la voix avant de parler en public, et une version d’une minute.",
   "kw": "trac, glossophobie, échauffement vocal, parler en public, bouche sèche stress, peur de parler en public, mains qui tremblent stress, comment gérer le trac, comment ne pas trembler en public",
   "photo": {
-   "src": "en/stage-fright-5-minute-warm-up.webp",
-   "src_s": "en/stage-fright-5-minute-warm-up-640.webp",
-   "vig": "en/stage-fright-5-minute-warm-up-vig.webp",
+   "src": "fr/trac-avant-de-parler-en-public.webp",
+   "src_s": "fr/trac-avant-de-parler-en-public-640.webp",
+   "vig": "fr/trac-avant-de-parler-en-public-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Woman sitting backstage with her eyes closed, a small clock beside her and a lectern waiting on the stage"
+   "alt": "Femme en tailleur corail qui secoue ses poignets en coulisses, un micro et des fauteuils vides derrière elle"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "vie",
   "cat": "fourMin",
   "serie": "quotidien",
@@ -18235,6 +18321,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Woman sitting backstage with her eyes closed, a small clock beside her and a lectern waiting on the stage"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "panico-escenico-calentamiento-de-5-minutos",
+   "title": "Manos temblorosas, boca seca: un calentamiento corporal de cinco minutos antes de hablar en público",
+   "seo_title": "Pánico escénico: calienta el cuerpo en solo 5 minutos",
+   "desc": "Manos temblorosas, boca seca, voz fina: tu cuerpo se está preparando. Un calentamiento de cinco minutos para el pánico escénico, y otro de sesenta segundos.",
+   "kw": "pánico escénico, manos temblorosas, temblor por nervios, nervios al exponer, boca seca por nervios, me tiemblan las manos cuando estoy nervioso, cómo quitar los nervios para exponer, cómo calmar los nervios antes de exponer, calentamiento antes de hablar en público",
+   "photo": {
+    "src": "es/panico-escenico-calentamiento-de-5-minutos.webp",
+    "src_s": "es/panico-escenico-calentamiento-de-5-minutos-640.webp",
+    "vig": "es/panico-escenico-calentamiento-de-5-minutos-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Persona que sacude las muñecas entre bastidores, con un atril iluminado sobre el escenario vacío"
    },
    "schemas": [],
    "insert": null,
@@ -18886,6 +18991,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Woman on a wooden deck with eyes closed, gently touching her cheek and jaw, a warm cup beside her"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "como-relajar-la-mandibula-en-60-segundos",
+   "title": "Relaja la mandíbula: un chequeo de cara y cuello de 60 segundos que puedes hacer en cualquier sitio",
+   "seo_title": "Cómo relajar la mandíbula en 60 segundos, donde estés",
+   "desc": "¿Se tocan tus dientes ahora mismo? Le pasa a mucha gente. Aprende cómo relajar la mandíbula con un chequeo de un minuto que sigue por el cuello y los hombros.",
+   "kw": "cómo relajar la mandíbula, relajar la mandíbula, apretar los dientes, mandíbula tensa, tensión en la mandíbula, mandíbula apretada, ejercicios para relajar la mandíbula, por qué aprieto los dientes",
+   "photo": {
+    "src": "es/como-relajar-la-mandibula-en-60-segundos.webp",
+    "src_s": "es/como-relajar-la-mandibula-en-60-segundos-640.webp",
+    "vig": "es/como-relajar-la-mandibula-en-60-segundos-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Mujer con los ojos cerrados y las manos en las mejillas, sentada al volante de un coche parado"
    },
    "schemas": [],
    "insert": null,
@@ -20442,18 +20566,17 @@
   "desc": "Recevoir un compliment sans te défendre : un temps d’arrêt de deux secondes, une phrase par défaut et une réponse de rattrapage si tu l’as repoussé.",
   "kw": "compliment, répondre à un compliment, comment répondre à un compliment, accepter un compliment, recevoir un compliment, que répondre à un compliment, savoir recevoir un compliment, mal à l’aise avec les compliments, refuser un compliment",
   "photo": {
-   "src": "en/how-to-respond-to-a-compliment.webp",
-   "src_s": "en/how-to-respond-to-a-compliment-640.webp",
-   "vig": "en/how-to-respond-to-a-compliment-vig.webp",
+   "src": "fr/compliment-l-accepter-en-deux-secondes.webp",
+   "src_s": "fr/compliment-l-accepter-en-deux-secondes-640.webp",
+   "vig": "fr/compliment-l-accepter-en-deux-secondes-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Two women at a garden table: one speaks warmly, the other listens with a hand on her heart"
+   "alt": "Moine souriant, la main sur le cœur, assis sous un cerisier en fleurs face à une rivière calme"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "psy",
   "cat": "emotionalGrowth",
   "serie": "quotidien",
@@ -22156,6 +22279,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "simple-meditation-you-design-yourself",
+   "title": "Design Your Own Meditation: One Gesture, One Sound, One Image",
+   "seo_title": "Simple Meditation You Design Yourself, With Three Cues",
+   "desc": "A simple meditation you’ll remember anywhere: choose one gesture, one sound and one image, put them in order and write your own instruction card.",
+   "kw": "simple meditation, easy meditation, meditation ritual, personal meditation, how to create a meditation, create your own meditation, make your own meditation, simple meditation techniques",
+   "photo": {
+    "src": "en/simple-meditation-you-design-yourself.webp",
+    "src_s": "en/simple-meditation-you-design-yourself-640.webp",
+    "vig": "en/simple-meditation-you-design-yourself-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated beside a gong and a singing bowl, facing a painted mandala on an easel and a mountain temple"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -22184,8 +22326,46 @@
    "p15",
    "p66"
   ],
-  "publish_at": "2027-03-06T00:05",
-  "published": null
+  "publish_at": "2027-06-29T00:05",
+  "published": null,
+  "en": {
+   "slug": "how-to-talk-to-your-spirit-guides",
+   "title": "Before You Meet Your Spirit Guide: A Practical Prep Checklist",
+   "seo_title": "How to Talk to Your Spirit Guides: A 10-Minute Checklist",
+   "desc": "How to talk to your spirit guides starts before the meditation. Bring one small question, decide what will count as an answer and set up your space today.",
+   "kw": "how to talk to your spirit guides, meet your spirit guide, how to contact your spirit guide, questions to ask your spirit guide, contacting spirit guides, what to ask your spirit guide, how to prepare for meditation",
+   "photo": {
+    "src": "en/how-to-talk-to-your-spirit-guides.webp",
+    "src_s": "en/how-to-talk-to-your-spirit-guides-640.webp",
+    "vig": "en/how-to-talk-to-your-spirit-guides-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk kneeling with joined hands before a glowing stone gate, a handwritten list, incense and a lantern nearby"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "conectar-con-tu-guia-espiritual-preparacion",
+   "title": "Antes de conocer a tu guía espiritual: lista práctica de preparación",
+   "seo_title": "Conectar con tu guía espiritual: qué preparar antes",
+   "desc": "Muchos intentos de conectar con tu guía espiritual fallan antes del audio: una pregunta demasiado pesada, el volumen equivocado. Repasa antes esta lista.",
+   "kw": "conectar con tu guía espiritual, guía espiritual, mis guías espirituales, meditación para conocer a tu guía espiritual, cómo conectar con mi guía espiritual, contactar con tu guía espiritual, cómo conocer a mi guía espiritual, cómo hablar con mi guía espiritual",
+   "photo": {
+    "src": "es/conectar-con-tu-guia-espiritual-preparacion.webp",
+    "src_s": "es/conectar-con-tu-guia-espiritual-preparacion-640.webp",
+    "vig": "es/conectar-con-tu-guia-espiritual-preparacion-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Persona meditando junto a un puente y una cascada, mientras una figura de luz aparece en la montaña"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2121,
@@ -22213,8 +22393,46 @@
    "p50",
    "p22"
   ],
-  "publish_at": "2027-03-09T00:05",
-  "published": null
+  "publish_at": "2027-06-30T00:05",
+  "published": null,
+  "en": {
+   "slug": "my-spirit-guide-did-not-show-up",
+   "title": "No Spirit Guide Showed Up? What an Empty Meditation Is Telling You",
+   "seo_title": "My Spirit Guide Didn’t Show Up: What an Empty Scene Means",
+   "desc": "Thinking “my spirit guide never came”? An empty meditation is common and often fixable. Recover what really happened, then change one thing next time.",
+   "kw": "my spirit guide, spirit guide connection, why can't i connect with my spirit guides, feeling nothing during meditation, nothing happens when i meditate, why can't i see my spirit guide",
+   "photo": {
+    "src": "en/my-spirit-guide-did-not-show-up.webp",
+    "src_s": "en/my-spirit-guide-did-not-show-up-640.webp",
+    "vig": "en/my-spirit-guide-did-not-show-up-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seen from above on a straw mat, facing an unused cushion in a circle of raked gravel"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "no-veo-nada-al-meditar-guia-espiritual",
+   "title": "¿No ha aparecido tu guía espiritual? Lo que te dice una meditación vacía",
+   "seo_title": "No veo nada al meditar: ¿y si tu guía espiritual no llega?",
+   "desc": "«No veo nada al meditar»: solo árboles, quizá un banco, y nadie esperando. Que tu guía espiritual no aparezca es muy común; mira qué anotar y qué cambiar.",
+   "kw": "no veo nada al meditar, guías espirituales, no puedo visualizar, no siento nada al meditar, no veo a mi guía espiritual, por qué no veo nada cuando medito, por qué no puedo conectar con mi guía espiritual",
+   "photo": {
+    "src": "es/no-veo-nada-al-meditar-guia-espiritual.webp",
+    "src_s": "es/no-veo-nada-al-meditar-guia-espiritual-640.webp",
+    "vig": "es/no-veo-nada-al-meditar-guia-espiritual-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Hombre meditando con una sonrisa en un jardín, frente a un asiento vacío y un incienso encendido"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2122,
@@ -22242,8 +22460,46 @@
    "p63",
    "p28"
   ],
-  "publish_at": "2027-01-04T00:05",
-  "published": null
+  "publish_at": "2027-07-01T00:05",
+  "published": null,
+  "en": {
+   "slug": "animal-spirit-guides-unexpected-fox",
+   "title": "You Expected a Wise Elder and Got a Fox: Making Sense of an Unexpected Guide",
+   "seo_title": "Animal Spirit Guides: What to Do When a Fox Shows Up",
+   "desc": "Animal spirit guides don’t always match what you expected. Write down what the fox did, list your own associations and bring one quality into your day.",
+   "kw": "animal spirit guides, spirit guide animals, fox spirit animal, fox symbolism, animal guides, types of spirit guides, seeing animals during meditation, animals in meditation meaning",
+   "photo": {
+    "src": "en/animal-spirit-guides-unexpected-fox.webp",
+    "src_s": "en/animal-spirit-guides-unexpected-fox-640.webp",
+    "vig": "en/animal-spirit-guides-unexpected-fox-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk holding out a hand toward a red fox that sits by a stone lantern above the waterfall"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "zorro-significado-espiritual-al-meditar",
+   "title": "Esperabas a un sabio anciano y apareció un zorro: cómo entender a un guía espiritual inesperado",
+   "seo_title": "Zorro: significado espiritual cuando aparece al meditar",
+   "desc": "Esperabas una figura con túnica y salió un zorro. Su significado espiritual no está solo en el diccionario de símbolos: mira qué hizo y a qué te recuerda.",
+   "kw": "zorro significado espiritual, espíritu animal, animales espirituales, qué significa ver un zorro, zorro espiritual, animales de poder significado, guía espiritual animal, animal guía",
+   "photo": {
+    "src": "es/zorro-significado-espiritual-al-meditar.webp",
+    "src_s": "es/zorro-significado-espiritual-al-meditar-640.webp",
+    "vig": "es/zorro-significado-espiritual-al-meditar-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Caminante que se encuentra con un anciano con farol en un sendero de montaña, bajo un gran pino"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2123,
@@ -22271,8 +22527,46 @@
    "p04",
    "p27"
   ],
-  "publish_at": "2027-01-24T00:05",
-  "published": null
+  "publish_at": "2027-07-02T00:05",
+  "published": null,
+  "en": {
+   "slug": "creative-block-five-questions",
+   "title": "Stuck on a Draft? Five Questions to Ask an Inner Guide About Creative Block",
+   "seo_title": "Creative Block? Five Questions to Ask Your Inner Guide",
+   "desc": "Creative block on a draft? Shrink the problem, cast the right inner guide and ask five questions, with a five-minute practice and a note for tomorrow.",
+   "kw": "creative block, writer's block, art block, creative rut, how to overcome writer's block, how to get rid of writer's block, how to overcome creative block, stuck creatively",
+   "photo": {
+    "src": "en/creative-block-five-questions.webp",
+    "src_s": "en/creative-block-five-questions-640.webp",
+    "vig": "en/creative-block-five-questions-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Woman resting her chin on her hand at a table of papers, a glowing monk seated across the stream"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "bloqueo-creativo-preguntas-guia-interior",
+   "title": "¿Atascado en un borrador? Cinco preguntas para hacerle a tu guía interior sobre el bloqueo creativo",
+   "seo_title": "Bloqueo creativo: 5 preguntas para tu guía interior",
+   "desc": "Nueve versiones de la primera línea, todas sin vida. Ante un bloqueo creativo, «¿por qué no me sale?» no ayuda; estas cinco preguntas a tu guía interior, sí.",
+   "kw": "bloqueo creativo, bloqueo mental, bloqueo del escritor, cómo salir de un bloqueo mental, falta de inspiración, síndrome de la hoja en blanco, cómo superar un bloqueo creativo",
+   "photo": {
+    "src": "es/bloqueo-creativo-preguntas-guia-interior.webp",
+    "src_s": "es/bloqueo-creativo-preguntas-guia-interior-640.webp",
+    "vig": "es/bloqueo-creativo-preguntas-guia-interior-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monje meditando con pinceles y un papel en blanco a su lado, ante un gran buda de piedra entre cascadas"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2125,
@@ -22320,6 +22614,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "active-imagination-jung-exercise",
+   "title": "Active Imagination: How to Hold a Conversation With an Image That Won’t Leave You Alone",
+   "seo_title": "Active Imagination: Jung’s Way to Talk With an Image",
+   "desc": "Active imagination is Jung’s way of meeting an image instead of explaining it. Try a 15-minute dialogue on paper with a dream figure, with safety lines.",
+   "kw": "active imagination, jung active imagination, what is active imagination, dream figures, active imagination technique, active imagination exercise, how to do active imagination, dialogue with the unconscious",
+   "photo": {
+    "src": "en/active-imagination-jung-exercise.webp",
+    "src_s": "en/active-imagination-jung-exercise-640.webp",
+    "vig": "en/active-imagination-jung-exercise-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk talking with a translucent blue veiled figure across a smoking bowl, on a sunlit terrace"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -22348,7 +22661,7 @@
    "p65",
    "p09"
   ],
-  "publish_at": "2027-01-11T00:05",
+  "publish_at": "2027-07-03T00:05",
   "published": null,
   "es": {
    "slug": "espacios-liminales-que-son",
@@ -22363,6 +22676,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Viajero con un farol cruzando un gran portón de piedra, con otros arcos abiertos entre la niebla"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "liminal-spaces-why-they-feel-strange",
+   "title": "Liminal Spaces: Why Doorways, Empty Corridors, and In-Between Moments Feel Charged",
+   "seo_title": "Liminal Spaces: Why Empty Hallways and Doorways Feel Odd",
+   "desc": "Liminal spaces are made to pass through, not to stay in. See where the word liminal comes from, why thresholds feel charged and try a five-minute pause.",
+   "kw": "liminal spaces, liminal space, liminal, liminal space meaning, what is a liminal space, liminal state, liminal spaces examples, why do liminal spaces feel weird",
+   "photo": {
+    "src": "en/liminal-spaces-why-they-feel-strange.webp",
+    "src_s": "en/liminal-spaces-why-they-feel-strange-640.webp",
+    "vig": "en/liminal-spaces-why-they-feel-strange-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Dark silhouette standing in a lit stone archway, a vaulted gallery opening onto the night sky"
    },
    "schemas": [],
    "insert": null,
@@ -22396,8 +22728,46 @@
    "p61",
    "p48"
   ],
-  "publish_at": "2027-02-07T00:05",
-  "published": null
+  "publish_at": "2027-07-04T00:05",
+  "published": null,
+  "en": {
+   "slug": "lighting-a-candle-for-the-dead",
+   "title": "Why We Light a Candle for the Dead: The Quiet Logic of Remembrance Rituals",
+   "seo_title": "Lighting a Candle for the Dead: A Simple Ritual at Home",
+   "desc": "Lighting a candle for the dead gives a whole group one place to look. See why this grief ritual works so well and create a simple remembrance at home.",
+   "kw": "lighting a candle for the dead, grief rituals, ways to remember a loved one, candle lighting ceremony, light a candle for a loved one, why do we light candles for the dead, death anniversary",
+   "photo": {
+    "src": "en/lighting-a-candle-for-the-dead.webp",
+    "src_s": "en/lighting-a-candle-for-the-dead-640.webp",
+    "vig": "en/lighting-a-candle-for-the-dead-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk holding a small flame by the river at dusk, floating lights drifting away on the water"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "homenaje-a-un-ser-querido-fallecido-vela",
+   "title": "Por qué encendemos una vela por los difuntos: la lógica silenciosa de los rituales de recuerdo",
+   "seo_title": "Homenaje a un ser querido fallecido: el ritual de la vela",
+   "desc": "Una cerilla, una pausa, un nombre. El homenaje a un ser querido fallecido puede caber en una vela, en casa o en grupo, también si la relación fue difícil.",
+   "kw": "homenaje a un ser querido fallecido, encender una vela, velas para difuntos, aniversario de fallecimiento, ritual de despedida, rituales de duelo, significado de encender una vela, cómo recordar a un ser querido fallecido",
+   "photo": {
+    "src": "es/homenaje-a-un-ser-querido-fallecido-vela.webp",
+    "src_s": "es/homenaje-a-un-ser-querido-fallecido-vela-640.webp",
+    "vig": "es/homenaje-a-un-ser-querido-fallecido-vela-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Hombre de espaldas que acerca una cerilla a un farol, junto a un retrato antiguo y flores secas"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2128,
@@ -22425,8 +22795,46 @@
    "p68",
    "p62"
   ],
-  "publish_at": "2027-01-02T00:05",
-  "published": null
+  "publish_at": "2027-07-05T00:05",
+  "published": null,
+  "en": {
+   "slug": "door-symbolism-recurring-door-meditation",
+   "title": "The Door That Keeps Showing Up: Working With Recurring Doorways in Meditation",
+   "seo_title": "Door Symbolism: When the Same Door Keeps Showing Up",
+   "desc": "Door symbolism often points to opportunity or transition, but your door may mean something else. Describe it first, then turn it into a question you can use.",
+   "kw": "door symbolism, door meaning, doors in dreams, dream about doors, what does a door symbolize, open door meaning, door dream meaning, door spiritual meaning, seeing doors in meditation",
+   "photo": {
+    "src": "en/door-symbolism-recurring-door-meditation.webp",
+    "src_s": "en/door-symbolism-recurring-door-meditation-640.webp",
+    "vig": "en/door-symbolism-recurring-door-meditation-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated before an open wooden gate that reveals one frame after another, all filled with light"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "visiones-al-meditar-puerta-recurrente",
+   "title": "La puerta que no deja de aparecer: cómo trabajar con puertas recurrentes en la meditación",
+   "seo_title": "Visiones al meditar: ¿y si siempre aparece una puerta?",
+   "desc": "Tercera sesión de la semana y vuelve la puerta de madera en mitad del prado. Con las visiones al meditar, primero revisa la grabación; luego, describe.",
+   "kw": "visiones al meditar, puerta significado espiritual, soñar con una puerta cerrada, imágenes al meditar, simbolismo de la puerta, qué significa ver una puerta al meditar",
+   "photo": {
+    "src": "es/visiones-al-meditar-puerta-recurrente.webp",
+    "src_s": "es/visiones-al-meditar-puerta-recurrente-640.webp",
+    "vig": "es/visiones-al-meditar-puerta-recurrente-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Persona con túnica que toca la primera de cinco hojas de madera alineadas en medio de un salar"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2129,
@@ -22454,8 +22862,46 @@
    "p58",
    "p17"
   ],
-  "publish_at": "2027-02-10T00:05",
-  "published": null
+  "publish_at": "2027-07-06T00:05",
+  "published": null,
+  "en": {
+   "slug": "bridge-symbolism-in-stories",
+   "title": "Halfway Across: What Bridges Mean in Stories of Transformation",
+   "seo_title": "Bridge Symbolism: What Bridges Mean in Stories of Change",
+   "desc": "Bridge symbolism begins with the crossing, not the bridge. See four things a bridge does in a story, read one as a transition and write your own scene.",
+   "kw": "bridge symbolism, bridge meaning, bridge metaphor, what do bridges symbolize, bridge spiritual meaning, crossing a bridge meaning, symbolism of bridges in literature",
+   "photo": {
+    "src": "en/bridge-symbolism-in-stories.webp",
+    "src_s": "en/bridge-symbolism-in-stories-640.webp",
+    "vig": "en/bridge-symbolism-in-stories-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Traveler with a staff and a straw hat standing in the middle of a curved stone footbridge over a lotus pond"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "metafora-del-puente-significado",
+   "title": "A mitad del puente: qué significan los puentes en las historias de transformación",
+   "seo_title": "Metáfora del puente: qué significa cruzarlo en una historia",
+   "desc": "Dos mujeres en mitad del mismo puente: una vuelve tras once años, la otra se marcha. La metáfora del puente sirve para contar esos cambios, y también el tuyo.",
+   "kw": "metáfora del puente, cambio personal, puente significado espiritual, cruzar un puente, transformación personal, simbolismo del puente, significado de los puentes, qué simboliza un puente",
+   "photo": {
+    "src": "es/metafora-del-puente-significado.webp",
+    "src_s": "es/metafora-del-puente-significado-640.webp",
+    "vig": "es/metafora-del-puente-significado-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Viajero con mochila que mira una brújula sobre tablones colgantes, entre una cantera y un huerto verde"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2130,
@@ -22483,8 +22929,46 @@
    "p13",
    "p35"
   ],
-  "publish_at": "2026-12-31T00:05",
-  "published": null
+  "publish_at": "2027-07-07T00:05",
+  "published": null,
+  "en": {
+   "slug": "river-symbolism-in-literature",
+   "title": "The River Keeps Moving: Why Writers Use Rivers to Tell Stories About Change",
+   "seo_title": "River Symbolism: Why Writers Use Rivers to Show Change",
+   "desc": "River symbolism puts change and continuity in one frame. See five river features and what each does in a scene, then reflect on a river image of your own.",
+   "kw": "river symbolism, water symbolism, symbolism in literature, literary symbols, river metaphor, what does a river symbolize, you can't step in the same river twice, river spiritual meaning, symbolism of rivers in literature",
+   "photo": {
+    "src": "en/river-symbolism-in-literature.webp",
+    "src_s": "en/river-symbolism-in-literature-640.webp",
+    "vig": "en/river-symbolism-in-literature-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Man writing on a bench beside fast water, autumn trees and a small stone bridge on the far bank"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "todo-fluye-rio-historias-de-cambio",
+   "title": "El río sigue fluyendo: por qué los escritores usan los ríos para contar historias de cambio",
+   "seo_title": "Todo fluye: por qué el río cuenta historias de cambio",
+   "desc": "Un hombre vuelve a la piedra donde pescaba de niño; el agua ya no es la misma. Todo fluye, y los escritores lo aprovechan: cinco elementos del río, uno a uno.",
+   "kw": "todo fluye, río de la vida, simbolismo en la literatura, símbolos literarios, metáfora del río, río significado espiritual, nadie se baña dos veces en el mismo río, simbolismo del río",
+   "photo": {
+    "src": "es/todo-fluye-rio-historias-de-cambio.webp",
+    "src_s": "es/todo-fluye-rio-historias-de-cambio-640.webp",
+    "vig": "es/todo-fluye-rio-historias-de-cambio-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Persona que suelta un barco de papel en la corriente, con un cuaderno abierto sobre una piedra"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2131,
@@ -22512,8 +22996,46 @@
    "p29",
    "p55"
   ],
-  "publish_at": "2027-02-19T00:05",
-  "published": null
+  "publish_at": "2027-07-08T00:05",
+  "published": null,
+  "en": {
+   "slug": "mirror-symbolism-self-knowledge",
+   "title": "What the Mirror Can’t Show You: How Reflections Became Symbols of Self-Knowledge",
+   "seo_title": "Mirror Symbolism: Narcissus, the Queen and Self-Knowledge",
+   "desc": "Mirror symbolism runs from Narcissus to the queen’s looking glass. Read three classic mirror stories, then use a reflection to learn something you can test.",
+   "kw": "mirror symbolism, mirror meaning, mirrors in dreams, mirror spiritual meaning, what does a mirror symbolize, mirror dream meaning, symbolism of mirrors in literature",
+   "photo": {
+    "src": "en/mirror-symbolism-self-knowledge.webp",
+    "src_s": "en/mirror-symbolism-self-knowledge-640.webp",
+    "vig": "en/mirror-symbolism-self-knowledge-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk with closed eyes sitting by a pond, across from a tall carved looking glass that holds only light"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "simbolismo-del-espejo-autoconocimiento",
+   "title": "Lo que el espejo no puede mostrarte: cómo los reflejos se convirtieron en símbolos del autoconocimiento",
+   "seo_title": "Simbolismo del espejo: Narciso, los mitos y los sueños",
+   "desc": "Un espejo muestra tu aspecto, no por qué pareces cansado. De Narciso a tus sueños, el simbolismo del espejo trata justo de todo lo que el cristal se calla.",
+   "kw": "simbolismo del espejo, mito de narciso, mirarse al espejo, soñar con espejos, qué significa soñar con espejos, espejo significado espiritual, qué simboliza el espejo, autoconocimiento",
+   "photo": {
+    "src": "es/simbolismo-del-espejo-autoconocimiento.webp",
+    "src_s": "es/simbolismo-del-espejo-autoconocimiento-640.webp",
+    "vig": "es/simbolismo-del-espejo-autoconocimiento-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Artesano arrodillado ante un gran cristal curvo donde aparece un ojo enorme, en una cúpula de madera"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2133,
@@ -22541,7 +23063,7 @@
    "p57",
    "p51"
   ],
-  "publish_at": "2027-01-01T00:05",
+  "publish_at": "2027-07-09T00:05",
   "published": null,
   "es": {
    "slug": "cruzar-el-umbral-guardian-cambio",
@@ -22556,6 +23078,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Persona de pie ante un guardián con capa y farol, en un arco entre un jardín de otoño y otro en flor"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "threshold-guardian-ready-for-change",
+   "title": "The Gatekeeper’s Question: Using the Threshold Guardian to Test Whether You’re Ready for Change",
+   "seo_title": "Threshold Guardian: Are You Ready for Change, or Not Yet?",
+   "desc": "A threshold guardian slows the traveler at the gate with one question. Borrow the figure for a ten-minute dialogue and test whether you’re ready for change.",
+   "kw": "threshold guardian, crossing the threshold, fear of change, hero's journey archetypes, ready for change, what is a threshold guardian, threshold guardian examples, how to know when it's time for a change, am i ready for change",
+   "photo": {
+    "src": "en/threshold-guardian-ready-for-change.webp",
+    "src_s": "en/threshold-guardian-ready-for-change-640.webp",
+    "vig": "en/threshold-guardian-ready-for-change-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Traveler with a backpack stopping before a great stone gate watched by two armored statues"
    },
    "schemas": [],
    "insert": null,
@@ -22589,7 +23130,7 @@
    "p47",
    "p45"
   ],
-  "publish_at": "2027-01-19T00:05",
+  "publish_at": "2027-07-10T00:05",
   "published": null,
   "es": {
    "slug": "intuicion-corazonada-o-patron",
@@ -22604,6 +23145,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Persona pensativa ante un escritorio con mapas, mirando una bandada de pájaros y un valle al anochecer"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "intuition-gut-feeling-or-hidden-pattern",
+   "title": "Gut Feeling or Hidden Pattern? How to Tell What Your Intuition Is Actually Doing",
+   "seo_title": "Intuition: How to Tell a Gut Feeling From a Hidden Pattern",
+   "desc": "Intuition is often a pattern you noticed before you had words for it. Learn when a gut feeling deserves your trust and test it with a three-line method.",
+   "kw": "intuition, gut feeling, trust your gut, gut instinct, what is intuition, how to trust your gut, how to trust your intuition",
+   "photo": {
+    "src": "en/intuition-gut-feeling-or-hidden-pattern.webp",
+    "src_s": "en/intuition-gut-feeling-or-hidden-pattern-640.webp",
+    "vig": "en/intuition-gut-feeling-or-hidden-pattern-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Woman sitting cross-legged at sunset, a small light glowing at her belly and fine golden spirals in the sky"
    },
    "schemas": [],
    "insert": null,
@@ -22657,6 +23217,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "recurring-symbols-one-week-log",
+   "title": "The Heron Keeps Coming Back: A Field Method for Tracking Symbols Across Dreams, Meditation, and Daily Life",
+   "seo_title": "Recurring Symbols: A One-Week Method to Track What Returns",
+   "desc": "Recurring symbols in dreams, meditation and daily life deserve a log before a verdict. Run a one-week experiment and turn what returns into a question.",
+   "kw": "recurring symbols, dream symbols, signs from the universe, symbol journal, keep seeing the same animal, seeing the same symbol everywhere",
+   "photo": {
+    "src": "en/recurring-symbols-one-week-log.webp",
+    "src_s": "en/recurring-symbols-one-week-log-640.webp",
+    "vig": "en/recurring-symbols-one-week-log-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk with an open notebook by a marsh, one grey bird standing in the water and another taking off"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -22700,6 +23279,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Persona sentada bajo un árbol con un cuaderno, mirando el cielo donde las estrellas forman un perfil"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "apophenia-seeing-patterns-in-coincidences",
+   "title": "Apophenia: Why Your Brain Connects Dots That May Not Be Connected",
+   "seo_title": "Apophenia: Why Your Brain Sees Patterns in Coincidences",
+   "desc": "Apophenia is the tendency to see meaningful patterns where none is established. Learn how pareidolia fits in and give your next coincidence a fair hearing.",
+   "kw": "apophenia, pareidolia, what is apophenia, apophenia vs pareidolia, meaningful coincidences, seeing patterns everywhere, why do coincidences happen",
+   "photo": {
+    "src": "en/apophenia-seeing-patterns-in-coincidences.webp",
+    "src_s": "en/apophenia-seeing-patterns-in-coincidences-640.webp",
+    "vig": "en/apophenia-seeing-patterns-in-coincidences-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk looking up at a starry sky where thin golden lines join the stars into shapes"
    },
    "schemas": [],
    "insert": null,
@@ -22753,6 +23351,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "feeling-stuck-floating-island-visualization",
+   "title": "Floating Island Visualization: See Your Problem From Above the Clouds",
+   "seo_title": "Feeling Stuck? See Your Problem From Above the Clouds",
+   "desc": "Feeling stuck on one decision? Rise to a floating island in a ten-minute visualization, set the problem down on a wall and look at it from a distance.",
+   "kw": "feeling stuck, floating meditation, visualization exercises, floating on a cloud, how to make a difficult decision, cloud meditation, how to gain perspective, cloud visualization, visualization for problem solving",
+   "photo": {
+    "src": "en/feeling-stuck-floating-island-visualization.webp",
+    "src_s": "en/feeling-stuck-floating-island-visualization-640.webp",
+    "vig": "en/feeling-stuck-floating-island-visualization-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated on a hovering rock, looking at gardens in mid-air, one of them carrying a stone maze"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -22781,7 +23398,7 @@
    "p10",
    "p20"
   ],
-  "publish_at": "2027-04-16T00:05",
+  "publish_at": "2027-07-11T00:05",
   "published": null,
   "es": {
    "slug": "curiosidad-despertarla-biblioteca-celeste",
@@ -22796,6 +23413,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Persona sentada ante una inmensa biblioteca entre nubes y estrellas, con libros que flotan en el aire"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "how-to-be-more-curious-library",
+   "title": "Celestial Library Meditation: A Visualization to Wake Up Your Curiosity",
+   "seo_title": "How to Be More Curious: Visit a Library Under the Stars",
+   "desc": "How to be more curious when a free afternoon feels like a blank wall? Visit an imagined library under the stars and leave with one question to chase.",
+   "kw": "how to be more curious, intellectual curiosity, curious mind, spark curiosity, why is curiosity important, curiosity exercises, library meditation, library visualization",
+   "photo": {
+    "src": "en/how-to-be-more-curious-library.webp",
+    "src_s": "en/how-to-be-more-curious-library-640.webp",
+    "vig": "en/how-to-be-more-curious-library-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk on a terrace under the Milky Way, open books flying toward tall shelves and a golden observatory"
    },
    "schemas": [],
    "insert": null,
@@ -22849,6 +23485,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "childhood-memories-train-meditation",
+   "title": "Train of Memories Meditation: Revisit Old Places Through a Carriage Window",
+   "seo_title": "Childhood Memories: A Train Ride Past the Places You Knew",
+   "desc": "Childhood memories can be visited gently, through a train window. Plan one or two stops, let old places slide by and write down what you truly remember.",
+   "kw": "childhood memories, memory lane, feeling nostalgic, happy memories, memory meditation, how to remember childhood memories, train meditation",
+   "photo": {
+    "src": "en/childhood-memories-train-meditation.webp",
+    "src_s": "en/childhood-memories-train-meditation-640.webp",
+    "vig": "en/childhood-memories-train-meditation-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk sitting in an old railway compartment, villages, a pagoda and blossom trees passing outside"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -22892,6 +23547,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Monje sentado de espaldas en una cueva de hielo, con un farol, cristales y una cascada helada"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "stillness-meditation-ice-cave",
+   "title": "Ice Cave Meditation: Blue Light, a Single Echo, and Deep Stillness",
+   "seo_title": "Stillness Meditation: Blue Light and an Echo in an Ice Cave",
+   "desc": "Stillness can feel like a real place. Picture an ice cave lit in blue, follow one echo until it fades and rest in the gap of silence that comes after it.",
+   "kw": "stillness, stillness meditation, inner stillness, deep relaxation, how to be still, cave meditation, how to find stillness, blue light meditation, ice cave meditation",
+   "photo": {
+    "src": "en/stillness-meditation-ice-cave.webp",
+    "src_s": "en/stillness-meditation-ice-cave-640.webp",
+    "vig": "en/stillness-meditation-ice-cave-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated in the snow under blue icicles, facing a still pool with a few rings on the water"
    },
    "schemas": [],
    "insert": null,
@@ -22945,6 +23619,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "impermanence-meditation-ancient-ruins",
+   "title": "Ancient Ruins Meditation: Reading What Time Leaves Behind",
+   "seo_title": "Impermanence Meditation: What Ancient Ruins Leave Behind",
+   "desc": "Impermanence is easier to feel than to explain. Walk up to an imagined ruin for 12 minutes, study one stone and a doorway, then look at your home anew.",
+   "kw": "impermanence, ancient ruins, passage of time, time meditation, everything is temporary, impermanence meditation, meditation on impermanence, ruins meditation",
+   "photo": {
+    "src": "en/impermanence-meditation-ancient-ruins.webp",
+    "src_s": "en/impermanence-meditation-ancient-ruins-640.webp",
+    "vig": "en/impermanence-meditation-ancient-ruins-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated on a carved stone among overgrown temples, tree roots and worn inscribed tablets"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -22973,8 +23666,46 @@
    "p62",
    "p60"
   ],
-  "publish_at": "2027-01-03T00:05",
-  "published": null
+  "publish_at": "2027-07-12T00:05",
+  "published": null,
+  "en": {
+   "slug": "inner-sanctuary-mountain-meditation",
+   "title": "Taoist Mountain Meditation: Building a Sanctuary Out of Empty Space",
+   "seo_title": "Inner Sanctuary: A Mountain Meditation Built on Empty Space",
+   "desc": "Build an inner sanctuary with almost nothing: a bench, one plain object and a wide opening onto the sky. A visualization inspired by Taoist philosophy.",
+   "kw": "inner sanctuary, taoist philosophy, empty mind, mountain visualization, taoist mountain, usefulness of emptiness, taoist visualization",
+   "photo": {
+    "src": "en/inner-sanctuary-mountain-meditation.webp",
+    "src_s": "en/inner-sanctuary-mountain-meditation-640.webp",
+    "vig": "en/inner-sanctuary-mountain-meditation-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Bearded man with a topknot sitting on a cliff, small temples half hidden in the mist below"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "meditacion-de-la-montana-refugio-taoista",
+   "title": "Meditación taoísta de la montaña: construir un refugio con espacio vacío",
+   "seo_title": "Meditación de la montaña: un refugio taoísta casi vacío",
+   "desc": "Treinta radios comparten un cubo, y el hueco del centro hace útil la rueda. Con esa idea, la meditación de la montaña te da un refugio con espacio libre.",
+   "kw": "meditación de la montaña, tao te ching, daodejing, meditación tao, vacío taoísmo, el vacío en el tao, meditación guiada montaña, cómo hacer la meditación de la montaña",
+   "photo": {
+    "src": "es/meditacion-de-la-montana-refugio-taoista.webp",
+    "src_s": "es/meditacion-de-la-montana-refugio-taoista-640.webp",
+    "vig": "es/meditacion-de-la-montana-refugio-taoista-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monje sentado en una casa abierta dentro de la roca, con la niebla que entra por los huecos"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2143,
@@ -23042,7 +23773,45 @@
   ],
   "publish_at": "2026-12-19T00:05",
   "published": "2026-12-19",
-  "faq_titre": "Relaxation guidée du soir : questions fréquentes"
+  "faq_titre": "Relaxation guidée du soir : questions fréquentes",
+  "en": {
+   "slug": "relaxing-meditation-desert-oasis",
+   "title": "Desert Oasis Meditation: A 10-Minute Pause to End a Draining Day",
+   "seo_title": "Relaxing Meditation to End a Draining Day in 10 Minutes",
+   "desc": "A relaxing meditation for evenings when the workday follows you home. Walk from hot sand into deep shade, sit by still water and set the day down.",
+   "kw": "relaxing meditation, evening meditation, how to unwind, end of day meditation, 10 minute relaxation, how to relax after a long day, how to unwind after a long day, 10 minute evening meditation, meditation after work",
+   "photo": {
+    "src": "en/relaxing-meditation-desert-oasis.webp",
+    "src_s": "en/relaxing-meditation-desert-oasis-640.webp",
+    "vig": "en/relaxing-meditation-desert-oasis-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seen from above beside a round turquoise pool among the dunes, palm trees, tents and rugs around"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "es": {
+   "slug": "meditacion-para-relajarse-oasis-desierto",
+   "title": "Meditación del oasis en el desierto: una pausa de 10 minutos para cerrar un día agotador",
+   "seo_title": "Meditación para relajarse: el oasis en el desierto",
+   "desc": "Ya estás en casa, pero tu cuerpo sigue a ritmo de oficina. Esta meditación para relajarse va de la arena a la sombra y al agua, en diez minutos o en tres.",
+   "kw": "meditación para relajarse, oasis en el desierto, meditación relajante, meditación para desconectar, meditación después del trabajo, visualización para relajarse, cómo relajarse al final del día, desconectar del trabajo en casa",
+   "photo": {
+    "src": "es/meditacion-para-relajarse-oasis-desierto.webp",
+    "src_s": "es/meditacion-para-relajarse-oasis-desierto-640.webp",
+    "vig": "es/meditacion-para-relajarse-oasis-desierto-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Persona tumbada al borde de una poza entre dunas, con los pies en el agua y palmeras alrededor"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  }
  },
  {
   "num": 2146,
@@ -23085,6 +23854,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Monje al borde de un acantilado, mirando un templo dorado suspendido entre nubes y cascadas"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "life-transitions-guided-visualization",
+   "title": "Temple in the Sky: A Guided Visualization for Life’s In-Between Seasons",
+   "seo_title": "Life Transitions: A Meditation for the In-Between Season",
+   "desc": "Life transitions leave a gap between the old chapter and the new one. Visit a quiet temple above the clouds, name the change and leave with one small step.",
+   "kw": "life transitions, feeling lost in life, big life changes, how to adapt to change, adjusting to change, life transition meditation, guided visualization for change, sky temple meditation",
+   "photo": {
+    "src": "en/life-transitions-guided-visualization.webp",
+    "src_s": "en/life-transitions-guided-visualization-640.webp",
+    "vig": "en/life-transitions-guided-visualization-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk on a ledge looking up at golden pagodas on a floating mountain, blossom and autumn leaves overhead"
    },
    "schemas": [],
    "insert": null,
@@ -23138,6 +23926,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "self-reflection-exercise-three-mirrors",
+   "title": "Hall of Mirrors Meditation: Three Reflections of One Moment You Keep Replaying",
+   "seo_title": "Self-Reflection Exercise: Three Mirrors for One Moment",
+   "desc": "Self-reflection can slip into replaying the same scene. Walk past three mirrors: what happened, what mattered to you and how it looked to someone else.",
+   "kw": "self reflection, how to change your perspective, how to stop dwelling on the past, overthinking social situations, how to stop replaying things in your head, self reflection meditation, seeing things from another perspective, why do i keep replaying moments in my head",
+   "photo": {
+    "src": "en/self-reflection-exercise-three-mirrors.webp",
+    "src_s": "en/self-reflection-exercise-three-mirrors-640.webp",
+    "vig": "en/self-reflection-exercise-three-mirrors-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated under carved arches with three gilded frames, each one showing a different meeting"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23181,6 +23988,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Isla circular vista desde arriba por la noche, con farolillos en el agua y una persona meditando en el centro"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "night-meditation-island-after-dark",
+   "title": "Island at Night: Revisiting a Meditation Setting After the Sun Goes Down",
+   "seo_title": "Night Meditation: Walk One Island at Noon and After Dark",
+   "desc": "This night meditation takes you down the same island path twice, at noon and after dark. Notice what your senses pick up, then keep the night walk for bed.",
+   "kw": "night meditation, nighttime meditation, moonlight meditation, meditation in the dark, guided night meditation, island visualization, tropical island meditation",
+   "photo": {
+    "src": "en/night-meditation-island-after-dark.webp",
+    "src_s": "en/night-meditation-island-after-dark-640.webp",
+    "vig": "en/night-meditation-island-after-dark-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk by a dark lake under a full moon, a stone lantern lit and lotus flowers glowing on the water"
    },
    "schemas": [],
    "insert": null,
@@ -23234,6 +24060,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "jumping-to-conclusions-planet-meditation",
+   "title": "Unknown Planet Meditation: Practicing Curiosity Before Judgment",
+   "seo_title": "Jumping to Conclusions? Try the Unknown Planet Meditation",
+   "desc": "Jumping to conclusions takes a split second. Land on a planet where nothing has a name yet and practice telling an observation from a guess in six minutes.",
+   "kw": "jumping to conclusions, observation vs inference, beginner's mind, how to be less judgmental, mindful observation, non judgmental awareness, how to stop jumping to conclusions, planet meditation",
+   "photo": {
+    "src": "en/jumping-to-conclusions-planet-meditation.webp",
+    "src_s": "en/jumping-to-conclusions-planet-meditation-640.webp",
+    "vig": "en/jumping-to-conclusions-planet-meditation-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk on a round stone in a temple court, pink rock towers, glowing plants and a ringed world in the sky"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23244,18 +24089,17 @@
   "desc": "Rester concentré, c’est surtout savoir revenir. Sous l’arbre de la Bodhi, trouve ton vrai point d’ancrage, garde l’image simple et accueille la distraction.",
   "kw": "rester concentré, bodhi, arbre de bouddha, éveil de bouddha, figuier sacré, se laisser distraire, comment rester concentré en méditant",
   "photo": {
-   "src": "es/arbol-bodhi-meditacion-mente-distraida.webp",
-   "src_s": "es/arbol-bodhi-meditacion-mente-distraida-640.webp",
-   "vig": "es/arbol-bodhi-meditacion-mente-distraida-vig.webp",
+   "src": "fr/rester-concentre-arbre-de-la-bodhi.webp",
+   "src_s": "fr/rester-concentre-arbre-de-la-bodhi-640.webp",
+   "vig": "fr/rester-concentre-arbre-de-la-bodhi-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monje al pie de un gran árbol, tranquilo entre pájaros, mariposas, una ardilla y monos a lo lejos"
+   "alt": "Moine assis au pied d’un immense figuier sacré, entre deux temples ornés de guirlandes et de fanions"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "lieux",
   "cat": "buddhist",
   "serie": "quotidien",
@@ -23263,7 +24107,7 @@
    "p69",
    "p68"
   ],
-  "publish_at": "2027-01-29T00:05",
+  "publish_at": "2027-07-13T00:05",
   "published": null,
   "es": {
    "slug": "arbol-bodhi-meditacion-mente-distraida",
@@ -23283,6 +24127,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "wandering-mind-bodhi-tree-meditation",
+   "title": "Bodhi Tree Meditation: How to Come Back When Your Mind Wanders",
+   "seo_title": "Wandering Mind? A Bodhi Tree Meditation for Coming Back",
+   "desc": "A wandering mind isn’t a failed meditation. Picture yourself beneath a bodhi tree, find a real anchor in your hands and practice the moment you come back.",
+   "kw": "wandering mind, bodhi tree, buddha tree, bodhi tree meaning, what is the bodhi tree, buddha under the bodhi tree, mind wandering during meditation, how to stop your mind from wandering during meditation, why does my mind wander when i meditate",
+   "photo": {
+    "src": "en/wandering-mind-bodhi-tree-meditation.webp",
+    "src_s": "en/wandering-mind-bodhi-tree-meditation-640.webp",
+    "vig": "en/wandering-mind-bodhi-tree-meditation-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated among the roots of a huge fig, sunlight behind the head and a few leaves drifting down"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23293,18 +24156,17 @@
   "desc": "Regarde le reflet dans l’eau d’une pagode à cinq étages se briser, puis se reformer. Une seule ride à suivre, et ton attention retrouve le calme d’après.",
   "kw": "reflet dans l’eau, pagode, temple japonais, pagode japonaise, méditation japonaise, méditation eau, méditation lac",
   "photo": {
-   "src": "es/pagoda-japonesa-meditacion-reflejo-agua.webp",
-   "src_s": "es/pagoda-japonesa-meditacion-reflejo-agua-640.webp",
-   "vig": "es/pagoda-japonesa-meditacion-reflejo-agua-vig.webp",
+   "src": "fr/reflet-dans-l-eau-pagode-japonaise.webp",
+   "src_s": "fr/reflet-dans-l-eau-pagode-japonaise-640.webp",
+   "vig": "fr/reflet-dans-l-eau-pagode-japonaise-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monje sentado a la orilla de un lago con ondas suaves, frente a una pagoda y cerezos en flor"
+   "alt": "Moine au bord d’un étang où une feuille tombe et trouble les reflets d’une tour rouge à cinq toits"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "lieux",
   "cat": "sacred",
   "serie": "quotidien",
@@ -23332,6 +24194,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "lake-meditation-pagoda-reflection",
+   "title": "Japanese Pagoda Meditation: Watching a Reflection Break and Re-form on Still Water",
+   "seo_title": "Lake Meditation: Watch a Pagoda’s Reflection Re-Form",
+   "desc": "In this lake meditation, a pagoda’s reflection breaks with a ripple, then comes back together. Follow one ripple, with a sound version and an open-eye one.",
+   "kw": "lake meditation, japanese pagoda, water reflection, japanese meditation, water meditation, still water meditation, japanese garden meditation",
+   "photo": {
+    "src": "en/lake-meditation-pagoda-reflection.webp",
+    "src_s": "en/lake-meditation-pagoda-reflection-640.webp",
+    "vig": "en/lake-meditation-pagoda-reflection-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk on a wooden veranda as a fallen leaf ripples the mirror image of a red five-storey tower"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23342,18 +24223,17 @@
   "desc": "Marche en pensée dans un jardin à la française : une allée droite, une trouée dans la haie, un détour qui change tout. Douze minutes à travers Versailles.",
   "kw": "jardin à la française, jardins de versailles, casser la routine, bosquets de versailles, sortir de sa routine, méditation jardin, promenade imaginaire",
   "photo": {
-   "src": "es/jardines-de-versalles-meditacion-guiada.webp",
-   "src_s": "es/jardines-de-versalles-meditacion-guiada-640.webp",
-   "vig": "es/jardines-de-versalles-meditacion-guiada-vig.webp",
+   "src": "fr/jardin-a-la-francaise-meditation-versailles.webp",
+   "src_s": "fr/jardin-a-la-francaise-meditation-versailles-640.webp",
+   "vig": "fr/jardin-a-la-francaise-meditation-versailles-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Paseante con capa y bastón ante un gran jardín francés con setos, fuentes y un palacio al fondo"
+   "alt": "Moine assis devant des parterres taillés, des fontaines et la façade du château, entre les rosiers"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "lieux",
   "cat": "sacred",
   "serie": "quotidien",
@@ -23381,6 +24261,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "garden-meditation-versailles-walk",
+   "title": "Versailles Garden Guided Meditation: A Walk Where One Turn Changes Everything",
+   "seo_title": "Garden Meditation: A Versailles Walk With One Side Path",
+   "desc": "This garden meditation borrows the long avenues of Versailles. Walk a straight path, take one sideways step and see what changes, in about twelve minutes.",
+   "kw": "garden meditation, gardens of versailles, versailles garden, french garden, guided walking meditation, garden visualization, secret garden meditation, guided garden meditation, peaceful garden meditation",
+   "photo": {
+    "src": "en/garden-meditation-versailles-walk.webp",
+    "src_s": "en/garden-meditation-versailles-walk-640.webp",
+    "vig": "en/garden-meditation-versailles-walk-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated on a stone plinth before clipped hedges, a round fountain and a long palace facade"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23391,18 +24290,17 @@
   "desc": "Ton imagination n’a pas besoin d’images nettes. Deux repères, une action, un son et une sensation suffisent à rendre crédible le lieu d’une visualisation.",
   "kw": "imagination, comment visualiser, visualisation mentale, exercice de visualisation, méditation visualisation, visualisation guidée, apprendre à visualiser, comment faire une visualisation",
   "photo": {
-   "src": "es/como-visualizar-una-escena-real.webp",
-   "src_s": "es/como-visualizar-una-escena-real-640.webp",
-   "vig": "es/como-visualizar-una-escena-real-vig.webp",
+   "src": "fr/imagination-rendre-un-lieu-imaginaire-reel.webp",
+   "src_s": "fr/imagination-rendre-un-lieu-imaginaire-reel-640.webp",
+   "vig": "fr/imagination-rendre-un-lieu-imaginaire-reel-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Silueta sentada en un acantilado, frente a un paisaje de islas y cascadas que se forma entre nubes"
+   "alt": "Moine assis sur un rocher, un ruban de couleurs qui s’enroule au-dessus de petits temples suspendus"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "visualisation",
   "serie": "quotidien",
@@ -23430,6 +24328,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "how-to-visualize-guided-imagery",
+   "title": "What Makes Guided Imagery Feel Real? It’s Not How Clearly You See It",
+   "seo_title": "How to Visualize: What Makes Guided Imagery Feel Real",
+   "desc": "How to visualize when your mental images stay faint? What feels real depends less on clarity than you think. Add four ingredients and test two viewpoints.",
+   "kw": "how to visualize, mental imagery, vivid imagination, sensory imagery, meditation imagery, mind imagery, what is guided imagery, how to visualize better, guided imagery techniques",
+   "photo": {
+    "src": "en/how-to-visualize-guided-imagery.webp",
+    "src_s": "en/how-to-visualize-guided-imagery-640.webp",
+    "vig": "en/how-to-visualize-guided-imagery-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Round water garden seen from above, a monk on a mosaic at its lower edge with lanterns all around"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23440,18 +24357,17 @@
   "desc": "Un voyage sonore dans ta tête : choisis un son familier, donne-lui de la distance et suis ses mouvements. Idéal si les images ne te viennent pas en méditant.",
   "kw": "voyage sonore, ambiance sonore, fond sonore, scène sonore, comment visualiser sans images, imagination auditive, visualisation auditive",
   "photo": {
-   "src": "es/sonido-ambiente-crear-una-escena-que-oyes.webp",
-   "src_s": "es/sonido-ambiente-crear-una-escena-que-oyes-640.webp",
-   "vig": "es/sonido-ambiente-crear-una-escena-que-oyes-vig.webp",
+   "src": "fr/voyage-sonore-construire-une-scene.webp",
+   "src_s": "fr/voyage-sonore-construire-une-scene-640.webp",
+   "vig": "fr/voyage-sonore-construire-une-scene-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monje haciendo sonar un cuenco, rodeado de un gong, campanas y un carillón colgado de un árbol"
+   "alt": "Moine vu d’en haut au centre d’une mosaïque de lotus, entouré de bols chantants et d’ondes sur l’eau"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "visualisation",
   "serie": "quotidien",
@@ -23479,6 +24395,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "auditory-imagery-sound-visualization",
+   "title": "Sound-Only Guided Visualization: How to Build a Scene You Hear Instead of See",
+   "seo_title": "Auditory Imagery: Build a Scene You Hear Instead of See",
+   "desc": "Auditory imagery lets you build a place from sound alone. Start with one sound you know well, give it distance and write a short sound script of your own.",
+   "kw": "auditory imagery, sound imagery, sound visualization, audio meditation, guided visualization meditation script, how to imagine sounds, guided visualization without images",
+   "photo": {
+    "src": "en/auditory-imagery-sound-visualization.webp",
+    "src_s": "en/auditory-imagery-sound-visualization-640.webp",
+    "vig": "en/auditory-imagery-sound-visualization-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk beside a singing bowl, golden waves curling from wind chimes toward a distant temple"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23489,18 +24424,17 @@
   "desc": "Ta safe place n’a rien d’une carte postale : un fauteuil usé, une porte bleue, la pluie. Construis ce refuge couche par couche et rejoins-le en 30 secondes.",
   "kw": "safe place, lieu sûr, sentiment de sécurité, se sentir en sécurité, refuge intérieur, exercice du lieu sûr, lieu sûr imaginaire, comment créer un lieu sûr intérieur",
   "photo": {
-   "src": "es/lugar-seguro-crear-refugio-interior.webp",
-   "src_s": "es/lugar-seguro-crear-refugio-interior-640.webp",
-   "vig": "es/lugar-seguro-crear-refugio-interior-vig.webp",
+   "src": "fr/safe-place-creer-son-lieu-sur-interieur.webp",
+   "src_s": "fr/safe-place-creer-son-lieu-sur-interieur-640.webp",
+   "vig": "fr/safe-place-creer-son-lieu-sur-interieur-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Refugio iluminado con velas bajo las raíces de un gran árbol, con una persona meditando dentro"
+   "alt": "Moine assis sur un rocher, un chemin de lumière qui monte vers une petite maison éclairée sous un arbre"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "psy",
   "cat": "visualisation",
   "serie": "quotidien",
@@ -23528,6 +24462,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "peaceful-place-in-30-seconds",
+   "title": "How to Create a Personal Place of Rest You Can Return to in 30 Seconds",
+   "seo_title": "Peaceful Place: Build One You Can Return to in 30 Seconds",
+   "desc": "Create a peaceful place in your mind with three fixed details, such as an armchair, a blue door and rain. Build it once, then come back in 30 seconds.",
+   "kw": "peaceful place, happy place, safe place meditation, find your happy place, calming visualization, safe place exercise, happy place meditation, mental sanctuary, how to find your happy place",
+   "photo": {
+    "src": "en/peaceful-place-in-30-seconds.webp",
+    "src_s": "en/peaceful-place-in-30-seconds-640.webp",
+    "vig": "en/peaceful-place-in-30-seconds-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk sitting under a flowering tree with hanging wisteria, a cup and a small lantern close by"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23538,18 +24491,17 @@
   "desc": "Choisis ton monde imaginaire à l’envers : comment veux-tu te sentir à la fin ? Trois formats, un aide-mémoire des décors et une fin accordée à la suite.",
   "kw": "monde imaginaire, expérience immersive, immersion sonore, ambiance relaxante, méditation voyage, quelle méditation choisir, choisir une méditation, méditation imaginaire",
   "photo": {
-   "src": "es/mundos-imaginarios-elegir-una-meditacion.webp",
-   "src_s": "es/mundos-imaginarios-elegir-una-meditacion-640.webp",
-   "vig": "es/mundos-imaginarios-elegir-una-meditacion-vig.webp",
+   "src": "fr/monde-imaginaire-lequel-choisir-pour-mediter.webp",
+   "src_s": "fr/monde-imaginaire-lequel-choisir-pour-mediter-640.webp",
+   "vig": "fr/monde-imaginaire-lequel-choisir-pour-mediter-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Jardín visto desde arriba con caminos que llevan a una cascada, cerezos, niebla o un estanque de lotos"
+   "alt": "Moine assis au bord d’un bassin de lotus, bols chantants et encens près de lui, un pont au loin"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "bases",
   "cat": "visualisation",
   "serie": "quotidien",
@@ -23577,6 +24529,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "meditation-ideas-by-feeling",
+   "title": "How to Choose an Immersive Meditation by the Feeling You Want Afterward",
+   "seo_title": "Meditation Ideas: Choose a Scene by How You Want to Feel",
+   "desc": "Need meditation ideas? Start from how you want to feel afterward: sheltered, grounded, clear-headed or curious. A 20-second check and a cheat sheet help.",
+   "kw": "meditation ideas, meditation journey, meditation themes, guided meditation topics, guided meditation journey, relaxing places to imagine, what meditation should i listen to",
+   "photo": {
+    "src": "en/meditation-ideas-by-feeling.webp",
+    "src_s": "en/meditation-ideas-by-feeling-640.webp",
+    "vig": "en/meditation-ideas-by-feeling-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk under a pine by a misty lake, soft ribbons of yellow, pink and blue light crossing the valley"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23587,18 +24558,17 @@
   "desc": "Mémoire visuelle ou spatiale ? Tu retiens parfois mieux un lieu imaginaire qu’un café réel. Ce que dit la recherche et quatre étapes pour le garder.",
   "kw": "mémoire visuelle, améliorer sa mémoire, faux souvenirs, répétition espacée, mémoire spatiale, comment mieux se souvenir",
   "photo": {
-   "src": "es/memoria-espacial-lugares-imaginados.webp",
-   "src_s": "es/memoria-espacial-lugares-imaginados-640.webp",
-   "vig": "es/memoria-espacial-lugares-imaginados-vig.webp",
+   "src": "fr/memoire-visuelle-lieux-imaginaires.webp",
+   "src_s": "fr/memoire-visuelle-lieux-imaginaires-640.webp",
+   "vig": "fr/memoire-visuelle-lieux-imaginaires-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Viajera pensativa con la mano en la mejilla, ante un paisaje de torres, puentes y templos entre nubes"
+   "alt": "Garçon assis dans l’herbe, un livre à la main, face à des châteaux et des îles flottantes dans les nuages"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "transe",
   "cat": "visualisation",
   "serie": "quotidien",
@@ -23626,6 +24596,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "spatial-memory-imagined-places",
+   "title": "Why You Remember Imagined Places Better Than Real Ones",
+   "seo_title": "Spatial Memory: Why You Recall Places You Only Imagined",
+   "desc": "Spatial memory can hold the layout of a room you only heard described. See what research says, take a quick test and learn to remember a place on purpose.",
+   "kw": "spatial memory, mental map, imaginary places, imagination and memory, memory and imagination, remembering places",
+   "photo": {
+    "src": "en/spatial-memory-imagined-places.webp",
+    "src_s": "en/spatial-memory-imagined-places-640.webp",
+    "vig": "en/spatial-memory-imagined-places-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Child seen from behind on a round stone, facing floating temples and waterfalls in the clouds"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23636,18 +24625,17 @@
   "desc": "À Borobudur, on tourne avant de monter et les murs resserrent le regard. Comprends ce chemin de pèlerinage, puis essaie trois tours près de chez toi.",
   "kw": "borobudur, stupa, temple borobudur, borobudur indonésie, chemin de pèlerinage, pèlerinage bouddhiste, temple bouddhiste indonésie, pourquoi visiter borobudur",
   "photo": {
-   "src": "es/borobudur-meditacion-caminando-templo.webp",
-   "src_s": "es/borobudur-meditacion-caminando-templo-640.webp",
-   "vig": "es/borobudur-meditacion-caminando-templo-vig.webp",
+   "src": "fr/borobudur-marche-meditative.webp",
+   "src_s": "fr/borobudur-marche-meditative-640.webp",
+   "vig": "fr/borobudur-marche-meditative-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monje caminando descalzo entre las estupas de piedra de un antiguo templo, con un volcán al fondo"
+   "alt": "Moine qui avance lentement entre des stupas ajourés et des bouddhas de pierre, au soleil levant"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "lieux",
   "cat": "sacred",
   "serie": "quotidien",
@@ -23675,6 +24663,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "borobudur-temple-walking-meditation",
+   "title": "Borobudur Walking Meditation: What a Stone Pilgrimage Path Teaches About Moving With Attention",
+   "seo_title": "Borobudur Temple: Walk Its Path as a Meditation Anywhere",
+   "desc": "Borobudur temple was built to be walked, not taken in at a glance. See how its terraces guide attention, then try the same rhythm on an ordinary route.",
+   "kw": "borobudur temple, borobudur, buddhist stupa, circumambulation, walking pilgrimage, buddhist pilgrimage, buddhist walking meditation, what is borobudur, borobudur walking meditation",
+   "photo": {
+    "src": "en/borobudur-temple-walking-meditation.webp",
+    "src_s": "en/borobudur-temple-walking-meditation-640.webp",
+    "vig": "en/borobudur-temple-walking-meditation-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk moving barefoot along a carved stone gallery at sunrise, bell-shaped stupas on the right"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23685,18 +24692,17 @@
   "desc": "Apprends à contempler avec une simple photo de Bagan : quinze minutes, quatre passages, d’abord les intervalles, puis les échelles, un seuil et un détail.",
   "kw": "contempler, contemplation, bagan, bagan birmanie, temples de bagan, qu’est-ce que la contemplation, observer un paysage",
   "photo": {
-   "src": "es/contemplacion-visual-templos-de-bagan.webp",
-   "src_s": "es/contemplacion-visual-templos-de-bagan-640.webp",
-   "vig": "es/contemplacion-visual-templos-de-bagan-vig.webp",
+   "src": "fr/contempler-un-paysage-temples-de-bagan.webp",
+   "src_s": "fr/contempler-un-paysage-temples-de-bagan-640.webp",
+   "vig": "fr/contempler-un-paysage-temples-de-bagan-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monje sentado en una terraza de ladrillo, mirando una llanura de templos y globos al amanecer"
+   "alt": "Moine vu de dos sur une terrasse, face à une plaine semée de temples de brique au lever du soleil"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "lieux",
   "cat": "sacred",
   "serie": "quotidien",
@@ -23724,6 +24730,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "bagan-temples-slow-looking",
+   "title": "Bagan Temples and the Art of Looking at Space: A Contemplative Viewing Practice",
+   "seo_title": "Bagan Temples: How to Look Slowly at a Sacred Landscape",
+   "desc": "Bagan temples spread across a plain in Myanmar, and no single one dominates. Learn what the site is, then spend 15 minutes looking slowly at a photograph.",
+   "kw": "bagan temples, bagan, bagan myanmar, temples of bagan, slow looking, how to look at art, visual meditation, contemplative practices",
+   "photo": {
+    "src": "en/bagan-temples-slow-looking.webp",
+    "src_s": "en/bagan-temples-slow-looking-640.webp",
+    "vig": "en/bagan-temples-slow-looking-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk on a terrace looking over a wide plain dotted with brick shrines and one golden stupa"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23734,18 +24759,17 @@
   "desc": "Pourquoi tant de moines méditent dans des grottes, et comment créer ta retraite spirituelle chez toi : un coin avec une limite, une durée, un vrai retour.",
   "kw": "retraite spirituelle, ermite, moine bouddhiste, milarepa, s’isoler, vie d’ermite, retraite silencieuse, grotte méditation, pourquoi les moines méditent dans des grottes",
   "photo": {
-   "src": "es/retiro-espiritual-en-casa-cuevas.webp",
-   "src_s": "es/retiro-espiritual-en-casa-cuevas-640.webp",
-   "vig": "es/retiro-espiritual-en-casa-cuevas-vig.webp",
+   "src": "fr/retraite-spirituelle-chez-soi-grotte.webp",
+   "src_s": "fr/retraite-spirituelle-chez-soi-grotte-640.webp",
+   "vig": "fr/retraite-spirituelle-chez-soi-grotte-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monje meditando a la entrada de una cueva iluminada por rayos de sol, junto a una poza tranquila"
+   "alt": "Moine assis sous une voûte de roche, une lampe à huile allumée, face à une vallée et une cascade"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "lieux",
   "cat": "buddhist",
   "serie": "quotidien",
@@ -23773,6 +24797,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "monk-meditation-in-caves",
+   "title": "Why Monks Meditate in Caves, and How to Borrow a Cave’s Logic at Home",
+   "seo_title": "Monk Meditation in Caves: Why It Works and How to Try It",
+   "desc": "Monk meditation has found shelter in caves for centuries. See what a cave changes for your attention and borrow its logic for a small retreat at home.",
+   "kw": "monk meditation, meditation space, meditation cave, cave monastery, solitary retreat, why do monks meditate, silent retreat at home, meditation retreat at home",
+   "photo": {
+    "src": "en/monk-meditation-in-caves.webp",
+    "src_s": "en/monk-meditation-in-caves-640.webp",
+    "vig": "en/monk-meditation-in-caves-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated deep underground between two pools, a ray of light falling from an opening above"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23783,18 +24826,17 @@
   "desc": "Une balade sonore transforme un trajet banal en quarante sons. Choisis trois arrêts contrastés, une seule question d’écoute et écris ce que tu entends.",
   "kw": "balade sonore, écoute attentive, pollution sonore, paysage sonore, marche sonore, bruits de la ville, promenade sonore, comment faire une balade sonore",
   "photo": {
-   "src": "es/paisaje-sonoro-paseo-por-tu-barrio.webp",
-   "src_s": "es/paisaje-sonoro-paseo-por-tu-barrio-640.webp",
-   "vig": "es/paisaje-sonoro-paseo-por-tu-barrio-vig.webp",
+   "src": "fr/balade-sonore-parcours-d-ecoute.webp",
+   "src_s": "fr/balade-sonore-parcours-d-ecoute-640.webp",
+   "vig": "fr/balade-sonore-parcours-d-ecoute-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Caminante con bastón en una calle empedrada al atardecer, entre casas con balcones, pájaros y una campana"
+   "alt": "Personne accoudée au sol avec un casque, un enregistreur et un plan en trois points, dans une rue pavée"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "vie",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -23822,6 +24864,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "soundwalk-listening-route-three-stops",
+   "title": "How to Create a Soundwalk in Your Neighborhood: A Listening Route in Three Stops",
+   "seo_title": "Soundwalk: How to Create a Listening Route in Three Stops",
+   "desc": "A soundwalk is simply a walk organized around listening. Choose three contrasting stops, bring one question and write down the city sounds you tune out.",
+   "kw": "soundwalk, sound walk, city sounds, mindful listening, listening walk, sensory walk, acoustic ecology, what is a soundwalk, deep listening",
+   "photo": {
+    "src": "en/soundwalk-listening-route-three-stops.webp",
+    "src_s": "en/soundwalk-listening-route-three-stops-640.webp",
+    "vig": "en/soundwalk-listening-route-three-stops-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Illustrated map with a dotted path and three numbered signs, by a tree, a bridge and a walled garden"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23832,18 +24893,17 @@
   "desc": "L’attention focalisée entraîne le retour, l’observation ouverte laisse tout passer. Compare les deux styles avec un seul son et choisis le tien selon le jour.",
   "kw": "attention focalisée, attention soutenue, comment améliorer son attention, améliorer son attention, concentration méditation, attention sélective, pleine conscience ouverte, différence entre concentration et méditation",
   "photo": {
-   "src": "es/atencion-focalizada-o-monitorizacion-abierta.webp",
-   "src_s": "es/atencion-focalizada-o-monitorizacion-abierta-640.webp",
-   "vig": "es/atencion-focalizada-o-monitorizacion-abierta-vig.webp",
+   "src": "fr/attention-focalisee-ou-observation-ouverte.webp",
+   "src_s": "fr/attention-focalisee-ou-observation-ouverte-640.webp",
+   "vig": "fr/attention-focalisee-ou-observation-ouverte-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Dos personas meditando: una mira la llama de una vela, la otra contempla todo el valle abierto"
+   "alt": "Deux personnes vues d’en haut, l’une devant une flamme dans un cercle de pierre, l’autre au milieu de l’eau"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "transe",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -23871,6 +24931,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "focused-meditation-vs-open-monitoring",
+   "title": "Focused Attention vs Open Monitoring: Two Meditation Styles, Two Different Skills",
+   "seo_title": "Focused Meditation or Open Monitoring: Which One to Do?",
+   "desc": "Focused meditation brings you back to one object; open monitoring lets every sound in. Compare both in a one-sound experiment and see which one you need.",
+   "kw": "focused meditation, concentration meditation, focused attention, focused attention meditation, open monitoring meditation, open monitoring, what is open monitoring meditation, focused attention vs open monitoring",
+   "photo": {
+    "src": "en/focused-meditation-vs-open-monitoring.webp",
+    "src_s": "en/focused-meditation-vs-open-monitoring-640.webp",
+    "vig": "en/focused-meditation-vs-open-monitoring-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Two monks on facing rocks, one gazing at a candle flame, the other turned to the whole valley"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23881,18 +24960,17 @@
   "desc": "Le mind wandering se mesure avec des sondes de pensée, des signalements et des tests. Vois comment font les chercheurs, puis essaie l’expérience sur toi.",
   "kw": "mind wandering, pensées parasites, vagabondage mental, esprit qui divague, perdre le fil de ses pensées, vagabondage de l’esprit, mesurer son attention, pourquoi notre esprit vagabonde",
   "photo": {
-   "src": "es/test-de-atencion-mente-errante.webp",
-   "src_s": "es/test-de-atencion-mente-errante-640.webp",
-   "vig": "es/test-de-atencion-mente-errante-vig.webp",
+   "src": "fr/mind-wandering-mesurer-le-vagabondage.webp",
+   "src_s": "fr/mind-wandering-mesurer-le-vagabondage-640.webp",
+   "vig": "fr/mind-wandering-mesurer-le-vagabondage-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Monje que levanta la vista de su cuaderno, con una pluma en la mano, un reloj de arena y una lupa"
+   "alt": "Moine assis sous un arbre, un ruban de couleurs qui s’échappe vers un pavillon où un autre prend des notes"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "transe",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -23920,6 +24998,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "mind-wandering-how-it-is-measured",
+   "title": "How Researchers Measure Mind-Wandering (and How to Run the Same Test on Yourself)",
+   "seo_title": "Mind-Wandering: How Researchers Measure It, and a Home Test",
+   "desc": "Mind-wandering is silent and invisible, so how do researchers measure it? Discover four methods, then run a simple thought-probe experiment on yourself.",
+   "kw": "mind wandering, why does my mind wander, mind wandering test, mind wandering psychology, how to measure attention, thought probes, how often does your mind wander",
+   "photo": {
+    "src": "en/mind-wandering-how-it-is-measured.webp",
+    "src_s": "en/mind-wandering-how-it-is-measured-640.webp",
+    "vig": "en/mind-wandering-how-it-is-measured-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Volunteer wearing a headband presses a button at a desk while a scientist takes notes by the window"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23930,18 +25027,17 @@
   "desc": "La rêverie peut être un choix ou une dérive. Deux questions pour les distinguer, un test en deux séances et de quoi remplacer « encore distrait ».",
   "kw": "rêverie, être dans la lune, rêvasser, rêver éveillé, avoir la tête ailleurs, pourquoi je suis toujours dans la lune, bienfaits de la rêverie",
   "photo": {
-   "src": "es/divagar-tipos-de-mente-errante.webp",
-   "src_s": "es/divagar-tipos-de-mente-errante-640.webp",
-   "vig": "es/divagar-tipos-de-mente-errante-vig.webp",
+   "src": "fr/reverie-choisie-ou-esprit-emporte.webp",
+   "src_s": "fr/reverie-choisie-ou-esprit-emporte-640.webp",
+   "vig": "fr/reverie-choisie-ou-esprit-emporte-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Persona tumbada en el centro de un jardín con fuentes, laberintos y un rincón que se vuelve cielo estrellado"
+   "alt": "Moine assis au bord d’une rivière, des feuilles emportées par le vent et par le courant"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "transe",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -23969,6 +25065,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "daydreaming-types-of-mind-wandering",
+   "title": "Types of Mind-Wandering: Why Choosing to Drift Is Not the Same as Being Pulled Away",
+   "seo_title": "Daydreaming on Purpose or Zoning Out? How to Tell Them Apart",
+   "desc": "Daydreaming on purpose and being pulled away are two different things. Learn to tell intentional from unintentional drifting, and branching from looping.",
+   "kw": "daydreaming, zoning out, what is daydreaming, spacing out, types of daydreaming, types of mind wandering, intentional mind wandering",
+   "photo": {
+    "src": "en/daydreaming-types-of-mind-wandering.webp",
+    "src_s": "en/daydreaming-types-of-mind-wandering-640.webp",
+    "vig": "en/daydreaming-types-of-mind-wandering-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated by a small pine, leaves and paper cranes carried off on a light wind"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -23979,18 +25094,17 @@
   "desc": "La métacognition, c’est savoir que tu penses. Le « oh » d’une demi-seconde où tu t’en rends compte s’entraîne : une pratique de dix minutes pour le capter.",
   "kw": "métacognition, prise de conscience, conscience de soi, métacognition définition, qu’est-ce que la métacognition, observer ses pensées, esprit qui s’égare, méta conscience",
   "photo": {
-   "src": "es/metaconciencia-que-es-darse-cuenta.webp",
-   "src_s": "es/metaconciencia-que-es-darse-cuenta-640.webp",
-   "vig": "es/metaconciencia-que-es-darse-cuenta-vig.webp",
+   "src": "fr/metacognition-meta-conscience-en-meditation.webp",
+   "src_s": "fr/metacognition-meta-conscience-en-meditation-640.webp",
+   "vig": "fr/metacognition-meta-conscience-en-meditation-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Mujer que sonríe al levantar la mirada, sentada bajo un árbol en flor frente a una cascada"
+   "alt": "Moine assis sur un rocher, les yeux fermés, une seule feuille qui tombe tout près de lui"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "transe",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -24018,6 +25132,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "meta-awareness-meditation-practice",
+   "title": "What Is Meta-Awareness? The Half-Second “Oh” That Meditation Actually Trains",
+   "seo_title": "Meta-Awareness: The Half-Second “Oh” Meditation Trains",
+   "desc": "Meta-awareness is the moment you notice what your mind is doing. See why it feels so brief, how it shows up in dreams and train it with a ten-minute sit.",
+   "kw": "meta awareness, metacognitive awareness, what is meta awareness, awareness of awareness, how to be more self aware, observing your thoughts, being aware of your thoughts",
+   "photo": {
+    "src": "en/meta-awareness-meditation-practice.webp",
+    "src_s": "en/meta-awareness-meditation-practice-640.webp",
+    "vig": "en/meta-awareness-meditation-practice-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk seated at the end of a carved colonnade, thin rings of light around the head"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -24028,18 +25161,17 @@
   "desc": "La décentration t’aide à voir « il m’en veut » comme une pensée, pas comme un fait. Dix minutes de pratique assise et un test avant d’envoyer un message.",
   "kw": "décentration, défusion cognitive, décentration cognitive, décentration psychologie, qu’est-ce que la décentration, pensées négatives, prendre du recul sur ses pensées, les pensées ne sont pas des faits",
   "photo": {
-   "src": "es/descentramiento-ver-pensamientos-no-hechos.webp",
-   "src_s": "es/descentramiento-ver-pensamientos-no-hechos-640.webp",
-   "vig": "es/descentramiento-ver-pensamientos-no-hechos-vig.webp",
+   "src": "fr/decentration-voir-une-pensee-autrement.webp",
+   "src_s": "fr/decentration-voir-une-pensee-autrement-640.webp",
+   "vig": "fr/decentration-voir-une-pensee-autrement-vig.webp",
    "w": 1200,
    "h": 675,
-   "alt": "Mujer sentada en un porche mirando pasar hojas y lotos por un arroyo, con un té sobre la mesa"
+   "alt": "Moine de profil au centre d’une cour, de petites bulles en forme de nuage au-dessus des bassins"
   },
   "schemas": [],
   "insert": null,
   "faq": [],
   "sources": [],
-  "sans_fr": true,
   "group": "transe",
   "cat": "learningBasics",
   "serie": "quotidien",
@@ -24062,6 +25194,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Mujer sentada en un porche mirando pasar hojas y lotos por un arroyo, con un té sobre la mesa"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "how-to-stop-overthinking-decentering",
+   "title": "What Is Decentering? Seeing a Thought as a Thought Instead of a Fact",
+   "seo_title": "How to Stop Overthinking: See a Thought as Just a Thought",
+   "desc": "How to stop overthinking a message left unanswered? Decentering helps: separate the thought, the body reaction and the urge with a ten-minute practice.",
+   "kw": "how to stop overthinking, decentering, cognitive defusion, thoughts are not facts, what is decentering, how to detach from your thoughts, decentering mindfulness",
+   "photo": {
+    "src": "en/how-to-stop-overthinking-decentering.webp",
+    "src_s": "en/how-to-stop-overthinking-decentering-640.webp",
+    "vig": "en/how-to-stop-overthinking-decentering-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Dark silhouette seated on a cliff at sunset, bubbles and small clouds drifting past"
    },
    "schemas": [],
    "insert": null,
@@ -25723,6 +26874,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "meditation-tracker-read-your-history",
+   "title": "Your Meditation History Already Knows Your Favorites: How to Read It",
+   "seo_title": "Meditation Tracker: Let Your History Show What Works",
+   "desc": "Your meditation tracker already knows your favorites. Read your history in 20 minutes, look past the long sessions and write a three-line menu for tomorrow.",
+   "kw": "meditation tracker, meditation stats, favorite meditation, which meditation is best for me, what type of meditation is best for me, tracking meditation, how to find the right meditation, how to track meditation",
+   "photo": {
+    "src": "en/meditation-tracker-read-your-history.webp",
+    "src_s": "en/meditation-tracker-read-your-history-640.webp",
+    "vig": "en/meditation-tracker-read-your-history-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk reading a scroll at a low table beside a stone Buddha, an open library pavilion on the right"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -25766,6 +26936,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Monje sentado sobre un pedestal de loto, con rayos de sol, banderas y un monasterio en la montaña"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "samatha-vs-vipassana-one-seat",
+   "title": "Shamatha vs. Vipassana: One Seat, Two Instructions, and What Shifts Between Them",
+   "seo_title": "Samatha vs Vipassana: The Same Seat, Two Instructions",
+   "desc": "Samatha vs vipassana in one line: return to the sensation, or watch how it changes. Feel the contrast in a 12-minute experiment and see which comes first.",
+   "kw": "samatha vs vipassana, insight meditation, what is vipassana, shamatha, samatha meditation, shamatha meditation, calm abiding meditation, difference between samatha and vipassana",
+   "photo": {
+    "src": "en/samatha-vs-vipassana-one-seat.webp",
+    "src_s": "en/samatha-vs-vipassana-one-seat-640.webp",
+    "vig": "en/samatha-vs-vipassana-one-seat-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk on a lotus stone between two waters, a calm pool with a candle and a rushing stream"
    },
    "schemas": [],
    "insert": null,
@@ -25819,6 +27008,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "what-is-zazen-zen-sitting",
+   "title": "What Is Zazen? The Zen Sitting Practice, From Cushion to Closing Bell",
+   "seo_title": "What Is Zazen? Zen Sitting, From Cushion to Closing Bell",
+   "desc": "What is zazen? It’s the seated meditation of Zen Buddhism: one posture, several instructions. Set up your first ten-minute sit, on a cushion or a chair.",
+   "kw": "what is zazen, zazen, zazen meditation, zen buddhist meditation, zazen posture, what is zen meditation, how to do zazen, how to sit zazen",
+   "photo": {
+    "src": "en/what-is-zazen-zen-sitting.webp",
+    "src_s": "en/what-is-zazen-zen-sitting-640.webp",
+    "vig": "en/what-is-zazen-zen-sitting-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk on a black cushion seen from above, with a bowl, incense, sandals and raked gravel around the mat"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -25862,6 +27070,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Monje sentado en un cojín redondo a la entrada de un templo, sin hacer nada más, junto a un jardín"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "shikantaza-just-sitting",
+   "title": "Shikantaza: What “Just Sitting” Asks of You (and Why It’s Harder Than It Sounds)",
+   "seo_title": "Shikantaza: What Just Sitting in Soto Zen Asks of You",
+   "desc": "Shikantaza means just sitting, with no object to come back to. See how it differs from zazen in general, what happens to thoughts and why it feels so hard.",
+   "kw": "shikantaza, just sitting, soto zen, shikantaza meditation, just sitting meditation, what is shikantaza, silent illumination, objectless meditation, how to practice shikantaza",
+   "photo": {
+    "src": "en/shikantaza-just-sitting.webp",
+    "src_s": "en/shikantaza-just-sitting-640.webp",
+    "vig": "en/shikantaza-just-sitting-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk in a brown robe on a black cushion at a cliff edge, an eagle circling over the mist"
    },
    "schemas": [],
    "insert": null,
@@ -25915,6 +27142,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "koan-how-a-zen-question-works",
+   "title": "How a Zen Kōan Works: What Happens When the Mind Can’t Win",
+   "seo_title": "What Is a Koan? How a Zen Question Works on Your Mind",
+   "desc": "A koan isn’t a riddle with a hidden answer. See what a Zen koan asks of you, try a home exercise with one open question and carry it through your day.",
+   "kw": "koan, koans, zen koan, koan meaning, what is a koan, zen riddles, koan examples, rinzai zen, sound of one hand clapping",
+   "photo": {
+    "src": "en/koan-how-a-zen-question-works.webp",
+    "src_s": "en/koan-how-a-zen-question-works-640.webp",
+    "vig": "en/koan-how-a-zen-question-works-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Old master raising one finger toward a young monk, a tea set between them in a raked stone garden"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -25958,6 +27204,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Monje caminando despacio por un sendero de piedra entre la niebla, con las manos recogidas"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "zen-walking-meditation-kinhin",
+   "title": "What Is Kinhin? Zen Walking Meditation Between Sitting Periods",
+   "seo_title": "Zen Walking Meditation: What Is Kinhin and How to Do It",
+   "desc": "Zen walking meditation, or kinhin, links two periods of zazen without breaking the practice. Learn the slow Soto form and try a 25-minute session at home.",
+   "kw": "zen walking meditation, slow walking, zen walking, kinhin meditation, what is kinhin, slow walking meditation, kinhin, how to practice kinhin",
+   "photo": {
+    "src": "en/zen-walking-meditation-kinhin.webp",
+    "src_s": "en/zen-walking-meditation-kinhin-640.webp",
+    "vig": "en/zen-walking-meditation-kinhin-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk taking slow steps along flat stones in a raked garden, hands folded in front of the robe"
    },
    "schemas": [],
    "insert": null,
@@ -26011,6 +27276,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "korean-buddhism-seon-meditation",
+   "title": "Seon Meditation: How Korean Buddhism Turns a Single Phrase Into Practice",
+   "seo_title": "Korean Buddhism: How Seon Meditation Uses a Single Phrase",
+   "desc": "In Korean Buddhism, Seon meditation turns on one short phrase, the hwadu. See how it differs from a Japanese koan and try an informal 12-minute exercise.",
+   "kw": "korean buddhism, korean zen, seon buddhism, korean meditation, seon meditation, hwadu, korean zen meditation, ganhwa seon, what is seon buddhism",
+   "photo": {
+    "src": "en/korean-buddhism-seon-meditation.webp",
+    "src_s": "en/korean-buddhism-seon-meditation-640.webp",
+    "vig": "en/korean-buddhism-seon-meditation-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk in a grey robe holding a smoking incense bowl between painted red temple pillars"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -26054,6 +27338,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Monje que inspira un humo oscuro y devuelve una luz dorada desde el pecho, frente al Himalaya"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "tonglen-tibetan-breath-practice",
+   "title": "Tonglen: The Tibetan Breath Practice That Runs Compassion Backwards",
+   "seo_title": "Tonglen: Breathe In Someone’s Pain, Breathe Out Relief",
+   "desc": "Tonglen is a Tibetan meditation that runs compassion backwards: take in someone’s pain, send out relief. Learn where it comes from and try eight minutes.",
+   "kw": "tonglen, tibetan meditation, tonglen practice, what is tonglen, how to practice tonglen, tonglen breathing, tonglen meditation, sending and receiving meditation, giving and taking meditation",
+   "photo": {
+    "src": "en/tonglen-tibetan-breath-practice.webp",
+    "src_s": "en/tonglen-tibetan-breath-practice-640.webp",
+    "vig": "en/tonglen-tibetan-breath-practice-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk on a cliff, dark smoke flowing in on one side and golden light flowing out on the other"
    },
    "schemas": [],
    "insert": null,
@@ -26107,6 +27410,25 @@
    "insert": null,
    "faq": [],
    "sources": []
+  },
+  "en": {
+   "slug": "brahmaviharas-four-immeasurables",
+   "title": "The Four Immeasurables: Four Different Answers to “How Can I Care for You Right Now?”",
+   "seo_title": "Brahmaviharas: The Four Immeasurables in Everyday Life",
+   "desc": "The brahmaviharas, or four immeasurables, are four ways to care: kindness, compassion, shared joy and equanimity. Practice them in a 10-minute meditation.",
+   "kw": "brahmaviharas, equanimity, brahmavihara, loving compassion meditation, four immeasurables, equanimity meditation, upekkha, what are the four immeasurables",
+   "photo": {
+    "src": "en/brahmaviharas-four-immeasurables.webp",
+    "src_s": "en/brahmaviharas-four-immeasurables-640.webp",
+    "vig": "en/brahmaviharas-four-immeasurables-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Four small scenes by a stream: a monk giving food, one helping an elder, one with villagers, one sitting still"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
   }
  },
  {
@@ -26150,6 +27472,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Monje mayor que ríe y aplaude junto a un niño que levanta una campanilla entre pétalos"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "mudita-sympathetic-joy",
+   "title": "Muditā: How to Feel Glad When Good Things Happen to Someone Else",
+   "seo_title": "Mudita: How to Feel Happy for Someone Else’s Good News",
+   "desc": "Mudita is the Buddhist word for sympathetic joy. Practice being happy for others in a ten-minute sit and learn what to do when their news stirs up envy.",
+   "kw": "mudita, mudita meaning, freudenfreude, sympathetic joy, opposite of schadenfreude, being happy for others, what is mudita, appreciative joy, mudita meditation",
+   "photo": {
+    "src": "en/mudita-sympathetic-joy.webp",
+    "src_s": "en/mudita-sympathetic-joy-640.webp",
+    "vig": "en/mudita-sympathetic-joy-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Laughing monk with joined hands beside a child who holds a glowing lotus flower"
    },
    "schemas": [],
    "insert": null,
@@ -26730,6 +28071,25 @@
     "w": 1200,
     "h": 675,
     "alt": "Monje de perfil al amanecer, frente a una figura de luz sentada al otro lado del valle"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": []
+  },
+  "en": {
+   "slug": "inner-guide-ask-a-better-question",
+   "title": "Going Back to Your Inner Guide: How to Return With a Better Question",
+   "seo_title": "Inner Guide: How to Go Back With a Much Better Question",
+   "desc": "Your inner guide helped once, but life has moved on. Keep the same doorway, bring one new question, compare both visits and give the insight a small test.",
+   "kw": "inner guide, setting intentions, how to set intentions, inner wisdom, inner guidance, how to listen to your inner voice, inner guide meditation",
+   "photo": {
+    "src": "en/inner-guide-ask-a-better-question.webp",
+    "src_s": "en/inner-guide-ask-a-better-question-640.webp",
+    "vig": "en/inner-guide-ask-a-better-question-vig.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "Monk kneeling at a cliff edge, facing a white-bearded figure made of light among the clouds"
    },
    "schemas": [],
    "insert": null,
