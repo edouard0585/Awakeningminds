@@ -438,7 +438,7 @@ def hero_img(ap, lang, key):
     k = f'assets/worlds/{CFG[key]["hero"]}.jpg'
     p480, p960 = ap.media(k, lang, 480)[0], ap.media(k, lang, 960)[0]
     dp = depth(key)
-    ss = f' srcset="{ap.rel(p480, dp)} 480w, {ap.rel(p960, dp)} 960w" sizes="(max-width: 860px) 70vw, 380px"' if p480 and p960 else ''
+    ss = f' srcset="{ap.rel(p480, dp)} 480w, {ap.rel(p960, dp)} 960w" sizes="(max-width: 860px) min(56vw, 270px), 360px"' if p480 and p960 else ''
     tag = ap.img_tag(k, lang, 960, ap.img_world(CFG[key]['hero']), dp, ss + ' fetchpriority="high" decoding="async"')
     src = p960 or ap.img_world(CFG[key]['hero'])
     return tag, src, ap.media(k, lang, 960)[1]
@@ -794,7 +794,7 @@ details.mm[open]>.mm-s{animation:mm-in .2s cubic-bezier(.2,.8,.2,1)}
 .mm-in{max-width:560px;min-height:calc(100% + 1px);box-sizing:border-box;margin:0 auto;padding:0 16px max(30px,env(safe-area-inset-bottom))}
 .mm-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;height:60px;margin:0 -16px;padding:0 16px;background:rgba(12,11,25,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
 .mm-br{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff7e8;text-decoration:none;font:600 22px/1 'Cormorant Garamond',Georgia,serif;white-space:nowrap}
-.mm-br i{flex:none;width:30px;height:30px;border-radius:50%;background:url(/assets/brand/favicon-rond-48.png) center/cover;box-shadow:0 0 0 1px rgba(212,175,106,.45)}
+.mm-br i{flex:none;width:30px;height:30px;border-radius:50%;background:url(/assets/brand/favicon-rond-48.webp) center/cover;box-shadow:0 0 0 1px rgba(212,175,106,.45)}
 .mm-s ul{list-style:none;margin:0;padding:0}
 .mm-s p{margin:0;padding:0}
 .mm-s li{margin:0;padding:0}

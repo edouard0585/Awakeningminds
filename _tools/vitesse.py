@@ -12,7 +12,7 @@ Appelé par seo_medias.py (passe finale de chaque construction). Idempotent (bal
   densite      sur les écrans très fins, une copie de deux points par pixel suffit (accueil sur iPhone : 1 520 Ko avant).
   suivante     la page suivante est préparée quand on survole ou touche son lien (Chrome, Edge) : son texte seulement (prefetch),
                jamais la page entière (prerender), qui compterait des visites jamais faites."""
-import hashlib, os, re
+import hashlib, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -25,6 +25,25 @@ POLICE = ('<!--vitesse--><style>'
           'size-adjust:78.5%;ascent-override:117.7%;descent-override:36.6%;line-gap-override:0%}'
           '</style><!--/vitesse-->')
 BLOC = re.compile(r'<!--vitesse-->.*?<!--/vitesse-->', re.S)
+
+
+# 24-12 : ni Android ni Linux n'ont Georgia ; le texte y sautait quand Cormorant arrivait (0,153 sur l'article 1004 chez Google PageSpeed).
+# Même famille, déclarée avant : une police absente du téléphone est ignorée, celle d'avant la remplace (CSS Fonts 4). Largeurs : Noto Serif
+# d'après les tables publiques de capsize (0,481 / 0,512 / 0,469 em), Times mesuré lettre à lettre avec fontTools.
+def _calee(style, graisses, noms, k):
+    return (f"@font-face{{font-family:'Cormorant Fallback';font-style:{style};font-weight:{graisses};src:{','.join(f'local({chr(39)}{n}{chr(39)})' for n in noms)};"
+            f'size-adjust:{k:g}%;ascent-override:{92.4 / k * 100:.1f}%;descent-override:{28.7 / k * 100:.1f}%;line-gap-override:0%}}')
+
+
+AUTRES = ('<!--secours--><style>'
+          + _calee('normal', '100 500', ('Tinos', 'Tinos Regular', 'Liberation Serif', 'Times New Roman'), 98)
+          + _calee('normal', '501 900', ('Tinos Bold', 'Liberation Serif Bold', 'Times New Roman Bold'), 91.8)
+          + _calee('italic', '100 900', ('Tinos Italic', 'Liberation Serif Italic', 'Times New Roman Italic'), 88)
+          + _calee('normal', '100 500', ('Noto Serif', 'Noto Serif Regular', 'NotoSerif', 'NotoSerif-Regular'), 82.3)
+          + _calee('normal', '501 900', ('Noto Serif Bold', 'NotoSerif-Bold'), 77.4)
+          + _calee('italic', '100 900', ('Noto Serif Italic', 'NotoSerif-Italic'), 76.6)
+          + '</style><!--/secours-->')
+BLOC_AUTRES = re.compile(r'<!--secours-->.*?<!--/secours-->', re.S)
 PILE = re.compile(r"""(['"])Cormorant Garamond\1,(?!\1?Cormorant Fallback)""")
 
 # ── polices du site ──
@@ -78,8 +97,14 @@ def precharge(s):
     for t in BALISE.findall(s):
         src, ss, sz = att('src', t), att('srcset', t), att('sizes', t)
         if not src or src.startswith('data:') or (att('width', t).isdigit() and int(att('width', t)) < 200): continue
-        lien = (f'<!--precharge--><link rel="preload" as="image" href="{src}"' + (f' imagesrcset="{ss}"' if ss else '') + (f' imagesizes="{sz}"' if ss and sz else '')
-                + ' fetchpriority="high"><!--/precharge-->')
+        # <picture> : le téléphone a son propre fichier (première <source>), les autres écrans celui de l'image
+        p = re.search(r'<picture>(<source\b[^>]*>)(?:<source\b[^>]*>)*' + re.escape(t), s); a, cond = '', ''
+        if p:
+            large = re.fullmatch(r'\(max-width: (\d+)px\)', att('media', p.group(1))); assert large, 'precharge : <source> sans largeur maximale'
+            a = f'<link rel="preload" as="image" type="{att("type", p.group(1))}" href="{att("srcset", p.group(1))}" media="{large.group(0)}" fetchpriority="high">'
+            cond = f' media="(min-width: {int(large.group(1)) + 1}px)"'
+        lien = ('<!--precharge-->' + a + f'<link rel="preload" as="image" href="{src}"' + (f' imagesrcset="{ss}"' if ss else '') + (f' imagesizes="{sz}"' if ss and sz else '')
+                + cond + ' fetchpriority="high"><!--/precharge-->')
         return s.replace('<title>', lien + '<title>', 1)
     return s
 
@@ -104,13 +129,24 @@ def _moins(v, k=.65):
     return f'{round(float(m.group(1)) * k, 1):g}vw' if m else f'calc({v} * {k:g})'
 
 
+def _simple(p):
+    """24-12 : Safari ne lit ni min() ni clamp() dans « sizes » : il passait à la valeur suivante, donc à la grande copie. Les voici en valeurs simples."""
+    m = re.match(r'^(?:\(max-width:\s*(\d+)px\)\s+)?(min|clamp)\(\s*(?:(\d+)px\s*,\s*)?([\d.]+)vw\s*,\s*(\d+)px\s*\)$', p)
+    if not m: return [p]
+    borne, sorte, bas, vw, haut = m.groups(); t = lambda px: int(int(px) * 100 / float(vw)); assert (sorte == 'clamp') == bool(bas) and not (bas and borne), p
+    cond = f'(max-width: {borne}px) ' if borne else ''
+    if borne and int(borne) <= t(haut): return [f'{cond}{vw}vw']
+    return ([f'(max-width: {t(bas)}px) {bas}px'] if bas else []) + [f'(max-width: {t(haut)}px) {vw}vw', f'{cond}{haut}px']
+
+
 def _tailles(sz):
-    if 'resolution' in sz or 'vw' not in sz: return sz
+    if 'resolution' in sz: return sz
     out = []
-    for p in _coupe(sz):
+    for p in (q for x in _coupe(sz) for q in _simple(x)):
         m = re.match(r'^(\(max-width:\s*\d+px\))\s+(.+)$', p)
         if m and 'vw' in m.group(2): out.append(f'{m.group(1)} and {FINE} {_moins(m.group(2))}')
         elif not m and 'vw' in p and not p.startswith('('): out.append(f'(max-width: 800px) and {FINE} {_moins(p)}')
+        elif m and re.fullmatch(r'\d{3}px', m.group(2)) and int(m.group(2)[:3]) >= 120: out.append(f'{m.group(1)} and {FINE} {round(int(m.group(2)[:3]) * .65)}px')   # 24-12 : le logo des accueils
         out.append(p)
     return ', '.join(out)
 
@@ -119,10 +155,37 @@ def densite(s):
     return SIZES.sub(lambda m: m.group(1) + _tailles(m.group(2)) + m.group(3), s)
 
 
-# ── page suivante préparée ──
-SUIVANTE = ('<!--suivante--><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}},'
-            '{"not":{"href_matches":"/assets/*"}},{"not":{"selector_matches":"[download],[target=_blank],[rel~=nofollow]"}}]},'
-            '"eagerness":"moderate"}]}</script><!--/suivante-->')
+# ── le premier écran d'abord (24-12, Edouard : « c'est encore trop long ») ──
+# Un navigateur télécharge dès l'ouverture les images « paresseuses » situées jusqu'à 2 500 px plus bas : une trentaine sur l'accueil,
+# qui partageaient le débit avec la grande photo et les polices. attente.js les retient (une image vide de même taille tient la place)
+# jusqu'à ce que la page soit chargée, ou plus tôt si elles arrivent à l'écran ou si l'on fait défiler ; ensuite le navigateur reprend
+# la main comme avant. Le HTML garde les vraies adresses : rien ne change pour Google, ni sans JavaScript.
+def _js(nom):
+    return re.sub(r'\n\s*', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), nom), encoding='utf-8').read())
+
+
+ATTENTE = '<!--attente--><script>' + _js('attente.js') + '</script><!--/attente-->'
+BLOC_A = re.compile(r'<!--attente-->.*?<!--/attente-->', re.S)
+
+
+def attente(s):
+    s = BLOC_A.sub('', s)
+    if 'loading="lazy"' not in s or 'http-equiv="refresh"' in s or '<title>' not in s: return s
+    i = s.find('<!--precharge-->'); i = i if i >= 0 else s.find('<title>')
+    return s[:i] + ATTENTE + s[i:]
+
+
+# ── page suivante ouverte d'avance ──
+# Chrome, Edge, Android : la page est préparée en entier quand on survole ou touche son lien, elle s'affiche donc aussitôt (prerender) ;
+# les outils, qui notent des choses à l'ouverture, sont seulement téléchargés (prefetch). Safari et Firefox sur ordinateur : suivante.js
+# télécharge la page et sa grande photo au survol (pas au doigt : le lien s'ouvre aussitôt, la page serait demandée deux fois). Les visites ne sont comptées qu'à l'affichage (mesure.js, mesure.py).
+_OUTILS = ['/*/outils/*', '/*/tools/*', '/*/herramientas/*']
+_JAMAIS = ['/app/*', '/app-store/*', '/google-play/*', '/assets/*']
+_CHOIX = {'not': {'selector_matches': '[download],[target=_blank],[rel~=nofollow]'}}
+SUIVANTE = ('<!--suivante--><script type="speculationrules">' + json.dumps({
+    'prerender': [{'where': {'and': [{'href_matches': '/*'}, {'not': {'href_matches': _JAMAIS + _OUTILS}}, _CHOIX]}, 'eagerness': 'moderate'}],
+    'prefetch': [{'where': {'and': [{'href_matches': _OUTILS}, _CHOIX]}, 'eagerness': 'moderate'}]}, separators=(',', ':'))
+    + '</script><script>' + _js('suivante.js') + '</script><!--/suivante-->')
 BLOC_S = re.compile(r'<!--suivante-->.*?<!--/suivante-->', re.S)
 
 
@@ -134,12 +197,12 @@ def suivante(s):
 def ajoute(s, l=None, r=None):
     s = polices(secours(s))
     if r != 'index.html': s = densite(s)      # la racine montre une seule grande illustration, en plein écran : elle garde sa finesse
-    return suivante(precharge(s))
+    return suivante(attente(precharge(s)))
 
 
 def secours(s):
-    s = BLOC.sub('', s)
+    s = BLOC_AUTRES.sub('', BLOC.sub('', s))
     if 'Cormorant Garamond' not in s or '</head>' not in s:
         return s
     s = PILE.sub(lambda m: f"{m.group(1)}Cormorant Garamond{m.group(1)},{m.group(1)}Cormorant Fallback{m.group(1)},", s)
-    return s.replace('</head>', POLICE + '</head>', 1)
+    return s.replace('</head>', AUTRES + POLICE + '</head>', 1)

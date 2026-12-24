@@ -306,6 +306,13 @@ def css_article(num):
     return open(f, encoding='utf-8').read() if os.path.exists(f) else ''
 
 
+def js_article(num):
+    """24-12 : petit script propre à un article (_tools/articles_css/<num>.js), dans l'en-tête, avant le corps de la page.
+    1004 : les 21 petits dessins du bas attendent la grande photo (ils se partageaient le débit : elle arrivait une seconde plus tard)."""
+    f = f'{ROOT}/_tools/articles_css/{num}.js'
+    return '<script>' + open(f, encoding='utf-8').read().strip() + '</script>' if os.path.exists(f) else ''
+
+
 def render_article(bb, a0, arts, lang='fr'):
     """bb = module blog_build (head, footer, CSS, T…). a0 = entrée de la file ; lang = 'fr' ou 'en'."""
     a = V(a0, lang); t = bb.T[lang]; BASE = bb.BASE
@@ -353,7 +360,7 @@ def render_article(bb, a0, arts, lang='fr'):
     # 07-12 : un invité sans logo (invite.logo absent) garde la mention seule ; signature sous le titre (ui.par) ; sa photo en tête de
     # l'article avec son crédit (invite.photo_en_tete, photo.legende) ; photo de profil dans la carte de l'auteur (invite.profil)
     inv2 = bool(inv and (not inv.get('logo') or inv.get('photo_en_tete') or inv.get('profil') or ui.get('par')))
-    h = h.replace('</style>', CSS_FR + (CSS_INV if inv2 else '') + (CSS_CIT if '<blockquote' in body else '') + css_article(a0['num']) + '</style>', 1)
+    h = h.replace('</style>', CSS_FR + (CSS_INV if inv2 else '') + (CSS_CIT if '<blockquote' in body else '') + css_article(a0['num']) + '</style>' + js_article(a0['num']), 1)
     h += bb.header_html(lang, lambda x: f'../..{paths[x]}' if x in paths else f'../../{x}/blog/')
     import blog_hubs as hubs
     hl = hubs.group_link(lang, a['group'], getattr(bb, 'HUB_ACT', {}))

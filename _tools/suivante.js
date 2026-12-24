@@ -1,0 +1,6 @@
+(function(d,w){var H=w.HTMLScriptElement,c=navigator.connection,V={},t;if(H&&H.supports&&H.supports('speculationrules')||c&&c.saveData||!w.fetch||!w.matchMedia('(hover:hover)').matches)return;
+function ouvre(a){var u=a.href.split('#')[0];if(V[u])return;V[u]=1;fetch(u,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(h){var r=/<link rel=.preload. as=.image.[^>]*>/g,m,i,s;
+function q(n){var x=new RegExp(' '+n+'="([^"]*)"').exec(m[0]);return x?x[1].replace(/&amp;/g,'&'):''}function z(p){return new URL(p,u).href}
+while(m=r.exec(h)){if(q('media')&&!w.matchMedia(q('media')).matches)continue;i=new Image();s=q('imagesrcset');if(s){i.sizes=q('imagesizes');i.srcset=s.split(', ').map(function(p){p=p.trim().split(' ');return z(p[0])+(p[1]?' '+p[1]:'')}).join(', ')}i.src=z(q('href'))}}).catch(function(){})}
+function lien(e){var a=e.target.closest&&e.target.closest('a[href]');return a&&a.origin==location.origin&&a.pathname!=location.pathname&&!a.target&&!a.hasAttribute('download')&&!/^\/(app|app-store|google-play|assets)(\/|$)/.test(a.pathname)?a:null}
+d.addEventListener('mouseover',function(e){var a=lien(e);clearTimeout(t);if(a)t=setTimeout(function(){ouvre(a)},80)},{passive:true})})(document,window)

@@ -485,6 +485,12 @@ def media(key, lang, largeur):
     return ('/' + p if os.path.exists(os.path.join(ROOT, p)) else None), m['alt'], m['title']
 
 
+def panorama(key, lang, depth):
+    """24-12 (vitesse) : srcset de la bande 16:9 vraiment montrée en tête des pages mondes et thèmes (copie faite par build_site.py) ; '' si absente."""
+    m = MEDIAS.get(key, {}).get(lang); p = f'assets/o/{lang}/{m["slug"]}-panorama.webp' if m else ''
+    return f' srcset="{rel("/" + p, depth)} 640w" sizes="(max-width: 600px) 92vw, 740px"' if p and os.path.exists(os.path.join(ROOT, p)) else ''
+
+
 def cat_key(cid):
     return f'assets/cats/catart-{cid}.png' if f'assets/cats/catart-{cid}.png' in MEDIAS else f'assets/cats/icon-{cid}.png'
 
@@ -504,7 +510,7 @@ def HERO_MONDE(wid, lang):
     k = f'assets/worlds/{wid}.jpg'
     p480, p960 = media(k, lang, 480)[0], media(k, lang, 960)[0]
     ss = f' srcset="{rel(p480, 2)} 480w, {rel(p960, 2)} 960w" sizes="(max-width: 600px) 92vw, 533px"' if p480 and p960 else ''
-    return img_tag(k, lang, 960, img_world(wid), 2, ss + ' class="hero" fetchpriority="high" decoding="async"')
+    return img_tag(k, lang, 960, img_world(wid), 2, (panorama(k, lang, 2) or ss) + ' class="hero" fetchpriority="high" decoding="async"')
 VIG_MONDE = lambda k, lang: img_tag(f'assets/worlds/{k}.jpg', lang, 480, img_world(k), 2, ' loading="lazy" decoding="async"')
 
 
@@ -976,7 +982,7 @@ def themes(bb, cat, P):
                 # 06-11 (vitesse) : sur téléphone, la copie de 480 px suffit (l'image de 960 px coûtait 2,2 s de LCP sur la page de l'Oracle)
                 p480 = media(ik, lang, 480)[0] if 'worlds' in ik else None
                 ss = f' srcset="{rel(p480, 1)} 480w, {rel(src, 1)} 960w" sizes="(max-width: 600px) 92vw, 760px"' if p480 and p_img else ''
-                hero = f'<img class="hero" src="{rel(src, 1)}"{ss} alt="{E(alt_img)}" title="{E(titre_img)}"{dims(src)} fetchpriority="high" decoding="async">'
+                hero = f'<img class="hero" src="{rel(src, 1)}"{panorama(ik, lang, 1) or ss} alt="{E(alt_img)}" title="{E(titre_img)}"{dims(src)} fetchpriority="high" decoding="async">'
             secs = ''.join(section_theme(x, lang) for x in s['sections'])   # 06-11 : captures, étapes, stades du dragon
             if key == 'apropos':   # 27-11 : pour nous écrire (le texte des sections n'accepte pas de lien)
                 c1, c2, c3 = CONTACT_T[lang]

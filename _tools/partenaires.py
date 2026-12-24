@@ -245,7 +245,7 @@ main.wrap{max-width:none;padding:0;overflow-x:clip}
 .pa h1{margin:0 auto 10px;font-size:clamp(40px,6.2vw,66px);line-height:1.05;color:#fff7e8;text-wrap:balance}
 .pa-lead{margin:0 auto;max-width:560px;font-size:clamp(16.5px,1.5vw,18.5px);line-height:1.6;color:rgba(245,230,200,.84);text-wrap:balance}
 .pa-scene{position:relative;width:clamp(700px,88vw,1120px);aspect-ratio:1376/532;left:50%;transform:translateX(-49.64%);margin-top:clamp(84px,7.2vw,96px)}
-.pa-scene>img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 0 26px rgba(255,214,140,.07))}
+.pa-scene>picture img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 0 26px rgba(255,214,140,.07))}
 .pa-lanterne{position:absolute;left:12%;top:71.5%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,196,92,.5),rgba(255,170,70,.14) 42%,transparent 70%);mix-blend-mode:screen;animation:pa-l 5.2s ease-in-out infinite}
 .pa-yogi{position:absolute;left:49.64%;bottom:43%;width:clamp(262px,31.5%,352px);height:auto;transform:translateX(-50%);overflow:visible;z-index:-1}
 .pa-corps{animation:pa-r 7.4s ease-in-out infinite;transform-origin:200px 230px}
@@ -301,7 +301,7 @@ main.wrap{max-width:none;padding:0;overflow-x:clip}
 .pa-carte:hover .pa-tarot img:nth-of-type(1){--a:-19deg;--x:-66%}.pa-carte:hover .pa-tarot img:nth-of-type(3){--a:19deg;--x:66%}.pa-carte:hover .pa-tarot img:nth-of-type(2){transform:translate(-50%,-58%)}
 @media(min-width:821px){.pa-carte:nth-child(even):not(.pa-seule){grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}.pa-carte:nth-child(even) .pa-dessin{order:-1;padding:26px 18px 24px 24px}.pa-carte:nth-child(even) .pa-texte{padding:46px 48px 44px 44px}}
 @media(max-width:820px){.pa-carte{grid-template-columns:1fr}.pa-texte{padding:38px 32px 34px;text-align:center}.pa-genre{justify-content:center}.pa-logo{margin:0 auto}.pa-texte p:not(.pa-genre){text-wrap:balance}.pa-dessin{padding:22px 22px 26px}.pa-fr{max-width:400px}}
-@media(max-width:820px){.pa-scene>img{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}}
+@media(max-width:820px){.pa-scene>picture img{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}}
 @media(max-width:640px){.pa-ciel .crumbs{margin-bottom:16px}.pa-pose{top:-11%}.pa-cartes,.pa-suite{padding:0 14px}.pa-texte{padding:36px 26px 32px}.pa-texte p:not(.pa-genre){font-size:16px}.pa-suite{margin-top:42px}.pa-suite ul{grid-template-columns:1fr;gap:10px}
  .pa-suite a{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:16px;align-items:start;padding:16px 18px;text-align:left}.pa-suite img{width:62px;height:62px;margin:0;grid-row:1/4}.pa-suite b{margin:4px 0 3px;font-size:21px}.pa-suite span{text-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.pa *{animation:none!important;transition:none!important}}
@@ -340,7 +340,9 @@ def page(bb, ap, lang, D, alts):
     su = D['suite']
     body = ('<div class="pa"><div class="pa-ciel">' + etoiles() + ap.crumbs(lang, bc) + f'<h1>{E(D["h1"])}</h1><p class="pa-lead">{E(D["lead"])}</p>'
             '<div class="pa-scene">' + yogi() +
-            f'<img src="{DECOR}" srcset="{DECOR[:-5]}-900.webp 900w, {DECOR} 1376w" sizes="clamp(700px,88vw,1120px)" alt="{E(D["decor"]["alt"])}" title="{E(D["decor"]["titre"])}" width="1376" height="532" fetchpriority="high" decoding="async">'
+            # 24-12 (vitesse) : sur un téléphone, seul le milieu de la scène se voit ; la copie « -tel » n'a que lui (90 Ko au lieu de 210)
+            f'<picture><source media="(max-width: 480px)" type="image/avif" srcset="{DECOR[:-5]}-tel.avif"><source media="(max-width: 480px)" srcset="{DECOR[:-5]}-tel.webp">'
+            f'<img src="{DECOR}" srcset="{DECOR[:-5]}-900.webp 900w, {DECOR} 1376w" sizes="clamp(700px,88vw,1120px)" alt="{E(D["decor"]["alt"])}" title="{E(D["decor"]["titre"])}" width="1376" height="532" fetchpriority="high" decoding="async"></picture>'
             '<i class="pa-lanterne" aria-hidden="true"></i>' + ''.join(f'<i class="pa-lu" aria-hidden="true" style="left:{a}%;top:{b}%;animation-delay:{c}s"></i>' for a, b, c in LUCIOLES)
             + f'<p class="pa-pose" aria-hidden="true">{E(POSTURES[lang][0])}</p></div></div>'
             '<div class="pa-cartes">' + ''.join(carte(x, E, lang) for x in D['partenaires']) + '</div>'

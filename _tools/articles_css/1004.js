@@ -1,0 +1,1 @@
+(function(h){function f(){h.classList.remove('cf-attend')}h.classList.add('cf-attend');addEventListener('load',f);addEventListener('scroll',f,{once:true,passive:true});setTimeout(f,5000)})(document.documentElement)

@@ -41,7 +41,9 @@ def bloc(rel, html):
             # principal jusqu'à 460 ms sur mobile) ; les appels faits avant sont gardés dans dataLayer et envoyés à son arrivée
             '<script>(function(){var f=function(){var s=document.createElement("script");s.async=true;'
             's.src="https://www.googletagmanager.com/gtag/js?id=%s";document.head.appendChild(s)};'
-            'if(document.readyState==="complete")setTimeout(f,1500);else addEventListener("load",function(){setTimeout(f,1500)})})()</script>'
+            'var g=function(){if(document.readyState==="complete")setTimeout(f,1500);else addEventListener("load",function(){setTimeout(f,1500)})};'
+            # 24-12 : une page ouverte d'avance (prerender, vitesse.py) n'est comptée qu'une fois vraiment affichée
+            'if(document.prerendering)document.addEventListener("prerenderingchange",g,{once:true});else g()})()</script>'
             '<script src="/assets/mesure.js?v=%s" defer data-politique="%s" data-ga="%s" data-type="%s"%s data-fond="#14142a" data-texte="#F5E6C8" data-accent="#D4AF6A" data-accent-texte="#0A0A14"></script>'
             '<!--mesure:fin-->') % (GA, lang, type_page(rel), type_page(rel), GA, v, POLITIQUE.get(lang, POLITIQUE['en']), GA, type_page(rel), extra)
 

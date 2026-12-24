@@ -204,5 +204,7 @@
     if (c === 'oui') clarityCharger(); else if (!c) ouvrir();
     if (document.readyState === 'complete') cfCharger(); else window.addEventListener('load', cfCharger);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function lance() { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); }
+  /* 24-12 : une page ouverte d'avance par le navigateur (règles « prerender » de _tools/vitesse.py) n'est comptée qu'une fois vraiment affichée. */
+  if (document.prerendering) document.addEventListener('prerenderingchange', lance, {once: true}); else lance();
 })();

@@ -261,7 +261,7 @@ def photo(ap, lang, key, sujet=None):
     # 23-12 (vitesse) : une copie de 560 px entre les deux (faite par build_site.py) ; un téléphone de 412 px prenait la photo de 760 px (168 Ko)
     s560 = re.sub(r'\.webp$', '-560.webp', src)
     s560 = f'{ap.rel(s560, DEPTH)} 560w, ' if os.path.exists(os.path.join(ROOT, s560.lstrip('/'))) else ''
-    tag = (f'<img src="{ap.rel(src, DEPTH)}" srcset="{ap.rel(s440, DEPTH)} 440w, {s560}{ap.rel(src, DEPTH)} 760w" sizes="(max-width: 860px) 61vw, 360px" '
+    tag = (f'<img src="{ap.rel(src, DEPTH)}" srcset="{ap.rel(s440, DEPTH)} 440w, {s560}{ap.rel(src, DEPTH)} 760w" sizes="(max-width: 860px) min(56vw, 270px), 360px" '
            f'alt="{E(alt)}" title="{E(titre)}"{ap.dims(src)} fetchpriority="high" decoding="async">')
     return tag, src, alt
 

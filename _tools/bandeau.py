@@ -17,7 +17,7 @@ TEXTES = {
 STYLE = ('<style>.mdb{display:block;height:34px;margin:0;background:linear-gradient(90deg,#100d20,#1c1736 50%,#100d20);'
          'border-bottom:1px solid rgba(212,175,106,.32);font:13px/34px system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:60}'
          '.mdb a{display:flex;align-items:center;justify-content:center;gap:9px;height:34px;padding:0 12px;color:#F5E6C8;text-decoration:none;white-space:nowrap;overflow:hidden}'
-         '.mdb i{display:block;width:20px;height:20px;border-radius:50%;flex:none;background:url(/assets/brand/favicon-rond-48.png) center/cover}'
+         '.mdb i{display:block;width:20px;height:20px;border-radius:50%;flex:none;background:url(/assets/brand/favicon-rond-48.webp) center/cover}'
          '.mdb b{color:#E9CF94;font-weight:600;letter-spacing:.2px}'
          '.mdb .mdb-l{opacity:.9;overflow:hidden;text-overflow:ellipsis}.mdb .mdb-s{display:none;opacity:.9}'
          '.mdb .mdb-b{flex:none;background:#D4AF6A;color:#0A0A14;border-radius:999px;padding:0 12px;line-height:22px;height:22px;font-weight:600;font-size:12px}'
@@ -42,7 +42,7 @@ def html_bandeau(l):
 def ajoute(s, l, r):
     """Pose (ou repose) le bandeau juste après <body>. Ne fait rien sur les pages exclues."""
     s = BLOC.sub('', s)
-    if r in EXCLUS or r.startswith(PREFIXES_EXCLUS):
+    if r in EXCLUS or r.startswith(PREFIXES_EXCLUS) or 'http-equiv="refresh"' in s:
         return s
     if 'data-sans-app' in s:   # 25-11 : article invité : pas de bandeau en haut (blog_fr, invite.sans_app) ; le bas de page garde le téléchargement
         return s
