@@ -18,7 +18,9 @@
    de la montée sont supprimés. Chaque jour propose trois méditations en lien avec sa pratique, ou une autre au choix (medits).
    Temps passé : les minutes des méditations faites dans l'app, et celles de la pratique pour les autres jours (S.minutes).
    18-12 (soir, relecture) : la note est gardée presque à chaque frappe (noteVite) ; la date de départ proposée suit le jour quand
-   la page reste ouverte (debutDuJour) ; le fichier d'agenda saute les jours déjà cochés (ics). */
+   la page reste ouverte (debutDuJour) ; le fichier d'agenda saute les jours déjà cochés (ics).
+   24-12 : « Mettre en pause » (metEnPause) : le défi attend, un autre peut commencer. Il revient au même jour (reprendre), depuis « Tes
+   défis en pause » (suivi.js) ou par l'adresse #reprendre-<id>. Les dates des jours se demandent à S.dateDe, qui connaît les pauses. */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S) return;
@@ -40,7 +42,7 @@
   function ajoute(d, j) { var x = new Date(d.getTime()); x.setDate(x.getDate() + j); return x; }
   function er(s) { return lang === 'fr' ? String(s).replace(/(^|\s)1(?=\s[a-zéû])/, function (m, a) { return a + '1er'; }) : s; }   // « 1er janvier »
   function jourAuj() { return Math.round((lit(iso(new Date())) - lit(etat.debut)) / 864e5) + 1; }
-  function dateJ(j, long) { return er(new Intl.DateTimeFormat(lang, long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' }).format(ajoute(lit(etat.debut), j - 1))); }
+  function dateJ(j, long) { return er(new Intl.DateTimeFormat(lang, long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' }).format(lit(S.dateDe(etat, j)))); }
   function tt(k, v, d) { var s = M.t(k, v); return s === k ? (d == null ? '' : d) : s; }   // libellé facultatif
   function dire(t) { var d = $('.dj-dire'); d.textContent = ''; setTimeout(function () { d.textContent = t; }, 60); }
   function fait(j) { return etat.faits.indexOf(j) >= 0; }
@@ -84,7 +86,7 @@
   }
   function charge(x) {   // défi gardé → état complet, champs toujours dans le même ordre ; null s'il n'y en a pas
     if (!valide(x)) return null;
-    return S.prepare({ debut: x.debut, faits: x.faits, notes: propres(x.notes), porte: +x.porte >= 1 && +x.porte <= N ? +x.porte : 0, id: x.id, auto: x.auto, decoches: x.decoches, seances: x.seances, choix: x.choix }, KEY, N);
+    return S.prepare({ debut: x.debut, faits: x.faits, notes: propres(x.notes), porte: +x.porte >= 1 && +x.porte <= N ? +x.porte : 0, id: x.id, auto: x.auto, decoches: x.decoches, seances: x.seances, choix: x.choix, pauses: x.pauses }, KEY, N);
   }
   function modele(k) { var t = $('template[data-i="' + k + '"]'); return t ? t.innerHTML : ''; }
 
@@ -109,6 +111,7 @@
     $('.dj-sn').textContent = s; $('.dj-sl').textContent = s ? M.t(s > 1 ? 'serie_n' : 'serie_1') : M.t('serie_0');
     var gr = $('.dj-grace'); if (gr) { gr.hidden = !(a >= 1 && a <= N && grace()); gr.textContent = gr.hidden ? '' : tt('grace_ok').replace(/:\s+/, ':\n'); }
     S.histoire(etat, N);
+    $('.dj-pauser').hidden = $('.sv-pa').hidden = !S.pausable(etat, N);   // plus de jour à vivre : rien à mettre en pause
     $('.dj-rl').parentNode.hidden = !aVenir().length;   // plus aucun jour à rappeler : le bloc des rappels s'en va
     signale('df:maj', { faits: f, jours: N, jour: a, cle: KEY, id: etat.id });
   }
@@ -415,18 +418,22 @@
     function loc(d) { return d.getFullYear() + deux(d.getMonth() + 1) + deux(d.getDate()) + 'T' + deux(d.getHours()) + deux(d.getMinutes()) + '00'; }
     var url = adresse(), stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MeditaDream//' + KEY + '//' + lang.toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc(M.t('titre'))];
-    function quand(x) { var d = ajoute(lit(etat.debut), x.j - 1); d.setHours(hh, mi, 0, 0); return d; }
+    function quand(x) { var d = lit(S.dateDe(etat, x.j)); d.setHours(hh, mi, 0, 0); return d; }
+    var or = S.origine(etat).replace(/-/g, ''), seq = S.arrets(etat);   // après une pause, les mêmes rendez-vous changent de date dans l'agenda
     var tous = aVenir(), reste = tous.filter(function (x) { return quand(x) > new Date(); });   // aujourd'hui, l'heure choisie est peut-être passée
     (reste.length ? reste : tous).forEach(function (x) {
       var d = quand(x);
       var f = new Date(d.getTime() + Math.max(3, x.min) * 60000), r = M.t('ics_titre', { j: x.j, t: deuxNoms(x.j), m: x.min });
       var desc = x.c + '\n\n' + (x.f || []).map(function (e, i) { return (i + 1) + '. ' + e; }).join('\n') + '\n\n' + url + '#jour-' + x.j;
-      L.push('BEGIN:VEVENT', 'UID:' + KEY + '-' + etat.debut.replace(/-/g, '') + '-' + x.j + '@' + (location.hostname || 'meditadream.com'), 'DTSTAMP:' + stamp,
+      L.push('BEGIN:VEVENT', 'UID:' + KEY + '-' + or + '-' + x.j + '@' + (location.hostname || 'meditadream.com'), 'DTSTAMP:' + stamp);
+      if (seq) L.push('SEQUENCE:' + seq);
+      L.push(
         'DTSTART:' + loc(d), 'DTEND:' + loc(f), 'SUMMARY:' + esc(r), 'DESCRIPTION:' + esc(desc), 'URL:' + url + '#jour-' + x.j,
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(r), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
     });
     L.push('END:VCALENDAR');
     telecharge(new Blob([L.map(plie).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }), slug(M.t('ics_nom')) + '.ics');
+    M.garde(KEY + '_agenda', etat.id);   // au retour d'une pause, la page rappellera de les remettre
     M.bulle(M.t('ics_ok'));
     M.mesure('ics', { jours: N });
   }
@@ -449,6 +456,34 @@
     accueil();
     root.scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'start' });
   }
+
+  function versHaut() {   // la scène ; pas elle-même : sur ordinateur elle suit l'écran, la page resterait en bas
+    var t = $('.df-scene'); t = t && !t.hidden ? t.parentNode : $('.dj-tete');
+    if (t && t.scrollIntoView) t.scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'start' });
+  }
+  function metEnPause() {   // 24-12 : un seul toucher, rien ne se perd ; il attend tout en haut du départ
+    arrete(); noteSauve(false);
+    if (!S.pause(etat, fiche())) { M.bulle(M.t('sv_p_echec')); return; }
+    noteJ = 0; etat = null; debutDuJour(true); accueil();
+    $('.dj-depart .sv-pauses').scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'center' });
+    M.bulle(M.t('sv_p_ok'));
+  }
+  function reprendre(id) {   // un défi en pause revient au même jour ; celui d'ici attend à son tour
+    arrete(); noteSauve(false);
+    var r = S.reprends(id, KEY, etat, etat && fiche(), charge);
+    if (!r) { S.passes(etat ? etat.id : ''); if (r === null) M.bulle(M.t('sv_p_echec')); return false; }
+    noteJ = 0; etat = r.etat;
+    afficheDefi(0, true); versHaut();
+    M.bulle(r.mot);
+    synchro();
+    return true;
+  }
+  function parReprise() {   // #reprendre-<id> : depuis la page d'un autre défi
+    var h = (location.hash || '').match(/^#reprendre-([\w-]+)$/); if (!h) return false;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    return reprendre(h[1]);
+  }
+  document.addEventListener('df:reprends', function (ev) { reprendre(ev.detail.id); });
 
   document.addEventListener('df:refais', function () {   // « Refaire ce défi » d'un défi passé : le départ, ou la demande de « Recommencer »
     var b = etat ? $('.dj-changer') : $('.dj-go button'); if (!b) return;
@@ -477,8 +512,7 @@
     M.mesure('debut', { jours: N });
     afficheDefi(1, true);
     dire(M.t('dire_cree', { d: dateJ(1, true) }));
-    var t = $('.df-scene'); t = t && !t.hidden ? t.parentNode : $('.dj-tete');   // pas la scène elle-même : sur ordinateur elle suit l'écran, la page resterait en bas
-    if (t && t.scrollIntoView) t.scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'start' });
+    versHaut();
     synchro();   // une méditation déjà faite aujourd'hui compte
   });
   root.addEventListener('click', function (ev) {
@@ -492,6 +526,7 @@
     else if (b.classList.contains('dj-carteb')) carteImage();
     else if (b.classList.contains('dj-ics')) ics();
     else if (b.classList.contains('dj-changer')) changer(b);
+    else if (b.classList.contains('dj-pauser')) metEnPause();
   });
   root.addEventListener('change', function (ev) {
     var t = ev.target;
@@ -512,7 +547,7 @@
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && noteT) noteSauve(false); });   // app quittée en pleine note
   var rT = 0;
   window.addEventListener('resize', function () { clearTimeout(rT); rT = setTimeout(function () { S.note.hauteur(nt); }, 150); });
-  window.addEventListener('hashchange', function () { var h = (location.hash || '').match(/^#jour-(\d+)$/); if (h && etat) jour(+h[1], true); });
+  window.addEventListener('hashchange', function () { var h = (location.hash || '').match(/^#jour-(\d+)$/); if (h && etat) jour(+h[1], true); else parReprise(); });
 
   // ───────────── au chargement ─────────────
   S.choisit(function () { return etat; }, function () { return sel; }, function () { garde(); medits(); });   // une autre méditation, prise dans tout le catalogue
@@ -533,7 +568,8 @@
     synchro();
   }
   reprend();
-  if (etat) { var h = (location.hash || '').match(/^#jour-(\d+)$/); afficheDefi(h ? +h[1] : 0, false); }
+  if (parReprise()) { /* un défi en pause vient de revenir */ }
+  else if (etat) { var h = (location.hash || '').match(/^#jour-(\d+)$/); afficheDefi(h ? +h[1] : 0, false); }
   else accueil();
   S.retour(KEY, relire);
   if (M.surSeancesApp) M.surSeancesApp(synchro);

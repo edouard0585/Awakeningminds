@@ -8,7 +8,9 @@ defi14.py). Ce n'est pas un outil : seulement les blocs, les textes et le style 
   encore verrouillées n'y sont pas ;
 - « Tes défis passés », toujours là : dates, jours faits, méditations, notes, la plante au jour atteint (defis_scenes.py), et
   « Refaire ce défi » ;
-- note du jour : 2 000 signes, le champ grandit avec le texte.
+- note du jour : 2 000 signes, le champ grandit avec le texte ;
+- « Mettre en pause » (24-12, demande d'Edouard) : le défi attend avec son jour et ses notes, un autre commence à côté, puis on
+  revient au premier. « Tes défis en pause » (pauses) est en haut du départ et sous les boutons du défi en cours (pauser).
 Script : assets/outils/defis/suivi.js (MDO_DEFIS), avant celui du défi."""
 import json
 import os
@@ -32,7 +34,7 @@ TEXTES = {
         'r_fini': 'Tous les jours faits', 'r_termine': 'Défi terminé',
         'r_recommence': 'Recommencé avant la fin', 'r_change': 'Arrêté avant la fin',
         'sans': 'Méditation de l’app', 'h_fait': 'Fait', 'h_pas': 'Pas encore fait', 'h_auj': 'Aujourd’hui',
-        'passes_0': 'Un défi terminé, changé ou recommencé arrive ici, avec ses jours, ses méditations et tes notes.',
+        'passes_0': 'Un défi terminé, arrêté ou recommencé arrive ici, avec ses jours, ses méditations et tes notes.',
         'refaire': 'Refaire ce défi', 'autre': 'Choisir une autre méditation', 'autre_t': 'Choisis ta méditation du jour',
         'autre_p': 'Celle que tu veux : elle compte pour ton défi dès que tu la termines.', 'autre_ps': 'Celle que tu veux : écoute-la dans l’app, puis coche ta journée ici.', 'cherche': 'Chercher un titre',
         'cats': 'Toutes les catégories', 'durees': ['Toutes les durées', '5 min ou moins', 'De 6 à 10 min', 'De 11 à 15 min', 'Plus de 15 min'],
@@ -41,6 +43,15 @@ TEXTES = {
         'remplace': 'Oui, remplacer mon défi en cours', 'revoir': 'Revoir mon dernier défi',
         'choisis': 'Choisis ta méditation', 'ou': 'Ou l’une de celles-ci', 'seule': 'Quand tu la termines, ce jour se coche tout seul.',
         'ec': 'Écoutée le {d}', 'ec_auj': 'Écoutée aujourd’hui', 'long': 'Si tu as plus de temps',
+        'pause_b': 'Mettre en pause', 'pause_p': 'Ton jour et tes notes t’attendent. Tu peux commencer un autre défi, puis revenir à celui-ci.',
+        'pause_pt': 'Envie d’un autre thème ou d’un autre défi ? Celui-ci t’attend, avec ton jour et tes notes.',
+        'pauses_1': 'Ton défi en pause', 'pauses_n': 'Tes défis en pause', 'p_jour': 'Jour {j} sur {n}',
+        'p_auj': 'En pause depuis aujourd’hui', 'p_depuis': 'En pause depuis le {d}', 'p_prevu': 'Prévu le {d}',
+        'p_reprendre': 'Reprendre ce défi', 'p_echange': 'Ton défi en cours passera en pause à son tour.',
+        'p_arreter': 'Arrêter ce défi', 'p_arreter_ok': 'Oui, l’arrêter', 'p_autre': 'Ou un défi d’une autre durée', 'p_jours': '{n} jours',
+        'h_pause_1': '1 jour de pause', 'h_pause_n': '{n} jours de pause', 'p_ok': 'En pause. Il t’attend ici.',
+        'p_repris': 'C’est reparti !', 'p_repris_e': 'C’est reparti. Ton autre défi est en pause.', 'p_rappels': 'C’est reparti. Pense à remettre tes rappels.',
+        'p_echec': 'Impossible ici : ce navigateur ne garde rien en mémoire.', 'p_compo': 'Ton défi en cours passera en pause. Tu pourras y revenir quand tu veux.',
     },
     'en': {
         'auto': 'Ticked off for you after your meditation.',
@@ -54,7 +65,7 @@ TEXTES = {
         'r_fini': 'Every day done', 'r_termine': 'Challenge finished',
         'r_recommence': 'Restarted before the end', 'r_change': 'Stopped before the end',
         'sans': 'App meditation', 'h_fait': 'Done', 'h_pas': 'Not done yet', 'h_auj': 'Today',
-        'passes_0': 'When you finish, change or restart a challenge, you’ll find it here with its days, meditations and your notes.',
+        'passes_0': 'When you finish, stop or restart a challenge, you’ll find it here with its days, meditations and your notes.',
         'refaire': 'Do this challenge again', 'autre': 'Choose another meditation', 'autre_t': 'Choose today’s meditation',
         'autre_p': 'Pick any one you like: it counts for your challenge as soon as you finish it.', 'autre_ps': 'Pick any one you like: listen to it in the app, then tick off your day here.', 'cherche': 'Search a title',
         'cats': 'All categories', 'durees': ['Any length', '5 min or less', '6 to 10 min', '11 to 15 min', 'Over 15 min'],
@@ -63,6 +74,15 @@ TEXTES = {
         'remplace': 'Yes, replace my current challenge', 'revoir': 'Back to my last challenge',
         'choisis': 'Choose your meditation', 'ou': 'Or one of these', 'seule': 'When you finish, this day is ticked off for you.',
         'ec': 'Listened on {d}', 'ec_auj': 'Listened today', 'long': 'If you have more time',
+        'pause_b': 'Pause this challenge', 'pause_p': 'Your day and your notes will be waiting. Start another challenge if you like, then come back to this one.',
+        'pause_pt': 'Fancy another theme or another challenge? This one will wait for you, with your day and your notes.',
+        'pauses_1': 'Your paused challenge', 'pauses_n': 'Your paused challenges', 'p_jour': 'Day {j} of {n}',
+        'p_auj': 'Paused today', 'p_depuis': 'Paused since {d}', 'p_prevu': 'Starts on {d}',
+        'p_reprendre': 'Resume this challenge', 'p_echange': 'Your current challenge will be paused in turn.',
+        'p_arreter': 'Stop this challenge', 'p_arreter_ok': 'Yes, stop it', 'p_autre': 'Or a challenge of another length', 'p_jours': '{n} days',
+        'h_pause_1': '1 day on pause', 'h_pause_n': '{n} days on pause', 'p_ok': 'Paused. It’s waiting for you here.',
+        'p_repris': 'Off you go again!', 'p_repris_e': 'Off you go again. Your other challenge is paused.', 'p_rappels': 'Off you go again. Remember to set your reminders back.',
+        'p_echec': 'Not possible here: this browser doesn’t store anything.', 'p_compo': 'Your current challenge will be paused. Come back to it whenever you like.',
     },
     'es': {
         'auto': 'Se marcó solo tras tu meditación.',
@@ -76,7 +96,7 @@ TEXTES = {
         'r_fini': 'Todos los días hechos', 'r_termine': 'Reto terminado',
         'r_recommence': 'Reiniciado antes del final', 'r_change': 'Dejado antes del final',
         'sans': 'Meditación de la app', 'h_fait': 'Hecho', 'h_pas': 'Aún sin hacer', 'h_auj': 'Hoy',
-        'passes_0': 'Cuando terminas, cambias o reinicias un reto, lo encuentras aquí con sus días, sus meditaciones y tus notas.',
+        'passes_0': 'Cuando terminas, dejas o reinicias un reto, lo encuentras aquí con sus días, sus meditaciones y tus notas.',
         'refaire': 'Repetir este reto', 'autre': 'Elegir otra meditación', 'autre_t': 'Elige tu meditación del día',
         'autre_p': 'La que quieras: cuenta para tu reto en cuanto la terminas.', 'autre_ps': 'La que quieras: escúchala en la app y luego marca tu día aquí.', 'cherche': 'Buscar un título',
         'cats': 'Todas las categorías', 'durees': ['Cualquier duración', '5 min o menos', 'De 6 a 10 min', 'De 11 a 15 min', 'Más de 15 min'],
@@ -85,6 +105,15 @@ TEXTES = {
         'remplace': 'Sí, cambiar mi reto en curso', 'revoir': 'Volver a mi último reto',
         'choisis': 'Elige tu meditación', 'ou': 'O una de estas', 'seule': 'Al terminarla, este día se marca solo.',
         'ec': 'Escuchada el {d}', 'ec_auj': 'Escuchada hoy', 'long': 'Si tienes más tiempo',
+        'pause_b': 'Poner en pausa', 'pause_p': 'Tu día y tus notas te esperan. Puedes empezar otro reto y volver luego a este.',
+        'pause_pt': '¿Te apetece otro tema u otro reto? Este te espera, con tu día y tus notas.',
+        'pauses_1': 'Tu reto en pausa', 'pauses_n': 'Tus retos en pausa', 'p_jour': 'Día {j} de {n}',
+        'p_auj': 'En pausa desde hoy', 'p_depuis': 'En pausa desde el {d}', 'p_prevu': 'Empieza el {d}',
+        'p_reprendre': 'Retomar este reto', 'p_echange': 'Tu reto en curso quedará en pausa.',
+        'p_arreter': 'Dejar este reto', 'p_arreter_ok': 'Sí, dejarlo', 'p_autre': 'O un reto de otra duración', 'p_jours': '{n} días',
+        'h_pause_1': '1 día en pausa', 'h_pause_n': '{n} días en pausa', 'p_ok': 'En pausa. Te espera aquí.',
+        'p_repris': '¡Seguimos!', 'p_repris_e': '¡Seguimos! Tu otro reto está en pausa.', 'p_rappels': '¡Seguimos! Recuerda volver a poner tus recordatorios.',
+        'p_echec': 'Aquí no es posible: este navegador no guarda nada.', 'p_compo': 'Tu reto en curso quedará en pausa. Podrás volver a él cuando quieras.',
     },
 }
 
@@ -116,6 +145,22 @@ def histoire(c):
 def passes(c):
     """« Tes défis passés » : les quatre défis ensemble, avec ou sans défi en cours."""
     return _replie(c, 'sv-passes', 'passes_t', f'<p class="sv-p0">{c.E(texte(c, "passes_0"))}</p><div class="sv-pl"></div>').replace(' hidden>', '>', 1)
+
+
+def pauses(c, autres=False):
+    """« Tes défis en pause », rempli par suivi.js ; caché tant qu'il n'y en a pas. autres : avec les défis des autres durées (au départ)."""
+    return f'<div class="sv-pauses"{" data-autres" if autres else ""} hidden></div>'
+
+
+def pauser(c, cls, theme=False):
+    """(bouton « Mettre en pause », sa phrase) : rien n'est perdu, un seul toucher suffit. theme : la page a des thèmes."""
+    return (f'<button type="button" class="ot-btn2 {cls}">{c.E(texte(c, "pause_b"))}</button>',
+            f'<p class="sv-pa">{c.E(texte(c, "pause_pt" if theme else "pause_p"))}</p>')
+
+
+def attendra(c):
+    """Au-dessus du bouton du composeur, quand un défi est en cours : il passera en pause."""
+    return f'<p class="sv-pe" hidden>{c.E(texte(c, "p_compo"))}</p>'
 
 
 def choisir(c):
@@ -180,6 +225,30 @@ CSS = """
 .sv-hist li .sv-hm{color:var(--ink)}
 .sv-hist li .sv-nb{display:inline;white-space:nowrap}
 .sv p.sv-p0{margin:0;padding:0 18px 18px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.sv-hist li.sv-hp{padding:2px 0 2px 30px}
+.sv-hist li.sv-hp::before{top:50%;left:8px;width:1px;height:26px;margin-top:-13px;border:0;border-radius:0;background:repeating-linear-gradient(180deg,rgba(243,217,164,.7) 0 3px,transparent 3px 7px)}
+.sv-hist li.sv-hp span{margin:0;font-style:italic}
+/* défis en pause (24-12) */
+.sv-pa{max-width:460px;margin:12px auto 0;padding:0;text-align:center;font-size:14.5px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.sv-pe{max-width:460px;margin:18px auto 0;padding:0;text-align:center;font-size:14.5px;line-height:1.5;color:var(--gold);text-wrap:pretty}
+.sv-pauses{max-width:560px;box-sizing:border-box;margin:0 auto 28px;padding:16px;border-radius:20px;border:1px solid rgba(243,217,164,.38);background:rgba(243,217,164,.06);text-align:left}
+.df-bas .sv-pauses,.dj-fin2 .sv-pauses{margin:24px auto 0}
+.sv-ql{display:grid;gap:18px;list-style:none;margin:0;padding:0}
+.sv-q{margin:0;padding:0}
+.sv-q+.sv-q{padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+.sv-qh{display:flex;align-items:center;gap:14px}
+.sv-qh .sv-pi{margin:0}
+.sv-qh>span:last-child{flex:1;min-width:0}
+.sv-qh b{display:block;font:600 21px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff7e8}
+.sv-qh small{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--muted)}
+.sv-pauses .sv-qr{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;margin:14px 0 0;text-align:center;text-decoration:none}
+.sv-pauses .sv-qe{margin:8px 0 0;padding:0;text-align:center;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.sv-qx{display:block;min-height:44px;margin:4px auto -8px;padding:0 10px;border:0;background:none;color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.sv-pauses .sv-qa{margin:18px 0 8px;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.1);font-size:14.5px;line-height:1.4;color:var(--ink);text-align:center}
+.sv-pauses .sv-qn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0}
+.sv-qn a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 18px;border-radius:99px;border:1px solid rgba(243,217,164,.4);color:#F3D9A4;font:600 14.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.sv-qn a:hover{border-color:#F3D9A4;background:rgba(243,217,164,.08)}
+.sv-qr:focus-visible,.sv-qx:focus-visible,.sv-qn a:focus-visible{outline:2px solid #F3D9A4;outline-offset:2px}
 .sv-re{display:flex;width:max-content;max-width:100%;margin:16px 0 0}
 /* une autre méditation : bouton, choix du jour, fenêtre */
 .sv-autre{display:flex;margin:14px auto 0}

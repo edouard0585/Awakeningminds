@@ -166,7 +166,7 @@ def rendu(c, cfg):
                        + ''.join(ligne(x) for x in J[k * 7:(k + 1) * 7]) + '</ol></div>' for k in range(2))
     else:
         plan = f'<ol class="dj-plan">{"".join(ligne(x) for x in J)}</ol>'
-    depart = (f'<div class="dj-depart"><form class="dj-go" novalidate><label class="dj-date"><span>{E(o["debut_l"])}</span><input type="date" class="dj-debut" required></label>'
+    depart = (f'<div class="dj-depart">{suivi.pauses(c, True)}<form class="dj-go" novalidate><label class="dj-date"><span>{E(o["debut_l"])}</span><input type="date" class="dj-debut" required></label>'
               f'<button type="submit" class="ot-btn dj-creer">{E(o["creer"])}</button></form>'
               f'<p class="ot-k dj-pt">{E(o["prog_t"])}</p>{plan}</div>')
     # 2. le défi en cours : bandeau des jours (boutons), cartes des jours, actions communes
@@ -223,9 +223,10 @@ def rendu(c, cfg):
     tete = (f'<div class="dj-tete"><div class="dj-tt"><p class="ot-k dj-k">{E(o["intro_k"])}</p><h2 class="dj-titre">{E(o["intro_h"])}</h2>'
             f'<p class="dj-sous">{E(o["intro_p"])}</p></div><p class="dj-serie" hidden><b class="dj-sn">0</b><span class="dj-sl"></span></p></div>'
             '<p class="dj-grace" hidden></p>')
+    pause = suivi.pauser(c, 'dj-pauser')   # 24-12
     act = (f'<div class="dj-fin2" hidden><div class="dj-act"><button type="button" class="ot-btn2 dj-partage">{E(o["partager"])}</button>'
            f'<button type="button" class="ot-btn2 dj-carteb">{E(o["carte_b"])}</button>'
-           f'<button type="button" class="ot-btn2 dj-changer">{E(o["changer"])}</button></div>'
+           f'<button type="button" class="ot-btn2 dj-changer">{E(o["changer"])}</button>{pause[0]}</div>{pause[1]}{suivi.pauses(c)}'
            f'<div class="dj-bloc"><p class="ot-k">{E(o["rappel_t"])}</p><p>{E(o["rappel_aide"])}</p>'
            f'<div class="dj-rl"><label>{E(o["heure_l"])} <input type="time" class="dj-heure" value="08:00"></label>'
            f'<button type="button" class="ot-btn dj-ics">{E(o["ics_b"])}</button></div></div>'

@@ -547,6 +547,7 @@ def rendu(c, o, cfg):
     suite_h = ''.join(
         f'<li data-k="{E(s["k"])}"><a href="{E(s["h"])}"' + (f' data-ot-app="{E(s["app"])}"' if s.get('app') else '') + f'>{s["ico"]}<span><b>{E(s["t"])}</b>'
         f'<small>{E(s["d"])}</small></span></a></li>' for s in suite(c, o, cfg.get('suite', [])))
+    pause = suivi.pauser(c, 'df-pauser', theme=True)   # 24-12 : à la place de « Changer de thème », qui reste pour un défi terminé
     dz = DESSIN.get(c.lang, DESSIN['en'])
     modeles = (seances + ''.join(f'<template data-i="{k}">{peint(c, THEME_IMG[k], 96, 128, 64, 64, o["banque"]["themes"][k]["nom"], "df-mi", carte=128)}</template>' for k in THEMES)
                + f'<template data-g="on">{peint(c, "lanterne-allumee", 40, 80, 17, 34, dz["jour_ok"], "on")}</template>'
@@ -560,10 +561,10 @@ def rendu(c, o, cfg):
         f'<div class="df" data-v="compo"{" data-mode=" + chr(34) + str(fixe) + chr(34) if fixe else ""}><div class="df-aura" aria-hidden="true"></div>'
         # la scène, puis à côté (dessous sur téléphone) : 1. composer son défi
         f'<div class="df-haut">{scenes.bloc(c, n)}<div class="df-cote">'
-        f'<form class="df-compo df-v" novalidate><button type="button" class="df-reprendre" hidden></button><p class="ot-h">{E(o["titre_compo"])}</p><p class="df-aide">{E(o["aide_compo"])}</p>'
+        f'<form class="df-compo df-v" novalidate><button type="button" class="df-reprendre" hidden></button>{suivi.pauses(c, True)}<p class="ot-h">{E(o["titre_compo"])}</p><p class="df-aide">{E(o["aide_compo"])}</p>'
         f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_theme"])}</legend><div class="df-themes">{themes}</div></fieldset>'
         f'<fieldset class="df-f"><legend class="ot-k">{E(o["q_min"])}</legend><div class="df-mins">{mins}</div></fieldset>'
-        f'<div class="df-go"><label class="df-date"><span>{E(o["debut_l"])}</span><input type="date" class="df-debut" required></label>'
+        f'{suivi.attendra(c)}<div class="df-go"><label class="df-date"><span>{E(o["debut_l"])}</span><input type="date" class="df-debut" required></label>'
         f'<button type="submit" class="ot-btn df-creer">{E(o["creer"])}</button></div>{chemin}</form>'
         # 2. le défi en cours : le jour, à côté de la scène
         f'<section class="df-defi" hidden aria-label="{E(o["defi_aria"])}">'
@@ -590,7 +591,7 @@ def rendu(c, o, cfg):
         f'<div class="df-act"><button type="button" class="ot-btn2 df-partage">{E(o["partager"])}</button>'
         f'<button type="button" class="ot-btn2 df-carte">{E(o["carte_b"])}</button>'
         f'<button type="button" class="ot-btn2 df-refaire">{E(o["recommencer"])}</button>'
-        f'<button type="button" class="ot-btn2 df-changer">{E(o["changer"])}</button></div>'
+        f'{pause[0]}<button type="button" class="ot-btn2 df-changer" hidden>{E(o["changer"])}</button></div>{pause[1]}{suivi.pauses(c)}'
         f'<div class="df-bloc df-rappel"><p class="ot-k">{E(o["rappel_t"])}</p><p>{E(o["rappel_aide"])}</p>'
         f'<div class="df-rl"><label>{E(o["heure_l"])} <input type="time" class="df-heure" value="08:00"></label>'
         f'<button type="button" class="ot-btn df-ics">{E(o["ics_b"])}</button></div></div>'

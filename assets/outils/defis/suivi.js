@@ -7,6 +7,11 @@
                18-12 (soir) : deb (son début) en plus quand elle a passé minuit et compte pour la veille (jourDe).
      choix     18-12 (soir) : {jour: id} la méditation choisie par la personne pour un jour ; absent s'il n'y en a pas.
    Défis passés, communs aux quatre pages : mdo_defis_archive = {v: 1, liste: […]}, le plus récent d'abord, 30 au plus.
+   24-12 : défis en pause (demande d'Edouard), communs aux quatre pages, un par clé : mdo_pause_<id> = {v: 1, id, cle, jours, theme,
+     minutes, minutesJours, titre, lang, le : jour de la pause, rappels : 1 s'il en avait, etat : le défi entier}. Sa place (mdo_<cle>) est
+     libre : un autre défi peut commencer. Il reprend au même jour : etat.debut avance des jours de pause, et etat.pauses = [{j, n}] dit
+     que le calendrier s'est arrêté n jours avant le jour j. Le jour d'aujourd'hui reste donc « aujourd'hui − debut + 1 » pour tout le
+     monde ; la vraie date d'un jour passé se demande à dateDe(etat, j).
    Taille : 90 000 caractères au plus par valeur (l'app en refuse plus de 100 000). Les séances les plus anciennes partent
    d'abord, jamais une note ni un jour fait.
    Hors de l'app, ou dans une app sans pont v2, MDO.seancesApp() est vide : rien ne se coche seul.
@@ -34,6 +39,14 @@
                                             l'app seule connaît (MDO.autresApp : dragon, mondes) et qui vont avec un thème, ou avec un jour
    MDO_DEFIS.ouverte(id) / .mentions(bloc)  séance pas verrouillée ; « Écoutée le 3 décembre » sous les séances citées
    MDO_DEFIS.archive(etat, fiche, raison)   garde le défi dans les défis passés s'il est fini, terminé ou quitté (raison)
+   MDO_DEFIS.dateDe(etat, j)                la date du jour j (AAAA-MM-JJ), pauses comprises ; .arrets(etat) : jours de pause en tout ;
+                                            .origine(etat) : le premier départ, qui ne change pas (rappels d'agenda)
+   MDO_DEFIS.pausable(etat, n)              il reste au moins un jour à vivre : le défi peut se mettre en pause
+   MDO_DEFIS.pause(etat, fiche)             met le défi en pause et libère sa place ; faux si ce navigateur ne garde rien
+   MDO_DEFIS.reprends(id, cle, etat, fiche, charge) {etat : le défi repris, remis à sa place, mot : la phrase à dire} ; faux ou null si
+                                            c'est impossible. etat et fiche : celui d'ici, qui passe en pause ; charge : celle du moteur
+   MDO_DEFIS.pauses()                       « Tes défis en pause » (.sv-pauses) : dessinés à chaque appel de passes(id). Un bouton « Reprendre »
+                                            lance « df:reprends » {id} sur document, ou ouvre l'autre page avec #reprendre-<id>
    MDO_DEFIS.passes(id)                     « Tes défis passés » (.sv-passes), sans le défi affiché (id), avec « Refaire ce défi » ; chacun
                                             montre sa plante au jour de ses jours faits : lotus, bambou, arbre, jardin
    MDO_DEFIS.note                           {MAX, propre(texte), compte(champ, compteur), hauteur(champ)}
@@ -54,6 +67,7 @@
   // ───────────── petits outils ─────────────
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function mots(t) { return E(t).replace(/[^\s<>]+-[^\s<>]+/g, '<i class="sv-nc">$&</i>'); }   // jamais de mot coupé au trait d'union
+  var ICI = ((M.D || {}).dj || (M.D || {}).defis || {}).cle || '', PAGE = { defi7: '7', defi14: '14', defi21: '21', defis: '30' };   // le défi de cette page ; la page de chacun
   function deux(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate()); }
   function jourOk(s) { return /^\d{4}-\d\d-\d\d$/.test(s || ''); }
@@ -94,8 +108,16 @@
     var c = e.choix, k = {}; delete e.choix;
     if (c && typeof c === 'object') Object.keys(c).forEach(function (j) { if (+j >= 1 && +j <= n && typeof c[j] === 'string' && c[j]) k[+j] = c[j]; });
     if (Object.keys(k).length) e.choix = k;
+    var p = (Array.isArray(e.pauses) ? e.pauses : []).filter(function (x) { return x && x.j >= 1 && x.j <= n + 1 && x.j % 1 === 0 && x.n >= 1 && x.n % 1 === 0; })
+      .map(function (x) { return { j: +x.j, n: +x.n }; }).sort(function (a, b) { return a.j - b.j; });
+    delete e.pauses; if (p.length) e.pauses = p;
     return e;
   }
+  // 24-12 : les dates d'un défi qui s'est arrêté. Un jour vécu avant une pause garde sa vraie date.
+  function dateDe(e, j) { return ajoute(e.debut, j - 1 - (e.pauses || []).reduce(function (t, p) { return t + (j < p.j ? p.n : 0); }, 0)); }
+  function origine(e) { return ajoute(e.debut, -arrets(e)); }   // le tout premier jour prévu : il ne change jamais, même après une pause
+  function arrets(e) { return (e.pauses || []).reduce(function (t, p) { return t + p.n; }, 0); }
+  function jourDu(e, d, n) { for (var j = 1; j <= n; j++) if (dateDe(e, j) === d) return j; return 0; }   // 0 : avant, après, ou pendant une pause
   function allege(x, max) {   // les séances les plus anciennes partent d'abord ; jamais une note ni un jour fait
     var t = JSON.stringify(x).length;
     while (t > max && x.seances && x.seances.length) t -= JSON.stringify(x.seances.shift()).length + 1;
@@ -123,7 +145,8 @@
   function ouverte(id) { return !M.seanceOuverte || M.seanceOuverte(id) !== false; }   // faux seulement si l'app dit qu'elle est verrouillée
   function dejaComptees(e) {   // séances d'un essai précédent du même défi (relancé, changé, refait) : elles ne cochent pas deux fois
     var v = {}, cle = e.id.split('-')[0];   // même règle dans l'app : src/lib/defisSite.ts, suiviDuDefi
-    lis().forEach(function (x) { if (x.cle === cle && x.id !== e.id) (x.seances || []).forEach(function (s) { if (s) v[s.id + '|' + s.d] = 1; }); });
+    lis().concat(enPause().map(function (x) { return { cle: x.cle, id: x.id, seances: x.etat.seances }; }))   // 24-12 : ni celles d'un défi en pause
+      .forEach(function (x) { if (x.cle === cle && x.id !== e.id) (x.seances || []).forEach(function (s) { if (s) v[s.id + '|' + s.d] = 1; }); });
     return v;
   }
   function synchro(e, n) {
@@ -135,7 +158,7 @@
       if (v) { if (s.t) { v.t = String(s.t); v.c = String(s.c || ''); } faits[v.j] = 1; return; }   // le titre suit la langue de l'app
       if (avant[s.id + '|' + s.d]) return;
       var jl = jourDe(s); if (!jourOk(jl) || jl > auj) return;
-      var j = ecart(e.debut, jl) + 1; if (j < 1 || j > n) return;
+      var j = jourDu(e, jl, n); if (!j) return;
       vus[s.id + '|' + s.d] = v = { id: String(s.id || ''), t: String(s.t || ''), c: String(s.c || ''), min: Math.max(1, Math.round(+s.min) || 1), d: s.d, j: j };
       if (jl !== M.jourLocal(s.d)) v.deb = s.deb;   // elle a passé minuit : les listes montrent son début
       e.seances.push(v); faits[j] = 1;
@@ -187,7 +210,8 @@
     b.hidden = !e; if (!e) return;
     n = n || e.n; var a = ecart(e.debut, iso(new Date())) + 1, l = seances(e), N = e.notes || {}, h = '';
     for (var j = Math.max(1, Math.min(n, a)); j >= 1; j--) {
-      var ok = e.faits.indexOf(j) >= 0, d = lit(ajoute(e.debut, j - 1)), nom = etape(e, j, n);
+      var ok = e.faits.indexOf(j) >= 0, d = lit(dateDe(e, j)), nom = etape(e, j, n), arret = (e.pauses || []).filter(function (p) { return p.j === j + 1; })[0];
+      if (arret && j < a) h += '<li class="sv-hp"><span>' + E(tn('sv_h_pause', arret.n)) + '</span></li>';   // entre deux jours, le temps que le défi a attendu
       h += '<li class="' + (ok ? 'ok' : '') + (j === a ? ' auj' : '') + '"><b>' + E(M.t('sv_jour_k', { n: j })) + (nom ? ' · ' + mots(nom) : '') + '</b><span>' + E((j === a ? M.t('sv_h_auj') : date(d)) + ' · ' + M.t(ok ? 'sv_h_fait' : 'sv_h_pas')) + '</span>'
         + l.filter(function (s) { return s.j === j; }).map(function (s) { return '<span class="sv-hm">' + mots(s.t) + ' · <span class="sv-nb">' + E(heure(new Date(s.deb || s.d)) + ' · ' + duree(s.min)) + '</span></span>'; }).join('')
         + (N[j] ? '<span class="sv-nt">' + E(N[j]) + '</span>' : '') + '</li>';
@@ -360,13 +384,13 @@
     if (e && e.id === id) M.garde(x.cle, null);
     retire(id);
   }
-  function archive(e, f, raison) {   // f : {cle, jours, theme, minutes, minutesJours, titre}
-    var auj = iso(new Date()), fin = ajoute(e.debut, f.jours - 1), bout = e.faits.length >= f.jours ? 'fini' : auj > fin ? 'termine' : '', r = bout || raison;
-    var vide = !e.faits.length && !e.seances.length && !Object.keys(e.notes || {}).length;
-    if (!r || vide) { retire(e.id); return; }   // encore en cours (une case décochée le dernier jour), ou rien à garder
+  function rempli(e) { return e.faits.length > 0 || (e.seances || []).length > 0 || Object.keys(e.notes || {}).length > 0; }
+  function archive(e, f, raison, le) {   // f : {cle, jours, theme, minutes, minutesJours, titre} ; le : jour de la pause, pour un défi arrêté pendant qu'il attendait
+    var auj = le || iso(new Date()), fin = ajoute(e.debut, f.jours - 1), bout = e.faits.length >= f.jours ? 'fini' : auj > fin ? 'termine' : '', r = bout || raison;
+    if (!r || !rempli(e)) { retire(e.id); return; }   // encore en cours (une case décochée le dernier jour), ou rien à garder
     var x = { id: e.id, cle: f.cle, titre: f.titre, lang: lang, theme: f.theme || null, jours: f.jours, minutes: f.minutes || null };
     if (f.minutesJours) x.minutesJours = f.minutesJours;
-    x.debut = e.debut; x.fin = fin; x.arret = bout ? fin : auj; x.raison = r;
+    x.debut = e.debut; if (e.pauses) x.pauses = e.pauses.slice(); x.fin = fin; x.arret = bout ? fin : auj; x.raison = r;
     x.faits = e.faits.slice(); x.auto = e.auto.slice(); x.notes = e.notes || {}; x.seances = e.seances.slice(); x.maj = '';
     allege(x, POIDS - 100);
     var l = lis(), a = l.filter(function (y) { return y.id === x.id; })[0];
@@ -386,14 +410,15 @@
     if (x.theme && (x.jours === 21 || x.jours === 30)) u += '#' + x.theme + '-' + x.jours + '-' + (x.minutes || 5);
     return '<a class="ot-btn2 sv-re" href="' + E(u) + '">' + E(M.t('sv_refaire')) + '</a>';
   }
+  function nomDe(x) { return String((P.noms || {})[x.cle] || x.titre || '').replace('{n}', x.jours).replace('{theme}', (P.themes || {})[x.theme] || x.theme || ''); }
   function passe(x, ouvert) {
-    var nom = String((P.noms || {})[x.cle] || x.titre || '').replace('{n}', x.jours).replace('{theme}', (P.themes || {})[x.theme] || x.theme || '');
-    var f = x.faits.length, l = seances(x), N = x.notes || {}, h = '', pts = '';
+    var nom = nomDe(x);
+    var f = x.faits.length, l = seances(x), N = x.notes || {}, h = '', pts = '', d1 = dateDe(x, 1);
     for (var j = 1; j <= x.jours; j++) pts += '<i' + (x.faits.indexOf(j) >= 0 ? ' class="ok"' : '') + '>' + j + '</i>';
     var notes = Object.keys(N).filter(function (k) { return +k >= 1 && typeof N[k] === 'string' && N[k]; }).sort(function (a, b) { return a - b; });
     if (l.length) h += '<p class="sv-t">' + E(M.t('sv_meds')) + '</p><p class="sv-tot">' + E(total(l)) + '</p><ul class="sv-l">' + lignes(l, date) + '</ul>';
     if (notes.length) h += '<p class="sv-t">' + E(M.t('sv_notes')) + '</p><ul class="sv-n">' + notes.map(function (k) { return '<li><b>' + E(M.t('sv_jour_k', { n: k })) + '</b><span>' + E(N[k]) + '</span></li>'; }).join('') + '</ul>';
-    return '<details class="sv-p" data-id="' + E(x.id) + '"' + (ouvert ? ' open' : '') + '><summary>' + vignette(x) + '<span><b>' + E(nom) + '</b><small>' + E(plage(x.debut, x.arret < x.debut ? x.debut : x.arret)) + '</small></span><em>' + f + '/' + x.jours + '</em></summary>'
+    return '<details class="sv-p" data-id="' + E(x.id) + '"' + (ouvert ? ' open' : '') + '><summary>' + vignette(x) + '<span><b>' + E(nom) + '</b><small>' + E(plage(d1, x.arret < d1 ? d1 : x.arret)) + '</small></span><em>' + f + '/' + x.jours + '</em></summary>'
       + '<div class="sv-pd"><p class="sv-pr">' + E(M.t('sv_r_' + x.raison)) + (x.minutes ? ' · ' + E(M.t('sv_min', { m: x.minutes })) : '') + '</p>'
       + '<p class="sv-pts" role="img" aria-label="' + E(M.t('sv_faits', { f: f, n: x.jours })) + '">' + pts + '</p>' + h
       + refais(x) + '<button type="button" class="sv-x">' + E(M.t('sv_effacer')) + '</button></div></details>';
@@ -405,7 +430,88 @@
     b.hidden = false; b.querySelector('.sv-p0').hidden = !!l.length;
     b.querySelector('summary em').textContent = l.length || '';
     b.querySelector('.sv-pl').innerHTML = l.map(function (x) { return passe(x, ouverts.indexOf(x.id) >= 0); }).join('');
+    pauses();
   }
+
+  // ───────────── défis en pause (24-12, demande d'Edouard) ─────────────
+  // Mettre un défi en pause, en commencer un autre à côté, puis revenir au premier : même jour, mêmes notes, même plante.
+  function oublie(id) { try { localStorage.removeItem('mdo_pause_' + id); } catch (e) {} }   // l'app l'efface aussi de son côté
+  function enPause() {   // les plus récents d'abord. Une page fermée entre deux écritures : le défi est encore à sa place, il n'est pas en pause
+    var l = [], i, k;
+    try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (/^mdo_pause_/.test(k)) l.push(k.slice(4)); } } catch (e) {}
+    return l.map(function (k) { return M.lit(k, null); }).filter(function (x) {
+      if (!x || !x.id || !PAGE[x.cle] || !(+x.jours > 0) || !jourOk(x.le) || !x.etat || !jourOk(x.etat.debut)) return false;
+      var c = M.lit(x.cle, null); if (c && c.id === x.id) { oublie(x.id); return false; }
+      prepare(x.etat, x.cle, +x.jours); x.etat.id = x.id; return true;
+    }).sort(function (a, b) { return a.maj < b.maj ? 1 : a.maj > b.maj ? -1 : 0; });
+  }
+  function pausable(e, n) { var a = ecart(e.debut, iso(new Date())) + 1; return e.faits.length < n && (a < n || a === n && e.faits.indexOf(n) < 0); }
+  function pause(e, f) {   // d'abord gardé en pause, puis sa place se libère : jamais perdu entre les deux
+    var x = { v: 1, id: e.id, cle: f.cle, jours: f.jours, theme: f.theme || null, minutes: f.minutes || null, titre: f.titre, lang: lang, le: iso(new Date()), maj: new Date().toISOString(), etat: e }, k = 'pause_' + e.id, r;
+    if (f.minutesJours) x.minutesJours = f.minutesJours;
+    if (M.garde(k, x) === false) return false;
+    if (M.lit(f.cle + '_agenda', '') === e.id) { x.rappels = 1; M.garde(k, x); }   // il avait ajouté ses rappels à son agenda
+    M.garde(f.cle, null);
+    try {   // dans l'app : ses rappels s'arrêtent ; s'il en avait, la reprise proposera de les remettre
+      r = window.__mdApp && window.__mdApp.annuleRappels && window.__mdApp.annuleRappels();
+      if (r && r.then) r.then(function (n) { var y = n > 0 && M.lit(k, null); if (y) { y.rappels = 1; M.garde(k, y); } }, function () {});
+    } catch (z) {}
+    M.mesure('pause', { defi: f.cle, jours: f.jours, jour: Math.max(0, ecart(e.debut, x.le) + 1) });
+    return true;
+  }
+  function decale(e, le) {   // le calendrier repart où il s'était arrêté : le jour pas encore fait, sinon le suivant, tombe aujourd'hui (jamais plus tôt que prévu)
+    var a = ecart(e.debut, le) + 1, j = a < 1 ? 1 : e.faits.indexOf(a) >= 0 ? a + 1 : a, k = ecart(ajoute(e.debut, j - 1), iso(new Date())), p;
+    if (k > 0) {
+      e.debut = ajoute(e.debut, k); p = e.pauses = e.pauses || [];
+      if (p.length && p[p.length - 1].j === j) p[p.length - 1].n += k; else p.push({ j: j, n: k });
+    }
+    return e;
+  }
+  function reprends(id, cle, e, f, charge) {   // faux : il n'est plus en pause ; null : ce navigateur ne garde rien
+    var x = enPause().filter(function (y) { return y.id === id && y.cle === cle; })[0], r = x && charge(decale(x.etat, x.le)), ech = false; if (!r) return false;
+    if (e && pausable(e, f.jours)) { if (!pause(e, f)) return null; ech = true; }   // celui d'ici attend à son tour
+    if (garde(cle, r) === false) return null;
+    oublie(id); M.garde(cle + '_agenda', null);
+    M.mesure('reprise', { defi: cle, jours: x.jours, attente: ecart(x.le, iso(new Date())) });
+    return { etat: r, mot: M.t(x.rappels ? 'sv_p_rappels' : ech ? 'sv_p_repris_e' : 'sv_p_repris') };
+  }
+  function ouAttend(x) {   // « Il t'attend au jour 5 sur 30 » ; pas encore commencé : le jour où il commence
+    var a = ecart(x.etat.debut, x.le) + 1;
+    if (a < 1 && x.etat.debut > iso(new Date())) return M.t('sv_p_prevu', { d: date(lit(x.etat.debut)) });
+    return M.t('sv_p_jour', { j: Math.max(1, x.etat.faits.indexOf(a) >= 0 ? a + 1 : a), n: x.jours });
+  }
+  function enAttente(x) {
+    var u = x.cle === ICI ? '' : (P.pages || {})[PAGE[x.cle]], occupe = M.lit(x.cle, null), n = occupe && jourOk(occupe.debut) ? +occupe.n || +PAGE[x.cle] : 0;
+    if (x.cle !== ICI && !u) return '';
+    return '<li class="sv-q" data-id="' + E(x.id) + '"><div class="sv-qh">' + vignette({ jours: x.jours, faits: x.etat.faits })
+      + '<span><b>' + E(nomDe(x)) + '</b><small>' + E(ouAttend(x)) + '</small><small>' + E(x.le === iso(new Date()) ? M.t('sv_p_auj') : M.t('sv_p_depuis', { d: date(lit(x.le)) })) + '</small></span></div>'
+      + (u ? '<a class="ot-btn sv-qr" href="' + E(u + '#reprendre-' + x.id) + '">' : '<button type="button" class="ot-btn sv-qr">') + E(M.t('sv_p_reprendre')) + (u ? '</a>' : '</button>')
+      + (n && pausable(prepare(occupe, x.cle, n), n) ? '<p class="sv-qe">' + E(M.t('sv_p_echange')) + '</p>' : '')
+      + '<button type="button" class="sv-qx">' + E(M.t('sv_p_arreter')) + '</button></li>';
+  }
+  function pauses() {
+    var l = $$('.sv-pauses'), q = l.length ? enPause() : [], h = q.map(enAttente).join(''), autres;
+    if (!l.length) return;
+    autres = Object.keys(PAGE).filter(function (k) { return k !== ICI && (P.pages || {})[PAGE[k]]; })
+      .map(function (k) { return '<a href="' + E(P.pages[PAGE[k]]) + '">' + E(M.t('sv_p_jours', { n: PAGE[k] })) + '</a>'; }).join('');
+    l.forEach(function (b) {
+      b.hidden = !h;
+      b.innerHTML = h ? '<p class="sv-t">' + E(M.t(q.length === 1 ? 'sv_pauses_1' : 'sv_pauses_n')) + '</p><ul class="sv-ql">' + h + '</ul>'
+        + (b.hasAttribute('data-autres') && autres ? '<p class="sv-qa">' + E(M.t('sv_p_autre')) + '</p><p class="sv-qn">' + autres + '</p>' : '') : '';
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('button.sv-qr, .sv-qx'), id = b && b.closest('.sv-q').getAttribute('data-id'), x; if (!id) return;
+    if (b.classList.contains('sv-qr')) { document.dispatchEvent(new CustomEvent('df:reprends', { detail: { id: id } })); return; }
+    x = enPause().filter(function (y) { return y.id === id; })[0];
+    if (x && rempli(x.etat) && !b.getAttribute('data-ok')) {   // deux touchers, s'il y a quelque chose à perdre de vue
+      b.setAttribute('data-ok', '1'); b.textContent = M.t('sv_p_arreter_ok');
+      setTimeout(function () { b.removeAttribute('data-ok'); b.textContent = M.t('sv_p_arreter'); }, 4000);
+      return;
+    }
+    if (x) archive(x.etat, { cle: x.cle, jours: +x.jours, theme: x.theme, minutes: x.minutes, minutesJours: x.minutesJours, titre: x.titre }, 'change', x.le);   // il rejoint « Tes défis passés »
+    oublie(id); passes(affiche);
+  });
   if (M.surSeancesApp) M.surSeancesApp(function () {   // sur Android, l'app peut donner ses séances (et leurs titres) après la page
     var avant = JSON.stringify(TITRES || {}); TITRES = null;
     if (JSON.stringify(titres()) !== avant) passes(affiche);
@@ -443,7 +549,7 @@
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') fn(); });
     window.addEventListener('pageshow', function (ev) { if (ev.persisted) fn(); });
     window.addEventListener('mdo-reprise', fn);
-    window.addEventListener('storage', function (ev) { if (!ev.key || ev.key === 'mdo_' + cle || ev.key === 'mdo_' + ARCH) fn(); });
+    window.addEventListener('storage', function (ev) { if (!ev.key || ev.key === 'mdo_' + cle || ev.key === 'mdo_' + ARCH || ev.key.indexOf('mdo_pause_') === 0) fn(); });
   }
 
   // ───────────── en-tête de la page ─────────────
@@ -456,6 +562,7 @@
   window.MDO_DEFIS = {
     prepare: prepare, garde: garde, perdu: perdu, coche: coche, synchro: synchro, phrase: phrase, seances: seances, total: total, minutes: minutes, duree: duree,
     jour: jour, histoire: histoire, etape: etape, choisit: choisit, choisie: choisie, choisieH: choisieH, choisirH: choisirH, titre: titre, carte: carte, plusTheme: plusTheme, plusJour: plusJour, archive: archive, passes: passes, note: note, retour: retour, entete: entete,
+    dateDe: dateDe, arrets: arrets, origine: origine, pausable: pausable, rempli: rempli, pause: pause, reprends: reprends, pauses: pauses,
     ouverte: ouverte, mentions: mentions, carteMeds: carteMeds, peinsMeds: peinsMeds, decor: null
   };
 })();

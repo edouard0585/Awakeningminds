@@ -18,11 +18,13 @@ import defis_scenes
 
 # K : clé du défi, N : durée imposée ou 0, S : scène de chaque durée, I : décor de chaque scène (adresse entière). x : défi gardé,
 # n : ses jours, f : jours faits, a : ancre. S={…},a=/^# : forme lue par _tools/paquet_outils.py, à garder telle quelle.
+# r, 24-12 : une ancre #reprendre-<id> ramène un défi en pause (mdo_pause_<id>), c'est lui qui va s'afficher.
 # Une ancre #thème-jours-minutes d'un autre défi, ou d'un défi terminé, ouvre le composeur (parLien dans defis.js) : pas de repli.
-JS = """(function(w,d){var h=d.documentElement,K=%s,N=%d,S=%s,a=/^#([a-z]+-\\d+-\\d+)$/.exec(location.hash),x,n,f,p;
+JS = """(function(w,d){var h=d.documentElement,K=%s,N=%d,S=%s,a=/^#([a-z]+-\\d+-\\d+)$/.exec(location.hash),x,n,f,p,r=/^#reprendre-([\\w-]+)$/.exec(location.hash);
+function L(k){try{return JSON.parse(localStorage.getItem('mdo_'+k))}catch(e){}}
 w.mdEntete=function(o){var t=d.querySelector('.pl-lead'),b=d.querySelector(o?'.pl-art':'.ot-hero'),c=h.classList.contains('defi-la')!==o;
 h.classList.toggle('defi-la',o);if(t&&b&&t.parentNode!==b)b.insertBefore(t,o?b.firstChild:null);return c};
-try{x=JSON.parse(localStorage.getItem('mdo_'+K))}catch(e){}
+x=r&&(L('pause_'+r[1])||{}).etat||L(K);
 if(!x||!/^\\d{4}-\\d\\d-\\d\\d$/.test(x.debut))return;
 n=N||+x.n;f=(x.faits||[]).length;p=x.debut.split('-');
 if(a&&(a[1]!==[x.th,n,x.m].join('-')||f>=n||new Date>=new Date(p[0],p[1]-1,+p[2]+n)))return;

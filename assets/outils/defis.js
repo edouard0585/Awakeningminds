@@ -27,7 +27,10 @@
      data-faits, data-jours et --df-f (de 0 à 1) sont aussi sur la racine. Sur la carte à télécharger : MDO_DEFIS.decor.
    - Le nom d'un jour est celui de ce qui pousse ce jour-là (S.etape) ; le geste à faire vient ensuite (.df-jp).
    18-12 (soir, relecture) : la note est gardée presque à chaque frappe (noteVite) ; la date de départ proposée suit le jour quand
-   la page reste ouverte (debutDuJour) ; le fichier d'agenda saute les jours déjà cochés (ics). */
+   la page reste ouverte (debutDuJour) ; le fichier d'agenda saute les jours déjà cochés (ics).
+   24-12 : « Mettre en pause » (metEnPause) : le défi attend, un autre peut commencer. Il revient au même jour (reprendre), depuis « Tes
+   défis en pause » (suivi.js) ou par l'adresse #reprendre-<id>. Composer un autre défi met aussi en pause celui qui est en cours. « Changer
+   de thème » ne reste que pour un défi terminé. Les dates des jours se demandent à S.dateDe, qui connaît les pauses. */
 (function () {
   'use strict';
   var M = window.MDO, S = window.MDO_DEFIS; if (!M || !S) return;
@@ -51,6 +54,7 @@
   function er(s) { return lang === 'fr' ? String(s).replace(/(^|\s)1(?=\s[a-zéû])/, function (m, a) { return a + '1er'; }) : s; }   // « 1er janvier »
   function jourAuj() { return Math.round((lit(iso(new Date())) - lit(etat.debut)) / 864e5) + 1; }
   function graine(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function dateJ(j, long) { return date(lit(S.dateDe(etat, j)), long); }
   function date(d, jour) { return er(new Intl.DateTimeFormat(lang, jour ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' }).format(d)); }
   function titreS(id) { var t = $('template[data-s="' + id + '"]'), b = t && t.content.querySelector('b'); return b ? b.textContent : M.t('app_t'); }
   function nom(th) { return ((B.themes || {})[th] || {}).nom || th; }
@@ -77,7 +81,7 @@
   }
   function charge(x) {   // défi gardé → état complet, champs toujours dans le même ordre ; null s'il n'y en a pas
     if (!valide(x)) return null;
-    return S.prepare({ th: x.th, n: +x.n, m: +x.m, debut: x.debut, faits: x.faits, notes: propres(+x.n, x.notes), id: x.id, auto: x.auto, decoches: x.decoches, seances: x.seances, choix: x.choix }, KEY, +x.n);
+    return S.prepare({ th: x.th, n: +x.n, m: +x.m, debut: x.debut, faits: x.faits, notes: propres(+x.n, x.notes), id: x.id, auto: x.auto, decoches: x.decoches, seances: x.seances, choix: x.choix, pauses: x.pauses }, KEY, +x.n);
   }
   function telecharge(blob, nomFichier) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nomFichier;
@@ -211,8 +215,11 @@
     try { root.dispatchEvent(new CustomEvent('df:maj', { detail: { faits: 0, jours: 0 } })); } catch (e) {}   // la scène joue le film du défi
     var b = $('.df-reprendre'); b.hidden = !etat;
     if (etat) b.innerHTML = '<b>' + E(M.t(clos() ? 'sv_revoir' : 'reprendre')) + '</b><small>' + E(titreDefi() + ' · ' + etape()) + '</small>';
-    S.passes('');
+    avertit(); S.passes('');
   }
+  function choixPareil() { return !!etat && etat.th === val('df-th') && etat.n === N && etat.m === +val('df-m'); }
+  function attendra() { return !!etat && S.rempli(etat) && S.pausable(etat, etat.n) && !choixPareil(); }   // composer ce défi-ci met l'autre en pause
+  function avertit() { $('.sv-pe').hidden = !attendra(); }
   function medaille() {   // dessin du thème
     var m = $('.df-medaille'), t0 = $('template[data-i="' + etat.th + '"]'); if (m.getAttribute('data-k') === etat.th) return;
     m.innerHTML = t0 ? t0.innerHTML : ''; m.setAttribute('data-k', etat.th); m.title = nom(etat.th);
@@ -223,7 +230,7 @@
     sel = Math.max(1, Math.min(etat.n, auj));
     medaille();
     $('.df-titre').innerHTML = E(titreDefi()).replace(/^(.+?)\s·\s(.+)$/, '<span>$1</span><i> · </i><span>$2</span>');   // le thème passe dessous, en entier
-    $('.df-sous').textContent = M.t('sous', { m: etat.m, d1: date(lit(etat.debut)), d2: date(ajoute(lit(etat.debut), etat.n - 1)) });
+    $('.df-sous').textContent = M.t('sous', { m: etat.m, d1: dateJ(1), d2: dateJ(etat.n) });
     var total = plan.reduce(function (s, x) { return s + x.min; }, 0);
     $('.df-dp').textContent = M.t('dragon_p', { total: total });
     $$('.df-stades li').forEach(function (li) { li.classList.toggle('ok', total >= +li.getAttribute('data-min')); });
@@ -249,6 +256,8 @@
     var gr = $('.df-grace'); if (gr) { gr.hidden = !(auj >= 1 && auj <= etat.n && grace()); gr.textContent = gr.hidden ? '' : tt('grace_ok').replace(/:\s+/, ':\n'); }
     root.style.setProperty('--df-f', (f / etat.n).toFixed(3)); root.classList.toggle('df-gagne', f >= etat.n);
     S.histoire(etat);
+    var pz = S.pausable(etat, etat.n);   // plus de jour à vivre : rien à mettre en pause, « Changer de thème » revient
+    $('.df-pauser').hidden = $('.sv-pa').hidden = !pz; $('.df-changer').hidden = pz;
     $('.df-rl').parentNode.hidden = !aVenir().length;   // plus aucun jour à rappeler : le bloc des rappels s'en va
     jour(sel);
     root.setAttribute('data-faits', f); root.setAttribute('data-jours', etat.n);
@@ -321,7 +330,7 @@
     var fin = sel === etat.n, auj = jourAuj(), h;
     bl.hidden = false; bl.classList.toggle('futur', sel > auj);
     if (sel > auj) {
-      var d = date(ajoute(lit(etat.debut), sel - 1), true);
+      var d = dateJ(sel, true);
       bl.innerHTML = '<p class="df-blk">' + E(fin ? M.t('final_k') : M.t('bilan_k', { n: i + 1 })) + '</p>'
         + '<p class="df-blf" id="df-blh">' + E(fin ? M.t('final_futur', { d: d }) : M.t('bilan_futur', { n: i + 1, d: d })) + '</p>';
       return;
@@ -399,7 +408,7 @@
     b.disabled = futur;
     b.setAttribute('aria-pressed', ok ? 'true' : 'false');
     b.textContent = futur ? M.t('avenir') : ok ? M.t('c_defait') : M.t('c_fait');
-    $('.df-fs').textContent = date(ajoute(lit(etat.debut), sel - 1), true);
+    $('.df-fs').textContent = dateJ(sel, true);
     $('.df-jour').classList.toggle('fait', ok);
     $('.sv-auto').hidden = !(ok && etat.auto.indexOf(sel) >= 0);
     S.jour(etat, sel);
@@ -587,7 +596,7 @@
       x.globalAlpha = s ? 1 : 0.4; x.drawImage(fl, W / 2 - fw / 2, ay + 14, fw, fh); x.globalAlpha = 1;
     }
     x.fillStyle = '#fff7e8'; x.font = '600 46px ' + serif; x.fillText(M.t(best ? 'carte_record' : 'carte_serie', { n: s }), W / 2, sy);   // défi terminé : sa meilleure série
-    x.fillStyle = 'rgba(255,247,232,.5)'; x.font = '500 30px ' + sans; x.fillText(date(lit(etat.debut)) + ' – ' + date(ajoute(lit(etat.debut), etat.n - 1)), W / 2, sy + 56);
+    x.fillStyle = 'rgba(255,247,232,.5)'; x.font = '500 30px ' + sans; x.fillText(dateJ(1) + ' – ' + dateJ(etat.n), W / 2, sy + 56);
     cv.toBlob(function (b) { if (b) { telecharge(b, slug(M.t('ics_nom', { theme: nom(etat.th), n: etat.n })) + '.jpg'); if (tt('carte_ok')) M.bulle(M.t('carte_ok')); } }, 'image/jpeg', 0.92);
   }
   function aVenir() { var a = jourAuj(); return plan.filter(function (x) { return !fait(x.j) && x.j >= a; }); }   // jours à rappeler : ni déjà cochés, ni passés
@@ -605,19 +614,23 @@
     var titre = M.t('titre_defi', { n: etat.n, theme: nom(etat.th) }), url = adresse();
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MeditaDream//Defi//' + lang.toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc(titre)];
-    function quand(x) { var d = ajoute(lit(etat.debut), x.j - 1); d.setHours(hh, mi, 0, 0); return d; }
+    function quand(x) { var d = lit(S.dateDe(etat, x.j)); d.setHours(hh, mi, 0, 0); return d; }
+    var or = S.origine(etat).replace(/-/g, ''), seq = S.arrets(etat);   // après une pause, les mêmes rendez-vous changent de date dans l'agenda
     var tous = aVenir(), reste = tous.filter(function (x) { return quand(x) > new Date(); });   // aujourd'hui, l'heure choisie est peut-être passée
     (reste.length ? reste : tous).forEach(function (x) {
       var d = quand(x);
       var f = new Date(d.getTime() + Math.max(3, x.min) * 60000);
       var t = nomJour(x.j) + ' · ' + (S.choisie(etat, x.j) ? S.titre(S.choisie(etat, x.j)) : x.k === 'app' ? titreS(x.s.id) : x.c[0]), c = x.k === 'app' ? M.t('app_c') : x.c[1], p = pq(x);
       var resume = M.t('ics_titre', { theme: nom(etat.th), j: x.j, titre: t });
-      L.push('BEGIN:VEVENT', 'UID:' + (KEY === 'defis' ? '' : KEY + '-') + cle() + '-' + etat.debut.replace(/-/g, '') + '-' + x.j + '@' + (location.hostname || 'meditadream.com'), 'DTSTAMP:' + stamp,
+      L.push('BEGIN:VEVENT', 'UID:' + (KEY === 'defis' ? '' : KEY + '-') + cle() + '-' + or + '-' + x.j + '@' + (location.hostname || 'meditadream.com'), 'DTSTAMP:' + stamp);
+      if (seq) L.push('SEQUENCE:' + seq);
+      L.push(
         'DTSTART:' + loc(d), 'DTEND:' + loc(f), 'SUMMARY:' + esc(resume), 'DESCRIPTION:' + esc(c + (p && tt('ics_pq') ? '\n\n' + M.t('ics_pq', { t: p }) : '') + '\n\n' + url), 'URL:' + url,
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(resume), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
     });
     L.push('END:VCALENDAR');
     telecharge(new Blob([L.map(plie).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }), slug(M.t('ics_nom', { theme: nom(etat.th), n: etat.n })) + '.ics');
+    M.garde(KEY + '_agenda', etat.id);   // au retour d'une pause, la page rappellera de les remettre
     M.bulle(M.t('ics_ok'));
     M.mesure('ics', { jours: etat.n, theme: etat.th, minutes: etat.m });
   }
@@ -652,9 +665,34 @@
     noteSauve(false); noteJ = 0;
     commence(etat.th, etat.n, etat.m, iso(new Date()), 'recommence');
   }
+  function metEnPause() {   // 24-12 : un seul toucher, rien ne se perd ; il attend tout en haut du composeur
+    noteSauve(false);
+    if (!S.pause(etat, fiche())) { M.bulle(M.t('sv_p_echec')); return; }
+    noteJ = 0; etat = null; debutDuJour(true); compo();
+    $('.df-compo .sv-pauses').scrollIntoView({ behavior: M.reduit ? 'auto' : 'smooth', block: 'center' });
+    M.bulle(M.t('sv_p_ok'));
+  }
+  function reprendre(id) {   // un défi en pause revient au même jour ; celui d'ici attend à son tour
+    noteSauve(false);
+    var r = S.reprends(id, KEY, etat, etat && fiche(), charge);
+    if (!r) { S.passes(etat && root.getAttribute('data-v') === 'defi' ? etat.id : ''); if (r === null) M.bulle(M.t('sv_p_echec')); return false; }
+    noteJ = 0; etat = r.etat;
+    afficheDefi(true);
+    M.bulle(r.mot);
+    synchro();
+    return true;
+  }
+  function parReprise() {   // #reprendre-<id> : depuis la page d'un autre défi
+    var h = (location.hash || '').match(/^#reprendre-([\w-]+)$/); if (!h) return false;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    return reprendre(h[1]);
+  }
+  document.addEventListener('df:reprends', function (ev) { reprendre(ev.detail.id); });
   function commence(th, n, m, d, raison) {
     var neuf = charge({ th: th, n: n, m: m, debut: d }); if (!neuf) return;
-    if (etat && raison) { quitte(raison); etat = null; }
+    noteSauve(false); noteJ = 0;
+    if (etat && raison === 'pause') { if (!S.pause(etat, fiche())) { M.bulle(M.t('sv_p_echec')); return; } etat = null; }
+    else if (etat && raison) { quitte(raison); etat = null; }
     if (!etat) etat = neuf;   // même défi, même départ : on le retrouve tel quel
     garde(); M.garde(KEY + '_choix', { th: th, n: n, m: m });
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);   // 18-12 : en revenant, c'est ce défi qui s'ouvre
@@ -665,13 +703,14 @@
   }
 
   // ───────────── événements ─────────────
-  $('.df-compo').addEventListener('change', majMinutes);
+  $('.df-compo').addEventListener('change', function () { majMinutes(); avertit(); });
   $('.df-compo').addEventListener('submit', function (ev) {
     ev.preventDefault(); debutDuJour();
     var n = N, th = val('df-th'), m = +val('df-m'), d = $('.df-debut').value || iso(new Date());
     if (!/^\d{4}-\d\d-\d\d$/.test(d)) d = iso(new Date());
-    var raison = '', pareil = etat && etat.th === th && etat.n === n && etat.m === m, cb = $('.df-creer');
-    if (etat && !(pareil && etat.debut === d)) {   // un autre défi remplace celui-ci (lien « défi suivant », Oracle de l'app)
+    var raison = '', pareil = choixPareil(), cb = $('.df-creer');
+    if (attendra()) raison = 'pause';   // 24-12 : l'autre attend en pause, rien à confirmer
+    else if (etat && !(pareil && etat.debut === d)) {   // le même défi, à une autre date (lien « défi suivant », Oracle de l'app)
       if (!creT && !clos() && (etat.faits.length || Object.keys(etat.notes).length)) {   // encore en cours : deux touchers
         cb.textContent = M.t('sv_remplace');
         creT = setTimeout(function () { creT = 0; cb.textContent = CREER; }, 4000);
@@ -693,6 +732,7 @@
     else if (b.classList.contains('df-ics')) ics();
     else if (b.classList.contains('df-changer')) changer(b);
     else if (b.classList.contains('df-refaire')) refaire(b);
+    else if (b.classList.contains('df-pauser')) metEnPause();
     else if (b.classList.contains('df-reprendre')) { if (etat) { history.replaceState(null, '', location.pathname + location.search); afficheDefi(true); } }
   });
   $('.df-grille').addEventListener('keydown', function (ev) {   // flèches dans la grille (de jour en jour, une semaine en haut ou en bas)
@@ -739,11 +779,11 @@
     synchro();
   }
   reprend();
-  if (!parLien()) {
+  if (!parReprise() && !parLien()) {
     if (etat) afficheDefi(false);
     else { var ch = M.lit(KEY + '_choix', null); if (ch) { coche('df-th', ch.th); coche('df-m', ch.m); } compo(); }
   }
-  window.addEventListener('hashchange', function () { if (parLien()) versHaut(); });   // 12-12 : lien « défi suivant » vers cette même page
+  window.addEventListener('hashchange', function () { if (parReprise() || parLien()) versHaut(); });   // 12-12 : lien « défi suivant » vers cette même page
   S.retour(KEY, relire);
   S.choisit(function () { return etat; }, function () { return sel; }, function () { garde(); medits(); });   // une autre méditation, prise dans tout le catalogue
   if (M.surSeancesApp) M.surSeancesApp(synchro);

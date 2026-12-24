@@ -1022,8 +1022,8 @@ main.plm{padding:22px 0 10px;overflow:clip}
 .pl-blog .pl-posts{list-style:none;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .pl-posts a{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;background:rgba(255,255,255,.02)}
 .pl-posts a:hover{border-color:rgba(212,175,106,.5)}
-.pl-posts img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0;border:0;border-radius:0}
-.pl-posts .noimg{display:flex;aspect-ratio:16/9;align-items:center;justify-content:center;color:var(--gold);font-size:28px;background:#11111f}
+.pl-posts img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;margin:0;border:0;border-radius:0}
+.pl-posts .noimg{display:flex;aspect-ratio:16/10;align-items:center;justify-content:center;color:var(--gold);font-size:28px;background:#11111f}
 .pl-posts .tx{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
 .pl-posts em{font:normal 12px/1.3 'Avenir Next',sans-serif;color:var(--dim)}
 .pl-posts b{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:600;color:#fff7e8;line-height:1.2}
