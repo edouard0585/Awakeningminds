@@ -85,10 +85,11 @@
 
   // ───────────── le bruit du papier et des lavis (motif de 512, sans couture) ─────────────
   var BRUIT = null;
-  function bruit() {
-    if (BRUIT) return BRUIT;
-    var n = 512, B = new Uint8Array(n * n * 4), can = [[12, 24, 48], [36, 72], [20, 40], [5, 10, 20]];
-    can.forEach(function (oct, c) {
+  function dUnCoup(g) { var r; do r = g.next(); while (!r.done); return r.value; }
+  function bruit() { return BRUIT || dUnCoup(bruitPas()); }
+  function* bruitPas() {   // 24-12 : un canal par pas, voir prepare()
+    var n = 512, B = new Uint8Array(n * n * 4), can = [[12, 24, 48], [36, 72], [20, 40], [5, 10, 20]], j;
+    function canal(oct, c) {
       var F = new Float32Array(n * n), amp = 1, i, x, y;
       oct.forEach(function (m, o) {
         var r = hasard(91 + c * 17 + o * 5), G = new Float32Array(m * m); for (i = 0; i < m * m; i++) G[i] = r();
@@ -101,19 +102,21 @@
       });
       var s = 0, v = 0; for (i = 0; i < n * n; i++) s += F[i]; s /= n * n; for (i = 0; i < n * n; i++) v += (F[i] - s) * (F[i] - s); v = Math.sqrt(v / (n * n));
       for (i = 0; i < n * n; i++) B[i * 4 + c] = borne((.5 + (F[i] - s) / (v * 5)) * 255, 0, 255);
-    });
+    }
+    for (j = 0; j < 4; j++) { canal(can[j], j); yield; }
     return (BRUIT = B);
   }
   function lisBruit(c, x, y) { return BRUIT[(((y | 0) & 511) * 512 + ((x | 0) & 511)) * 4 + c] / 255; }
 
   // ───────────── douze formes de touffes : distance au bord et petits arcs de plume ─────────────
   var TUILE = 256, COL = 4, LIG = 3, ETENDUE = 300;   // une tuile couvre 300 points pour une touffe de demi-largeur 100
-  function touffes() {
+  function touffes() { return dUnCoup(touffesPas()); }
+  function* touffesPas() {   // 24-12 : une forme par pas, voir prepare()
     bruit();
     var w = TUILE * COL, h = TUILE * LIG, D = new Float32Array(w * h * 2), k, e = ETENDUE / TUILE;
     var cv = document.createElement('canvas'); cv.width = w; cv.height = h; var c = cv.getContext('2d', { willReadFrequently: true });
     c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineCap = 'round';
-    for (k = 0; k < COL * LIG; k++) (function (k) {
+    for (k = 0; k < COL * LIG; k++) { (function (k) {
       var r = hasard(400 + k * 13), a = 100, b = 71, rho = 15.5, X = [], th = 0, ph = [r(0, 9), r(0, 9), r(0, 9)], am = [r(.05, .13), r(.05, .13), r(.04, .10)];
       function forme(t) { return 1 + am[0] * Math.sin(2 * t + ph[0]) + am[1] * Math.sin(3 * t + ph[1]) + am[2] * .8 * Math.sin(5 * t + ph[2]); }
       while (th < 2 * PI) {
@@ -144,8 +147,8 @@
         }
       }
       c.restore();
-    })(k);
-    var I = c.getImageData(0, 0, w, h).data; for (k = 0; k < w * h; k++) D[k * 2 + 1] = I[k * 4] / 255;
+      var I = c.getImageData(ox, oy, TUILE, TUILE).data; for (j = 0; j < TUILE; j++) for (i = 0; i < TUILE; i++) D[((oy + j) * w + ox + i) * 2 + 1] = I[(j * TUILE + i) * 4] / 255;
+    })(k); yield; }
     return { w: w, h: h, d: D };
   }
 
@@ -206,9 +209,12 @@
   var VM = '#version 300 es\nprecision highp float;layout(location=0)in vec4 a0;out vec2 vT;void main(){vT=a0.zw;gl_Position=vec4(a0.x/540.-1.,1.-a0.y/675.,0.,1.);}';
   var FM = '#version 300 es\nprecision highp float;uniform sampler2D uM;uniform float uAl;in vec2 vT;out vec4 o;void main(){o=texture(uM,vT,-.4)*uAl;}';
 
-  function programme(gl, v, f) {
-    var p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
-    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
+  function lance(gl, v, f) {   // la carte graphique traduit le dessinateur de son côté ; programme() attend qu'elle ait fini
+    var p = gl.createProgram(), S = [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].map(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(p, s); return s; });
+    gl.linkProgram(p); return { p: p, S: S };
+  }
+  function programme(gl, l) {
+    var p = l.p; if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(l.S.map(function (s) { return gl.getShaderInfoLog(s); }).join('') + gl.getProgramInfoLog(p));
     var u = {}; ['uV', 'uN', 'uR', 'uA', 'uPx', 'uPasse', 'uM', 'uAl'].forEach(function (k) { u[k] = gl.getUniformLocation(p, k); }); return { p: p, u: u };
   }
   function texture(gl, unite, w, h, interne, format, type, donnees, repete, mip) {
@@ -308,24 +314,36 @@
 
   // ───────────── une plante dans sa boîte ─────────────
   var V_MOINE = { f: [] }, MW = 10, MH = 26, FILET = new Float32Array((MW + 1) * (MH + 1) * 4);
-  function Plante(nom, toile) {
+  function Plante(nom, toile, doux) {   // doux(ok) : installée en plusieurs fois, la page répond entre deux ; sans doux : tout de suite
     var gl = toile.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power' });
-    if (!gl) return null;
+    if (!gl) return;
     var sc = SCENES[nom], g = new Carnet(), moi = this; if (sc.prepare && !sc.pret) { sc.prepare(); sc.pret = true; }
     this.gl = gl; this.sc = sc; this.g = g; this.gv = new Carnet(); this.nes = {}; this.tour = 0; this.toile = toile; this.t = -1;
+    this.charge = function () { var F = Plante.formes || (Plante.formes = touffes()); texture(gl, 2, F.w, F.h, gl.RG16F, gl.RG, gl.FLOAT, F.d, false, false); moi.aF = true; };
+    this.lance = function () { moi.l = [lance(gl, VR, FR), lance(gl, VT, FT), lance(gl, VM, FM)]; };
     this.installe = function () {
-      moi.R = programme(gl, VR, FR); moi.T = programme(gl, VT, FT);
+      if (!moi.l) moi.lance(); var l = moi.l; moi.l = null; moi.R = programme(gl, l[0]); moi.T = programme(gl, l[1]);
       var r = new Uint8Array(64 * NR * 4); Object.keys(RAMPES).forEach(function (k) { var P = RAMPES[k], y = RANG[k], x, c, i; for (x = 0; x < 64; x++) { var u = x / 63; i = 0; while (i + 8 < P.length && u > P[i + 4]) i += 4; var f = borne((u - P[i]) / (P[i + 4] - P[i]), 0, 1); for (c = 0; c < 3; c++) r[(y * 64 + x) * 4 + c] = mix(P[i + 1 + c], P[i + 5 + c], f); r[(y * 64 + x) * 4 + 3] = 255; } });
       texture(gl, 0, 512, 512, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, bruit(), true, true); texture(gl, 1, 64, NR, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, r, false, false);
-      var F = Plante.formes || (Plante.formes = touffes()); texture(gl, 2, F.w, F.h, gl.RG16F, gl.RG, gl.FLOAT, F.d, false, false);
+      moi.aF = false; if (sc.touffes) moi.charge();   // les touffes : seulement pour les plantes qui en ont
       [moi.R, moi.T].forEach(function (p) { gl.useProgram(p.p); gl.uniform1i(p.u.uN, 0); gl.uniform1i(p.u.uR, 1); gl.uniform1i(p.u.uA, 2); });
-      moi.M = programme(gl, VM, FM); gl.useProgram(moi.M.p); gl.uniform1i(moi.M.u.uM, 3); moi.moine = null; if (V_MOINE.ok) moi.portrait(); else if (V_MOINE.i) { V_MOINE.f.push(function () { if (!moi.perdu && !moi.moine) { moi.portrait(); if (moi.vu !== undefined) moi.peins(moi.vu, moi.tv || 0, 0); } }); }
+      moi.M = programme(gl, l[2]); gl.useProgram(moi.M.p); gl.uniform1i(moi.M.u.uM, 3); moi.moine = null; if (V_MOINE.ok) moi.portrait(); else if (V_MOINE.i) { V_MOINE.f.push(function () { if (!moi.perdu && !moi.moine) { moi.portrait(); if (moi.vu !== undefined) moi.peins(moi.vu, moi.tv || 0, 0); } }); }
       var fm = gl.createVertexArray(); gl.bindVertexArray(fm); var vm = gl.createBuffer(), xm = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vm); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, xm); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 16, 0); var im = [], a, b; for (b = 0; b < MH; b++) for (a = 0; a < MW; a++) { var z = b * (MW + 1) + a; im.push(z, z + 1, z + MW + 1, z + 1, z + MW + 2, z + MW + 1); } gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(im), gl.STATIC_DRAW); moi.bm = { a: fm, v: vm, n: im.length };
       ['r', 't', 'w'].forEach(function (k) { var a = gl.createVertexArray(), i; gl.bindVertexArray(a); var v = gl.createBuffer(), x = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, x); for (i = 0; i < 4; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 64, i * 16); } moi['b' + k] = { a: a, v: v, x: x }; });
       gl.enable(gl.BLEND); gl.clearColor(0, 0, 0, 0); moi.t = -1;
     };
-    try { this.installe(); } catch (e) { if (window.console) console.error(e); return null; }
-    toile.addEventListener('webglcontextlost', function (e) { e.preventDefault(); moi.perdu = true; }); toile.addEventListener('webglcontextrestored', function () { moi.perdu = false; moi.installe(); moi.peins(moi.vu, 0, 0); });
+    var nee = !doux; function nait(ok) { if (!nee) { nee = true; doux(ok); } }
+    function pose() { try { moi.installe(); return true; } catch (e) { if (window.console) console.error(e); moi.gl = null; return false; } }
+    if (!doux) pose();
+    else {
+      this.lance(); var fini = gl.getExtension('KHR_parallel_shader_compile'), tours = 0;
+      (function attends() {
+        if (moi.perdu) return;
+        if (fini && ++tours < 150 && moi.l && moi.l.some(function (l) { return !gl.getProgramParameter(l.p, fini.COMPLETION_STATUS_KHR); })) { window.setTimeout(attends, 16); return; }
+        if (!pose()) { nait(false); return; } window.setTimeout(function () { if (!moi.perdu) nait(true); }, 0);
+      })();
+    }
+    toile.addEventListener('webglcontextlost', function (e) { e.preventDefault(); moi.perdu = true; moi.l = null; }); toile.addEventListener('webglcontextrestored', function () { moi.perdu = false; moi.installe(); if (moi.vu !== undefined) moi.peins(moi.vu, 0, 0); nait(true); });
   }
   /* 19-12 : sur iPhone, l'image n'arrive pas toujours dans la carte graphique (rectangle noir) : relue en tout petit, puis renvoyée par une copie ; sans elle, le moine n'est pas dessiné. */
   Plante.prototype.portrait = function () {
@@ -352,7 +370,7 @@
     var gl = this.gl, g = this.g, w = this.toile.width, h = this.toile.height, moi = this; if (this.perdu) return; this.vu = t;
     this.tour = (this.tour || 0) + force * (this.tv === undefined ? temps : borne(temps - this.tv, 0, .1)); this.tv = temps;   // ce qui tourne avance avec le vent et s'arrête avec lui
     if (t !== this.t) {
-      g.vide(); this.sc.dessine(t, g); this.t = t; var la_ = {}; g.lots.forEach(function (l) { if (l.p === 'v') la_[l.nom] = moi.nes[l.nom] === undefined ? moi.tour : moi.nes[l.nom]; }); this.nes = la_;   // chaque être garde le moment de son arrivée ; s'il n'est pas encore né, il repartira de zéro
+      g.vide(); this.sc.dessine(t, g); this.t = t; if (g.t.m && !this.aF) this.charge(); var la_ = {}; g.lots.forEach(function (l) { if (l.p === 'v') la_[l.nom] = moi.nes[l.nom] === undefined ? moi.tour : moi.nes[l.nom]; }); this.nes = la_;   // chaque être garde le moment de son arrivée ; s'il n'est pas encore né, il repartira de zéro
       ['r', 't'].forEach(function (k) { var b = g[k], B = moi['b' + k]; gl.bindVertexArray(B.a); gl.bindBuffer(gl.ARRAY_BUFFER, B.v); gl.bufferData(gl.ARRAY_BUFFER, b.v.subarray(0, b.n), gl.DYNAMIC_DRAW); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, b.i.subarray(0, b.m), gl.DYNAMIC_DRAW); });
     }
     var gv = this.gv; gv.vide(); g.lots.forEach(function (l) { if (l.p !== 'v') return; gv.lots.push({ p: 'x', n: 0 }); l.d = gv.lots.length; l.f(gv, moi.tour - moi.nes[l.nom], moi); l.k = gv.lots.length; });
@@ -372,7 +390,26 @@
   function portrait(src) { var i = V_MOINE.i = new Image(); i.onload = function () { V_MOINE.ok = true; V_MOINE.f.splice(0).forEach(function (f) { f(); }); }; i.src = src; }   // le méditant, décodé dès la lecture du fichier
   function V_souffle(T) { if (T <= 0) return 0; var q = T % 8.4 / 8.4; return q < .40 ? ss(q, 0, .40) : 1 - ss(q, .46, .96); }   // inspire 3,4 s, une courte pause, expire 4,2 s
 
-  window.MDO_VIVANT = { scene: function (nom, s) { SCENES[nom] = s; }, scenes: SCENES, Plante: Plante, W: W, H: H, o: { borne: borne, ss: ss, mix: mix, hasard: hasard, suite: suite, eclot: eclot, courbe: courbe, lire: lire, souffle: V_souffle }, formes: FORMES, portrait: portrait };
+  /* 24-12 (Edouard : « augmente significativement vitesse ») : ce que la plante doit calculer avant de naître se fait par morceaux de quelques
+     millièmes de seconde, l'un après l'autre. La page répond entre deux. Une seule préparation à la fois : la suivante trouve tout prêt. */
+  var FILE = [], enRoute = false, port = window.MessageChannel ? new window.MessageChannel() : null, apres = null;
+  if (port) port.port1.onmessage = function () { var f = apres; apres = null; if (f) f(); };
+  function cede(f) { if (port) { apres = f; port.port2.postMessage(0); } else window.setTimeout(f, 0); }   // la page passe devant, puis le calcul reprend
+  function* pas(sc) {
+    if (sc.prepare && !sc.pret) { sc.prepare(); sc.pret = true; yield; }
+    if (!BRUIT) yield* bruitPas();
+    if (sc.touffes && !Plante.formes) Plante.formes = yield* touffesPas();
+  }
+  function prepare(nom, fin) {
+    FILE.push([pas(SCENES[nom]), fin]); if (enRoute) return; enRoute = true; cede(suite);
+    function suite() {
+      var q = FILE[0], d = window.performance.now(), r; if (!q) { enRoute = false; return; }
+      try { do r = q[0].next(); while (!r.done && window.performance.now() - d < 6); } catch (e) { if (window.console) console.error(e); r = { done: true }; }
+      if (r.done) { FILE.shift(); q[1](); } cede(suite);
+    }
+  }
+
+  window.MDO_VIVANT = { scene: function (nom, s) { SCENES[nom] = s; }, scenes: SCENES, Plante: Plante, prepare: prepare, W: W, H: H, o: { borne: borne, ss: ss, mix: mix, hasard: hasard, suite: suite, eclot: eclot, courbe: courbe, lire: lire, souffle: V_souffle }, formes: FORMES, portrait: portrait };
 })();
 
 /* Le méditant des dessins d'Edouard (fonds/moine.webp). */
@@ -679,7 +716,7 @@ MDO_VIVANT.portrait("data:image/webp;base64,UklGRvJQAABXRUJQVlA4WAoAAAAQAAAAJAEA
       [-.14, .02, .17].forEach(function (d) { trait(g, [[x + r * d, y + r * 1.28], [x + r * d * 1.4, y + r * 1.7], [x + r * d * 1.7, y + r * 2.05]], 1.6, { rampe: 'drapr', ton: .5, souple: 1.4 }); });
     });
   }
-  V.scene('arbre', { n: 21, sol: 1004, prepare: prepare, dessine: dessine });
+  V.scene('arbre', { n: 21, sol: 1004, touffes: true, prepare: prepare, dessine: dessine });
 })();
 
 /* Défi de 7 jours : une graine germe dans la vase, sa tige traverse l'eau, le bouton gonfle et chaque pétale s'ouvre. Voir croissance.js. */
@@ -1108,7 +1145,7 @@ MDO_VIVANT.portrait("data:image/webp;base64,UklGRvJQAABXRUJQVlA4WAoAAAAQAAAAJAEA
     for (i = 0; i < 20; i++) { var ph = (t * .30 + i * .381) % 1, al = ss(t, 25 + i * .16, 26.4 + i * .16) * ss(ph, 0, .12) * (1 - ss(ph, .88, 1)); if (al < .03) continue; var px = 92 + (i * 83 % 300) + 120 * ph + 16 * Math.sin(ph * 9 + i), py = mix(690 + (i * 47 % 120), 1000, ph); rond(g, px, py, 5.6, 3.1, ph * 9 + i, { mat: 3, rampe: 'cerisier', contour: 1.2, ton: .14, al: al, graine: i, souple: 5 }, 8); }
     for (i = 0; i < 22; i++) { u = ss(t, 26 + i * .14, 27 + i * .14); if (u > 0) { var qx = 40 + (i * 97 % 350) + (i * 13 % 17); rond(g, qx, sol(qx) - 2 - (i * 7 % 11) * 5.2, 4.8, 2.4, (i % 5 - 2) * .2, { mat: 3, rampe: 'cerisier', contour: 1.1, ton: .12, al: u, graine: i }, 7); } }
   }
-  V.scene('jardin', { n: 30, sol: 1004, prepare: prepare, dessine: dessine });
+  V.scene('jardin', { n: 30, sol: 1004, touffes: true, prepare: prepare, dessine: dessine });
 })();
 
 /* Le lecteur : pose une plante vivante dans une boîte et la fait pousser de jour en jour. Voir croissance.js.
@@ -1124,8 +1161,8 @@ MDO_VIVANT.portrait("data:image/webp;base64,UklGRvJQAABXRUJQVlA4WAoAAAAQAAAAJAEA
 (function () {
   'use strict';
   var V = window.MDO_VIVANT; if (!V || V.cree) return;
-  var ss = V.o.ss, borne = V.o.borne, mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, PLEIN = 'position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;', su = null;
-  V.possible = function () { if (su === null) { var g = null; try { g = document.createElement('canvas').getContext('webgl2'); } catch (e) {} su = !!g; if (g) { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } return su; };
+  var ss = V.o.ss, borne = V.o.borne, mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, PLEIN = 'position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;';
+  V.possible = function () { return !!window.WebGL2RenderingContext; };
   V.cree = function (boite, nom, o) {
     o = o || {}; var sc = V.scenes[nom]; if (!sc || !V.possible()) return null;
     var t = o.jour || 0, id = 0, avant = 0, anim = null, attend = null, repos = 0, vu = true, mort = false, q = 1, qb = 1, lent = 17, vus = 0, qr = 1, lr = 33, nr = 0, immobile = false, pret = false, fond = new Image(), toile = document.createElement('canvas'), P, ro, io;
@@ -1166,11 +1203,18 @@ MDO_VIVANT.portrait("data:image/webp;base64,UklGRvJQAABXRUJQVlA4WAoAAAAQAAAAJAEA
       },
       detruit: function () { mort = true; if (id) window.cancelAnimationFrame(id); ['pointerdown', 'scroll'].forEach(function (e) { window.removeEventListener(e, touche); }); if (ro) ro.disconnect(); if (io) io.disconnect(); if (P && P.gl) { var x = P.gl.getExtension('WEBGL_lose_context'); P.perdu = true; if (x) x.loseContext(); } [fond, toile].forEach(function (e) { if (e && e.parentNode) e.parentNode.removeChild(e); }); }
     };
-    fond.onload = function () {   // le décor d'abord ; la plante se prépare ensuite, sans bloquer la page
+    var decor = false, calcul = false;   // la plante se prépare pendant que le décor arrive ; elle naît quand les deux sont là
+    V.prepare(nom, function () { calcul = true; if (decor) naissance(); });
+    fond.onload = function () { decor = true; if (calcul) naissance(); };
+    function naissance() {
       window.setTimeout(function () {
-        if (mort) return; taille(); P = new V.Plante(nom, toile); if (!P.gl) { P = null; if (o.rate) o.rate(); return; } pret = true; repos = window.performance.now(); peins(0, 0); toile.style.opacity = 1; reveille(); if (o.pret) o.pret(moi);
-      }, 30);
-    };
+        if (mort || P) return; taille(); P = new V.Plante(nom, toile, function (ok) {
+          if (mort) return; if (!ok) { rate(); return; } pret = true; repos = window.performance.now(); peins(0, 0); toile.style.opacity = 1; reveille(); if (o.pret) o.pret(moi);
+        });
+        if (!P.gl) rate();
+      }, 0);
+    }
+    function rate() { P = null; if (o.rate) o.rate(); }
     fond.onerror = function () { if (o.rate) o.rate(); }; fond.src = o.fond;
     if (window.ResizeObserver) { ro = new window.ResizeObserver(function () { if (pret && taille()) { peins(window.performance.now(), souffle(window.performance.now())); relance(); } }); ro.observe(boite); }
     if (window.IntersectionObserver) { io = new window.IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v && !vu) { vu = true; reveille(); } else if (!v) vu = false; }, { threshold: .25 }); io.observe(boite); }
