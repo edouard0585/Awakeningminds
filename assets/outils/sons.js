@@ -272,8 +272,8 @@
     M.mesure('melange', { nom: mid });
   }
 
-  // ───── tes ambiances : jusqu'à 6 mélanges gardés dans le navigateur ─────
-  var FAV_MAX = 6;
+  // ───── tes ambiances : jusqu'à 30 mélanges gardés dans le navigateur (24-12 : 6 avant, le septième effaçait le plus ancien) ─────
+  var FAV_MAX = 30;
   var favs = (M.lit('sons_favoris', []) || []).filter(function (fv) { return fv && fv.v && Object.keys(fv.v).some(est); }).slice(0, FAV_MAX);
   function cleMel(v) { return Object.keys(v).filter(est).sort().map(function (id) { return id + '=' + borne(v[id]); }).join(','); }
   function actuel() { var v = {}; liste().forEach(function (id) { v[id] = vol[id]; }); return v; }

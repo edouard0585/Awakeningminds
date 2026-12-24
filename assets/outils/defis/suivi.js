@@ -61,7 +61,8 @@
 (function () {
   'use strict';
   var M = window.MDO; if (!M || window.MDO_DEFIS) return;
-  var NOTE = 2000, POIDS = 90000, SEANCES = 300, DEFIS = 30, ARCH = 'defis_archive';
+  // 24-12 (Edouard : « préserver tout son contenu depuis le début ») : les défis passés ont leur propre place, 450 000 signes et 300 défis
+  var NOTE = 2000, POIDS = 90000, SEANCES = 300, DEFIS = 300, POIDS_ARCH = 450000, ARCH = 'defis_archive';
   var lang = M.lang || document.documentElement.lang || 'fr', P = (M.D || {}).defisPasses || {}, affiche = '';
 
   // ───────────── petits outils ─────────────
@@ -375,8 +376,8 @@
   }
   function ecris(l) {
     l = l.slice(0, DEFIS);
-    while (l.length > 1 && JSON.stringify({ v: 1, liste: l }).length > POIDS) l.pop();   // les plus anciens partent d'abord
-    M.garde(ARCH, { v: 1, liste: l });
+    while (l.length > 1 && JSON.stringify({ v: 1, liste: l }).length > POIDS_ARCH) l.pop();   // les plus anciens partent d'abord
+    return M.garde(ARCH, { v: 1, liste: l });
   }
   function retire(id) { var l = lis(), r = l.filter(function (x) { return x.id !== id; }); if (r.length < l.length) ecris(r); }
   function efface(id) {   // 18-12 (nuit) : effacé pour de bon, aussi là où sa page le garde encore (sinon il revenait en la rouvrant)
@@ -398,7 +399,7 @@
     x.maj = new Date().toISOString();
     l.unshift(x);
     l.sort(function (p, q) { return p.arret < q.arret ? 1 : p.arret > q.arret ? -1 : p.maj < q.maj ? 1 : p.maj > q.maj ? -1 : 0; });
-    ecris(l);
+    return ecris(l);   // faux : mémoire pleine, rien n'est gardé
   }
   function vignette(x) {   // la plante du défi, au jour atteint ; décorative : le nom et les jours faits sont écrits à côté
     var d = (P.vignettes || {})[x.jours], k; if (!d) return '';   // d : [jours de la plante, planche : un jour par image, six par rangée]
@@ -470,6 +471,7 @@
   function reprends(id, cle, e, f, charge) {   // faux : il n'est plus en pause ; null : ce navigateur ne garde rien
     var x = enPause().filter(function (y) { return y.id === id && y.cle === cle; })[0], r = x && charge(decale(x.etat, x.le)), ech = false; if (!r) return false;
     if (e && pausable(e, f.jours)) { if (!pause(e, f)) return null; ech = true; }   // celui d'ici attend à son tour
+    else if (e && archive(e, f, 'termine') === false) return null;   // son dernier jour est passé ou coché : il rejoint « Tes défis passés » avant de laisser sa place
     if (garde(cle, r) === false) return null;
     oublie(id); M.garde(cle + '_agenda', null);
     M.mesure('reprise', { defi: cle, jours: x.jours, attente: ecart(x.le, iso(new Date())) });

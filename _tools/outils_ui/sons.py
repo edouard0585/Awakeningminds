@@ -24,7 +24,7 @@ par section_outil() juste après le titre), rempli ici avant que la page ne dess
 
 12-12-2026 : « Écran de nuit » (écran noir qui garde le téléphone éveillé pour que le son et la minuterie continuent,
 plein écran quand le navigateur le permet ; un toucher fait revenir l'état, le volume, la pause et la sortie, puis tout
-s'éteint de nouveau). « Tes ambiances » : jusqu'à 6 mélanges gardés dans le navigateur (mdo_sons_favoris), en tête des
+s'éteint de nouveau). « Tes ambiances » : jusqu'à 30 mélanges (24-12 ; 6 avant) gardés dans le navigateur (mdo_sons_favoris), en tête des
 ambiances toutes prêtes. Sur petit écran (420 px et moins), les icônes des cartes d'ambiance passent au-dessus du nom."""
 SEANCES_THEME = ['calm', 'sacred', 'tradi05', 'visual04']   # 18-12 : les sons de la nature et le sommeil (catégories de l'app, pour « Tes séances sur ce thème »)
 JS = ['commun', 'sons', 'sons/animation-sons']
