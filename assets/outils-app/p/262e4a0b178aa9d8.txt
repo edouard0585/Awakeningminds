@@ -10,6 +10,10 @@
    18-12-2026 : d'autres durées de la même séance (G.versions = {minutes: {src, duree, k, chap: [débuts], cible, l: [[t0, t1, rang du
    texte dans G.txt, zone ou groupe, phase?], …]}}) ; radios .ga-dur ; chaque durée garde sa position (mdo_ga_<clé>_<langue>_<minutes>),
    la durée choisie est gardée (mdo_ga_<clé>_duree, 0 : la séance d'origine). Changée en séance : même étape, autre durée.
+   24-12-2026 : dans l'app, la voix que la personne a choisie (window.__mdApp.voix). Le paquet de l'app apporte ses séances
+   (window.MDO_GUIDES = {voix: {minutes, 0 pour la séance d'origine: {src, duree, k (séance d'origine), t: [silence avant, durée de la
+   phrase, …] en centièmes, chap, cible}}}, lues dans voix-<langue>-<voix>.json par _tools/paquet_outils.py) : mêmes phrases, mêmes
+   étapes, autres instants ; chaque voix garde sa position. Sans elles, la voix du site ; sans réseau aussi, si elle seule est sur le téléphone.
    12-12-2026 : fin de séance, « Me le rappeler chaque jour » (window.MDO_RAPPEL, assets/outils/rappel.js) : rappel quotidien
    à l'heure où la séance a commencé, arrondie à 5 minutes. Aucune mesure nouvelle. */
 (function () {
@@ -18,9 +22,20 @@
     var M = window.MDO, G = M && M.D && M.D.ga, root = document.querySelector('.ga');
     if (!G || !root) return null;
     H = H || {};
+    var NV = window.__mdApp && window.__mdApp.voix, GV = window.MDO_GUIDES && window.MDO_GUIDES[NV], PQ = window.__mdPaquet;
+    var VG = [0].concat(Object.keys(G.versions || {}));
+    if (GV && !VG.every(function (v) { return GV[v] && GV[v].t.length === 2 * (+v ? G.versions[v].l : G.carte).length; })) GV = null;
+    if (GV && navigator.onLine === false && PQ && PQ.garde && !VG.some(function (v) { return PQ.garde(GV[v].src); })
+        && VG.some(function (v) { return PQ.garde(+v ? G.versions[v].src : G.src); })) GV = null;
+    if (GV) {
+      var instants = function (X, l) { var t = 0; return l.map(function (x, n) { var a = t + X.t[2 * n]; t = a + X.t[2 * n + 1]; return [a / 100, t / 100].concat(x.slice(2)); }); };
+      G.carte = instants(GV[0], G.carte); G.chap = G.chap.map(function (c, n) { return [GV[0].chap[n], c[1], c[2]]; });
+      G.src = GV[0].src; G.duree = GV[0].duree; G.cible = GV[0].cible;
+      VG.slice(1).forEach(function (v) { var X = GV[v], W = G.versions[v]; W.l = instants(X, W.l); W.src = X.src; W.duree = X.duree; W.chap = X.chap; W.cible = X.cible; });
+    }
     var $ = function (s) { return root.querySelector(s); };
     var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
-    var L = G.carte, CH = G.chap, DUR = G.duree, CLE = 'ga_' + G.cle + '_' + M.lang, EXCLU = H.exclu || { corps: 1 };
+    var L = G.carte, CH = G.chap, DUR = G.duree, CLE = 'ga_' + G.cle + '_' + M.lang + (GV ? '_' + NV : ''), EXCLU = H.exclu || { corps: 1 };
     var el = {
       pan: $('.ga-pan'), k: $('.ga-k'), titre: $('.ga-titre'), st: $('.ga-st'), stx: $('.ga-st span'), cmd: $('.ga-pan .ga-cmd'),
       go: $('.ga-go'), goTxt: $('.ga-go span'), zero: $('.ga-zero'), ctl: $('.ga-ctl'), play: $('.ga-play'), prec: $('.ga-prec'),
@@ -389,6 +404,11 @@
     var radio = root.querySelector('#ga-amb-' + amb.son); if (radio) radio.checked = true;
     el.vol.hidden = amb.son === 'aucun';
     el.volr.value = amb.vol; el.volr.style.setProperty('--v', amb.vol + '%');
+    if (GV) {                                  // la page porte les temps de la voix du site : ceux de cette voix les remplacent
+      var l0 = root.querySelector('label[for=ga-duree-0]');
+      K0 = GV[0].k; el.k.textContent = K0; if (l0) l0.textContent = Math.floor(G.duree / 60) + ' min';
+      pose(0); A.src = SRC;
+    }
     var d0 = +M.lit('ga_' + G.cle + '_duree', 0) || 0, rd = VS[d0] && root.querySelector('#ga-duree-' + d0);
     if (rd) { rd.checked = true; pose(d0); A.src = SRC; }
     if (rd || reprise() > 0) repos();

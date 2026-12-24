@@ -5,6 +5,9 @@
    16 à 23 Ko chacun. 18-12 : encore.mp3 (« Puis encore un peu. »), gauche.mp3 (« À gauche. ») et droite.mp3, prises dans les
    mêmes séances, chargées seulement quand la respiration choisie les demande. Ils sont sur le même site que la page : décodés par Web Audio et programmés sur l'horloge audio,
    jamais sur une minuterie.
+   - 24-12 : dans l'app, les consignes sont dites par la voix que la personne a choisie (window.__mdApp.voix). Lucie, Peter et Karolina
+     sont les voix du site (voix/<langue>/) ; les autres ont leur dossier (voix/<langue>/<voix>/), coupé dans leurs propres séances.
+     Un fichier qui ne vient pas : celui de la voix du site.
    - Chargement : V.charge(ctx, noms) télécharge et décode ces fichiers (les quatre premiers par défaut) sans rien jouer, dans un contexte hors ligne
      (OfflineAudioContext : ni geste ni avertissement du navigateur). L'outil l'appelle quand la page est au calme : la
      première consigne part à l'heure dès le clic sur Commencer. V.prepare(ctx) fait de même puis redécode à la fréquence
@@ -28,6 +31,7 @@
   'use strict';
   var NOMS = ['inspire', 'retiens', 'expire', 'relache'], TOUS = NOMS.concat(['encore', 'gauche', 'droite']);
   var MARGE = 0.05, FONDU = 0.05, RETARD = 0.35;
+  var AUTRES = { fr: ['marie', 'francois'], en: ['brittney', 'jenna'], es: ['alejo'] };   // 24-12 : les autres voix de l'app
 
   function mesure(b) {          // début et fin de la parole (s)
     var d = b.getChannelData(0), w = Math.max(1, Math.round(b.sampleRate / 100)), env = [], max = 0, i, j;
@@ -44,7 +48,13 @@
 
   window.MDVoix = function (lang, base) {
     var dossier = (base || '/assets/outils/voix/') + lang + '/';
-    var octets = {}, decodes = {}, natifs = {}, tampons = {}, mesures = {}, etats = {}, journal = [];
+    var octets = {}, decodes = {}, natifs = {}, tampons = {}, mesures = {}, etats = {}, adresses = {}, journal = [];
+
+    function lit(n, sienne) {     // le fichier de la voix choisie dans l'app ; s'il ne vient pas, celui de la voix du site
+      var v = window.__mdApp && window.__mdApp.voix, d = sienne && (AUTRES[lang] || []).indexOf(v) >= 0 ? v + '/' : '', a = dossier + d + n + '.mp3';
+      return fetch(a).then(function (r) { if (!r.ok) throw new Error(r.status); adresses[n] = a; return r.arrayBuffer(); })
+        .catch(function (e) { if (d) return lit(n, false); throw e; });
+    }
 
     var hors = null;            // contexte hors ligne qui décode sans geste
     function decodeur() {
@@ -62,7 +72,7 @@
     function telecharge(n) {
       if (!octets[n]) {
         etats[n] = etats[n] === 'pret' ? 'pret' : 'charge';
-        octets[n] = fetch(dossier + n + '.mp3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+        octets[n] = lit(n, true);
         octets[n].catch(function () { delete octets[n]; if (etats[n] !== 'pret') etats[n] = 'echec'; });
       }
       return octets[n];
@@ -114,7 +124,7 @@
       function lance() {
         if (h.mort) return;
         var b = tampons[nom], m = mesures[nom], n = ctx.currentTime, t = Math.max(debut, n + 0.005);
-        var x = { nom: nom, url: dossier + nom + '.mp3', debut: debut, fin: fin, t: t, a: m.a, parole: m.z - m.a };
+        var x = { nom: nom, url: adresses[nom] || dossier + nom + '.mp3', debut: debut, fin: fin, t: t, a: m.a, parole: m.z - m.a };
         if (t - debut > tol) { x.saute = 'retard'; note(x); return; }
         if (fin - t < (m.z - m.a) + MARGE) { x.saute = 'phase courte'; note(x); return; }
         var s = ctx.createBufferSource(), g = ctx.createGain();

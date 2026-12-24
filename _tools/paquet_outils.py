@@ -22,6 +22,11 @@ vivant.js, et leurs images de assets/outils/defis/vivant/ (décor, annonce, vign
 grandes planches de secours jours-*.webp ne sont citées par aucune page (scenes.js en déduit l'adresse) : elles restent en ligne, et sans
 réseau une page qui ne peut pas animer la plante montre la vignette du jour.
 
+24-12 (Edouard : « for jenna (and also other voices if necessary), don't forget to also do all the other vocal elements for the tools ») :
+dans l'app, les outils parlent avec la voix que la personne a choisie. Les consignes de souffle des autres voix (voix/<langue>/<voix>/)
+entrent dans le paquet ; pour le body scan et la relaxation, les temps de chaque voix (voix-<langue>-<voix>.json) entrent dans la page de
+l'app (window.MDO_GUIDES, lu par guide-audio.js), et les adresses de leurs sons dans « y ». Les pages du site, elles, ne changent pas.
+
 Un fichier introuvable, une page sans outil ou une forme inconnue arrêtent tout (code 2), et rien n'est écrit : l'app garde ce
 qu'elle a.
 Python 3.9 ou plus, sans rien installer.
@@ -252,6 +257,7 @@ class Paquet:
         self.google = set()
         self.dehors = set()
         self.voix = {}
+        self.autres = {}     # fr/bodyscan → {voix : [[adresse, secondes], …]} : les autres voix de l'app (24-12)
         self._groupes = {}
         self._portraits = {}
         self.scenes = self.dessins()   # toutes celles du site
@@ -421,20 +427,46 @@ class Paquet:
                     raise Arret(f"{s} : l'image de l'écran verrouillé a changé de forme ({n})")
             self.texte(s, js)
             libres |= set(ADRESSE.findall(re.sub(r'/\*[\s\S]*?\*/|(?m:^\s*//.*$)', '', js)))
-        bas = '⟦veille⟧' + ''.join(f'<script>⟦={s}⟧</script>' for s in scripts)
+        guides = self.guides(cle, langue)
+        bas = '⟦veille⟧' + (f'<script>window.MDO_GUIDES={guides}</script>' if guides else '') + ''.join(f'<script>⟦={s}⟧</script>' for s in scripts)
         if h.count('</body>') != 1:
             raise Arret(f'{nom} : </body> introuvable')
+        page = h                                               # sans les autres voix : « x » ne cite que celle du site
         h = h.replace('</body>', bas + '</body>')
         h = re.sub(r'^\s*<!doctype html>', '', h, flags=re.I)
         self.texte(nom, h)
         self.pages[nom] = {'i': sorted(images), 's': scripts}
-        v = {a: round(float(d)) for a, d in VOIX.findall(h)}
-        manque = set(re.findall(r'https://audio\.meditadream\.com/am-social/[^"\'\s<>]+\.mp3', h)) - set(v)
+        v = {a: round(float(d)) for a, d in VOIX.findall(page)}
+        manque = set(re.findall(r'https://audio\.meditadream\.com/am-social/[^"\'\s<>]+\.mp3', page)) - set(v)
         if manque:
             raise Arret(f'{nom} : voix sans durée ({sorted(manque)[0]})')
         if v:   # la plus courte d'abord
             self.voix[nom] = sorted(([a, d] for a, d in v.items()), key=lambda x: (x[1], x[0]))
         self.libres(h, libres, scripts, nom)
+
+    def guides(self, cle, langue):
+        """Les séances guidées de cet outil dites par les autres voix de l'app (24-12) : le texte de window.MDO_GUIDES, ou rien. Autant de phrases que
+        dans la page, durée par durée, sinon tout s'arrête : une phrase s'afficherait pendant une autre."""
+        d = self.chemin(f'/assets/outils/{cle}')
+        cartes = {(x[len(f'carte-{langue}'):-5].strip('-') or '0'): x for x in (os.listdir(d) if os.path.isdir(d) else []) if re.fullmatch(rf'carte-{langue}(-\d+)?\.json', x)}
+        g = {}
+        for n in sorted(os.listdir(d)) if cartes else []:
+            m = re.fullmatch(rf'voix-{langue}-([a-z]+)\.json', n)
+            if not m:
+                continue
+            with open(os.path.join(d, n), encoding='utf-8') as f:
+                S = json.load(f)
+            for k, x in cartes.items():
+                with open(os.path.join(d, x), encoding='utf-8') as f:
+                    if k not in S or len(S[k]['t']) != 2 * len(json.load(f)['carte']):
+                        raise Arret(f"{n} : pas les mêmes phrases que {x} ; à refaire (consignes-outils/guides/pour-site.py)")
+            if set(S) != set(cartes):
+                raise Arret(f'{n} : une durée que la page n’a pas ({sorted(set(S) - set(cartes))[0]})')
+            g[m.group(1)] = S
+        if not g:
+            return ''
+        self.autres[f'{langue}/{cle}'] = {v: sorted(([x['src'], round(float(x['duree']))] for x in S.values()), key=lambda x: (x[1], x[0])) for v, S in g.items()}
+        return json.dumps(g, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
     def balise(self, t, nom, images, libres):
         """Les adresses d'une balise, marquées ; une seule taille par image ; les sons attendent l'app (data-md-src)."""
@@ -522,7 +554,8 @@ class Paquet:
 
     def communs(self):
         """Les sons, gongs et voix du souffle sont demandés par leur nom : les dossiers entiers. Les scènes des défis : chaque étape."""
-        for d in ['sons', 'gongs'] + ['voix/' + l for l in LANGUES]:
+        autres = [f'voix/{l}/{v}' for l in LANGUES for v in sorted(os.listdir(self.chemin(f'/assets/outils/voix/{l}'))) if os.path.isdir(self.chemin(f'/assets/outils/voix/{l}/{v}'))]
+        for d in ['sons', 'gongs'] + ['voix/' + l for l in LANGUES] + autres:   # 24-12 : les autres voix de l'app, un dossier chacune
             p = self.chemin('/assets/outils/' + d)
             if not os.path.isdir(p):
                 raise Arret(f'dossier absent : /assets/outils/{d}')
@@ -679,8 +712,8 @@ def mode_app(depot, app, refaire):
     rang = {a: i for i, a in enumerate(adresses)}
     pages = {n: {'i': [rang[a] for a in d['i']], 't': d['s'] + styles(P, n)} for n, d in sorted(P.pages.items())}
     # « s » : la version de chaque langue telle que le site la publierait (mode « site ») ; la même là-bas, rien à télécharger
-    index = {'f': FORMAT, 'v': version(C, [pages, P.voix], P.alias), 's': {l: x['v'] for l, x in index_site(P, C)[0].items()},
-             't': {k: places[k] for k in sorted(places)}, 'a': dict(sorted(P.alias.items())), 'i': adresses, 'p': pages, 'x': P.voix}
+    index = {'f': FORMAT, 'v': version(C, [pages, P.voix, P.autres], P.alias), 's': {l: x['v'] for l, x in index_site(P, C)[0].items()},
+             't': {k: places[k] for k in sorted(places)}, 'a': dict(sorted(P.alias.items())), 'i': adresses, 'p': pages, 'x': P.voix, 'y': P.autres}
     if ecris(f_index, (json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8')):
         ecrits.append('outilsPaquet.json')
     for n in noms:
@@ -728,8 +761,9 @@ def index_site(P, C):
         pg = {c: {'i': [rang[a] for a in d['i']], 't': d['s'] + styles(P, f'{l}/{c}')} for c, d in sorted(pages.items())}
         alias = {a: g for a, g in sorted(P.alias.items()) if g in t}
         voix = {c: P.voix[f'{l}/{c}'] for c in sorted(pages) if f'{l}/{c}' in P.voix}
-        v = version({k: (x[0], x[1]) for k, x in t.items()}, [pg, voix], alias)
-        index[l] = {'f': FORMAT, 'v': v, 't': t, 'a': alias, 'i': adresses, 'p': pg, 'x': voix}
+        autres = {c: P.autres[f'{l}/{c}'] for c in sorted(pages) if f'{l}/{c}' in P.autres}
+        v = version({k: (x[0], x[1]) for k, x in t.items()}, [pg, voix, autres], alias)
+        index[l] = {'f': FORMAT, 'v': v, 't': t, 'a': alias, 'i': adresses, 'p': pg, 'x': voix, 'y': autres}
     return index, textes
 
 
