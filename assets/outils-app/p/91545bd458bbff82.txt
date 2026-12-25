@@ -1131,6 +1131,16 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 @keyframes hu-ride{0%{transform:scale(.3);opacity:0}15%{opacity:.85}100%{transform:scale(1.6);opacity:0}}
 .hu-ciel .n2,.hu-ciel .n3,.hu-ciel .n4,.hu-ciel .n5{transition:opacity .6s}
 .hu-n1 .n2,.hu-n1 .n3,.hu-n1 .n4,.hu-n1 .n5,.hu-n2 .n3,.hu-n2 .n4,.hu-n2 .n5,.hu-n3 .n4,.hu-n3 .n5,.hu-n4 .n5{opacity:0}
+/* 25-12 (Edouard : « que l'image évolue en fonction de la note d'intensité : plus intense, plus bel arc-en-ciel ») : le curseur donne
+   --hi, de 0 (1 sur 10) à 1 (10 sur 10), et chaque cran change le ciel. Sans curseur (choix du ciel), --hi vaut .5 : le dessin d'avant.
+   hu-io : opacité --ha + --hb × --hi ; hu-is : taille --hc + --hd × --hi autour de --hg ; hu-ix : décalage (--hx, --hy) à 10 sur 10. */
+.hu-ciel{--hi:.5}
+.hu-io{opacity:clamp(0,calc(var(--ha) + var(--hb) * var(--hi)),1);transition:opacity .6s}
+.hu-is{transform:scale(calc(var(--hc) + var(--hd) * var(--hi)));transform-box:fill-box;transform-origin:var(--hg,50% 50%);transition:transform .6s}
+.hu-ix{transform:translate(calc(var(--hx,0) * (var(--hi) - .5) * 2px),calc(var(--hy,0) * (var(--hi) - .5) * 2px));transition:transform .6s}
+.hu-iw{stroke-width:calc(1.6px + var(--hi) * 1.8px);transition:stroke-width .6s}
+.hu-ray2{animation:hu-tour 150s linear infinite reverse}
+@media(prefers-reduced-motion:reduce){.hu-io,.hu-is,.hu-ix,.hu-iw{transition:none}}
 .hu-fixe *{animation:none!important}
 @media(max-width:700px){
  .hu-ciels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}

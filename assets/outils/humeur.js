@@ -33,13 +33,16 @@
   function numJour() { var d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); }
   function niveau(f) { return Math.max(1, Math.min(5, Math.ceil(f / 2))); }
   function ciel(k, i) { var c = (X.ciels || {})[k]; return c ? c[i || 0] : ''; }
-  function dessin(k, n) {   // copie d'un ciel dessiné, au niveau d'intensité n (1 à 5)
+  function dessin(k, n, f) {   // copie d'un ciel dessiné, au niveau d'intensité n (1 à 5) ; f : la note sur 10, quand on la connaît
     var tp = $('template[data-c="' + k + '"]');
     var svg = tp && tp.content && tp.content.firstElementChild ? tp.content.firstElementChild.cloneNode(true) : document.createElement('span');
     if (svg.classList) svg.classList.add('hu-n' + (n || 3));
+    intensite(svg, f);
     return svg;
   }
   function niveauDe(svg, n) { if (svg && svg.classList) for (var i = 1; i <= 5; i++) svg.classList.toggle('hu-n' + i, i === n); }
+  // 25-12 : chaque cran du curseur change le ciel (--hi, de 0 à 1, lu par le CSS du module) ; sans note, le dessin d'avant (.5)
+  function intensite(svg, f) { if (svg && svg.style && f) svg.style.setProperty('--hi', ((Math.max(1, Math.min(10, +f)) - 1) / 9).toFixed(3)); }
   function teinte(k) { root.style.setProperty('--hu-rgb', TEINTE[k] || '240,170,70'); root.classList.remove('hu-teinte'); void root.offsetWidth; root.classList.add('hu-teinte'); }
   function dire(txt) { var d = $('.hu-dire'); d.textContent = ''; setTimeout(function () { d.textContent = txt; }, 60); }
   function histo() {
@@ -115,7 +118,7 @@
     var r = $('#hu-fr'); S.f = +r.value || 5;
     r.style.setProperty('--v', ((S.f - 1) / 9 * 100).toFixed(1) + '%');
     var n = niveau(S.f), mot = (X.forces || [])[n - 1] || '', txt = M.t('force_v', { n: S.f, mot: mot });
-    niveauDe($('.hu-scene-f svg'), n);
+    niveauDe($('.hu-scene-f svg'), n); intensite($('.hu-scene-f svg'), S.f);
     $('.hu-fv').textContent = txt;
     r.setAttribute('aria-valuetext', txt);
   }
@@ -216,7 +219,7 @@
       + '<b class="hu-pt">' + E(SN ? SN.t : M.t('p_eve_t')) + '</b><p class="hu-pp">' + E(SN ? SN.p : M.t('p_eve_p', { emo: emo })) + '</p></li></ol>'
       + '<div class="hu-sem hu-sem1"></div>';
     var box = $('.hu-r-in'); box.innerHTML = h;
-    $('.hu-scene-r', box).appendChild(dessin(S.c, n));
+    $('.hu-scene-r', box).appendChild(dessin(S.c, n, S.f));
     var mini = dessin(S.c, 2); mini.classList.add('hu-fixe'); $('.hu-souffle .hu-scene', box).appendChild(mini);
     var p3 = $('.hu-p3', box);
     p3.appendChild(seances(em, be, plein));
@@ -291,7 +294,7 @@
     box.innerHTML = '<div class="hu-sem-h"><p class="ot-k">' + E(M.t('semaine_t')) + '</p><span>'
       + E(n === 0 ? M.t('semaine_0') : n === 1 ? M.t('semaine_1') : M.t('semaine_n', { n: n })) + '</span></div><ol class="hu-fixe">' + li + '</ol>'
       + '<p>' + E(M.t('semaine_aide')) + ' <button type="button" class="hu-eff">' + E(M.t('effacer')) + '</button></p>';
-    $$('li[data-d]', box).forEach(function (el) { var x = par[el.getAttribute('data-d')]; if (x) el.insertBefore(dessin(x.c, niveau(x.f)), el.children[1]); });
+    $$('li[data-d]', box).forEach(function (el) { var x = par[el.getAttribute('data-d')]; if (x) el.insertBefore(dessin(x.c, niveau(x.f), x.f), el.children[1]); });
     if (box.classList.contains('hu-sem1') && window.MDO_RAPPEL) {   // tour 3 : le rappel du soir, au bilan seulement
       var z = document.createElement('div'); z.className = 'hu-rap-z';
       z.innerHTML = '<button type="button" class="ot-btn2 hu-rap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '

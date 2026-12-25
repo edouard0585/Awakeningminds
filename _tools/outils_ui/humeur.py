@@ -370,6 +370,16 @@ CSS = """
 @keyframes hu-ride{0%{transform:scale(.3);opacity:0}15%{opacity:.85}100%{transform:scale(1.6);opacity:0}}
 .hu-ciel .n2,.hu-ciel .n3,.hu-ciel .n4,.hu-ciel .n5{transition:opacity .6s}
 .hu-n1 .n2,.hu-n1 .n3,.hu-n1 .n4,.hu-n1 .n5,.hu-n2 .n3,.hu-n2 .n4,.hu-n2 .n5,.hu-n3 .n4,.hu-n3 .n5,.hu-n4 .n5{opacity:0}
+/* 25-12 (Edouard : « que l'image évolue en fonction de la note d'intensité : plus intense, plus bel arc-en-ciel ») : le curseur donne
+   --hi, de 0 (1 sur 10) à 1 (10 sur 10), et chaque cran change le ciel. Sans curseur (choix du ciel), --hi vaut .5 : le dessin d'avant.
+   hu-io : opacité --ha + --hb × --hi ; hu-is : taille --hc + --hd × --hi autour de --hg ; hu-ix : décalage (--hx, --hy) à 10 sur 10. */
+.hu-ciel{--hi:.5}
+.hu-io{opacity:clamp(0,calc(var(--ha) + var(--hb) * var(--hi)),1);transition:opacity .6s}
+.hu-is{transform:scale(calc(var(--hc) + var(--hd) * var(--hi)));transform-box:fill-box;transform-origin:var(--hg,50% 50%);transition:transform .6s}
+.hu-ix{transform:translate(calc(var(--hx,0) * (var(--hi) - .5) * 2px),calc(var(--hy,0) * (var(--hi) - .5) * 2px));transition:transform .6s}
+.hu-iw{stroke-width:calc(1.6px + var(--hi) * 1.8px);transition:stroke-width .6s}
+.hu-ray2{animation:hu-tour 150s linear infinite reverse}
+@media(prefers-reduced-motion:reduce){.hu-io,.hu-is,.hu-ix,.hu-iw{transition:none}}
 .hu-fixe *{animation:none!important}
 @media(max-width:700px){
  .hu-ciels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
@@ -426,6 +436,19 @@ DEFS = ('<svg class="hu-defs" aria-hidden="true" focusable="false"><defs>'
         '<stop offset=".78" stop-color="#EAF6FF" stop-opacity=".4"/><stop offset="1" stop-color="#EAF6FF" stop-opacity="0"/></linearGradient>'
         '<filter id="hu-flou" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>'
         '<linearGradient id="hu-grai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBC0" stop-opacity=".5"/><stop offset="1" stop-color="#FFEBC0" stop-opacity="0"/></linearGradient>'
+        # 25-12 : ce qui n'apparaît qu'avec l'intensité (rayons du soleil, lumière et second arc de l'arc-en-ciel, ciel qui s'assombrit)
+        '<radialGradient id="hu-grayon" gradientUnits="userSpaceOnUse" cx="80" cy="58" r="66"><stop offset="0" stop-color="#FFF1C9" stop-opacity=".62"/>'
+        '<stop offset=".45" stop-color="#FFD98E" stop-opacity=".3"/><stop offset="1" stop-color="#F6C67E" stop-opacity="0"/></radialGradient>'
+        '<radialGradient id="hu-garc-lum"><stop offset="0" stop-color="#FFE7BE" stop-opacity=".4"/><stop offset=".55" stop-color="#F7D6F2" stop-opacity=".14"/>'
+        '<stop offset="1" stop-color="#F7D6F2" stop-opacity="0"/></radialGradient>'
+        '<radialGradient id="hu-ggris"><stop offset="0" stop-color="#2E3150" stop-opacity=".6"/><stop offset="1" stop-color="#2E3150" stop-opacity="0"/></radialGradient>'
+        '<filter id="hu-flou-arc" x="-20%" y="-25%" width="140%" height="150%"><feGaussianBlur stdDeviation="3.6"/></filter>'
+        '<filter id="hu-flou-doux" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>'
+        '<linearGradient id="hu-gm-arc2h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".15" stop-color="#fff"/>'
+        '<stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        '<linearGradient id="hu-gm-arc2v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+        '<mask id="hu-m-arc2" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="120"><rect width="160" height="120" fill="url(#hu-gm-arc2h)"/>'
+        '<rect width="160" height="6" fill="url(#hu-gm-arc2v)"/></mask>'
         + ''.join(f'<radialGradient id="hu-p-{k}"><stop offset="0" {_rgba(*a)}/><stop offset=".5" {_rgba(*b)}/><stop offset="1" {_rgba(b[0], 0)}/></radialGradient>'
                   for k, (a, b) in PATCH.items())
         + '</defs></svg>')
@@ -444,6 +467,43 @@ def bouge(contenu, anim, cls='', delai=None):
     """Enveloppe animée (l'animation remplace la transformation : la position reste sur l'image)."""
     st = f' style="animation-delay:{delai}s"' if delai is not None else ''
     return niv(f'<g class="k {anim}"{st}>{contenu}</g>', cls)
+
+
+# 25-12 : enveloppes qui suivent le curseur d'intensité (--hi, de 0 à 1, posé par le script sur le dessin ; .5 sans curseur).
+# Toutes valent le dessin d'avant à --hi = .5 : le choix du ciel ne change pas.
+def monte(contenu, a, b):
+    """Opacité a + b × --hi, bornée entre 0 et 1."""
+    return f'<g class="hu-io" style="--ha:{a};--hb:{b}">{contenu}</g>'
+
+
+def grandit(contenu, c, d, origine=''):
+    """Taille c + d × --hi ; origine : le point qui ne bouge pas (« 50% 100% » : le bas, au milieu)."""
+    og = f';--hg:{origine}' if origine else ''
+    return f'<g class="hu-is" style="--hc:{c};--hd:{d}{og}">{contenu}</g>'
+
+
+def glisse(contenu, x=0, y=0):
+    """Décalage (x, y) à 10 sur 10, l'inverse à 1 sur 10, rien au milieu."""
+    return f'<g class="hu-ix" style="--hx:{x};--hy:{y}">{contenu}</g>'
+
+
+def rayons():
+    """Soleil : douze rayons de lumière, longs et courts en alternance, qui tournent très lentement (visibles avec l'intensité)."""
+    import math
+    out = ''
+    for k in range(12):
+        t, r, e = math.radians(k * 30 + 15), (66 if k % 2 == 0 else 50), math.radians(3.4)
+        p = [(80 + r * math.cos(t + s * e), 58 + r * math.sin(t + s * e)) for s in (-1, 1)]
+        out += f'<path d="M80 58L{p[0][0]:.1f} {p[0][1]:.1f}L{p[1][0]:.1f} {p[1][1]:.1f}Z"/>'
+    return f'<g class="k hu-ray2" fill="url(#hu-grayon)">{out}</g>'
+
+
+def second_arc():
+    """Arc-en-ciel : le second arc, plus grand et plus pâle, couleurs inversées (rouge dedans), fondu sur les bords."""
+    couleurs = ('#FF9A8A', '#FFC07A', '#FFE58F', '#A9E7A6', '#93C8FF', '#C7A9FF')
+    arcs = ''.join(f'<path d="M{80 - r:.1f} 89A{r:.1f} {r:.1f} 0 0 1 {80 + r:.1f} 89" stroke="{c}"/>'
+                   for r, c in zip((85, 87, 89, 91, 93, 95), couleurs))
+    return f'<g mask="url(#hu-m-arc2)"><g filter="url(#hu-flou-doux)" fill="none" stroke-width="2.2" opacity=".62">{arcs}</g></g>'
 
 
 def halo(cle):
@@ -478,60 +538,70 @@ def soleil(cx, cy, taille, halo_r):
 
 
 def dessin(cle):
-    """Le dessin d'un ciel (viewBox 160 × 120). Les éléments n2…n5 n'apparaissent qu'à partir de ce niveau d'intensité."""
-    h = halo(cle)
-    if cle == 'soleil':
-        return (h + soleil(80, 58, 70, 56)
+    """Le dessin d'un ciel (viewBox 160 × 120). Les éléments n2…n5 n'apparaissent qu'à partir de ce niveau d'intensité ; depuis le
+    25-12, chaque cran du curseur change aussi le ciel lui-même (monte, grandit, glisse : voir plus haut), le dessin d'avant au milieu."""
+    h = monte(halo(cle), .45, 1.1)
+    if cle == 'soleil':   # le soleil grandit et rayonne
+        return (h + monte(rayons(), -1.3, 2.3) + grandit(soleil(80, 58, 70, 56), .8, .4)
                 + etoile(46, 92, 2.6, 'n2', 1.1) + etoile(30, 30, 4.5, 'n3', .4) + etoile(132, 88, 4, 'n4', 1.6) + etoile(126, 26, 3.2, 'n5', 2.4)
                 + niv('<circle class="k hu-halo" cx="80" cy="58" r="60" fill="url(#hu-gring)"/>', 'n5'))
-    if cle == 'eclaircies':
-        return (h + soleil(62, 44, 52, 42)
-                + '<g class="n2" filter="url(#hu-flou)"><path d="M56 56L20 120H38Z" fill="url(#hu-grai)"/><path d="M66 60L56 120H70Z" fill="url(#hu-grai)" opacity=".75"/></g>'
-                + bouge(img('nuage-cumulus-dore', 48, 38, 110, 66), 'hu-der')
-                + bouge(img('nuage-lavande-leger', -4, 70, 66, 36), 'hu-der2', 'n4')
+    if cle == 'eclaircies':   # le soleil grandit, le nuage s'écarte, la lumière descend
+        return (h + grandit(soleil(62, 44, 52, 42), .8, .4)
+                + '<g class="n2" filter="url(#hu-flou)">' + monte('<path d="M56 56L20 120H38Z" fill="url(#hu-grai)"/><path d="M66 60L56 120H70Z" fill="url(#hu-grai)" opacity=".75"/>', -.2, 2.2) + '</g>'
+                + glisse(bouge(img('nuage-cumulus-dore', 48, 38, 110, 66), 'hu-der'), 8)
+                + glisse(bouge(img('nuage-lavande-leger', -4, 70, 66, 36), 'hu-der2', 'n4'), -5)
                 + etoile(118, 22, 3.6, 'n3', .8))
-    if cle == 'arcenciel':
-        return (h + bouge(img('arc-en-ciel-peint', 6, 16, 148, 78), 'hu-arci')
-                + bouge(img('nuage-cumulus-dore', -10, 66, 78, 47), 'hu-der')
-                + bouge(img('nuage-cumulus-dore', 92, 66, 78, 47, ' transform="matrix(-1 0 0 1 262 0)"'), 'hu-der2')
-                + etoile(30, 34, 4.2, '', .2) + etoile(132, 30, 3.6, 'n3', 1.3) + etoile(80, 12, 3.2, 'n4', 2.2) + etoile(16, 58, 3, 'n5', 2.8))
-    if cle == 'nuages':
-        return (h + bouge(img('nuage-gris-pluie', -8, 4, 68, 34), 'hu-der2', 'n4')
-                + bouge(img('nuage-gris-pluie', 42, 8, 116, 58), 'hu-der2')
-                + bouge(img('nuage-lavande-leger', 2, 38, 124, 68), 'hu-der')
+    if cle == 'arcenciel':   # pâle et petit à 1, puis plus grand, plus vif, une lumière dedans, un second arc, les nuages qui s'écartent
+        arc = img('arc-en-ciel-peint', 6, 16, 148, 78)
+        return (h + monte('<ellipse cx="80" cy="82" rx="54" ry="40" fill="url(#hu-garc-lum)"/>', -1.1, 2.0)
+                + monte(second_arc(), -1.4, 2.4)
+                + grandit(monte(f'<g filter="url(#hu-flou-arc)">{arc}</g>', -1.0, 1.9) + monte(bouge(arc, 'hu-arci'), .3, 1.4) + monte(arc, -1.0, 1.9),
+                          .95, .1, '50% 100%')
+                + glisse(bouge(img('nuage-cumulus-dore', -10, 66, 78, 47), 'hu-der'), -7)
+                + glisse(bouge(img('nuage-cumulus-dore', 92, 66, 78, 47, ' transform="matrix(-1 0 0 1 262 0)"'), 'hu-der2'), 7)
+                + etoile(30, 34, 4.2, '', .2) + etoile(132, 30, 3.6, 'n3', 1.3) + etoile(80, 12, 3.2, 'n4', 2.2) + etoile(16, 58, 3, 'n5', 2.8)
+                + etoile(54, 30, 2.4, 'n4', .9) + etoile(108, 33, 2.2, 'n5', 1.8))
+    if cle == 'nuages':   # les nuages grossissent et le ciel s'assombrit
+        return (h + monte('<ellipse cx="80" cy="46" rx="80" ry="44" fill="url(#hu-ggris)"/>', -1.2, 2.0)
+                + bouge(img('nuage-gris-pluie', -8, 4, 68, 34), 'hu-der2', 'n4')
+                + grandit(bouge(img('nuage-gris-pluie', 42, 8, 116, 58), 'hu-der2'), .86, .28)
+                + grandit(bouge(img('nuage-lavande-leger', 2, 38, 124, 68), 'hu-der'), .9, .2)
                 + bouge(img('nuage-lavande-leger', 92, 62, 66, 36, ' transform="matrix(-1 0 0 1 250 0)"'), 'hu-der', 'n3'))
-    if cle == 'brouillard':
+    if cle == 'brouillard':   # la brume s'épaissit, la lune s'efface
         bandes = ''.join(bouge(img('voile-de-brume', x, y - w / 12, w, w / 6, f' opacity="{o}"'), 'hu-bande', n)
                          for x, y, w, o, n in ((14, 50, 124, .8, ''), (30, 64, 128, .7, ''), (4, 78, 120, .75, ''), (40, 92, 116, .6, 'n2'),
-                                               (20, 36, 96, .5, 'n3'), (8, 104, 138, .5, 'n4')))
-        return (h + '<circle cx="110" cy="36" r="30" fill="url(#hu-glune)"/>'
-                + img('lune-argent-ciselee-96', 94, 20, 32, 32, ' opacity=".9"') + bandes)
-    if cle == 'pluie':
+                                               (20, 36, 96, .5, 'n3'), (8, 104, 138, .5, 'n4'), (66, 30, 92, .6, 'n5')))
+        return (h + monte('<circle cx="110" cy="36" r="30" fill="url(#hu-glune)"/>' + img('lune-argent-ciselee-96', 94, 20, 32, 32, ' opacity=".9"'), 1.6, -1.2)
+                + monte(bandes, .5, 1.0))
+    if cle == 'pluie':   # le nuage s'alourdit, la pluie se densifie
         pts = [(52, 70, 1, 0), (74, 74, 1, .7), (96, 70, 1, .35), (118, 74, 1, 1.05),
                (63, 86, 2, .5), (107, 88, 2, 1.2), (40, 82, 2, .9),
                (85, 90, 3, .2), (128, 86, 3, .8), (58, 96, 3, 1.3),
                (46, 70, 4, .15), (90, 76, 4, .95), (124, 98, 4, .45),
                (70, 100, 5, 1.1), (100, 98, 5, .3), (36, 94, 5, .65)]
-        return (h + gouttes(pts) + ronds([(56, 113, 3, .2), (98, 115, 4, 1.1), (126, 112, 5, 1.8)])
+        return (h + monte('<ellipse cx="80" cy="40" rx="80" ry="40" fill="url(#hu-ggris)"/>', -1.2, 2.0)
+                + monte(gouttes(pts), .55, .9) + ronds([(56, 113, 3, .2), (98, 115, 4, 1.1), (126, 112, 5, 1.8)])
                 + bouge(img('nuage-gris-pluie', 78, 22, 80, 40), 'hu-der2', 'n4')
-                + bouge(img('nuage-gris-pluie', 6, 6, 136, 68), 'hu-der'))
-    if cle == 'orage':
+                + grandit(bouge(img('nuage-gris-pluie', 6, 6, 136, 68), 'hu-der'), .88, .24, '50% 0%'))
+    if cle == 'orage':   # l'éclair et sa lueur grandissent, un troisième éclair à 9-10
         pts = [(46, 78, 2, .3), (120, 80, 2, .9), (60, 94, 3, .6), (110, 96, 3, 1.2), (36, 92, 4, 0), (130, 94, 4, .45), (52, 104, 5, .8), (122, 106, 5, 1.4)]
-        return (h + '<circle class="k hu-flash" cx="84" cy="72" r="46" fill="url(#hu-gorage)"/>'
+        return (h + grandit('<circle class="k hu-flash" cx="84" cy="72" r="46" fill="url(#hu-gorage)"/>', .7, .6)
                 + gouttes(pts, 1.4)
-                + bouge(img('eclair-lumineux', 67, 44, 34, 62), 'hu-flash')
+                + grandit(bouge(img('eclair-lumineux', 67, 44, 34, 62), 'hu-flash'), .8, .4, '50% 0%')
                 + bouge(img('eclair-lumineux', 110, 54, 20, 36, ' transform="matrix(-1 0 0 1 240 0)"'), 'hu-flash', 'n4', 2.2)
+                + bouge(img('eclair-lumineux', 34, 58, 18, 32), 'hu-flash', 'n5', 3.6)
                 + bouge(img('nuage-orage-violet', 84, 22, 72, 38), 'hu-der2', 'n3')
-                + bouge(img('nuage-orage-violet', 6, 2, 148, 78), 'hu-der'))
-    if cle == 'vent':
+                + grandit(bouge(img('nuage-orage-violet', 6, 2, 148, 78), 'hu-der'), .92, .16, '50% 0%'))
+    if cle == 'vent':   # le souffle s'épaissit, le nuage file, une feuille de plus à 9-10
         traits = [('M14 46H94c13 0 17-17 4-19c-8-1-11 7-6 10', '', 0), ('M28 66H118c13 0 16 15 4 17c-8 1-11-6-6-9', '', .9),
                   ('M18 86H86c10 0 13-11 3-13', 'n2', 1.7), ('M56 28H124c9 0 11-10 3-11', 'n3', .5), ('M8 104H70c9 0 11 9 3 11', 'n4', 1.2)]
         t = ''.join(f'<path class="k hu-vent{" " + n if n else ""}" d="{d}" style="animation-delay:-{dl}s"/>' for d, n, dl in traits)
         feuilles = (f'<g transform="translate(122 38)">{bouge(img("feuille-verte-vent-48", -11, -11, 22, 22), "hu-feuille")}</g>'
                     f'<g transform="translate(36 96)" class="n3">{bouge(img("feuille-doree-vent-48", -10, -10, 20, 20), "hu-feuille", "", -3)}</g>'
-                    f'<g transform="translate(86 16)" class="n4">{bouge(img("feuille-verte-vent-48", -8, -8, 16, 16), "hu-feuille", "", -5)}</g>')
-        return (h + bouge(img('nuage-lavande-leger', 30, 26, 104, 46, ' preserveAspectRatio="none" opacity=".85"'), 'hu-bande')
-                + f'<g fill="none" stroke="url(#hu-gvent)" stroke-width="2.5" stroke-linecap="round">{t}</g>{feuilles}')
+                    f'<g transform="translate(86 16)" class="n4">{bouge(img("feuille-verte-vent-48", -8, -8, 16, 16), "hu-feuille", "", -5)}</g>'
+                    f'<g transform="translate(66 58)" class="n5">{bouge(img("feuille-doree-vent-48", -8, -8, 16, 16), "hu-feuille", "", -1.5)}</g>')
+        return (h + glisse(bouge(img('nuage-lavande-leger', 30, 26, 104, 46, ' preserveAspectRatio="none" opacity=".85"'), 'hu-bande'), 8)
+                + monte(f'<g class="hu-iw" fill="none" stroke="url(#hu-gvent)" stroke-width="2.5" stroke-linecap="round">{t}</g>', .45, 1.1) + feuilles)
     return ''
 
 
