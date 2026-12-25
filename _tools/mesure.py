@@ -23,6 +23,10 @@ def type_page(rel):
     if '/formation-meditation/' in p: return 'formation'
     if '/meditations/' in p or '/meditaciones/' in p: return 'categorie_meditation'
     if re.search(r'(entreprise|empresas|teams)\.html$', p): return 'entreprise'
+    # 25-12 (« MeditaDream Rapport Global ») : outils, séances et objectifs comptés à part (avant : 'page')
+    if re.match(r'^(fr/outils|en/tools|es/herramientas)/', p): return 'outils_index' if p.endswith('/index.html') else 'outil'
+    if re.match(r'^(fr/seances|en/sessions|es/sesiones)/', p): return 'seance'
+    if re.match(r'^(fr/objectifs|en/goals|es/objetivos)/', p): return 'objectif'
     if '/mondes/' in p or '/worlds/' in p or '/mundos/' in p: return 'monde'
     if re.search(r'(privacy|terms|support|legal|health)\.html$', p): return 'legal'
     if re.match(r'^(fr|en|es)/index\.html$', p): return 'accueil'

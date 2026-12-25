@@ -35,6 +35,49 @@
   } catch (e) {}
   if (MOI && GA_ID) window['ga-disable-' + GA_ID] = true;
   function g() { if (window.gtag) window.gtag.apply(null, arguments); }
+  /* 25-12 (Edouard, « MeditaDream Rapport Global » : temps passé et actions AVANT le clic de téléchargement) — mémoire de la visite,
+     gardée dans l'onglet (sessionStorage), SEULEMENT après « Accepter » ; repart à zéro après 30 minutes sans activité, comme une visite
+     de Google Analytics. Envoyée avec store_click : secondes, temps et pages en tranches, parcours (types de pages), actions. */
+  var VISITE = 'md_visite', debutPage = Date.now() - (window.performance && performance.now ? Math.round(performance.now()) : 0), vue = false;
+  var RUBRIQUES = {accueil: 'Accueil', accueil_langues: 'Accueil', blog_article: 'Article de blog', blog_index: 'Blog', blog_theme: 'Blog', outil: 'Outil', outils_index: 'Outils',
+    categorie_meditation: 'Méditations', seance: 'Séance', objectif: 'Objectif', monde: 'Monde', formation: 'Formation', entreprise: 'Entreprise', legal: 'Infos légales',
+    telechargement: 'Page de téléchargement', erreur_404: 'Page introuvable'};
+  var OUTILS = {bodyscan: 'Body scan', sons: 'Sons relaxants', calcsommeil: 'Calculateur de sommeil', chrono: 'Chronomètre', defi7: 'Défi 7 jours', defi14: 'Défi 14 jours', defi21: 'Défi 21 jours',
+    defis: 'Défi 30 jours', sphere: 'Bulle de respiration', mandala: 'Mandala', humeur: 'Météo des émotions', minuteur: 'Minuteur', programme: 'Programme de méditation', types: 'Quel type de méditation',
+    quizchakras: 'Quiz chakras', jacobson: 'Relaxation musculaire', symboles: 'Symboles spirituels', stress: 'Test de stress', test: 'Test méditation', sommeil: 'Test sommeil'};
+  function visite() {   // null tant que la mesure n'est pas acceptée
+    if (MOI || lire() !== 'oui') return null;
+    var v = null, t = Date.now();
+    try { v = JSON.parse(sessionStorage.getItem(VISITE)); } catch (e) {}
+    if (!v || !v.t || !v.p || !v.a || t - v.d > 18e5) v = {t: debutPage, n: 0, p: [], a: []};
+    if (!vue) { vue = true; v.n++; var r = RUBRIQUES[TYPE] || 'Page thématique'; if (v.p[v.p.length - 1] !== r) v.p.push(r); if (v.p.length > 5) v.p = v.p.slice(-5); }
+    v.d = t; return v;
+  }
+  function garder(v) { try { sessionStorage.setItem(VISITE, JSON.stringify(v)); } catch (e) {} }
+  function action(nom) { var v = visite(); if (!v) return; var i = v.a.indexOf(nom.replace(' (terminé)', '')); if (i >= 0) v.a[i] = nom; else if (v.a.indexOf(nom + ' (terminé)') < 0 && v.a.indexOf(nom) < 0 && v.a.length < 8) v.a.push(nom); garder(v); }
+  function avantClic() {
+    var v = visite(); if (!v) return {}; garder(v);
+    var s2 = Math.max(0, Math.round((Date.now() - v.t) / 1000));
+    var liste = function (l, sep) { var x = l.slice(); while (x.join(sep).length > 100) x.shift(); return x.join(sep); };   // 100 caractères au plus (limite de Google)
+    return {secondes_avant_clic: s2,
+      temps_avant_clic: s2 < 10 ? '1. Moins de 10 secondes' : s2 < 30 ? '2. De 10 à 30 secondes' : s2 < 60 ? '3. De 30 s à 1 minute' : s2 < 180 ? '4. De 1 à 3 minutes' : s2 < 600 ? '5. De 3 à 10 minutes' : '6. Plus de 10 minutes',
+      pages_avant_clic: v.n < 2 ? '1 page' : v.n < 4 ? v.n + ' pages' : v.n < 7 ? '4 à 6 pages' : '7 pages ou plus',
+      parcours_avant_clic: liste(v.p, ' > '), actions_avant_clic: liste(v.a, ', ') || 'Lecture seulement'};
+  }
+  /* Les événements envoyés par les outils (commun.js, respiration.js) et le partage passent aussi ici : nom lisible de l'outil + action notée. */
+  if (window.gtag && !window.gtag.md) {
+    var brut = window.gtag;
+    window.gtag = function (a, b, x) {
+      if (a === 'event') {
+        if (b === 'outil' && x) { x.outil = OUTILS[x.outil] || x.outil || ''; if (x.etape === 'debut' || x.etape === 'fin') action(x.outil + (x.etape === 'fin' ? ' (terminé)' : '')); }
+        else if (b === 'outil_respiration' && x) { x.outil = 'Cohérence cardiaque'; action('Cohérence cardiaque' + (x.etape === 'fin' ? ' (terminé)' : '')); }
+        else if (b === 'share') action('Partage');
+        else if (b === 'generate_lead') action('Formulaire envoyé');
+      }
+      return brut.apply(this, arguments);
+    };
+    window.gtag.md = 1;
+  }
   function cl() { if (window.clarity) window.clarity.apply(null, arguments); }
   /* Un événement part vers Google Analytics et, si le visiteur a accepté, vers Clarity (filtre des enregistrements). */
   function ev(nom, params) { g('event', nom, params); cl('event', nom); }
@@ -70,8 +113,8 @@
     var on = v === 'oui' ? 'granted' : 'denied', u = {analytics_storage: on};
     if (ADS) { u.ad_storage = on; u.ad_user_data = on; u.ad_personalization = on; }
     g('consent', 'update', u);
-    if (v === 'oui') clarityCharger();
-    else { cl('consentv2', {ad_Storage: 'denied', analytics_Storage: 'denied'}); effacerCookies(); }
+    if (v === 'oui') { clarityCharger(); var v1 = visite(); if (v1) garder(v1); }
+    else { cl('consentv2', {ad_Storage: 'denied', analytics_Storage: 'denied'}); effacerCookies(); try { sessionStorage.removeItem(VISITE); } catch (e) {} }
     fermer();
   }
   function ouvrir() {
@@ -118,13 +161,14 @@
     }
     var txt = (a.textContent || '').trim();
     if (/^(FR|EN|ES)$/.test(txt) && !a.classList.contains('on') && a.closest('header,nav,.langs,.lang,.lg')) {
-      ev('lang_switch', {langue_choisie: txt.toLowerCase(), link_url: h});   // 26-11 : changement de langue
+      action('Changement de langue'); ev('lang_switch', {langue_choisie: txt.toLowerCase(), link_url: h});   // 26-11 : changement de langue
     } else if (/\bap-prat-p\b/.test(a.className || '')) {
       ev('clic_programme', {link_url: h});   // 26-11 : « Voir les séances » / programme depuis l'encadré d'un article
     }
     if (store) {
       var e2 = emplacement(a);
-      ev('store_click', {store: store, link_url: h, emplacement: e2});
+      var x2 = avantClic(); x2.store = store; x2.link_url = h; x2.emplacement = e2;
+      ev('store_click', x2);
       cl('set', 'magasin', store); cl('set', 'emplacement', e2); cl('upgrade', 'store_click');
     }
   }, true);
@@ -147,7 +191,7 @@
   var ecoutes = {};
   document.addEventListener('play', function (e) {
     var a = e.target; if (!a || a.tagName !== 'AUDIO' || !a.getAttribute('data-extrait')) return;
-    var id = a.getAttribute('data-extrait'); if (ecoutes[id]) return; ecoutes[id] = 1; ev('extrait_audio', {extrait: id});
+    var id = a.getAttribute('data-extrait'); if (ecoutes[id]) return; ecoutes[id] = 1; action('Extrait audio'); ev('extrait_audio', {extrait: id});
   }, true);
   document.addEventListener('ended', function (e) {
     var a = e.target; if (a && a.tagName === 'AUDIO' && a.getAttribute('data-extrait')) ev('extrait_audio_fin', {extrait: a.getAttribute('data-extrait')});
@@ -169,7 +213,7 @@
     var d = document.documentElement, haut = d.scrollHeight - window.innerHeight;
     if (haut < 300) return;
     var p = (window.pageYOffset || d.scrollTop) / haut * 100;
-    [25, 50, 75].forEach(function (x) { if (p >= x && !paliers[x]) { paliers[x] = 1; g('event', 'scroll', {percent_scrolled: x}); } });
+    [25, 50, 75].forEach(function (x) { if (p >= x && !paliers[x]) { paliers[x] = 1; if (x === 75) action('Page lue à 75 %'); g('event', 'scroll', {percent_scrolled: x}); } });
   }
   window.addEventListener('scroll', defil, {passive: true});
   function videos() {
@@ -178,7 +222,7 @@
       var sec = v.closest('section'), h2 = sec && sec.querySelector('h2'), fait = {};
       var titre = v.getAttribute('title') || (h2 && h2.textContent.trim()) || v.id || 'video';
       var p = function (x) { var o = {video_title: titre, video_provider: 'meditadream', video_url: v.currentSrc || ''}; if (x) o.video_percent = x; return o; };
-      v.addEventListener('play', function () { if (!fait.debut) { fait.debut = 1; ev('video_start', p()); } });
+      v.addEventListener('play', function () { if (!fait.debut) { fait.debut = 1; action('Vidéo'); ev('video_start', p()); } });
       v.addEventListener('timeupdate', function () {
         if (!v.duration) return; var q = v.currentTime / v.duration * 100;
         [10, 25, 50, 75].forEach(function (x) { if (q >= x && !fait[x]) { fait[x] = 1; g('event', 'video_progress', p(x)); } });
@@ -188,7 +232,7 @@
   }
   document.addEventListener('toggle', function (e) {
     var d = e.target; if (!d || d.tagName !== 'DETAILS' || !d.open || d.className) return;
-    var s = d.querySelector('summary'); if (s) ev('faq_open', {question: s.textContent.trim().slice(0, 100)});
+    var s = d.querySelector('summary'); if (s) action('Question lue'); if (s) ev('faq_open', {question: s.textContent.trim().slice(0, 100)});
   }, true);
   function avis(txt) {
     var d = document.createElement('div'); d.setAttribute('role', 'status'); d.textContent = txt;
@@ -201,7 +245,7 @@
     lienPied(); videos();
     if (BASCULE) avis(BASCULE);
     var c = lire();
-    if (c === 'oui') clarityCharger(); else if (!c) ouvrir();
+    if (c === 'oui') { clarityCharger(); var v0 = visite(); if (v0) garder(v0); } else if (!c) ouvrir();
     if (document.readyState === 'complete') cfCharger(); else window.addEventListener('load', cfCharger);
   }
   function lance() { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); }
