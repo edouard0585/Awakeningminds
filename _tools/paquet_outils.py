@@ -179,6 +179,7 @@ def reduit(h, nom):
     """La page réduite à l'outil : (html, scripts à la fin dans l'ordre)."""
     h = re.sub(r'<!--mesure:debut-->[\s\S]*?<!--mesure:fin-->', '', h)
     h = h.replace('/assets/brand/favicon-rond-48.webp', '/assets/brand/favicon-rond-48.png')   # 24-12 : l'app a déjà le png, elle n'a rien à retélécharger
+    h = re.sub(r'\s*<a class="av-l"[\s\S]*?</a>', '', h)   # 25-12 : l’avertissement santé reste sous l’outil, sans le lien vers le site
     h = re.sub(r'<!--(suivante|precharge|attente|secours)-->[\s\S]*?<!--/\1-->', '', h)   # 23-12 : page suivante préparée, image annoncée : pour le site seulement
     A = Arbre(h)
     outil = next((e for e in A.tous if e['tag'] == 'section' and (e['attrs'].get('id') == 'outil' or {'ot-stage', 'resp'} & set(classes(e)))), None)

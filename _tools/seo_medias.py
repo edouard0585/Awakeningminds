@@ -20,7 +20,7 @@
 import glob, html, json, os, re
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reseaux   # liens vers les comptes MeditaDream (pied de page + sameAs)
-import magasins  # badges officiels App Store / Google Play (encadrés « cta », accueils, pied de page)
+import avis, magasins  # badges officiels App Store / Google Play (encadrés « cta », accueils, pied de page)
 import bandeau   # 06-11 : bandeau fin de téléchargement en haut de chaque page
 import tableaux  # 02-12 : tableaux lisibles sur téléphone
 import vitesse   # 06-11 : police de secours calée sur Cormorant Garamond (décalage CLS)
@@ -256,6 +256,7 @@ def main():
         s = open(f, encoding='utf-8').read(); l = langue(r, s)
         s2, n = corrige(s, l, alts)
         s2 = magasins.ajoute(s2, l, r)
+        s2 = avis.ajoute(s2, l, r)   # 25-12 : avertissement santé (pied de chaque page, outils, fin des articles)
         s2 = bandeau.ajoute(s2, l, r)
         s2 = vitesse.ajoute(s2, l, r)
         s2 = tableaux.ajoute(s2, l, r)

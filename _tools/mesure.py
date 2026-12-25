@@ -24,7 +24,7 @@ def type_page(rel):
     if '/meditations/' in p or '/meditaciones/' in p: return 'categorie_meditation'
     if re.search(r'(entreprise|empresas|teams)\.html$', p): return 'entreprise'
     if '/mondes/' in p or '/worlds/' in p or '/mundos/' in p: return 'monde'
-    if re.search(r'(privacy|terms|support|legal)\.html$', p): return 'legal'
+    if re.search(r'(privacy|terms|support|legal|health)\.html$', p): return 'legal'
     if re.match(r'^(fr|en|es)/index\.html$', p): return 'accueil'
     return 'page'
 

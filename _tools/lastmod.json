@@ -1,66 +1,78 @@
 {
  "https://meditadream.com/": {
   "date": "2026-12-24",
-  "sha1": "83982ec22841b1647f92d6fdaa0400f2d0adfea8"
+  "sha1": "ca0397a8aa9e83095c5ab076d60375dcbc85538e"
  },
  "https://meditadream.com/en/": {
   "date": "2026-12-20",
-  "sha1": "cb12c8e35ea184353d8bb3489e5cc5daef3ac046"
+  "sha1": "6d013c06ff20da1eb66e05ad72eaaca845ae6a0d"
+ },
+ "https://meditadream.com/en/health.html": {
+  "date": "2026-12-25",
+  "sha1": "5835492f5d68ae04ed5ecd8acb186d859f355212"
  },
  "https://meditadream.com/en/legal.html": {
   "date": "2026-12-25",
-  "sha1": "bae78a38ff5421b742ad184a5d548d6f0ccd9c51"
+  "sha1": "ad90adbdb9a20c37e9428d83ad00dbd77d4d65d9"
  },
  "https://meditadream.com/en/privacy.html": {
   "date": "2026-12-25",
-  "sha1": "fa63320a3b682ded0a1408fa804985af8441bfc0"
+  "sha1": "93f2766cf4ffbddd02e1adf0ac33aef7f6fb44bd"
  },
  "https://meditadream.com/en/support.html": {
   "date": "2026-12-20",
-  "sha1": "afc69e05e3d839dbbee59ac5f03d4026f32b4aca"
+  "sha1": "420c26c7b343bd773eac18d682406ac617d5ece9"
  },
  "https://meditadream.com/en/terms.html": {
   "date": "2026-12-25",
-  "sha1": "128b4c4f803c18e2b713f56984fc4681dca90b25"
+  "sha1": "b2a9bf5112f23dbd89ec07bd2c3612b3c0c95e89"
  },
  "https://meditadream.com/es/": {
   "date": "2026-12-20",
-  "sha1": "d259e79dcf88b96fe8eb050140f88802d220cc07"
+  "sha1": "de4fc294232f3fd9903b3696372f025d7cf0f25c"
+ },
+ "https://meditadream.com/es/health.html": {
+  "date": "2026-12-25",
+  "sha1": "76d78b52065aac5c99822d94d90f1a078a28c7d6"
  },
  "https://meditadream.com/es/legal.html": {
   "date": "2026-12-25",
-  "sha1": "edd58fb94dc5fbf0f6986c6013ebc3f8039a387b"
+  "sha1": "38b2aad04d39a31f158905c2fcb3d0e1b2ee7e14"
  },
  "https://meditadream.com/es/privacy.html": {
   "date": "2026-12-25",
-  "sha1": "d8a44fe41fc83fadbff8e5669347c9b933bdfc2a"
+  "sha1": "64f5e8123e0e28180574cf47112f7c0f9c2d7441"
  },
  "https://meditadream.com/es/support.html": {
   "date": "2026-12-20",
-  "sha1": "3d09374a15d27a4f439cf2bc8132046f38bbb2cf"
+  "sha1": "6dc281c7d0bb83de2e892c0680abaebd540afbfb"
  },
  "https://meditadream.com/es/terms.html": {
   "date": "2026-12-25",
-  "sha1": "2524f8b1903411b70760792723c6d014c639e447"
+  "sha1": "aa0f44c3d07069daa98a52fb2228124ef109d08a"
  },
  "https://meditadream.com/fr/": {
   "date": "2026-12-20",
-  "sha1": "26a1d9d978cdd3f2e20548ebd246efd4f469b2ce"
+  "sha1": "3f0d224f289b9a8dd3f42ec81c76a5b10db14dd0"
+ },
+ "https://meditadream.com/fr/health.html": {
+  "date": "2026-12-25",
+  "sha1": "08d46ec6ddc88e5c2bd9c0978f4f51e82804c167"
  },
  "https://meditadream.com/fr/legal.html": {
   "date": "2026-12-25",
-  "sha1": "61702749a3839df1c2658b907bf123943313bf41"
+  "sha1": "38111d064fb1a6f43434501c60e2ee3454189325"
  },
  "https://meditadream.com/fr/privacy.html": {
   "date": "2026-12-25",
-  "sha1": "36fa8eb0bb9623c7b8e662e3ecc67c06be02a123"
+  "sha1": "cab625efd9593badae5a0c04e25f81521ed726de"
  },
  "https://meditadream.com/fr/support.html": {
   "date": "2026-12-20",
-  "sha1": "3ceac623da68d1c34a304e7eb64301fe16965df9"
+  "sha1": "5e8ec3805b49234c93f0999372f4552d3c064354"
  },
  "https://meditadream.com/fr/terms.html": {
   "date": "2026-12-25",
-  "sha1": "850e66c963e20812a66bcd2c8a7b2f3b71077311"
+  "sha1": "abf16650a46132b35351da2cc8443b726edba573"
  }
 }
