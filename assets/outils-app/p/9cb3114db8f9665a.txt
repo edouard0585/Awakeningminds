@@ -18,6 +18,7 @@
    à l'heure où la séance a commencé, arrondie à 5 minutes. Aucune mesure nouvelle. */
 (function () {
   'use strict';
+  function unis(s) { return String(s).replace(/(\d) (?=(?:min|s)(?![a-z]))/g, '$1\u00a0').replace(/(min) (?=\d)/g, '$1\u00a0'); }   // 25-12 : « 17 min 24 s » ne se coupe jamais
   window.MDO_GA = function (H) {
     var M = window.MDO, G = M && M.D && M.D.ga, root = document.querySelector('.ga');
     if (!G || !root) return null;
@@ -57,7 +58,7 @@
     var P = { root: root, G: G, L: L, el: el, audio: A, allume: allume, etat: function () { return etat; } };
 
     // ───────────── autres durées de la séance (18-12) ─────────────
-    var VS = G.versions || {}, SRC = G.src, CIBLE = G.cible, CLE0 = CLE, duree = 0, K0 = el.k.textContent, TICKS = $$('.ga-tk');
+    var VS = G.versions || {}, SRC = G.src, CIBLE = G.cible, CLE0 = CLE, duree = 0, K0 = unis(el.k.textContent), TICKS = $$('.ga-tk');
     function pose(v) {                         // branche une durée : narration, phrases, étapes, position gardée
       var X = VS[v];
       duree = X ? v : 0;
@@ -85,7 +86,7 @@
     }
     function repos() {                         // au repos : reprendre là où cette durée s'est arrêtée, ou commencer
       var r = reprise();
-      el.k.textContent = VS[duree] ? VS[duree].k : K0;
+      el.k.textContent = VS[duree] ? unis(VS[duree].k) : K0;
       el.goTxt.textContent = r > 0 ? M.t('reprendre', { t: M.horloge(Math.floor(r)) }) : M.t('commencer');
       el.zero.hidden = !(r > 0);
       if (r > 0) chapitre(r);
@@ -406,7 +407,7 @@
     el.volr.value = amb.vol; el.volr.style.setProperty('--v', amb.vol + '%');
     if (GV) {                                  // la page porte les temps de la voix du site : ceux de cette voix les remplacent
       var l0 = root.querySelector('label[for=ga-duree-0]');
-      K0 = GV[0].k; el.k.textContent = K0; if (l0) l0.textContent = Math.floor(G.duree / 60) + ' min';
+      K0 = unis(GV[0].k); el.k.textContent = K0; if (l0) l0.textContent = Math.floor(G.duree / 60) + ' min';
       pose(0); A.src = SRC;
     }
     var d0 = +M.lit('ga_' + G.cle + '_duree', 0) || 0, rd = VS[d0] && root.querySelector('#ga-duree-' + d0);
