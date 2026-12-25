@@ -438,6 +438,8 @@ CSS = """
  .df-go .ot-btn{width:100%}
 }
 @media(max-width:349px){.df-themes b{font-size:15px}.df-themes label{padding:10px 3px}}   /* « Concentration » entier, même avec le texte agrandi */
+.df-themes.df-une{grid-template-columns:1fr}   /* 25-12 : grand texte sur petit écran, un thème par rangée (defis.js, tient) */
+.df-themes.df-une label{grid-template-columns:44px minmax(0,1fr);justify-items:start;text-align:left;gap:12px;min-height:0;padding:9px 14px}
 @media(prefers-reduced-motion:reduce){.df-v,.df-pop{animation:none}.df label:hover{transform:none}}
 .df-fixe .df-v,.df-fixe .df-pop,.df-fixe .df-fl-v,.df-fixe .df-fl-h,.df-fixe .df-cl,.df-fixe .df-cg,.df-fixe .df-blr img,
 .df-fixe .auj::after,.df-fixe .df-medaille::before{animation:none!important}

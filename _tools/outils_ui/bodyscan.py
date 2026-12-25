@@ -374,6 +374,7 @@ GA_CSS = """
 .ga-opts{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
 .ga-opts fieldset{border:0;margin:0;padding:0;min-width:0}
 .ga-opts legend{padding:0;margin:0 0 8px}
+.ga-opts .ot-switch{text-align:left}
 .ga-amb label{padding-left:6px}
 .ga-amb label img{width:28px;height:28px;margin:0;border:0;border-radius:50%;object-fit:cover}
 .ga-amb label img.ga-ai{border-radius:0;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}

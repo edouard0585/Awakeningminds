@@ -1215,6 +1215,8 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
  .df-go .ot-btn{width:100%}
 }
 @media(max-width:349px){.df-themes b{font-size:15px}.df-themes label{padding:10px 3px}}   /* « Concentration » entier, même avec le texte agrandi */
+.df-themes.df-une{grid-template-columns:1fr}   /* 25-12 : grand texte sur petit écran, un thème par rangée (defis.js, tient) */
+.df-themes.df-une label{grid-template-columns:44px minmax(0,1fr);justify-items:start;text-align:left;gap:12px;min-height:0;padding:9px 14px}
 @media(prefers-reduced-motion:reduce){.df-v,.df-pop{animation:none}@media(hover:hover) and (pointer:fine){.df label:hover{transform:none}}}
 .df-fixe .df-v,.df-fixe .df-pop,.df-fixe .df-fl-v,.df-fixe .df-fl-h,.df-fixe .df-cl,.df-fixe .df-cg,.df-fixe .df-blr img,
 .df-fixe .auj::after,.df-fixe .df-medaille::before{animation:none!important}
@@ -1386,6 +1388,8 @@ html:not(.defi-la) .ot-hero{padding-bottom:16px}
 .defi-la [data-v=compo] .df-sc-h,.defi-la [data-v=intro] .df-sc-h,.defi-la [data-v=compo] .df-scene figcaption,.defi-la [data-v=intro] .df-scene figcaption,
 .defi-la [data-v=compo] .df-haut>*:not(.df-scene),.defi-la [data-v=intro] .df-haut>*:not(.df-scene){visibility:hidden}
 .defi-la [data-v=compo] .df-haut,.defi-la [data-v=intro] .df-haut{min-height:1500px}
+
+.df[data-mode="21"]{--df-out:#8ec9ea}
 
 .ec-f{margin:0;min-width:0}.ec-t{display:block;width:100%;box-sizing:border-box;margin:0;padding:2.9%;border-radius:14.6%/6.8%;border:1px solid rgba(212,175,106,.38);background:linear-gradient(160deg,#2c2843,#0e0c1c 62%);box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.04);cursor:zoom-in;appearance:none;-webkit-appearance:none}
 .ec-t:hover{border-color:rgba(212,175,106,.85)}.ec-t:focus-visible{outline:2px solid var(--gold,#d4af6a);outline-offset:3px}

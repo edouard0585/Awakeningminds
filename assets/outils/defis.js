@@ -784,6 +784,20 @@
     else { var ch = M.lit(KEY + '_choix', null); if (ch) { coche('df-th', ch.th); coche('df-m', ch.m); } compo(); }
   }
   window.addEventListener('hashchange', function () { if (parReprise() || parLien()) versHaut(); });   // 12-12 : lien « défi suivant » vers cette même page
+  /* 25-12 : grand texte sur petit écran : quand le nom d'un thème (« Concentration ») sort de sa case, les thèmes vont l'un sous l'autre,
+     l'icône à gauche. Mesuré sur la page : le téléphone peut agrandir le texte sans le dire à la feuille de style. */
+  function tient() {
+    var T = $('.df-themes'), g = document.createRange(); if (!T || !T.clientWidth) return;
+    T.classList.remove('df-une');
+    if ($$('label', T).some(function (l) {
+      var a = l.getBoundingClientRect(), b = l.querySelector('b'); if (!b) return false;
+      g.selectNodeContents(b); var r = g.getBoundingClientRect(); return r.left < a.left + 2 || r.right > a.right - 2;
+    })) T.classList.add('df-une');
+  }
+  tient();
+  if ('ResizeObserver' in window) new ResizeObserver(function () { tient(); }).observe($('.df-compo'));
+  else window.addEventListener('resize', tient);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tient);
   S.retour(KEY, relire);
   S.choisit(function () { return etat; }, function () { return sel; }, function () { garde(); medits(); });   // une autre méditation, prise dans tout le catalogue
   if (M.surSeancesApp) M.surSeancesApp(synchro);
