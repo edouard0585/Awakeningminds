@@ -32,7 +32,9 @@ commun avec l'exercice de respiration : chaque mot part pile au début de sa pha
 12-12-2026 (Edouard : « Pour exercice respiration que cela ne soit pas trop rapide !! ») : réglage de vitesse sous les
 rythmes, les mêmes trois crans que l'exercice guidé (Très lent ×1,4, Lent ×1,2, Classique ×1 ; chaque temps arrondi à la
 demi-seconde). « Lent » par défaut : plus aucune inspiration sous 5 s (Apaisement 5-7, Équilibre 6-6, Sommeil 5-8,5-9,5).
-Le rythme libre garde ses secondes (le réglage est caché). La vitesse peut changer pendant la séance : la bulle, l'anneau,
+Le rythme libre garde ses secondes (le réglage est caché). 25-12 : quatre cases (inspire, apnée poumons pleins, expire, apnée
+poumons vides), la durée d'un cycle et les respirations par minute dessous ; dans l'app (« Respire à ton rythme »), ces cases sont
+en haut et montrent aussi les secondes d'un rythme prêt : un appui sur + ou − en fait un rythme libre. La vitesse peut changer pendant la séance : la bulle, l'anneau,
 la voix et la fin suivent aussitôt. La pause poumons vides s'écrit comme elle se dit : « Maintiens » (Hold, Mantén).
 
 12-12-2026, tour 2 : « Yeux fermés » (case éteinte par défaut, mémorisée : mdo_sphere_yeux) : pendant la séance, l'écran
@@ -56,10 +58,12 @@ FEMME_PLACE = (-VUE[0] / VUE[2] * 100, -VUE[1] / VUE[3] * 100, GEO['img'][0] / V
 # rythmes prêts : clé → secondes [inspire, retiens, expire, pause] ; la clé « code » sert aux liens du texte (#46…)
 RYTHMES = [('detente', [4, 0, 4, 0]), ('apaisement', [4, 0, 6, 0]), ('equilibre', [5, 0, 5, 0]),
            ('sommeil', [4, 7, 8, 0]), ('carre', [4, 4, 4, 4])]
-LIBRE = [4, 2, 6, 0]                                     # rythme libre proposé au départ
+# 25-12 (Edouard : « choisir combien de secondes entre chaque inspiration/expiration », « intégrer une phase d'apnée ») : le rythme
+# libre part sans apnée ; l'apnée poumons pleins et l'apnée poumons vides se règlent chacune de 0 (« sans ») à 15 s
+LIBRE = [5, 0, 7, 0]                                     # rythme libre proposé au départ
 # 12-12 : vitesses des rythmes prêts (pas du rythme libre), les mêmes que l'exercice guidé (_tools/outils.py, VITESSES)
 VITESSES = (('tres_lent', 1.4), ('lent', 1.2), ('classique', 1.0))
-BORNES = [(2, 10), (0, 10), (2, 12), (0, 10)]            # secondes permises pour chaque temps du rythme libre
+BORNES = [(2, 12), (0, 15), (2, 16), (0, 15)]            # secondes permises pour chaque temps du rythme libre
 TEMPS = ['inspire', 'retiens', 'expire', 'pause']
 DUREES = [1, 3, 5, 10, 15, 20, 0]                        # minutes ; 0 = sans fin ; 15 et 20 : 12-12 (Edouard)
 GUIDES = ['voix', 'note', 'aucun']
@@ -151,15 +155,25 @@ CSS = """
 .sp-yx:hover{color:var(--ink)}
 .sp-libre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
 .sp-v-detail{margin:9px 0 0;font:13.5px/1.45 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
-.sp-pas{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 3px 3px 12px;border:1px solid rgba(255,255,255,.14);border-radius:99px;min-width:0}
-.sp-pas span{font:500 13.5px/1.2 'Avenir Next',sans-serif;color:var(--muted);min-width:0}
-.sp-pas div{display:flex;align-items:center;flex:none}
-.sp-pas button{width:40px;height:40px;border:1px solid rgba(226,194,133,.3);border-radius:50%;color:#F3D9A4;font-size:19px;line-height:1;cursor:pointer;
+.sp-pas{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:9px;padding:11px 7px 9px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.03);min-width:0;text-align:center;transition:border-color .2s,background .2s}
+.sp-pas.on{border-color:rgba(var(--acc-rgb),.6);background:rgba(var(--acc-rgb),.1)}
+.sp-pas span{display:grid;gap:3px;min-width:0;font:600 14.5px/1.2 'Avenir Next','Segoe UI',system-ui,sans-serif;color:var(--ink)}
+.sp-pas small{font-size:13px;font-weight:500;line-height:1.25;color:var(--muted)}
+.sp-pas div{display:flex;align-items:center;justify-content:center;gap:4px;width:100%}
+.sp-pas button{position:relative;flex:none;width:42px;height:42px;padding:0;border:1px solid rgba(226,194,133,.3);border-radius:50%;color:#F3D9A4;font-size:19px;line-height:1;cursor:pointer;
  background:radial-gradient(circle at 50% 18%,rgba(255,236,190,.14),rgba(255,236,190,0) 58%),radial-gradient(circle,rgba(30,26,56,.85),rgba(12,11,26,.9) 76%);
  box-shadow:inset 0 1px 0 rgba(255,240,210,.14),inset 0 -2px 5px rgba(0,0,0,.4);text-shadow:0 0 8px rgba(243,217,164,.45);transition:border-color .2s,box-shadow .2s}
 .sp-pas button:hover{border-color:var(--gold);color:#fff7e8;box-shadow:inset 0 1px 0 rgba(255,240,210,.18),inset 0 -2px 5px rgba(0,0,0,.4),0 0 14px -4px rgba(226,194,133,.55)}
 .sp-pas button[disabled]{opacity:.3;cursor:default;box-shadow:none}
-.sp-pas output{min-width:34px;text-align:center;font:600 14.5px/1 'Avenir Next',sans-serif;color:#fff7e8;font-variant-numeric:tabular-nums}
+.sp-pas button::after{content:"";position:absolute;inset:-7px -5px}
+.sp-pas output{flex:none;min-width:48px;text-align:center;font:600 16px/1 'Avenir Next','Segoe UI',system-ui,sans-serif;color:#fff7e8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-pas.sans output{font-weight:500;color:var(--muted)}
+.sp-app .sp-libre{margin-top:0}.sp-app .sp-rythmes{margin-top:14px}
+.sp-serre .sp-pas div{display:grid;grid-template-columns:auto auto;gap:10px 18px}
+.sp-serre .sp-pas output{grid-column:1/-1;grid-row:1}
+.sp-deux .sp-rythmes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sp-trois .sp-f-duree .ot-seg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sp-trois .sp-f-duree .ot-seg label:last-child{grid-column:1/-1}
 .sp-themes label{padding-left:8px}
 .sp-pt{position:relative;width:24px;height:24px;border-radius:50%;flex:none;
  background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 9%,rgba(255,255,255,0) 21%),
@@ -204,8 +218,7 @@ html.sp-fs-on{overflow:hidden}
 html.sp-fs-on .ot-card.ot-sphere{z-index:150}
 .sp:fullscreen{width:100%;height:100%}
 @media(max-width:820px){.sp{grid-template-columns:1fr;gap:22px}.sp-scene{width:min(86vw,340px)}.sp-fin{grid-column:1;grid-row:auto}}
-@media(max-width:560px){.sp-libre{grid-template-columns:1fr}}
-@media(max-width:380px){.sp-rythmes label{font-size:13px}}
+@media(max-width:380px){.sp-rythmes label{font-size:13px}.sp-pas{padding-left:4px;padding-right:4px}.sp-pas div{gap:2px}.sp-pas button{width:38px;height:38px}.sp-pas output{min-width:44px}}
 @media(prefers-reduced-motion:reduce){.sp.sp-fs .sp-cmd,.sp.sp-fs .sp-info,.sp.sp-fs .sp-pe{transition:none}}
 """
 CSS = CSS.replace('@FEMME_PLACE@', 'left:%.3f%%;top:%.3f%%;width:%.3f%%' % FEMME_PLACE)   # la même fenêtre que la toile WebGL
@@ -297,11 +310,13 @@ def widget(c):
         + f'<small aria-hidden="true">{code(s)}</small></label>' for k, s in RYTHMES)
     rythmes += (f'<input type="radio" name="sp-rythme" id="sp-r-libre" value="libre"><label for="sp-r-libre">{img(c, "libre", o["rythmes"]["libre"])}<b>{E(o["rythmes"]["libre"])}</b>'
                 f'<small aria-hidden="true">{E(o["a_toi"])}</small></label>')
+    # 25-12 : un temps = son nom, sa précision (« par le nez », « poumons pleins »), puis − secondes + ; une apnée à 0 s'écrit « sans »
+    temps = lambda t: o['phases_libre'][t][0] if t in ('inspire', 'expire') else ', '.join(o['phases_libre'][t])
     pas = ''.join(
-        f'<div class="sp-pas" data-i="{i}"><span id="sp-pl-{i}">{E(o["phases_libre"][t])}</span><div>'
-        f'<button type="button" class="sp-m" aria-label="{E(o["moins"].replace("{t}", o["phases_libre"][t]))}">−</button>'
-        f'<output aria-labelledby="sp-pl-{i}" aria-live="polite">{LIBRE[i]} s</output>'
-        f'<button type="button" class="sp-p" aria-label="{E(o["plus"].replace("{t}", o["phases_libre"][t]))}">+</button></div></div>'
+        f'<div class="sp-pas{"" if LIBRE[i] else " sans"}" data-i="{i}" data-n="{E(temps(t))}"><span id="sp-pl-{i}">{E(o["phases_libre"][t][0])}<small>{E(o["phases_libre"][t][1])}</small></span><div>'
+        f'<button type="button" class="sp-m" aria-label="{E(o["moins"].replace("{t}", temps(t)))}">−</button>'
+        f'<output aria-labelledby="sp-pl-{i}" aria-live="off">{f"{LIBRE[i]}{chr(160)}s" if LIBRE[i] else E(o["sans"])}</output>'
+        f'<button type="button" class="sp-p" aria-label="{E(o["plus"].replace("{t}", temps(t)))}">+</button></div></div>'
         for i, t in enumerate(TEMPS))
     radios = lambda nom, vals, sel, txt: ''.join(
         f'<input type="radio" name="sp-{nom}" id="sp-{nom}-{v}" value="{v}"' + (' checked' if v == sel else '')
@@ -324,7 +339,7 @@ def widget(c):
         '<span class="ot-sr sp-dire" role="status" aria-live="polite" aria-atomic="true"></span></div>'
         '<div class="sp-r">'
         f'<fieldset class="sp-f-rythme"><legend class="ot-k">{E(o["rythme"])}</legend><div class="sp-rythmes" role="radiogroup">{rythmes}</div>'
-        f'<div class="sp-libre" hidden>{pas}</div></fieldset>'
+        f'<div class="sp-libre" hidden>{pas}</div><p class="sp-v-detail sp-cycle" hidden></p><p class="sp-v-detail sp-apnee" hidden>{E(o["apnee"])}</p></fieldset>'
         f'<fieldset class="sp-f-vitesse"><legend class="ot-k">{E(o["vitesse"])}</legend><div class="ot-seg" role="radiogroup">'
         + radios('vitesse', [v for v, _ in VITESSES], d0['vitesse'], lambda v: E(o['vitesses'][v])) + '</div>'
         f'<p class="sp-v-detail">{E(detail(o, dict(RYTHMES)[d0["rythme"]], d0["vitesse"], c.lang))}</p></fieldset>'
@@ -360,5 +375,5 @@ def donnees(c):
             't': dict({k: o[k] for k in ('repos', 'commencer', 'reprendre', 'pauser', 'en_pause', 'reste', 'ecoule', 'resp1', 'respn',
                                           'fin_t1', 'fin_tn', 'stats_min', 'stats_ici', 'stats_rythme', 'plein', 'quitter', 'secondes',
                                           'dire_debut', 'dire_fin', 'dire_pause', 'pop', 'stats_suite', 'rappel_titre',
-                                          'rappel_desc', 'rappel_fichier', 'rappel_ok')},
+                                          'rappel_desc', 'rappel_fichier', 'rappel_ok', 'sans', 'cycle1', 'cyclen')},
                       phases=o['phases'], rythmes=o['rythmes'])}

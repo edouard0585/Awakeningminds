@@ -24,8 +24,8 @@
   function complet() { return PLUS.length > 0 && PLUS.every(function (k) { return !!S[k]; }); }
   function remplis(gab, o) { return String(gab || '').replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? '' : o[k]; }); }
   if (M.reduit) root.classList.add('hu-fixe');
-  // dans l'app, ni quiz, ni programme, ni bulle (Edouard, 18-12) : elle a la respiration et les défis
-  if (window.__mdApp && H.outils) ['stress', 'programme', 'sphere'].forEach(function (k) { delete H.outils[k]; });
+  // dans l'app, ni quiz, ni programme (Edouard, 18-12) : elle a la respiration et les défis ; 25-12 : la bulle est revenue dans l'app
+  if (window.__mdApp && H.outils) ['stress', 'programme'].forEach(function (k) { delete H.outils[k]; });
 
   // ───────────── petits outils ─────────────
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -206,7 +206,7 @@
       + '<p class="hu-sa">' + E((X.souffle_aide || {})[souffleB] || '') + '</p><div class="ot-barre" aria-hidden="true"><i></i></div>'
       + '<div class="hu-pb"><button type="button" class="ot-btn hu-sb" aria-pressed="false">' + E(M.t('souffle_b')) + '</button></div></div></div>'
       + (G.t ? '<b class="hu-pt2">' + E(T.t) + '</b><p class="hu-pp">' + E(Tp) + '</p>' : '')
-      + '<div class="hu-pb"><a class="ot-btn2 hu-lien" href="' + E(H.outils[outil] || '#') + '">' + E(T.b) + '\u00a0→</a></div></li>'
+      + '<div class="hu-pb"><a class="ot-btn2 hu-lien" href="' + E(H.outils[outil] || '#') + '">' + E(window.__mdApp && T.b_app || T.b) + '\u00a0→</a></div></li>'
       // aujourd'hui : un geste selon l'origine de l'émotion et ce qui aide d'habitude, puis le conseil de l'Oracle pour ce thème
       + '<li><span class="hu-num">' + ico('day') + '</span><p class="hu-pk">' + E(M.t('p_day')) + ' <span>· ' + E(M.t('p_day_d')) + '</span></p>'
       + '<b class="hu-pt">' + E(cons.t || '') + '</b>'

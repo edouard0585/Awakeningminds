@@ -313,8 +313,8 @@
       },
       "sphere": {
         "t": "Breathe with the bubble",
-        "p": "Breathe in as the bubble swells, breathe out as it shrinks. Two or three minutes are enough to restart your breath.",
-        "b": "Open the breathing bubble"
+        "p": "Breathe out as the bubble swells, breathe in as it shrinks. Two or three minutes are enough to restart your breath.",
+        "b": "Open the breathing bubble", "b_app": "Open “Breathe at your pace”"
       },
       "bodyscan": {
         "t": "Scan through your body",

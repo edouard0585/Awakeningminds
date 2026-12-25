@@ -42,7 +42,7 @@
   if (b) b.addEventListener('click', function () {
     var R = window.MDO_RAPPEL; if (!R) return;
     var v = debut == null ? maintenant() : debut, m = (M.lit('sphere', {}) || {}).duree || 5;
-    R.ics({ min: v, duree: m, titre: M.t('rappel_titre', { m: m }), texte: M.t('rappel_desc'), fichier: M.t('rappel_fichier') });
+    R.ics({ min: v, duree: m, titre: (window.__mdApp || {}).nom ? window.__mdApp.nom + (M.lang === 'fr' ? '\u00a0: ' : ': ') + m + '\u00a0min' : M.t('rappel_titre', { m: m }), texte: M.t('rappel_desc'), fichier: M.t('rappel_fichier') });
     if (!p) return;
     p.textContent = '';
     setTimeout(function () { p.textContent = M.t('rappel_ok', { h: R.heure(v) }); }, 60);

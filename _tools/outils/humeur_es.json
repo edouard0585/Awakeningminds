@@ -313,8 +313,8 @@
       },
       "sphere": {
         "t": "Respirar con la pompa",
-        "p": "Inhala cuando la pompa se infla y exhala cuando se desinfla. Dos o tres minutos bastan para reactivar tu respiración.",
-        "b": "Abrir «Inhala, exhala»"
+        "p": "Exhala cuando la pompa se infla e inhala cuando se desinfla. Dos o tres minutos bastan para reactivar tu respiración.",
+        "b": "Abrir «Inhala, exhala»", "b_app": "Abrir «Respira a tu ritmo»"
       },
       "bodyscan": {
         "t": "Recorrer tu cuerpo",

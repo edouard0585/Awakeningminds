@@ -60,7 +60,9 @@
  "lead": "Expire, la bulle de chewing-gum gonfle. Inspire, elle dégonfle. Ferme les yeux si tu veux : la voix te guide. Une **respiration profonde**, sans rien compter.",
  "outil": {
   "aria": "Inspirer, expirer avec la bulle de chewing-gum",
-  "repos": "Inspire, expire", "pop": "Pop !", "femme_alt": "Jeune femme qui fait une bulle de chewing-gum rose, dessinée aux crayons de couleur",
+  "repos": "Inspire, expire",
+  "pop": "Pop !",
+  "femme_alt": "Jeune femme qui fait une bulle de chewing-gum rose, dessinée aux crayons de couleur",
   "commencer": "Commencer",
   "reprendre": "Reprendre",
   "pauser": "Pause",
@@ -92,10 +94,22 @@
    "pause": "Maintiens"
   },
   "phases_libre": {
-   "inspire": "Inspire",
-   "retiens": "Maintiens",
-   "expire": "Expire",
-   "pause": "Pause"
+   "inspire": [
+    "Inspire",
+    "par le nez"
+   ],
+   "retiens": [
+    "Apnée",
+    "poumons pleins"
+   ],
+   "expire": [
+    "Expire",
+    "doucement"
+   ],
+   "pause": [
+    "Apnée",
+    "poumons vides"
+   ]
   },
   "secondes": "secondes",
   "moins": "{t} : une seconde de moins",
@@ -146,13 +160,22 @@
   "yeux": "Yeux fermés",
   "yeux_l": "L’écran passe au noir. Une note douce marque chaque temps du souffle.",
   "ambiance": "Ambiance",
-  "ambiances": {"aucune": "Aucune", "pluie": "Pluie", "riviere": "Rivière", "feu": "Feu"},
+  "ambiances": {
+   "aucune": "Aucune",
+   "pluie": "Pluie",
+   "riviere": "Rivière",
+   "feu": "Feu"
+  },
   "stats_suite": "{n} jours d’affilée",
   "rappel": "Me le rappeler chaque jour",
   "rappel_titre": "Inspirer, expirer : {m} min",
   "rappel_desc": "Ton moment pour respirer t’attend sur MeditaDream.",
   "rappel_fichier": "rappel-respiration",
-  "rappel_ok": "Rappel chaque jour à {h}, l’heure où tu as commencé. Ouvre le fichier pour l’ajouter à ton agenda."
+  "rappel_ok": "Rappel chaque jour à {h}, l’heure où tu as commencé. Ouvre le fichier pour l’ajouter à ton agenda.",
+  "sans": "sans",
+  "cycle1": "Un cycle dure {s} s, soit {n} respiration par minute.",
+  "cyclen": "Un cycle dure {s} s, soit {n} respirations par minute.",
+  "apnee": "Apnée : sans forcer, jamais dans l’eau ni au volant."
  },
  "sections": [
   {
@@ -173,7 +196,7 @@
    "steps": [
     [
      "Choisis un rythme",
-     "Apaisement (4-6) est un bon point de départ. Le rythme libre règle chaque temps à la seconde. La vitesse allonge ou raccourcit chaque temps."
+     "Apaisement (4-6) est un bon point de départ. Le rythme libre règle chaque temps à la seconde, apnées comprises. La vitesse allonge ou raccourcit chaque temps."
     ],
     [
      "Choisis la durée et le guide",
@@ -234,7 +257,7 @@
      ],
      [
       "Libre",
-      "Chaque temps à la seconde près",
+      "Chaque temps à la seconde près, avec ou sans apnée",
       "Ton propre rythme, celui qui te fait du bien"
      ]
     ]
@@ -344,7 +367,10 @@
    "Comment inspirer et expirer correctement ?",
    "Inspire par le nez en laissant le ventre se gonfler. Puis expire lentement, sans forcer. Garde les épaules basses et la mâchoire détendue."
   ],
-  ["Quelle respiration pour se calmer vite ?", "Le rythme Apaisement : inspire 4 secondes, puis expire 6 secondes. L’expiration plus longue invite le corps à ralentir. Reste avec la bulle trois minutes, sans forcer."],
+  [
+   "Quelle respiration pour se calmer vite ?",
+   "Le rythme Apaisement : inspire 4 secondes, puis expire 6 secondes. L’expiration plus longue invite le corps à ralentir. Reste avec la bulle trois minutes, sans forcer."
+  ],
   [
    "Combien de temps faut-il respirer ainsi ?",
    "Trois minutes forment déjà une vraie pause. Tu peux aller jusqu’à 20 minutes, ou choisir « Sans fin » et arrêter quand tu veux."
@@ -355,7 +381,11 @@
   ],
   [
    "Faut-il retenir sa respiration ?",
-   "Non, ce n’est pas obligatoire. Les rythmes Détente, Apaisement et Équilibre n’ont aucune rétention. En rythme libre, mets la rétention à 0 si elle te gêne."
+   "Non, ce n’est pas obligatoire. Les rythmes Détente, Apaisement et Équilibre n’ont aucune rétention. En rythme libre, laisse les deux apnées sur « sans »."
+  ],
+  [
+   "Comment ajouter une apnée entre l’inspiration et l’expiration ?",
+   "Choisis le rythme Libre. Règle l’apnée poumons pleins, poumons vides ou les deux, de 1 à 15 secondes. Commence par 2 secondes et retiens toujours sans forcer."
   ],
   [
    "Peut-on utiliser la bulle pour s’endormir ?",

@@ -40,13 +40,15 @@ from html.parser import HTMLParser
 
 FORMAT = 1
 LANGUES = ('fr', 'en', 'es')
-# Les 14 outils de l'app, dans les trois langues : la même table que CHEMINS de src/lib/outilsSite.ts (le mode « app » le vérifie).
-# 18-12 (Edouard : « les seuls questionnaires qu'il doit rester » : sommeil, humeur) : les quiz, le programme et la bulle restent sur le site.
+# Les 15 outils de l'app, dans les trois langues : la même table que CHEMINS de src/lib/outilsSite.ts (le mode « app » le vérifie).
+# 18-12 (Edouard : « les seuls questionnaires qu'il doit rester » : sommeil, humeur) : les quiz et le programme restent sur le site.
+# 25-12 (Edouard : « il y avait un exercice de respiration avec possibilité de choisir combien de secondes […] remets-le ») : « sphere » revient.
 CHEMINS = {
     'calcsommeil': ('fr/outils/calculateur-de-sommeil.html', 'en/tools/sleep-calculator.html', 'es/herramientas/calculadora-de-sueno.html'),
     'sommeil': ('fr/outils/test-sommeil.html', 'en/tools/sleep-quiz.html', 'es/herramientas/test-del-sueno.html'),
     'mandala': ('fr/outils/mandala-anime.html', 'en/tools/mandala-meditation.html', 'es/herramientas/mandala-animado.html'),
     'respiration': ('fr/exercice-de-respiration-coherence-cardiaque.html', 'en/guided-breathing-exercises.html', 'es/ejercicios-de-respiracion-guiados.html'),
+    'sphere': ('fr/outils/inspirer-expirer.html', 'en/tools/breathing-bubble.html', 'es/herramientas/inhala-exhala.html'),
     'defi7': ('fr/outils/defi-7-jours.html', 'en/tools/7-day-challenge.html', 'es/herramientas/reto-7-dias.html'),
     'defi14': ('fr/outils/defi-14-jours.html', 'en/tools/14-day-challenge.html', 'es/herramientas/reto-14-dias.html'),
     'defi21': ('fr/outils/defi-21-jours.html', 'en/tools/21-day-challenge.html', 'es/herramientas/reto-21-dias.html'),

@@ -34,6 +34,10 @@
    site sous la voix (C.ambiances : pluie, rivière, feu ; MDO.boucle), aucune par défaut ; elle part avec la séance,
    se tait en pause, s'éteint en 6 s à la fin ; au repos, choisir une ambiance la fait entendre 4 s. Jours d'affilée et
    rappel : assets/outils/sphere/suite.js.
+   25-12 (Edouard : « choisir combien de secondes entre chaque inspiration/expiration », avec « une phase d'apnée ») : le rythme
+   libre a quatre cases, inspire, apnée poumons pleins, expire, apnée poumons vides (0 = « sans »), et dit combien de
+   respirations cela fait par minute. Dans l'app, où l'outil s'appelle « Respire à ton rythme » (modeApp()), ces cases sont en
+   haut et montrent aussi les secondes d'un rythme prêt ; + ou − en fait un rythme libre. L'app s'ouvre sur le rythme libre.
    Mesure : MDO.mesure('debut' | 'fin' | 'stop', {rythme, minutes}). */
 (function () {
   'use strict';
@@ -43,9 +47,9 @@
   var $ = function (s) { return root.querySelector(s); };
   var el = {
     scene: $('.sp-scene'), cv: $('.sp-cv'), gl: $('.sp-gl'), femme: $('.sp-femme'), centre: $('.sp-centre'), mot: $('.sp-mot'), compte: $('.sp-compte'), pe: $('.sp-pe'),
-    i1: $('.sp-i1'), i2: $('.sp-i2'), go: $('.sp-go'), stop: $('.sp-stop'), dire: $('.sp-dire'), libre: $('.sp-libre'),
+    i1: $('.sp-i1'), i2: $('.sp-i2'), go: $('.sp-go'), stop: $('.sp-stop'), dire: $('.sp-dire'), libre: $('.sp-libre'), cycle: $('.sp-cycle'), apnee: $('.sp-apnee'),
     fin: $('.sp-fin'), finT: $('.sp-fin-t'), s1: $('.sp-s1'), s2: $('.sp-s2'), s3: $('.sp-s3'), encore: $('.sp-encore'),
-    fr: $('.sp-f-rythme'), fd: $('.sp-f-duree'), fv: $('.sp-f-vitesse'), vd: $('.sp-v-detail'), yeux: $('.sp-yeux')
+    fr: $('.sp-f-rythme'), fd: $('.sp-f-duree'), fv: $('.sp-f-vitesse'), vd: $('.sp-f-vitesse .sp-v-detail'), yeux: $('.sp-yeux')
   };
   var g = el.cv.getContext && el.cv.getContext('2d'); if (!g || !C.rythmes) return;
   var PREP = 3, TAU = 6.2832, titre0 = document.title;
@@ -55,12 +59,14 @@
   function borne(v, i) { var b = C.bornes[i]; return Math.max(b[0], Math.min(b[1], Math.round(+v || 0))); }
   var reg = {
     rythme: (C.rythmes[R0.rythme] || R0.rythme === 'libre') ? R0.rythme : C.defaut.rythme,
-    libre: (R0.libre && R0.libre.length === 4) ? R0.libre.map(borne) : C.libre.slice(),
+    // 25-12 : [4, 2, 6, 0] était le départ d'avant, gardé même sans y avoir touché : il laisse la place au nouveau (sans apnée)
+    libre: (R0.libre && R0.libre.length === 4 && (R0.v === 2 || R0.libre.join() !== '4,2,6,0')) ? R0.libre.map(borne) : C.libre.slice(),
     duree: C.durees.indexOf(R0.duree) >= 0 ? R0.duree : C.defaut.duree,
     guide: C.guides.indexOf(R0.guide) >= 0 ? R0.guide : C.defaut.guide,
     theme: C.themes[R0.theme] ? R0.theme : C.defaut.theme,
     vitesse: (C.vitesses && C.vitesses.rythmes[R0.vitesse]) ? R0.vitesse : (C.defaut.vitesse || 'classique'),
-    ambiance: (C.ambiances && C.ambiances[R0.ambiance]) ? R0.ambiance : 'aucune'
+    ambiance: (C.ambiances && C.ambiances[R0.ambiance]) ? R0.ambiance : 'aucune',
+    v: 2
   };
   var h0 = (location.hash || '').match(/^#(\d{2,4}|libre)$/);
   if (h0) reg.rythme = h0[1] === 'libre' ? 'libre' : (C.codes[h0[1]] || reg.rythme);
@@ -74,7 +80,9 @@
     return (v && v[reg.rythme]) || C.rythmes[reg.rythme];
   }
   function nb(x) { return String(x).replace('.', C.decimale || ','); }   // « 8,5 »
-  function code() { return secs().filter(function (x) { return x > 0; }).map(nb).join('-'); }
+  function code() {             // « 5-7 », « 4-7-8 » ; avec une apnée poumons vides, les quatre temps restent (« 5-0-7-3 »)
+    var s = secs(); return (s[3] > 0 ? s : s[1] > 0 ? s.slice(0, 3) : [s[0], s[2]]).map(nb).join('-');
+  }
   function construit() {
     var s = secs(), debut = 0; phases = [];
     C.temps.forEach(function (n, i) { if (s[i] > 0) { phases.push({ n: n, d: s[i], debut: debut }); debut += s[i]; } });
@@ -507,14 +515,51 @@
 
   // ───────────── réglages : affichage et gestes ─────────────
   function coche(nom, v) { var x = root.querySelector('input[name=sp-' + nom + '][value="' + v + '"]'); if (x) x.checked = true; }
-  function libre() {
-    el.libre.hidden = reg.rythme !== 'libre';
+  var app = false, touche = false;   // dans l'app (modeApp) ; un doigt s'est déjà posé sur l'outil
+  function valeur(v) { return v ? nb(v) + '\u00a0s' : M.t('sans'); }
+  function libre() {            // les quatre temps ; sur le site seulement avec le rythme libre, dans l'app toujours
+    var s = secs(), montre = app || reg.rythme === 'libre', n = Math.round(600 / cycle) / 10;
+    el.libre.hidden = el.cycle.hidden = !montre;
+    el.apnee.hidden = !app && !(montre || s[1] || s[3]);
     Array.prototype.forEach.call(el.libre.querySelectorAll('.sp-pas'), function (d) {
       var i = +d.getAttribute('data-i'), b = C.bornes[i];
-      d.querySelector('output').textContent = reg.libre[i] + ' s';
-      d.querySelector('.sp-m').disabled = reg.libre[i] <= b[0];
-      d.querySelector('.sp-p').disabled = reg.libre[i] >= b[1];
+      d.querySelector('output').textContent = valeur(s[i]);
+      d.classList.toggle('sans', !s[i]); d.classList.toggle('on', i % 2 === 1 && s[i] > 0);
+      d.querySelector('.sp-m').disabled = s[i] <= b[0];
+      d.querySelector('.sp-p').disabled = s[i] >= b[1];
     });
+    el.cycle.textContent = M.t((M.lang === 'fr' ? n < 2 : n === 1) ? 'cycle1' : 'cyclen', { s: nb(cycle), n: nb(n) });
+    tient(true);
+  }
+  /* Grand texte ou petit écran, rien n'est coupé et les boutons restent ronds : la durée passe au-dessus de ses deux
+     boutons (sp-serre), les rythmes prêts vont par deux (sp-deux), les durées par trois (sp-trois). `plus` : sans revenir en
+     arrière, au fil des appuis. */
+  function trop(sel) {          // un texte arrive à moins de 5 points d'un bord de sa case
+    var L = root.querySelectorAll(sel), g = document.createRange();
+    for (var i = 0; i < L.length; i++) if (L[i].clientWidth) {
+      g.selectNodeContents(L[i]);
+      if (g.getBoundingClientRect().width > L[i].clientWidth - 10) return true;
+    }
+    return false;
+  }
+  function tient(plus) {
+    var c = root.classList, i;
+    if (!plus) c.remove('sp-serre', 'sp-deux', 'sp-trois');
+    var L = root.querySelectorAll('.sp-pas div');
+    if (!c.contains('sp-serre')) for (i = 0; i < L.length; i++) {
+      var k = L[i].children, w = 8; for (var j = 0; j < k.length; j++) w += k[j].offsetWidth;
+      if (L[i].clientWidth && w > L[i].clientWidth + 1) { c.add('sp-serre'); break; }
+    }
+    if (!c.contains('sp-deux') && trop('.sp-rythmes label')) c.add('sp-deux');
+    if (!c.contains('sp-trois') && trop('.sp-f-duree label')) c.add('sp-trois');
+  }
+  function modeApp() {          // les cases en premier, puis les rythmes prêts, « Libre » en tête
+    if (app || !M.app || etat !== 'repos') return;
+    app = true; root.classList.add('sp-app');
+    var r = $('.sp-rythmes'), i = $('#sp-r-libre'), l = i.nextElementSibling;
+    r.insertBefore(l, r.firstChild); r.insertBefore(i, l);
+    [el.libre, el.cycle, el.apnee].forEach(function (x) { r.parentNode.insertBefore(x, r); });
+    if (!h0 && !touche && R0.v !== 2) rythme('libre'); else libre();
   }
   function theme() {
     root.setAttribute('data-theme', reg.theme);
@@ -534,7 +579,7 @@
     var now = performance.now(), seance = etat === 'cours' || etat === 'pause', e = seance ? ecoule(now) : 0;
     var p = seance && e >= 0 ? position(e) : null, n0 = phases.length, reste = total - Math.max(0, e);
     reg.vitesse = v; coche('vitesse', v); garde();
-    construit(); detail();
+    construit(); libre(); detail();
     if (seance) {
       if (p) {
         var c = Math.floor(p.k / n0), i = p.k % n0, e2 = c * cycle + phases[i].debut + p.f * phases[i].d;
@@ -582,9 +627,11 @@
   });
   el.libre.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b || b.disabled) return;
-    var d = b.closest('.sp-pas'), i = +d.getAttribute('data-i');
-    reg.libre[i] = borne(reg.libre[i] + (b.classList.contains('sp-p') ? 1 : -1), i);
-    libre(); construit(); garde(); dessine(performance.now() / 1000);
+    // le temps touché va à la seconde entière d'après ou d'avant (8,5 → 9 ou 8) ; un rythme prêt devient ainsi un rythme libre
+    var d = b.closest('.sp-pas'), i = +d.getAttribute('data-i'), s = secs().slice();
+    s[i] = b.classList.contains('sp-p') ? Math.floor(s[i]) + 1 : Math.ceil(s[i]) - 1;
+    reg.libre = s.map(borne); rythme('libre');
+    dire(d.getAttribute('data-n') + (M.lang === 'fr' ? '\u00a0: ' : ': ') + valeur(reg.libre[i]));
   });
   el.go.addEventListener('click', function () {
     if (etat === 'repos') demarre(); else if (etat === 'cours') pause(); else if (etat === 'pause') reprend();
@@ -615,6 +662,7 @@
   // les consignes (60 à 80 Ko) sont chargées quand la page est au calme, ou au premier geste dans l'outil : la première
   // part à l'heure dès le clic sur Commencer
   root.addEventListener('pointerdown', precharge, { passive: true });
+  root.addEventListener('pointerdown', function () { touche = true; }, { passive: true });
   var auCalme = function () { if ('requestIdleCallback' in window) requestIdleCallback(precharge, { timeout: 4000 }); else setTimeout(precharge, 1500); };
   if (document.readyState === 'complete') auCalme(); else window.addEventListener('load', auCalme);
   // retour au premier plan : les sons à venir sont reprogrammés (l'iPhone met en sommeil l'horloge audio d'un téléphone
@@ -642,5 +690,11 @@
         perdu: function () { root.classList.remove('sp-ok'); } });
     } catch (e) { F = null; }
   }
+  if ('ResizeObserver' in window) new ResizeObserver(function () { tient(); }).observe($('.sp-r'));
+  else window.addEventListener('resize', function () { tient(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tient(); });
   taille(); mode('repos');
+  // l'app se fait connaître avant la page (iPhone) ou jusqu'à 1 s après son chargement (Android)
+  modeApp(); document.addEventListener('DOMContentLoaded', modeApp);
+  window.addEventListener('load', function () { modeApp(); setTimeout(modeApp, 1100); });
 })();

@@ -56,7 +56,9 @@
  "lead": "Exhala y la pompa de chicle crece. Inhala y se desinfla. Cierra los ojos si quieres: una voz en español te guía. Una **respiración profunda**, sin contar nada.",
  "outil": {
   "aria": "Inhala, exhala con la pompa de chicle",
-  "repos": "Inhala, exhala", "pop": "¡Pop!", "femme_alt": "Mujer joven que hace una pompa de chicle rosa, dibujada con lápices de colores",
+  "repos": "Inhala, exhala",
+  "pop": "¡Pop!",
+  "femme_alt": "Mujer joven que hace una pompa de chicle rosa, dibujada con lápices de colores",
   "commencer": "Empezar",
   "reprendre": "Seguir",
   "pauser": "Pausa",
@@ -88,10 +90,22 @@
    "pause": "Mantén"
   },
   "phases_libre": {
-   "inspire": "Inspira",
-   "retiens": "Mantén",
-   "expire": "Exhala",
-   "pause": "Pausa"
+   "inspire": [
+    "Inspira",
+    "por la nariz"
+   ],
+   "retiens": [
+    "Apnea",
+    "pulmones llenos"
+   ],
+   "expire": [
+    "Exhala",
+    "despacio"
+   ],
+   "pause": [
+    "Apnea",
+    "pulmones vacíos"
+   ]
   },
   "secondes": "segundos",
   "moins": "{t}: un segundo menos",
@@ -142,13 +156,22 @@
   "yeux": "Ojos cerrados",
   "yeux_l": "La pantalla se queda en negro. Una nota suave marca cada fase de la respiración.",
   "ambiance": "Sonido de fondo",
-  "ambiances": {"aucune": "Ninguno", "pluie": "Lluvia", "riviere": "Arroyo", "feu": "Fuego"},
+  "ambiances": {
+   "aucune": "Ninguno",
+   "pluie": "Lluvia",
+   "riviere": "Arroyo",
+   "feu": "Fuego"
+  },
   "stats_suite": "{n} días seguidos",
   "rappel": "Recordármelo cada día",
   "rappel_titre": "Inhala, exhala: {m} min",
   "rappel_desc": "Tu momento para respirar te espera en MeditaDream.",
   "rappel_fichier": "recordatorio-respiracion",
-  "rappel_ok": "Un aviso cada día a las {h}, la hora en que empezaste. Abre el archivo para añadirlo a tu calendario."
+  "rappel_ok": "Un aviso cada día a las {h}, la hora en que empezaste. Abre el archivo para añadirlo a tu calendario.",
+  "sans": "sin",
+  "cycle1": "Un ciclo dura {s} s, es decir, {n} respiración por minuto.",
+  "cyclen": "Un ciclo dura {s} s, es decir, {n} respiraciones por minuto.",
+  "apnee": "Apnea: sin forzar, nunca en el agua ni al volante."
  },
  "sections": [
   {
@@ -169,7 +192,7 @@
    "steps": [
     [
      "Elige un ritmo",
-     "Calma (4-6) es un buen punto de partida. El ritmo libre ajusta cada tiempo al segundo. La velocidad alarga o acorta cada tiempo."
+     "Calma (4-6) es un buen punto de partida. El ritmo libre ajusta cada tiempo al segundo, apneas incluidas. La velocidad alarga o acorta cada tiempo."
     ],
     [
      "Elige la duración y la guía",
@@ -230,7 +253,7 @@
      ],
      [
       "Libre",
-      "Cada tiempo al segundo",
+      "Cada tiempo al segundo, con o sin apnea",
       "Tu propio ritmo, el que te sienta bien"
      ]
     ]
@@ -350,7 +373,11 @@
   ],
   [
    "¿Hay que retener el aire?",
-   "No, no es obligatorio. Los ritmos Relajación, Calma y Equilibrio no tienen retención. En el ritmo libre, pon la retención en 0 si te molesta."
+   "No, no es obligatorio. Los ritmos Relajación, Calma y Equilibrio no tienen retención. En el ritmo libre, deja las dos apneas en «sin»."
+  ],
+  [
+   "¿Cómo añadir una apnea entre la inhalación y la exhalación?",
+   "Elige el ritmo Libre. Ajusta la apnea con los pulmones llenos, vacíos o ambas, de 1 a 15 segundos. Empieza con 2 segundos y nunca fuerces."
   ],
   [
    "¿Sirve la pompa para dormir?",
