@@ -28,7 +28,7 @@
      restant ne bouge pas (au demi-cycle près) ; avec un nombre de cycles (4-7-8), c'est le nombre qui reste.
    Écran : gardé allumé pendant l'exercice quand navigator.wakeLock existe (sinon rien, sans erreur).
    Mesure : gtag('event', 'outil_respiration', {technique, etape: 'debut' | 'fin', duree}) au départ et à la fin. Rien d'autre.
-   Mémoire : la dernière technique choisie (localStorage, clé md_resp_technique), le son choisi (md_resp_son) et la
+   Mémoire : la dernière technique choisie (localStorage, clé mdo_resp_technique), le son choisi (mdo_resp_son) et la
      vitesse (mdo_resp_vitesse : avec le préfixe mdo_, l'app la garde aussi quand l'outil s'ouvre dans sa vue web).
    Tour 2 (12-12) : « Yeux fermés » (assets/outils/ecran-sombre.js, éteint par défaut, mdo_resp_yeux) : pendant l'exercice,
      l'écran passe au noir après 4 s sans geste, et une note douce marque chaque temps, sous la voix (plus bas) et même
@@ -62,7 +62,7 @@
   el.geste = q('.resp-geste'); el.sous = q('.resp-sous'); el.nom = q('.resp-nom'); el.nez = q('.resp-nez');   // 18-12 : ce qu'il faut faire, petite ligne sous le mot, petit nez
   el.suite = q('.resp-suite'); el.rap = q('.resp-rap'); el.rapP = q('.resp-rap-p');
 
-  var CLE = 'md_resp_technique';
+  var CLE = 'mdo_resp_technique', AVANT = {technique: 'md_resp_technique', son: 'md_resp_son'};   // 26-12 : « mdo_ », que l'app garde aussi ; les anciens noms sont encore lus
   var NOTES = {inspire: 440, encore: 554.37, retiens: 554.37, expire: 329.63, pause: 277.18};   // la, do dièse, mi, do dièse grave
   var tech = C.ordre[0], choix = TECH[tech].defaut;
   var etat = 'repos';                          // repos | cours | pause | fin
@@ -72,8 +72,8 @@
   var etapes = [], totalMs = 0, nCycles = 0;   // tous les temps de la séance, dans l'ordre (18-12)
   var vu = {};                                 // dernier texte écrit, pour ne toucher à la page que quand il change
   var image = 0, reveil = 0;                   // requestAnimationFrame et minuterie de secours en attente
-  var MODES = ['voix', 'note', 'aucun'], CLE_SON = 'md_resp_son', mode = 'voix';   // son : voix (par défaut), note douce, silence
-  try { var m0 = localStorage.getItem(CLE_SON); if (MODES.indexOf(m0) >= 0) mode = m0; } catch (e) {}
+  var MODES = ['voix', 'note', 'aucun'], CLE_SON = 'mdo_resp_son', mode = 'voix';   // son : voix (par défaut), note douce, silence
+  try { var m0 = localStorage.getItem(CLE_SON) || localStorage.getItem(AVANT.son); if (MODES.indexOf(m0) >= 0) mode = m0; } catch (e) {}
   var V = window.MDVoix ? window.MDVoix((document.documentElement.getAttribute('lang') || 'fr').slice(0, 2)) : null;
   var audio = null, sortie = null, prevus = [], prochain = 0;   // contexte audio ; sons programmés ; rang de la prochaine phase à sonner
   var gesteA = -1e9;                           // 12-12 (B3) : dernier geste qui ouvre le son (son horloge repart alors)
@@ -756,7 +756,7 @@
   }
 
   /* ---------- départ ---------- */
-  try { var m = localStorage.getItem(CLE); if (m && TECH[m]) tech = m; } catch (e) {}
+  try { var m = localStorage.getItem(CLE) || localStorage.getItem(AVANT.technique); if (m && TECH[m]) tech = m; } catch (e) {}
   /* 11-12 : une adresse #coherence, #478, #carree, #soupir (liens des outils et du blog) ouvre directement cette technique.
      19-12 : #soupir-1min, #478-4cycles (rappels) l'ouvre sur cette durée ; une durée inconnue laisse celle d'habitude. */
   function codeDuree(c) { return c.min ? c.min + 'min' : c.c + 'cycles'; }
