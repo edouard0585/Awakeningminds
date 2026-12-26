@@ -13,7 +13,7 @@
     ]
   },
   "seo": "30 day challenge: free wellness challenge, one day at a time",
-  "desc": "Build your own 30 day challenge for calm, sleep or gratitude. One small step a day, a grid to tick and calendar reminders. No ads, no account.",
+  "desc": "Build your own 30 day challenge for calm, sleep or gratitude. One small step a day, a grid to check off and calendar reminders. No ads, no account.",
   "h1": "30 day challenge: one small step a day, at your own pace",
   "image_sujet": "30 day challenge",
   "legende": "One small step a day slowly draws a path.",
@@ -82,7 +82,7 @@
     "fini": "Well done: {n} days out of {n}. Keep your favorite step for what comes next.",
     "dragon_p": "This challenge adds up to about {total} minutes of practice. Done in the app, they hatch your dragon and help it grow.",
     "dire_cree": "Your {n} day challenge is ready: {theme}.",
-    "dire_fait": "Day {n} ticked. Current streak: {s}.",
+    "dire_fait": "Day {n} checked off. Current streak: {s}.",
     "ouvrir_outil": "Open the tool",
     "min_jour": "{m} min",
     "commence": "Starts on {d}",
@@ -102,7 +102,7 @@
     "note_ok": "Note saved",
     "note_jour": "Day {n}",
     "acq_t": "What you have trained",
-    "acq_0": "Tick a day: the skill it trains will show up here.",
+    "acq_0": "Check off a day: the skill it trains will show up here.",
     "acq_1": "1 skill",
     "acq_n": "{n} skills",
     "bilan_k": "Review · week {n}",
@@ -296,7 +296,7 @@
       "steps": [
         ["Choose a theme", "Six themes, from calm to energy. Each one has its own bank of small daily steps."],
         ["Set your daily time", "From 3 to 30 minutes a day, depending on the theme. The first days are a little shorter, so you can start gently."],
-        ["Tick each day", "Your streak grows day by day. One missed day a week won’t break it. Your grid stays in this browser, no account needed."],
+        ["Check off each day", "Your streak grows day by day. One missed day a week won’t break it. Your grid stays in this browser, no account needed."],
         ["Watch your garden grow", "At the top of the page, your garden starts as bare earth. It grows a little more with each day you complete, until day 30."], ["Review each week", "Each card explains why the step works and what it trains. A weekly review gathers your skills and notes."]
       ],
       "p2": [
@@ -392,7 +392,7 @@
     "/en/tools/21-day-challenge.html"
   ],
   "faq": [
-    ["How does a 30 day challenge work?", "You take one small step every day for 30 days. Here, each day has its own card and you tick your grid as you go."],
+    ["How does a 30 day challenge work?", "You take one small step every day for 30 days. Here, each day has its own card and you check off your grid as you go."],
     ["Can I use it as a 30 day self-care challenge?", "Yes. Pick Calm, Sleep or Gratitude, then a few minutes a day. Each card gives you one small thing to do for yourself, nothing more."],
     ["Is this challenge free?", "Yes, completely. No sign-up, no ads and nothing to install. Your grid stays in this browser."],
     ["What if I miss a day?", "Nothing bad happens. One missed day a week won’t break your streak: that’s your grace day. Your grid keeps every day you did. Just pick up the next day."],

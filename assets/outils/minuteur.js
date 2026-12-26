@@ -119,13 +119,13 @@
     fond(true); programme(); dire(M.t('dire_debut')); demarreBoucle();
   }
   function pause() {
-    arreteBoucle(); annule(); mode('pause');
+    arreteBoucle(); annule(); mode('pause'); M.eveil(false);   // 26-12 : en pause, l'écran est rendu au téléphone
     if (boucle) boucle.volume(0);
     document.title = M.horloge(Math.ceil(restant)) + ' · ' + titre0;
     dire(M.t('dire_pause'));
   }
   function reprend() {
-    M.debloque();
+    M.debloque(); M.eveil(true);
     if (boucle) boucle.volume(reg.vol / 100 * 0.9); else fond(true);
     if (restant === total) { lance(); return; }   // 18-12 (nuit) : pause pendant les 10 secondes d'installation : la séance commence, avec son gong
     mode('cours'); t0 = performance.now() - (total - restant) * 1000;

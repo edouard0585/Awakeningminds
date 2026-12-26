@@ -70,7 +70,14 @@
   };
   var h0 = (location.hash || '').match(/^#(\d{2,4}|libre)$/);
   if (h0) reg.rythme = h0[1] === 'libre' ? 'libre' : (C.codes[h0[1]] || reg.rythme);
-  function garde() { M.garde('sphere', reg); }
+  // 26-12 : un rythme ouvert par un lien de l'Oracle n'est gardé que si elle y touche (un rythme choisi, un + ou un −, un lien du texte) ;
+  // sinon son rythme à elle l'attend la fois suivante
+  var lien = !!h0;
+  function garde() {
+    var r = reg;
+    if (lien) { r = {}; for (var c in reg) r[c] = reg[c]; r.rythme = R0.rythme; r.v = R0.v; }
+    M.garde('sphere', r);
+  }
 
   // ───────────── rythme : phases d'un cycle ─────────────
   var phases = [], cycle = 0;
@@ -441,13 +448,14 @@
     programme(performance.now());
     if (prochain === -1) setTimeout(function () { attendSon(n + 1); }, 15);
   }
-  function pause() { pauseA = performance.now(); annule(false); bolPrevu = false; ambiance('pause'); mode('pause'); dire(M.t('dire_pause')); }
+  // 26-12 : en pause, l'écran est rendu au téléphone (comme le mandala et la respiration guidée) ; il est repris à la reprise
+  function pause() { pauseA = performance.now(); annule(false); bolPrevu = false; ambiance('pause'); mode('pause'); M.eveil(false); dire(M.t('dire_pause')); }
   function reprend() {
     M.debloque(); ambiance('reprend'); gesteA = performance.now();
     var now = performance.now(); t0 += now - pauseA;
     etat = 'cours'; var e = ecoule(now);
     prochain = e < 0 ? 0 : position(e).k + 1;
-    mode('cours'); tic(now);
+    mode('cours'); M.eveil(true); tic(now);
   }
   function stop() {
     var e = ecoule(performance.now());
@@ -601,7 +609,7 @@
 
   root.addEventListener('change', function (e) {
     var x = e.target; if (!x || !x.name) return;
-    if (x.name === 'sp-rythme') rythme(x.value);
+    if (x.name === 'sp-rythme') { lien = false; rythme(x.value); }
     else if (x.name === 'sp-duree') { reg.duree = +x.value; garde(); }
     else if (x.name === 'sp-vitesse') vitesse(x.value);
     else if (x.name === 'sp-guide') {
@@ -628,7 +636,7 @@
     // le temps touché va à la seconde entière d'après ou d'avant (8,5 → 9 ou 8) ; un rythme prêt devient ainsi un rythme libre
     var d = b.closest('.sp-pas'), i = +d.getAttribute('data-i'), s = secs().slice();
     s[i] = b.classList.contains('sp-p') ? Math.floor(s[i]) + 1 : Math.ceil(s[i]) - 1;
-    reg.libre = s.map(borne); rythme('libre');
+    reg.libre = s.map(borne); lien = false; rythme('libre');
     dire(d.getAttribute('data-n') + (M.lang === 'fr' ? '\u00a0: ' : ': ') + valeur(reg.libre[i]));
   });
   el.go.addEventListener('click', function () {
@@ -655,7 +663,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-ot]'); if (!a) return;
     var v = a.getAttribute('data-ot'), k = v === 'libre' ? 'libre' : C.codes[v];
-    if (k && (etat === 'repos' || etat === 'fin')) { if (etat === 'fin') { el.fin.hidden = true; mode('repos'); } rythme(k); }
+    if (k && (etat === 'repos' || etat === 'fin')) { if (etat === 'fin') { el.fin.hidden = true; mode('repos'); } lien = false; rythme(k); }
   });
   // les consignes (60 à 80 Ko) sont chargées quand la page est au calme, ou au premier geste dans l'outil : la première
   // part à l'heure dès le clic sur Commencer
@@ -670,7 +678,7 @@
       if (etat === 'cours') {
         var now = performance.now();
         if (sonore() && M.ac() && !M.surReprise) { annule(false); var e = ecoule(now); prochain = e < 0 ? 0 : position(e).k + 1; bolPrevu = false; }
-        tic(now); M.eveil(true);
+        tic(now); if (etat === 'cours') M.eveil(true);   // 26-12 : finie pendant l'absence, l'écran reste rendu
       }
       lance();
     }

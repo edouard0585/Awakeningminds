@@ -57,7 +57,7 @@
   "fini_min": "Well done: {m} minutes of meditation!",
   "c_fait": "Done",
   "c_defait": "Done · undo",
-  "fs_auj": "Tick off your day once you have practiced.",
+  "fs_auj": "Check off your day once you have practiced.",
   "fs_passe": "Not done yet: you can still catch up.",
   "cell": "Day {j}: {t}, {etat}",
   "etat_ok": "done",
@@ -68,7 +68,7 @@
   "dire_cree": "Here we go: your challenge starts on {d}.",
   "dire_jour": "Day {j}: {t}",
   "dire_lance": "Timer started for {m} minutes.",
-  "dire_fin": "Time is up. Day {j} ticked off.",
+  "dire_fin": "Time is up. Day {j} checked off.",
   "note_l": "What I noticed",
   "note_f": "optional",
   "note_ph": "A sensation, a thought or a small change",
@@ -115,7 +115,7 @@
   "fs_ok": "Well done, day {j} complete. See you tomorrow!",
   "fs_fin": "Well done, last day complete! Your review is waiting just below.",
   "avenir": "This day opens on {d}.",
-  "dire_fait": "Day {j} ticked off. {f} of {n}.",
+  "dire_fait": "Day {j} checked off. {f} of {n}.",
   "fete_fin": "Your grove is complete!",
   "note_aide": "2,000 characters max. Your note stays in this browser and comes back in your reviews.",
   "mi_k": "Halfway · day 7",
@@ -321,7 +321,7 @@
    "def": "The **14 day challenge** is a two-week plan to make meditation part of your life. Each day brings a guided practice of 5 to 12 minutes.",
    "p": [
     "The first week lays the foundations: your spot, your breath and your body. The second takes you toward emotions and everyday life.",
-    "Some call it a two week challenge. Here, each day you tick off makes a bamboo grove grow, from the first shoot to the meditating monk.",
+    "Some call it a two week challenge. Here, each day you check off makes a bamboo grove grow, from the first shoot to the meditating monk.",
     "Never meditated before? Start with the [7 day challenge](/en/tools/7-day-challenge.html), a week of discovery."
    ]
   },
@@ -430,7 +430,7 @@
      "Read the three steps, then start the built-in timer. A singing bowl rings at the start and the end."
     ],
     [
-     "Tick off your day",
+     "Check off your day",
      "Your grove grows by one day. Your progress stays in this browser."
     ],
     [

@@ -165,6 +165,7 @@
     for (var id in h) coupe(id, f == null ? 0.8 : f);
     if (fin) { reste = fondu < 1 ? 0 : Math.max(0, fin - Date.now()); fin = 0; }
     fondu = 1; clearInterval(tic); el.min.hidden = true; rendu();
+    if (nuitOn) M.eveil(false);   // 26-12 : sons en pause dans l'écran de nuit : le téléphone peut s'endormir
   }
   function horloge() {
     if (!joue || !fin) { el.min.hidden = true; return; }

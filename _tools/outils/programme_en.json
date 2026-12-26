@@ -135,7 +135,7 @@
     "auj": "Today",
     "fait": "Mark as done",
     "fait_ok": "Done",
-    "prog0": "Tick off each day and watch the moon fill with you.",
+    "prog0": "Check off each day and watch the moon fill with you.",
     "prog1": "1 day out of 7. The first step is taken.",
     "progN": "{n} days out of 7. Keep going at your own pace.",
     "fini_t": "Week complete",
@@ -448,7 +448,7 @@
       "def": "This **meditation program** gives you seven days of practice, with one guided session a day. It is built from your answers to twelve simple questions.",
       "p": [
         "The sessions come from the MeditaDream app, and all of them are open from the start. Each day also brings a mini practice here on the site.",
-        "The program is free, with no sign-up. The days you tick off stay in your browser."
+        "The program is free, with no sign-up. The days you check off stay in your browser."
       ]
     },
     {
@@ -618,7 +618,7 @@
     ],
     [
       "Is my program saved?",
-      "Your program and the days you tick off stay in your browser. Nothing is sent anywhere."
+      "Your program and the days you check off stay in your browser. Nothing is sent anywhere."
     ],
     [
       "Can I make another program?",

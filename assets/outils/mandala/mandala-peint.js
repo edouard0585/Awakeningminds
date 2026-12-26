@@ -3488,7 +3488,7 @@
     if (C.modes.indexOf(v) >= 0) { coche('mode', v); change('mode', v); }
     else if (v === 'nouveau') { if (reg.mode === 'dessin') { coche('mode', 'meditatif'); change('mode', 'meditatif'); } nouveau(); }
   });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { last = 0; demande(); if (etat === 'cours') { tic(); M.eveil(true); } } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { last = 0; demande(); if (etat === 'cours') { tic(); if (etat === 'cours') M.eveil(true); } } });   // 26-12 : fini pendant l'absence, l'écran reste rendu
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { last = 0; demande(); } }).observe(el.scene);
   if ('ResizeObserver' in window) new ResizeObserver(function () { taille(); }).observe(el.scene);
   else window.addEventListener('resize', taille);
