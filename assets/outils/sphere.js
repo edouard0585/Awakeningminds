@@ -1,16 +1,12 @@
-/* MeditaDream · « inspirer expirer » (08-12-2026 ; femme à la bulle de chewing-gum du 11-12-2026 au soir). Dépend de commun.js
-   (window.MDO), de respiration/femme.js (window.MDFemme) et de respiration/voix.js (window.MDVoix). Même moteur que assets/outils/sphere/bulle-de-verre.js (rythmes,
+/* MeditaDream · « inspirer expirer » (08-12-2026 ; dans l'app : « Respire à ton rythme »). Dépend de commun.js (window.MDO), de
+   respiration/femme.js (window.MDFemme) et de respiration/voix.js (window.MDVoix). Même moteur que assets/outils/sphere/bulle-de-verre.js (rythmes,
    durées, consignes vocales, note douce, bol de fin, pause, plein écran, mémoire des réglages) : seul le dessin change.
-   La jeune femme dessinée par Edouard tient une bulle de chewing-gum rose aux lèvres. La bulle gonfle quand on expire et
-   dégonfle quand on inspire, sans jamais quitter les lèvres ; la poitrine, les épaules et la cape suivent le souffle
-   (WebGL, femme.js). Derrière elle, un halo qui respire et l'anneau du cycle (trait : inspire et expire ; perles :
-   rétentions ; losange doré au début de chaque temps), où une petite comète avance. Les mots du souffle et le décompte
-   sont écrits sous elle, jamais sur son visage.
-   11-12, 23 h (demande d'Edouard) : la femme est montrée 9 % plus petite (fenêtre C.femme.vue, écrite par sphere.py) et sa
-   bulle grossit jusqu'à 1,25 fois sa taille dessinée (KMAX) ; l'onde part du vrai centre de la bulle (bulle()).
-   Fin de séance : la bulle enfle une dernière fois puis lui éclate dans la figure (« pop » : morceaux de la bulle, petits
-   traits, un petit bruit si le son est choisi) ; la gomme reste collée sur le nez, les joues et le menton, elle sourit,
-   et le bloc de fin arrive une seconde et demie plus tard.
+   26-12 (Edouard : « enlève la femme avec la bulle de chewing-gum et mets la même que pour l'autre outil de respiration ») : la femme de
+   « Respiration guidée », son souffle bleu qui sort à l'expiration et revient à l'inspiration ; la poitrine, les épaules et la cape suivent
+   (WebGL, femme.js). Derrière elle, une bulle de lumière grandit quand on inspire et se vide quand on expire, dans l'anneau du
+   cycle (trait : inspire et expire ; perles : rétentions ; losange doré au début de chaque temps), où une petite comète
+   avance. Les mots du souffle et le décompte sont écrits sous elle, jamais sur son visage. Elle est montrée 9 % plus petite
+   que dans l'autre exercice (fenêtre C.femme.vue, écrite par sphere.py) : l'anneau a sa place.
    États : repos → cours ⇄ pause → fin.
    Minutage : tout se déduit de l'horloge (performance.now), jamais d'un compteur : un onglet ralenti retrouve la bonne
    phase. Une expiration de 3 s ouvre la séance (vider les poumons), puis les cycles s'enchaînent ; une durée en minutes
@@ -20,8 +16,8 @@
    l'onglet est caché : ses minuteries ralentissent), annulées à la pause. Fin : un bol chantant. Les consignes passent
    par respiration/voix.js (11-12, 23 h) : le mot part pile au début de sa phase (silence du fichier sauté, latence de
    sortie comptée), il s'éteint avant la phase suivante, et les fichiers sont décodés dès que la page est au calme.
-   Mouvement réduit (MDO.reduit) : image fixe (la femme et sa bulle ne bougent plus), les consignes sont écrites et dites,
-   l'anneau avance par paliers d'une seconde ; à la fin, la gomme apparaît sans éclats.
+   Mouvement réduit (MDO.reduit) : image fixe (la femme et la bulle de lumière ne bougent plus), les consignes sont écrites et
+   dites, l'anneau avance par paliers d'une seconde.
    Vitesse (12-12, Edouard : « que cela ne soit pas trop rapide !! ») : trois crans pour les rythmes prêts (C.vitesses,
    écrits par sphere.py : Très lent, Lent par défaut, Classique). Elle change aussi pendant la séance : on garde la phase
    en cours et la part déjà faite, l'horloge (t0) est recalée sur le nouveau rythme, les sons prévus sont reprogrammés et
@@ -251,16 +247,10 @@
     }
   }
 
-  // ───────────── dessin : la femme à la bulle de chewing-gum ─────────────
-  // Deux toiles : derrière, le halo et l'anneau du cycle (canvas 2D) ; devant, la femme, sa bulle, les éclats et la gomme
+  // ───────────── dessin : la femme qui respire, la même que « Respiration guidée » (26-12) ─────────────
+  // Deux toiles : derrière, la bulle de lumière et l'anneau du cycle (canvas 2D) ; devant, la femme et son souffle bleu
   // (WebGL, respiration/femme.js). Tant que la seconde n'est pas prête, l'image fixe de la page reste visible.
-  var spr = {}, BLANC = [255, 255, 255], KMIN = 0.48, KMAX = 1.25, ENFLE = 0.45;   // 11-12, 23 h : avant 0,44 et 1
-  var VU = (C.femme && C.femme.vue) || [-20, -28, 1231, 1348], GB = (C.femme && C.femme.geo && C.femme.geo.bulle) ? C.femme.geo.bulle.b : [693, 170, 880, 365];
-  function bulle(k) {            // la bulle à la taille k (fractions de la largeur de la toile) : centre et rayon
-    var ax = GB[0] + 4, ay = (GB[1] + GB[3]) / 2;   // son attache aux lèvres (comme dans femme.js)
-    return { x: (ax + k * ((GB[0] + GB[2]) / 2 - ax) - VU[0]) / VU[2], y: (ay - VU[1]) / VU[2], r: k * (GB[2] - GB[0] + GB[3] - GB[1]) / 4 / VU[2] };
-  }
-  var F = null, popA = 0, popDit = false, tVie = 0, Hh = 0;
+  var spr = {}, BLANC = [255, 255, 255], F = null, tVie = 0, Hh = 0;
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a < 0 ? 0 : a > 1 ? 1 : a).toFixed(3) + ')'; }
   function mix(a, b, f) { return [Math.round(a[0] + (b[0] - a[0]) * f), Math.round(a[1] + (b[1] - a[1]) * f), Math.round(a[2] + (b[2] - a[2]) * f)]; }
   function toile(n) { var c = document.createElement('canvas'); c.width = c.height = n; return c; }
@@ -316,56 +306,37 @@
         g.beginPath(); g.arc(cx, cy, r, ang - tr * (k + 1) / 8, ang - tr * k / 8); g.stroke();
       }
     }
-    var z = 16 * dpr; g.drawImage(sprite(A), x - z, y - z, 2 * z, 2 * z);
+    var z = 14 * dpr; g.drawImage(sprite(A), x - z, y - z, 2 * z, 2 * z);
     z = 6.5 * dpr; g.drawImage(sprite(O), x - z, y - z, 2 * z, 2 * z);
     g.globalCompositeOperation = 'source-over';
   }
-  function onde(cx, cy, R, Rout, A, H) {   // une onde à chaque souffle : elle part de la bulle à l'expiration, y revient à l'inspiration
-    if ((etat !== 'cours' && etat !== 'pause') || M.reduit) return;
-    var p = position(eVis); if (p.n !== 'inspire' && p.n !== 'expire') return;
-    var f = (eVis - debutK(p.k)) / Math.min(2.8, p.d); if (f < 0 || f >= 1) return;
-    var r = p.n === 'expire' ? R + (Rout - R) * Math.pow(f, 0.7) : Rout - (Rout - R * 1.06) * doux(f);
-    var a = p.n === 'expire' ? 0.3 * (1 - f) * (1 - f) : 0.2 * Math.sin(Math.PI * f), c = p.n === 'expire' ? H : A;
-    g.globalCompositeOperation = 'lighter';
-    g.lineWidth = (5 + 9 * (1 - f)) * dpr; g.strokeStyle = rgba(c, a * 0.16); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
-    g.lineWidth = (0.8 + 1.4 * (1 - f)) * dpr; g.strokeStyle = rgba(c, a); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
+  function bulle(cx, cy, r, A, H, O, lum) {   // la bulle de lumière : presque vide au milieu, plus claire au bord, un reflet en haut à gauche
+    var q = g.createRadialGradient(cx, cy, r * 0.25, cx, cy, r);
+    q.addColorStop(0, rgba(H, 0.02 * lum)); q.addColorStop(0.7, rgba(H, 0.13 * lum)); q.addColorStop(0.95, rgba(mix(H, A, 0.45), 0.36 * lum)); q.addColorStop(1, rgba(A, 0.42 * lum));
+    g.fillStyle = q; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill();
+    g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    g.lineWidth = 1.2 * dpr; g.strokeStyle = rgba(A, 0.34 * lum); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
+    g.lineWidth = 2.4 * dpr; g.strokeStyle = rgba(mix(A, O, 0.5), 0.5 * lum); g.beginPath(); g.arc(cx, cy, r * 0.93, 3.62, 4.2); g.stroke();
     g.globalCompositeOperation = 'source-over';
   }
-  function pop(t) {               // secondes depuis l'éclatement (< 0 : la bulle est encore là)
-    return etat === 'fin' && popA ? t - popA : -1;
+  function souffle() {            // son souffle bleu : il sort à l'expiration, il revient à l'inspiration
+    if (etat !== 'cours' || eVis < -PREP) return null;
+    var p = position(eVis), f = Math.max(0, Math.min(1, (eVis - debutK(p.k)) / p.d));
+    return p.n === 'expire' ? { sens: 1, f: f } : p.n === 'inspire' ? { sens: -1, f: f } : null;
   }
   function dessine(t) {
     if (!W) return;
     var th = C.themes[reg.theme], A = th[0], B = th[1], D = th[2], H = th[3], O = th[4] || [255, 228, 178];
-    var s = W, cx = s / 2, cy = s * 0.47, calme = M.reduit, L = calme ? 0.5 : Ld, lum = 0.5 + 0.5 * L, q;
+    var s = W, cx = s / 2, cy = s * 0.475, calme = M.reduit, L = calme ? 0.5 : Ld, lum = 0.5 + 0.5 * L, q;
     if (reg.theme === 'nuit') lum *= 0.9;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, s, Hh);
     // halo : une lumière qui respire derrière elle (plus claire poumons pleins)
     q = g.createRadialGradient(cx, cy * 0.92, s * 0.06, cx, cy, s * 0.5);
     q.addColorStop(0, rgba(mix(H, A, 0.35), 0.3 * lum)); q.addColorStop(0.4, rgba(H, 0.17 * lum)); q.addColorStop(0.75, rgba(mix(H, D, 0.5), 0.07 * lum)); q.addColorStop(1, rgba(D, 0));
     g.fillStyle = q; g.fillRect(0, 0, s, Hh);
-    anneau(cx, cy, s * 0.445, A, B, O);
-    // l'onde part de la bulle (à droite du visage), de son bord
-    var p = pop(t), k = KMIN + (KMAX - KMIN) * (calme ? 0.55 : 1 - L), bb = bulle(k);
-    onde(s * bb.x, s * bb.y, s * bb.r, s * 0.4, A, H);
-    if (!F || !F.ok) return;
-    if (etat === 'fin' && popA) {                       // la bulle enfle une dernière fois, puis éclate
-      var e = Math.min(1, Math.max(0, (t - (popA - ENFLE)) / ENFLE)); k = kFin * (1 + 0.17 * e * e);
-      if (p >= 0 && !popDit) { popDit = true; ecrit('mot', el.mot, M.t('pop')); }
-    }
-    var fini = etat === 'fin' && (calme || !popA);      // fin sans animation : la gomme est déjà là
-    F.dessine({ L: L, t: calme ? 0 : tVie, bulle: fini ? null : k, pop: fini ? 9 : p,
-      gomme: fini ? 1 : p < 0.13 ? 0 : Math.min(1, (p - 0.13) / 0.1), sourire: fini ? 1 : p < 0.3 ? 0 : Math.min(1, (p - 0.3) / 0.6) });
-  }
-  var kFin = 1;
-  function bruitPop(dans) {       // un petit « pop » (seulement si un guide sonore est choisi)
-    var c = M.ac(); if (!c || !sonore() || c.state !== 'running') return;   // 12-12 (B3) : jamais au retour d'une pause
-    try {
-      var q0 = c.currentTime + dans, o = c.createOscillator(), a = c.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(540, q0); o.frequency.exponentialRampToValueAtTime(70, q0 + 0.09);
-      a.gain.setValueAtTime(0.0001, q0); a.gain.exponentialRampToValueAtTime(0.2, q0 + 0.006); a.gain.exponentialRampToValueAtTime(0.0001, q0 + 0.15);
-      o.connect(a); a.connect(c.destination); o.start(q0); o.stop(q0 + 0.2);
-    } catch (e) {}
+    bulle(cx, cy, s * (0.27 + 0.14 * L), A, H, O, lum);
+    anneau(cx, cy, s * 0.438, A, B, O);      // 26-12 : avant 0,445 ; la lueur de la comète était coupée en haut
+    if (F && F.ok) F.dessine({ L: L, t: calme ? 0 : tVie, ruban: calme ? null : souffle() });
   }
 
   // ───────────── boucle : horloge, textes, sons, image ─────────────
@@ -405,7 +376,7 @@
     if (visible) dessine(t);
     if (actif()) raf = requestAnimationFrame(boucle);
   }
-  function actif() { return !document.hidden && (etat === 'cours' || (visible && (!M.reduit || (etat === 'fin' && popA && performance.now() / 1000 - popA < 1.4)))); }
+  function actif() { return !document.hidden && (etat === 'cours' || (visible && !M.reduit)); }
   function lance() {
     if (!raf && actif()) { last = 0; raf = requestAnimationFrame(boucle); }
     if (etat === 'cours' && !minut) minut = setInterval(function () { tic(performance.now()); }, 250);
@@ -422,8 +393,7 @@
     if (e !== 'cours') el.mot.classList.remove('sp-l');
     if (e === 'pause') { ecrit('mot', el.mot, M.t('en_pause')); ecrit('compte', el.compte, ''); }   // 26-12 : sans la seconde où l'on s'est arrêté (« En pause 2 »)
     if (e === 'repos') { ecrit('mot', el.mot, M.t('repos')); ecrit('compte', el.compte, ''); ecrit('i1', el.i1, ''); ecrit('i2', el.i2, ''); }
-    if (e === 'fin') { ecrit('mot', el.mot, popA && !M.reduit ? '' : M.t('pop')); ecrit('compte', el.compte, ''); }
-    if (e !== 'fin') { popA = 0; popDit = false; root.classList.remove('sp-finie'); }
+    if (e === 'fin') { ecrit('mot', el.mot, ''); ecrit('compte', el.compte, ''); } else root.classList.remove('sp-finie');
     calmeFs();
     if (e === 'fin') sombre.fin(); else sombre.maj();   // 12-12 : l'écran noir ne couvre que la séance en cours
     lance();
@@ -466,7 +436,6 @@
   function termine() {
     var n = Math.round(total / cycle), S = M.lit('sphere_stats', { n: 0, m: 0 }) || { n: 0, m: 0 };
     S.n += 1; S.m += Math.round(total / 60); M.garde('sphere_stats', S);
-    var tardif = ecoule(performance.now()) - total > 1;   // 12-12 (B3) : finie pendant une absence
     finSons(); M.eveil(false); document.title = titre0; eVis = total; ambiance('fin');
     el.finT.textContent = M.t(pluriel(n) ? 'fin_tn' : 'fin_t1', { n: n });
     el.s1.textContent = M.t('stats_min', { n: Math.max(1, Math.round(total / 60)) });
@@ -475,9 +444,6 @@
     var it = (C.intention || {})[reg.rythme] || 'calme';
     Array.prototype.forEach.call(root.querySelectorAll('.sp-med'), function (x) { x.hidden = x.getAttribute('data-i') !== it; });
     ecrit('i1', el.i1, ''); ecrit('i2', el.i2, '');
-    kFin = KMIN + (KMAX - KMIN) * (1 - Ld); popDit = false;
-    popA = M.reduit ? 0 : performance.now() / 1000 + ENFLE;      // la bulle enfle 0,45 s puis éclate
-    if (popA && !tardif) bruitPop(ENFLE);
     mode('fin');
     var montre = function () {
       if (etat !== 'fin') return;
@@ -487,7 +453,7 @@
       try { el.fin.focus({ preventScroll: true }); } catch (e) {}
       try { var r = el.fin.getBoundingClientRect(); if (r.top > window.innerHeight || r.bottom < 0) el.fin.scrollIntoView({ block: 'nearest', behavior: M.reduit ? 'auto' : 'smooth' }); } catch (e) {}
     };
-    if (M.reduit) montre(); else setTimeout(montre, root.classList.contains('sp-fs') ? 3000 : 1900);   // le temps de voir la bulle éclater
+    if (M.reduit) montre(); else setTimeout(montre, root.classList.contains('sp-fs') ? 1800 : 900);   // un dernier souffle avant le bilan
     dire(M.t('dire_fin'));
     M.mesure('fin', { rythme: code(), minutes: Math.round(total / 60) });
   }

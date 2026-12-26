@@ -247,7 +247,7 @@
     "outils_t": "Sigue en la web",
     "outils": {
       "respiration": ["Respiración guiada", "Ejercicios para respirar mejor"],
-      "sphere": ["Inhala, exhala", "Una pompa de chicle respira contigo, con voz en español"],
+      "sphere": ["Inhala, exhala", "Una burbuja de luz respira contigo, con voz en español"],
       "stress": ["Test de estrés", "Haz balance de tu estrés"],
       "sommeil": ["Test del sueño", "Haz balance de tus noches"],
       "bodyscan": ["Body scan guiado", "Recorre tu cuerpo zona por zona"],
@@ -462,7 +462,7 @@
      "p2": ["Puedes volver atrás en cualquier momento con la flecha. No hay prisa para responder."]},
     {"id": "familias", "h2": "Las seis familias de meditación del test", "toc": "Las seis familias",
      "p": ["El test agrupa las sesiones de la app en seis grandes familias. Cada una responde a una necesidad distinta."],
-     "cards": [["La respiración que calma", "Sigues tu respiración y la haces más lenta. Es la puerta más sencilla para calmar el cuerpo. Una pompa de chicle te acompaña para [inhalar y exhalar](/es/herramientas/inhala-exhala.html), con voz y a pantalla completa."],
+     "cards": [["La respiración que calma", "Sigues tu respiración y la haces más lenta. Es la puerta más sencilla para calmar el cuerpo. Una burbuja de luz te acompaña para [inhalar y exhalar](/es/herramientas/inhala-exhala.html), con voz y a pantalla completa."],
                ["La relajación del cuerpo", "Recorres el cuerpo zona por zona para soltar las tensiones. Va muy bien por la noche, antes de dormir. Un [body scan para dormir](/es/herramientas/body-scan-guiado.html) se escucha desde la cama, sin mirar la pantalla si lo prefieres."],
                ["La atención plena", "Observas la respiración, los sonidos y los pensamientos sin juzgar. Es el corazón de la [respiración consciente](/es/sesiones/meditacion-de-respiracion-consciente.html)."],
                ["La bondad amorosa", "Cultivas la ternura hacia ti y hacia los demás. La [meditación metta](/es/blog/meditacion-metta-bondad-amorosa.html) es su forma más conocida."],

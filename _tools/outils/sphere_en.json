@@ -49,20 +49,19 @@
    }
   ]
  },
- "seo": "Breathing bubble: breathe in, breathe out with a gum bubble",
- "desc": "Breathe out and the gum bubble grows, breathe in and it shrinks. A free breathing bubble with a calm voice and full screen. No ads, no account, no download.",
- "h1": "Breathing bubble: a bubble of gum that breathes with you",
+ "seo": "Breathing bubble: breathe in, breathe out at your pace",
+ "desc": "Breathe in and the bubble grows, breathe out and it shrinks. A free breathing bubble with a calm voice and full screen. No ads, no account, no download.",
+ "h1": "Breathing bubble: a bubble of light that breathes with you",
  "image_sujet": "Breathing bubble",
  "legende": "Your breath rises like a spiral, then slowly settles.",
  "fil": "Breathing bubble",
  "court": "Breathing bubble",
- "carte": "A bubble of gum that breathes with you, voice included.",
- "lead": "Breathe out and the gum bubble grows. Breathe in and it shrinks. Close your eyes if you like: a calm voice guides you. **Breathe in, breathe out**, with nothing to count.",
+ "carte": "A bubble of light that breathes with you, voice included.",
+ "lead": "Breathe in and the bubble of light grows. Breathe out and it shrinks. Close your eyes if you like: a calm voice guides you. **Breathe in, breathe out**, with nothing to count.",
  "outil": {
   "aria": "Breathing bubble",
   "repos": "Breathe in, breathe out",
-  "pop": "Pop!",
-  "femme_alt": "Young woman blowing a pink bubble of gum, drawn in colored pencil",
+  "femme_alt": "Young woman breathing with her eyes closed, drawn in colored pencil",
   "commencer": "Start",
   "reprendre": "Resume",
   "pauser": "Pause",
@@ -141,7 +140,7 @@
   "stats_ici": "Sessions here: {n}",
   "fin_p": "Stay still for a moment. Let your breath find its own rhythm again.",
   "encore": "Breathe again",
-  "partage": "I just breathed along with a bubble of gum. Breathe in, breathe out: it’s free and it feels good.",
+  "partage": "I just breathed along with a bubble of light. Breathe in, breathe out: it’s simple and it’s free.",
   "fin_seances": "Keep going in the app",
   "pourquoi_fin": {
    "corps04": "A breath of light that travels through the body.",
@@ -182,7 +181,7 @@
    "id": "what-is-a-breathing-bubble",
    "h2": "What is a breathing bubble?",
    "toc": "What it is",
-   "def": "A **breathing bubble** is a shape that grows and shrinks at a calm pace while you breathe along. Here it is a bubble of gum: breathe out to blow it up, breathe in to let it shrink.",
+   "def": "A **breathing bubble** is a shape that grows and shrinks at a calm pace while you breathe along. Here it is a bubble of light: it grows as you breathe in and shrinks as you breathe out.",
    "p": [
     "It works as a breathing pacer: like a breathing GIF, with more freedom. You choose the rhythm, the length and the colors.",
     "Breathe in, breathe out: the gesture is so simple that we forget it. Slowing it down for a few minutes often helps the mind settle."
@@ -204,7 +203,7 @@
     ],
     [
      "Tap Start",
-     "First, empty your lungs. Then breathe in as the bubble shrinks and breathe out as it grows."
+     "First, empty your lungs. Then breathe in as the bubble grows and breathe out as it shrinks."
     ],
     [
      "Go full screen",
@@ -212,7 +211,7 @@
     ]
    ],
    "p2": [
-    "The ring behind her shows the whole cycle. A small point of light moves along it to show where you are. At the end the bubble pops, so keep smiling.",
+    "The ring behind the young woman shows the whole cycle. A small point of light moves along it to show where you are. When she breathes out, a ribbon of blue air drifts away: let yours go with it.",
     "Your settings stay in this browser. Next time, just tap Start."
    ]
   },

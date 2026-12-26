@@ -317,7 +317,7 @@
       },
       "sphere": {
         "t": "Respirer avec la bulle",
-        "p": "Expire quand la bulle gonfle, inspire quand elle dégonfle. Deux ou trois minutes suffisent pour relancer ton souffle.",
+        "p": "Inspire quand la bulle grandit, expire quand elle se vide. Deux ou trois minutes suffisent pour relancer ton souffle.",
         "b": "Ouvrir « Inspirer, expirer »", "b_app": "Ouvrir « Respire à ton rythme »"
       },
       "bodyscan": {

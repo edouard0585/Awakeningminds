@@ -262,6 +262,7 @@ def main():
         s2 = tableaux.ajoute(s2, l, r)
         s2 = reseaux.ajoute(s2, l, racine=(r == 'index.html'))
         s2 = partage.ajoute(s2, l, r, indexable=indexable(s2))
+        s2 = avis.ajoute(s2, l, r)   # 26-12 : une deuxième fois, le bloc « partager » est là : la ligne d'avis en haut des articles tient en un seul passage (robot du blog)
         loc = canonique(s2)
         if loc and indexable(s2): s2 = image_ld(s2, l, loc)
         if s2 != s: open(f, 'w', encoding='utf-8').write(s2); total += n

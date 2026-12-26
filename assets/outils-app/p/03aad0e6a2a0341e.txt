@@ -1151,6 +1151,7 @@ img.ot-ic{display:block;flex:none;max-width:none;margin:0!important;padding:0;bo
 .jc-mot{display:flex;align-items:flex-end;justify-content:center;min-height:2.5em;margin:0;font:600 21px/1.12 'Cormorant Garamond','Cormorant Fallback',Georgia,serif;color:#fff7e8;
  text-wrap:balance;transition:color .6s}
 .jc-mot.neuf{animation:ga-in .7s ease both}
+@media(hover:none){.jc-mot{will-change:transform}}
 .jc-jauge{position:relative;width:22px;height:calc(var(--h) * .34);margin-bottom:14px}
 .jc-jauge::before{content:"";position:absolute;left:50%;bottom:-14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;z-index:2;
  background:radial-gradient(circle at 36% 30%,#FFF0E0 0,#FFAA80 24%,#D9503A 60%,#7E2219 100%);

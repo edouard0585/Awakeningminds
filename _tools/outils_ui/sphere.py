@@ -42,13 +42,18 @@ passe au noir après 4 s sans geste (assets/outils/ecran-sombre.js) et une note 
 en silence, plus bas sous la voix. « Ambiance » sous la voix : boucles CC0 du site seulement (AMBIANCES : pluie, rivière,
 feu ; jamais Océan ni Forêt, sous CC BY), au niveau de la page des sons (NIV) mais plus bas ; aucune par défaut.
 Fin de séance : pastille « jours d'affilée » et bouton « Me le rappeler chaque jour » (assets/outils/sphere/suite.js,
-assets/outils/rappel.js : fichier d'agenda fait dans le navigateur, rien n'est envoyé)."""
+assets/outils/rappel.js : fichier d'agenda fait dans le navigateur, rien n'est envoyé).
+
+26-12-2026 (Edouard : « pour Respire à ton rythme, enlève la femme avec la bulle de chewing-gum et mets la même que pour l'autre
+outil de respiration ») : la femme et le souffle bleu de l'exercice guidé (mêmes fichiers, assets/outils/respiration/), l'anneau
+gardé, et derrière elle une bulle de lumière qui grandit quand on inspire. Plus de bulle de chewing-gum, plus de « pop », plus de
+gomme. Les anciennes images restent dans assets/outils/sphere/ : des pages gardées en mémoire les demandent encore."""
 
 SEANCES_THEME = ['calm', 'fourMin', 'learningBasics']   # 18-12 : le souffle et le calme (catégories de l'app, pour « Tes séances sur ce thème »)
-JS = ['commun', 'respiration/femme', 'respiration/voix', 'ecran-sombre', 'rappel', 'sphere', 'sphere/suite']   # 11-12 au soir : la femme à la bulle de chewing-gum (avant : 'sphere/bulle-de-verre') ; 23 h : consignes par voix.js
-FEMME = ('femme-bulle-de-chewing-gum', [(680, 754), (880, 975)])   # image de la femme, deux tailles (téléphone, Retina)
-ATLAS = 'bulle-et-gomme.webp'                            # bulle, gomme éclatée et sourire, dans une seule image
-GEO = {"img": [1191, 1320], "atlas": [526, 230], "bulle": {"b": [693, 170, 880, 365], "a": [3, 3, 187, 195]}, "gomme": {"b": [590, 168, 790, 392], "a": [193, 3, 200, 224]}, "sourire": {"b": [653, 221, 780, 298], "a": [396, 3, 127, 77]}}   # boîtes des calques dans le dessin d'origine (1191 × 1320) et dans l'atlas ; écrit par travail/femmes/exporte.py
+JS = ['commun', 'respiration/femme', 'respiration/voix', 'ecran-sombre', 'rappel', 'sphere', 'sphere/suite']   # 26-12 : la femme de l'exercice guidé ; consignes par voix.js
+FEMME = ('assets/outils/respiration/femme-qui-respire-680.webp', 680, 754)   # 26-12 : les mêmes fichiers que l'exercice guidé (FEMME_IMG, FEMME_ATLAS et FEMME_GEO de _tools/outils.py)
+ATLAS = 'assets/outils/respiration/souffle.webp'          # son souffle bleu et la carte de son trajet
+GEO = {"img": [1191, 1320], "atlas": [656, 161], "ruban": {"b": [763, 163, 1089, 324], "a": [0, 0, 326, 161], "s": [330, 0, 326, 161]}}
 # fenêtre du dessin montrée dans la toile (pixels du dessin d'origine) : celle de femme.js, agrandie de 1/ECHELLE autour
 # de ANCRE (fractions de la fenêtre : un point de la poitrine). Même rapport largeur/hauteur : la scène garde son format.
 VUE0, ECHELLE, ANCRE = [-20, -28, 1231, 1348], 0.91, (0.5, 0.77)
@@ -256,22 +261,19 @@ def img(c, k, titre):
 
 
 def femme(c):
-    """La femme dessinée par Edouard (sans sa bulle : le script la pose et l'anime). Image fixe tant que le script n'a pas
-    pris le relais ; il reprend exactement le fichier choisi par le navigateur (aucun second téléchargement)."""
-    nom, tailles = FEMME
-    b = f'/assets/outils/sphere/{nom}'
-    v = lambda w: ver_(c, f'{nom}-{w}.webp')
-    return (f'<img class="sp-femme" src="{b}-{tailles[0][0]}.webp{v(tailles[0][0])}" srcset="' + ', '.join(f'{b}-{w}.webp{v(w)} {w}w' for w, _ in tailles)
-            + f'" sizes="(max-width:820px) min({86 * FEMME_PLACE[2] / 100:.0f}vw,{340 * FEMME_PLACE[2] / 100:.0f}px), {410 * FEMME_PLACE[2] / 100:.0f}px" width="{tailles[0][0]}" height="{tailles[0][1]}" alt="{c.E(c.o["femme_alt"])}" decoding="async" fetchpriority="high">'
-            + f'<link rel="preload" as="image" href="/assets/outils/sphere/{ATLAS}{ver_(c, ATLAS)}">')
+    """La femme de l'exercice guidé, dessinée par Edouard. Image fixe tant que le script n'a pas pris le relais ; il reprend le
+    même fichier (aucun second téléchargement)."""
+    f, l, h = FEMME
+    return (f'<img class="sp-femme" src="/{f}{ver_(f)}" width="{l}" height="{h}" alt="{c.E(c.o["femme_alt"])}" decoding="async" fetchpriority="high">'
+            f'<link rel="preload" as="image" href="/{ATLAS}{ver_(ATLAS)}">')
 
 
-def ver_(c, f):
-    """« ?v=empreinte » d'un fichier de assets/outils/sphere/ (le cache ne garde jamais une ancienne image)."""
+def ver_(f):
+    """« ?v=empreinte » d'un fichier du site (le cache ne garde jamais une ancienne image)."""
     import hashlib, os
     try:
         racine = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        return '?v=' + hashlib.md5(open(os.path.join(racine, 'assets', 'outils', 'sphere', f), 'rb').read()).hexdigest()[:8]
+        return '?v=' + hashlib.md5(open(os.path.join(racine, f), 'rb').read()).hexdigest()[:8]
     except OSError:
         return ''
 
@@ -367,13 +369,13 @@ def donnees(c):
     return {'sphere': {'rythmes': {k: s for k, s in RYTHMES}, 'libre': LIBRE, 'bornes': BORNES, 'temps': TEMPS, 'durees': DUREES,
                        'guides': GUIDES, 'themes': THEMES, 'defaut': DEFAUT, 'intention': INTENTION,
                        'ambiances': {k: [f'/assets/outils/sons/{k}.mp3', round(GAIN_AMB * 10 ** (NIV_AMB[k] / 20), 3)] for k in AMBIANCES[1:]},
-                       'femme': {'atlas': f'/assets/outils/sphere/{ATLAS}{ver_(c, ATLAS)}', 'geo': GEO, 'vue': VUE},
+                       'femme': {'atlas': f'/{ATLAS}{ver_(ATLAS)}', 'geo': GEO, 'vue': VUE},
                        'codes': {code(s).replace('-', ''): k for k, s in RYTHMES},
                        'vitesses': {'ordre': [v for v, _ in VITESSES],
                                     'rythmes': {v: {k: [temps_vitesse(x, v) for x in s] for k, s in RYTHMES} for v, _ in VITESSES}},
                        'decimale': '.' if c.lang == 'en' else ','},
             't': dict({k: o[k] for k in ('repos', 'commencer', 'reprendre', 'pauser', 'en_pause', 'reste', 'ecoule', 'resp1', 'respn',
                                           'fin_t1', 'fin_tn', 'stats_min', 'stats_ici', 'stats_rythme', 'plein', 'quitter', 'secondes',
-                                          'dire_debut', 'dire_fin', 'dire_pause', 'pop', 'stats_suite', 'rappel_titre',
+                                          'dire_debut', 'dire_fin', 'dire_pause', 'stats_suite', 'rappel_titre',
                                           'rappel_desc', 'rappel_fichier', 'rappel_ok', 'sans', 'cycle1', 'cyclen')},
                       phases=o['phases'], rythmes=o['rythmes'])}

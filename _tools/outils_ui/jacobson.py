@@ -82,6 +82,8 @@ def colonne(o, E):
             f'<p class="jc-lab">{E(o["jauge"])}</p><p class="jc-sec"></p></div>')
 
 
+# 26-12 (téléphone Android simulé, vieux moteur WebView 124) : « Contracte, puis relâche » était peint une deuxième fois, 194 points plus bas.
+# Le texte dans son propre calque (will-change) suffit ; téléphones seulement, rien ne bouge.
 CSS = ga.GA_CSS + """
 .ga-jacobson{--scw:calc(var(--sw) + 132px)}
 .ga-jacobson .ga-scene{gap:18px}
@@ -113,6 +115,7 @@ CSS = ga.GA_CSS + """
 .jc-mot{display:flex;align-items:flex-end;justify-content:center;min-height:2.5em;margin:0;font:600 21px/1.12 'Cormorant Garamond',Georgia,serif;color:#fff7e8;
  text-wrap:balance;transition:color .6s}
 .jc-mot.neuf{animation:ga-in .7s ease both}
+@media(hover:none){.jc-mot{will-change:transform}}
 .jc-jauge{position:relative;width:22px;height:calc(var(--h) * .34);margin-bottom:14px}
 .jc-jauge::before{content:"";position:absolute;left:50%;bottom:-14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;z-index:2;
  background:radial-gradient(circle at 36% 30%,#FFF0E0 0,#FFAA80 24%,#D9503A 60%,#7E2219 100%);

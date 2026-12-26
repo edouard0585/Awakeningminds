@@ -247,7 +247,7 @@
     "outils_t": "Sur le site, pour continuer",
     "outils": {
       "respiration": ["Respiration guidée", "La cohérence cardiaque en 5 minutes"],
-      "sphere": ["Inspirer, expirer", "Une bulle de chewing-gum respire avec toi, voix comprise"],
+      "sphere": ["Inspirer, expirer", "Une bulle de lumière respire avec toi, voix comprise"],
       "stress": ["Test de stress", "Fais le point sur ton stress"],
       "sommeil": ["Test sommeil", "Fais le point sur tes nuits"],
       "bodyscan": ["Body scan guidé", "Traverse ton corps zone par zone"],
@@ -462,7 +462,7 @@
      "p2": ["Tu peux revenir en arrière à tout moment avec la flèche. Rien ne t’oblige à répondre vite."]},
     {"id": "familles", "h2": "Les six familles de méditation du test", "toc": "Les six familles",
      "p": ["Le test range les séances de l’app en six grandes familles. Chacune répond à un besoin différent."],
-     "cards": [["Le souffle qui apaise", "Tu suis ta respiration et tu la ralentis. C’est la porte la plus simple pour calmer le corps. Une bulle de chewing-gum t’aide à [inspirer et expirer](/fr/outils/inspirer-expirer.html) sans compter."],
+     "cards": [["Le souffle qui apaise", "Tu suis ta respiration et tu la ralentis. C’est la porte la plus simple pour calmer le corps. Une bulle de lumière t’aide à [inspirer et expirer](/fr/outils/inspirer-expirer.html) sans compter."],
                ["La détente du corps", "Tu traverses le corps zone par zone pour relâcher les tensions. Elle aide beaucoup le soir, avant de dormir. Pour t’y initier, le [body scan guidé](/fr/outils/body-scan-guide.html) du site t’emmène de la tête aux pieds en 17 minutes."],
                ["La pleine conscience", "Tu observes le souffle, les sons et les pensées sans juger. Voici [la pleine conscience expliquée simplement](/fr/blog/pleine-conscience-definition.html)."],
                ["La bienveillance", "Tu cultives la douceur envers toi et les autres. La [méditation metta](/fr/blog/meditation-bienveillance-metta.html) en est la forme la plus connue."],

@@ -1,7 +1,7 @@
 {
  "slug": "inspirer-expirer",
  "mots": {
-  "_note": "08-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « respiration carrée », « respiration 4-7-8 » et « cohérence cardiaque » appartiennent à des articles du blog et à l’exercice guidé (/fr/exercice-de-respiration-coherence-cardiaque.html) ; « respiration pour dormir » à une séance : cette page vise l’immersion (suivre une bulle de chewing-gum qui respire) et fait des liens vers eux.",
+  "_note": "08-12 — Keyword Planner (~/Documents/outils-meditadream-0812/kp/par-outil.txt). « respiration carrée », « respiration 4-7-8 » et « cohérence cardiaque » appartiennent à des articles du blog et à l’exercice guidé (/fr/exercice-de-respiration-coherence-cardiaque.html) ; « respiration pour dormir » à une séance : cette page vise l’immersion (suivre une bulle de lumière qui respire) et fait des liens vers eux.",
   "principal": {
    "mot": "inspirer expirer",
    "volume": 1600
@@ -50,19 +50,18 @@
   ]
  },
  "seo": "Inspirer expirer : respiration profonde guidée par une bulle",
- "desc": "Inspirer, expirer avec une bulle de chewing-gum : elle gonfle quand tu expires. Respiration profonde guidée par la voix, en plein écran. Gratuit.",
+ "desc": "Inspirer, expirer avec une bulle de lumière : elle grandit quand tu inspires. Respiration profonde guidée par la voix, en plein écran. Gratuit.",
  "h1": "Inspirer, expirer : la bulle qui respire avec toi",
  "image_sujet": "Inspirer expirer",
  "legende": "Ton souffle monte comme une spirale, puis redescend tout doucement.",
  "fil": "Inspirer expirer",
  "court": "Inspirer, expirer",
- "carte": "Une bulle de chewing-gum respire avec toi, voix comprise.",
- "lead": "Expire, la bulle de chewing-gum gonfle. Inspire, elle dégonfle. Ferme les yeux si tu veux : la voix te guide. Une **respiration profonde**, sans rien compter.",
+ "carte": "Une bulle de lumière respire avec toi, voix comprise.",
+ "lead": "Inspire, la bulle de lumière grandit. Expire, elle se vide. Ferme les yeux si tu veux : la voix te guide. Une **respiration profonde**, sans rien compter.",
  "outil": {
-  "aria": "Inspirer, expirer avec la bulle de chewing-gum",
+  "aria": "Inspirer, expirer avec la bulle de lumière",
   "repos": "Inspire, expire",
-  "pop": "Pop !",
-  "femme_alt": "Jeune femme qui fait une bulle de chewing-gum rose, dessinée aux crayons de couleur",
+  "femme_alt": "Jeune femme aux yeux fermés qui respire, dessinée aux crayons de couleur",
   "commencer": "Commencer",
   "reprendre": "Reprendre",
   "pauser": "Pause",
@@ -141,7 +140,7 @@
   "stats_ici": "Séances ici : {n}",
   "fin_p": "Reste un instant sans rien faire. Laisse ton souffle reprendre son propre rythme.",
   "encore": "Respirer encore",
-  "partage": "Je viens de respirer avec une bulle de chewing-gum. Inspirer, expirer : c’est gratuit et ça fait du bien.",
+  "partage": "Je viens de respirer avec une bulle de lumière. Inspirer, expirer : c’est tout simple, et c’est gratuit.",
   "fin_seances": "Pour continuer dans l’app",
   "pourquoi_fin": {
    "corps04": "Une respiration lumineuse qui traverse le corps.",
@@ -185,7 +184,7 @@
    "def": "La **respiration profonde** est un souffle lent et ample. Tu inspires par le nez en laissant le ventre se gonfler. Puis tu expires sans forcer, un peu plus longtemps.",
    "p": [
     "Inspirer, expirer : ce geste est si simple qu’on l’oublie. Le ralentir quelques minutes aide souvent l’esprit à se poser.",
-    "Dans cet exercice de respiration profonde, une jeune femme dessinée te donne le tempo. Sa bulle de chewing-gum gonfle quand tu expires et dégonfle quand tu inspires. Tu n’as plus rien à compter."
+    "Dans cet exercice de respiration profonde, une jeune femme dessinée te donne le tempo. Derrière elle, une bulle de lumière grandit quand tu inspires et se vide quand tu expires. Tu n’as plus rien à compter."
    ]
   },
   {
@@ -204,7 +203,7 @@
     ],
     [
      "Appuie sur Commencer",
-     "Vide d’abord tes poumons. Puis inspire quand la bulle dégonfle et expire quand elle gonfle."
+     "Vide d’abord tes poumons. Puis inspire quand la bulle grandit et expire quand elle se vide."
     ],
     [
      "Passe en plein écran",
@@ -212,7 +211,7 @@
     ]
    ],
    "p2": [
-    "L’anneau derrière elle montre tout le cycle. Un point lumineux y avance pour te dire où tu en es. À la fin, la bulle éclate : garde le sourire.",
+    "L’anneau derrière la jeune femme montre tout le cycle. Un point lumineux y avance pour te dire où tu en es. Quand elle expire, un souffle bleu s’échappe : laisse partir le tien avec lui.",
     "Tes réglages restent dans ce navigateur. La prochaine fois, il suffit d’appuyer sur Commencer."
    ]
   },
