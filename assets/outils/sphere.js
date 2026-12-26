@@ -1,7 +1,7 @@
 /* MeditaDream · « inspirer expirer » (08-12-2026 ; dans l'app : « Respire à ton rythme »). Dépend de commun.js (window.MDO), de
    respiration/femme.js (window.MDFemme) et de respiration/voix.js (window.MDVoix). Même moteur que assets/outils/sphere/bulle-de-verre.js (rythmes,
    durées, consignes vocales, note douce, bol de fin, pause, plein écran, mémoire des réglages) : seul le dessin change.
-   26-12 (Edouard : « enlève la femme avec la bulle de chewing-gum et mets la même que pour l'autre outil de respiration ») : la femme de
+   26-12 : la même jeune femme que l'autre outil de respiration remplace l'ancien dessin. La femme de
    « Respiration guidée », son souffle bleu qui sort à l'expiration et revient à l'inspiration ; la poitrine, les épaules et la cape suivent
    (WebGL, femme.js). Derrière elle, une bulle de lumière grandit quand on inspire et se vide quand on expire, dans l'anneau du
    cycle (trait : inspire et expire ; perles : rétentions ; losange doré au début de chaque temps), où une petite comète
@@ -665,6 +665,8 @@
   if ('ResizeObserver' in window) new ResizeObserver(function () { tient(); }).observe($('.sp-r'));
   else window.addEventListener('resize', function () { tient(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tient(); });
+  // le décompte a sa propre graisse : lue dès l'ouverture, sinon le premier chiffre s'écrit un instant dans une autre police
+  if (document.fonts && document.fonts.load) document.fonts.load('500 44px "Cormorant Garamond"', '0').catch(function () {});
   taille(); mode('repos');
   // l'app se fait connaître avant la page (iPhone) ou jusqu'à 1 s après son chargement (Android)
   modeApp(); document.addEventListener('DOMContentLoaded', modeApp);
