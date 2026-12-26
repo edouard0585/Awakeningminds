@@ -163,7 +163,7 @@
       if (!voix()) dire(T.phases[ph.nom] + (ph.cote ? ' ' + T.cotes[ph.cote] : ''));
     } else if (etat === 'pause') ecrire('mot', el.mot, T.en_pause);
     else ecrire('mot', el.mot, etat === 'fin' ? '✦' : T.pret);
-    ecrire('compte', el.compte, actif ? String(sec) : '');
+    ecrire('compte', el.compte, etat === 'cours' ? String(sec) : '');   // 26-12 : en pause, « En pause » seul (« En pause 2 » ne voulait rien dire)
     if (el.sous) ecrire('sous', el.sous, etat === 'cours' ? ph.sous : '');                 // 18-12 : « narine gauche », « par la bouche »
     if (el.nez && ph.cote) {                                                                // 18-12 : respiration alternée, le petit nez
       attribut('cote', el.nez, 'data-cote', ph.cote); attribut('sens', el.nez, 'data-sens', ph.nom === 'expire' ? 'out' : 'in');

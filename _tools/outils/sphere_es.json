@@ -55,8 +55,8 @@
  "carte": "Una pompa de chicle respira contigo, con voz en español.",
  "lead": "Exhala y la pompa de chicle crece. Inhala y se desinfla. Cierra los ojos si quieres: una voz en español te guía. Una **respiración profunda**, sin contar nada.",
  "outil": {
-  "aria": "Inhala, exhala con la pompa de chicle",
-  "repos": "Inhala, exhala",
+  "aria": "Inspira, exhala con la pompa de chicle",
+  "repos": "Inspira, exhala",
   "pop": "¡Pop!",
   "femme_alt": "Mujer joven que hace una pompa de chicle rosa, dibujada con lápices de colores",
   "commencer": "Empezar",
@@ -137,7 +137,7 @@
   "stats_ici": "Sesiones aquí: {n}",
   "fin_p": "Quédate un momento sin hacer nada. Deja que tu respiración recupere su propio ritmo.",
   "encore": "Respirar otra vez",
-  "partage": "Acabo de respirar con una pompa de chicle. Inhala, exhala: es gratis y sienta muy bien.",
+  "partage": "Acabo de respirar con una pompa de chicle. Inspira, exhala: es gratis y sienta muy bien.",
   "fin_seances": "Para seguir en la app",
   "pourquoi_fin": {
    "corps04": "Una respiración luminosa que recorre todo el cuerpo.",
@@ -149,7 +149,7 @@
    "corpsc03": "Soltar todo esfuerzo y dejar que llegue el sueño.",
    "reves02": "Deslizarte hacia el sueño sin retener nada."
   },
-  "fin_app": "En la app MeditaDream, el temporizador tiene un «gong alterno»: un gong para inhalar y otro para exhalar. Respiras con los ojos cerrados, con {meds} meditaciones guiadas al lado. Gratis, sin publicidad ni cuenta.",
+  "fin_app": "En la app MeditaDream, el temporizador tiene un «gong alterno»: un gong para inspirar y otro para exhalar. Respiras con los ojos cerrados, con {meds} meditaciones guiadas al lado. Gratis, sin publicidad ni cuenta.",
   "dire_debut": "La sesión empieza. Primero vacía los pulmones.",
   "dire_fin": "La sesión ha terminado.",
   "dire_pause": "Sesión en pausa.",
@@ -164,7 +164,7 @@
   },
   "stats_suite": "{n} días seguidos",
   "rappel": "Recordármelo cada día",
-  "rappel_titre": "Inhala, exhala: {m} min",
+  "rappel_titre": "Inspira, exhala: {m} min",
   "rappel_desc": "Tu momento para respirar te espera en MeditaDream.",
   "rappel_fichier": "recordatorio-respiracion",
   "rappel_ok": "Un aviso cada día a las {h}, la hora en que empezaste. Abre el archivo para añadirlo a tu calendario.",

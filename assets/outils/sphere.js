@@ -413,7 +413,7 @@
     el.go.hidden = e === 'fin';
     el.fr.disabled = el.fd.disabled = e === 'cours' || e === 'pause';
     if (e !== 'cours') el.mot.classList.remove('sp-l');
-    if (e === 'pause') { ecrit('mot', el.mot, M.t('en_pause')); }
+    if (e === 'pause') { ecrit('mot', el.mot, M.t('en_pause')); ecrit('compte', el.compte, ''); }   // 26-12 : sans la seconde où l'on s'est arrêté (« En pause 2 »)
     if (e === 'repos') { ecrit('mot', el.mot, M.t('repos')); ecrit('compte', el.compte, ''); ecrit('i1', el.i1, ''); ecrit('i2', el.i2, ''); }
     if (e === 'fin') { ecrit('mot', el.mot, popA && !M.reduit ? '' : M.t('pop')); ecrit('compte', el.compte, ''); }
     if (e !== 'fin') { popA = 0; popDit = false; root.classList.remove('sp-finie'); }
@@ -591,9 +591,7 @@
         prochain = p ? p.k + 1 : Math.min(prochain, 0);   // -1 : la première consigne attend encore l'horloge audio
         tic(now);
       } else {
-        var q = position(eVis = ecoule(now));
-        ecrit('compte', el.compte, String(Math.min(Math.ceil(q.d), Math.floor(q.dans) + 1)));
-        infos(eVis);
+        infos(eVis = ecoule(now));      // en pause, pas de seconde affichée : elle revient à la reprise
       }
     }
     dessine(now / 1000);
