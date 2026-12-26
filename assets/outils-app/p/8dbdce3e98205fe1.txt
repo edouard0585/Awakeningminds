@@ -409,6 +409,9 @@
       var l0 = root.querySelector('label[for=ga-duree-0]');
       K0 = unis(GV[0].k); el.k.textContent = K0; if (l0) l0.textContent = Math.floor(G.duree / 60) + ' min';
       pose(0); A.src = SRC;
+      // 26-12 : une même durée ne s'affiche qu'une fois (une voix peut dire la séance d'origine en 20 min, à côté du choix « 20 min »)
+      var egale = Math.floor(G.duree / 60), dbl = VS[egale] && root.querySelector('#ga-duree-' + egale), ldbl = dbl && root.querySelector('label[for=ga-duree-' + egale + ']');
+      if (dbl) { dbl.remove(); if (ldbl) ldbl.remove(); }
     }
     var d0 = +M.lit('ga_' + G.cle + '_duree', 0) || 0, rd = VS[d0] && root.querySelector('#ga-duree-' + d0);
     if (rd) { rd.checked = true; pose(d0); A.src = SRC; }
