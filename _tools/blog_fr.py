@@ -376,6 +376,7 @@ def render_article(bb, a0, arts, lang='fr'):
              else f'<div class="inv-mast seul"><span class="inv-kicker">{E(ui["kicker"])}</span></div>' if inv else '')
           + (f'<a class="cat" href="{hl}">' if hl else '<span class="cat">') + E(GL.get(a["group"], "Meditation"))
           + ('</a>' if hl else '</span>') + f'<h1>{E(a["title"])}</h1>'
+          + (f'<p class="inv-sous">{E(ui["sous"])}</p>' if ui.get('sous') else '')   # 27-12 : sous-titre de l'auteur invité (facultatif)
           + (f'<p class="inv-par">{E(ui["par"])}</p>' if ui.get('par') else ''))
     h += (f'<div class="meta"><span>{E(t["published_on"])} {E(bb.fmt_date(a["published"], lang))}</span>'
           f'<span>{mins} {E(t["read"])}</span></div></div>')

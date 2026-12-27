@@ -1,5 +1,50 @@
 [
  {
+  "num": 1005,
+  "slug": "preparer-son-corps-meditation-respiration-plantes",
+  "title": "Stress du quotidien et sommeil agité : 3 rituels naturels de naturopathe pour préparer son corps à la méditation",
+  "seo_title": "Préparer son corps à la méditation : 3 rituels naturels",
+  "desc": "Respiration, plantes et soirée sans écran : un naturopathe partage trois rituels naturels pour préparer son corps à la méditation, le soir.",
+  "lead": "S’asseoir pour méditer lorsque le mental s’emballe ou que le corps est tendu peut parfois ressembler à un véritable défi. Et si la clé d’une séance réussie se trouvait dans la préparation physiologique de votre organisme ? En tant que naturopathe, je vous partage trois réflexes simples et naturels pour apaiser votre système nerveux et plonger sereinement dans l’instant présent.",
+  "kw": "méditation, naturopathie, gestion du stress, cohérence cardiaque, plantes apaisantes, sommeil naturel, système nerveux, relaxation, bien-être, santé naturelle",
+  "photo": {
+   "src": "invites/meditation-du-soir-fenetre-passiflore.webp",
+   "src_s": "invites/meditation-du-soir-fenetre-passiflore-640.webp",
+   "vig": "invites/meditation-du-soir-fenetre-passiflore-vignette.webp",
+   "w": 1200,
+   "h": 896,
+   "alt": "Dessin à l’aquarelle : une femme médite le soir devant une fenêtre ouverte entourée de passiflores, près d’une tisane, d’un bouquet de lavande et d’une bougie"
+  },
+  "schemas": [],
+  "insert": null,
+  "faq": [],
+  "sources": [],
+  "group": "sommeil",
+  "photos": [],
+  "publish_at": "2026-12-27T14:59",
+  "published": "2026-12-27",
+  "modified": "2026-12-27",
+  "invite": {
+   "sans_app": true,
+   "sans_liens": true,
+   "site": "https://lifeline-naturo.fr/",
+   "auteur": "Jean-Michel Griveau",
+   "type": "Person",
+   "initiales": "JMG",
+   "photo_en_tete": true,
+   "ui": {
+    "fr": {
+     "kicker": "Article invité",
+     "sous": "Respiration, plantes apaisantes et hygiène du soir : découvrez comment calmer le système nerveux avant même de fermer les yeux.",
+     "par": "Par Jean-Michel Griveau, naturopathe",
+     "auteur": "Jean-Michel Griveau",
+     "role": "Naturopathe, LifeLine Service à Cusset",
+     "btn": "Visiter lifeline-naturo.fr"
+    }
+   }
+  }
+ },
+ {
   "num": 1004,
   "slug": "meditation-et-confiance-en-soi-ainoa-espejo",
   "title": "Méditation et confiance en soi (article invité d’Ainoa Espejo, en espagnol seulement)",
