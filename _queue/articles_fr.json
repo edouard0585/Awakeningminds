@@ -2,11 +2,11 @@
  {
   "num": 1005,
   "slug": "preparer-son-corps-meditation-respiration-plantes",
-  "title": "Stress du quotidien et sommeil agité : 3 rituels naturels de naturopathe pour préparer son corps à la méditation",
+  "title": "3 rituels naturels de naturopathe pour préparer son corps à la méditation",
   "seo_title": "Préparer son corps à la méditation : 3 rituels naturels",
   "desc": "Respiration, plantes et soirée sans écran : un naturopathe partage trois rituels naturels pour préparer son corps à la méditation, le soir.",
-  "lead": "S’asseoir pour méditer lorsque le mental s’emballe ou que le corps est tendu peut parfois ressembler à un véritable défi. Et si la clé d’une séance réussie se trouvait dans la préparation physiologique de votre organisme ? En tant que naturopathe, je vous partage trois réflexes simples et naturels pour apaiser votre système nerveux et plonger sereinement dans l’instant présent.",
-  "kw": "méditation, naturopathie, gestion du stress, cohérence cardiaque, plantes apaisantes, sommeil naturel, système nerveux, relaxation, bien-être, santé naturelle",
+  "lead": "S’asseoir pour méditer lorsque le mental s’emballe ou que le corps est tendu peut parfois ressembler à un véritable défi. Et si la clé d’une séance réussie se trouvait dans la préparation physiologique de votre organisme ? En tant que naturopathe, je vous partage trois réflexes simples et naturels qui pourraient vous aider à vous détendre et à plonger plus sereinement dans l’instant présent.",
+  "kw": "méditation, naturopathie, cohérence cardiaque, respiration, plantes, rituel du soir, relaxation, bien-être",
   "photo": {
    "src": "invites/meditation-du-soir-fenetre-passiflore.webp",
    "src_s": "invites/meditation-du-soir-fenetre-passiflore-640.webp",
@@ -19,7 +19,7 @@
   "insert": null,
   "faq": [],
   "sources": [],
-  "group": "sommeil",
+  "group": "vie",
   "photos": [],
   "publish_at": "2026-12-27T14:59",
   "published": "2026-12-27",
@@ -35,11 +35,12 @@
    "ui": {
     "fr": {
      "kicker": "Article invité",
-     "sous": "Respiration, plantes apaisantes et hygiène du soir : découvrez comment calmer le système nerveux avant même de fermer les yeux.",
+     "sous": "Respiration, plantes et hygiène du soir : trois gestes qui pourraient vous aider à vous poser avant même de fermer les yeux.",
      "par": "Par Jean-Michel Griveau, naturopathe",
      "auteur": "Jean-Michel Griveau",
      "role": "Naturopathe, LifeLine Service à Cusset",
-     "btn": "Visiter lifeline-naturo.fr"
+     "btn": "Visiter lifeline-naturo.fr",
+     "cta_p": "MeditaDream est une application de méditation gratuite : {meds} méditations guidées et {worlds} mondes immersifs en français, sans abonnement, sans publicité, sans compte, et hors ligne une fois les séances téléchargées."
     }
    }
   }
