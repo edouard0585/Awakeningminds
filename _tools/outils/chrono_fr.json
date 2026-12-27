@@ -119,7 +119,7 @@
   ],
   "seances": ["learnFirstSilence", "appren08", "appren05", "tradi02", "appren01"],
   "pourquoi": {
-   "learnFirstSilence": "Cinq minutes pour apprivoiser le silence.",
+   "learnFirstSilence": "Six minutes pour apprivoiser le silence.",
    "appren08": "Comprendre l’attention, puis la pratiquer.",
    "appren05": "Regarder passer tes pensées, sans les suivre.",
    "tradi02": "Shamatha, pour une attention claire et stable.",
@@ -211,7 +211,7 @@
   "partage_t": "Je viens de méditer {t} en silence avec ce chronomètre gratuit.",
   "fin_seances": "Pour aller plus loin, une méditation guidée :",
   "fin_pq": {
-   "learnFirstSilence": "Cinq minutes pour apprivoiser le silence.",
+   "learnFirstSilence": "Six minutes pour apprivoiser le silence.",
    "appren08": "Comprendre l’attention, puis la pratiquer.",
    "appren05": "Regarder passer tes pensées, sans les suivre.",
    "tradi02": "Shamatha, pour une attention claire et stable."

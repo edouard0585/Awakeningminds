@@ -2244,6 +2244,49 @@
     "Puis ouvre.",
     "Ne cherche pas immédiatement une date."
    ]
+  },
+  "dragon01": {
+   "titre": "Survoler les chutes Victoria avec ton dragon",
+   "duree": 290.5,
+   "theme": "dragon",
+   "texte": [
+    "Installe-toi confortablement et ferme doucement les yeux.",
+    "Inspire tranquillement par le nez, puis expire sans effort.",
+    "Relâche tes épaules, ton visage et tes mains.",
+    "Imagine que tu te trouves au milieu d’une vaste prairie africaine.",
+    "De grands arbres aux branches étendues se détachent sur un ciel bleu lumineux.",
+    "De hautes herbes ondulent sous une brise agréablement chaude.",
+    "Des oiseaux multicolores traversent le ciel.",
+    "Ton dragon apparaît au loin, ses écailles scintillant au soleil.",
+    "Il se pose dans l’herbe et incline la tête pour t’accueillir.",
+    "Approche-toi de lui et pose ta main contre son cou.",
+    "Ressens sa chaleur et sa présence rassurante.",
+    "Monte sur son dos et installe-toi entre ses ailes.",
+    "Lentement, il prend son envol.",
+    "Ses grandes ailes claquent, tu sens ton corps s’emporter à chacun de ses mouvements.",
+    "Les arbres deviennent de plus en plus petits.",
+    "Un vent chaud, parfumé d’herbe au parfum de citronnelle, glisse sur tes bras et ton front.",
+    "Vous survolez des girafes, des éléphants qui se rafraîchissent près d’une rivière et des centaines d’oiseaux blancs.",
+    "Plus loin, un troupeau d’hippopotames avance tranquillement au bord d’un étang.",
+    "Ton dragon glisse jusqu’au ras du sol et vole à côté d’eux.",
+    "Au loin, tu commences à entendre un grondement profond.",
+    "Un fleuve gigantesque apparaît devant toi.",
+    "Ses eaux se précipitent dans une immense faille rocheuse, formant un rideau de cascades de plus d’un kilomètre de largeur.",
+    "Des colonnes de brume s’élèvent vers le ciel.",
+    "Ce sont les chutes Victoria.",
+    "Les habitants de la région les appellent « la fumée qui gronde ».",
+    "Ton dragon descend lentement vers les cascades.",
+    "De fines gouttelettes rafraîchissent ton visage.",
+    "Sur tes lèvres, elles ont le goût de l’eau de pluie.",
+    "Plusieurs arcs-en-ciel apparaissent au milieu de la brume, comme des ponts colorés suspendus dans les airs.",
+    "Respire naturellement.",
+    "À chaque expiration, imagine que tu relâches une petite tension.",
+    "Ton dragon traverse l’un de ces arcs-en-ciel.",
+    "Des couleurs lumineuses dansent autour de vous.",
+    "Soudain, il s’incline sur le côté pour longer les chutes.",
+    "Tiens-toi bien à lui.",
+    "Il se redresse en souplesse et un petit rire t’échappe."
+   ]
   }
  },
  "en": {
@@ -2333,7 +2376,8 @@
     "Then slowly let the scene drift away.",
     "Your refuge hasn’t disappeared.",
     "Come back to your refuge for ten seconds a day, without waiting until you need it."
-   ]
+   ],
+   "entiere": true
   },
   "corpsc03": {
    "titre": "Drifting into Sleep",
@@ -3468,7 +3512,8 @@
     "Look around you again.",
     "If it comes back, repeat: an object, a sound and your feet.",
     "One moment at a time."
-   ]
+   ],
+   "entiere": true
   },
   "4minut06": {
    "titre": "Calming Down After an Argument",
@@ -3509,7 +3554,8 @@
     "Your shoulders.",
     "You can return to this conversation later.",
     "But maybe with the temperature turned down a few degrees."
-   ]
+   ],
+   "entiere": true
   },
   "buddhi02": {
    "titre": "The Eleven Faces of Avalokiteśvara",
@@ -4425,6 +4471,44 @@
     "Hand.",
     "Then open it.",
     "Don't try to guess the year right away."
+   ]
+  },
+  "dragon02": {
+   "titre": "Discovering Machu Picchu with Your Dragon",
+   "duree": 297.9,
+   "theme": "dragon",
+   "texte": [
+    "Gently close your eyes and let your body become as steady as a mountain.",
+    "Take a few moments to observe your breathing.",
+    "You do not need to change it.",
+    "Simply notice the air flowing in and out.",
+    "Imagine yourself on a green plateau surrounded by immense mountains.",
+    "Their pointed peaks rise above a sea of white clouds.",
+    "Wildflowers grow between the stones as sunlight illuminates the valleys.",
+    "Your dragon is waiting at the edge of the plateau.",
+    "Tiny drops of dew sparkle on its scales.",
+    "Climb onto its back and feel those cool drops beneath your palms.",
+    "You gently take flight above the Andes mountain range.",
+    "The crisp mountain air brushes your cheeks, and you hear its wings beating.",
+    "You cross deep valleys, fly over waterfalls and glimpse small villages surrounded by green fields.",
+    "A mountain lake reflects snow-covered peaks like an enormous mirror.",
+    "Notice each detail without trying to retain every image.",
+    "Simply let your attention rest on whatever appears.",
+    "In the distance, an ancient stone city emerges on a mountaintop.",
+    "Dozens of gray-walled buildings are arranged around squares and stairways.",
+    "Vast grassy terraces descend along the slopes like the steps of a gigantic staircase.",
+    "This is Machu Picchu, an ancient Inca city.",
+    "At the very top, a carved stone is called “the hitching post of the sun.”",
+    "Your dragon lands on an imaginary terrace overlooking the city.",
+    "Thick-fleeced llamas wander through the grass.",
+    "Climb down from its back.",
+    "Walk slowly beside it.",
+    "With each step, mentally feel your feet touching the ground.",
+    "One step at a time.",
+    "One breath at a time.",
+    "You pass between two ancient walls made of large, perfectly fitted stones.",
+    "They hold together without mortar, and not even a sheet of paper could slip between them.",
+    "Brush them with your fingertips and feel the sun’s warmth in the stone."
    ]
   }
  },
@@ -6224,6 +6308,43 @@
     "Mano.",
     "Después abre.",
     "No busques inmediatamente una fecha."
+   ]
+  },
+  "dragon01": {
+   "titre": "Sobrevolar las cataratas Victoria con tu dragón",
+   "duree": 290.7,
+   "theme": "dragon",
+   "texte": [
+    "Ponte en una posición cómoda y cierra suavemente los ojos.",
+    "Inspira tranquilamente por la nariz y después exhala sin esfuerzo.",
+    "Relaja los hombros, el rostro y las manos.",
+    "Imagina que te encuentras en medio de una extensa pradera africana.",
+    "Grandes árboles de ramas extendidas destacan sobre un cielo azul luminoso.",
+    "Las hierbas altas se mecen con una brisa agradablemente cálida.",
+    "Aves multicolores cruzan el cielo.",
+    "Tu dragón aparece a lo lejos, con sus escamas brillando al sol.",
+    "Se posa sobre la hierba e inclina la cabeza para darte la bienvenida.",
+    "Acércate y apoya la mano en su cuello.",
+    "Siente su calor y su presencia tranquilizadora.",
+    "Sube a su lomo y acomódate entre sus alas.",
+    "Lentamente, tu dragón emprende el vuelo.",
+    "Sus grandes alas baten con fuerza y sientes que tu cuerpo se deja llevar con cada uno de sus movimientos.",
+    "Los árboles se hacen cada vez más pequeños.",
+    "Un viento cálido, perfumado de hierba con aroma a citronela, se desliza por tus brazos y tu frente.",
+    "Sobrevuelas jirafas y cientos de aves blancas. Unos elefantes se refrescan junto a un río.",
+    "Más lejos, una manada de hipopótamos avanza tranquilamente por la orilla de una laguna.",
+    "Tu dragón se desliza hasta quedar a ras del suelo y vuela junto a ellos.",
+    "A lo lejos, empiezas a oír un rumor profundo.",
+    "Un río gigantesco aparece ante ti.",
+    "Sus aguas se precipitan por una inmensa garganta rocosa, formando una cortina de cascadas de más de un kilómetro de anchura.",
+    "Columnas de niebla se elevan hacia el cielo.",
+    "Son las cataratas Victoria.",
+    "Los habitantes de la región las llaman «el humo que truena».",
+    "Tu dragón desciende lentamente hacia las cascadas.",
+    "Finas gotas refrescan tu rostro.",
+    "En tus labios, saben a agua de lluvia.",
+    "Varios arcoíris aparecen entre la niebla, como puentes de colores suspendidos en el aire.",
+    "Respira con naturalidad."
    ]
   }
  }

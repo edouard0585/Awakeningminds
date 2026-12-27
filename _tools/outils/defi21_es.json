@@ -150,10 +150,10 @@
     ],
     "seances": ["learnFirstSilence", "4minut10", "4minut09", "4minut01", "appren02"],
     "pourquoi": {
-      "learnFirstSilence": "Cinco minutos para descubrir el silencio, con suavidad.",
-      "4minut10": "Tres minutos para recuperar el impulso cuando baja la motivación.",
-      "4minut09": "Tres minutos para los días en que te apetece dejarlo todo.",
-      "4minut01": "Cuatro minutos de refugio: tu versión mínima para los días con prisa.",
+      "learnFirstSilence": "Siete minutos para descubrir el silencio, con suavidad.",
+      "4minut10": "Cuatro minutos para recuperar el impulso cuando baja la motivación.",
+      "4minut09": "Cuatro minutos para los días en que te apetece dejarlo todo.",
+      "4minut01": "Cinco minutos de refugio: tu versión mínima para los días con prisa.",
       "appren02": "Una sesión más larga para aprender a volver, incluso después de un despiste."
     }
   },

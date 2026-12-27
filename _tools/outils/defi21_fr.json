@@ -149,9 +149,9 @@
     ],
     "seances": ["learnFirstSilence", "4minut10", "4minut09", "4minut01", "appren02"],
     "pourquoi": {
-      "learnFirstSilence": "Cinq minutes pour découvrir le silence, en douceur.",
+      "learnFirstSilence": "Six minutes pour découvrir le silence, en douceur.",
       "4minut10": "Trois minutes pour retrouver l’élan quand la motivation baisse.",
-      "4minut09": "Trois minutes pour les jours où tu as envie de tout arrêter.",
+      "4minut09": "Quatre minutes pour les jours où tu as envie de tout arrêter.",
       "4minut01": "Quatre minutes de refuge : ta version minimale pour les jours chargés.",
       "appren02": "Une séance plus longue pour apprendre à revenir, même après un écart."
     }

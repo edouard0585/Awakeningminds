@@ -12,15 +12,15 @@
     "es": "Nueve sesiones para sentar las bases: la atención, la respiración y el cuerpo."
    },
    "count": 9,
-   "min": 5,
-   "max": 19,
+   "min": 6,
+   "max": 20,
    "levels": [
     "beginner"
    ],
    "meds": [
     {
      "id": "appren01",
-     "dur": 17,
+     "dur": 18,
      "level": "beginner",
      "title": {
       "fr": "Le balayage corporel — Cartographier le corps de l’intérieur",
@@ -33,14 +33,14 @@
       "es": "Recorrer el cuerpo como un mapa aún imperfecto, región por región, aprendiendo primero a sentir antes de cambiar."
      },
      "durs": {
-      "fr": 17,
-      "en": 17,
-      "es": 19
+      "fr": 18,
+      "en": 21,
+      "es": 20
      }
     },
     {
      "id": "appren02",
-     "dur": 13,
+     "dur": 14,
      "level": "beginner",
      "title": {
       "fr": "Stabiliser l’attention sur le souffle — Le fil d’Ariane",
@@ -53,14 +53,14 @@
       "es": "Hacer de la respiración un punto de encuentro: volver a ella cada vez que la atención se aleja, sin respirar perfectamente."
      },
      "durs": {
-      "fr": 13,
-      "en": 13,
-      "es": 15
+      "fr": 14,
+      "en": 17,
+      "es": 16
      }
     },
     {
      "id": "appren03",
-     "dur": 14,
+     "dur": 15,
      "level": "beginner",
      "title": {
       "fr": "Distinguer sensation, émotion et pensée — Les trois couches de l’expérience",
@@ -73,9 +73,9 @@
       "es": "Aprender a distinguir lo que siente el cuerpo, lo que colorea la emoción y lo que cuenta el pensamiento."
      },
      "durs": {
-      "fr": 14,
-      "en": 14,
-      "es": 16
+      "fr": 15,
+      "en": 17,
+      "es": 17
      }
     },
     {
@@ -94,13 +94,13 @@
      },
      "durs": {
       "fr": 12,
-      "en": 12,
-      "es": 13
+      "en": 14,
+      "es": 14
      }
     },
     {
      "id": "appren05",
-     "dur": 15,
+     "dur": 16,
      "level": "beginner",
      "title": {
       "fr": "Observer les pensées — Regarder passer les trains",
@@ -113,14 +113,14 @@
       "es": "Ver pasar los pensamientos como trenes: verlos llegar, nombrarlos, dejarlos marchar."
      },
      "durs": {
-      "fr": 15,
-      "en": 15,
-      "es": 17
+      "fr": 16,
+      "en": 18,
+      "es": 18
      }
     },
     {
      "id": "appren06",
-     "dur": 13,
+     "dur": 14,
      "level": "beginner",
      "title": {
       "fr": "Manger en pleine conscience — Redécouvrir une bouchée",
@@ -133,14 +133,14 @@
       "es": "Un solo bocado, tomado despacio: textura, olor, sabor, hasta redescubrir un gesto cotidiano."
      },
      "durs": {
-      "fr": 13,
-      "en": 13,
-      "es": 15
+      "fr": 14,
+      "en": 16,
+      "es": 16
      }
     },
     {
      "id": "appren07",
-     "dur": 19,
+     "dur": 20,
      "level": "beginner",
      "title": {
       "fr": "La conscience des cinq sens — Ouvrir les cinq portes",
@@ -153,14 +153,14 @@
       "es": "Abrir una a una las cinco ventanas de la conciencia —vista, oído, tacto, olfato, gusto— y dejarlas todas abiertas."
      },
      "durs": {
-      "fr": 19,
-      "en": 19,
-      "es": 22
+      "fr": 20,
+      "en": 23,
+      "es": 23
      }
     },
     {
      "id": "learnFirstSilence",
-     "dur": 5,
+     "dur": 6,
      "level": "beginner",
      "title": {
       "fr": "Première méditation silencieuse",
@@ -173,9 +173,9 @@
       "es": "Una primera sesión con verdaderos silencios: no son vacío, son la práctica misma."
      },
      "durs": {
-      "fr": 5,
-      "en": 5,
-      "es": 6
+      "fr": 6,
+      "en": 7,
+      "es": 7
      }
     },
     {
@@ -194,8 +194,8 @@
      },
      "durs": {
       "fr": 6,
-      "en": 6,
-      "es": 6
+      "en": 7,
+      "es": 7
      }
     }
    ]
@@ -213,7 +213,7 @@
    },
    "count": 11,
    "min": 3,
-   "max": 4,
+   "max": 5,
    "levels": [
     "beginner"
    ],
@@ -234,13 +234,13 @@
      },
      "durs": {
       "fr": 4,
-      "en": 4,
+      "en": 5,
       "es": 5
      }
     },
     {
      "id": "4minut02",
-     "dur": 4,
+     "dur": 5,
      "level": "beginner",
      "title": {
       "fr": "Le souvenir heureux en trois sens",
@@ -253,14 +253,14 @@
       "es": "Recuperar un recuerdo feliz a través de la imagen, el sonido y la sensación, hasta que caliente el presente."
      },
      "durs": {
-      "fr": 4,
-      "en": 4,
+      "fr": 5,
+      "en": 6,
       "es": 5
      }
     },
     {
      "id": "4minut03",
-     "dur": 3,
+     "dur": 4,
      "level": "beginner",
      "title": {
       "fr": "La gratitude précise",
@@ -273,8 +273,8 @@
       "es": "Elegir una cosa concreta que se aprecia sinceramente y darle toda la atención."
      },
      "durs": {
-      "fr": 3,
-      "en": 3,
+      "fr": 4,
+      "en": 4,
       "es": 4
      }
     },
@@ -294,8 +294,8 @@
      },
      "durs": {
       "fr": 4,
-      "en": 4,
-      "es": 4
+      "en": 5,
+      "es": 5
      }
     },
     {
@@ -314,7 +314,7 @@
      },
      "durs": {
       "fr": 3,
-      "en": 3,
+      "en": 4,
       "es": 3
      }
     },
@@ -334,8 +334,8 @@
      },
      "durs": {
       "fr": 3,
-      "en": 3,
-      "es": 3
+      "en": 4,
+      "es": 4
      }
     },
     {
@@ -354,7 +354,7 @@
      },
      "durs": {
       "fr": 4,
-      "en": 4,
+      "en": 5,
       "es": 5
      }
     },
@@ -374,13 +374,13 @@
      },
      "durs": {
       "fr": 4,
-      "en": 4,
-      "es": 4
+      "en": 5,
+      "es": 5
      }
     },
     {
      "id": "4minut09",
-     "dur": 3,
+     "dur": 4,
      "level": "beginner",
      "title": {
       "fr": "Quand tu as envie de tout abandonner",
@@ -393,8 +393,8 @@
       "es": "Cuando surgen las ganas de abandonarlo todo: distinguir el cansancio del momento de la decisión, antes de elegir."
      },
      "durs": {
-      "fr": 3,
-      "en": 3,
+      "fr": 4,
+      "en": 4,
       "es": 4
      }
     },
@@ -414,7 +414,7 @@
      },
      "durs": {
       "fr": 3,
-      "en": 3,
+      "en": 4,
       "es": 4
      }
     },
@@ -434,7 +434,7 @@
      },
      "durs": {
       "fr": 4,
-      "en": 4,
+      "en": 5,
       "es": 4
      }
     }
@@ -453,7 +453,7 @@
    },
    "count": 12,
    "min": 6,
-   "max": 11,
+   "max": 12,
    "levels": [
     "beginner"
    ],
@@ -474,7 +474,7 @@
      },
      "durs": {
       "fr": 9,
-      "en": 8,
+      "en": 11,
       "es": 10
      }
     },
@@ -494,8 +494,8 @@
      },
      "durs": {
       "fr": 9,
-      "en": 8,
-      "es": 10
+      "en": 11,
+      "es": 11
      }
     },
     {
@@ -514,7 +514,7 @@
      },
      "durs": {
       "fr": 8,
-      "en": 7,
+      "en": 9,
       "es": 9
      }
     },
@@ -534,7 +534,7 @@
      },
      "durs": {
       "fr": 7,
-      "en": 6,
+      "en": 8,
       "es": 8
      }
     },
@@ -554,7 +554,7 @@
      },
      "durs": {
       "fr": 6,
-      "en": 6,
+      "en": 8,
       "es": 7
      }
     },
@@ -574,8 +574,8 @@
      },
      "durs": {
       "fr": 8,
-      "en": 8,
-      "es": 9
+      "en": 10,
+      "es": 10
      }
     },
     {
@@ -594,13 +594,13 @@
      },
      "durs": {
       "fr": 6,
-      "en": 6,
+      "en": 7,
       "es": 7
      }
     },
     {
      "id": "dragon08",
-     "dur": 8,
+     "dur": 9,
      "level": "beginner",
      "title": {
       "fr": "Donner vie à ton dragon",
@@ -613,8 +613,8 @@
       "es": "Ver nacer a tu dragón, darle vida con todos tus sentidos y aprender a transformar una imagen mental."
      },
      "durs": {
-      "fr": 8,
-      "en": 8,
+      "fr": 9,
+      "en": 10,
       "es": 10
      }
     },
@@ -634,7 +634,7 @@
      },
      "durs": {
       "fr": 8,
-      "en": 7,
+      "en": 10,
       "es": 9
      }
     },
@@ -654,13 +654,13 @@
      },
      "durs": {
       "fr": 7,
-      "en": 7,
+      "en": 8,
       "es": 8
      }
     },
     {
      "id": "dragon11",
-     "dur": 8,
+     "dur": 9,
      "level": "beginner",
      "title": {
       "fr": "Le dragon et la rencontre avec le phénix",
@@ -673,14 +673,14 @@
       "es": "Conocer al fénix con tu dragón, dejar que evolucione un viejo hábito y elegir tu próximo paso."
      },
      "durs": {
-      "fr": 8,
-      "en": 8,
+      "fr": 9,
+      "en": 10,
       "es": 10
      }
     },
     {
      "id": "dragon12",
-     "dur": 11,
+     "dur": 12,
      "level": "beginner",
      "title": {
       "fr": "Le dragon et la rencontre de ton guide",
@@ -693,8 +693,8 @@
       "es": "Volar con tu dragón hasta un santuario de montaña y escuchar lo que un guía imaginario despierta en ti."
      },
      "durs": {
-      "fr": 11,
-      "en": 11,
+      "fr": 12,
+      "en": 14,
       "es": 13
      }
     }
@@ -712,15 +712,15 @@
     "es": "Respiración, chakras y relajación profunda, hasta el sueño."
    },
    "count": 16,
-   "min": 6,
-   "max": 29,
+   "min": 7,
+   "max": 32,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "chakra01",
-     "dur": 27,
+     "dur": 29,
      "level": "intermediate",
      "title": {
       "fr": "La reconnaissance des sept chakras",
@@ -733,14 +733,14 @@
       "es": "Un mapa corporal de los siete centros: aprender a localizar cada uno antes de cualquier color o interpretación."
      },
      "durs": {
-      "fr": 27,
-      "en": 27,
-      "es": 31
+      "fr": 29,
+      "en": 35,
+      "es": 34
      }
     },
     {
      "id": "chakra02",
-     "dur": 29,
+     "dur": 32,
      "level": "intermediate",
      "title": {
       "fr": "L’alignement des sept chakras",
@@ -753,14 +753,14 @@
       "es": "Alinear los siete centros en una sola línea, de la base a la coronilla, y sentir la referencia interior que nace."
      },
      "durs": {
-      "fr": 29,
-      "en": 29,
-      "es": 34
+      "fr": 32,
+      "en": 38,
+      "es": 38
      }
     },
     {
      "id": "corps01",
-     "dur": 13,
+     "dur": 14,
      "level": "intermediate",
      "title": {
       "fr": "Respirer avec tout le corps",
@@ -773,14 +773,14 @@
       "es": "Sentir cómo la respiración se difunde mucho más allá de los pulmones, como los círculos de una gota en un estanque."
      },
      "durs": {
-      "fr": 13,
-      "en": 13,
-      "es": 15
+      "fr": 14,
+      "en": 17,
+      "es": 16
      }
     },
     {
      "id": "corps02",
-     "dur": 14,
+     "dur": 15,
      "level": "intermediate",
      "title": {
       "fr": "Respirer autour d’une zone sensible",
@@ -793,14 +793,14 @@
       "es": "Acercarte a una zona sensible sin ir de inmediato: primero una región neutra, luego respirar a su alrededor."
      },
      "durs": {
-      "fr": 14,
-      "en": 14,
-      "es": 16
+      "fr": 15,
+      "en": 18,
+      "es": 17
      }
     },
     {
      "id": "corps03",
-     "dur": 14,
+     "dur": 15,
      "level": "intermediate",
      "title": {
       "fr": "Le double qui se lève",
@@ -813,14 +813,14 @@
       "es": "Establecer la posición real del cuerpo y dejar que un doble se levante y camine sobre tatamis bajo una luz suave."
      },
      "durs": {
-      "fr": 14,
-      "en": 14,
-      "es": 16
+      "fr": 15,
+      "en": 18,
+      "es": 18
      }
     },
     {
      "id": "corps04",
-     "dur": 13,
+     "dur": 14,
      "level": "intermediate",
      "title": {
       "fr": "La respiration lumineuse",
@@ -833,14 +833,14 @@
       "es": "Asociar respiración, atención y luz: con cada inspiración, la claridad desciende del vientre a las piernas."
      },
      "durs": {
-      "fr": 13,
-      "en": 13,
-      "es": 15
+      "fr": 14,
+      "en": 16,
+      "es": 16
      }
     },
     {
      "id": "corps05",
-     "dur": 15,
+     "dur": 16,
      "level": "intermediate",
      "title": {
       "fr": "Le corps sous une cascade",
@@ -853,14 +853,14 @@
       "es": "Bajo una cascada imaginaria: el peso del agua, su sonido y cada hilo que sigue su propio camino por el cuerpo."
      },
      "durs": {
-      "fr": 15,
-      "en": 15,
-      "es": 17
+      "fr": 16,
+      "en": 19,
+      "es": 18
      }
     },
     {
      "id": "reves01",
-     "dur": 23,
+     "dur": 24,
      "level": "intermediate",
      "title": {
       "fr": "Préparation au rêve lucide",
@@ -873,14 +873,14 @@
       "es": "Entrenar la mente para reconocer que sueña y despertar dentro del sueño."
      },
      "durs": {
-      "fr": 23,
-      "en": 23,
-      "es": 26
+      "fr": 24,
+      "en": 29,
+      "es": 28
      }
     },
     {
      "id": "reves02",
-     "dur": 27,
+     "dur": 29,
      "level": "intermediate",
      "title": {
       "fr": "Voyage du sommeil",
@@ -893,14 +893,14 @@
       "es": "Dejarse deslizar hacia el sueño, sin nada que recordar ni comprobar."
      },
      "durs": {
-      "fr": 27,
-      "en": 27,
-      "es": 31
+      "fr": 29,
+      "en": 34,
+      "es": 33
      }
     },
     {
      "id": "corpsc01",
-     "dur": 27,
+     "dur": 29,
      "level": "intermediate",
      "title": {
       "fr": "Activation du corps énergétique",
@@ -913,14 +913,14 @@
       "es": "Notar las sensaciones sutiles del cuerpo, sin exigir que aparezcan."
      },
      "durs": {
-      "fr": 27,
-      "en": 28,
-      "es": 31
+      "fr": 29,
+      "en": 34,
+      "es": 33
      }
     },
     {
      "id": "corpsc02",
-     "dur": 26,
+     "dur": 28,
      "level": "intermediate",
      "title": {
       "fr": "Déblocage créatif",
@@ -933,14 +933,14 @@
       "es": "Silenciar al juez interior y dejar venir las ideas, aunque sean imperfectas."
      },
      "durs": {
-      "fr": 26,
-      "en": 27,
-      "es": 28
+      "fr": 28,
+      "en": 32,
+      "es": 30
      }
     },
     {
      "id": "corpsc03",
-     "dur": 15,
+     "dur": 16,
      "level": "intermediate",
      "title": {
       "fr": "Glissement vers le sommeil",
@@ -953,14 +953,14 @@
       "es": "Soltar poco a poco todo esfuerzo y dejar que llegue el sueño. Sin despertar al final."
      },
      "durs": {
-      "fr": 15,
-      "en": 15,
-      "es": 18
+      "fr": 16,
+      "en": 19,
+      "es": 19
      }
     },
     {
      "id": "corpsc04",
-     "dur": 26,
+     "dur": 28,
      "level": "intermediate",
      "title": {
       "fr": "Géométrie sacrée",
@@ -973,14 +973,14 @@
       "es": "Construir formas sencillas con la imaginación para estabilizar la atención."
      },
      "durs": {
-      "fr": 26,
-      "en": 25,
-      "es": 30
+      "fr": 28,
+      "en": 31,
+      "es": 32
      }
     },
     {
      "id": "cons02",
-     "dur": 18,
+     "dur": 19,
      "level": "intermediate",
      "title": {
       "fr": "Réinitialisation des Chakras",
@@ -993,14 +993,14 @@
       "es": "Un viaje guiado profundamente relajante a través de los siete chakras, a ritmo lento y con largas pausas reparadoras."
      },
      "durs": {
-      "fr": 18,
-      "en": 19,
-      "es": 22
+      "fr": 19,
+      "en": 24,
+      "es": 24
      }
     },
     {
      "id": "corps06",
-     "dur": 21,
+     "dur": 22,
      "level": "intermediate",
      "title": {
       "fr": "Apaiser la douleur, retrouver le confort",
@@ -1013,14 +1013,14 @@
       "es": "Crear espacio y calma alrededor del dolor, sin luchar contra él. Sin fin médico: esta meditación no sustituye en ningún caso a un médico."
      },
      "durs": {
-      "fr": 21,
-      "en": 21,
-      "es": 25
+      "fr": 22,
+      "en": 26,
+      "es": 26
      }
     },
     {
      "id": "corps07",
-     "dur": 6,
+     "dur": 7,
      "level": "intermediate",
      "title": {
       "fr": "Apaiser une montée d’anxiété et de panique",
@@ -1033,8 +1033,8 @@
       "es": "Cuando sube la ansiedad: los ojos abiertos, los pies en el suelo y los sentidos que te devuelven al presente. Sin fin médico: esta meditación no sustituye en ningún caso a un médico."
      },
      "durs": {
-      "fr": 6,
-      "en": 5,
+      "fr": 7,
+      "en": 7,
       "es": 6
      }
     }
@@ -1053,14 +1053,14 @@
    },
    "count": 10,
    "min": 6,
-   "max": 17,
+   "max": 18,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "croiss01",
-     "dur": 17,
+     "dur": 18,
      "level": "intermediate",
      "title": {
       "fr": "Accueillir une émotion difficile",
@@ -1073,14 +1073,14 @@
       "es": "Dejar que una emoción difícil esté ahí, observarla como un científico bondadoso y ver que nunca es del todo fija."
      },
      "durs": {
-      "fr": 17,
-      "en": 16,
-      "es": 19
+      "fr": 18,
+      "en": 21,
+      "es": 21
      }
     },
     {
      "id": "croiss02",
-     "dur": 14,
+     "dur": 15,
      "level": "intermediate",
      "title": {
       "fr": "Développer l’amour de soi",
@@ -1093,14 +1093,14 @@
       "es": "Buscar en uno mismo algo demostrable —una perseverancia, una curiosidad— y concederle un poco de amor."
      },
      "durs": {
-      "fr": 14,
-      "en": 15,
-      "es": 16
+      "fr": 15,
+      "en": 19,
+      "es": 18
      }
     },
     {
      "id": "croiss03",
-     "dur": 14,
+     "dur": 15,
      "level": "intermediate",
      "title": {
       "fr": "Gratitude quotidienne",
@@ -1113,14 +1113,14 @@
       "es": "Una gratitud concreta: recorre el pequeño museo de tu día, un momento corriente en cada sala, y quédate con uno solo."
      },
      "durs": {
-      "fr": 14,
-      "en": 13,
-      "es": 16
+      "fr": 15,
+      "en": 16,
+      "es": 17
      }
     },
     {
      "id": "croiss04",
-     "dur": 15,
+     "dur": 16,
      "level": "intermediate",
      "title": {
       "fr": "Ouvrir son cœur à l’amour",
@@ -1133,14 +1133,14 @@
       "es": "Sentir el corazón por delante y por detrás, y responder al sentimiento de no merecer sin discutir con él."
      },
      "durs": {
-      "fr": 15,
-      "en": 13,
-      "es": 17
+      "fr": 16,
+      "en": 17,
+      "es": 18
      }
     },
     {
      "id": "croiss05",
-     "dur": 15,
+     "dur": 16,
      "level": "intermediate",
      "title": {
       "fr": "Pardonner sans oublier",
@@ -1153,14 +1153,14 @@
       "es": "Explorar lo que perdonar podría significar y decidir uno mismo: dejarlo o guardarlo, conservando lo aprendido."
      },
      "durs": {
-      "fr": 15,
-      "en": 15,
-      "es": 17
+      "fr": 16,
+      "en": 18,
+      "es": 18
      }
     },
     {
      "id": "croiss06",
-     "dur": 13,
+     "dur": 14,
      "level": "intermediate",
      "title": {
       "fr": "Se libérer de la comparaison",
@@ -1173,14 +1173,14 @@
       "es": "Mirar la comparación tal como aparece hoy y descubrir que lo que uno busca no es ajeno a su propia vida."
      },
      "durs": {
-      "fr": 13,
-      "en": 14,
-      "es": 16
+      "fr": 14,
+      "en": 18,
+      "es": 17
      }
     },
     {
      "id": "croiss07",
-     "dur": 16,
+     "dur": 17,
      "level": "intermediate",
      "title": {
       "fr": "Visualiser sa croissance",
@@ -1193,9 +1193,9 @@
       "es": "Una antigua vía férrea a través de un vasto paisaje: tres estaciones, seis meses más allá cada una, sin versión idealizada de uno mismo."
      },
      "durs": {
-      "fr": 16,
-      "en": 16,
-      "es": 18
+      "fr": 17,
+      "en": 20,
+      "es": 19
      }
     },
     {
@@ -1214,7 +1214,7 @@
      },
      "durs": {
       "fr": 7,
-      "en": 6,
+      "en": 8,
       "es": 8
      }
     },
@@ -1234,7 +1234,7 @@
      },
      "durs": {
       "fr": 7,
-      "en": 6,
+      "en": 7,
       "es": 7
      }
     },
@@ -1254,7 +1254,7 @@
      },
      "durs": {
       "fr": 6,
-      "en": 5,
+      "en": 6,
       "es": 6
      }
     }
@@ -1272,15 +1272,15 @@
     "es": "Encuentra lo que has evitado, con suavidad."
    },
    "count": 10,
-   "min": 7,
-   "max": 21,
+   "min": 8,
+   "max": 23,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "ombre01",
-     "dur": 15,
+     "dur": 16,
      "level": "intermediate",
      "title": {
       "fr": "Ho’oponopono du Cœur",
@@ -1293,14 +1293,14 @@
       "es": "Repetir las cuatro frases del ho’oponopono al ritmo de la respiración, sin forzar."
      },
      "durs": {
-      "fr": 15,
-      "en": 16,
-      "es": 16
+      "fr": 16,
+      "en": 19,
+      "es": 18
      }
     },
     {
      "id": "ombre02",
-     "dur": 21,
+     "dur": 23,
      "level": "intermediate",
      "title": {
       "fr": "La Forêt des Ronces",
@@ -1313,14 +1313,14 @@
       "es": "Atravesar un bosque de zarzas y dejar de luchar contra lo que se engancha."
      },
      "durs": {
-      "fr": 21,
-      "en": 21,
-      "es": 24
+      "fr": 23,
+      "en": 26,
+      "es": 25
      }
     },
     {
      "id": "ombre03",
-     "dur": 16,
+     "dur": 17,
      "level": "intermediate",
      "title": {
       "fr": "Libération de la Peur",
@@ -1333,14 +1333,14 @@
       "es": "Un centinela guarda una puerta desde hace tanto tiempo que olvidó que su servicio podía terminar: sentarse a su lado y mirar lo que hay detrás."
      },
      "durs": {
-      "fr": 16,
-      "en": 16,
-      "es": 18
+      "fr": 17,
+      "en": 19,
+      "es": 19
      }
     },
     {
      "id": "ombre04",
-     "dur": 16,
+     "dur": 18,
      "level": "intermediate",
      "title": {
       "fr": "Se Pardonner à Soi-Même",
@@ -1353,14 +1353,14 @@
       "es": "Mirar un error de frente, reparar lo que se pueda y dejar de castigarse."
      },
      "durs": {
-      "fr": 16,
-      "en": 16,
-      "es": 18
+      "fr": 18,
+      "en": 20,
+      "es": 20
      }
     },
     {
      "id": "ombre05",
-     "dur": 19,
+     "dur": 20,
      "level": "intermediate",
      "title": {
       "fr": "Sérénité de l’Enfant Intérieur",
@@ -1373,14 +1373,14 @@
       "es": "Reencontrar al niño interior a través del juego y la seguridad, a su ritmo."
      },
      "durs": {
-      "fr": 19,
-      "en": 19,
-      "es": 21
+      "fr": 20,
+      "en": 24,
+      "es": 23
      }
     },
     {
      "id": "ombre06",
-     "dur": 17,
+     "dur": 18,
      "level": "intermediate",
      "title": {
       "fr": "Travail de l’Ombre",
@@ -1393,14 +1393,14 @@
       "es": "Encontrar una parte difícil de uno mismo y entender qué intenta proteger."
      },
      "durs": {
-      "fr": 17,
-      "en": 17,
-      "es": 19
+      "fr": 18,
+      "en": 20,
+      "es": 20
      }
     },
     {
      "id": "ombre07",
-     "dur": 10,
+     "dur": 11,
      "level": "intermediate",
      "title": {
       "fr": "La peur de l’abandon",
@@ -1413,14 +1413,14 @@
       "es": "Mantener un apoyo en el cuerpo, con una mano sobre uno mismo, cuando aparece el miedo al abandono."
      },
      "durs": {
-      "fr": 10,
-      "en": 10,
-      "es": 11
+      "fr": 11,
+      "en": 12,
+      "es": 12
      }
     },
     {
      "id": "ombre08",
-     "dur": 10,
+     "dur": 11,
      "level": "intermediate",
      "title": {
       "fr": "La peur de l’échec",
@@ -1433,14 +1433,14 @@
       "es": "Separar «he fracasado» de «soy un fracaso»."
      },
      "durs": {
-      "fr": 10,
-      "en": 10,
-      "es": 11
+      "fr": 11,
+      "en": 12,
+      "es": 12
      }
     },
     {
      "id": "ombre09",
-     "dur": 7,
+     "dur": 8,
      "level": "intermediate",
      "title": {
       "fr": "La peur du jugement",
@@ -1453,14 +1453,14 @@
       "es": "Aflojar la sensación de ser observado, con amabilidad hacia uno mismo."
      },
      "durs": {
-      "fr": 7,
-      "en": 7,
-      "es": 8
+      "fr": 8,
+      "en": 9,
+      "es": 9
      }
     },
     {
      "id": "ombre10",
-     "dur": 13,
+     "dur": 14,
      "level": "intermediate",
      "title": {
       "fr": "La peur du noir",
@@ -1473,9 +1473,9 @@
       "es": "Familiarizarse con la oscuridad poco a poco: la oscuridad no es un peligro."
      },
      "durs": {
-      "fr": 13,
-      "en": 13,
-      "es": 15
+      "fr": 14,
+      "en": 16,
+      "es": 16
      }
     }
    ]
@@ -1492,15 +1492,15 @@
     "es": "Templos, montañas y océanos."
    },
    "count": 7,
-   "min": 12,
-   "max": 17,
+   "min": 13,
+   "max": 18,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "lieux01",
-     "dur": 17,
+     "dur": 18,
      "level": "intermediate",
      "title": {
       "fr": "Sous l’arbre de la Bodhi",
@@ -1513,14 +1513,14 @@
       "es": "Sentarse bajo el árbol Bodhi, sentir sus raíces debajo y dejar que la atención se abra como sus hojas al viento."
      },
      "durs": {
-      "fr": 17,
-      "en": 17,
-      "es": 19
+      "fr": 18,
+      "en": 21,
+      "es": 20
      }
     },
     {
      "id": "lieux02",
-     "dur": 14,
+     "dur": 16,
      "level": "intermediate",
      "title": {
       "fr": "La pagode ancienne au milieu des lotus",
@@ -1533,14 +1533,14 @@
       "es": "Bajo arces y pinos, una antigua pagoda entre los lotos, la lluvia, un poco de incienso, el estanque."
      },
      "durs": {
-      "fr": 14,
-      "en": 14,
-      "es": 17
+      "fr": 16,
+      "en": 18,
+      "es": 18
      }
     },
     {
      "id": "lieux03",
-     "dur": 15,
+     "dur": 16,
      "level": "intermediate",
      "title": {
       "fr": "Le sanctuaire taoïste dans les montagnes",
@@ -1553,14 +1553,14 @@
       "es": "Al amanecer, un santuario taoísta sobre un mar de nubes, y la bruma que sube por los acantilados."
      },
      "durs": {
-      "fr": 15,
-      "en": 15,
-      "es": 17
+      "fr": 16,
+      "en": 19,
+      "es": 18
      }
     },
     {
      "id": "lieux04",
-     "dur": 12,
+     "dur": 13,
      "level": "intermediate",
      "title": {
       "fr": "La falaise écossaise face à l’océan",
@@ -1573,14 +1573,14 @@
       "es": "Un acantilado escocés frente al océano, el viento, la hierba oscura: ser estable sin volverse rígido."
      },
      "durs": {
-      "fr": 12,
-      "en": 12,
-      "es": 14
+      "fr": 13,
+      "en": 16,
+      "es": 15
      }
     },
     {
      "id": "lieux05",
-     "dur": 13,
+     "dur": 14,
      "level": "intermediate",
      "title": {
       "fr": "Au centre de Stonehenge",
@@ -1593,14 +1593,14 @@
       "es": "En el centro de Stonehenge, en la bruma anterior al alba, ver cómo la luz revela las piedras una a una."
      },
      "durs": {
-      "fr": 13,
-      "en": 13,
-      "es": 14
+      "fr": 14,
+      "en": 16,
+      "es": 15
      }
     },
     {
      "id": "lieux06",
-     "dur": 13,
+     "dur": 14,
      "level": "intermediate",
      "title": {
       "fr": "La grotte de glace bleue",
@@ -1613,14 +1613,14 @@
       "es": "En una cueva de hielo azul, el aire de una pureza absoluta y una gota que se vuelve diamante al cruzar un rayo."
      },
      "durs": {
-      "fr": 13,
-      "en": 13,
-      "es": 15
+      "fr": 14,
+      "en": 17,
+      "es": 16
      }
     },
     {
      "id": "lieux07",
-     "dur": 14,
+     "dur": 16,
      "level": "intermediate",
      "title": {
       "fr": "Les aurores boréales et le cercle de cristaux",
@@ -1633,9 +1633,9 @@
       "es": "Bajo las auroras boreales, un círculo de cristales que divide la luz en cientos de reflejos sobre el suelo."
      },
      "durs": {
-      "fr": 14,
-      "en": 14,
-      "es": 16
+      "fr": 16,
+      "en": 18,
+      "es": 18
      }
     }
    ]
@@ -1652,15 +1652,15 @@
     "es": "Conoce las voces que caminan contigo."
    },
    "count": 5,
-   "min": 15,
-   "max": 26,
+   "min": 17,
+   "max": 27,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "guides01",
-     "dur": 22,
+     "dur": 24,
      "level": "intermediate",
      "title": {
       "fr": "Gratitude aux guides",
@@ -1673,14 +1673,14 @@
       "es": "Agradecer, una a una, a las personas que han sido importantes, incluso a las que nunca conociste."
      },
      "durs": {
-      "fr": 22,
-      "en": 23,
-      "es": 25
+      "fr": 24,
+      "en": 28,
+      "es": 26
      }
     },
     {
      "id": "guides02",
-     "dur": 26,
+     "dur": 27,
      "level": "intermediate",
      "title": {
       "fr": "Le conseil des guides",
@@ -1693,14 +1693,14 @@
       "es": "Consultar a cinco guías sobre un problema y ocupar después el sexto lugar."
      },
      "durs": {
-      "fr": 26,
-      "en": 25,
-      "es": 30
+      "fr": 27,
+      "en": 30,
+      "es": 32
      }
     },
     {
      "id": "guides03",
-     "dur": 24,
+     "dur": 25,
      "level": "intermediate",
      "title": {
       "fr": "Le guide de lumière",
@@ -1713,14 +1713,14 @@
       "es": "Recibir el calor de un guía de luz y conservarlo cuando se retira."
      },
      "durs": {
-      "fr": 24,
-      "en": 23,
-      "es": 26
+      "fr": 25,
+      "en": 29,
+      "es": 29
      }
     },
     {
      "id": "guides04",
-     "dur": 15,
+     "dur": 17,
      "level": "intermediate",
      "title": {
       "fr": "Le nom et le signe",
@@ -1733,14 +1733,14 @@
       "es": "Recibir un nombre y un objeto para volver fácilmente a este estado interior."
      },
      "durs": {
-      "fr": 15,
-      "en": 14,
-      "es": 17
+      "fr": 17,
+      "en": 18,
+      "es": 18
      }
     },
     {
      "id": "guides05",
-     "dur": 20,
+     "dur": 22,
      "level": "intermediate",
      "title": {
       "fr": "Les dix marches du temple de lumière",
@@ -1753,9 +1753,9 @@
       "es": "Bajar diez escalones hasta un agua que se calma a la vez que la mente."
      },
      "durs": {
-      "fr": 20,
-      "en": 20,
-      "es": 23
+      "fr": 22,
+      "en": 25,
+      "es": 25
      }
     }
    ]
@@ -1772,15 +1772,15 @@
     "es": "Reencuentros, memorias transgeneracionales, acceso a los anales: el viaje hacia lo que nos trasciende."
    },
    "count": 3,
-   "min": 23,
-   "max": 24,
+   "min": 25,
+   "max": 26,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "savoir01",
-     "dur": 23,
+     "dur": 25,
      "level": "intermediate",
      "title": {
       "fr": "Le gardien des archives",
@@ -1793,14 +1793,14 @@
       "es": "Aprender a distinguir lo que la mente inventa de lo que parece surgir solo."
      },
      "durs": {
-      "fr": 23,
-      "en": 24,
-      "es": 27
+      "fr": 25,
+      "en": 30,
+      "es": 28
      }
     },
     {
      "id": "savoir02",
-     "dur": 24,
+     "dur": 26,
      "level": "intermediate",
      "title": {
       "fr": "Le jardin des retrouvailles",
@@ -1813,14 +1813,14 @@
       "es": "Decir las palabras que quedaron pendientes y sentir lo que pasa de una generación a otra."
      },
      "durs": {
-      "fr": 24,
-      "en": 24,
-      "es": 27
+      "fr": 26,
+      "en": 29,
+      "es": 29
      }
     },
     {
      "id": "savoir03",
-     "dur": 24,
+     "dur": 26,
      "level": "intermediate",
      "title": {
       "fr": "Mon animal parti",
@@ -1833,9 +1833,9 @@
       "es": "Reencontrar el vínculo con un animal que se fue a través de los recuerdos cotidianos."
      },
      "durs": {
-      "fr": 24,
-      "en": 24,
-      "es": 28
+      "fr": 26,
+      "en": 30,
+      "es": 30
      }
     }
    ]
@@ -1852,15 +1852,15 @@
     "es": "Cuatro viajes de trance chamánico, de la búsqueda de visión al objeto de poder."
    },
    "count": 4,
-   "min": 22,
-   "max": 30,
+   "min": 24,
+   "max": 32,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "shaman01",
-     "dur": 29,
+     "dur": 32,
      "level": "intermediate",
      "title": {
       "fr": "La quête de vision",
@@ -1873,14 +1873,14 @@
       "es": "Un viaje interior al modo de las búsquedas de visión: caminar, esperar y dejar llegar lo que debe ser visto."
      },
      "durs": {
-      "fr": 29,
-      "en": 29,
-      "es": 32
+      "fr": 32,
+      "en": 36,
+      "es": 34
      }
     },
     {
      "id": "shaman02",
-     "dur": 26,
+     "dur": 28,
      "level": "intermediate",
      "title": {
       "fr": "Le feu des anciens",
@@ -1893,14 +1893,14 @@
       "es": "Sentarse junto al fuego de los antiguos, mirar las figuras que allí se reúnen, sin imponerles ningún mensaje."
      },
      "durs": {
-      "fr": 26,
-      "en": 26,
-      "es": 29
+      "fr": 28,
+      "en": 32,
+      "es": 31
      }
     },
     {
      "id": "shaman03",
-     "dur": 22,
+     "dur": 24,
      "level": "intermediate",
      "title": {
       "fr": "Le cercle de protection",
@@ -1913,14 +1913,14 @@
       "es": "Trazar un círculo de protección a partir del elemento que llama —tierra, agua, fuego, aire— e instalarse en él."
      },
      "durs": {
-      "fr": 22,
-      "en": 22,
-      "es": 25
+      "fr": 24,
+      "en": 27,
+      "es": 27
      }
     },
     {
      "id": "shaman04",
-     "dur": 30,
+     "dur": 32,
      "level": "intermediate",
      "title": {
       "fr": "Le retour avec un objet de pouvoir",
@@ -1933,9 +1933,9 @@
       "es": "Volver de un viaje con un objeto de poder: reconocerlo, sostenerlo y saber qué trae consigo."
      },
      "durs": {
-      "fr": 30,
-      "en": 29,
-      "es": 32
+      "fr": 32,
+      "en": 36,
+      "es": 35
      }
     }
    ]
@@ -1952,15 +1952,15 @@
     "es": "Tras los pasos de los bodhisattvas: sabiduría, compasión y claridad."
    },
    "count": 8,
-   "min": 19,
-   "max": 29,
+   "min": 21,
+   "max": 31,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "buddhi01",
-     "dur": 29,
+     "dur": 31,
      "level": "intermediate",
      "title": {
       "fr": "Le voyage de Sudhana — Les maîtres du chemin",
@@ -1973,14 +1973,14 @@
       "es": "Seguir la peregrinación de Sudhana de maestro en maestro, y aprender a mirar una misma situación con varias miradas."
      },
      "durs": {
-      "fr": 29,
-      "en": 29,
-      "es": 34
+      "fr": 31,
+      "en": 38,
+      "es": 37
      }
     },
     {
      "id": "buddhi02",
-     "dur": 22,
+     "dur": 24,
      "level": "intermediate",
      "title": {
       "fr": "Les onze visages d’Avalokiteśvara",
@@ -1993,14 +1993,14 @@
       "es": "Con los once rostros de Avalokiteśvara, aprender a responder a lo que llega con dulzura, firmeza o silencio."
      },
      "durs": {
-      "fr": 22,
-      "en": 21,
-      "es": 24
+      "fr": 24,
+      "en": 26,
+      "es": 26
      }
     },
     {
      "id": "buddhi03",
-     "dur": 19,
+     "dur": 21,
      "level": "intermediate",
      "title": {
       "fr": "L’épée de Mañjuśrī",
@@ -2013,14 +2013,14 @@
       "es": "La espada de Mañjuśrī corta las frases que dan vueltas: leerlas, verlas y dejar de combatirlas."
      },
      "durs": {
-      "fr": 19,
-      "en": 19,
-      "es": 22
+      "fr": 21,
+      "en": 24,
+      "es": 24
      }
     },
     {
      "id": "buddhi04",
-     "dur": 19,
+     "dur": 21,
      "level": "intermediate",
      "title": {
       "fr": "Le lion de Mañjuśrī",
@@ -2033,14 +2033,14 @@
       "es": "Descender con el león de Mañjuśrī al valle de los viejos miedos y mirarlos con precisión."
      },
      "durs": {
-      "fr": 19,
-      "en": 18,
-      "es": 21
+      "fr": 21,
+      "en": 24,
+      "es": 23
      }
     },
     {
      "id": "buddhi05",
-     "dur": 21,
+     "dur": 23,
      "level": "intermediate",
      "title": {
       "fr": "La lumière de Kṣitigarbha dans les mondes obscurs",
@@ -2053,14 +2053,14 @@
       "es": "Atravesar con la luz de Kṣitigarbha los mundos oscuros —ira, miedo, aislamiento— llevando una lámpara a cada uno."
      },
      "durs": {
-      "fr": 21,
-      "en": 21,
-      "es": 23
+      "fr": 23,
+      "en": 26,
+      "es": 25
      }
     },
     {
      "id": "buddhi06",
-     "dur": 20,
+     "dur": 21,
      "level": "intermediate",
      "title": {
       "fr": "Samantabhadra et l’éléphant blanc — Les dix grands vœux",
@@ -2073,14 +2073,14 @@
       "es": "Sobre el elefante blanco de Samantabhadra, revisitar diez votos y ver cuáles siguen en pie en una vida ordinaria."
      },
      "durs": {
-      "fr": 20,
-      "en": 20,
-      "es": 23
+      "fr": 21,
+      "en": 25,
+      "es": 25
      }
     },
     {
      "id": "buddhi07",
-     "dur": 20,
+     "dur": 21,
      "level": "intermediate",
      "title": {
       "fr": "Le jardin de Maitreya — Rencontrer celui que tu deviens",
@@ -2093,14 +2093,14 @@
       "es": "Subir la escalera del jardín de Maitreya, pabellón tras pabellón, hasta encontrar a quien uno está llegando a ser."
      },
      "durs": {
-      "fr": 20,
-      "en": 20,
-      "es": 20
+      "fr": 21,
+      "en": 25,
+      "es": 22
      }
     },
     {
      "id": "buddhi08",
-     "dur": 24,
+     "dur": 26,
      "level": "intermediate",
      "title": {
       "fr": "Tārā et les huit grands dangers",
@@ -2113,9 +2113,9 @@
       "es": "En una antigua ruta, Tārā muestra la salida de ocho grandes peligros —y el picaporte que ya estaba en la puerta."
      },
      "durs": {
-      "fr": 24,
-      "en": 24,
-      "es": 24
+      "fr": 26,
+      "en": 30,
+      "es": 26
      }
     }
    ]
@@ -2140,7 +2140,7 @@
    "meds": [
     {
      "id": "tradi01",
-     "dur": 6,
+     "dur": 7,
      "level": "intermediate",
      "title": {
       "fr": "Initiation à Vipassana — Voir les sensations changer",
@@ -2153,8 +2153,8 @@
       "es": "Observar las sensaciones tal como son, nombrarlas con una palabra y ver que cambian sin cesar."
      },
      "durs": {
-      "fr": 6,
-      "en": 6,
+      "fr": 7,
+      "en": 7,
       "es": 7
      }
     },
@@ -2174,7 +2174,7 @@
      },
      "durs": {
       "fr": 6,
-      "en": 5,
+      "en": 6,
       "es": 6
      }
     },
@@ -2194,8 +2194,8 @@
      },
      "durs": {
       "fr": 6,
-      "en": 5,
-      "es": 5
+      "en": 6,
+      "es": 6
      }
     },
     {
@@ -2214,7 +2214,7 @@
      },
      "durs": {
       "fr": 6,
-      "en": 5,
+      "en": 6,
       "es": 6
      }
     },
@@ -2234,8 +2234,8 @@
      },
      "durs": {
       "fr": 6,
-      "en": 5,
-      "es": 6
+      "en": 7,
+      "es": 7
      }
     },
     {
@@ -2254,7 +2254,7 @@
      },
      "durs": {
       "fr": 6,
-      "en": 5,
+      "en": 6,
       "es": 6
      }
     },
@@ -2274,7 +2274,7 @@
      },
      "durs": {
       "fr": 7,
-      "en": 6,
+      "en": 7,
       "es": 7
      }
     },
@@ -2294,7 +2294,7 @@
      },
      "durs": {
       "fr": 5,
-      "en": 4,
+      "en": 5,
       "es": 5
      }
     },
@@ -2314,7 +2314,7 @@
      },
      "durs": {
       "fr": 6,
-      "en": 5,
+      "en": 6,
       "es": 6
      }
     },
@@ -2334,8 +2334,8 @@
      },
      "durs": {
       "fr": 7,
-      "en": 6,
-      "es": 7
+      "en": 8,
+      "es": 8
      }
     }
    ]
@@ -2352,15 +2352,15 @@
     "es": "Manos cálidas, pequeña circulación, árbol inmóvil: el cuerpo en movimiento interior."
    },
    "count": 4,
-   "min": 20,
-   "max": 25,
+   "min": 21,
+   "max": 26,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "chi01",
-     "dur": 20,
+     "dur": 21,
      "level": "intermediate",
      "title": {
       "fr": "Les mains qui chauffent",
@@ -2373,14 +2373,14 @@
       "es": "Una bola imaginaria entre las palmas, un calor suave: las manos aprenden a sentir antes de producir."
      },
      "durs": {
-      "fr": 20,
-      "en": 20,
-      "es": 22
+      "fr": 21,
+      "en": 24,
+      "es": 24
      }
     },
     {
      "id": "chi02",
-     "dur": 21,
+     "dur": 23,
      "level": "intermediate",
      "title": {
       "fr": "La petite circulation",
@@ -2393,14 +2393,14 @@
       "es": "Seguir el trayecto de la pequeña circulación: una perla que baja desde el vientre, sube por la espalda y cierra el círculo."
      },
      "durs": {
-      "fr": 21,
-      "en": 22,
-      "es": 25
+      "fr": 23,
+      "en": 27,
+      "es": 27
      }
     },
     {
      "id": "chi03",
-     "dur": 22,
+     "dur": 24,
      "level": "intermediate",
      "title": {
       "fr": "L’arbre immobile",
@@ -2413,14 +2413,14 @@
       "es": "De pie, inmóvil como un árbol, los brazos alrededor de un balón imaginario: sostener sin forzar, enraizado."
      },
      "durs": {
-      "fr": 22,
-      "en": 23,
-      "es": 26
+      "fr": 24,
+      "en": 28,
+      "es": 28
      }
     },
     {
      "id": "chi04",
-     "dur": 25,
+     "dur": 26,
      "level": "intermediate",
      "title": {
       "fr": "La danse du Qi — Qi Gong en mouvement",
@@ -2433,9 +2433,9 @@
       "es": "El Qigong en movimiento: pies, manos y torso que se responden, despacio, hasta que el cuerpo baila solo."
      },
      "durs": {
-      "fr": 25,
-      "en": 25,
-      "es": 29
+      "fr": 26,
+      "en": 31,
+      "es": 31
      }
     }
    ]
@@ -2452,15 +2452,15 @@
     "es": "Entrenar el ojo interior: ver, oír y tocar en la imaginación."
    },
    "count": 6,
-   "min": 15,
-   "max": 28,
+   "min": 16,
+   "max": 30,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "visual02",
-     "dur": 18,
+     "dur": 19,
      "level": "intermediate",
      "title": {
       "fr": "Film — Un papillon vole à côté de toi",
@@ -2473,14 +2473,14 @@
       "es": "Seguir una mariposa con los ojos, en la imaginación: su trayectoria, sus correcciones, la ráfaga que la desvía."
      },
      "durs": {
-      "fr": 18,
-      "en": 18,
-      "es": 21
+      "fr": 19,
+      "en": 22,
+      "es": 22
      }
     },
     {
      "id": "visual03",
-     "dur": 17,
+     "dur": 18,
      "level": "intermediate",
      "title": {
       "fr": "Toucher — La clé dans la main",
@@ -2493,14 +2493,14 @@
       "es": "Una llave en la mano abierta: su peso, su frío, la pequeña tracción hacia abajo al levantarla."
      },
      "durs": {
-      "fr": 17,
-      "en": 16,
-      "es": 19
+      "fr": 18,
+      "en": 20,
+      "es": 20
      }
     },
     {
      "id": "visual04",
-     "dur": 15,
+     "dur": 16,
      "level": "intermediate",
      "title": {
       "fr": "Entendre — Le bol chantant lointain",
@@ -2513,14 +2513,14 @@
       "es": "Un cuenco cantor que se acerca desde lejos: seguir a la vez su distancia y su dirección, solo con el oído interior."
      },
      "durs": {
-      "fr": 15,
-      "en": 15,
-      "es": 18
+      "fr": 16,
+      "en": 19,
+      "es": 19
      }
     },
     {
      "id": "visual05",
-     "dur": 28,
+     "dur": 30,
      "level": "intermediate",
      "title": {
       "fr": "Les trois sens réunis — Sommet d’un volcan",
@@ -2533,14 +2533,14 @@
       "es": "En la cima de un volcán apagado, construir un paisaje completo con la vista, el oído y el tacto reunidos."
      },
      "durs": {
-      "fr": 28,
-      "en": 28,
-      "es": 32
+      "fr": 30,
+      "en": 35,
+      "es": 34
      }
     },
     {
      "id": "visual06",
-     "dur": 27,
+     "dur": 28,
      "level": "intermediate",
      "title": {
       "fr": "Les trois sens réunis — Le vaisseau qui explore la galaxie",
@@ -2553,14 +2553,14 @@
       "es": "En la cabina de una nave, ver deslizarse el campo de estrellas y reencontrar el mismo triángulo de un borde a otro del ventanal."
      },
      "durs": {
-      "fr": 27,
-      "en": 27,
-      "es": 31
+      "fr": 28,
+      "en": 33,
+      "es": 32
      }
     },
     {
      "id": "visual07",
-     "dur": 27,
+     "dur": 28,
      "level": "intermediate",
      "title": {
       "fr": "La pièce que tu connais",
@@ -2573,9 +2573,9 @@
       "es": "Reconstruir una habitación conocida de memoria y dejar que entre la luz del atardecer, sombra tras sombra."
      },
      "durs": {
-      "fr": 27,
-      "en": 26,
-      "es": 31
+      "fr": 28,
+      "en": 32,
+      "es": 32
      }
     }
    ]
@@ -2592,15 +2592,15 @@
     "es": "Un viaje completo en una sesión: un lugar, una época, una historia."
    },
    "count": 6,
-   "min": 16,
-   "max": 50,
+   "min": 17,
+   "max": 51,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "miniav01",
-     "dur": 22,
+     "dur": 24,
      "level": "intermediate",
      "title": {
       "fr": "Le train des souvenirs",
@@ -2613,14 +2613,14 @@
       "es": "Subir al tren de los recuerdos y ver pasar, estación tras estación, los hábitos, gustos y decisiones que hicieron una vida."
      },
      "durs": {
-      "fr": 22,
-      "en": 23,
-      "es": 27
+      "fr": 24,
+      "en": 30,
+      "es": 29
      }
     },
     {
      "id": "miniav02",
-     "dur": 16,
+     "dur": 17,
      "level": "intermediate",
      "title": {
       "fr": "La planète inconnue",
@@ -2633,14 +2633,14 @@
       "es": "Explorar un planeta desconocido y dejarse sorprender por lo que cada pregunta cambia en la mirada."
      },
      "durs": {
-      "fr": 16,
-      "en": 17,
-      "es": 19
+      "fr": 17,
+      "en": 22,
+      "es": 21
      }
     },
     {
      "id": "miniav03",
-     "dur": 30,
+     "dur": 31,
      "level": "intermediate",
      "title": {
       "fr": "Versailles — Une journée en 1700",
@@ -2653,14 +2653,14 @@
       "es": "Un día entero en Versalles en 1700: los saludos, las miradas, la corte que gira en torno a un solo hombre."
      },
      "durs": {
-      "fr": 30,
-      "en": 30,
-      "es": 35
+      "fr": 31,
+      "en": 40,
+      "es": 39
      }
     },
     {
      "id": "miniav04",
-     "dur": 34,
+     "dur": 36,
      "level": "intermediate",
      "title": {
       "fr": "Japon — Sur la route de Kyoto en 1600",
@@ -2673,14 +2673,14 @@
       "es": "Caminar hacia Kioto en 1600, con los sentidos despiertos, sin saber qué espera en la próxima curva."
      },
      "durs": {
-      "fr": 34,
-      "en": 33,
-      "es": 39
+      "fr": 36,
+      "en": 42,
+      "es": 42
      }
     },
     {
      "id": "miniav05",
-     "dur": 40,
+     "dur": 41,
      "level": "intermediate",
      "title": {
       "fr": "Sedona — Le gardien des montagnes rouges",
@@ -2693,14 +2693,14 @@
       "es": "Explorar las rocas rojas de Sedona con un viejo guardián, de Bell Rock a una cueva de cristal, hasta el vuelo del águila."
      },
      "durs": {
-      "fr": 40,
-      "en": 38,
-      "es": 47
+      "fr": 41,
+      "en": 49,
+      "es": 48
      }
     },
     {
      "id": "miniav06",
-     "dur": 50,
+     "dur": 51,
      "level": "intermediate",
      "title": {
       "fr": "Taj Mahal — Les jardins de Yusuf",
@@ -2713,9 +2713,9 @@
       "es": "Entrar en los jardines del Taj Mahal con Yusuf, jardinero y artista, y aprender a notar la belleza de los pequeños instantes."
      },
      "durs": {
-      "fr": 50,
-      "en": 48,
-      "es": 58
+      "fr": 51,
+      "en": 62,
+      "es": 60
      }
     }
    ]
@@ -2732,15 +2732,15 @@
     "es": "El punto entre las cejas, la imagen que aparece sola, el mandala que se construye."
    },
    "count": 5,
-   "min": 22,
-   "max": 26,
+   "min": 24,
+   "max": 28,
    "levels": [
     "advanced"
    ],
    "meds": [
     {
      "id": "3emeoe01",
-     "dur": 26,
+     "dur": 27,
      "level": "advanced",
      "title": {
       "fr": "Le troisième œil et les deux yeux",
@@ -2753,14 +2753,14 @@
       "es": "Sentir los dos ojos, luego el punto entre las cejas, y aprender a pasar de la mirada hacia fuera a la mirada hacia dentro."
      },
      "durs": {
-      "fr": 26,
-      "en": 26,
-      "es": 29
+      "fr": 27,
+      "en": 32,
+      "es": 32
      }
     },
     {
      "id": "3emeoe02",
-     "dur": 22,
+     "dur": 24,
      "level": "advanced",
      "title": {
       "fr": "L’œil intérieur s’éveille",
@@ -2773,14 +2773,14 @@
       "es": "Hacer nacer una imagen en el centro de la frente, sostenerla, transformarla y dejar que desaparezca tan limpiamente como llegó."
      },
      "durs": {
-      "fr": 22,
-      "en": 23,
-      "es": 26
+      "fr": 24,
+      "en": 28,
+      "es": 27
      }
     },
     {
      "id": "3emeoe03",
-     "dur": 23,
+     "dur": 25,
      "level": "advanced",
      "title": {
       "fr": "L’image qui apparaît seule",
@@ -2793,14 +2793,14 @@
       "es": "No construir nada: esperar ante el espacio oscuro y observar la imagen que acaba apareciendo por sí sola."
      },
      "durs": {
-      "fr": 23,
-      "en": 21,
-      "es": 26
+      "fr": 25,
+      "en": 26,
+      "es": 27
      }
     },
     {
      "id": "3emeoe04",
-     "dur": 23,
+     "dur": 25,
      "level": "advanced",
      "title": {
       "fr": "La porte d’Ajna",
@@ -2813,14 +2813,14 @@
       "es": "Cruzar la puerta de Ajna y explorar, paso a paso, el lugar que hay detrás —suelo, luz, sonidos imaginados."
      },
      "durs": {
-      "fr": 23,
-      "en": 23,
-      "es": 25
+      "fr": 25,
+      "en": 28,
+      "es": 27
      }
     },
     {
      "id": "3emeoe05",
-     "dur": 26,
+     "dur": 28,
      "level": "advanced",
      "title": {
       "fr": "Le mandala qui se construit seul",
@@ -2833,9 +2833,9 @@
       "es": "Colocar las primeras formas de un mandala, luego soltar todo control y observar lo que sigue construyéndose solo."
      },
      "durs": {
-      "fr": 26,
-      "en": 23,
-      "es": 29
+      "fr": 28,
+      "en": 30,
+      "es": 31
      }
     }
    ]
@@ -2852,15 +2852,15 @@
     "es": "Viaja más allá. Estrellas, vacío, la inmensidad interior."
    },
    "count": 2,
-   "min": 27,
-   "max": 31,
+   "min": 30,
+   "max": 34,
    "levels": [
     "advanced"
    ],
    "meds": [
     {
      "id": "cosmiq01",
-     "dur": 27,
+     "dur": 30,
      "level": "advanced",
      "title": {
       "fr": "Conscience non-duelle",
@@ -2873,14 +2873,14 @@
       "es": "Buscar dónde termina el dentro y empieza el fuera, y volverse hacia quien percibe."
      },
      "durs": {
-      "fr": 27,
-      "en": 27,
-      "es": 31
+      "fr": 30,
+      "en": 35,
+      "es": 34
      }
     },
     {
      "id": "cosmiq02",
-     "dur": 31,
+     "dur": 34,
      "level": "advanced",
      "title": {
       "fr": "Expansion du corps de lumière",
@@ -2893,9 +2893,9 @@
       "es": "Partir del calor del cuerpo y dejar que se vuelva una luz que va más allá de la piel."
      },
      "durs": {
-      "fr": 31,
-      "en": 31,
-      "es": 36
+      "fr": 34,
+      "en": 41,
+      "es": 39
      }
     }
    ]
@@ -2912,15 +2912,15 @@
     "es": "Biblioteca infinita, espiral y vacío fértil: siete viajes a los límites de la conciencia."
    },
    "count": 7,
-   "min": 19,
-   "max": 32,
+   "min": 21,
+   "max": 34,
    "levels": [
     "intermediate"
    ],
    "meds": [
     {
      "id": "consci01",
-     "dur": 32,
+     "dur": 34,
      "level": "intermediate",
      "title": {
       "fr": "Bibliothèque infinie",
@@ -2933,14 +2933,14 @@
       "es": "Perderse en una biblioteca sin fin sin soltar el hilo del cuerpo."
      },
      "durs": {
-      "fr": 32,
-      "en": 33,
-      "es": 37
+      "fr": 34,
+      "en": 41,
+      "es": 39
      }
     },
     {
      "id": "consci02",
-     "dur": 24,
+     "dur": 26,
      "level": "intermediate",
      "title": {
       "fr": "Corps endormi, esprit éveillé",
@@ -2953,14 +2953,14 @@
       "es": "Observar el umbral del sueño: el cuerpo se duerme, la atención permanece."
      },
      "durs": {
-      "fr": 24,
-      "en": 25,
-      "es": 27
+      "fr": 26,
+      "en": 31,
+      "es": 29
      }
     },
     {
      "id": "consci03",
-     "dur": 24,
+     "dur": 26,
      "level": "intermediate",
      "title": {
       "fr": "La spirale aux 33 niveaux",
@@ -2973,14 +2973,14 @@
       "es": "Descender una espiral de 33 niveles, llevado por el ritmo de la cuenta."
      },
      "durs": {
-      "fr": 24,
-      "en": 24,
-      "es": 28
+      "fr": 26,
+      "en": 29,
+      "es": 30
      }
     },
     {
      "id": "consci04",
-     "dur": 20,
+     "dur": 21,
      "level": "intermediate",
      "title": {
       "fr": "Le grenier aux objets oubliés",
@@ -2993,14 +2993,14 @@
       "es": "Explorar un desván de recuerdos, con libertad para abrir o dejar cerrada cada habitación."
      },
      "durs": {
-      "fr": 20,
-      "en": 20,
-      "es": 22
+      "fr": 21,
+      "en": 24,
+      "es": 24
      }
     },
     {
      "id": "consci05",
-     "dur": 19,
+     "dur": 21,
      "level": "intermediate",
      "title": {
       "fr": "Le rêve éveillé dirigé",
@@ -3013,14 +3013,14 @@
       "es": "Seguir un hilo guiado y dejar que las imágenes espontáneas cambien la historia."
      },
      "durs": {
-      "fr": 19,
-      "en": 19,
-      "es": 22
+      "fr": 21,
+      "en": 24,
+      "es": 24
      }
     },
     {
      "id": "consci06",
-     "dur": 22,
+     "dur": 24,
      "level": "intermediate",
      "title": {
       "fr": "Le vide fertile — Hors du temps",
@@ -3033,14 +3033,14 @@
       "es": "Notar el espacio entre dos pensamientos y descansar en él."
      },
      "durs": {
-      "fr": 22,
-      "en": 22,
-      "es": 24
+      "fr": 24,
+      "en": 28,
+      "es": 27
      }
     },
     {
      "id": "consci07",
-     "dur": 21,
+     "dur": 23,
      "level": "intermediate",
      "title": {
       "fr": "Soi du futur",
@@ -3053,9 +3053,9 @@
       "es": "Vivir con la imaginación la dirección deseada para sacar de ella un primer paso concreto."
      },
      "durs": {
-      "fr": 21,
-      "en": 21,
-      "es": 24
+      "fr": 23,
+      "en": 26,
+      "es": 26
      }
     }
    ]
@@ -3072,15 +3072,15 @@
     "es": "Siete viajes en trance, del descenso progresivo al pasillo de las mil puertas."
    },
    "count": 7,
-   "min": 16,
-   "max": 29,
+   "min": 17,
+   "max": 32,
    "levels": [
     "advanced"
    ],
    "meds": [
     {
      "id": "trance01",
-     "dur": 29,
+     "dur": 31,
      "level": "advanced",
      "title": {
       "fr": "Descente en transe progressive",
@@ -3093,14 +3093,14 @@
       "es": "Descender por etapas a un estado de trance, con breves subidas."
      },
      "durs": {
-      "fr": 29,
-      "en": 28,
-      "es": 33
+      "fr": 31,
+      "en": 35,
+      "es": 35
      }
     },
     {
      "id": "trance02",
-     "dur": 29,
+     "dur": 32,
      "level": "advanced",
      "title": {
       "fr": "Voyage au monde d’en bas",
@@ -3113,14 +3113,14 @@
       "es": "Al son del tambor, seguir a un animal y moverse como él con la imaginación."
      },
      "durs": {
-      "fr": 29,
-      "en": 30,
-      "es": 32
+      "fr": 32,
+      "en": 36,
+      "es": 35
      }
     },
     {
      "id": "trance03",
-     "dur": 24,
+     "dur": 26,
      "level": "advanced",
      "title": {
       "fr": "Voyage au monde d’en haut",
@@ -3133,14 +3133,14 @@
       "es": "Elevarse con el viento y la luz, y ver cómo se amplía la perspectiva."
      },
      "durs": {
-      "fr": 24,
-      "en": 24,
-      "es": 27
+      "fr": 26,
+      "en": 30,
+      "es": 29
      }
     },
     {
      "id": "trance04",
-     "dur": 18,
+     "dur": 19,
      "level": "advanced",
      "title": {
       "fr": "Vies passées & temps",
@@ -3153,14 +3153,14 @@
       "es": "Remontar la corriente del linaje familiar: conservar, dejar, transmitir."
      },
      "durs": {
-      "fr": 18,
-      "en": 18,
-      "es": 19
+      "fr": 19,
+      "en": 22,
+      "es": 21
      }
     },
     {
      "id": "trance05",
-     "dur": 18,
+     "dur": 20,
      "level": "advanced",
      "title": {
       "fr": "Le contrat de mon âme",
@@ -3173,14 +3173,14 @@
       "es": "Releer el «contrato del alma»: lo que se aprende, lo que se ofrece, lo que se puede dejar."
      },
      "durs": {
-      "fr": 18,
-      "en": 18,
-      "es": 21
+      "fr": 20,
+      "en": 23,
+      "es": 22
      }
     },
     {
      "id": "trance06",
-     "dur": 20,
+     "dur": 22,
      "level": "advanced",
      "title": {
       "fr": "Le couloir aux mille portes",
@@ -3193,14 +3193,14 @@
       "es": "Abrir puertas a otras épocas y dejarse llevar por el río."
      },
      "durs": {
-      "fr": 20,
-      "en": 20,
-      "es": 23
+      "fr": 22,
+      "en": 25,
+      "es": 25
      }
     },
     {
      "id": "trance07",
-     "dur": 16,
+     "dur": 17,
      "level": "advanced",
      "title": {
       "fr": "Les talents oubliés",
@@ -3213,9 +3213,9 @@
       "es": "Ponerse en la piel de un artesano de otro tiempo y traer una cualidad para hoy."
      },
      "durs": {
-      "fr": 16,
-      "en": 17,
-      "es": 17
+      "fr": 17,
+      "en": 20,
+      "es": 19
      }
     }
    ]
@@ -3232,15 +3232,15 @@
     "es": "Cinco microgestos de separación para practicar antes de cualquier salida completa."
    },
    "count": 5,
-   "min": 15,
-   "max": 19,
+   "min": 16,
+   "max": 21,
    "levels": [
     "advanced"
    ],
    "meds": [
     {
      "id": "microd01",
-     "dur": 17,
+     "dur": 18,
      "level": "advanced",
      "title": {
       "fr": "L’aimant au plafond",
@@ -3253,14 +3253,14 @@
       "es": "Sentir el peso del cuerpo y una ligera atracción hacia el techo."
      },
      "durs": {
-      "fr": 17,
-      "en": 17,
-      "es": 19
+      "fr": 18,
+      "en": 21,
+      "es": 21
      }
     },
     {
      "id": "microd02",
-     "dur": 19,
+     "dur": 21,
      "level": "advanced",
      "title": {
       "fr": "Le petit décalage",
@@ -3273,14 +3273,14 @@
       "es": "Desplazar el contorno del cuerpo unos centímetros, con delicadeza."
      },
      "durs": {
-      "fr": 19,
-      "en": 19,
-      "es": 22
+      "fr": 21,
+      "en": 24,
+      "es": 24
      }
     },
     {
      "id": "microd03",
-     "dur": 16,
+     "dur": 17,
      "level": "advanced",
      "title": {
       "fr": "Le point derrière la tête",
@@ -3293,14 +3293,14 @@
       "es": "Desplazar el punto desde el que se observa, justo detrás de la cabeza."
      },
      "durs": {
-      "fr": 16,
-      "en": 16,
-      "es": 19
+      "fr": 17,
+      "en": 20,
+      "es": 20
      }
     },
     {
      "id": "microd04",
-     "dur": 15,
+     "dur": 16,
      "level": "advanced",
      "title": {
       "fr": "Le toboggan",
@@ -3313,14 +3313,14 @@
       "es": "Deslizarse con la imaginación: pendiente, velocidad, frenada."
      },
      "durs": {
-      "fr": 15,
-      "en": 15,
-      "es": 18
+      "fr": 16,
+      "en": 19,
+      "es": 19
      }
     },
     {
      "id": "microd05",
-     "dur": 19,
+     "dur": 21,
      "level": "advanced",
      "title": {
       "fr": "S’asseoir fantôme",
@@ -3333,9 +3333,9 @@
       "es": "Repetir mentalmente el gesto de incorporarse hasta sentirlo casi real."
      },
      "durs": {
-      "fr": 19,
-      "en": 20,
-      "es": 23
+      "fr": 21,
+      "en": 24,
+      "es": 25
      }
     }
    ]
@@ -3352,15 +3352,15 @@
     "es": "Once protocolos de salida, de la flotación a la visualización del doble."
    },
    "count": 11,
-   "min": 15,
-   "max": 39,
+   "min": 17,
+   "max": 42,
    "levels": [
     "advanced"
    ],
    "meds": [
     {
      "id": "astr01",
-     "dur": 32,
+     "dur": 35,
      "level": "advanced",
      "title": {
       "fr": "Astral · Flottement vers le plafond",
@@ -3373,14 +3373,14 @@
       "es": "Sentir cómo se borra la presión del apoyo hasta tener la impresión de flotar."
      },
      "durs": {
-      "fr": 32,
-      "en": 32,
-      "es": 38
+      "fr": 35,
+      "en": 42,
+      "es": 41
      }
     },
     {
      "id": "astr02",
-     "dur": 30,
+     "dur": 32,
      "level": "advanced",
      "title": {
       "fr": "Astral · Le redressement",
@@ -3393,14 +3393,14 @@
       "es": "Incorporarse con la imaginación, con la pelvis como eje, sin mover un músculo."
      },
      "durs": {
-      "fr": 30,
-      "en": 30,
-      "es": 34
+      "fr": 32,
+      "en": 37,
+      "es": 37
      }
     },
     {
      "id": "astr03",
-     "dur": 28,
+     "dur": 30,
      "level": "advanced",
      "title": {
       "fr": "Astral · Les membres intérieurs",
@@ -3413,14 +3413,14 @@
       "es": "Mover un brazo o una pierna con la imaginación y devolverlo a su sitio con precisión."
      },
      "durs": {
-      "fr": 28,
-      "en": 27,
-      "es": 32
+      "fr": 30,
+      "en": 34,
+      "es": 34
      }
     },
     {
      "id": "astr04",
-     "dur": 19,
+     "dur": 20,
      "level": "advanced",
      "title": {
       "fr": "Astral · Cible à vérifier",
@@ -3433,14 +3433,14 @@
       "es": "Anotar lo que se percibe de un objetivo antes de comprobarlo, sin corregir nada después."
      },
      "durs": {
-      "fr": 19,
-      "en": 17,
-      "es": 21
+      "fr": 20,
+      "en": 21,
+      "es": 23
      }
     },
     {
      "id": "astr05",
-     "dur": 15,
+     "dur": 17,
      "level": "advanced",
      "title": {
       "fr": "Astral · Protocole de rencontre",
@@ -3453,14 +3453,14 @@
       "es": "Acercarse a una presencia percibida: describir antes de interpretar, a la distancia elegida."
      },
      "durs": {
-      "fr": 15,
-      "en": 15,
-      "es": 17
+      "fr": 17,
+      "en": 19,
+      "es": 19
      }
     },
     {
      "id": "astr06",
-     "dur": 19,
+     "dur": 21,
      "level": "advanced",
      "title": {
       "fr": "Astral · Techniques de déplacement",
@@ -3473,14 +3473,14 @@
       "es": "Desplazarse con la imaginación: caminar, deslizarse y cambiar de lugar en un instante."
      },
      "durs": {
-      "fr": 19,
-      "en": 19,
-      "es": 22
+      "fr": 21,
+      "en": 24,
+      "es": 23
      }
     },
     {
      "id": "astr07",
-     "dur": 17,
+     "dur": 19,
      "level": "advanced",
      "title": {
       "fr": "Astral · Techniques de vision",
@@ -3493,14 +3493,14 @@
       "es": "Varias formas de dejar venir las imágenes interiores, del tacto a la memoria."
      },
      "durs": {
-      "fr": 17,
-      "en": 16,
-      "es": 20
+      "fr": 19,
+      "en": 20,
+      "es": 21
      }
     },
     {
      "id": "astr08",
-     "dur": 25,
+     "dur": 28,
      "level": "advanced",
      "title": {
       "fr": "Astral · Visualisation du double",
@@ -3513,14 +3513,14 @@
       "es": "Verse desde fuera y preguntarse: ¿desde dónde estoy percibiendo?"
      },
      "durs": {
-      "fr": 25,
-      "en": 25,
-      "es": 28
+      "fr": 28,
+      "en": 31,
+      "es": 31
      }
     },
     {
      "id": "cons03",
-     "dur": 28,
+     "dur": 30,
      "level": "advanced",
      "title": {
       "fr": "Astral · La Corde",
@@ -3533,14 +3533,14 @@
       "es": "Escala una cuerda vertical imaginaria para liberarte del cuerpo físico"
      },
      "durs": {
-      "fr": 28,
-      "en": 27,
-      "es": 32
+      "fr": 30,
+      "en": 35,
+      "es": 35
      }
     },
     {
      "id": "cons04",
-     "dur": 39,
+     "dur": 42,
      "level": "advanced",
      "title": {
       "fr": "Astral · La Chute Imaginaire",
@@ -3553,14 +3553,14 @@
       "es": "Déjate caer interiormente para desencadenar la separación"
      },
      "durs": {
-      "fr": 39,
-      "en": 37,
-      "es": 46
+      "fr": 42,
+      "en": 49,
+      "es": 49
      }
     },
     {
      "id": "cons05",
-     "dur": 38,
+     "dur": 41,
      "level": "advanced",
      "title": {
       "fr": "Astral · La Cible",
@@ -3573,9 +3573,9 @@
       "es": "Proyecta tu conciencia hacia un punto objetivo en el espacio"
      },
      "durs": {
-      "fr": 38,
-      "en": 37,
-      "es": 45
+      "fr": 41,
+      "en": 47,
+      "es": 48
      }
     }
    ]
@@ -3649,9 +3649,9 @@
     ]
    },
    "minutes": {
-    "fr": 19,
-    "en": 19,
-    "es": 19
+    "fr": 20,
+    "en": 25,
+    "es": 24
    }
   },
   "cosmicTemple": {
@@ -3721,9 +3721,9 @@
     ]
    },
    "minutes": {
-    "fr": 12,
-    "en": 12,
-    "es": 12
+    "fr": 13,
+    "en": 17,
+    "es": 16
    }
   },
   "crystalCave": {
@@ -3793,9 +3793,9 @@
     ]
    },
    "minutes": {
-    "fr": 16,
-    "en": 17,
-    "es": 16
+    "fr": 17,
+    "en": 22,
+    "es": 21
    }
   },
   "galaxy": {
@@ -3865,9 +3865,9 @@
     ]
    },
    "minutes": {
-    "fr": 19,
-    "en": 18,
-    "es": 18
+    "fr": 20,
+    "en": 25,
+    "es": 24
    }
   },
   "earthCore": {
@@ -3937,9 +3937,9 @@
     ]
    },
    "minutes": {
-    "fr": 15,
-    "en": 15,
-    "es": 15
+    "fr": 16,
+    "en": 20,
+    "es": 19
    }
   },
   "antarcticBase": {
@@ -4009,9 +4009,9 @@
     ]
    },
    "minutes": {
-    "fr": 15,
-    "en": 15,
-    "es": 15
+    "fr": 16,
+    "en": 21,
+    "es": 20
    }
   },
   "skyIsland": {
@@ -4081,9 +4081,9 @@
     ]
    },
    "minutes": {
-    "fr": 19,
-    "en": 19,
-    "es": 19
+    "fr": 20,
+    "en": 26,
+    "es": 25
    }
   },
   "zenGarden": {
@@ -4153,9 +4153,9 @@
     ]
    },
    "minutes": {
-    "fr": 18,
-    "en": 18,
-    "es": 18
+    "fr": 19,
+    "en": 23,
+    "es": 23
    }
   },
   "atlantis": {
@@ -4225,9 +4225,9 @@
     ]
    },
    "minutes": {
-    "fr": 18,
-    "en": 17,
-    "es": 17
+    "fr": 19,
+    "en": 23,
+    "es": 22
    }
   },
   "himalayanMonastery": {
@@ -4297,9 +4297,9 @@
     ]
    },
    "minutes": {
-    "fr": 18,
-    "en": 18,
-    "es": 18
+    "fr": 19,
+    "en": 23,
+    "es": 23
    }
   },
   "celestialLibrary": {
@@ -4369,9 +4369,9 @@
     ]
    },
    "minutes": {
-    "fr": 13,
-    "en": 13,
-    "es": 13
+    "fr": 14,
+    "en": 17,
+    "es": 17
    }
   },
   "desertOasis": {
@@ -4441,9 +4441,9 @@
     ]
    },
    "minutes": {
-    "fr": 13,
-    "en": 13,
-    "es": 13
+    "fr": 14,
+    "en": 17,
+    "es": 17
    }
   },
   "treeOfConsciousness": {
@@ -4514,8 +4514,8 @@
    },
    "minutes": {
     "fr": 18,
-    "en": 17,
-    "es": 18
+    "en": 23,
+    "es": 22
    }
   },
   "jungleRuins": {
@@ -4585,9 +4585,9 @@
     ]
    },
    "minutes": {
-    "fr": 18,
-    "en": 18,
-    "es": 18
+    "fr": 19,
+    "en": 24,
+    "es": 23
    }
   },
   "mushroomForest": {
@@ -4658,8 +4658,8 @@
    },
    "minutes": {
     "fr": 17,
-    "en": 16,
-    "es": 16
+    "en": 22,
+    "es": 21
    }
   },
   "mirrorDimension": {
@@ -4729,9 +4729,9 @@
     ]
    },
    "minutes": {
-    "fr": 15,
-    "en": 16,
-    "es": 16
+    "fr": 16,
+    "en": 21,
+    "es": 20
    }
   },
   "wolfForest": {
@@ -4801,9 +4801,9 @@
     ]
    },
    "minutes": {
-    "fr": 14,
-    "en": 14,
-    "es": 14
+    "fr": 15,
+    "en": 19,
+    "es": 19
    }
   }
  }

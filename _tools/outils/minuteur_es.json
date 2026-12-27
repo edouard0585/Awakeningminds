@@ -90,7 +90,7 @@
         "El gong alterno guía tu respiración: un gong para inhalar y otro para exhalar. Tú eliges los segundos de cada uno.",
         "¿Prefieres que te guíen? Estas sesiones son ideales para empezar."],
   "seances": ["learnFirstSilence", "appren02", "tradi01", "tradi02", "4minut01"],
-  "pourquoi": {"learnFirstSilence": "Tu primer silencio de verdad, en 5 minutos.", "appren02": "Aprende a posar la atención en la respiración.",
+  "pourquoi": {"learnFirstSilence": "Tu primer silencio de verdad, en 7 minutos.", "appren02": "Aprende a posar la atención en la respiración.",
                "tradi01": "Vipassana, la meditación de la observación.", "tradi02": "Shamatha, para calmar y estabilizar la mente.",
                "4minut01": "Un refugio interior para cuando tienes poco tiempo."}
  },

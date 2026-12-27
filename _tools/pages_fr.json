@@ -15,7 +15,7 @@
    "h1": "Méditation pour débutants : la pleine conscience guidée pas à pas",
    "intro": [
     "Cette catégorie de méditation pour débutants pose les bases en {n} séances guidées, de {min} à {max} minutes. Si tu veux apprendre à méditer, commence ici. Tu y apprends à parcourir le corps région par région, à revenir au souffle quand l’attention s’éloigne, à distinguer sensation, émotion et pensée, puis à regarder passer les pensées sans les suivre. D’autres séances te font méditer les yeux ouverts ou ouvrir les cinq sens un à un. Une autre t’apprend à manger en pleine conscience, le temps d’une bouchée.",
-    "Tu te demandes comment faire pour méditer ? Ces exercices de méditation pour débutants s’adressent à qui n’a jamais médité, ou veut reprendre les fondamentaux. C’est une vraie initiation : pleine conscience du corps, du souffle, puis des pensées. Chaque séance est une méditation de pleine conscience, guidée par la voix. Toutes les séances sont de niveau débutant. La dernière, une première méditation silencieuse de 5 minutes, te fait découvrir que les silences ne sont pas du vide : ils font partie de la pratique."
+    "Tu te demandes comment faire pour méditer ? Ces exercices de méditation pour débutants s’adressent à qui n’a jamais médité, ou veut reprendre les fondamentaux. C’est une vraie initiation : pleine conscience du corps, du souffle, puis des pensées. Chaque séance est une méditation de pleine conscience, guidée par la voix. Toutes les séances sont de niveau débutant. La dernière, une première méditation silencieuse de 6 minutes, te fait découvrir que les silences ne sont pas du vide : ils font partie de la pratique."
    ],
    "faq": [
     [
@@ -24,11 +24,11 @@
     ],
     [
      "Par quelle séance commencer ?",
-     "Tu peux suivre l’ordre proposé : le balayage corporel, puis le souffle, puis l’observation des pensées. Si tu as peu de temps, la première méditation silencieuse dure 5 minutes. Les séances les plus longues atteignent {max} minutes."
+     "Tu peux suivre l’ordre proposé : le balayage corporel, puis le souffle, puis l’observation des pensées. Si tu as peu de temps, la première méditation silencieuse dure 6 minutes. Les séances les plus longues atteignent {max} minutes."
     ],
     [
      "Combien de temps dure une séance ?",
-     "Entre {min} et {max} minutes selon la séance. La plupart durent de 12 à 17 minutes, une durée suffisante pour s’installer sans que la pratique devienne une contrainte au quotidien."
+     "Entre {min} et {max} minutes selon la séance. La plupart durent de 12 à 18 minutes, une durée suffisante pour s’installer sans que la pratique devienne une contrainte au quotidien."
     ],
     [
      "Comment méditer en débutant ?",
@@ -56,7 +56,7 @@
      "h2": "Quels exercices de pleine conscience faire en premier ?",
      "p": [
       "Commence par le balayage corporel : il t’apprend à sentir ton corps de l’intérieur. Passe ensuite à la respiration en pleine conscience : tu observes le souffle, sans chercher à bien respirer. C’est ton point d’appui pour revenir au présent.",
-      "Quand ces deux bases te semblent familières, essaie l’observation des pensées, puis les cinq sens. La première méditation silencieuse, cinq minutes sans consigne, vient en dernier. Tu peux la refaire avec notre [minuteur 5 minutes](/fr/outils/minuteur-en-ligne.html), sur un fond de pluie si tu veux.",
+      "Quand ces deux bases te semblent familières, essaie l’observation des pensées, puis les cinq sens. La première méditation silencieuse, six minutes sans consigne, vient en dernier. Tu peux la refaire avec notre [minuteur 5 minutes](/fr/outils/minuteur-en-ligne.html), sur un fond de pluie si tu veux.",
       "Le balayage corporel porte aussi le nom de scan corporel, ou body scan. Avec le souffle et l’observation des pensées, ce sont les trois techniques de méditation qu’un débutant gagne à connaître d’abord."
      ]
     },
@@ -75,7 +75,7 @@
    "desc": "Méditation rapide, 5 minutes chrono : {n} exercices anti-stress guidés, de {min} à {max} min, avant une épreuve ou après une dispute. Gratuit, sans pub, hors ligne.",
    "h1": "Méditation rapide : 5 minutes ou moins pour souffler",
    "intro": [
-    "Pour une méditation rapide, 5 minutes suffisent, et même moins : ces onze séances guidées durent de 3 à 4 minutes. Chacune répond à un moment précis de la journée. Tu peux te détendre très vite, du front aux pieds, ou retrouver confiance avant une épreuve. Tu peux aussi te calmer après une dispute, ou revenir à l’instant présent après une mauvaise nouvelle. D’autres séances te proposent un refuge intérieur ou un souvenir heureux, retrouvé par trois sens. Une autre t’invite à donner toute ton attention à une gratitude précise.",
+    "Pour une méditation rapide, 5 minutes suffisent, et même moins : ces onze séances guidées durent de 3 à 5 minutes. Chacune répond à un moment précis de la journée. Tu peux te détendre très vite, du front aux pieds, ou retrouver confiance avant une épreuve. Tu peux aussi te calmer après une dispute, ou revenir à l’instant présent après une mauvaise nouvelle. D’autres séances te proposent un refuge intérieur ou un souvenir heureux, retrouvé par trois sens. Une autre t’invite à donner toute ton attention à une gratitude précise.",
     "Chacune est une méditation courte, guidée : un vrai exercice anti-stress, à glisser dans ta journée. Elle convient aux débutants comme à celles et ceux qui manquent de temps. Toutes sont de niveau débutant et ne demandent aucune préparation. Une fois téléchargées, elles fonctionnent hors ligne : dans les transports, au bureau ou entre deux rendez-vous, il suffit d’écouteurs."
    ],
    "faq": [
@@ -89,7 +89,7 @@
     ],
     [
      "Peut-on méditer seulement 5 minutes par jour ?",
-     "Oui. Mieux vaut une courte méditation, 5 minutes par jour, qu’une longue séance de temps en temps. Ces séances durent trois ou quatre minutes."
+     "Oui. Mieux vaut une courte méditation, 5 minutes par jour, qu’une longue séance de temps en temps. Ces séances durent trois à cinq minutes."
     ],
     [
      "Relaxation 5 minutes ou méditation 3 minutes : que choisir ?",
@@ -105,7 +105,7 @@
     ],
     [
      "Quelle méditation de 5 minutes faire le matin ?",
-     "Une seule séance suffit : « La gratitude précise », trois minutes, ouvre la journée sur une chose que tu apprécies vraiment. Avant une journée chargée, préfère « Retrouver confiance avant une épreuve », quatre minutes : elle sépare ce qui dépend de toi du reste. Écoute-la assis au bord du lit, avant d’ouvrir tes messages."
+     "Une seule séance suffit : « La gratitude précise », quatre minutes, ouvre la journée sur une chose que tu apprécies vraiment. Avant une journée chargée, préfère « Retrouver confiance avant une épreuve », quatre minutes : elle sépare ce qui dépend de toi du reste. Écoute-la assis au bord du lit, avant d’ouvrir tes messages."
     ],
     [
      "Comment méditer tous les jours quand on manque de temps ?",
@@ -116,7 +116,7 @@
     {
      "h2": "Juste 5 minutes : méditation express, n’importe où",
      "p": [
-      "Chaque séance dure trois ou quatre minutes. Tu peux la faire au bureau, dans le train ou avant une réunion, les yeux ouverts ou fermés. Si tu n’as même pas trois minutes, notre bulle te montre [comment bien respirer](/fr/outils/inspirer-expirer.html) en soixante secondes.",
+      "Chaque séance dure trois à cinq minutes. Tu peux la faire au bureau, dans le train ou avant une réunion, les yeux ouverts ou fermés. Si tu n’as même pas trois minutes, notre bulle te montre [comment bien respirer](/fr/outils/inspirer-expirer.html) en soixante secondes.",
       "Pour une vraie pause, enchaîne deux ou trois séances : tu obtiens une méditation de 10 minutes sur mesure."
      ]
     },
@@ -125,8 +125,8 @@
      "p": [
       "Stress et urgence : « Quand tout va trop vite » (4 min) te fait garder les yeux ouverts sur un objet et sur le sol jusqu’à ce que le souffle reprenne sa place ; « Se détendre très rapidement » (3 min) relâche le corps zone par zone, du front aux pieds.",
       "Avant ou après un moment difficile : « Retrouver confiance avant une épreuve » (4 min) sépare ce qui dépend de toi de ce qui n’en dépend pas ; « Se calmer après une dispute » (3 min) desserre ce qui s’est crispé ; « Après une mauvaise nouvelle » (4 min) te ramène à ce qui est vrai maintenant, ici.",
-      "Quand le moral flanche : « Quand tu manques de motivation » (3 min) ne garde que le premier geste concret ; « Quand tu as envie de tout abandonner » (3 min) distingue la fatigue du moment de la décision ; « Quand tu te sens observé ou jugé » (4 min) fait la part entre ce que tu sais et ce que tu imagines.",
-      "Pour une pause douce : « Le refuge instantané » (4 min), un petit lieu à toi où déposer les soucis ; « Le souvenir heureux en trois sens » (4 min), qui réchauffe le présent ; « La gratitude précise » (3 min), pour finir la journée."
+      "Quand le moral flanche : « Quand tu manques de motivation » (3 min) ne garde que le premier geste concret ; « Quand tu as envie de tout abandonner » (4 min) distingue la fatigue du moment de la décision ; « Quand tu te sens observé ou jugé » (4 min) fait la part entre ce que tu sais et ce que tu imagines.",
+      "Pour une pause douce : « Le refuge instantané » (4 min), un petit lieu à toi où déposer les soucis ; « Le souvenir heureux en trois sens » (5 min), qui réchauffe le présent ; « La gratitude précise » (4 min), pour finir la journée."
      ]
     },
     {
@@ -207,7 +207,7 @@
    "faq": [
     [
      "Quelle méditation choisir pour s’endormir ?",
-     "Le glissement vers le sommeil (16 minutes) est pensé pour le coucher : c’est une méditation pour dormir et lâcher prise, qui relâche peu à peu tout effort et ne comporte aucun réveil à la fin. Le voyage du sommeil, plus long (27 minutes), suit la même intention."
+     "Le glissement vers le sommeil (16 minutes) est pensé pour le coucher : c’est une méditation pour dormir et lâcher prise, qui relâche peu à peu tout effort et ne comporte aucun réveil à la fin. Le voyage du sommeil, plus long (29 minutes), suit la même intention."
     ],
     [
      "Peut-on s’endormir pendant la séance ?",
@@ -231,7 +231,7 @@
     ],
     [
      "Quelle respiration pour dormir ?",
-     "Une respiration lente et ample, sans forcer. « Respirer avec tout le corps », treize minutes, t’apprend à laisser le souffle se diffuser bien au-delà des poumons. Fais-la avant d’éteindre, puis lance une séance de sommeil."
+     "Une respiration lente et ample, sans forcer. « Respirer avec tout le corps », quatorze minutes, t’apprend à laisser le souffle se diffuser bien au-delà des poumons. Fais-la avant d’éteindre, puis lance une séance de sommeil."
     ],
     [
      "Méditation, relaxation : quelle différence ?",
@@ -314,7 +314,7 @@
     ],
     [
      "Comment pratiquer une méditation de gratitude ?",
-     "Commence par le corps : les jambes qui t’ont porté, le souffle qui n’a rien demandé. C’est le chemin de « Gratitude quotidienne », quatorze minutes. Si tu as moins de temps, « La gratitude précise », dans la catégorie 4 Minutes, dure trois minutes."
+     "Commence par le corps : les jambes qui t’ont porté, le souffle qui n’a rien demandé. C’est le chemin de « Gratitude quotidienne », quinze minutes. Si tu as moins de temps, « La gratitude précise », dans la catégorie 4 Minutes, dure quatre minutes."
     ],
     [
      "Méditation de gratitude du matin ou du soir : que choisir ?",
@@ -322,7 +322,7 @@
     ],
     [
      "Comment cultiver la gratitude au quotidien ?",
-     "Par petites touches, chaque jour : remercier ton corps au réveil, noter le soir ce qui t’a fait du bien, dire merci à quelqu’un. « Gratitude quotidienne » t’y entraîne en quatorze minutes. Le journal de gratitude de l’application garde ensuite la trace de ce que tu notes."
+     "Par petites touches, chaque jour : remercier ton corps au réveil, noter le soir ce qui t’a fait du bien, dire merci à quelqu’un. « Gratitude quotidienne » t’y entraîne en quinze minutes. Le journal de gratitude de l’application garde ensuite la trace de ce que tu notes."
     ]
    ],
    "guide": [
@@ -365,11 +365,11 @@
     ],
     [
      "Comment pratiquer le ho’oponopono ?",
-     "Cette méditation ho’oponopono dure 15 minutes : c’est la séance Ho’oponopono du Cœur. Tu y répètes, au rythme du souffle, les quatre phrases souvent résumées en « désolé, pardon, merci, je t’aime ». Aucune connaissance préalable n’est nécessaire : la voix t’accompagne du début à la fin."
+     "Cette méditation ho’oponopono dure 16 minutes : c’est la séance Ho’oponopono du Cœur. Tu y répètes, au rythme du souffle, les quatre phrases souvent résumées en « désolé, pardon, merci, je t’aime ». Aucune connaissance préalable n’est nécessaire : la voix t’accompagne du début à la fin."
     ],
     [
      "Comment commencer le travail de l’ombre ?",
-     "Par une seule peur, la plus simple à regarder. Les séances courtes comme « La peur du jugement » (7 min) ou « La peur de l’échec » (10 min) sont faites pour ça. Prends un moment calme, et note ensuite ce qui est venu dans ton journal."
+     "Par une seule peur, la plus simple à regarder. Les séances courtes comme « La peur du jugement » (8 min) ou « La peur de l’échec » (11 min) sont faites pour ça. Prends un moment calme, et note ensuite ce qui est venu dans ton journal."
     ],
     [
      "Que faire de la peur de l’abandon en amour ?",
@@ -377,7 +377,7 @@
     ],
     [
      "Peut-on encore avoir peur du noir, adulte ?",
-     "Oui, et c’est plus fréquent qu’on ne le croit. « La peur du noir », treize minutes, t’aide à apprivoiser l’obscurité peu à peu. Tu y découvres que le noir n’est pas un danger."
+     "Oui, et c’est plus fréquent qu’on ne le croit. « La peur du noir », quatorze minutes, t’aide à apprivoiser l’obscurité peu à peu. Tu y découvres que le noir n’est pas un danger."
     ],
     [
      "Enfant intérieur blessé : quelle méditation pour l’apaiser ?",
@@ -403,14 +403,14 @@
      "h2": "D’où vient la peur de l’abandon ?",
      "p": [
       "Le plus souvent, de loin : une séparation, une absence, un adulte qui n’était pas toujours disponible. L’enfant en garde une alerte, et l’adulte la retrouve intacte quand un message tarde ou qu’un proche s’éloigne.",
-      "C’est là que l’enfant intérieur aide : au lieu de te reprocher ta réaction, tu t’adresses à celui qui a eu peur. « La peur de l’abandon », dix minutes, te fait poser une main sur la poitrine et lui dire : « Je reste avec toi pendant que ça passe. »"
+      "C’est là que l’enfant intérieur aide : au lieu de te reprocher ta réaction, tu t’adresses à celui qui a eu peur. « La peur de l’abandon », onze minutes, te fait poser une main sur la poitrine et lui dire : « Je reste avec toi pendant que ça passe. »"
      ]
     },
     {
      "h2": "Par où commencer",
      "p": [
-      "Les séances sur les peurs sont courtes, de sept à treize minutes : « La peur du jugement », « La peur de l’échec ». Pour aller plus loin, essaie « Travail de l’Ombre ». Pour le pardon de soi, choisis « Se Pardonner à Soi-Même » : une méditation pour se pardonner sans s’accabler.",
-      "Si c’est la peur du jugement des autres qui te pèse, « La peur du jugement » aide, en sept minutes, à desserrer l’impression d’être observé.",
+      "Les séances sur les peurs sont courtes, de huit à quatorze minutes : « La peur du jugement », « La peur de l’échec ». Pour aller plus loin, essaie « Travail de l’Ombre ». Pour le pardon de soi, choisis « Se Pardonner à Soi-Même » : une méditation pour se pardonner sans s’accabler.",
+      "Si c’est la peur du jugement des autres qui te pèse, « La peur du jugement » aide, en huit minutes, à desserrer l’impression d’être observé.",
       "Comment ne plus avoir peur ? On ne fait pas taire une peur : on apprend à rester près d’elle sans se laisser emporter. C’est ce que t’apprennent ces séances courtes, une peur à la fois."
      ]
     }
@@ -484,11 +484,11 @@
     ],
     [
      "Par quelle séance commencer ?",
-     "La séance Le nom et le signe, de 15 minutes, est la plus courte : elle te donne un nom et un objet pour retrouver facilement cet état intérieur. La séance Le guide de lumière, de 24 minutes, en est une bonne suite."
+     "La séance Le nom et le signe, de 17 minutes, est la plus courte : elle te donne un nom et un objet pour retrouver facilement cet état intérieur. La séance Le guide de lumière, de 25 minutes, en est une bonne suite."
     ],
     [
      "Comment rencontrer son guide spirituel en méditation ?",
-     "Détends-toi, imagine un lieu paisible et laisse une présence venir à toi. La séance « Le nom et le signe » te guide pas à pas en quinze minutes."
+     "Détends-toi, imagine un lieu paisible et laisse une présence venir à toi. La séance « Le nom et le signe » te guide pas à pas en dix-sept minutes."
     ],
     [
      "Comment communiquer avec ses guides spirituels ?",
@@ -515,7 +515,7 @@
     {
      "h2": "Par quelle séance commencer",
      "p": [
-      "« Le nom et le signe » est la plus courte, quinze minutes : tu demandes un nom ou un signe pour retrouver ton guide. Ensuite, « Le guide de lumière » et « Le conseil des guides » approfondissent la rencontre. Tu cherches une méditation ange gardien ? Dans la méditation « Le guide de lumière », la présence qui vient peut prendre les traits d’un ange, si c’est ainsi que tu la vois."
+      "« Le nom et le signe » est la plus courte, dix-sept minutes : tu demandes un nom ou un signe pour retrouver ton guide. Ensuite, « Le guide de lumière » et « Le conseil des guides » approfondissent la rencontre. Tu cherches une méditation ange gardien ? Dans la méditation « Le guide de lumière », la présence qui vient peut prendre les traits d’un ange, si c’est ainsi que tu la vois."
      ]
     }
    ]
@@ -769,7 +769,7 @@
     ],
     [
      "Comment tenir la posture de l’arbre en Qi Gong ?",
-     "Debout, les pieds à la largeur des épaules, les genoux un peu fléchis, tu lèves les bras devant toi comme pour entourer un grand ballon, les épaules basses. « L’arbre immobile » te guide pendant 23 minutes. C’est aussi un bon exercice d’ancrage : le poids descend dans les pieds, la tête s’élève. Si une douleur apparaît, baisse les bras."
+     "Debout, les pieds à la largeur des épaules, les genoux un peu fléchis, tu lèves les bras devant toi comme pour entourer un grand ballon, les épaules basses. « L’arbre immobile » te guide pendant 24 minutes. C’est aussi un bon exercice d’ancrage : le poids descend dans les pieds, la tête s’élève. Si une douleur apparaît, baisse les bras."
     ],
     [
      "Qi Gong du matin ou du soir : quand pratiquer ?",
@@ -819,7 +819,7 @@
     ],
     [
      "Combien de temps durent les séances ?",
-     "Les séances consacrées à un seul sens durent de 15 à 18 minutes. Celles qui réunissent les trois sens, ainsi que La pièce que tu connais, durent de 27 à 28 minutes."
+     "Les séances consacrées à un seul sens durent de 16 à 19 minutes. Celles qui réunissent les trois sens, ainsi que La pièce que tu connais, durent de 28 à 30 minutes."
     ],
     [
      "Faut-il fermer les yeux pour visualiser ?",
@@ -988,7 +988,7 @@
    "desc": "Éveil spirituel et non-dualité : {n} méditations avancées de {min} à {max} min pour explorer l’expansion de conscience, sans rien forcer. Gratuit, sans pub.",
    "h1": "Non-dualité et éveil spirituel : méditation cosmique",
    "intro": [
-    "Deux séances avancées sur le chemin de l’éveil spirituel et de la non-dualité : les étoiles, le vide, l’immensité intérieure. La séance Conscience non-duelle, de 28 minutes, t’invite à chercher où finit le dedans et où commence le dehors, puis à te tourner vers celui qui perçoit. La séance Expansion du corps de lumière, de 31 minutes, part de la chaleur du corps et la laisse devenir une lumière qui dépasse la peau. Deux approches d’une même question : où s’arrête ce que tu appelles « moi » ?",
+    "Deux séances avancées sur le chemin de l’éveil spirituel et de la non-dualité : les étoiles, le vide, l’immensité intérieure. La séance Conscience non-duelle, de 30 minutes, t’invite à chercher où finit le dedans et où commence le dehors, puis à te tourner vers celui qui perçoit. La séance Expansion du corps de lumière, de 34 minutes, part de la chaleur du corps et la laisse devenir une lumière qui dépasse la peau. Deux approches d’une même question : où s’arrête ce que tu appelles « moi » ?",
     "Ces séances sont de niveau avancé. Elles conviennent après une pratique régulière, quand l’attention tient d’elle-même pendant une demi-heure. Choisis un moment calme, sans contrainte horaire, et prends le temps de revenir doucement, à ton rythme, avant de te relever."
    ],
    "faq": [
@@ -1019,7 +1019,7 @@
      "p": [
       "Non-dualité : la définition tient en deux mots, « pas deux ». Celui qui perçoit et ce qui est perçu ne seraient pas séparés : c’est le cœur de l’advaita, en Inde, et de plusieurs courants du bouddhisme.",
       "Dans la conscience non-duelle, la frontière entre toi et le reste s’adoucit. Pendant la méditation, vide intérieur ne veut pas dire absence : il reste la présence, simple et ouverte.",
-      "Ces séances sont avancées et longues, presque une demi-heure. Mieux vaut avoir déjà un peu de pratique."
+      "Ces séances sont avancées et longues, une demi-heure ou un peu plus. Mieux vaut avoir déjà un peu de pratique."
      ]
     },
     {
@@ -1086,7 +1086,7 @@
     {
      "h2": "Par où commencer",
      "p": [
-      "« Le rêve éveillé dirigé » et « Le grenier aux objets oubliés » durent vingt minutes. « Corps endormi, esprit éveillé » t’apprend l’état de base."
+      "« Le rêve éveillé dirigé » et « Le grenier aux objets oubliés » durent vingt et une minutes. « Corps endormi, esprit éveillé » t’apprend l’état de base."
      ]
     }
    ]
@@ -1149,7 +1149,7 @@
     {
      "h2": "Entre transe et auto-hypnose : par où commencer ?",
      "p": [
-      "« Les talents oubliés » est la plus courte, seize minutes. « Descente en transe progressive » t’apprend à entrer en transe, palier après palier.",
+      "« Les talents oubliés » est la plus courte, dix-sept minutes. « Descente en transe progressive » t’apprend à entrer en transe, palier après palier.",
       "Tu peux faire de l’auto-hypnose seul, chez toi : il suffit d’une voix qui te guide et d’un moment où personne ne te dérange. Pour comprendre ce qui sépare hypnose et méditation, lis notre article du blog."
      ]
     }
@@ -1231,7 +1231,7 @@
     ],
     [
      "Par quel protocole commencer ?",
-     "Le flottement vers le plafond et le redressement sont de bons points de départ. Avant cela, les cinq exercices de la catégorie Micro-Détachement te préparent aux sensations de séparation, de 15 à 19 minutes chacun."
+     "Le flottement vers le plafond et le redressement sont de bons points de départ. Avant cela, les cinq exercices de la catégorie Micro-Détachement te préparent aux sensations de séparation, de 16 à 21 minutes chacun."
     ],
     [
      "Le voyage astral, est-ce la même chose que la projection astrale ?",

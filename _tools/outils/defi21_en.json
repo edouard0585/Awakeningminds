@@ -151,10 +151,10 @@
     ],
     "seances": ["learnFirstSilence", "4minut10", "4minut09", "4minut01", "appren02"],
     "pourquoi": {
-      "learnFirstSilence": "Five minutes to discover silence, gently.",
-      "4minut10": "Three minutes to find your drive again when motivation dips.",
-      "4minut09": "Three minutes for the days you feel like quitting.",
-      "4minut01": "Four minutes of refuge: your tiny version for busy days.",
+      "learnFirstSilence": "Seven minutes to discover silence, gently.",
+      "4minut10": "Four minutes to find your drive again when motivation dips.",
+      "4minut09": "Four minutes for the days you feel like quitting.",
+      "4minut01": "Five minutes of refuge: your tiny version for busy days.",
       "appren02": "A longer session to learn how to come back, even after a slip."
     }
   },

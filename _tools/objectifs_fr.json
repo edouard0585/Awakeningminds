@@ -16,13 +16,13 @@
    "accroche": "Pour mieux dormir, ralentis tes pensées, relâche ton corps et laisse venir le sommeil, sans rien forcer.",
    "pitch": [
     "Il est minuit passé et ta tête refait encore la journée ? Plus tu veux dormir, plus l’anxiété du sommeil monte. Pour mieux dormir, tu n’as pas besoin d’un effort de plus, mais d’une façon de décrocher. « Glissement vers le sommeil » (16 min) est une méditation pour dormir et lâcher prise. Elle se termine sans réveil final : tu peux t’endormir avant la fin.",
-    "Tu cherches une histoire pour dormir adulte ? « Voyage du sommeil » (27 min) s’en approche. C’est un peu un conte pour dormir, adulte et sans intrigue : une voix t’accompagne vers le sommeil. Tu préfères une relaxation pour dormir, sans voix ? Les sons d’ambiance font entendre les vagues, la forêt ou un torrent. Règle le minuteur de 5 à 60 minutes : le son s’éteint seul, en fondu, même écran verrouillé.",
+    "Tu cherches une histoire pour dormir adulte ? « Voyage du sommeil » (29 min) s’en approche. C’est un peu un conte pour dormir, adulte et sans intrigue : une voix t’accompagne vers le sommeil. Tu préfères une relaxation pour dormir, sans voix ? Les sons d’ambiance font entendre les vagues, la forêt ou un torrent. Règle le minuteur de 5 à 60 minutes : le son s’éteint seul, en fondu, même écran verrouillé.",
     "Pour les méditations, choisis ta voix et ralentis-la jusqu’à 0,75× : le rythme devient encore plus doux. Une fois tes séances téléchargées, tout fonctionne en mode avion, sans notification pour te déranger. Tu ne sais pas quoi écouter ? Écris à l’Oracle « je n’arrive pas à dormir » : il retourne trois cartes, trois méditations pour ce moment. Tu peux même écrire ton propre rituel du soir, lu par une voix de ton téléphone. Une application pour dormir gratuite, sans abonnement ni publicité."
    ],
    "etapes": [
     "Avant le coucher, télécharge une première fois tes séances préférées, puis passe en mode avion : elles fonctionnent hors ligne, et aucune notification ne vient te tirer du calme.",
-    "Au lit, lumière éteinte, lance « Glissement vers le sommeil » (16 min) ou, pour un accompagnement plus long, « Voyage du sommeil » (27 min). Ces deux méditations sommeil, gratuites comme tout le reste, ne te demandent aucun effort pour t’endormir.",
-    "Si ta tête tourne encore, commence par « Le refuge instantané » (4 min) ou « La gratitude précise » (3 min) : un lieu rassurant, ou une chose appréciée, pour clore la journée.",
+    "Au lit, lumière éteinte, lance « Glissement vers le sommeil » (16 min) ou, pour un accompagnement plus long, « Voyage du sommeil » (29 min). Ces deux méditations sommeil, gratuites comme tout le reste, ne te demandent aucun effort pour t’endormir.",
+    "Si ta tête tourne encore, commence par « Le refuge instantané » (4 min) ou « La gratitude précise » (4 min) : un lieu rassurant, ou une chose appréciée, pour clore la journée.",
     "Si tu préfères t’endormir sans voix, ouvre les sons d’ambiance : choisis les vagues ou la forêt, puis une durée de 5 à 60 minutes. Le fondu éteint le son pendant que tu t’endors."
    ],
    "faq": [
@@ -32,7 +32,7 @@
     ],
     [
      "Quelle méditation pour bien dormir, juste avant le coucher ?",
-     "Choisis une séance faite pour le soir, lente et douce comme « Le corps sous une cascade » (15 min), ou riche en longues pauses comme « Réinitialisation des Chakras » (18 min). Garde les séances d’exploration, comme « Préparation au rêve lucide » (23 min), pour les soirs où tu veux explorer tes rêves plutôt que t’endormir rapidement."
+     "Choisis une séance faite pour le soir, lente et douce comme « Le corps sous une cascade » (16 min), ou riche en longues pauses comme « Réinitialisation des Chakras » (19 min). Garde les séances d’exploration, comme « Préparation au rêve lucide » (24 min), pour les soirs où tu veux explorer tes rêves plutôt que t’endormir rapidement."
     ],
     [
      "Quelle méditation pour se rendormir après un réveil nocturne ?",
@@ -147,26 +147,26 @@
    ],
    "programme": {
     "titre": "Routine du soir pour mieux dormir : 21 jours pas à pas",
-    "intro": "Tu repenses à ta journée une fois couché ? Ce programme t’aide à construire ta routine du soir pour bien dormir, en trois semaines. Chaque soir, au lit, tu écoutes une méditation pour dormir de 3 à 27 minutes : d’abord de courtes pauses, puis la relaxation du corps, enfin des séances qui t’accompagnent jusqu’au sommeil.",
+    "intro": "Tu repenses à ta journée une fois couché ? Ce programme t’aide à construire ta routine du soir pour bien dormir, en trois semaines. Chaque soir, au lit, tu écoutes une méditation pour dormir de 4 à 29 minutes : d’abord de courtes pauses, puis la relaxation du corps, enfin des séances qui t’accompagnent jusqu’au sommeil.",
     "duree": "21 jours",
-    "rythme": "3 à 27 min chaque soir",
+    "rythme": "4 à 29 min chaque soir",
     "etapes": [
      {
       "periode": "Soirs 1 à 5",
       "titre": "Refermer ta journée en quelques minutes",
-      "texte": "Pendant cinq soirs, une séance de 3 ou 4 minutes suffit. « La gratitude précise » (3 min) pose ton attention sur une chose appréciée aujourd’hui. Les soirs moins faciles, « Le souvenir heureux en trois sens » (4 min) fait revenir un bon moment. Puis termine par une phrase positive toute simple, comme « merci pour cette journée ». Pour fixer l’heure de ton coucher, notre [calculateur de sommeil](/fr/outils/calculateur-de-sommeil.html) remonte les cycles depuis ton réveil.",
+      "texte": "Pendant cinq soirs, une séance de 4 ou 5 minutes suffit. « La gratitude précise » (4 min) pose ton attention sur une chose appréciée aujourd’hui. Les soirs moins faciles, « Le souvenir heureux en trois sens » (5 min) fait revenir un bon moment. Puis termine par une phrase positive toute simple, comme « merci pour cette journée ». Pour fixer l’heure de ton coucher, notre [calculateur de sommeil](/fr/outils/calculateur-de-sommeil.html) remonte les cycles depuis ton réveil.",
       "seances": [
        "4minut03",
        "4minut02"
       ],
       "fonctions": [],
-      "geste": "Chaque soir à la même heure, au lit et lumière éteinte, écoute ta séance de 3 ou 4 minutes, puis pose ton téléphone.",
+      "geste": "Chaque soir à la même heure, au lit et lumière éteinte, écoute ta séance de 4 ou 5 minutes, puis pose ton téléphone.",
       "repere": "Quand tu attends ce petit rendez-vous et que ta journée se referme plus vite, passe à l’étape suivante."
      },
      {
       "periode": "Soirs 6 à 10",
       "titre": "Apprendre à relâcher ton corps",
-      "texte": "Place maintenant ton corps au centre. « Le balayage corporel — Cartographier le corps de l’intérieur » (17 min) est un body scan : tu explores ton corps zone après zone, sans chercher à rien changer. Les soirs plus chargés, choisis « Le corps sous une cascade » (15 min) : le poids et le bruit d’une eau imaginaire t’aident à lâcher les tensions.",
+      "texte": "Place maintenant ton corps au centre. « Le balayage corporel — Cartographier le corps de l’intérieur » (18 min) est un body scan : tu explores ton corps zone après zone, sans chercher à rien changer. Les soirs plus chargés, choisis « Le corps sous une cascade » (16 min) : le poids et le bruit d’une eau imaginaire t’aident à lâcher les tensions.",
       "seances": [
        "appren01",
        "corps05"
@@ -174,13 +174,13 @@
       "fonctions": [
        "Voix, langues et rythme"
       ],
-      "geste": "Allongé, juste avant d’éteindre, offre-toi 15 à 17 minutes. Si la voix te semble rapide, ralentis-la jusqu’à 0,75×.",
+      "geste": "Allongé, juste avant d’éteindre, offre-toi 16 à 18 minutes. Si la voix te semble rapide, ralentis-la jusqu’à 0,75×.",
       "repere": "Quand tu sens vite une zone serrée, comme la mâchoire ou les épaules, et qu’elle se relâche parfois seule, passe au souffle."
      },
      {
       "periode": "Soirs 11 à 15",
       "titre": "Faire du souffle ton appui du soir",
-      "texte": "Cette fois, le souffle prend le relais. « La respiration lumineuse » (13 min) associe chaque inspiration à une clarté qui descend du ventre vers les jambes. Si tes pensées tournent encore, « Entendre — Le bol chantant lointain » (16 min) donne à ton attention un son à suivre, qui s’approche de loin. Tu quittes peu à peu le flot de la journée.",
+      "texte": "Cette fois, le souffle prend le relais. « La respiration lumineuse » (14 min) associe chaque inspiration à une clarté qui descend du ventre vers les jambes. Si tes pensées tournent encore, « Entendre — Le bol chantant lointain » (16 min) donne à ton attention un son à suivre, qui s’approche de loin. Tu quittes peu à peu le flot de la journée.",
       "seances": [
        "corps04",
        "visual04"
@@ -194,7 +194,7 @@
      {
       "periode": "Soirs 16 à 21",
       "titre": "Te laisser glisser vers le sommeil",
-      "texte": "Ta routine est en place : il lui reste une fin douce. « Glissement vers le sommeil » (16 min) t’invite à relâcher tout effort, et s’achève sans te ramener à l’éveil. Les soirs où tu as besoin de plus de temps, « Voyage du sommeil » (27 min) te laisse glisser sans rien retenir ni vérifier. Les soirs sans voix, un son d’ambiance avec minuteur suffit. Sur ordinateur, notre mélangeur de [bruit blanc](/fr/outils/bruit-blanc-sons-relaxants.html) peut aussi s’éteindre en fondu grâce à sa minuterie.",
+      "texte": "Ta routine est en place : il lui reste une fin douce. « Glissement vers le sommeil » (16 min) t’invite à relâcher tout effort, et s’achève sans te ramener à l’éveil. Les soirs où tu as besoin de plus de temps, « Voyage du sommeil » (29 min) te laisse glisser sans rien retenir ni vérifier. Les soirs sans voix, un son d’ambiance avec minuteur suffit. Sur ordinateur, notre mélangeur de [bruit blanc](/fr/outils/bruit-blanc-sons-relaxants.html) peut aussi s’éteindre en fondu grâce à sa minuterie.",
       "seances": [
        "corpsc03",
        "reves02"
@@ -219,19 +219,19 @@
    "accroche": "Réduire le stress commence par une vraie pause : désamorce la surcharge et retrouve une attention stable, où que tu sois.",
    "pitch": [
     "Ta journée déborde, ton souffle se raccourcit, et tu n’as pas une heure devant toi ? Pour réduire le stress, quatre minutes suffisent pour commencer. « Quand tout va trop vite » te ramène au regard, au sol et au souffle. « Se détendre très rapidement », une relaxation anti-stress express, relâche ton corps zone par zone en trois minutes. Une vraie méditation de 5 minutes, ou moins, à glisser n’importe où.",
-    "Gérer son stress et ses angoisses, ça s’entraîne. Après une dispute ou une mauvaise nouvelle, deux séances de 3 et 4 minutes t’aident à desserrer les crispations et à revenir aux faits. Quand tu as plus de temps, entraîne-toi : « Stabiliser l’attention sur le souffle » (13 min) est un exercice de respiration simple, sans chercher à bien respirer. Et pour te relaxer en bougeant, « La danse du Qi » (25 min) propose des gestes lents.",
+    "Gérer son stress et ses angoisses, ça s’entraîne. Après une dispute ou une mauvaise nouvelle, deux séances de 3 et 4 minutes t’aident à desserrer les crispations et à revenir aux faits. Quand tu as plus de temps, entraîne-toi : « Stabiliser l’attention sur le souffle » (14 min) est un exercice de respiration simple, sans chercher à bien respirer. Et pour te relaxer en bougeant, « La danse du Qi » (26 min) propose des gestes lents.",
     "Tu cherches la bonne méditation anti-stress ? Écris à l’Oracle ce que tu ressens, et il te propose trois séances adaptées. Ou tape « stress » dans la recherche. Programme un rappel quotidien pour en faire une habitude, glisse un son d’ambiance sous la voix et emporte tout hors ligne. C’est une application anti-stress gratuite, sans abonnement ni publicité."
    ],
    "etapes": [
     "Au premier signe de surcharge, ouvre la catégorie 4 Minutes et lance « Quand tout va trop vite ». Elle se pratique les yeux ouverts, au bureau comme dans le train.",
     "Après un moment tendu, choisis « Se calmer après une dispute » (3 min) ou « Après une mauvaise nouvelle » (4 min) pour revenir à ce qui est vrai, ici et maintenant.",
-    "Le soir, prends 13 minutes pour un exercice de respiration guidé : « Stabiliser l’attention sur le souffle » ou « Respirer avec tout le corps ». Ajoute un son d’ambiance doux sous la voix, si tu veux.",
+    "Le soir, prends 14 minutes pour un exercice de respiration guidé : « Stabiliser l’attention sur le souffle » ou « Respirer avec tout le corps ». Ajoute un son d’ambiance doux sous la voix, si tu veux.",
     "Règle l’alarme de méditation sur un rappel quotidien, à l’heure où le stress monte. Avec la méditation, stress et anxiété se travaillent dans la durée. Quelques minutes chaque jour comptent plus qu’une longue séance de temps en temps."
    ],
    "faq": [
     [
      "Comment réduire le stress avec MeditaDream ?",
-     "Garde deux réflexes. Sur le moment, une séance de la catégorie 4 Minutes, comme « Quand tout va trop vite », pour souffler sans quitter ta place. Le soir, une séance plus longue pour t’entraîner, comme « Observer les pensées » (15 min), qui t’apprend à voir passer les pensées sans les suivre. Avec un rappel quotidien, ces pauses deviennent une habitude."
+     "Garde deux réflexes. Sur le moment, une séance de la catégorie 4 Minutes, comme « Quand tout va trop vite », pour souffler sans quitter ta place. Le soir, une séance plus longue pour t’entraîner, comme « Observer les pensées » (16 min), qui t’apprend à voir passer les pensées sans les suivre. Avec un rappel quotidien, ces pauses deviennent une habitude."
     ],
     [
      "Comment se déstresser en 5 minutes ?",
@@ -239,7 +239,7 @@
     ],
     [
      "Quel exercice anti-stress choisir quand on débute ?",
-     "Le plus simple : suivre ton souffle tel qu’il est, et y revenir chaque fois que ton attention s’échappe. Il n’y a rien à réussir. « Stabiliser l’attention sur le souffle » (13 min) t’entraîne exactement à cela, au niveau débutant. Ensuite, « La respiration lumineuse » (13 min) associe le souffle à une image de calme."
+     "Le plus simple : suivre ton souffle tel qu’il est, et y revenir chaque fois que ton attention s’échappe. Il n’y a rien à réussir. « Stabiliser l’attention sur le souffle » (14 min) t’entraîne exactement à cela, au niveau débutant. Ensuite, « La respiration lumineuse » (14 min) associe le souffle à une image de calme."
     ]
    ],
    "seances": [
@@ -372,9 +372,9 @@
    ],
    "programme": {
     "titre": "Défi méditation de 14 jours pour réduire le stress",
-    "intro": "Des journées pleines, et seulement quelques minutes pour souffler ? Ce défi méditation de deux semaines est fait pour toi, de 3 à 25 minutes par jour. Tu commences par des pauses de moins de 5 minutes. Puis tu t’entraînes avec un exercice de respiration, tu découvres la relaxation du corps et tu traverses autrement les moments tendus, pour t’aider à réduire le stress.",
+    "intro": "Des journées pleines, et seulement quelques minutes pour souffler ? Ce défi méditation de deux semaines est fait pour toi, de 3 à 26 minutes par jour. Tu commences par des pauses de moins de 5 minutes. Puis tu t’entraînes avec un exercice de respiration, tu découvres la relaxation du corps et tu traverses autrement les moments tendus, pour t’aider à réduire le stress.",
     "duree": "14 jours",
-    "rythme": "3 à 25 min par jour",
+    "rythme": "3 à 26 min par jour",
     "etapes": [
      {
       "periode": "Jours 1 à 3",
@@ -393,7 +393,7 @@
      {
       "periode": "Jours 4 à 7",
       "titre": "T’entraîner au souffle et aux pensées",
-      "texte": "Le soir, ajoute une séance plus longue, assis au calme. Commence par un exercice de respiration simple, en 13 minutes : tu laisses ton souffle faire, et tu y ramènes l’attention dès qu’elle s’égare. « Observer les pensées — Regarder passer les trains » (15 min) t’apprend ensuite à laisser repartir une pensée stressante, comme un train qui quitte la gare. Entre deux séances, notre bulle te guide pour une [respiration anti-stress](/fr/outils/inspirer-expirer.html) de quelques minutes.",
+      "texte": "Le soir, ajoute une séance plus longue, assis au calme. Commence par un exercice de respiration simple, en 13 minutes : tu laisses ton souffle faire, et tu y ramènes l’attention dès qu’elle s’égare. « Observer les pensées — Regarder passer les trains » (16 min) t’apprend ensuite à laisser repartir une pensée stressante, comme un train qui quitte la gare. Entre deux séances, notre bulle te guide pour une [respiration anti-stress](/fr/outils/inspirer-expirer.html) de quelques minutes.",
       "seances": [
        "appren02",
        "appren05"
@@ -407,7 +407,7 @@
      {
       "periode": "Jours 8 à 11",
       "titre": "Relâcher le stress dans ton corps",
-      "texte": "Le stress se ressent aussi physiquement. « Le corps sous une cascade » (15 min) est une relaxation guidée : chaque filet d’eau imaginaire suit son chemin le long de ton corps. Les jours où tu as besoin de bouger, « La danse du Qi — Qi Gong en mouvement » (25 min) t’apprend à te détendre en bougeant lentement.",
+      "texte": "Le stress se ressent aussi physiquement. « Le corps sous une cascade » (16 min) est une relaxation guidée : chaque filet d’eau imaginaire suit son chemin le long de ton corps. Les jours où tu as besoin de bouger, « La danse du Qi — Qi Gong en mouvement » (26 min) t’apprend à te détendre en bougeant lentement.",
       "seances": [
        "corps05",
        "chi04"
@@ -415,13 +415,13 @@
       "fonctions": [
        "Sons d’ambiance"
       ],
-      "geste": "En fin de journée, avant le dîner, offre-toi 15 à 25 minutes, avec la forêt ou un torrent en fond sonore.",
+      "geste": "En fin de journée, avant le dîner, offre-toi 16 à 26 minutes, avec la forêt ou un torrent en fond sonore.",
       "repere": "Quand tes épaules descendent pendant la séance et que ce relâchement dure un peu après, tu es prêt pour la fin du défi."
      },
      {
       "periode": "Jours 12 à 14",
       "titre": "Traverser les moments tendus avec douceur",
-      "texte": "Pour finir le défi, regarde le stress de plus près. « Accueillir une émotion difficile » (17 min) t’aide à laisser une tension être là, sans lutter contre elle. « Méditation de compassion » (7 min) adresse des souhaits de paix, de sécurité et de bonheur, à toi puis aux autres. Si tu hésites, l’Oracle t’aide à choisir.",
+      "texte": "Pour finir le défi, regarde le stress de plus près. « Accueillir une émotion difficile » (18 min) t’aide à laisser une tension être là, sans lutter contre elle. « Méditation de compassion » (7 min) adresse des souhaits de paix, de sécurité et de bonheur, à toi puis aux autres. Si tu hésites, l’Oracle t’aide à choisir.",
       "seances": [
        "croiss01",
        "cons06"
@@ -429,11 +429,11 @@
       "fonctions": [
        "Oracle émotionnel"
       ],
-      "geste": "Chaque soir, prends 7 à 17 minutes pour revenir sur la tension du jour, assis au calme, avant d’éteindre les écrans.",
+      "geste": "Chaque soir, prends 7 à 18 minutes pour revenir sur la tension du jour, assis au calme, avant d’éteindre les écrans.",
       "repere": "Quand tu retrouves ton calme plus vite après un moment tendu, le réflexe est pris : garde-le après le défi."
      }
     ],
-    "apres": "Garde ta pause de 4 minutes et ton rappel quotidien. Une fois par semaine, essaie « L’arbre immobile » (23 min), un qi gong qui travaille la posture et l’ancrage."
+    "apres": "Garde ta pause de 4 minutes et ton rappel quotidien. Une fois par semaine, essaie « L’arbre immobile » (24 min), un qi gong qui travaille la posture et l’ancrage."
    }
   },
   "03": {
@@ -444,24 +444,24 @@
    "titre_court": "Apaiser l’anxiété",
    "accroche": "Calmer son anxiété commence par un peu de recul : observe tes inquiétudes et tes peurs, puis retrouve des appuis pour les jours difficiles.",
    "pitch": [
-    "Le scénario catastrophe qui tourne en boucle à 3 heures du matin. Le cœur qui s’emballe pour un message sans réponse. MeditaDream ne promet pas de maîtriser ses angoisses d’un coup de baguette. Ses méditations pour l’anxiété t’apprennent à la regarder autrement, en pleine conscience : anxiété ou peur, tu observes sans juger. « Observer les pensées » (15 min) t’aide à ne plus suivre chaque inquiétude. « Après une mauvaise nouvelle » (4 min), elle, te ramène aux faits.",
+    "Le scénario catastrophe qui tourne en boucle à 3 heures du matin. Le cœur qui s’emballe pour un message sans réponse. MeditaDream ne promet pas de maîtriser ses angoisses d’un coup de baguette. Ses méditations pour l’anxiété t’apprennent à la regarder autrement, en pleine conscience : anxiété ou peur, tu observes sans juger. « Observer les pensées » (16 min) t’aide à ne plus suivre chaque inquiétude. « Après une mauvaise nouvelle » (4 min), elle, te ramène aux faits.",
     "Gérer son stress et ses angoisses passe aussi par des peurs précises. Chaque peur a sa méditation : angoisse du jugement (7 min), de l’échec (10 min) ou de l’abandon (10 min). Ce sont des explorations douces, sans forcer. Pour les jours de déprime, « Développer l’amour de soi » (15 min) adoucit l’autocritique, et « Quand tu manques de motivation » (3 min) t’aide à trouver un premier geste réalisable.",
     "Avec la méditation, anxiété et ruminations peuvent perdre un peu de leur emprise. Écris à l’Oracle comment tu te sens, avec tes mots : il choisit trois méditations pour ce ressenti. Le Journal Émotionnel garde la trace de ce qui revient, et la recherche te trouve une séance en un mot, comme « peur ». Rien ne quitte ton téléphone, il n’y a aucun compte à créer, et tout est gratuit."
    ],
    "etapes": [
     "Quand l’inquiétude monte, ouvre l’Oracle et écris ce que tu ressens, simplement. Il te propose trois méditations : choisis celle qui t’appelle, même la plus courte.",
     "Pour une pause immédiate, lance « Le refuge instantané » (4 min) : un lieu rassurant où déposer tes pensées. Si ton corps se crispe, choisis la relaxation : anxiété et tensions vont souvent ensemble. « Se détendre très rapidement » (3 min) te guide du front aux pieds.",
-    "Quand tu es plus disponible, prends le temps d’une méditation : stress et anxiété se regardent mieux à tête reposée. « Distinguer sensation, émotion et pensée » (14 min) t’aide à séparer ce que tu sens de ce que tu imagines.",
+    "Quand tu es plus disponible, prends le temps d’une méditation : stress et anxiété se regardent mieux à tête reposée. « Distinguer sensation, émotion et pensée » (15 min) t’aide à séparer ce que tu sens de ce que tu imagines.",
     "Après la séance, note dans l’historique ce qui a changé, même un peu. Relis tes impressions la semaine suivante : tu verras ce qui t’apaise vraiment."
    ],
    "faq": [
     [
      "Comment gérer les angoisses et calmer son anxiété ?",
-     "Commence petit. Une pause de 4 minutes au moment où l’inquiétude monte, comme « Quand tu te sens observé ou jugé », qui sépare les faits des suppositions. Puis, quand tu es plus calme, une séance plus longue pour t’entraîner, comme « Accueillir une émotion difficile » (17 min). L’Oracle t’aide à choisir, et tes journaux restent privés sur ton téléphone."
+     "Commence petit. Une pause de 4 minutes au moment où l’inquiétude monte, comme « Quand tu te sens observé ou jugé », qui sépare les faits des suppositions. Puis, quand tu es plus calme, une séance plus longue pour t’entraîner, comme « Accueillir une émotion difficile » (18 min). L’Oracle t’aide à choisir, et tes journaux restent privés sur ton téléphone."
     ],
     [
      "La méditation peut-elle aider pendant une période de déprime ?",
-     "Elle peut t’offrir des moments plus doux, sans rien promettre. Quand tout pèse, choisis des séances courtes, comme « Le souvenir heureux en trois sens » (4 min) ou « Quand tu as envie de tout abandonner » (3 min), qui distingue la fatigue du moment d’une vraie décision. « Gratitude quotidienne » (14 min) t’aide aussi à remarquer ce qui va, sans nier le reste."
+     "Elle peut t’offrir des moments plus doux, sans rien promettre. Quand tout pèse, choisis des séances courtes, comme « Le souvenir heureux en trois sens » (5 min) ou « Quand tu as envie de tout abandonner » (4 min), qui distingue la fatigue du moment d’une vraie décision. « Gratitude quotidienne » (15 min) t’aide aussi à remarquer ce qui va, sans nier le reste."
     ],
     [
      "Que faire si une méditation fait monter une émotion trop forte ?",
@@ -617,9 +617,9 @@
    ],
    "programme": {
     "titre": "Calmer son anxiété : 4 semaines de méditation quotidienne",
-    "intro": "Pour toi dont les inquiétudes tournent en boucle, ce parcours de méditation quotidienne dure quatre semaines, de 4 à 15 minutes par jour. Il commence par des appuis très courts, puis t’apprend à regarder tes pensées et tes peurs avec plus de recul, pour t’aider à calmer ton anxiété. Avance à ton rythme : une semaine peut en durer deux.",
+    "intro": "Pour toi dont les inquiétudes tournent en boucle, ce parcours de méditation quotidienne dure quatre semaines, de 4 à 16 minutes par jour. Il commence par des appuis très courts, puis t’apprend à regarder tes pensées et tes peurs avec plus de recul, pour t’aider à calmer ton anxiété. Avance à ton rythme : une semaine peut en durer deux.",
     "duree": "4 semaines",
-    "rythme": "4 à 15 min par jour",
+    "rythme": "4 à 16 min par jour",
     "etapes": [
      {
       "periode": "Semaine 1",
@@ -638,7 +638,7 @@
      {
       "periode": "Semaine 2",
       "titre": "Revenir au souffle, voir passer les pensées",
-      "texte": "Quand tu es plus calme, prends un quart d’heure pour t’entraîner. Quelle respiration choisir face à l’anxiété ? La plus simple : suivre ton souffle sans le modifier, et y revenir quand tu t’égares. L’exercice de respiration de 13 minutes t’y entraîne. Puis « Observer les pensées — Regarder passer les trains » (15 min) t’aide à regarder une inquiétude arriver, puis repartir.",
+      "texte": "Quand tu es plus calme, prends un quart d’heure pour t’entraîner. Quelle respiration choisir face à l’anxiété ? La plus simple : suivre ton souffle sans le modifier, et y revenir quand tu t’égares. L’exercice de respiration de 13 minutes t’y entraîne. Puis « Observer les pensées — Regarder passer les trains » (16 min) t’aide à regarder une inquiétude arriver, puis repartir.",
       "seances": [
        "appren02",
        "appren05"
@@ -652,7 +652,7 @@
      {
       "periode": "Semaine 3",
       "titre": "Approcher une peur, sans forcer",
-      "texte": "Choisis la peur qui revient le plus souvent chez toi. « La peur du jugement » (7 min) desserre l’impression d’être observé. « La peur de l’échec » (10 min) distingue un résultat de ce que tu vaux. « La peur de l’abandon » (10 min) t’aide à garder un appui dans le corps, une main posée sur toi. Tu peux arrêter à tout moment.",
+      "texte": "Choisis la peur qui revient le plus souvent chez toi. « La peur du jugement » (8 min) desserre l’impression d’être observé. « La peur de l’échec » (11 min) distingue un résultat de ce que tu vaux. « La peur de l’abandon » (11 min) t’aide à garder un appui dans le corps, une main posée sur toi. Tu peux arrêter à tout moment.",
       "seances": [
        "ombre09",
        "ombre08",
@@ -662,13 +662,13 @@
        "Journaux personnels",
        "Respect de la vie privée"
       ],
-      "geste": "Chaque jour, prends 7 à 10 minutes pour ta peur, puis décris-la dans le Journal Émotionnel, qui reste sur ton téléphone.",
+      "geste": "Chaque jour, prends 8 à 11 minutes pour ta peur, puis décris-la dans le Journal Émotionnel, qui reste sur ton téléphone.",
       "repere": "Quand tu peux nommer ta peur sans qu’elle décide de ta journée, tu peux aborder la dernière semaine."
      },
      {
       "periode": "Semaine 4",
       "titre": "Adoucir les jours de déprime",
-      "texte": "Les jours où tout pèse, vise la douceur plutôt que l’effort. « Développer l’amour de soi » (15 min) t’invite à reconnaître une qualité bien réelle, comme ta persévérance. « Gratitude quotidienne » (14 min) part du corps : tes jambes qui t’ont porté, ton souffle qui n’a rien demandé. Si tu hésites, l’Oracle choisit avec toi.",
+      "texte": "Les jours où tout pèse, vise la douceur plutôt que l’effort. « Développer l’amour de soi » (15 min) t’invite à reconnaître une qualité bien réelle, comme ta persévérance. « Gratitude quotidienne » (15 min) part du corps : tes jambes qui t’ont porté, ton souffle qui n’a rien demandé. Si tu hésites, l’Oracle choisit avec toi.",
       "seances": [
        "croiss02",
        "croiss03"
@@ -691,14 +691,14 @@
    "titre_court": "Détente du corps",
    "accroche": "Pour la détente du corps, respire, relâche tes tensions et réapprends à t’écouter, une région après l’autre.",
    "pitch": [
-    "Des épaules qui remontent vers les oreilles, une mâchoire serrée, un dos qui tire en fin de journée : ton corps te parle, mais tu n’as pas le temps de l’écouter. MeditaDream, une application relaxation gratuite, t’offre ce temps : la détente du corps commence par l’écoute. « Le balayage corporel » (17 min), le body scan des débutants, parcourt ton corps région par région, pour sentir avant de vouloir changer.",
-    "Envie d’une relaxation profonde ? « Le corps sous une cascade » (15 min) te place sous une eau imaginaire, filet après filet, et « Se détendre très rapidement » relâche tout, du front aux pieds, en 3 minutes. Si tu préfères bouger, le qi gong t’attend : « L’arbre immobile » (23 min) travaille la posture, « La danse du Qi » (25 min) les gestes lents.",
+    "Des épaules qui remontent vers les oreilles, une mâchoire serrée, un dos qui tire en fin de journée : ton corps te parle, mais tu n’as pas le temps de l’écouter. MeditaDream, une application relaxation gratuite, t’offre ce temps : la détente du corps commence par l’écoute. « Le balayage corporel » (18 min), le body scan des débutants, parcourt ton corps région par région, pour sentir avant de vouloir changer.",
+    "Envie d’une relaxation profonde ? « Le corps sous une cascade » (16 min) te place sous une eau imaginaire, filet après filet, et « Se détendre très rapidement » relâche tout, du front aux pieds, en 3 minutes. Si tu préfères bouger, le qi gong t’attend : « L’arbre immobile » (24 min) travaille la posture, « La danse du Qi » (26 min) les gestes lents.",
     "Pour aller plus loin en détente et relaxation, les leçons illustrées de la Bibliothèque t’expliquent la posture et le souffle. L’historique garde tes impressions après chaque séance, et l’alarme te rappelle ton rendez-vous de bien-être. Méditation, relaxation guidée gratuite ou qi gong : glisse un son d’ambiance sous la voix et choisis ton rythme. Sans abonnement ni publicité, tout fonctionne même hors ligne."
    ],
    "etapes": [
-    "Commence par « Le balayage corporel » (17 min), allongé ou assis. Il t’apprend à repérer les zones tendues sans chercher à les corriger tout de suite.",
+    "Commence par « Le balayage corporel » (18 min), allongé ou assis. Il t’apprend à repérer les zones tendues sans chercher à les corriger tout de suite.",
     "Les jours chargés, choisis l’un des exercices de relaxation les plus courts. « Se détendre très rapidement » te relâche en 3 minutes, du front jusqu’aux pieds.",
-    "Une fois par semaine, essaie une séance de qi gong, comme « Les mains qui chauffent » (20 min), pour sentir ton corps autrement, par les paumes et la posture.",
+    "Une fois par semaine, essaie une séance de qi gong, comme « Les mains qui chauffent » (21 min), pour sentir ton corps autrement, par les paumes et la posture.",
     "Après chaque méditation, détente ou pas, note dans l’historique ce que tu as senti. Programme ensuite un rappel régulier : le bien-être du corps se construit par petites touches."
    ],
    "faq": [
@@ -708,7 +708,7 @@
     ],
     [
      "Body scan ou relaxation de Jacobson : quelle différence ?",
-     "La relaxation de Jacobson, ou relaxation musculaire progressive, contracte puis relâche chaque groupe de muscles. Le body scan, ou balayage corporel, ne demande aucun effort : ton attention parcourt le corps, région par région. Tu observes les sensations telles qu’elles sont, sans chercher à les changer. MeditaDream ne propose pas de relaxation Jacobson guidée, mais un body scan : « Le balayage corporel » (17 min), de niveau débutant."
+     "La relaxation de Jacobson, ou relaxation musculaire progressive, contracte puis relâche chaque groupe de muscles. Le body scan, ou balayage corporel, ne demande aucun effort : ton attention parcourt le corps, région par région. Tu observes les sensations telles qu’elles sont, sans chercher à les changer. MeditaDream ne propose pas de relaxation Jacobson guidée, mais un body scan : « Le balayage corporel » (18 min), de niveau débutant."
     ],
     [
      "MeditaDream peut-il aider quand une zone du corps fait mal ?",
@@ -826,14 +826,14 @@
    ],
    "programme": {
     "titre": "Détente du corps : ta routine méditation en 3 semaines",
-    "intro": "Ton corps garde les tensions de la journée ? Cette routine méditation dure trois semaines, avec 3 à 25 minutes de pratique chaque jour. Le body scan ouvre la marche, pour faire connaissance avec tes sensations. Puis viennent la pleine conscience des gestes simples et la relaxation guidée, et enfin le qi gong. C’est une pratique de bien-être, à faire en douceur, sans forcer.",
+    "intro": "Ton corps garde les tensions de la journée ? Cette routine méditation dure trois semaines, avec 3 à 26 minutes de pratique chaque jour. Le body scan ouvre la marche, pour faire connaissance avec tes sensations. Puis viennent la pleine conscience des gestes simples et la relaxation guidée, et enfin le qi gong. C’est une pratique de bien-être, à faire en douceur, sans forcer.",
     "duree": "3 semaines",
-    "rythme": "3 à 25 min par jour",
+    "rythme": "3 à 26 min par jour",
     "etapes": [
      {
       "periode": "Jours 1 à 5",
       "titre": "Sentir ton corps avant de le changer",
-      "texte": "Le body scan, c’est une visite de ton corps, une zone après l’autre, sans rien corriger. « Le balayage corporel — Cartographier le corps de l’intérieur » (17 min) te guide pas à pas, allongé ou assis. Les jours pressés, « Se détendre très rapidement » (3 min) suffit pour garder le rendez-vous. Ce qui compte d’abord, c’est la régularité. Sans l’app, tu peux aussi suivre notre [body scan guidé](/fr/outils/body-scan-guide.html) dans ton navigateur.",
+      "texte": "Le body scan, c’est une visite de ton corps, une zone après l’autre, sans rien corriger. « Le balayage corporel — Cartographier le corps de l’intérieur » (18 min) te guide pas à pas, allongé ou assis. Les jours pressés, « Se détendre très rapidement » (3 min) suffit pour garder le rendez-vous. Ce qui compte d’abord, c’est la régularité. Sans l’app, tu peux aussi suivre notre [body scan guidé](/fr/outils/body-scan-guide.html) dans ton navigateur.",
       "seances": [
        "appren01",
        "4minut05"
@@ -847,7 +847,7 @@
      {
       "periode": "Jours 6 à 10",
       "titre": "Ramener la pleine conscience dans tes gestes",
-      "texte": "Le bien-être du corps se joue aussi hors du tapis. « Manger en pleine conscience — Redécouvrir une bouchée » (13 min) te fait goûter une seule bouchée, lentement : sa texture, son odeur, son goût. « La conscience des cinq sens — Ouvrir les cinq portes » (19 min) réveille chaque sens, l’un après l’autre. Deux exercices de pleine conscience pour habiter ton corps au quotidien.",
+      "texte": "Le bien-être du corps se joue aussi hors du tapis. « Manger en pleine conscience — Redécouvrir une bouchée » (14 min) te fait goûter une seule bouchée, lentement : sa texture, son odeur, son goût. « La conscience des cinq sens — Ouvrir les cinq portes » (20 min) réveille chaque sens, l’un après l’autre. Deux exercices de pleine conscience pour habiter ton corps au quotidien.",
       "seances": [
        "appren06",
        "appren07"
@@ -861,7 +861,7 @@
      {
       "periode": "Jours 11 à 15",
       "titre": "Respirer et relâcher en profondeur",
-      "texte": "Passe à des séances de niveau intermédiaire. « Respirer avec tout le corps » (13 min) laisse le souffle se diffuser bien au-delà des poumons. « Le corps sous une cascade » (15 min) est une relaxation imagée, sous une eau qui coule. Si une zone te gêne, « Respirer autour d’une zone sensible » (15 min) l’approche en douceur, en partant d’une région neutre. Pour relâcher les muscles un à un, essaie aussi la [relaxation progressive](/fr/outils/relaxation-musculaire-progressive.html) de Jacobson.",
+      "texte": "Passe à des séances de niveau intermédiaire. « Respirer avec tout le corps » (14 min) laisse le souffle se diffuser bien au-delà des poumons. « Le corps sous une cascade » (16 min) est une relaxation imagée, sous une eau qui coule. Si une zone te gêne, « Respirer autour d’une zone sensible » (15 min) l’approche en douceur, en partant d’une région neutre. Pour relâcher les muscles un à un, essaie aussi la [relaxation progressive](/fr/outils/relaxation-musculaire-progressive.html) de Jacobson.",
       "seances": [
        "corps01",
        "corps05",
@@ -877,7 +877,7 @@
      {
       "periode": "Jours 16 à 21",
       "titre": "Bouger lentement avec le qi gong",
-      "texte": "Termine par le qi gong, une pratique chinoise de gestes lents et d’attention au corps. « Les mains qui chauffent » (20 min) commence par une balle imaginaire entre tes paumes. « L’arbre immobile » (23 min) t’enracine, les bras autour d’un ballon imaginaire. « La danse du Qi — Qi Gong en mouvement » (25 min) fait répondre tes pieds, tes mains et ton torse.",
+      "texte": "Termine par le qi gong, une pratique chinoise de gestes lents et d’attention au corps. « Les mains qui chauffent » (21 min) commence par une balle imaginaire entre tes paumes. « L’arbre immobile » (24 min) t’enracine, les bras autour d’un ballon imaginaire. « La danse du Qi — Qi Gong en mouvement » (26 min) fait répondre tes pieds, tes mains et ton torse.",
       "seances": [
        "chi01",
        "chi03",
@@ -901,8 +901,8 @@
    "titre_court": "Gérer ses émotions",
    "accroche": "Gérer ses émotions se travaille : comprends tes réactions, cultive la compassion et fais la paix avec toi-même.",
    "pitch": [
-    "La colère qui explose pour un détail. La tristesse qui arrive sans prévenir. La gestion des émotions, adulte comme enfant, ne s’apprend pas dans un livre : elle se pratique. MeditaDream t’y entraîne avec des séances concrètes. « Accueillir une émotion difficile » (17 min) t’apprend à regarder une émotion avec curiosité, et à voir qu’elle n’est jamais tout à fait fixe.",
-    "Va plus loin quand tu es prêt. « Sérénité de l’Enfant Intérieur » (19 min) t’aide à renouer avec ton enfant intérieur, par le jeu et la sécurité. « Travail de l’Ombre » (17 min) t’aide à comprendre ce qu’une réaction cherche à protéger. Gérer sa tristesse demande aussi de la douceur : « Développer l’amour de soi » ou « Gratitude quotidienne » remettent un peu de lumière.",
+    "La colère qui explose pour un détail. La tristesse qui arrive sans prévenir. La gestion des émotions, adulte comme enfant, ne s’apprend pas dans un livre : elle se pratique. MeditaDream t’y entraîne avec des séances concrètes. « Accueillir une émotion difficile » (18 min) t’apprend à regarder une émotion avec curiosité, et à voir qu’elle n’est jamais tout à fait fixe.",
+    "Va plus loin quand tu es prêt. « Sérénité de l’Enfant Intérieur » (20 min) t’aide à renouer avec ton enfant intérieur, par le jeu et la sécurité. « Travail de l’Ombre » (18 min) t’aide à comprendre ce qu’une réaction cherche à protéger. Gérer sa tristesse demande aussi de la douceur : « Développer l’amour de soi » ou « Gratitude quotidienne » remettent un peu de lumière.",
     "Comment calmer sa colère, ou ce sentiment de solitude ? Écris à l’Oracle « je suis en colère » ou « je me sens seul » : il te propose trois méditations pour ce moment. Le Journal Émotionnel t’aide ensuite à noter ce que tu ressens, pourquoi, et comment avancer avec. Tout reste sur ton téléphone, sans compte, et l’application est gratuite, sans publicité."
    ],
    "etapes": [
@@ -914,15 +914,15 @@
    "faq": [
     [
      "Comment apprendre à gérer ses émotions avec MeditaDream ?",
-     "Utilise trois outils ensemble. L’Oracle, pour trouver la bonne séance quand une émotion te submerge. Les méditations de Croissance émotionnelle et d’Ombre & Bien-être, pour t’entraîner à accueillir ce que tu ressens. Et le Journal Émotionnel, pour mettre des mots et voir ton chemin. Commence par « Accueillir une émotion difficile » (17 min)."
+     "Utilise trois outils ensemble. L’Oracle, pour trouver la bonne séance quand une émotion te submerge. Les méditations de Croissance émotionnelle et d’Ombre & Bien-être, pour t’entraîner à accueillir ce que tu ressens. Et le Journal Émotionnel, pour mettre des mots et voir ton chemin. Commence par « Accueillir une émotion difficile » (18 min)."
     ],
     [
      "Comment reconnaître son enfant intérieur ?",
-     "L’enfant intérieur est une image : la part de toi qui garde les besoins de l’enfance, comme la sécurité, le jeu ou la tendresse. Tu le reconnais souvent à des réactions plus fortes que la situation. « Sérénité de l’Enfant Intérieur » (19 min) t’invite à le retrouver par le jeu et la sécurité, à ton rythme, sans rien forcer."
+     "L’enfant intérieur est une image : la part de toi qui garde les besoins de l’enfance, comme la sécurité, le jeu ou la tendresse. Tu le reconnais souvent à des réactions plus fortes que la situation. « Sérénité de l’Enfant Intérieur » (20 min) t’invite à le retrouver par le jeu et la sécurité, à ton rythme, sans rien forcer."
     ],
     [
      "Faut-il se débarrasser de ses émotions négatives ?",
-     "Non. Une émotion n’est pas une erreur : elle signale souvent un besoin, et lutter contre elle la fait parfois durer. Maîtriser ses émotions ne veut pas dire les faire taire. Réguler ses émotions, c’est leur faire de la place, puis choisir sa réponse : la méditation t’y entraîne. « Les onze visages d’Avalokiteśvara » (22 min) explore justement plusieurs façons de répondre : avec douceur, avec fermeté ou par le silence."
+     "Non. Une émotion n’est pas une erreur : elle signale souvent un besoin, et lutter contre elle la fait parfois durer. Maîtriser ses émotions ne veut pas dire les faire taire. Réguler ses émotions, c’est leur faire de la place, puis choisir sa réponse : la méditation t’y entraîne. « Les onze visages d’Avalokiteśvara » (24 min) explore justement plusieurs façons de répondre : avec douceur, avec fermeté ou par le silence."
     ]
    ],
    "seances": [
@@ -1054,7 +1054,7 @@
      {
       "periode": "Semaine 1",
       "titre": "Reprendre ton souffle à chaud",
-      "texte": "Cette semaine, tu t’entraînes sur les petits moments. Après un accrochage, « Se calmer après une dispute » (3 min) t’aide à revenir à ce qui t’entoure avant de répondre. Les jours plus gris, « Le souvenir heureux en trois sens » (4 min) réchauffe le présent avec un bon souvenir. Puis tu mets un mot sur ce que tu as ressenti. Pour noter ton [humeur du jour](/fr/outils/meteo-des-emotions.html), notre météo des émotions te pose quatre questions.",
+      "texte": "Cette semaine, tu t’entraînes sur les petits moments. Après un accrochage, « Se calmer après une dispute » (3 min) t’aide à revenir à ce qui t’entoure avant de répondre. Les jours plus gris, « Le souvenir heureux en trois sens » (5 min) réchauffe le présent avec un bon souvenir. Puis tu mets un mot sur ce que tu as ressenti. Pour noter ton [humeur du jour](/fr/outils/meteo-des-emotions.html), notre météo des émotions te pose quatre questions.",
       "seances": [
        "4minut06",
        "4minut02"
@@ -1068,7 +1068,7 @@
      {
       "periode": "Semaine 2",
       "titre": "Accueillir une émotion au lieu de lutter",
-      "texte": "Cette semaine, tu changes de réflexe : regarder l’émotion plutôt que la chasser. « Accueillir une émotion difficile » (17 min) t’apprend à l’observer comme un scientifique bienveillant, et à voir qu’elle bouge et se transforme. Les jours où tu as peu de temps, « Méditation de compassion » (7 min) t’offre une pause de bienveillance, pour toi et pour les autres.",
+      "texte": "Cette semaine, tu changes de réflexe : regarder l’émotion plutôt que la chasser. « Accueillir une émotion difficile » (18 min) t’apprend à l’observer comme un scientifique bienveillant, et à voir qu’elle bouge et se transforme. Les jours où tu as peu de temps, « Méditation de compassion » (7 min) t’offre une pause de bienveillance, pour toi et pour les autres.",
       "seances": [
        "croiss01",
        "cons06"
@@ -1082,7 +1082,7 @@
      {
       "periode": "Semaine 3",
       "titre": "Cultiver la gratitude et la douceur envers toi",
-      "texte": "Place à ce qui nourrit. « Gratitude quotidienne » (14 min) t’apprend une gratitude concrète, qui commence dans le corps. « Développer l’amour de soi » (15 min) cherche en toi une force que tu peux prouver, puis lui accorde un peu d’amour. « Se libérer de la comparaison » (13 min) t’aide à voir que ce que tu envies n’est pas étranger à ta vie.",
+      "texte": "Place à ce qui nourrit. « Gratitude quotidienne » (15 min) t’apprend une gratitude concrète, qui commence dans le corps. « Développer l’amour de soi » (15 min) cherche en toi une force que tu peux prouver, puis lui accorde un peu d’amour. « Se libérer de la comparaison » (14 min) t’aide à voir que ce que tu envies n’est pas étranger à ta vie.",
       "seances": [
        "croiss03",
        "croiss02",
@@ -1097,7 +1097,7 @@
      {
       "periode": "Semaine 4",
       "titre": "Rencontrer ton enfant intérieur et ton ombre",
-      "texte": "Pour finir, va plus loin, à ton rythme. « Sérénité de l’Enfant Intérieur » (19 min) te fait retrouver la part de toi qui a besoin de jeu et de sécurité. « Travail de l’Ombre » (17 min) te met face à une part difficile de toi, pour voir ce qu’elle défend. Si c’est trop fort, ouvre les yeux et reprends plus tard.",
+      "texte": "Pour finir, va plus loin, à ton rythme. « Sérénité de l’Enfant Intérieur » (20 min) te fait retrouver la part de toi qui a besoin de jeu et de sécurité. « Travail de l’Ombre » (18 min) te met face à une part difficile de toi, pour voir ce qu’elle défend. Si c’est trop fort, ouvre les yeux et reprends plus tard.",
       "seances": [
        "ombre05",
        "ombre06"
@@ -1110,7 +1110,7 @@
       "repere": "Quand tu reconnais une vieille réaction au moment où elle arrive, et que tu peux choisir ta réponse, le programme est accompli."
      }
     ],
-    "apres": "Garde ta pause de 3 minutes pour les moments vifs, et ton mot du soir. Ensuite, explore « Ho’oponopono du Cœur » (15 min) ou « Pardonner sans oublier » (15 min)."
+    "apres": "Garde ta pause de 3 minutes pour les moments vifs, et ton mot du soir. Ensuite, explore « Ho’oponopono du Cœur » (16 min) ou « Pardonner sans oublier » (16 min)."
    }
   },
   "06": {
@@ -1121,15 +1121,15 @@
    "titre_court": "Éveil spirituel",
    "accroche": "Pour ton développement spirituel, explore symboles, traditions et grandes questions, au fil d’expériences que tu gardes pour toi.",
    "pitch": [
-    "Tu sens qu’il existe autre chose que la routine, sans savoir par où commencer ? MeditaDream t’ouvre des portes vers l’éveil de soi, sans dogme ni gourou. Commence par les chakras : « La reconnaissance des sept chakras » (28 min) t’apprend à situer chaque centre, avant toute couleur ou interprétation. Le troisième œil viendra ensuite, avec cinq séances avancées, comme « L’œil intérieur s’éveille » (22 min).",
-    "Ton chemin vers l’éveil de la conscience peut aussi passer par les grandes traditions. Assieds-toi « Sous l’arbre de la Bodhi » (17 min), reçois la chaleur d’un guide avec « Le guide de lumière » (24 min), ou relis ton chemin avec « Le contrat de mon âme » (19 min). Les mondes immersifs, comme L’Arbre de Conscience ou Le Temple Cosmique, prolongent le voyage.",
+    "Tu sens qu’il existe autre chose que la routine, sans savoir par où commencer ? MeditaDream t’ouvre des portes vers l’éveil de soi, sans dogme ni gourou. Commence par les chakras : « La reconnaissance des sept chakras » (29 min) t’apprend à situer chaque centre, avant toute couleur ou interprétation. Le troisième œil viendra ensuite, avec cinq séances avancées, comme « L’œil intérieur s’éveille » (24 min).",
+    "Ton chemin vers l’éveil de la conscience peut aussi passer par les grandes traditions. Assieds-toi « Sous l’arbre de la Bodhi » (18 min), reçois la chaleur d’un guide avec « Le guide de lumière » (25 min), ou relis ton chemin avec « Le contrat de mon âme » (20 min). Les mondes immersifs, comme L’Arbre de Conscience ou Le Temple Cosmique, prolongent le voyage.",
     "Ce que tu vis mérite d’être gardé. Le carnet des guides note les figures rencontrées et leurs messages, ta collection garde les objets symboliques rapportés de tes voyages, et ton sanctuaire personnel t’attend quand tu veux revenir. Chaque séance laisse un tampon dans ton passeport zen. Tout est gratuit, sans compte, et reste sur ton téléphone."
    ],
    "etapes": [
-    "Pose les bases avec « La reconnaissance des sept chakras » (28 min), puis « L’alignement des sept chakras » (30 min), pour connaître la carte avant de l’explorer.",
-    "Choisis une voie qui t’attire : un lieu sacré avec « Au centre de Stonehenge » (13 min), le bouddhisme avec « Le voyage de Sudhana » (30 min), le chamanisme avec « La quête de vision » (29 min).",
+    "Pose les bases avec « La reconnaissance des sept chakras » (29 min), puis « L’alignement des sept chakras » (32 min), pour connaître la carte avant de l’explorer.",
+    "Choisis une voie qui t’attire : un lieu sacré avec « Au centre de Stonehenge » (14 min), le bouddhisme avec « Le voyage de Sudhana » (31 min), le chamanisme avec « La quête de vision » (32 min).",
     "Après chaque voyage, note dans le carnet des guides les figures rencontrées, et range dans ta collection les objets symboliques reçus, avec leur sens pour toi.",
-    "Quand tu te sens prêt, aborde le troisième œil avec « Le troisième œil et les deux yeux » (26 min), puis les séances avancées de Cosmique & Vide."
+    "Quand tu te sens prêt, aborde le troisième œil avec « Le troisième œil et les deux yeux » (27 min), puis les séances avancées de Cosmique & Vide."
    ],
    "faq": [
     [
@@ -1375,14 +1375,14 @@
    ],
    "programme": {
     "titre": "Développement spirituel : un programme de méditation gratuit",
-    "intro": "Quelles sont les étapes de l’éveil spirituel ? Chaque chemin est différent. Pour toi qui cherches du sens, ce programme de six semaines en propose un, du plus simple au plus avancé : des lieux sacrés jusqu’au troisième œil. Compte 13 à 30 minutes par séance, cinq jours sur sept. Tu n’as rien à croire, seulement à explorer.",
+    "intro": "Quelles sont les étapes de l’éveil spirituel ? Chaque chemin est différent. Pour toi qui cherches du sens, ce programme de six semaines en propose un, du plus simple au plus avancé : des lieux sacrés jusqu’au troisième œil. Compte 13 à 32 minutes par séance, cinq jours sur sept. Tu n’as rien à croire, seulement à explorer.",
     "duree": "6 semaines",
-    "rythme": "13 à 30 min, 5 jours sur 7",
+    "rythme": "13 à 32 min, 5 jours sur 7",
     "etapes": [
      {
       "periode": "Semaine 1",
       "titre": "Entrer dans le silence des lieux sacrés",
-      "texte": "Commence par des séances courtes et contemplatives. « Sous l’arbre de la Bodhi » (17 min) t’assoit là où la tradition situe l’éveil du Bouddha. « Au centre de Stonehenge » (13 min) te fait regarder la lumière révéler les pierres, une à une. « La grotte de glace bleue » (13 min) t’offre un air d’une pureté absolue et un grand silence.",
+      "texte": "Commence par des séances courtes et contemplatives. « Sous l’arbre de la Bodhi » (18 min) t’assoit là où la tradition situe l’éveil du Bouddha. « Au centre de Stonehenge » (14 min) te fait regarder la lumière révéler les pierres, une à une. « La grotte de glace bleue » (14 min) t’offre un air d’une pureté absolue et un grand silence.",
       "seances": [
        "lieux01",
        "lieux05",
@@ -1397,7 +1397,7 @@
      {
       "periode": "Semaine 2",
       "titre": "Apprendre la carte des sept chakras",
-      "texte": "Quels sont les sept chakras, et où les sentir ? « La reconnaissance des sept chakras » (28 min) t’apprend d’abord à les situer dans ton corps, un par un. Quand la carte t’est familière, « L’alignement des sept chakras » (30 min) les relie sur une seule ligne, de la base à la couronne. Ces deux séances longues méritent un moment sans hâte. Chaque semaine, notre [test chakras](/fr/outils/quiz-chakras.html) propose vingt questions pour réviser cette carte.",
+      "texte": "Quels sont les sept chakras, et où les sentir ? « La reconnaissance des sept chakras » (29 min) t’apprend d’abord à les situer dans ton corps, un par un. Quand la carte t’est familière, « L’alignement des sept chakras » (32 min) les relie sur une seule ligne, de la base à la couronne. Ces deux séances longues méritent un moment sans hâte. Chaque semaine, notre [test chakras](/fr/outils/quiz-chakras.html) propose vingt questions pour réviser cette carte.",
       "seances": [
        "chakra01",
        "chakra02"
@@ -1411,7 +1411,7 @@
      {
       "periode": "Semaines 3 et 4",
       "titre": "Rencontrer tes guides intérieurs",
-      "texte": "Deux semaines pour les guides, ces figures de sagesse que tu fais vivre en toi. « Le guide de lumière » (24 min) t’offre sa chaleur, que tu gardes quand il se retire. « Le nom et le signe » (15 min) te confie un nom et un objet pour retrouver cet état. Puis « Le conseil des guides » (26 min) t’aide à regarder un problème sous plusieurs angles.",
+      "texte": "Deux semaines pour les guides, ces figures de sagesse que tu fais vivre en toi. « Le guide de lumière » (25 min) t’offre sa chaleur, que tu gardes quand il se retire. « Le nom et le signe » (17 min) te confie un nom et un objet pour retrouver cet état. Puis « Le conseil des guides » (27 min) t’aide à regarder un problème sous plusieurs angles.",
       "seances": [
        "guides03",
        "guides04",
@@ -1427,7 +1427,7 @@
      {
       "periode": "Semaine 5",
       "titre": "Suivre une grande tradition",
-      "texte": "Choisis la voie qui t’attire le plus. Côté bouddhisme, « Le jardin de Maitreya — Rencontrer celui que tu deviens » (20 min) te fait gravir un escalier, pavillon après pavillon. Côté chamanisme, « Le feu des anciens » (26 min) t’assoit près d’un feu, parmi des figures qui s’y rassemblent, sans leur imposer de message. Tu peux aussi alterner les deux.",
+      "texte": "Choisis la voie qui t’attire le plus. Côté bouddhisme, « Le jardin de Maitreya — Rencontrer celui que tu deviens » (21 min) te fait gravir un escalier, pavillon après pavillon. Côté chamanisme, « Le feu des anciens » (28 min) t’assoit près d’un feu, parmi des figures qui s’y rassemblent, sans leur imposer de message. Tu peux aussi alterner les deux.",
       "seances": [
        "buddhi07",
        "shaman02"
@@ -1441,7 +1441,7 @@
      {
       "periode": "Semaine 6",
       "titre": "Aborder le troisième œil et relire ton chemin",
-      "texte": "Pour finir, trois séances de niveau avancé. « Le troisième œil et les deux yeux » (26 min) t’apprend à passer du regard tourné dehors au regard tourné dedans. « L’œil intérieur s’éveille » (22 min) fait naître une image au centre du front, puis la laisse partir. « Le contrat de mon âme » (19 min) relit ce que tu apprends et ce que tu offres.",
+      "texte": "Pour finir, trois séances de niveau avancé. « Le troisième œil et les deux yeux » (27 min) t’apprend à passer du regard tourné dehors au regard tourné dedans. « L’œil intérieur s’éveille » (24 min) fait naître une image au centre du front, puis la laisse partir. « Le contrat de mon âme » (20 min) relit ce que tu apprends et ce que tu offres.",
       "seances": [
        "3emeoe01",
        "3emeoe02",
@@ -1450,11 +1450,11 @@
       "fonctions": [
        "Mondes immersifs"
       ],
-      "geste": "Garde un jour de repos entre deux séances avancées. Ce jour-là, préfère un monde immersif, comme Le Temple Cosmique (12 min).",
+      "geste": "Garde un jour de repos entre deux séances avancées. Ce jour-là, préfère un monde immersif, comme Le Temple Cosmique (13 min).",
       "repere": "Quand tu passes du dehors au dedans en quelques respirations, ton chemin peut continuer seul, à ton rythme."
      }
     ],
-    "apres": "Refais ce programme dans l’ordre qui t’appelle. Note tes coïncidences dans « Signes & Synchronicités », et explore « Conscience non-duelle » (28 min) quand tu te sens prêt."
+    "apres": "Refais ce programme dans l’ordre qui t’appelle. Note tes coïncidences dans « Signes & Synchronicités », et explore « Conscience non-duelle » (30 min) quand tu te sens prêt."
    }
   },
   "07": {
@@ -1465,13 +1465,13 @@
    "titre_court": "Transe, voyage astral",
    "accroche": "Explore la transe, ton imaginaire et la sensation de quitter ton corps, pas à pas et à ton rythme.",
    "pitch": [
-    "Le tambour qui bat, un animal qui ouvre le chemin, un monde d’en bas qui s’éclaire : la transe chamanique n’est pas réservée aux initiés. « Voyage au monde d’en bas » (30 min) te fait suivre un animal au son du tambour, et « La quête de vision » (29 min) t’apprend à attendre ce qui doit être vu. Aucune substance : ton souffle, ton attention, ton imagination.",
-    "Apprendre le voyage astral demande un entraînement progressif. Les cinq exercices de Micro-Détachement, comme « L’aimant au plafond » (17 min), t’apprennent les premières sensations. Viennent ensuite les protocoles de Voyage Astral, comme « Astral · La Corde » (29 min). Et « Astral · Cible à vérifier » (19 min) te propose de confronter tes perceptions à une vérification.",
+    "Le tambour qui bat, un animal qui ouvre le chemin, un monde d’en bas qui s’éclaire : la transe chamanique n’est pas réservée aux initiés. « Voyage au monde d’en bas » (32 min) te fait suivre un animal au son du tambour, et « La quête de vision » (32 min) t’apprend à attendre ce qui doit être vu. Aucune substance : ton souffle, ton attention, ton imagination.",
+    "Apprendre le voyage astral demande un entraînement progressif. Les cinq exercices de Micro-Détachement, comme « L’aimant au plafond » (18 min), t’apprennent les premières sensations. Viennent ensuite les protocoles de Voyage Astral, comme « Astral · La Corde » (30 min). Et « Astral · Cible à vérifier » (20 min) te propose de confronter tes perceptions à une vérification.",
     "Le chamanisme et les voyages intérieurs laissent des traces : le carnet des guides garde les présences rencontrées, ta collection d’objets symboliques ce que tu en rapportes. Ajoute un son d’ambiance sous la voix, choisis ta voix et ton rythme, puis écoute hors ligne, sans être dérangé. Le tout gratuitement, sans abonnement ni publicité."
    ],
    "etapes": [
-    "Commence par une séance de niveau intermédiaire, comme « La spirale aux 33 niveaux » (24 min) : le rythme du compte te porte vers un état d’absorption, sans rien forcer.",
-    "Côté chamanisme, trace d’abord « Le cercle de protection » (22 min), puis pars pour « La quête de vision » (29 min). Note ensuite dans le carnet des guides ce que tu as rencontré.",
+    "Commence par une séance de niveau intermédiaire, comme « La spirale aux 33 niveaux » (26 min) : le rythme du compte te porte vers un état d’absorption, sans rien forcer.",
+    "Côté chamanisme, trace d’abord « Le cercle de protection » (24 min), puis pars pour « La quête de vision » (32 min). Note ensuite dans le carnet des guides ce que tu as rencontré.",
     "Pour le voyage astral, fais d’abord les cinq séances de Micro-Détachement, de « L’aimant au plafond » à « S’asseoir fantôme », avant les longs protocoles de Voyage Astral.",
     "Installe-toi allongé, au calme, avec un casque si possible. Passe en mode avion : les séances téléchargées fonctionnent hors ligne, sans rien pour te tirer de ta transe."
    ],
@@ -1482,7 +1482,7 @@
     ],
     [
      "Le voyage astral est-il réel ?",
-     "Aucune preuve scientifique ne le confirme. MeditaDream le présente comme une expérience ressentie : une sensation de flotter ou de quitter ton corps, que tu explores par l’attention et l’imagination. Pour garder les pieds sur terre, « Astral · Cible à vérifier » (19 min) te fait noter ce que tu perçois d’une cible, puis la vérifier, sans rien corriger après."
+     "Aucune preuve scientifique ne le confirme. MeditaDream le présente comme une expérience ressentie : une sensation de flotter ou de quitter ton corps, que tu explores par l’attention et l’imagination. Pour garder les pieds sur terre, « Astral · Cible à vérifier » (20 min) te fait noter ce que tu perçois d’une cible, puis la vérifier, sans rien corriger après."
     ],
     [
      "La transe chamanique est-elle dangereuse ?",
@@ -1676,14 +1676,14 @@
    ],
    "programme": {
     "titre": "Transe chamanique et voyage astral : 30 jours de méditation",
-    "intro": "C’est quoi, entrer en transe ? Laisser ton attention s’absorber jusqu’à oublier le décor, tout en restant conscient. Si tu as déjà un peu médité, ces 30 jours de méditation t’y entraînent par paliers, du voyage chamanique au voyage astral. Compte 14 à 33 minutes par jour, allongé au calme, jamais en conduisant. Tout passe par ton attention et ton imagination, sans aucune substance.",
+    "intro": "C’est quoi, entrer en transe ? Laisser ton attention s’absorber jusqu’à oublier le décor, tout en restant conscient. Si tu as déjà un peu médité, ces 30 jours de méditation t’y entraînent par paliers, du voyage chamanique au voyage astral. Compte 15 à 35 minutes par jour, allongé au calme, jamais en conduisant. Tout passe par ton attention et ton imagination, sans aucune substance.",
     "duree": "30 jours",
-    "rythme": "14 à 33 min par jour",
+    "rythme": "15 à 35 min par jour",
     "etapes": [
      {
       "periode": "Jours 1 à 6",
       "titre": "Apprendre l’absorption, au seuil du sommeil",
-      "texte": "Commence par des séances de niveau intermédiaire. « La spirale aux 33 niveaux » (24 min) te fait descendre niveau après niveau, en comptant. « Corps endormi, esprit éveillé » (24 min) t’apprend à rester attentif pendant que ton corps s’endort. « Le double qui se lève » (14 min) prépare le voyage astral : un double imaginaire se lève et marche. Pour goûter à l’absorption les yeux ouverts, fixe une minute notre [mandala en mode transe](/fr/outils/mandala-anime.html).",
+      "texte": "Commence par des séances de niveau intermédiaire. « La spirale aux 33 niveaux » (26 min) te fait descendre niveau après niveau, en comptant. « Corps endormi, esprit éveillé » (26 min) t’apprend à rester attentif pendant que ton corps s’endort. « Le double qui se lève » (15 min) prépare le voyage astral : un double imaginaire se lève et marche. Pour goûter à l’absorption les yeux ouverts, fixe une minute notre [mandala en mode transe](/fr/outils/mandala-anime.html).",
       "seances": [
        "consci03",
        "consci02",
@@ -1698,7 +1698,7 @@
      {
       "periode": "Jours 7 à 12",
       "titre": "Faire tes premiers voyages chamaniques",
-      "texte": "Ici, le chamanisme s’explore par l’imagination. Ouvre chaque voyage avec « Le cercle de protection » (22 min), qui trace autour de toi un espace rassurant, à partir d’un élément qui t’appelle. Puis « Le retour avec un objet de pouvoir » (30 min) te ramène d’un voyage avec un objet imaginaire qui porte une intention.",
+      "texte": "Ici, le chamanisme s’explore par l’imagination. Ouvre chaque voyage avec « Le cercle de protection » (24 min), qui trace autour de toi un espace rassurant, à partir d’un élément qui t’appelle. Puis « Le retour avec un objet de pouvoir » (32 min) te ramène d’un voyage avec un objet imaginaire qui porte une intention.",
       "seances": [
        "shaman03",
        "shaman04"
@@ -1713,7 +1713,7 @@
      {
       "periode": "Jours 13 à 18",
       "titre": "Entrer en transe au son du tambour",
-      "texte": "Place aux séances avancées. « Descente en transe progressive » (29 min) te fait descendre par paliers, avec de courtes remontées. Puis, au son du tambour, « Voyage au monde d’en bas » (30 min) t’invite à suivre un animal et à bouger comme lui, à la manière des voyages vers l’[animal totem](/fr/mondes/meditation-foret-esprits-loups.html). « Voyage au monde d’en haut » (25 min) t’élève dans le vent et la lumière.",
+      "texte": "Place aux séances avancées. « Descente en transe progressive » (31 min) te fait descendre par paliers, avec de courtes remontées. Puis, au son du tambour, « Voyage au monde d’en bas » (32 min) t’invite à suivre un animal et à bouger comme lui, à la manière des voyages vers l’[animal totem](/fr/mondes/meditation-foret-esprits-loups.html). « Voyage au monde d’en haut » (26 min) t’élève dans le vent et la lumière.",
       "seances": [
        "trance01",
        "trance02",
@@ -1728,7 +1728,7 @@
      {
       "periode": "Jours 19 à 24",
       "titre": "Préparer le voyage astral par le micro-détachement",
-      "texte": "Comment se fait le voyage astral ? Ici, par petites étapes. « L’aimant au plafond » (17 min) te fait sentir le poids du corps, puis une légère attraction vers le plafond. « Le point derrière la tête » (16 min) déplace le point d’où tu observes. « S’asseoir fantôme » (20 min) répète en pensée le geste de te redresser, jusqu’à le sentir presque réel.",
+      "texte": "Comment se fait le voyage astral ? Ici, par petites étapes. « L’aimant au plafond » (18 min) te fait sentir le poids du corps, puis une légère attraction vers le plafond. « Le point derrière la tête » (17 min) déplace le point d’où tu observes. « S’asseoir fantôme » (21 min) répète en pensée le geste de te redresser, jusqu’à le sentir presque réel.",
       "seances": [
        "microd01",
        "microd03",
@@ -1743,7 +1743,7 @@
      {
       "periode": "Jours 25 à 30",
       "titre": "Explorer les protocoles de voyage astral",
-      "texte": "Dernière étape, les protocoles les plus longs. « Astral · Flottement vers le plafond » (33 min) efface peu à peu la pression du support, jusqu’à l’impression de flotter. « Astral · La Corde » (29 min) te fait grimper une corde imaginaire. Enfin, « Astral · Cible à vérifier » (19 min) t’invite à décrire une cible, puis à comparer honnêtement.",
+      "texte": "Dernière étape, les protocoles les plus longs. « Astral · Flottement vers le plafond » (35 min) efface peu à peu la pression du support, jusqu’à l’impression de flotter. « Astral · La Corde » (30 min) te fait grimper une corde imaginaire. Enfin, « Astral · Cible à vérifier » (20 min) t’invite à décrire une cible, puis à comparer honnêtement.",
       "seances": [
        "astr01",
        "cons03",
@@ -1767,13 +1767,13 @@
    "titre_court": "Apprendre à méditer",
    "accroche": "Comprends les bases et pratique un peu chaque jour : une application pour apprendre à méditer, gratuite et sans publicité.",
    "pitch": [
-    "Tu as déjà essayé de méditer, et ta tête a fait la liste des courses au bout de trente secondes ? Rassure-toi : c’est normal, et ça s’apprend. MeditaDream commence par l’essentiel. « Première méditation silencieuse » (5 min) te fait découvrir de vrais silences. Puis la catégorie Apprentissage t’entraîne, séance après séance : le souffle, les pensées, les cinq sens.",
+    "Tu as déjà essayé de méditer, et ta tête a fait la liste des courses au bout de trente secondes ? Rassure-toi : c’est normal, et ça s’apprend. MeditaDream commence par l’essentiel. « Première méditation silencieuse » (6 min) te fait découvrir de vrais silences. Puis la catégorie Apprentissage t’entraîne, séance après séance : le souffle, les pensées, les cinq sens.",
     "Chaque méditation pour débutants répond à une question précise : comment revenir au souffle sans te juger, comment voir passer les pensées, comment rester présent les yeux ouverts. Les leçons illustrées de la Bibliothèque complètent la pratique : posture, souffle, attention. Et quand tu sais ce qu’il te faut, la recherche te trouve une séance en un mot.",
     "La meilleure application méditation pleine conscience ? Celle que tu ouvres vraiment, chaque jour. En méditation, appli ou pas, le plus dur, c’est la régularité. Programme un rappel quotidien, et regarde ton dragon compagnon grandir avec tes minutes de méditation, sur son île qui change avec lui. Tu choisis ta voix et ta vitesse, de 0,75× à 1×. C’est une application méditation gratuite sans abonnement, pour de vrai : ni publicité, ni compte."
    ],
    "etapes": [
-    "Jour 1 : installe-toi assis, le dos droit sans raideur, et lance « Première méditation silencieuse » (5 min). Tu découvres que le silence fait partie de la pratique.",
-    "Première semaine : écoute une séance d’Apprentissage par jour, en commençant par « Stabiliser l’attention sur le souffle » (13 min), puis « Observer les pensées » (15 min).",
+    "Jour 1 : installe-toi assis, le dos droit sans raideur, et lance « Première méditation silencieuse » (6 min). Tu découvres que le silence fait partie de la pratique.",
+    "Première semaine : écoute une séance d’Apprentissage par jour, en commençant par « Stabiliser l’attention sur le souffle » (14 min), puis « Observer les pensées » (16 min).",
     "Entre deux séances, ouvre la Bibliothèque : ses leçons illustrées t’expliquent la posture, le souffle et l’attention, en quelques minutes de lecture.",
     "Règle l’alarme sur un rappel quotidien et note tes impressions dans l’historique. Ton dragon grandit avec chaque minute : l’œuf éclot après tes 10 premières minutes."
    ],
@@ -1784,11 +1784,11 @@
     ],
     [
      "Comment commencer à méditer quand on débute ?",
-     "Assieds-toi confortablement, le dos droit sans raideur. Ferme les yeux ou baisse le regard. Pose ton attention sur ta respiration, sans la modifier. Quand une pensée t’emporte, remarque-le et reviens au souffle, gentiment. C’est tout. Commence par 5 minutes avec « Première méditation silencieuse », puis allonge la durée quand tu en as envie."
+     "Assieds-toi confortablement, le dos droit sans raideur. Ferme les yeux ou baisse le regard. Pose ton attention sur ta respiration, sans la modifier. Quand une pensée t’emporte, remarque-le et reviens au souffle, gentiment. C’est tout. Commence par 6 minutes avec « Première méditation silencieuse », puis allonge la durée quand tu en as envie."
     ],
     [
      "Est-ce grave si je pense à autre chose pendant la méditation ?",
-     "Pas du tout : c’est même là que la méditation commence. Ton esprit va s’échapper des dizaines de fois, et chaque retour au souffle compte comme une répétition réussie. « Observer les pensées » (15 min) t’apprend à les voir arriver, à les nommer et à les laisser repartir, comme des trains en gare."
+     "Pas du tout : c’est même là que la méditation commence. Ton esprit va s’échapper des dizaines de fois, et chaque retour au souffle compte comme une répétition réussie. « Observer les pensées » (16 min) t’apprend à les voir arriver, à les nommer et à les laisser repartir, comme des trains en gare."
     ]
    ],
    "seances": [
@@ -1915,14 +1915,14 @@
    ],
    "programme": {
     "titre": "Défi méditation de 30 jours : l’application pour apprendre à méditer",
-    "intro": "Comment méditer quand on débute ? Pas à pas, quelques minutes par jour. Pour toi qui n’as jamais médité, ou qui as déjà abandonné, ce défi méditation de 30 jours va d’une première méditation guidée de 5 minutes à des séances de 20 minutes. Chaque étape t’apprend une base, du souffle jusqu’aux gestes de tous les jours. Le but : méditer ensuite seul, à ta façon.",
+    "intro": "Comment méditer quand on débute ? Pas à pas, quelques minutes par jour. Pour toi qui n’as jamais médité, ou qui as déjà abandonné, ce défi méditation de 30 jours va d’une première méditation guidée de 6 minutes à des séances de 20 minutes. Chaque étape t’apprend une base, du souffle jusqu’aux gestes de tous les jours. Le but : méditer ensuite seul, à ta façon.",
     "duree": "30 jours",
-    "rythme": "3 à 20 min par jour",
+    "rythme": "3 à 21 min par jour",
     "etapes": [
      {
       "periode": "Jours 1 à 3",
       "titre": "Faire ta toute première méditation",
-      "texte": "Le premier jour, une seule séance : « Première méditation silencieuse » (5 min). Tu y découvres que les silences ne sont pas des trous : ils sont la pratique elle-même. Les jours 2 et 3, essaie « Se détendre très rapidement » (3 min), puis « Le refuge instantané » (4 min). Une méditation de 5 minutes suffit pour commencer. Si tu préfères suivre un plan, notre [programme de méditation](/fr/outils/programme-de-meditation.html) te compose sept jours selon ton intention.",
+      "texte": "Le premier jour, une seule séance : « Première méditation silencieuse » (6 min). Tu y découvres que les silences ne sont pas des trous : ils sont la pratique elle-même. Les jours 2 et 3, essaie « Se détendre très rapidement » (3 min), puis « Le refuge instantané » (4 min). Une méditation de 5 minutes suffit pour commencer. Si tu préfères suivre un plan, notre [programme de méditation](/fr/outils/programme-de-meditation.html) te compose sept jours selon ton intention.",
       "seances": [
        "learnFirstSilence",
        "4minut05",
@@ -1937,7 +1937,7 @@
      {
       "periode": "Jours 4 à 10",
       "titre": "Apprendre à revenir au souffle",
-      "texte": "Une semaine pour la pratique de base. La séance du souffle, 13 minutes, fait de ta respiration un point de rendez-vous : tu y reviens chaque fois que l’attention s’éloigne. Puis « Observer les pensées — Regarder passer les trains » (15 min) te montre qu’une pensée peut arriver et repartir sans t’emporter. T’égarer fait partie du jeu.",
+      "texte": "Une semaine pour la pratique de base. La séance du souffle, 13 minutes, fait de ta respiration un point de rendez-vous : tu y reviens chaque fois que l’attention s’éloigne. Puis « Observer les pensées — Regarder passer les trains » (16 min) te montre qu’une pensée peut arriver et repartir sans t’emporter. T’égarer fait partie du jeu.",
       "seances": [
        "appren02",
        "appren05"
@@ -1951,7 +1951,7 @@
      {
       "periode": "Jours 11 à 17",
       "titre": "Ouvrir ton attention au corps et aux sens",
-      "texte": "Ton attention sait revenir : élargis-la. « Le balayage corporel — Cartographier le corps de l’intérieur » (17 min) te fait visiter ton corps comme une carte. « La conscience des cinq sens — Ouvrir les cinq portes » (19 min) ouvre ensuite tes sens comme des fenêtres, une à une. « Distinguer sensation, émotion et pensée — Les trois couches de l’expérience » (14 min) t’aide à trier ce que tu vis.",
+      "texte": "Ton attention sait revenir : élargis-la. « Le balayage corporel — Cartographier le corps de l’intérieur » (18 min) te fait visiter ton corps comme une carte. « La conscience des cinq sens — Ouvrir les cinq portes » (20 min) ouvre ensuite tes sens comme des fenêtres, une à une. « Distinguer sensation, émotion et pensée — Les trois couches de l’expérience » (15 min) t’aide à trier ce que tu vis.",
       "seances": [
        "appren01",
        "appren07",
@@ -1966,7 +1966,7 @@
      {
       "periode": "Jours 18 à 24",
       "titre": "Méditer au milieu de ta vie de tous les jours",
-      "texte": "Comment pratiquer la méditation au quotidien ? En l’emportant hors de la séance. « Méditer avec les yeux ouverts — Rester présent au milieu du monde » (12 min) garde ton attention ouverte, le regard détendu, dans le mouvement de tes journées. « Manger en pleine conscience — Redécouvrir une bouchée » (13 min) fait d’une simple bouchée un exercice de pleine conscience.",
+      "texte": "Comment pratiquer la méditation au quotidien ? En l’emportant hors de la séance. « Méditer avec les yeux ouverts — Rester présent au milieu du monde » (12 min) garde ton attention ouverte, le regard détendu, dans le mouvement de tes journées. « Manger en pleine conscience — Redécouvrir une bouchée » (14 min) fait d’une simple bouchée un exercice de pleine conscience.",
       "seances": [
        "appren04",
        "appren06"
@@ -1980,7 +1980,7 @@
      {
       "periode": "Jours 25 à 30",
       "titre": "Choisir tes séances et gagner en autonomie",
-      "texte": "Dernière étape, des séances de niveau intermédiaire. « Respirer avec tout le corps » (13 min) approfondit ton souffle. « Entendre — Le bol chantant lointain » (16 min) te fait découvrir l’imagination auditive. « Les mains qui chauffent » (20 min) t’initie au qi gong par les paumes. Puis, chaque jour, cherche toi-même la séance qui te tente. Si tu hésites, notre [quiz méditation](/fr/outils/test-meditation.html) t’oriente vers une pratique qui te ressemble.",
+      "texte": "Dernière étape, des séances de niveau intermédiaire. « Respirer avec tout le corps » (14 min) approfondit ton souffle. « Entendre — Le bol chantant lointain » (16 min) te fait découvrir l’imagination auditive. « Les mains qui chauffent » (21 min) t’initie au qi gong par les paumes. Puis, chaque jour, cherche toi-même la séance qui te tente. Si tu hésites, notre [quiz méditation](/fr/outils/test-meditation.html) t’oriente vers une pratique qui te ressemble.",
       "seances": [
        "corps01",
        "visual04",
@@ -1994,7 +1994,7 @@
       "repere": "Quand tu sais quelle séance te convient selon ton humeur du jour, le défi est relevé : tu médites en autonomie."
      }
     ],
-    "apres": "Garde ton rendez-vous quotidien. Pour élargir ta pratique, essaie « Toucher — La clé dans la main » (17 min), une première visualisation par le toucher."
+    "apres": "Garde ton rendez-vous quotidien. Pour élargir ta pratique, essaie « Toucher — La clé dans la main » (18 min), une première visualisation par le toucher."
    }
   },
   "09": {
@@ -2005,20 +2005,20 @@
    "titre_court": "Bouddhisme et qi gong",
    "accroche": "Explore la sagesse, la compassion et l’attention du bouddhisme, puis les gestes lents du qi gong chinois.",
    "pitch": [
-    "Pas besoin de partir dans un monastère pour découvrir la philosophie bouddhiste. MeditaDream te fait voyager avec les grandes figures du bouddhisme : Tārā, qui montre la sortie de huit grands dangers, Mañjuśrī, dont l’épée tranche les pensées qui tournent en boucle, et Avalokiteśvara aux onze visages. Huit séances de 19 à 29 minutes, guidées en français, à pratiquer chez toi.",
-    "Le qi gong, lui, passe par le corps. « Les mains qui chauffent » (20 min) t’apprend à sentir une chaleur entre les paumes, « L’arbre immobile » (23 min) à tenir debout sans forcer, « La danse du Qi » (25 min) à bouger lentement. Prolonge le voyage « Sous l’arbre de la Bodhi » (17 min) ou dans « Le sanctuaire taoïste dans les montagnes » (15 min).",
+    "Pas besoin de partir dans un monastère pour découvrir la philosophie bouddhiste. MeditaDream te fait voyager avec les grandes figures du bouddhisme : Tārā, qui montre la sortie de huit grands dangers, Mañjuśrī, dont l’épée tranche les pensées qui tournent en boucle, et Avalokiteśvara aux onze visages. Huit séances de 21 à 31 minutes, guidées en français, à pratiquer chez toi.",
+    "Le qi gong, lui, passe par le corps. « Les mains qui chauffent » (21 min) t’apprend à sentir une chaleur entre les paumes, « L’arbre immobile » (24 min) à tenir debout sans forcer, « La danse du Qi » (26 min) à bouger lentement. Prolonge le voyage « Sous l’arbre de la Bodhi » (18 min) ou dans « Le sanctuaire taoïste dans les montagnes » (16 min).",
     "La Bibliothèque t’apprend la posture et le souffle en leçons illustrées. Le Jardin Zen évoque le zen, bouddhisme japonais de l’assise et du silence. Le Monastère à l’Aube, avec ses moulins à prières, rappelle le bouddhisme tibétain. Garde tes prises de conscience dans ton journal spirituel. Tout est gratuit, sans abonnement, et fonctionne hors ligne une fois téléchargé."
    ],
    "etapes": [
-    "Commence par « L’épée de Mañjuśrī » (20 min) : une méditation bouddhiste claire, qui t’apprend à lire les phrases qui tournent en boucle sans les combattre.",
-    "Pour le qi gong, lance « Les mains qui chauffent » (20 min). Quand la sensation vient, passe à « L’arbre immobile », puis à « La petite circulation ».",
-    "Une fois par semaine, change de décor avec Le Monastère à l’Aube (18 min) ou Le Jardin Zen (18 min), deux mondes immersifs aux ambiances apaisantes.",
+    "Commence par « L’épée de Mañjuśrī » (21 min) : une méditation bouddhiste claire, qui t’apprend à lire les phrases qui tournent en boucle sans les combattre.",
+    "Pour le qi gong, lance « Les mains qui chauffent » (21 min). Quand la sensation vient, passe à « L’arbre immobile », puis à « La petite circulation ».",
+    "Une fois par semaine, change de décor avec Le Monastère à l’Aube (19 min) ou Le Jardin Zen (19 min), deux mondes immersifs aux ambiances apaisantes.",
     "Après chaque séance, note dans ton journal spirituel ce qui t’a marqué : un geste, une phrase, une figure. C’est ainsi que la pratique devient la tienne."
    ],
    "faq": [
     [
      "Comment utiliser MeditaDream pour découvrir la méditation bouddhiste et le qi gong ?",
-     "Alterne les deux. Les méditations bouddhistes nourrissent l’esprit : compassion, courage, lucidité. Le qi gong réveille le corps par la posture et des gestes lents. Par exemple, « Le lion de Mañjuśrī » (20 min) un soir, « La danse du Qi » (25 min) un matin. Les leçons de la Bibliothèque t’aident pour la posture et le souffle."
+     "Alterne les deux. Les méditations bouddhistes nourrissent l’esprit : compassion, courage, lucidité. Le qi gong réveille le corps par la posture et des gestes lents. Par exemple, « Le lion de Mañjuśrī » (21 min) un soir, « La danse du Qi » (26 min) un matin. Les leçons de la Bibliothèque t’aident pour la posture et le souffle."
     ],
     [
      "Le bouddhisme, religion ou philosophie : faut-il y croire pour pratiquer ?",
@@ -2026,7 +2026,7 @@
     ],
     [
      "Quelle différence entre méditation bouddhiste, vipassana et qi gong ?",
-     "La vipassana, « vision claire » en pali, consiste à observer les sensations qui changent, dans le bouddhisme theravāda. Les méditations bouddhistes de MeditaDream sont des voyages guidés auprès des grandes figures du bouddhisme mahāyāna. Le qi gong, enfin, vient de Chine : il relie le souffle, la posture et des gestes lents, comme dans « L’arbre immobile » (23 min)."
+     "La vipassana, « vision claire » en pali, consiste à observer les sensations qui changent, dans le bouddhisme theravāda. Les méditations bouddhistes de MeditaDream sont des voyages guidés auprès des grandes figures du bouddhisme mahāyāna. Le qi gong, enfin, vient de Chine : il relie le souffle, la posture et des gestes lents, comme dans « L’arbre immobile » (24 min)."
     ]
    ],
    "seances": [
@@ -2152,14 +2152,14 @@
    ],
    "programme": {
     "titre": "Bouddhisme et qi gong : 4 semaines de méditation au quotidien",
-    "intro": "Curieux de la sagesse bouddhiste et des gestes du qi gong ? Ce programme t’invite à une méditation au quotidien pendant quatre semaines, de 15 à 30 minutes par jour. Tu alternes : un jour le qi gong, pour bouger lentement et sentir ton corps, le lendemain une méditation bouddhiste guidée, auprès de Mañjuśrī, de Tārā ou d’Avalokiteśvara.",
+    "intro": "Curieux de la sagesse bouddhiste et des gestes du qi gong ? Ce programme t’invite à une méditation au quotidien pendant quatre semaines, de 16 à 31 minutes par jour. Tu alternes : un jour le qi gong, pour bouger lentement et sentir ton corps, le lendemain une méditation bouddhiste guidée, auprès de Mañjuśrī, de Tārā ou d’Avalokiteśvara.",
     "duree": "4 semaines",
-    "rythme": "15 à 30 min par jour",
+    "rythme": "16 à 31 min par jour",
     "etapes": [
      {
       "periode": "Semaine 1",
       "titre": "Poser l’attention dans des lieux de sagesse",
-      "texte": "Commence en douceur. « Sous l’arbre de la Bodhi » (17 min) t’assoit au pied de l’arbre de l’éveil, ses racines sous toi. « Le sanctuaire taoïste dans les montagnes » (15 min) t’emmène à l’aube, au-dessus d’une mer de nuages. Côté qi gong, « Les mains qui chauffent » (20 min) apprend à tes mains à sentir avant d’agir.",
+      "texte": "Commence en douceur. « Sous l’arbre de la Bodhi » (18 min) t’assoit au pied de l’arbre de l’éveil, ses racines sous toi. « Le sanctuaire taoïste dans les montagnes » (16 min) t’emmène à l’aube, au-dessus d’une mer de nuages. Côté qi gong, « Les mains qui chauffent » (21 min) apprend à tes mains à sentir avant d’agir.",
       "seances": [
        "lieux01",
        "lieux03",
@@ -2174,7 +2174,7 @@
      {
       "periode": "Semaine 2",
       "titre": "Tenir debout comme un arbre, voir clair",
-      "texte": "« L’arbre immobile » (23 min) te fait tenir debout, enraciné, sans forcer. Côté bouddhisme, « L’épée de Mañjuśrī » (20 min) t’aide à repérer les pensées répétitives, puis à les laisser passer sans combat. Deux pratiques complémentaires, l’une pour l’ancrage du corps, l’autre pour la lucidité de l’esprit.",
+      "texte": "« L’arbre immobile » (24 min) te fait tenir debout, enraciné, sans forcer. Côté bouddhisme, « L’épée de Mañjuśrī » (21 min) t’aide à repérer les pensées répétitives, puis à les laisser passer sans combat. Deux pratiques complémentaires, l’une pour l’ancrage du corps, l’autre pour la lucidité de l’esprit.",
       "seances": [
        "chi03",
        "buddhi03"
@@ -2188,7 +2188,7 @@
      {
       "periode": "Semaine 3",
       "titre": "Faire circuler l’énergie, cultiver le courage",
-      "texte": "« La petite circulation » (22 min) te fait suivre une perle qui descend depuis le ventre, remonte par le dos et boucle. Puis viennent deux grandes figures du bouddhisme. « Tārā et les huit grands dangers » (24 min) t’emmène sur une ancienne route, face à tes peurs. « Les onze visages d’Avalokiteśvara » (22 min) t’apprend à choisir ta façon de répondre à ce qui arrive. Dans ses représentations, Avalokiteśvara tient souvent un lotus, l’un des [symboles spirituels](/fr/outils/symboles-spirituels.html) les plus répandus.",
+      "texte": "« La petite circulation » (23 min) te fait suivre une perle qui descend depuis le ventre, remonte par le dos et boucle. Puis viennent deux grandes figures du bouddhisme. « Tārā et les huit grands dangers » (26 min) t’emmène sur une ancienne route, face à tes peurs. « Les onze visages d’Avalokiteśvara » (24 min) t’apprend à choisir ta façon de répondre à ce qui arrive. Dans ses représentations, Avalokiteśvara tient souvent un lotus, l’un des [symboles spirituels](/fr/outils/symboles-spirituels.html) les plus répandus.",
       "seances": [
        "chi02",
        "buddhi08",
@@ -2203,7 +2203,7 @@
      {
       "periode": "Semaine 4",
       "titre": "Bouger librement et élargir ton regard",
-      "texte": "« La danse du Qi — Qi Gong en mouvement » (25 min) enchaîne des gestes lents, jusqu’à ce que le corps danse seul. « Le voyage de Sudhana — Les maîtres du chemin » (30 min) t’apprend à regarder une même situation avec plusieurs regards. En fin de semaine, « Conscience non-duelle » (28 min) ouvre une contemplation plus avancée : où finit le dedans ?",
+      "texte": "« La danse du Qi — Qi Gong en mouvement » (26 min) enchaîne des gestes lents, jusqu’à ce que le corps danse seul. « Le voyage de Sudhana — Les maîtres du chemin » (31 min) t’apprend à regarder une même situation avec plusieurs regards. En fin de semaine, « Conscience non-duelle » (30 min) ouvre une contemplation plus avancée : où finit le dedans ?",
       "seances": [
        "chi04",
        "buddhi01",
@@ -2216,7 +2216,7 @@
       "repere": "Quand le qi gong et la méditation bouddhiste trouvent leur place dans ta semaine sans effort, ta pratique est la tienne."
      }
     ],
-    "apres": "Garde l’alternance qui te convient. Explore ensuite « Le lion de Mañjuśrī » (20 min) ou « La lumière de Kṣitigarbha dans les mondes obscurs » (21 min)."
+    "apres": "Garde l’alternance qui te convient. Explore ensuite « Le lion de Mañjuśrī » (21 min) ou « La lumière de Kṣitigarbha dans les mondes obscurs » (23 min)."
    }
   },
   "10": {
@@ -2227,28 +2227,28 @@
    "titre_court": "Mieux se concentrer",
    "accroche": "Entraîne ta concentration et la précision de ton imaginaire, comme on entraîne un muscle, à ton rythme.",
    "pitch": [
-    "Trois onglets ouverts, une notification, et ton idée s’envole. La concentration n’est pas un don : elle s’entraîne, comme un muscle. MeditaDream t’y aide avec des exercices de pleine conscience simples. « Stabiliser l’attention sur le souffle » (13 min) t’apprend à revenir au même point, encore et encore. « Méditer avec les yeux ouverts » (12 min) t’entraîne au milieu du bruit.",
-    "Booster sa créativité ? Change de terrain. « Déblocage créatif » (26 min) aide à retrouver sa créativité. Il fait taire le juge intérieur et laisse venir les idées, même imparfaites. Les séances de Visualisation entraînent ton imaginaire sens après sens : suivre un papillon des yeux, sentir le poids d’une clé, entendre un bol qui approche. Puis « La planète inconnue » (17 min) réveille ta curiosité.",
+    "Trois onglets ouverts, une notification, et ton idée s’envole. La concentration n’est pas un don : elle s’entraîne, comme un muscle. MeditaDream t’y aide avec des exercices de pleine conscience simples. « Stabiliser l’attention sur le souffle » (14 min) t’apprend à revenir au même point, encore et encore. « Méditer avec les yeux ouverts » (12 min) t’entraîne au milieu du bruit.",
+    "Booster sa créativité ? Change de terrain. « Déblocage créatif » (28 min) aide à retrouver sa créativité. Il fait taire le juge intérieur et laisse venir les idées, même imparfaites. Les séances de Visualisation entraînent ton imaginaire sens après sens : suivre un papillon des yeux, sentir le poids d’une clé, entendre un bol qui approche. Puis « La planète inconnue » (17 min) réveille ta curiosité.",
     "La Bibliothèque t’explique l’attention en leçons illustrées. Note dans l’historique les idées qui surgissent après une séance. Tu peux aussi écrire tes propres méditations, pour préparer un examen ou un projet : une voix de ton téléphone te les lit, même hors ligne. Et tout cela reste gratuit, sans publicité."
    ],
    "etapes": [
-    "Chaque matin, prends 13 minutes pour « Stabiliser l’attention sur le souffle ». En méditation, concentration veut dire retour : à chaque retour au souffle, tu l’entraînes.",
-    "Dans la journée, essaie « La conscience des cinq sens » (19 min) : ouvrir tes cinq sens un à un affûte ton observation.",
-    "Avant un projet, lance « Déblocage créatif » (26 min). Le principe de cette méditation : créativité d’abord, juge intérieur en sourdine. Note aussitôt dans l’historique les idées venues, même imparfaites.",
-    "Une fois par semaine, entraîne ton imaginaire avec une visualisation : « Toucher — La clé dans la main » (17 min), puis « Les trois sens réunis — Sommet d’un volcan » (29 min)."
+    "Chaque matin, prends 14 minutes pour « Stabiliser l’attention sur le souffle ». En méditation, concentration veut dire retour : à chaque retour au souffle, tu l’entraînes.",
+    "Dans la journée, essaie « La conscience des cinq sens » (20 min) : ouvrir tes cinq sens un à un affûte ton observation.",
+    "Avant un projet, lance « Déblocage créatif » (28 min). Le principe de cette méditation : créativité d’abord, juge intérieur en sourdine. Note aussitôt dans l’historique les idées venues, même imparfaites.",
+    "Une fois par semaine, entraîne ton imaginaire avec une visualisation : « Toucher — La clé dans la main » (18 min), puis « Les trois sens réunis — Sommet d’un volcan » (30 min)."
    ],
    "faq": [
     [
      "Comment améliorer sa concentration au travail avec MeditaDream ?",
-     "Pratique un peu chaque jour, plutôt que longtemps de temps en temps. Commence par « Stabiliser l’attention sur le souffle » (13 min), puis « Observer les pensées » (15 min), qui t’apprend à repérer les distractions. Quand ton attention tient mieux, passe aux visualisations et à « Géométrie sacrée » (26 min), qui stabilise des formes simples en imagination. Au bureau, essaie « Méditer avec les yeux ouverts » (12 min), qui t’entraîne au milieu des bruits."
+     "Pratique un peu chaque jour, plutôt que longtemps de temps en temps. Commence par « Stabiliser l’attention sur le souffle » (14 min), puis « Observer les pensées » (16 min), qui t’apprend à repérer les distractions. Quand ton attention tient mieux, passe aux visualisations et à « Géométrie sacrée » (28 min), qui stabilise des formes simples en imagination. Au bureau, essaie « Méditer avec les yeux ouverts » (12 min), qui t’entraîne au milieu des bruits."
     ],
     [
      "C’est quoi, pratiquer la pleine conscience ?",
-     "C’est porter ton attention sur le moment présent, volontairement et sans juger. Tu peux la pratiquer assis, mais aussi en marchant ou en mangeant. Dans MeditaDream, « Méditer avec les yeux ouverts » (12 min) t’apprend à rester présent au milieu d’une pièce ou d’une rue, et « La conscience des cinq sens » (19 min) ouvre tes sens un à un."
+     "C’est porter ton attention sur le moment présent, volontairement et sans juger. Tu peux la pratiquer assis, mais aussi en marchant ou en mangeant. Dans MeditaDream, « Méditer avec les yeux ouverts » (12 min) t’apprend à rester présent au milieu d’une pièce ou d’une rue, et « La conscience des cinq sens » (20 min) ouvre tes sens un à un."
     ],
     [
      "La méditation peut-elle stimuler sa créativité ?",
-     "Elle ne garantit pas l’inspiration, mais elle aide souvent à faire de la place aux idées. Le premier frein est le jugement : « Déblocage créatif » t’apprend à le mettre de côté. « Le rêve éveillé dirigé » (20 min) laisse les images changer l’histoire, un bon terrain pour des associations inattendues. Note tout ce qui vient, juste après."
+     "Elle ne garantit pas l’inspiration, mais elle aide souvent à faire de la place aux idées. Le premier frein est le jugement : « Déblocage créatif » t’apprend à le mettre de côté. « Le rêve éveillé dirigé » (21 min) laisse les images changer l’histoire, un bon terrain pour des associations inattendues. Note tout ce qui vient, juste après."
     ]
    ],
    "seances": [
@@ -2361,14 +2361,14 @@
    ],
    "programme": {
     "titre": "Concentration et créativité : la pleine conscience au quotidien",
-    "intro": "Ton attention part dans tous les sens ? Ce programme de quatre semaines t’entraîne à te concentrer, puis à nourrir ta créativité, de 12 à 26 minutes par jour. Le départ se fait par la pleine conscience au quotidien : le souffle, les pensées, les sens. Puis viennent la visualisation et des séances qui libèrent les idées. Pas de promesse, juste un vrai entraînement.",
+    "intro": "Ton attention part dans tous les sens ? Ce programme de quatre semaines t’entraîne à te concentrer, puis à nourrir ta créativité, de 12 à 28 minutes par jour. Le départ se fait par la pleine conscience au quotidien : le souffle, les pensées, les sens. Puis viennent la visualisation et des séances qui libèrent les idées. Pas de promesse, juste un vrai entraînement.",
     "duree": "4 semaines",
-    "rythme": "12 à 26 min par jour",
+    "rythme": "12 à 28 min par jour",
     "etapes": [
      {
       "periode": "Semaine 1",
       "titre": "Revenir encore et encore au même point",
-      "texte": "La base de la concentration : choisir un point et y revenir. Treize minutes sur le souffle t’y entraînent, sans chercher à respirer parfaitement. Les autres jours, « Méditer avec les yeux ouverts — Rester présent au milieu du monde » (12 min) te fait garder cette attention au milieu du bruit. Chaque distraction remarquée devient un exercice. Pour prolonger cet exercice, pose ton regard au centre de notre [mandala zen](/fr/outils/mandala-anime.html) pendant deux minutes.",
+      "texte": "La base de la concentration : choisir un point et y revenir. Quatorze minutes sur le souffle t’y entraînent, sans chercher à respirer parfaitement. Les autres jours, « Méditer avec les yeux ouverts — Rester présent au milieu du monde » (12 min) te fait garder cette attention au milieu du bruit. Chaque distraction remarquée devient un exercice. Pour prolonger cet exercice, pose ton regard au centre de notre [mandala zen](/fr/outils/mandala-anime.html) pendant deux minutes.",
       "seances": [
        "appren02",
        "appren04"
@@ -2376,13 +2376,13 @@
       "fonctions": [
        "Bibliothèque pédagogique"
       ],
-      "geste": "Chaque matin, avant d’ouvrir tes messages, médite 12 ou 13 minutes. Ton téléphone ne sert qu’à lancer la séance.",
+      "geste": "Chaque matin, avant d’ouvrir tes messages, médite 12 ou 14 minutes. Ton téléphone ne sert qu’à lancer la séance.",
       "repere": "Quand tu remarques plus vite que ton esprit s’est échappé, sans t’agacer, passe à la semaine 2."
      },
      {
       "periode": "Semaine 2",
       "titre": "Repérer les distractions, affûter tes sens",
-      "texte": "Parmi les exercices de pleine conscience, deux t’aident à voir la distraction arriver. « Observer les pensées — Regarder passer les trains » (15 min) t’entraîne à nommer chaque pensée, puis à la laisser repartir. « La conscience des cinq sens — Ouvrir les cinq portes » (19 min) affine ton observation, de la vue jusqu’au goût, puis garde tout ouvert.",
+      "texte": "Parmi les exercices de pleine conscience, deux t’aident à voir la distraction arriver. « Observer les pensées — Regarder passer les trains » (16 min) t’entraîne à nommer chaque pensée, puis à la laisser repartir. « La conscience des cinq sens — Ouvrir les cinq portes » (20 min) affine ton observation, de la vue jusqu’au goût, puis garde tout ouvert.",
       "seances": [
        "appren05",
        "appren07"
@@ -2396,7 +2396,7 @@
      {
       "periode": "Semaine 3",
       "titre": "Entraîner ta visualisation sens par sens",
-      "texte": "Comment pratiquer la visualisation ? Un sens à la fois. « Toucher — La clé dans la main » (17 min) pose une clé imaginaire dans ta main : son poids, son froid. « Entendre — Le bol chantant lointain » (16 min) entraîne ton oreille intérieure. « Film — Un papillon vole à côté de toi » (18 min) te fait suivre un mouvement des yeux, en imagination.",
+      "texte": "Comment pratiquer la visualisation ? Un sens à la fois. « Toucher — La clé dans la main » (18 min) pose une clé imaginaire dans ta main : son poids, son froid. « Entendre — Le bol chantant lointain » (16 min) entraîne ton oreille intérieure. « Film — Un papillon vole à côté de toi » (19 min) te fait suivre un mouvement des yeux, en imagination.",
       "seances": [
        "visual03",
        "visual04",
@@ -2411,7 +2411,7 @@
      {
       "periode": "Semaine 4",
       "titre": "Libérer tes idées et ton œil intérieur",
-      "texte": "Place à la créativité. « Déblocage créatif » (26 min) met de côté ton juge intérieur, le temps de laisser venir des idées. « Le rêve éveillé dirigé » (20 min) suit un fil guidé où tes images spontanées prennent le relais. En fin de semaine, « L’œil intérieur s’éveille » (22 min), plus avancée, t’apprend à faire naître une image, puis à la transformer.",
+      "texte": "Place à la créativité. « Déblocage créatif » (28 min) met de côté ton juge intérieur, le temps de laisser venir des idées. « Le rêve éveillé dirigé » (21 min) suit un fil guidé où tes images spontanées prennent le relais. En fin de semaine, « L’œil intérieur s’éveille » (24 min), plus avancée, t’apprend à faire naître une image, puis à la transformer.",
       "seances": [
        "corpsc02",
        "consci05",
@@ -2430,13 +2430,13 @@
   "11": {
    "slug": "confiance-en-soi",
    "seo": "Confiance en soi, estime de soi, motivation : l’app gratuite",
-   "desc": "Confiance en soi, estime de soi, motivation : des méditations de 3 à 26 minutes pour oser, avancer et te parler avec douceur. Gratuit, sans pub, sans compte.",
+   "desc": "Confiance en soi, estime de soi, motivation : des méditations de 3 à 27 minutes pour oser, avancer et te parler avec douceur. Gratuit, sans pub, sans compte.",
    "h1": "Comment MeditaDream t’aide à développer ta confiance en soi",
    "titre_court": "Confiance en soi",
    "accroche": "Gagne en confiance en soi : sois plus doux avec toi-même et transforme tes intentions en premiers pas concrets.",
    "pitch": [
     "Cette petite voix qui te dit que tu n’y arriveras pas, tu la connais par cœur. MeditaDream t’apprend à lui répondre. Avant un entretien ou un examen, « Retrouver confiance avant une épreuve » (4 min) sépare ce qui dépend de toi de ce qui t’échappe, et te rappelle un geste déjà réussi. Une méditation confiance en soi de quatre minutes, pour repartir la tête haute.",
-    "La confiance en soi se construit aussi sur la durée. « La peur de l’échec » (10 min) sépare « j’ai échoué » de « je suis un échec ». « Se libérer de la comparaison » (13 min) t’aide à cesser de te mesurer aux autres. « Développer l’amour de soi » (15 min), lui, aide à retrouver l’estime de soi à partir de qualités bien réelles. En méditation, estime de soi ne rime pas avec perfection, mais avec justesse.",
+    "La confiance en soi se construit aussi sur la durée. « La peur de l’échec » (11 min) sépare « j’ai échoué » de « je suis un échec ». « Se libérer de la comparaison » (14 min) t’aide à cesser de te mesurer aux autres. « Développer l’amour de soi » (15 min), lui, aide à retrouver l’estime de soi à partir de qualités bien réelles. En méditation, estime de soi ne rime pas avec perfection, mais avec justesse.",
     "Côté motivation, « Quand tu manques de motivation » (3 min) ne garde que le premier geste concret. Pour l’estime de soi, exercice tout simple : chaque soir, note une qualité que tu as montrée. Garde-la dans la rubrique « Gratitude envers soi ». Tes progrès deviennent ensuite visibles : ton dragon grandit avec tes minutes de méditation, ton passeport zen se remplit de tampons, l’alarme te rappelle ton rendez-vous. Et l’Oracle t’aide les jours de doute. Tout est gratuit, sans compte."
    ],
    "etapes": [
@@ -2452,11 +2452,11 @@
     ],
     [
      "Quelle différence entre confiance en soi et estime de soi ?",
-     "En développement personnel, confiance en soi et estime de soi sont souvent confondues. La confiance en soi, c’est croire en ce que tu peux faire. L’estime de soi, c’est la valeur que tu te donnes, même quand tu échoues. On peut être sûr de soi au travail et se juger durement. « Se Pardonner à Soi-Même » (17 min) t’aide à séparer une erreur de ce que tu vaux."
+     "En développement personnel, confiance en soi et estime de soi sont souvent confondues. La confiance en soi, c’est croire en ce que tu peux faire. L’estime de soi, c’est la valeur que tu te donnes, même quand tu échoues. On peut être sûr de soi au travail et se juger durement. « Se Pardonner à Soi-Même » (18 min) t’aide à séparer une erreur de ce que tu vaux."
     ],
     [
      "Comment retrouver la motivation quand on n’a envie de rien ?",
-     "Ne cherche pas l’envie d’abord : elle vient souvent après le premier geste. « Quand tu manques de motivation » (3 min) t’aide à oublier le projet entier pour garder un seul pas concret. Si tu as envie de tout lâcher, « Quand tu as envie de tout abandonner » (3 min) distingue la fatigue du moment d’une vraie décision."
+     "Ne cherche pas l’envie d’abord : elle vient souvent après le premier geste. « Quand tu manques de motivation » (3 min) t’aide à oublier le projet entier pour garder un seul pas concret. Si tu as envie de tout lâcher, « Quand tu as envie de tout abandonner » (4 min) distingue la fatigue du moment d’une vraie décision."
     ]
    ],
    "seances": [
@@ -2587,14 +2587,14 @@
    ],
    "programme": {
     "titre": "Défi méditation de 21 jours pour la confiance en soi",
-    "intro": "Comment acquérir de la confiance en soi ? Pas en un jour, mais par petits pas, en te parlant avec plus de douceur. Pour toi qui doutes souvent de toi, ce défi méditation de 21 jours propose de 3 à 22 minutes par jour, des premiers gestes concrets jusqu’à tes talents oubliés. Chaque jour compte, même le plus court.",
+    "intro": "Comment acquérir de la confiance en soi ? Pas en un jour, mais par petits pas, en te parlant avec plus de douceur. Pour toi qui doutes souvent de toi, ce défi méditation de 21 jours propose de 3 à 23 minutes par jour, des premiers gestes concrets jusqu’à tes talents oubliés. Chaque jour compte, même le plus court.",
     "duree": "21 jours",
-    "rythme": "3 à 22 min par jour",
+    "rythme": "3 à 23 min par jour",
     "etapes": [
      {
       "periode": "Jours 1 à 5",
       "titre": "Passer à l’action par un premier geste",
-      "texte": "Ces cinq jours, chaque matin commence par un tout petit pas. « Quand tu manques de motivation » (3 min) réduit ton projet à un premier geste concret. « Quand tu as envie de tout abandonner » (3 min) t’aide à ne pas décider dans la fatigue. Avant un rendez-vous important, « Retrouver confiance avant une épreuve » (4 min) te fait chercher un appui avant d’entrer. Pour que ces petits pas deviennent de [bonnes habitudes](/fr/outils/defi-21-jours.html), essaie ensuite notre défi sur 21 jours.",
+      "texte": "Ces cinq jours, chaque matin commence par un tout petit pas. « Quand tu manques de motivation » (3 min) réduit ton projet à un premier geste concret. « Quand tu as envie de tout abandonner » (4 min) t’aide à ne pas décider dans la fatigue. Avant un rendez-vous important, « Retrouver confiance avant une épreuve » (4 min) te fait chercher un appui avant d’entrer. Pour que ces petits pas deviennent de [bonnes habitudes](/fr/outils/defi-21-jours.html), essaie ensuite notre défi sur 21 jours.",
       "seances": [
        "4minut10",
        "4minut09",
@@ -2609,7 +2609,7 @@
      {
       "periode": "Jours 6 à 10",
       "titre": "Desserrer le regard des autres",
-      "texte": "Un signe fréquent d’un manque de confiance en soi : se croire observé et jugé. « Quand tu te sens observé ou jugé » (4 min) te fait vérifier ce que tu sais vraiment des pensées des autres. « La peur du jugement » (7 min) t’apprend à être plus doux avec toi quand tu te sens regardé. « Se libérer de la comparaison » (13 min) regarde la comparaison en face.",
+      "texte": "Un signe fréquent d’un manque de confiance en soi : se croire observé et jugé. « Quand tu te sens observé ou jugé » (4 min) te fait vérifier ce que tu sais vraiment des pensées des autres. « La peur du jugement » (8 min) t’apprend à être plus doux avec toi quand tu te sens regardé. « Se libérer de la comparaison » (14 min) regarde la comparaison en face.",
       "seances": [
        "4minut11",
        "ombre09",
@@ -2618,13 +2618,13 @@
       "fonctions": [
        "Oracle émotionnel"
       ],
-      "geste": "Les jours de doute, confie ton état à l’Oracle. Puis accorde-toi 4 à 13 minutes, assis, avant de reprendre ta journée.",
+      "geste": "Les jours de doute, confie ton état à l’Oracle. Puis accorde-toi 4 à 14 minutes, assis, avant de reprendre ta journée.",
       "repere": "Quand une remarque te touche moins longtemps et que tu te compares un peu moins, avance vers l’étape suivante."
      },
      {
       "periode": "Jours 11 à 16",
       "titre": "Distinguer tes erreurs de ta valeur",
-      "texte": "L’estime de soi soutient la confiance en soi. « La peur de l’échec » (10 min) distingue ce que tu as raté de ce que tu es. « Se Pardonner à Soi-Même » (17 min) t’aide à reconnaître une erreur, puis à cesser de te la reprocher. « Développer l’amour de soi » (15 min) part d’une curiosité ou d’une persévérance bien à toi.",
+      "texte": "L’estime de soi soutient la confiance en soi. « La peur de l’échec » (11 min) distingue ce que tu as raté de ce que tu es. « Se Pardonner à Soi-Même » (18 min) t’aide à reconnaître une erreur, puis à cesser de te la reprocher. « Développer l’amour de soi » (15 min) part d’une curiosité ou d’une persévérance bien à toi.",
       "seances": [
        "ombre08",
        "ombre04",
@@ -2639,7 +2639,7 @@
      {
       "periode": "Jours 17 à 21",
       "titre": "Te projeter et retrouver tes ressources",
-      "texte": "Pour finir, regarde vers l’avant. « Visualiser sa croissance » (17 min) te fait voir trois étapes de ta route, six mois plus loin chacune, sans version idéalisée de toi. « Soi du futur » (22 min) relie la direction souhaitée à un premier pas concret. Enfin, « Les talents oubliés » (16 min), plus avancée, te fait rapporter la qualité d’un artisan d’autrefois.",
+      "texte": "Pour finir, regarde vers l’avant. « Visualiser sa croissance » (17 min) te fait voir trois étapes de ta route, six mois plus loin chacune, sans version idéalisée de toi. « Soi du futur » (23 min) relie la direction souhaitée à un premier pas concret. Enfin, « Les talents oubliés » (17 min), plus avancée, te fait rapporter la qualité d’un artisan d’autrefois.",
       "seances": [
        "croiss07",
        "consci07",
@@ -2653,7 +2653,7 @@
       "repere": "Quand tu tiens tes petits engagements envers toi-même, jour après jour, ta confiance a une base concrète : continue."
      }
     ],
-    "apres": "Garde la pause de 4 minutes avant les épreuves. Pour aller plus loin, essaie « Le conseil des guides » (26 min) face à une décision."
+    "apres": "Garde la pause de 4 minutes avant les épreuves. Pour aller plus loin, essaie « Le conseil des guides » (27 min) face à une décision."
    }
   },
   "12": {
@@ -2664,20 +2664,20 @@
    "titre_court": "Rêves lucides",
    "accroche": "Explore le seuil du sommeil, tiens ton journal de rêves et apprends à reconnaître que tu rêves, une nuit après l’autre.",
    "pitch": [
-    "Et si, cette nuit, tu te rendais compte que tu rêves ? Le rêve lucide ne se commande pas, mais il se prépare. MeditaDream t’accompagne au moment clé : le coucher. « Préparation au rêve lucide » (23 min) entraîne ton esprit à reconnaître qu’il rêve, pour t’éveiller dans le rêve. Elle s’écoute au lit, lumière éteinte.",
-    "Pour explorer la frontière entre veille et sommeil, « Corps endormi, esprit éveillé » (24 min) t’apprend à observer ton corps qui s’endort pendant que l’attention reste là. « L’image qui apparaît seule » (23 min) t’habitue aux images spontanées, et « Le rêve éveillé dirigé » (20 min) les laisse changer l’histoire. Les mondes de La Forêt des Rêves et de L’Oasis du Désert prolongent le voyage.",
+    "Et si, cette nuit, tu te rendais compte que tu rêves ? Le rêve lucide ne se commande pas, mais il se prépare. MeditaDream t’accompagne au moment clé : le coucher. « Préparation au rêve lucide » (24 min) entraîne ton esprit à reconnaître qu’il rêve, pour t’éveiller dans le rêve. Elle s’écoute au lit, lumière éteinte.",
+    "Pour explorer la frontière entre veille et sommeil, « Corps endormi, esprit éveillé » (26 min) t’apprend à observer ton corps qui s’endort pendant que l’attention reste là. « L’image qui apparaît seule » (25 min) t’habitue aux images spontanées, et « Le rêve éveillé dirigé » (21 min) les laisse changer l’histoire. Les mondes de La Forêt des Rêves et de L’Oasis du Désert prolongent le voyage.",
     "Au réveil, tout se joue en quelques secondes. Ouvre le Journal des Rêves avant de te lever : description, symboles, rêves récurrents. Ton journal de rêves reste sur ton téléphone, sans compte. Ajoute un son d’ambiance doux pour t’endormir et écoute hors ligne, sans notification. Le tout est gratuit, en français et sans abonnement."
    ],
    "etapes": [
-    "Chaque soir au lit, lance ta méditation rêve lucide : « Préparation au rêve lucide » (23 min). Elle installe l’intention de reconnaître le rêve, juste avant de t’endormir.",
+    "Chaque soir au lit, lance ta méditation rêve lucide : « Préparation au rêve lucide » (24 min). Elle installe l’intention de reconnaître le rêve, juste avant de t’endormir.",
     "Garde ton téléphone près du lit. Au réveil, avant de bouger, note ton rêve dans le Journal des Rêves, même un fragment : un lieu, un visage, une émotion.",
     "Chaque semaine, relis la rubrique « Rêves récurrents » : les lieux et les situations qui reviennent deviennent des repères pour te rendre compte, la nuit, que tu rêves.",
-    "Le week-end, explore le seuil du sommeil avec « Corps endormi, esprit éveillé » (24 min) ou « La spirale aux 33 niveaux » (24 min), quand tu as du temps."
+    "Le week-end, explore le seuil du sommeil avec « Corps endormi, esprit éveillé » (26 min) ou « La spirale aux 33 niveaux » (26 min), quand tu as du temps."
    ],
    "faq": [
     [
      "Comment apprendre à faire des rêves lucides avec MeditaDream ?",
-     "Associe une séance du soir et un journal du matin. Le soir, « Préparation au rêve lucide » (23 min) installe l’intention de reconnaître le rêve. Le matin, le Journal des Rêves garde ce dont tu te souviens. Peu à peu, tu repères les signes qui reviennent. MeditaDream ne garantit aucun rêve lucide, mais il t’aide à t’y préparer."
+     "Associe une séance du soir et un journal du matin. Le soir, « Préparation au rêve lucide » (24 min) installe l’intention de reconnaître le rêve. Le matin, le Journal des Rêves garde ce dont tu te souviens. Peu à peu, tu repères les signes qui reviennent. MeditaDream ne garantit aucun rêve lucide, mais il t’aide à t’y préparer."
     ],
     [
      "Pourquoi tenir un journal de rêves aide-t-il au rêve lucide ?",
@@ -2752,14 +2752,14 @@
    ],
    "programme": {
     "titre": "Rêve lucide en 4 semaines : routine du soir et journal de rêves",
-    "intro": "Envie d’explorer tes nuits ? Ce programme t’aide à préparer le rêve lucide, avec une routine avant de dormir sur quatre semaines. Le soir, tu écoutes au lit une séance de 16 à 27 minutes. Le matin, tu notes tes rêves. Tu apprends d’abord à mieux t’en souvenir, puis à reconnaître que tu rêves. Sans pression : chaque rêve noté est déjà un pas.",
+    "intro": "Envie d’explorer tes nuits ? Ce programme t’aide à préparer le rêve lucide, avec une routine avant de dormir sur quatre semaines. Le soir, tu écoutes au lit une séance de 16 à 29 minutes. Le matin, tu notes tes rêves. Tu apprends d’abord à mieux t’en souvenir, puis à reconnaître que tu rêves. Sans pression : chaque rêve noté est déjà un pas.",
     "duree": "4 semaines",
-    "rythme": "16 à 27 min au coucher",
+    "rythme": "16 à 29 min au coucher",
     "etapes": [
      {
       "periode": "Semaine 1",
       "titre": "Te souvenir de tes rêves",
-      "texte": "Avant la lucidité vient le souvenir. Cette semaine, endors-toi avec « Glissement vers le sommeil » (16 min) ou « Voyage du sommeil » (27 min), deux séances faites pour s’endormir. Ton vrai travail se fait au réveil : retenir ce qui reste du rêve, une couleur, un décor, quelqu’un. Même un matin sans souvenir mérite une ligne. Avant de commencer, regarde où en sont tes nuits avec notre [quiz sommeil](/fr/outils/test-sommeil.html).",
+      "texte": "Avant la lucidité vient le souvenir. Cette semaine, endors-toi avec « Glissement vers le sommeil » (16 min) ou « Voyage du sommeil » (29 min), deux séances faites pour s’endormir. Ton vrai travail se fait au réveil : retenir ce qui reste du rêve, une couleur, un décor, quelqu’un. Même un matin sans souvenir mérite une ligne. Avant de commencer, regarde où en sont tes nuits avec notre [quiz sommeil](/fr/outils/test-sommeil.html).",
       "seances": [
        "corpsc03",
        "reves02"
@@ -2773,7 +2773,7 @@
      {
       "periode": "Semaine 2",
       "titre": "Installer l’intention de reconnaître le rêve",
-      "texte": "C’est le cœur du programme. Chaque soir, « Préparation au rêve lucide » (23 min) t’aide à t’endormir avec une seule intention : reconnaître que tu rêves. Choisis une voix douce et ralentis-la si besoin, pour que la séance t’accompagne vers le sommeil sans te tenir éveillé. Le matin, ton journal continue.",
+      "texte": "C’est le cœur du programme. Chaque soir, « Préparation au rêve lucide » (24 min) t’aide à t’endormir avec une seule intention : reconnaître que tu rêves. Choisis une voix douce et ralentis-la si besoin, pour que la séance t’accompagne vers le sommeil sans te tenir éveillé. Le matin, ton journal continue.",
       "seances": [
        "reves01"
       ],
@@ -2786,7 +2786,7 @@
      {
       "periode": "Semaine 3",
       "titre": "Explorer le seuil entre veille et sommeil",
-      "texte": "Les soirs où tu as du temps, explore la frontière. « Corps endormi, esprit éveillé » (24 min) t’entraîne à rester présent au seuil, quand le corps lâche prise. « La spirale aux 33 niveaux » (24 min) te porte vers une absorption proche du sommeil, au rythme du compte. Les autres soirs, garde ta séance de préparation.",
+      "texte": "Les soirs où tu as du temps, explore la frontière. « Corps endormi, esprit éveillé » (26 min) t’entraîne à rester présent au seuil, quand le corps lâche prise. « La spirale aux 33 niveaux » (26 min) te porte vers une absorption proche du sommeil, au rythme du compte. Les autres soirs, garde ta séance de préparation.",
       "seances": [
        "consci02",
        "consci03"
@@ -2800,7 +2800,7 @@
      {
       "periode": "Semaine 4",
       "titre": "Apprivoiser les images et tes signes de rêve",
-      "texte": "Dernière étape : jouer avec les images. « Le rêve éveillé dirigé » (20 min) te fait suivre un récit qui se transforme au fil de tes images. « L’image qui apparaît seule » (23 min), plus avancée, t’apprend à attendre devant l’espace sombre. Puis relis ton mois de rêves : un lieu ou une situation qui revient peut devenir ton signal, la nuit.",
+      "texte": "Dernière étape : jouer avec les images. « Le rêve éveillé dirigé » (21 min) te fait suivre un récit qui se transforme au fil de tes images. « L’image qui apparaît seule » (25 min), plus avancée, t’apprend à attendre devant l’espace sombre. Puis relis ton mois de rêves : un lieu ou une situation qui revient peut devenir ton signal, la nuit.",
       "seances": [
        "consci05",
        "3emeoe03"
@@ -2823,9 +2823,9 @@
    "titre_court": "Deuil et lâcher-prise",
    "accroche": "La méditation lâcher-prise t’offre un espace à toi, pour traverser une perte, un changement ou une blessure.",
    "pitch": [
-    "Il y a les mots qu’on n’a pas eu le temps de dire. Les rancunes qui pèsent plus lourd que la faute. Les changements qu’on n’a pas choisis. MeditaDream ne te demande pas d’aller mieux vite. « Le jardin des retrouvailles » (25 min) t’aide à dire les mots restés en suspens, et « Mon animal parti » (25 min) te relie à un compagnon disparu.",
-    "Le pardon n’est pas une obligation. « Pardonner sans oublier » (15 min) est une méditation du pardon sans contrainte. Elle t’aide à explorer ce que pardonner pourrait vouloir dire, puis à décider toi-même. « Se Pardonner à Soi-Même » (17 min) regarde une erreur en face sans t’accabler. Enfin, « La Forêt des Ronces » (21 min), une méditation guidée « lâcher-prise », t’apprend à cesser de lutter contre ce qui accroche.",
-    "Confie à l’Oracle ce que tu traverses : il te suggère trois méditations et des conseils pour la journée. Si tu restes noué, essaie une relaxation guidée : lâcher prise passe aussi par le corps. « Le corps sous une cascade » (15 min) t’y invite. Garde tes pensées dans ton journal, crée un sanctuaire intérieur où revenir, choisis une voix et un rythme lents. Rien de ce que tu écris ne quitte ton téléphone, et l’application reste gratuite, sans compte ni publicité."
+    "Il y a les mots qu’on n’a pas eu le temps de dire. Les rancunes qui pèsent plus lourd que la faute. Les changements qu’on n’a pas choisis. MeditaDream ne te demande pas d’aller mieux vite. « Le jardin des retrouvailles » (26 min) t’aide à dire les mots restés en suspens, et « Mon animal parti » (26 min) te relie à un compagnon disparu.",
+    "Le pardon n’est pas une obligation. « Pardonner sans oublier » (16 min) est une méditation du pardon sans contrainte. Elle t’aide à explorer ce que pardonner pourrait vouloir dire, puis à décider toi-même. « Se Pardonner à Soi-Même » (18 min) regarde une erreur en face sans t’accabler. Enfin, « La Forêt des Ronces » (23 min), une méditation guidée « lâcher-prise », t’apprend à cesser de lutter contre ce qui accroche.",
+    "Confie à l’Oracle ce que tu traverses : il te suggère trois méditations et des conseils pour la journée. Si tu restes noué, essaie une relaxation guidée : lâcher prise passe aussi par le corps. « Le corps sous une cascade » (16 min) t’y invite. Garde tes pensées dans ton journal, crée un sanctuaire intérieur où revenir, choisis une voix et un rythme lents. Rien de ce que tu écris ne quitte ton téléphone, et l’application reste gratuite, sans compte ni publicité."
    ],
    "etapes": [
     "Quand la peine est vive, commence court. En méditation du soir, lâcher prise peut tenir en sept minutes. « Méditation de compassion » t’invite à envoyer des souhaits de paix, à toi d’abord, puis aux autres.",
@@ -2836,7 +2836,7 @@
    "faq": [
     [
      "Comment utiliser MeditaDream pour lâcher prise ?",
-     "Une méditation pour lâcher prise ne te demande pas de tout accepter, mais d’arrêter de lutter contre ce que tu ne peux pas changer. Commence par « Accueillir une émotion difficile » (17 min) : pendant la méditation, tristesse ou colère ont le droit d’être là. Puis essaie « La Forêt des Ronces » (21 min), ou « Ho’oponopono du Cœur » (15 min). Cette méditation ho’oponopono répète quatre phrases au rythme du souffle."
+     "Une méditation pour lâcher prise ne te demande pas de tout accepter, mais d’arrêter de lutter contre ce que tu ne peux pas changer. Commence par « Accueillir une émotion difficile » (18 min) : pendant la méditation, tristesse ou colère ont le droit d’être là. Puis essaie « La Forêt des Ronces » (23 min), ou « Ho’oponopono du Cœur » (16 min). Cette méditation ho’oponopono répète quatre phrases au rythme du souffle."
     ],
     [
      "La méditation peut-elle aider à traverser un deuil ?",
@@ -2844,7 +2844,7 @@
     ],
     [
      "Faut-il pardonner pour pouvoir avancer ?",
-     "Non. Pardonner peut aider, mais en méditation, pardon ne veut dire ni obligation ni oubli. « Pardonner sans oublier » (15 min) te laisse décider : déposer, ou garder, en gardant ce que tu as appris. Parfois, le premier pardon est celui qu’on s’accorde. Apprendre à se pardonner, c’est cesser de s’accabler : « Se Pardonner à Soi-Même » (17 min) t’y aide."
+     "Non. Pardonner peut aider, mais en méditation, pardon ne veut dire ni obligation ni oubli. « Pardonner sans oublier » (16 min) te laisse décider : déposer, ou garder, en gardant ce que tu as appris. Parfois, le premier pardon est celui qu’on s’accorde. Apprendre à se pardonner, c’est cesser de s’accabler : « Se Pardonner à Soi-Même » (18 min) t’y aide."
     ]
    ],
    "seances": [
@@ -2939,12 +2939,12 @@
     "titre": "Méditation lâcher-prise : un programme doux, à ton rythme",
     "intro": "Ce programme de méditation n’a pas de calendrier. Pour toi qui traverses une perte, une blessure ou un changement, il propose quatre temps, de l’accueil de ta peine jusqu’au lâcher-prise. Prends seulement ceux qui te parlent, dans l’ordre qui te convient, et reviens en arrière quand tu en as besoin. Chaque séance peut s’arrêter à tout moment.",
     "duree": "À ton rythme",
-    "rythme": "7 à 25 min, quand tu le sens",
+    "rythme": "7 à 26 min, quand tu le sens",
     "etapes": [
      {
       "periode": "Quand la peine est vive",
       "titre": "Accueillir ta peine sans la juger",
-      "texte": "Les jours où tout est lourd, sept minutes suffisent. « Méditation de compassion » (7 min) tourne vers toi un peu de douceur, avant de l’ouvrir aux autres. Quand tu retrouves un peu de force, « Accueillir une émotion difficile » (17 min) te propose de laisser l’émotion être là, en l’observant avec bienveillance. Ici, aucune séance n’attend de résultat.",
+      "texte": "Les jours où tout est lourd, sept minutes suffisent. « Méditation de compassion » (7 min) tourne vers toi un peu de douceur, avant de l’ouvrir aux autres. Quand tu retrouves un peu de force, « Accueillir une émotion difficile » (18 min) te propose de laisser l’émotion être là, en l’observant avec bienveillance. Ici, aucune séance n’attend de résultat.",
       "seances": [
        "cons06",
        "croiss01"
@@ -2958,7 +2958,7 @@
      {
       "periode": "Quand tu te sens prêt",
       "titre": "Dire au revoir à ta façon",
-      "texte": "Ce temps est pour la perte d’un être cher, humain ou animal. « Le jardin des retrouvailles » (25 min) t’offre un lieu pour dire enfin les mots gardés pour toi, puis sentir ce qui se transmet d’une génération à l’autre. « Mon animal parti » (25 min) fait revenir les petits moments partagés avec ton compagnon. Si ta perte est d’un autre ordre, passe au temps suivant.",
+      "texte": "Ce temps est pour la perte d’un être cher, humain ou animal. « Le jardin des retrouvailles » (26 min) t’offre un lieu pour dire enfin les mots gardés pour toi, puis sentir ce qui se transmet d’une génération à l’autre. « Mon animal parti » (26 min) fait revenir les petits moments partagés avec ton compagnon. Si ta perte est d’un autre ordre, passe au temps suivant.",
       "seances": [
        "savoir02",
        "savoir03"
@@ -2972,7 +2972,7 @@
      {
       "periode": "Plus tard, si tu le souhaites",
       "titre": "Explorer le pardon, sans obligation",
-      "texte": "Ici, rien ne t’oblige à pardonner. « Pardonner sans oublier » (15 min) t’invite à regarder ta rancune, puis à choisir toi-même ce que tu en fais. « Se Pardonner à Soi-Même » (17 min) se tourne vers tes propres erreurs, pour retrouver un peu de douceur envers toi. Tu avances à ton pas, sans te forcer.",
+      "texte": "Ici, rien ne t’oblige à pardonner. « Pardonner sans oublier » (16 min) t’invite à regarder ta rancune, puis à choisir toi-même ce que tu en fais. « Se Pardonner à Soi-Même » (18 min) se tourne vers tes propres erreurs, pour retrouver un peu de douceur envers toi. Tu avances à ton pas, sans te forcer.",
       "seances": [
        "croiss05",
        "ombre04"
@@ -2987,7 +2987,7 @@
      {
       "periode": "Quand tu veux avancer",
       "titre": "Lâcher prise sur ce qui accroche",
-      "texte": "Ce dernier temps t’aide à desserrer la prise. « La Forêt des Ronces » (21 min) te fait avancer parmi les ronces, en cessant de tirer sur ce qui accroche. « Ho’oponopono du Cœur » (15 min) s’appuie sur quelques phrases répétées, souffle après souffle. « La lumière de Kṣitigarbha dans les mondes obscurs » (21 min) porte une lampe là où tout semble sombre.",
+      "texte": "Ce dernier temps t’aide à desserrer la prise. « La Forêt des Ronces » (23 min) te fait avancer parmi les ronces, en cessant de tirer sur ce qui accroche. « Ho’oponopono du Cœur » (16 min) s’appuie sur quelques phrases répétées, souffle après souffle. « La lumière de Kṣitigarbha dans les mondes obscurs » (23 min) porte une lampe là où tout semble sombre.",
       "seances": [
        "ombre02",
        "ombre01",
@@ -3011,28 +3011,28 @@
    "titre_court": "Mondes immersifs",
    "accroche": "Pars en voyage intérieur : des décors à imaginer, des sons qui t’enveloppent et un vrai moment de contemplation.",
    "pitch": [
-    "Ferme les yeux. Tu descends dans une mer chaude où tu respires sans effort, et un hippocampe doré t’emmène vers une cité de nacre. Ou tu montes dans un train de lumière, entre les anneaux de Saturne. Voici les 17 mondes immersifs de MeditaDream : de vraies histoires de 12 à 19 minutes, chacune avec ses sons et sa lumière.",
-    "Envie d’un voyage intérieur plus long ? Les mini-aventures t’emmènent ailleurs dans le temps : « Versailles — Une journée en 1700 » (30 min), à la cour du Roi-Soleil, ou « Japon — Sur la route de Kyoto en 1600 » (34 min), tous tes sens en éveil. « La planète inconnue » (17 min) et « Le train des souvenirs » (22 min) jouent avec ta curiosité et ta mémoire.",
+    "Ferme les yeux. Tu descends dans une mer chaude où tu respires sans effort, et un hippocampe doré t’emmène vers une cité de nacre. Ou tu montes dans un train de lumière, entre les anneaux de Saturne. Voici les 17 mondes immersifs de MeditaDream : de vraies histoires de 13 à 20 minutes, chacune avec ses sons et sa lumière.",
+    "Envie d’un voyage intérieur plus long ? Les mini-aventures t’emmènent ailleurs dans le temps : « Versailles — Une journée en 1700 » (31 min), à la cour du Roi-Soleil, ou « Japon — Sur la route de Kyoto en 1600 » (36 min), tous tes sens en éveil. « La planète inconnue » (17 min) et « Le train des souvenirs » (24 min) jouent avec ta curiosité et ta mémoire.",
     "Prolonge la visualisation après le voyage : crée ton propre sanctuaire, avec son décor, son nom et son ambiance, et garde dans ta collection les objets symboliques reçus en route. Ton dragon grandit à chaque minute. Choisis ta voix et ton rythme, puis pars hors ligne, même en avion. C’est gratuit, sans abonnement, sans publicité."
    ],
    "etapes": [
     "Choisis un monde selon ton humeur : Le Jardin Zen pour le calme, La Forêt des Rêves pour l’émerveillement, Le Cœur de la Terre pour l’ancrage.",
     "Installe-toi confortablement, avec un casque si tu peux : chaque monde a sa propre ambiance sonore, et le casque t’y plonge davantage.",
-    "Le week-end, offre-toi une mini-aventure plus longue, comme « Japon — Sur la route de Kyoto en 1600 » (34 min), pour un vrai voyage intérieur.",
+    "Le week-end, offre-toi une mini-aventure plus longue, comme « Japon — Sur la route de Kyoto en 1600 » (36 min), pour un vrai voyage intérieur.",
     "Après le voyage, crée un sanctuaire inspiré de ce que tu as vu, et range dans ta collection l’objet symbolique que tu en rapportes, avec son sens pour toi."
    ],
    "faq": [
     [
      "Comment utiliser MeditaDream pour s’évader avec la méditation immersive ?",
-     "Ouvre les mondes immersifs et choisis-en un selon ton envie du moment : calme, mystère ou émerveillement. Chaque voyage dure de 12 à 19 minutes, avec sa propre ambiance sonore. Pour aller plus loin, essaie les mini-aventures, jusqu’à 50 minutes. Après le voyage, crée ton sanctuaire et garde tes objets symboliques, pour revenir quand tu veux."
+     "Ouvre les mondes immersifs et choisis-en un selon ton envie du moment : calme, mystère ou émerveillement. Chaque voyage dure de 13 à 20 minutes, avec sa propre ambiance sonore. Pour aller plus loin, essaie les mini-aventures, jusqu’à 50 minutes. Après le voyage, crée ton sanctuaire et garde tes objets symboliques, pour revenir quand tu veux."
     ],
     [
      "Faut-il savoir visualiser pour profiter d’une méditation immersive ?",
-     "Non. Beaucoup de gens ne voient pas d’images nettes, et ce n’est pas un problème. Les sons, les sensations et les mots peuvent suffire à te transporter. Les images viennent souvent avec la pratique. Si tu veux entraîner ta visualisation, les séances de la catégorie Visualisation, comme « La pièce que tu connais » (27 min), t’y aident sens après sens."
+     "Non. Beaucoup de gens ne voient pas d’images nettes, et ce n’est pas un problème. Les sons, les sensations et les mots peuvent suffire à te transporter. Les images viennent souvent avec la pratique. Si tu veux entraîner ta visualisation, les séances de la catégorie Visualisation, comme « La pièce que tu connais » (28 min), t’y aident sens après sens."
     ],
     [
      "Quel monde choisir pour un premier voyage ?",
-     "Commence par un monde court et doux, comme L’Oasis du Désert (13 min), avec son chameau blanc et son bassin d’étoiles. Si tu aimes les grands espaces, Voyage à Travers la Galaxie (19 min) t’emmène dans un train de lumière. Pour un refuge, L’Île Flottante (19 min) t’attend au-dessus des nuages, avec son cerf blanc ailé."
+     "Commence par un monde court et doux, comme L’Oasis du Désert (14 min), avec son chameau blanc et son bassin d’étoiles. Si tu aimes les grands espaces, Voyage à Travers la Galaxie (20 min) t’emmène dans un train de lumière. Pour un refuge, L’Île Flottante (20 min) t’attend au-dessus des nuages, avec son cerf blanc ailé."
     ]
    ],
    "seances": [
@@ -3128,14 +3128,14 @@
    ],
    "programme": {
     "titre": "Voyage intérieur : un défi méditation de 4 semaines pour t’évader",
-    "intro": "Envie de changer d’air sans quitter ton fauteuil ? Ce défi méditation t’emmène ailleurs pendant quatre semaines, à raison de trois voyages par semaine, de 13 à 34 minutes. Chaque semaine associe une mini-aventure et quelques mondes immersifs. C’est quoi, une visualisation ? Imaginer un lieu avec tous tes sens, guidé par une voix, les yeux fermés.",
+    "intro": "Envie de changer d’air sans quitter ton fauteuil ? Ce défi méditation t’emmène ailleurs pendant quatre semaines, à raison de trois voyages par semaine, de 13 à 36 minutes. Chaque semaine associe une mini-aventure et quelques mondes immersifs. C’est quoi, une visualisation ? Imaginer un lieu avec tous tes sens, guidé par une voix, les yeux fermés.",
     "duree": "4 semaines",
-    "rythme": "13 à 34 min, 3 fois par semaine",
+    "rythme": "13 à 36 min, 3 fois par semaine",
     "etapes": [
      {
       "periode": "Semaine 1",
       "titre": "Partir pour de courts voyages",
-      "texte": "Commence par des voyages courts. La Bibliothèque Céleste (13 min) t’ouvre une bibliothèque où les livres volent seuls jusqu’à leurs lecteurs. Le Temple Cosmique (12 min) t’élève dans la nuit violette, sur le dos d’une baleine céleste. En fin de semaine, « La planète inconnue » (17 min) te laisse explorer un monde où chaque question change ton regard.",
+      "texte": "Commence par des voyages courts. La Bibliothèque Céleste (14 min) t’ouvre une bibliothèque où les livres volent seuls jusqu’à leurs lecteurs. Le Temple Cosmique (13 min) t’élève dans la nuit violette, sur le dos d’une baleine céleste. En fin de semaine, « La planète inconnue » (17 min) te laisse explorer un monde où chaque question change ton regard.",
       "seances": [
        "miniav02"
       ],
@@ -3148,7 +3148,7 @@
      {
       "periode": "Semaine 2",
       "titre": "Voyager dans ta propre histoire",
-      "texte": "Cette semaine, le voyage passe par ta mémoire. « Le train des souvenirs » (22 min) te fait regarder défiler, gare après gare, les habitudes, les goûts et les décisions qui ont fait ta vie. Entre deux trains, glisse un monde plus onirique, comme La Forêt des Rêves (17 min), où tu suis une rivière de lumière avant de survoler les arbres. Entre deux voyages, retrouve la rivière et le [chant des oiseaux](/fr/outils/bruit-blanc-sons-relaxants.html) dans notre mélangeur en ligne.",
+      "texte": "Cette semaine, le voyage passe par ta mémoire. « Le train des souvenirs » (24 min) te fait regarder défiler, gare après gare, les habitudes, les goûts et les décisions qui ont fait ta vie. Entre deux trains, glisse un monde plus onirique, comme La Forêt des Rêves (17 min), où tu suis une rivière de lumière avant de survoler les arbres. Entre deux voyages, retrouve la rivière et le [chant des oiseaux](/fr/outils/bruit-blanc-sons-relaxants.html) dans notre mélangeur en ligne.",
       "seances": [
        "miniav01"
       ],
@@ -3161,7 +3161,7 @@
      {
       "periode": "Semaine 3",
       "titre": "Remonter le temps jusqu’à Versailles",
-      "texte": "Place à une immersion historique. « Versailles — Une journée en 1700 » (30 min) te fait vivre une journée entière à la cour, entre les salutations et les regards, autour d’un seul homme. Les autres soirs, alterne avec un monde d’aventure, comme Les Ruines Oubliées (18 min), où un petit singe de lumière te guide dans une cité reprise par la jungle.",
+      "texte": "Place à une immersion historique. « Versailles — Une journée en 1700 » (31 min) te fait vivre une journée entière à la cour, entre les salutations et les regards, autour d’un seul homme. Les autres soirs, alterne avec un monde d’aventure, comme Les Ruines Oubliées (19 min), où un petit singe de lumière te guide dans une cité reprise par la jungle.",
       "seances": [
        "miniav03"
       ],
@@ -3174,7 +3174,7 @@
      {
       "periode": "Semaine 4",
       "titre": "Marcher vers Kyoto, puis créer ton refuge",
-      "texte": "Pour finir le défi, voici le plus long voyage. « Japon — Sur la route de Kyoto en 1600 » (34 min) te fait marcher vers Kyoto, sans savoir ce qui t’attend au prochain virage. Puis donne-toi un refuge rien qu’à toi : un sanctuaire personnel qui mêle tes lieux préférés de ces quatre semaines, avec le nom que tu lui choisis.",
+      "texte": "Pour finir le défi, voici le plus long voyage. « Japon — Sur la route de Kyoto en 1600 » (36 min) te fait marcher vers Kyoto, sans savoir ce qui t’attend au prochain virage. Puis donne-toi un refuge rien qu’à toi : un sanctuaire personnel qui mêle tes lieux préférés de ces quatre semaines, avec le nom que tu lui choisis.",
       "seances": [
        "miniav04"
       ],
@@ -3185,7 +3185,7 @@
       "repere": "Quand tu sais vers quel monde partir selon ta journée, et que ton sanctuaire t’attend, le défi est relevé."
      }
     ],
-    "apres": "Garde un voyage par semaine. Explore les mondes que tu n’as pas encore visités, comme Le Sanctuaire Gelé (15 min), et reviens à ton sanctuaire quand tu veux."
+    "apres": "Garde un voyage par semaine. Explore les mondes que tu n’as pas encore visités, comme Le Sanctuaire Gelé (16 min), et reviens à ton sanctuaire quand tu veux."
    }
   }
  }

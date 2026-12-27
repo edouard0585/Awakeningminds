@@ -2,10 +2,10 @@
  "mondes": {
   "slug": "",
   "seo": "Méditation immersive : 17 mondes à explorer les yeux fermés",
-  "desc": "Méditation immersive : 17 mondes guidés pour un voyage intérieur de 12 à 19 minutes, du temple dans la brume à l’Atlantide. Gratuit et hors ligne.",
+  "desc": "Méditation immersive : 17 mondes guidés pour un voyage intérieur de 13 à 20 minutes, du temple dans la brume à l’Atlantide. Gratuit et hors ligne.",
   "h1": "Méditation immersive : quand chaque monde devient un voyage intérieur",
   "eyebrow": "Guide complet",
-  "lead": "La méditation immersive est un voyage intérieur guidé : elle t’emmène dans un lieu imaginaire complet, du premier pas jusqu’au retour. MeditaDream propose 17 mondes, de 12 à 19 minutes : un temple dans la brume, une cité engloutie, une forêt gardée par des loups.",
+  "lead": "La méditation immersive est un voyage intérieur guidé : elle t’emmène dans un lieu imaginaire complet, du premier pas jusqu’au retour. MeditaDream propose 17 mondes, de 13 à 20 minutes : un temple dans la brume, une cité engloutie, une forêt gardée par des loups.",
   "def": "La **méditation immersive** est une visualisation guidée qui te plonge tout entier dans un lieu imaginaire. Une voix te guide pas à pas : une scène d’ouverture, des sons, une intention, quelques gestes en imagination, puis un retour doux. Ton attention se pose dans ce décor, et le reste de la journée s’éloigne un moment.",
   "kw": "méditation immersive, monde intérieur, méditation voyage intérieur, relaxation immersive, méditation guidée du soir",
   "sections": [
@@ -44,31 +44,31 @@
      "rows": [
       [
        "Ancrage et sécurité",
-       "Le Cœur de la Terre (15 min), Le Temple Ancien (19 min)"
+       "Le Cœur de la Terre (16 min), Le Temple Ancien (20 min)"
       ],
       [
        "Refuge et protection",
-       "L’Île Flottante (19 min), La Forêt des Esprits Loups (14 min)"
+       "L’Île Flottante (20 min), La Forêt des Esprits Loups (15 min)"
       ],
       [
        "Émerveillement",
-       "Voyage à Travers la Galaxie (19 min), La Forêt des Rêves (17 min), Le Temple Cosmique (12 min)"
+       "Voyage à Travers la Galaxie (20 min), La Forêt des Rêves (17 min), Le Temple Cosmique (13 min)"
       ],
       [
        "Regard intérieur",
-       "La Dimension des Miroirs (15 min), La Bibliothèque Céleste (13 min), L’Oasis du Désert (13 min)"
+       "La Dimension des Miroirs (16 min), La Bibliothèque Céleste (14 min), L’Oasis du Désert (14 min)"
       ],
       [
        "Silence et clarté",
-       "Le Sanctuaire Gelé (15 min), La Grotte de Cristal Infinie (16 min), Le Monastère à l’Aube (18 min)"
+       "Le Sanctuaire Gelé (16 min), La Grotte de Cristal Infinie (17 min), Le Monastère à l’Aube (19 min)"
       ],
       [
        "Équilibre et lâcher-prise",
-       "Le Jardin Zen (18 min), L’Atlantide Sous-Marine (18 min)"
+       "Le Jardin Zen (19 min), L’Atlantide Sous-Marine (19 min)"
       ],
       [
        "Lien et curiosité",
-       "L’Arbre de Conscience (18 min), Les Ruines Oubliées (18 min)"
+       "L’Arbre de Conscience (18 min), Les Ruines Oubliées (19 min)"
       ]
      ]
     },
@@ -90,31 +90,31 @@
      "rows": [
       [
        "Forêt et grands arbres",
-       "La Forêt des Rêves (17 min), La Forêt des Esprits Loups (14 min), L’Arbre de Conscience (18 min), Les Ruines Oubliées (18 min)"
+       "La Forêt des Rêves (17 min), La Forêt des Esprits Loups (15 min), L’Arbre de Conscience (18 min), Les Ruines Oubliées (19 min)"
       ],
       [
        "Mer",
-       "L’Atlantide Sous-Marine (18 min)"
+       "L’Atlantide Sous-Marine (19 min)"
       ],
       [
        "Montagne et glace",
-       "Le Temple Ancien (19 min), Le Monastère à l’Aube (18 min), Le Sanctuaire Gelé (15 min)"
+       "Le Temple Ancien (20 min), Le Monastère à l’Aube (19 min), Le Sanctuaire Gelé (16 min)"
       ],
       [
        "Désert et jardin",
-       "L’Oasis du Désert (13 min), Le Jardin Zen (18 min)"
+       "L’Oasis du Désert (14 min), Le Jardin Zen (19 min)"
       ],
       [
        "Sous la terre",
-       "Le Cœur de la Terre (15 min), La Grotte de Cristal Infinie (16 min)"
+       "Le Cœur de la Terre (16 min), La Grotte de Cristal Infinie (17 min)"
       ],
       [
        "Ciel et espace",
-       "L’Île Flottante (19 min), Voyage à Travers la Galaxie (19 min), Le Temple Cosmique (12 min)"
+       "L’Île Flottante (20 min), Voyage à Travers la Galaxie (20 min), Le Temple Cosmique (13 min)"
       ],
       [
        "Hors du monde",
-       "La Bibliothèque Céleste (13 min), La Dimension des Miroirs (15 min)"
+       "La Bibliothèque Céleste (14 min), La Dimension des Miroirs (16 min)"
       ]
      ]
     }
@@ -158,7 +158,7 @@
     "p": [
      "Une méditation guidée classique te garde ici et maintenant. Tu observes ton souffle, tes sensations, tes pensées. C’est le cœur de la catégorie [Apprentissage](/fr/meditations/meditation-guidee-debutant.html), avec le balayage corporel ou l’attention au souffle. En France, Christophe André a fait connaître cette pleine conscience à un très large public.",
      "Une méditation immersive t’emmène ailleurs, dans un lieu qui n’existe pas. Elle s’appuie sur ta capacité à imaginer, comme une [visualisation guidée](/fr/visualisation.html) très complète. Le but reste proche : une attention posée, un esprit plus calme.",
-     "Le voyage imaginaire, enfin, raconte une histoire. Les [Mini-aventures](/fr/meditations/meditation-voyage-imaginaire.html) proposent par exemple « Versailles — Une journée en 1700 » (30 min). Elles t’emmènent aussi dans « Japon — Sur la route de Kyoto en 1600 » (34 min). Les mondes, eux, sont des lieux à habiter plus qu’une intrigue à suivre."
+     "Le voyage imaginaire, enfin, raconte une histoire. Les [Mini-aventures](/fr/meditations/meditation-voyage-imaginaire.html) proposent par exemple « Versailles — Une journée en 1700 » (31 min). Elles t’emmènent aussi dans « Japon — Sur la route de Kyoto en 1600 » (36 min). Les mondes, eux, sont des lieux à habiter plus qu’une intrigue à suivre."
     ],
     "cards": [
      [
@@ -211,12 +211,12 @@
   ],
   "visual": {
    "title": "Les 17 mondes de MeditaDream",
-   "caption": "Dix-sept lieux imaginaires, de 12 à 19 minutes chacun, à explorer les yeux fermés."
+   "caption": "Dix-sept lieux imaginaires, de 13 à 20 minutes chacun, à explorer les yeux fermés."
   },
   "app": {
    "h2": "Les mondes immersifs dans MeditaDream",
    "intro": [
-    "L’écran « Mondes de Méditation » réunit les 17 mondes, de 12 à 19 minutes. Chacun a son décor, ses sons et son intention. Pour commencer, essaie « Le Temple Ancien » (19 min) ou « L’Île Flottante » (19 min), deux refuges très doux."
+    "L’écran « Mondes de Méditation » réunit les 17 mondes, de 13 à 20 minutes. Chacun a son décor, ses sons et son intention. Pour commencer, essaie « Le Temple Ancien » (20 min) ou « L’Île Flottante » (20 min), deux refuges très doux."
    ],
    "features": [
     [
@@ -240,11 +240,11 @@
   "faq": [
    [
     "Qu’est-ce qu’une méditation immersive ?",
-    "Une méditation immersive est une visualisation guidée qui te plonge dans un lieu imaginaire complet. Une voix te guide à travers le décor, les sons et les rencontres. Tu fais quelques gestes en imagination, puis tu reviens doucement. Dans MeditaDream, ces voyages s’appellent des mondes : il y en a 17, de 12 à 19 minutes."
+    "Une méditation immersive est une visualisation guidée qui te plonge dans un lieu imaginaire complet. Une voix te guide à travers le décor, les sons et les rencontres. Tu fais quelques gestes en imagination, puis tu reviens doucement. Dans MeditaDream, ces voyages s’appellent des mondes : il y en a 17, de 13 à 20 minutes."
    ],
    [
     "Combien de temps dure un monde ?",
-    "Les 17 mondes durent de 12 à 19 minutes. Le plus court est Le Temple Cosmique, avec 12 minutes. Les plus longs sont Le Temple Ancien, L’Île Flottante et Voyage à Travers la Galaxie, avec 19 minutes. Prévois quelques minutes de plus pour t’installer, puis pour noter ton voyage à la fin."
+    "Les 17 mondes durent de 13 à 20 minutes. Le plus court est Le Temple Cosmique, avec 13 minutes. Les plus longs sont Le Temple Ancien, L’Île Flottante et Voyage à Travers la Galaxie, avec 20 minutes. Prévois quelques minutes de plus pour t’installer, puis pour noter ton voyage à la fin."
    ],
    [
     "Les mondes sont-ils des histoires pour dormir pour adultes ?",
@@ -260,7 +260,7 @@
    ],
    [
     "Peut-on commencer la méditation par un monde immersif ?",
-    "Oui. Beaucoup de débutants trouvent un monde plus facile à suivre qu’une méditation silencieuse : tu suis une voix à travers un décor, sans avoir à surveiller ton souffle. Commence par Le Temple Ancien ou L’Île Flottante, deux méditations de 19 minutes, très douces. Pour apprendre les bases pas à pas, la catégorie « Apprentissage » propose des séances de 5 à 19 minutes."
+    "Oui. Beaucoup de débutants trouvent un monde plus facile à suivre qu’une méditation silencieuse : tu suis une voix à travers un décor, sans avoir à surveiller ton souffle. Commence par Le Temple Ancien ou L’Île Flottante, deux méditations de 20 minutes, très douces. Pour apprendre les bases pas à pas, la catégorie « Apprentissage » propose des séances de 6 à 20 minutes."
    ],
    [
     "Comment explorer son monde intérieur avec une méditation immersive ?",
@@ -280,7 +280,7 @@
    ],
    [
     "Quelle différence entre les mondes et les lieux sacrés ?",
-    "Un monde est un lieu imaginaire, créé pour la méditation : une cité engloutie, une île au-dessus des nuages. La catégorie « Lieux Sacrés » t’emmène plutôt dans des lieux inspirés du monde réel. Tu t’assieds « Sous l’arbre de la Bodhi » (17 min), ou tu attends l’aube « Au centre de Stonehenge » (13 min). Ses sept séances durent de 12 à 17 minutes."
+    "Un monde est un lieu imaginaire, créé pour la méditation : une cité engloutie, une île au-dessus des nuages. La catégorie « Lieux Sacrés » t’emmène plutôt dans des lieux inspirés du monde réel. Tu t’assieds « Sous l’arbre de la Bodhi » (18 min), ou tu attends l’aube « Au centre de Stonehenge » (14 min). Ses sept séances durent de 13 à 18 minutes."
    ]
   ],
   "blog": {
@@ -454,7 +454,7 @@
      "Aucun test ne permet de le prouver. Tu peux seulement observer ce que tu vis, et le noter avec soin. Deux repères reviennent dans les récits : ta conscience reste claire, et tu perçois depuis un point situé hors de ton corps.",
      "La continuité est un autre indice. Tu te souviens d’être allongé, puis de la sortie, sans coupure entre les deux. Le décor ressemble à ta chambre, parfois avec de petites différences.",
      "À l’inverse, des images au bord du sommeil, ou un rêve où tu voles, ne suffisent pas. Ces expériences sont très fréquentes, et elles appartiennent d’abord au sommeil ordinaire.",
-     "Pour t’y retrouver, tiens un carnet après chaque séance. La séance « Astral · Cible à vérifier » (19 min) va plus loin : tu notes ce que tu perçois d’une cible avant de la vérifier, sans rien corriger après."
+     "Pour t’y retrouver, tiens un carnet après chaque séance. La séance « Astral · Cible à vérifier » (20 min) va plus loin : tu notes ce que tu perçois d’une cible avant de la vérifier, sans rien corriger après."
     ],
     "ul": [
      "L’heure, ta position et la durée de la détente.",
@@ -548,7 +548,7 @@
      "Certains pratiquants disent visiter, pendant un voyage astral, un lieu particulier : les **annales akashiques**. On parle aussi d’archives akashiques, de mémoires akashiques ou de bibliothèque akashique. Selon certains courants ésotériques, elles garderaient la mémoire de tout ce qui a été vécu.",
      "Le mot vient du sanskrit ākāśa, l’éther ou l’espace, l’un des cinq éléments de la pensée indienne. L’idée d’une mémoire inscrite dans l’éther naît dans la théosophie, à la fin du XIXe siècle. Rudolf Steiner la développe au début du XXe siècle. Aujourd’hui, on parle aussi de champ akashique, ou de lectures akashiques faites pour une autre personne.",
      "Les **vies antérieures** y sont souvent associées. L’hindouisme et le bouddhisme enseignent une suite de renaissances. Aucune étude n’a pourtant montré l’existence de ces archives, ni permis de vérifier une vie passée. Tu peux explorer ces images en restant libre de ton interprétation.",
-     "Dans la catégorie [Savoirs Supérieurs & Au-delà](/fr/meditations/meditation-annales-akashiques.html), « Le gardien des archives » (24 min) s’inspire de cette image comme d’un cadre symbolique. Tu y apprends à distinguer ce que l’esprit invente de ce qui semble venir tout seul. Dans [Transes & Techniques](/fr/meditations/techniques-de-transe-guidee.html), « Vies passées & temps » (18 min) te fait remonter le courant de ta lignée familiale. Elle ne prétend révéler aucune vie antérieure."
+     "Dans la catégorie [Savoirs Supérieurs & Au-delà](/fr/meditations/meditation-annales-akashiques.html), « Le gardien des archives » (25 min) s’inspire de cette image comme d’un cadre symbolique. Tu y apprends à distinguer ce que l’esprit invente de ce qui semble venir tout seul. Dans [Transes & Techniques](/fr/meditations/techniques-de-transe-guidee.html), « Vies passées & temps » (19 min) te fait remonter le courant de ta lignée familiale. Elle ne prétend révéler aucune vie antérieure."
     ]
    },
    {
@@ -582,7 +582,7 @@
   "app": {
    "h2": "Le voyage astral dans MeditaDream",
    "intro": [
-    "L’écran « Transe & Voyage astral », sous-titré « États Non-Ordinaires », réunit tout le parcours. Le moment « Transe et voyage astral » de la [visite de l’appli de méditation](/fr/video-application-meditation.html) te le montre en vidéo. Commence par « L’aimant au plafond » (17 min), puis essaie « Astral · La Corde » (29 min). La catégorie [Voyage Astral](/fr/meditations/meditation-voyage-astral-guidee.html) compte 11 séances, de 15 à 39 minutes."
+    "L’écran « Transe & Voyage astral », sous-titré « États Non-Ordinaires », réunit tout le parcours. Le moment « Transe et voyage astral » de la [visite de l’appli de méditation](/fr/video-application-meditation.html) te le montre en vidéo. Commence par « L’aimant au plafond » (18 min), puis essaie « Astral · La Corde » (30 min). La catégorie [Voyage Astral](/fr/meditations/meditation-voyage-astral-guidee.html) compte 11 séances, de 17 à 42 minutes."
    ],
    "features": [
     [
@@ -614,11 +614,11 @@
    ],
    [
     "Comment apprendre le voyage astral quand on débute ?",
-    "Commence par la relaxation profonde et par des micro-détachements : sentir une légère attraction vers le plafond, décaler le contour du corps de quelques centimètres. Ces exercices courts t’habituent aux sensations. Passe ensuite aux techniques de séparation. Dans MeditaDream, la rubrique « Micro-Détachement » propose cinq séances de 15 à 19 minutes."
+    "Commence par la relaxation profonde et par des micro-détachements : sentir une légère attraction vers le plafond, décaler le contour du corps de quelques centimètres. Ces exercices courts t’habituent aux sensations. Passe ensuite aux techniques de séparation. Dans MeditaDream, la rubrique « Micro-Détachement » propose cinq séances de 16 à 21 minutes."
    ],
    [
     "Existe-t-il une méditation guidée pour le voyage astral ?",
-    "Oui. Une méditation guidée pour le voyage astral t’aide à garder le corps détendu et l’esprit éveillé, puis te propose une seule technique à la fois. Elle ne garantit aucune sortie : elle entraîne la détente profonde et l’attention. Dans MeditaDream, commence par « L’aimant au plafond » (17 min), puis passe aux séances de la catégorie Voyage Astral, de 15 à 39 minutes."
+    "Oui. Une méditation guidée pour le voyage astral t’aide à garder le corps détendu et l’esprit éveillé, puis te propose une seule technique à la fois. Elle ne garantit aucune sortie : elle entraîne la détente profonde et l’attention. Dans MeditaDream, commence par « L’aimant au plafond » (18 min), puis passe aux séances de la catégorie Voyage Astral, de 17 à 42 minutes."
    ],
    [
     "Le voyage astral est-il dangereux ?",
@@ -650,7 +650,7 @@
    ],
    [
     "Voyage astral : peut-on aller voir quelqu’un ?",
-    "Certains pratiquants racontent avoir rendu visite à un proche, mais rien ne permet de le vérifier. Quand des chercheurs ont demandé à des volontaires de décrire une cible cachée pendant une sortie de corps, les résultats n’ont pas été concluants. Accueille donc ces images comme une expérience intérieure. Dans MeditaDream, « Astral · Cible à vérifier » (19 min) t’apprend à noter ce que tu perçois avant de le vérifier."
+    "Certains pratiquants racontent avoir rendu visite à un proche, mais rien ne permet de le vérifier. Quand des chercheurs ont demandé à des volontaires de décrire une cible cachée pendant une sortie de corps, les résultats n’ont pas été concluants. Accueille donc ces images comme une expérience intérieure. Dans MeditaDream, « Astral · Cible à vérifier » (20 min) t’apprend à noter ce que tu perçois avant de le vérifier."
    ],
    [
     "Combien de temps faut-il pour réussir un voyage astral ?",
@@ -959,7 +959,7 @@
     "p": [
      "Aucun organe ni aucune structure du corps ne correspond aux chakras. Certains auteurs les rapprochent des grands plexus nerveux, mais ce n’est qu’une analogie. Les chakras appartiennent à une carte symbolique, pas à l’anatomie.",
      "Ce que la science étudie, en revanche, c’est l’attention portée au corps. Les chercheurs parlent d’intéroception : la perception de ce qui se passe à l’intérieur de soi. Des pratiques comme le [balayage corporel](/fr/meditations/meditation-guidee-debutant.html) l’entraînent, et elles font l’objet de nombreuses études.",
-     "Tu peux donc méditer sur les chakras sans y croire. Ils deviennent des repères pour visiter ton corps, étage après étage. « Activation du corps énergétique » (27 min) part de là : remarquer les sensations subtiles, sans exiger qu’elles apparaissent.",
+     "Tu peux donc méditer sur les chakras sans y croire. Ils deviennent des repères pour visiter ton corps, étage après étage. « Activation du corps énergétique » (29 min) part de là : remarquer les sensations subtiles, sans exiger qu’elles apparaissent.",
      "La tradition chinoise décrit elle aussi des centres du corps, les dantian. Tu les retrouves dans le [qi gong](/fr/qi-gong.html)."
     ]
    },
@@ -968,7 +968,7 @@
     "h2": "Ajna chakra : le troisième œil, pour aller plus loin",
     "p": [
      "Le sixième chakra, Ajna, est souvent appelé troisième œil, ou chakra du 3ème œil. Placé entre les sourcils, il est lié dans la tradition à l’intuition et à la vision intérieure.",
-     "La catégorie [Troisième œil](/fr/meditations/meditation-troisieme-oeil.html) lui consacre cinq séances avancées, de 22 à 26 minutes. Dans « La porte d’Ajna » (23 min), tu franchis une porte et tu explores le lieu qui se trouve derrière. Dans « L’image qui apparaît seule » (23 min), tu attends qu’une image vienne d’elle-même.",
+     "La catégorie [Troisième œil](/fr/meditations/meditation-troisieme-oeil.html) lui consacre cinq séances avancées, de 24 à 28 minutes. Dans « La porte d’Ajna » (25 min), tu franchis une porte et tu explores le lieu qui se trouve derrière. Dans « L’image qui apparaît seule » (25 min), tu attends qu’une image vienne d’elle-même.",
      "Ces séances demandent de tenir une image, puis de la lâcher. Si tu débutes, commence par les chakras du corps. La [visualisation](/fr/visualisation.html) t’y prépare aussi très bien."
     ]
    }
@@ -1024,7 +1024,7 @@
   "app": {
    "h2": "La méditation chakras dans MeditaDream",
    "intro": [
-    "Commence par « La reconnaissance des sept chakras » (28 min) : tu apprends à situer chaque centre, avant toute couleur ou interprétation. Continue avec « L’alignement des sept chakras » (30 min), qui place les sept centres sur une seule ligne. « Réinitialisation des Chakras » (18 min) avance plus lentement, avec de longues pauses."
+    "Commence par « La reconnaissance des sept chakras » (29 min) : tu apprends à situer chaque centre, avant toute couleur ou interprétation. Continue avec « L’alignement des sept chakras » (32 min), qui place les sept centres sur une seule ligne. « Réinitialisation des Chakras » (19 min) avance plus lentement, avec de longues pauses."
    ],
    "features": [
     [
@@ -1271,7 +1271,7 @@
     "p": [
      "Le qi gong et le tai chi ont fait l’objet de nombreuses études. Les chercheurs y observent souvent un meilleur équilibre, plus de souplesse, de la détente et une attention plus stable.",
      "Ces bienfaits, qi gong ou tai chi, restent à nuancer. Les études portent souvent sur de petits groupes, et elles ne mesurent pas le qi lui-même. Elles décrivent l’effet de mouvements lents, d’un souffle calme et d’une attention soutenue.",
-     "Le qi gong n’est donc pas une promesse, mais une pratique de bien-être. Beaucoup de pratiquants disent s’y sentir plus calmes et plus présents à leur corps. C’est déjà une belle raison d’essayer. Pour d’autres façons d’apaiser le corps, la catégorie [Corps, calme & sommeil](/fr/meditations/meditation-guidee-pour-dormir.html) propose par exemple « Respirer avec tout le corps » (13 min)."
+     "Le qi gong n’est donc pas une promesse, mais une pratique de bien-être. Beaucoup de pratiquants disent s’y sentir plus calmes et plus présents à leur corps. C’est déjà une belle raison d’essayer. Pour d’autres façons d’apaiser le corps, la catégorie [Corps, calme & sommeil](/fr/meditations/meditation-guidee-pour-dormir.html) propose par exemple « Respirer avec tout le corps » (14 min)."
     ]
    },
    {
@@ -1316,7 +1316,7 @@
     "h2": "Exercices qi gong du matin : une routine de dix minutes",
     "p": [
      "Le matin, le qi gong réveille le corps sans le brusquer. Une routine courte suffit, si tu la fais chaque jour. Elle se marie bien avec une [méditation du matin](/fr/blog/meditation-du-matin.html) de dix minutes.",
-     "Pour garder le rythme, le « Minuteur » de MeditaDream fait sonner une cloche d’intervalle à chaque changement. Tu restes concentré, sans regarder l’heure. Ensuite, « Le sanctuaire taoïste dans les montagnes » (15 min), dans la catégorie [Lieux Sacrés](/fr/meditations/meditation-lieux-sacres.html), prolonge ce calme au lever du jour."
+     "Pour garder le rythme, le « Minuteur » de MeditaDream fait sonner une cloche d’intervalle à chaque changement. Tu restes concentré, sans regarder l’heure. Ensuite, « Le sanctuaire taoïste dans les montagnes » (16 min), dans la catégorie [Lieux Sacrés](/fr/meditations/meditation-lieux-sacres.html), prolonge ce calme au lever du jour."
     ],
     "ul": [
      "Deux minutes : secoue doucement les mains, les bras, puis tout le corps.",
@@ -1329,7 +1329,7 @@
     "id": "programme",
     "h2": "Programme de qi gong : quatre semaines pour apprendre les bases",
     "p": [
-     "Pour apprendre le qi gong, mieux vaut pratiquer peu, mais chaque jour. Ce programme de qi gong tient en quatre semaines, avec des séances de cinq à vingt-cinq minutes. Il reprend les exercices de cette page, puis les séances guidées de l’application. Pour ancrer cette routine, tu peux aussi relever notre [défi de 21 jours](/fr/outils/defi-21-jours.html)."
+     "Pour apprendre le qi gong, mieux vaut pratiquer peu, mais chaque jour. Ce programme de qi gong tient en quatre semaines, avec des séances de cinq minutes à moins d’une demi-heure. Il reprend les exercices de cette page, puis les séances guidées de l’application. Pour ancrer cette routine, tu peux aussi relever notre [défi de 21 jours](/fr/outils/defi-21-jours.html)."
     ],
     "steps": [
      [
@@ -1342,11 +1342,11 @@
      ],
      [
       "Semaine 3 : enchaîner",
-      "Fais chaque matin la routine de dix minutes. Deux fois dans la semaine, écoute « Les mains qui chauffent » (20 min)."
+      "Fais chaque matin la routine de dix minutes. Deux fois dans la semaine, écoute « Les mains qui chauffent » (21 min)."
      ],
      [
       "Semaine 4 : approfondir",
-      "Découvre « L’arbre immobile » (23 min), puis « La petite circulation » (22 min). Termine par « La danse du Qi — Qi Gong en mouvement » (25 min)."
+      "Découvre « L’arbre immobile » (24 min), puis « La petite circulation » (23 min). Termine par « La danse du Qi — Qi Gong en mouvement » (26 min)."
      ]
     ],
     "tip": "Un jour manqué ne remet rien en cause : reprends là où tu t’es arrêté. La régularité compte plus que la durée."
@@ -1356,7 +1356,7 @@
     "h2": "Méditation qi gong et qi gong en ligne gratuit",
     "p": [
      "Le qi gong s’apprend idéalement avec un enseignant, qui corrige ta posture. Une méditation qi gong guidée t’aide pourtant à pratiquer chez toi, entre deux cours ou sans cours du tout.",
-     "Dans MeditaDream, la catégorie [Sensations & Qi Gong](/fr/meditations/meditation-qi-gong-guidee.html) propose quatre séances, de 20 à 25 minutes. Une voix te guide, et tu n’as rien à regarder : tu peux fermer les yeux. « La petite circulation » (22 min) suit une perle qui descend depuis le ventre, remonte par le dos, et boucle.",
+     "Dans MeditaDream, la catégorie [Sensations & Qi Gong](/fr/meditations/meditation-qi-gong-guidee.html) propose quatre séances, de 21 à 26 minutes. Une voix te guide, et tu n’as rien à regarder : tu peux fermer les yeux. « La petite circulation » (23 min) suit une perle qui descend depuis le ventre, remonte par le dos, et boucle.",
      "L’application est gratuite, sans abonnement ni publicité. Chaque séance fonctionne hors ligne une fois téléchargée. Si tu aimes sentir les centres du corps, la page sur les [chakras](/fr/meditation-chakras.html) t’ouvre une autre carte, venue de l’Inde."
     ]
    }
@@ -1385,7 +1385,7 @@
   "app": {
    "h2": "Le qi gong dans MeditaDream",
    "intro": [
-    "La catégorie « Sensations & Qi Gong » réunit quatre séances guidées. « Les mains qui chauffent » (20 min) t’apprend à sentir avant de produire. « L’arbre immobile » (23 min) te fait tenir debout, enraciné, sans forcer : c’est la [posture de l’arbre en qi gong](/fr/seances/posture-de-l-arbre-qi-gong.html), guidée pas à pas. « La danse du Qi — Qi Gong en mouvement » (25 min) laisse peu à peu le corps danser seul."
+    "La catégorie « Sensations & Qi Gong » réunit quatre séances guidées. « Les mains qui chauffent » (21 min) t’apprend à sentir avant de produire. « L’arbre immobile » (24 min) te fait tenir debout, enraciné, sans forcer : c’est la [posture de l’arbre en qi gong](/fr/seances/posture-de-l-arbre-qi-gong.html), guidée pas à pas. « La danse du Qi — Qi Gong en mouvement » (26 min) laisse peu à peu le corps danser seul."
    ],
    "features": [
     [
@@ -1445,7 +1445,7 @@
    ],
    [
     "Peut-on apprendre le qi gong gratuitement ?",
-    "Oui. MeditaDream propose quatre séances guidées de qi gong, de 20 à 25 minutes, gratuites, sans abonnement ni publicité. Elles fonctionnent hors ligne une fois téléchargées. Pour corriger ta posture, rien ne remplace un enseignant. Les séances guidées complètent très bien un cours, ou t’aident à pratiquer entre deux."
+    "Oui. MeditaDream propose quatre séances guidées de qi gong, de 21 à 26 minutes, gratuites, sans abonnement ni publicité. Elles fonctionnent hors ligne une fois téléchargées. Pour corriger ta posture, rien ne remplace un enseignant. Les séances guidées complètent très bien un cours, ou t’aident à pratiquer entre deux."
    ],
    [
     "Quels sont les 24 mouvements du tai chi ?",
@@ -1691,7 +1691,7 @@
     "h2": "Rêve lucide, rêve éveillé dirigé et voyage astral",
     "p": [
      "Ces trois expériences se ressemblent, mais elles ne se vivent pas dans le même état. Le rêve éveillé, lui, se vit sans dormir, les yeux fermés.",
-     "Rêve lucide et voyage astral sont souvent rapprochés par les chercheurs. Pour les différences en détail, lis notre page sur le [voyage astral](/fr/voyage-astral.html). Pour goûter au rêve éveillé, « Le rêve éveillé dirigé » (20 min) se trouve dans la catégorie [Conscience & Transe](/fr/meditations/meditation-reve-eveille-transe.html).",
+     "Rêve lucide et voyage astral sont souvent rapprochés par les chercheurs. Pour les différences en détail, lis notre page sur le [voyage astral](/fr/voyage-astral.html). Pour goûter au rêve éveillé, « Le rêve éveillé dirigé » (21 min) se trouve dans la catégorie [Conscience & Transe](/fr/meditations/meditation-reve-eveille-transe.html).",
      "Le monde [La Forêt des Rêves](/fr/mondes/meditation-foret-des-reves.html) t’offre aussi un décor onirique, à vivre éveillé."
     ],
     "cards": [
@@ -1714,7 +1714,7 @@
     "h2": "Méditation pour le rêve lucide : te préparer le soir",
     "p": [
      "Une méditation guidée le soir aide à poser l’intention du rêve lucide. Le corps se détend, l’esprit reste attentif, et l’intention s’installe juste avant le sommeil. Pour détendre le corps zone par zone, laisse-toi guider par notre [balayage corporel](/fr/outils/body-scan-guide.html) audio.",
-     "Dans MeditaDream, « Corps endormi, esprit éveillé » (24 min) t’apprend à observer le seuil du sommeil : le corps s’endort, l’attention reste là. Elle rejoint l’esprit de la technique WILD, en douceur.",
+     "Dans MeditaDream, « Corps endormi, esprit éveillé » (26 min) t’apprend à observer le seuil du sommeil : le corps s’endort, l’attention reste là. Elle rejoint l’esprit de la technique WILD, en douceur.",
      "Pour simplement t’endormir, ou te rendormir après un réveil nocturne, « Glissement vers le sommeil » (16 min) se termine sans aucun réveil. La catégorie [Corps, calme & sommeil](/fr/meditations/meditation-guidee-pour-dormir.html) réunit ces séances du soir. Tu peux aussi t’endormir avec des [sons pour dormir](/fr/sons-pour-dormir.html), réglés de 5 à 60 minutes.",
      "Sur le blog, le thème [sommeil et rêves](/fr/blog/sommeil-et-reves.html) réunit d’autres guides pour préparer tes nuits."
     ]
@@ -1731,7 +1731,7 @@
   "app": {
    "h2": "Le rêve lucide dans MeditaDream",
    "intro": [
-    "Commence par « Préparation au rêve lucide » (23 min), à écouter au lit : elle entraîne ton esprit à reconnaître qu’il rêve. Les soirs où tu veux seulement dormir, choisis « Voyage du sommeil » (27 min), une [méditation pour dormir et lâcher prise](/fr/meditations/meditation-guidee-pour-dormir.html) : tu te laisses glisser sans rien retenir. Les deux font partie de la catégorie « Corps, calme & sommeil »."
+    "Commence par « Préparation au rêve lucide » (24 min), à écouter au lit : elle entraîne ton esprit à reconnaître qu’il rêve. Les soirs où tu veux seulement dormir, choisis « Voyage du sommeil » (29 min), une [méditation pour dormir et lâcher prise](/fr/meditations/meditation-guidee-pour-dormir.html) : tu te laisses glisser sans rien retenir. Les deux font partie de la catégorie « Corps, calme & sommeil »."
    ],
    "features": [
     [
@@ -1787,7 +1787,7 @@
    ],
    [
     "Qu’est-ce que le rêve éveillé dirigé ?",
-    "Le rêve éveillé dirigé est une méthode d’imagination guidée : tu restes éveillé, les yeux fermés, et tu suis un fil d’images. En France, Robert Desoille l’a développée au XXe siècle. Contrairement au rêve lucide, tu ne dors pas. Dans MeditaDream, la séance « Le rêve éveillé dirigé » (20 min) t’en donne une expérience simple."
+    "Le rêve éveillé dirigé est une méthode d’imagination guidée : tu restes éveillé, les yeux fermés, et tu suis un fil d’images. En France, Robert Desoille l’a développée au XXe siècle. Contrairement au rêve lucide, tu ne dors pas. Dans MeditaDream, la séance « Le rêve éveillé dirigé » (21 min) t’en donne une expérience simple."
    ],
    [
     "Quelle différence entre rêve lucide et voyage astral ?",
@@ -1799,7 +1799,7 @@
    ],
    [
     "Que signifie rêver d’une personne décédée ?",
-    "Rêver d’un défunt est très courant, surtout après une perte. Aucun dictionnaire ne peut te dire ce que ce rêve signifie pour toi. Beaucoup de gens y vivent un moment de tendresse, ou disent enfin ce qu’ils n’avaient pas pu dire. Note-le au réveil, avec ce que tu as ressenti. Dans MeditaDream, « Le jardin des retrouvailles » (25 min) t’invite à dire les mots restés en suspens."
+    "Rêver d’un défunt est très courant, surtout après une perte. Aucun dictionnaire ne peut te dire ce que ce rêve signifie pour toi. Beaucoup de gens y vivent un moment de tendresse, ou disent enfin ce qu’ils n’avaient pas pu dire. Note-le au réveil, avec ce que tu as ressenti. Dans MeditaDream, « Le jardin des retrouvailles » (26 min) t’invite à dire les mots restés en suspens."
    ],
    [
     "Quelles sont les causes de la paralysie du sommeil ?",
@@ -1871,7 +1871,7 @@
     "p": [
      "Un état de transe est un état modifié de conscience. L’attention se resserre sur une seule chose : un rythme, une image ou un chant. Le monde ordinaire passe alors au second plan. Tu restes pourtant conscient, et tu te souviens souvent de ce que tu as vécu. Pour t’en faire une idée par l’image, regarde notre [spirale hypnotique](/fr/outils/mandala-anime.html) en mode transe.",
      "La transe n’a rien d’exotique. Tu en connais déjà des formes douces : te perdre dans la musique, oublier le temps en marchant, rêvasser devant un feu. La transe chamanique pousse plus loin cette absorption, dans un cadre précis et avec une intention. L’hypnose, elle, mène à un état proche par la parole et la suggestion. Notre article sur la [définition de la transe](/fr/blog/qu-est-ce-que-la-transe.html) explique ce qui la distingue de la méditation et de l’hypnose.",
-     "Pour t’en approcher pas à pas, essaie « La spirale aux 33 niveaux » (24 min). Tu y descends une spirale, porté par le rythme du compte. Elle fait partie de la catégorie [Conscience & Transe](/fr/meditations/meditation-reve-eveille-transe.html)."
+     "Pour t’en approcher pas à pas, essaie « La spirale aux 33 niveaux » (26 min). Tu y descends une spirale, porté par le rythme du compte. Elle fait partie de la catégorie [Conscience & Transe](/fr/meditations/meditation-reve-eveille-transe.html)."
     ]
    },
    {
@@ -1889,7 +1889,7 @@
     "p": [
      "Beaucoup de traditions chamaniques décrivent un univers en trois étages. Un arbre, une montagne ou un pilier les relie : Mircea Eliade parle d’axe du monde.",
      "Dans le voyage chamanique moderne, le monde d’en bas n’a rien d’un enfer. C’est un monde de nature, de forêts et d’animaux. Le monde d’en haut, lui, est lié au ciel, à la lumière et aux guides.",
-     "Dans MeditaDream, « Voyage au monde d’en bas » (30 min) te fait suivre un animal au son du tambour. « Voyage au monde d’en haut » (25 min) t’élève dans le vent et la lumière. Tu les trouves dans la catégorie [Transes & Techniques](/fr/meditations/techniques-de-transe-guidee.html)."
+     "Dans MeditaDream, « Voyage au monde d’en bas » (32 min) te fait suivre un animal au son du tambour. « Voyage au monde d’en haut » (26 min) t’élève dans le vent et la lumière. Tu les trouves dans la catégorie [Transes & Techniques](/fr/meditations/techniques-de-transe-guidee.html)."
     ],
     "visual": true
    },
@@ -1926,7 +1926,7 @@
     "h2": "Comment se déroule un voyage chamanique guidé ?",
     "p": [
      "Une [méditation chamanique](/fr/meditations/meditation-chamanique-guidee.html) guidée suit souvent les mêmes étapes. Elle se vit allongé ou assis, les yeux fermés ou couverts d’un tissu.",
-     "Dans MeditaDream, « Le feu des anciens » (26 min) t’invite à t’asseoir près d’un feu. Tu y regardes les figures qui se rassemblent, sans leur imposer de message. « Le retour avec un objet de pouvoir » (30 min) t’apprend à rapporter un objet de ton voyage."
+     "Dans MeditaDream, « Le feu des anciens » (28 min) t’invite à t’asseoir près d’un feu. Tu y regardes les figures qui se rassemblent, sans leur imposer de message. « Le retour avec un objet de pouvoir » (32 min) t’apprend à rapporter un objet de ton voyage."
     ],
     "steps": [
      [
@@ -1987,7 +1987,7 @@
   "app": {
    "h2": "La transe chamanique dans MeditaDream",
    "intro": [
-    "La catégorie [Transe Chamanique](/fr/meditations/meditation-chamanique-guidee.html) propose quatre voyages, de 22 à 30 minutes. « La quête de vision » (29 min) te fait marcher, attendre, et laisser venir ce qui doit être vu. « Le cercle de protection » (22 min) t’apprend à tracer un cercle à partir d’un élément : la terre, l’eau, le feu ou l’air."
+    "La catégorie [Transe Chamanique](/fr/meditations/meditation-chamanique-guidee.html) propose quatre voyages, de 24 à 32 minutes. « La quête de vision » (32 min) te fait marcher, attendre, et laisser venir ce qui doit être vu. « Le cercle de protection » (24 min) t’apprend à tracer un cercle à partir d’un élément : la terre, l’eau, le feu ou l’air."
    ],
    "features": [
     [
@@ -2027,7 +2027,7 @@
    ],
    [
     "Voyage chamanique : quelle musique choisir ?",
-    "Dans les traditions, un tambour seul, au rythme rapide et régulier, sans mélodie. Un hochet ou un chant peuvent le remplacer. Beaucoup de pratiquants évitent les musiques mélodieuses, qui orientent les images. Dans MeditaDream, les quatre voyages de la catégorie Transe Chamanique se font à la voix, sans tambour. « Voyage au monde d’en bas » (30 min), lui, te fait suivre un animal au son du tambour."
+    "Dans les traditions, un tambour seul, au rythme rapide et régulier, sans mélodie. Un hochet ou un chant peuvent le remplacer. Beaucoup de pratiquants évitent les musiques mélodieuses, qui orientent les images. Dans MeditaDream, les quatre voyages de la catégorie Transe Chamanique se font à la voix, sans tambour. « Voyage au monde d’en bas » (32 min), lui, te fait suivre un animal au son du tambour."
    ],
    [
     "Comment trouver son animal de pouvoir ?",
@@ -2181,8 +2181,8 @@
     "h2": "Une technique de visualisation sens après sens",
     "p": [
      "Parmi les [techniques de visualisation](/fr/meditations/visualisation-guidee.html), l’une des plus simples consiste à travailler un sens à la fois. La catégorie Visualisation de MeditaDream suit cette progression. Chaque séance entraîne un sens, puis les sens se réunissent dans des paysages entiers.",
-     "Tu commences par la vue avec « Film — Un papillon vole à côté de toi » (18 min). Tu passes au toucher avec « Toucher — La clé dans la main » (17 min). Puis vient l’ouïe, avec « Entendre — Le bol chantant lointain » (16 min).",
-     "Les trois sens se rejoignent ensuite. Au sommet d’un volcan éteint, tu construis un paysage complet. Dans le cockpit d’un vaisseau, tu regardes glisser le champ d’étoiles, et tu retrouves le même triangle d’un bord à l’autre de la baie. Enfin, « La pièce que tu connais » (27 min) te fait reconstruire un lieu familier, puis y faire tomber la lumière du soir."
+     "Tu commences par la vue avec « Film — Un papillon vole à côté de toi » (19 min). Tu passes au toucher avec « Toucher — La clé dans la main » (18 min). Puis vient l’ouïe, avec « Entendre — Le bol chantant lointain » (16 min).",
+     "Les trois sens se rejoignent ensuite. Au sommet d’un volcan éteint, tu construis un paysage complet. Dans le cockpit d’un vaisseau, tu regardes glisser le champ d’étoiles, et tu retrouves le même triangle d’un bord à l’autre de la baie. Enfin, « La pièce que tu connais » (28 min) te fait reconstruire un lieu familier, puis y faire tomber la lumière du soir."
     ],
     "visual": true
    },
@@ -2208,8 +2208,8 @@
     "id": "plus-loin",
     "h2": "Aller plus loin : le troisième œil et les mondes immersifs",
     "p": [
-     "Quand la visualisation guidée devient facile, essaie de laisser les images venir seules. La catégorie [Troisième œil](/fr/meditations/meditation-troisieme-oeil.html) propose cinq séances avancées, comme « Le mandala qui se construit seul » (26 min).",
-     "Les mondes immersifs, eux, t’emmènent dans des lieux complets, de 12 à 19 minutes. Tu y trouves une grotte de cristal, une île au-dessus des nuages, un jardin zen. C’est la visualisation à son plus haut degré d’immersion.",
+     "Quand la visualisation guidée devient facile, essaie de laisser les images venir seules. La catégorie [Troisième œil](/fr/meditations/meditation-troisieme-oeil.html) propose cinq séances avancées, comme « Le mandala qui se construit seul » (28 min).",
+     "Les mondes immersifs, eux, t’emmènent dans des lieux complets, de 13 à 20 minutes. Tu y trouves une grotte de cristal, une île au-dessus des nuages, un jardin zen. C’est la visualisation à son plus haut degré d’immersion.",
      "La visualisation sert aussi d’appui à d’autres pratiques. La technique de la corde, en [voyage astral](/fr/voyage-astral.html), et la technique MILD du [rêve lucide](/fr/reve-lucide.html) commencent toutes deux par une image tenue avec soin."
     ]
    }
@@ -2239,7 +2239,7 @@
   "app": {
    "h2": "La visualisation dans MeditaDream",
    "intro": [
-    "La catégorie « Visualisation » réunit six séances, de 15 à 28 minutes. Commence par « Film — Un papillon vole à côté de toi » (18 min). Essaie ensuite « Les trois sens réunis — Sommet d’un volcan » (29 min). La vue, l’ouïe et le toucher y construisent ensemble un paysage entier."
+    "La catégorie « Visualisation » réunit six séances, de 16 à 30 minutes. Commence par « Film — Un papillon vole à côté de toi » (19 min). Essaie ensuite « Les trois sens réunis — Sommet d’un volcan » (30 min). La vue, l’ouïe et le toucher y construisent ensemble un paysage entier."
    ],
    "features": [
     [
@@ -2248,7 +2248,7 @@
     ],
     [
      "Mondes de Méditation",
-     "17 mondes immersifs, de 12 à 19 minutes, pour vivre une visualisation guidée complète."
+     "17 mondes immersifs, de 13 à 20 minutes, pour vivre une visualisation guidée complète."
     ],
     [
      "Historique des méditations",
@@ -2271,7 +2271,7 @@
    ],
    [
     "Comment se relaxer grâce à la visualisation ?",
-    "Imagine un lieu calme, avec tous tes sens. Installe-toi, ferme les yeux et laisse ton souffle ralentir. Fais apparaître le décor, puis un son, puis une sensation, comme la chaleur du soleil sur ta peau. Reste là quelques minutes, sans rien chercher. Cette relaxation par la visualisation compte parmi les exercices de détente les plus répandus. Dans MeditaDream, « Le corps sous une cascade » (15 min) en propose une version guidée."
+    "Imagine un lieu calme, avec tous tes sens. Installe-toi, ferme les yeux et laisse ton souffle ralentir. Fais apparaître le décor, puis un son, puis une sensation, comme la chaleur du soleil sur ta peau. Reste là quelques minutes, sans rien chercher. Cette relaxation par la visualisation compte parmi les exercices de détente les plus répandus. Dans MeditaDream, « Le corps sous une cascade » (16 min) en propose une version guidée."
    ],
    [
     "La visualisation positive fonctionne-t-elle ?",
@@ -2340,7 +2340,7 @@
     "p": [
      "Chaque tradition a ses guides. Voici les plus connus, sans hiérarchie entre eux.",
      "Pour l’animal de pouvoir et les voyages chamaniques, lis notre page sur la [transe chamanique](/fr/transe-chamanique.html). Pour [trouver son animal totem](/fr/blog/trouver-son-animal-de-pouvoir.html), un article du blog détaille le voyage pas à pas.",
-     "Le chemin de Sudhana se vit dans la catégorie [Méditations bouddhistes](/fr/meditations/meditation-bouddhiste-guidee.html), avec « Le voyage de Sudhana — Les maîtres du chemin » (30 min)."
+     "Le chemin de Sudhana se vit dans la catégorie [Méditations bouddhistes](/fr/meditations/meditation-bouddhiste-guidee.html), avec « Le voyage de Sudhana — Les maîtres du chemin » (31 min)."
     ],
     "cards": [
      [
@@ -2399,10 +2399,10 @@
     "id": "bouddhisme",
     "h2": "Bouddhisme : le Bouddha, les bodhisattvas, Guanyin et Tārā",
     "p": [
-     "Dans le **bouddhisme**, le premier guide est le Bouddha. Son nom signifie « l’Éveillé ». Selon la tradition, Siddhārtha Gautama atteint l’éveil spirituel il y a environ 2 500 ans, en Inde, sous l’arbre de la Bodhi. La catégorie [Lieux Sacrés](/fr/meditations/meditation-lieux-sacres.html) t’y fait asseoir en imagination, avec « Sous l’arbre de la Bodhi » (17 min).",
+     "Dans le **bouddhisme**, le premier guide est le Bouddha. Son nom signifie « l’Éveillé ». Selon la tradition, Siddhārtha Gautama atteint l’éveil spirituel il y a environ 2 500 ans, en Inde, sous l’arbre de la Bodhi. La catégorie [Lieux Sacrés](/fr/meditations/meditation-lieux-sacres.html) t’y fait asseoir en imagination, avec « Sous l’arbre de la Bodhi » (18 min).",
      "Les **bodhisattvas**, « êtres d’éveil », ont fait le vœu de s’éveiller pour le bien de tous. Dans le bouddhisme du Grand Véhicule, on les invoque comme des guides et des protecteurs. Mañjuśrī, par exemple, porte l’épée de la sagesse bouddhiste. Dans le zen, branche japonaise du bouddhisme, le guide reste d’abord un maître vivant. Tu peux découvrir le sens de chaque [symbole bouddhiste](/fr/outils/symboles-spirituels.html), du lotus à la roue du dharma.",
      "Avalokiteśvara incarne la compassion. En Chine, il devient Guanyin, souvent représentée en femme. Au Tibet, on l’appelle Chenrezig. Tārā, très aimée au Tibet, protège celles et ceux qui l’appellent. Maitreya, dont le nom évoque la bienveillance, est le bouddha à venir.",
-     "La catégorie « Méditations bouddhistes » relie ces figures à la vie ordinaire, en huit séances de 19 à 29 minutes. Tu y rencontres « Les onze visages d’Avalokiteśvara » (22 min) ou « Tārā et les huit grands dangers » (24 min). Nul besoin d’être bouddhiste pour les suivre."
+     "La catégorie « Méditations bouddhistes » relie ces figures à la vie ordinaire, en huit séances de 21 à 31 minutes. Tu y rencontres « Les onze visages d’Avalokiteśvara » (24 min) ou « Tārā et les huit grands dangers » (26 min). Nul besoin d’être bouddhiste pour les suivre."
     ]
    },
    {
@@ -2420,7 +2420,7 @@
     "p": [
      "Il existe deux réponses, selon la tradition que tu suis. Pour l’Église catholique, tu n’as pas à le chercher : chaque personne a déjà son ange gardien, du début à la fin de sa vie. Il ne porte pas de nom connu : dans cette tradition, seuls les archanges Michel, Gabriel et Raphaël en ont un.",
      "La tradition des 72 anges de la kabbale répond autrement. Elle propose de trouver ton ange gardien d’après ta date de naissance, chaque ange veillant sur cinq jours de l’année. C’est une lecture symbolique, sans valeur de doctrine.",
-     "La méditation ouvre une troisième voie, plus personnelle. Tu ne cherches pas un nom dans une liste : tu laisses venir une présence protectrice, puis tu notes ce qui revient d’une séance à l’autre. « Le guide de lumière » (24 min) s’y prête bien."
+     "La méditation ouvre une troisième voie, plus personnelle. Tu ne cherches pas un nom dans une liste : tu laisses venir une présence protectrice, puis tu notes ce qui revient d’une séance à l’autre. « Le guide de lumière » (25 min) s’y prête bien."
     ]
    },
    {
@@ -2497,7 +2497,7 @@
       "Un grand-parent, ou un aïeul que tu n’as pas connu. On l’appelle souvent par son prénom, ou par son lien avec toi."
      ]
     ],
-    "tip": "Ton guide ne dit pas son nom ? Ce n’est pas un échec. Tu peux lui en donner un, ou attendre qu’un nom te vienne, par exemple avec la séance « Le nom et le signe » (15 min)."
+    "tip": "Ton guide ne dit pas son nom ? Ce n’est pas un échec. Tu peux lui en donner un, ou attendre qu’un nom te vienne, par exemple avec la séance « Le nom et le signe » (17 min)."
    },
    {
     "id": "existent",
@@ -2549,7 +2549,7 @@
      ],
      [
       "Méditer trois fois par semaine",
-      "Suis la méditation de contact, ou « Le guide de lumière » (24 min). Laisse venir une présence, sans la choisir."
+      "Suis la méditation de contact, ou « Le guide de lumière » (25 min). Laisse venir une présence, sans la choisir."
      ],
      [
       "Noter, puis relire",
@@ -2630,8 +2630,8 @@
     "id": "seances",
     "h2": "Méditation avec tes guides spirituels : par où commencer ?",
     "p": [
-     "La catégorie [Guides Spirituels](/fr/meditations/meditation-guides-spirituels.html) propose cinq séances, de 15 à 26 minutes. « Le guide de lumière » (24 min), une [méditation de l’ange gardien](/fr/seances/meditation-ange-gardien-guide-de-lumiere.html) tout en douceur, te fait recevoir la chaleur d’un guide, puis la garder quand il se retire. « Le nom et le signe » (15 min) t’offre un nom et un objet, pour retrouver facilement cet état.",
-     "« Le conseil des guides » (26 min) te fait consulter cinq guides sur un problème. Puis tu prends toi-même la sixième place. « Les dix marches du temple de lumière » (21 min) te fait descendre dix marches. En bas, une eau se calme en même temps que ton esprit.",
+     "La catégorie [Guides Spirituels](/fr/meditations/meditation-guides-spirituels.html) propose cinq séances, de 17 à 27 minutes. « Le guide de lumière » (25 min), une [méditation de l’ange gardien](/fr/seances/meditation-ange-gardien-guide-de-lumiere.html) tout en douceur, te fait recevoir la chaleur d’un guide, puis la garder quand il se retire. « Le nom et le signe » (17 min) t’offre un nom et un objet, pour retrouver facilement cet état.",
+     "« Le conseil des guides » (27 min) te fait consulter cinq guides sur un problème. Puis tu prends toi-même la sixième place. « Les dix marches du temple de lumière » (22 min) te fait descendre dix marches. En bas, une eau se calme en même temps que ton esprit.",
      "Dans les mondes, des guides t’attendent aussi : une renarde blanche au Temple Ancien, un renard polaire au Sanctuaire Gelé. Dans [La Dimension des Miroirs](/fr/mondes/meditation-dimension-des-miroirs.html), c’est ton animal-guide qui sort d’un miroir."
     ]
    }
@@ -2669,7 +2669,7 @@
   "app": {
    "h2": "Les guides spirituels dans MeditaDream",
    "intro": [
-    "Commence par « Gratitude aux guides » (23 min). Tu y remercies une à une les personnes qui ont compté, même celles que tu n’as jamais rencontrées. Essaie ensuite « Le guide de lumière » (24 min). Dans « L’Oracle », la proposition « Parler à mes guides » t’ouvre trois méditations choisies pour toi."
+    "Commence par « Gratitude aux guides » (24 min). Tu y remercies une à une les personnes qui ont compté, même celles que tu n’as jamais rencontrées. Essaie ensuite « Le guide de lumière » (25 min). Dans « L’Oracle », la proposition « Parler à mes guides » t’ouvre trois méditations choisies pour toi."
    ],
    "features": [
     [
@@ -2753,7 +2753,7 @@
    ],
    [
     "Un proche décédé peut-il devenir un guide spirituel ?",
-    "De nombreuses cultures le pensent : les ancêtres y veillent sur les vivants, et l’on se tourne vers eux pour demander conseil. Rien ne permet de le prouver, ni de l’exclure. En méditation, sentir la présence d’un proche disparu peut apporter beaucoup de douceur. « Le jardin des retrouvailles » (25 min) t’invite à lui dire les mots restés en suspens."
+    "De nombreuses cultures le pensent : les ancêtres y veillent sur les vivants, et l’on se tourne vers eux pour demander conseil. Rien ne permet de le prouver, ni de l’exclure. En méditation, sentir la présence d’un proche disparu peut apporter beaucoup de douceur. « Le jardin des retrouvailles » (26 min) t’invite à lui dire les mots restés en suspens."
    ],
    [
     "Peut-on avoir un guide spirituel sans être croyant ?",
@@ -2791,7 +2791,7 @@
      "En 1980, le psychologue américain Robert Plutchik propose une roue des émotions. Il y place huit émotions de base, rangées par paires opposées. La joie fait face à la tristesse, la confiance au dégoût. La peur fait face à la colère, la surprise à l’anticipation.",
      "Chaque émotion existe en plusieurs intensités. La sérénité devient joie, puis extase. La contrariété devient colère, puis rage. Plus tu t’approches du centre de la roue, plus l’émotion est forte.",
      "Les émotions voisines se mélangent aussi. Pour Plutchik, la joie et la confiance donnent l’amour. L’anticipation et la joie donnent l’optimisme.",
-     "Pour identifier ses émotions, la roue est très utile : c’est une liste des émotions rangée par familles. Quand tu te sens « mal », cherche le mot exact : est-ce de l’appréhension, de la tristesse, de l’ennui ? Ce simple tri change déjà ta façon de vivre ce moment. « Distinguer sensation, émotion et pensée — Les trois couches de l’expérience » (14 min), dans la catégorie [Apprentissage](/fr/meditations/meditation-guidee-debutant.html), t’entraîne à ce tri."
+     "Pour identifier ses émotions, la roue est très utile : c’est une liste des émotions rangée par familles. Quand tu te sens « mal », cherche le mot exact : est-ce de l’appréhension, de la tristesse, de l’ennui ? Ce simple tri change déjà ta façon de vivre ce moment. « Distinguer sensation, émotion et pensée — Les trois couches de l’expérience » (15 min), dans la catégorie [Apprentissage](/fr/meditations/meditation-guidee-debutant.html), t’entraîne à ce tri."
     ],
     "visual": true
    },
@@ -2859,7 +2859,7 @@
       "Rappelle-toi que tu n’es pas cette émotion. Tu es l’espace où elle passe. Respire, et remarque qu’elle change déjà."
      ]
     ],
-    "tip": "« Accueillir une émotion difficile » (17 min) te guide pas à pas sur ce chemin. Tu y observes l’émotion comme un scientifique bienveillant, et tu vois qu’elle n’est jamais tout à fait fixe."
+    "tip": "« Accueillir une émotion difficile » (18 min) te guide pas à pas sur ce chemin. Tu y observes l’émotion comme un scientifique bienveillant, et tu vois qu’elle n’est jamais tout à fait fixe."
    },
    {
     "id": "colere-stress",
@@ -2888,16 +2888,16 @@
     "p": [
      "L’**estime de soi**, c’est la valeur que tu t’accordes. La **confiance en soi**, c’est le sentiment d’être capable d’agir dans une situation donnée. Les deux se nourrissent, mais l’une peut manquer sans l’autre. Tu peux te sentir à l’aise au travail, et douter de ta valeur le soir venu.",
      "Kristin Neff souligne une limite de l’estime de soi : elle dépend souvent de la comparaison et de la réussite. L’auto-compassion, elle, reste disponible quand tu échoues. Selon Neff, c’est un appui plus stable.",
-     "Quand l’estime de soi vacille, essaie « Se libérer de la comparaison » (13 min). Avant un moment important, « Retrouver confiance avant une épreuve » (4 min) t’aide à séparer ce qui dépend de toi du reste. « La peur de l’échec » (10 min), enfin, t’apprend à distinguer « j’ai échoué » de « je suis un échec »."
+     "Quand l’estime de soi vacille, essaie « Se libérer de la comparaison » (14 min). Avant un moment important, « Retrouver confiance avant une épreuve » (4 min) t’aide à séparer ce qui dépend de toi du reste. « La peur de l’échec » (11 min), enfin, t’apprend à distinguer « j’ai échoué » de « je suis un échec »."
     ]
    },
    {
     "id": "gratitude-pardon",
     "h2": "Gratitude, pardon et travail de l’ombre",
     "p": [
-     "La gratitude oriente l’attention vers ce qui va bien, sans nier le reste. « Gratitude quotidienne » (14 min) la fait vivre d’abord dans le corps : les jambes qui t’ont porté, le souffle qui n’a rien demandé. Pour en faire une habitude, lis notre page sur le [journal de gratitude](/fr/journal-de-gratitude.html).",
-     "Le pardon, lui, ne veut pas dire oublier. « Pardonner sans oublier » (15 min) t’aide à explorer ce que pardonner pourrait signifier pour toi. Puis tu décides toi-même : déposer, ou garder, sans perdre ce que tu as appris.",
-     "Le [travail de l’ombre](/fr/blog/travail-de-l-ombre-jung.html), enfin, consiste à rencontrer les parts de toi que tu as mises de côté. Cette notion d’ombre vient de Jung. La catégorie [Ombre & Bien-être](/fr/meditations/meditation-travail-ombre.html) propose dix séances, de 7 à 21 minutes, comme « Travail de l’Ombre » (17 min). La même catégorie aborde des peurs précises : « La peur de l’abandon » (10 min), « La peur du jugement » (7 min) ou « La peur du noir » (13 min)."
+     "La gratitude oriente l’attention vers ce qui va bien, sans nier le reste. « Gratitude quotidienne » (15 min) la fait vivre d’abord dans le corps : les jambes qui t’ont porté, le souffle qui n’a rien demandé. Pour en faire une habitude, lis notre page sur le [journal de gratitude](/fr/journal-de-gratitude.html).",
+     "Le pardon, lui, ne veut pas dire oublier. « Pardonner sans oublier » (16 min) t’aide à explorer ce que pardonner pourrait signifier pour toi. Puis tu décides toi-même : déposer, ou garder, sans perdre ce que tu as appris.",
+     "Le [travail de l’ombre](/fr/blog/travail-de-l-ombre-jung.html), enfin, consiste à rencontrer les parts de toi que tu as mises de côté. Cette notion d’ombre vient de Jung. La catégorie [Ombre & Bien-être](/fr/meditations/meditation-travail-ombre.html) propose dix séances, de 8 à 23 minutes, comme « Travail de l’Ombre » (18 min). La même catégorie aborde des peurs précises : « La peur de l’abandon » (11 min), « La peur du jugement » (8 min) ou « La peur du noir » (14 min)."
     ]
    },
    {
@@ -2906,7 +2906,7 @@
     "p": [
      "Le **ho’oponopono** vient d’Hawaï. Le mot signifie à peu près « remettre en ordre ». À l’origine, c’était une pratique de réconciliation en famille, souvent guidée par un aîné, pour apaiser un conflit.",
      "Sa version moderne, très répandue, tient en quatre phrases que l’on se répète : « Je suis désolé, pardonne-moi, merci, je t’aime. » Elle sert surtout à se réconcilier avec soi-même, ou avec une situation.",
-     "Répéter ces phrases n’a rien de dangereux. Le seul piège serait de t’en servir pour taire une colère, ou pour éviter une conversation nécessaire. Dans « Ombre & Bien-être », « Ho’oponopono du Cœur » (15 min) te fait répéter ces phrases au rythme du souffle, sans forcer."
+     "Répéter ces phrases n’a rien de dangereux. Le seul piège serait de t’en servir pour taire une colère, ou pour éviter une conversation nécessaire. Dans « Ombre & Bien-être », « Ho’oponopono du Cœur » (16 min) te fait répéter ces phrases au rythme du souffle, sans forcer."
     ]
    },
    {
@@ -2924,7 +2924,7 @@
      "rows": [
       [
        "Une émotion forte, difficile à nommer",
-       "« Accueillir une émotion difficile » (17 min)"
+       "« Accueillir une émotion difficile » (18 min)"
       ],
       [
        "La colère après un conflit",
@@ -2936,11 +2936,11 @@
       ],
       [
        "La peur d’échouer",
-       "« La peur de l’échec » (10 min)"
+       "« La peur de l’échec » (11 min)"
       ],
       [
        "Le doute sur ta valeur",
-       "« Se libérer de la comparaison » (13 min)"
+       "« Se libérer de la comparaison » (14 min)"
       ],
       [
        "La dureté envers toi-même",
@@ -2948,7 +2948,7 @@
       ],
       [
        "Une rancœur qui dure",
-       "« Pardonner sans oublier » (15 min)"
+       "« Pardonner sans oublier » (16 min)"
       ]
      ]
     },
@@ -3013,7 +3013,7 @@
   "app": {
    "h2": "Méditation, émotions et journal dans MeditaDream",
    "intro": [
-    "La catégorie [Croissance émotionnelle](/fr/meditations/meditation-amour-de-soi-gratitude.html) réunit dix séances, de 6 à 17 minutes. Commence par « Accueillir une émotion difficile » (17 min), puis essaie « Se libérer de la comparaison » (13 min). Les jours chargés, « Méditation de compassion » (7 min) t’offre une pause courte et douce."
+    "La catégorie [Croissance émotionnelle](/fr/meditations/meditation-amour-de-soi-gratitude.html) réunit dix séances, de 6 à 18 minutes. Commence par « Accueillir une émotion difficile » (18 min), puis essaie « Se libérer de la comparaison » (14 min). Les jours chargés, « Méditation de compassion » (7 min) t’offre une pause courte et douce."
    ],
    "features": [
     [
@@ -3093,7 +3093,7 @@
    ],
    [
     "Comment lâcher prise sur ses émotions ?",
-    "Lâcher prise, ce n’est pas abandonner : c’est cesser de lutter contre ce qui est déjà là. Commence par nommer l’émotion, puis laisse-la exister quelques respirations, sans la commenter. Remarque qu’elle change déjà. On parle parfois de libération émotionnelle : l’émotion passe parce que tu ne la retiens plus. En méditation, « Accueillir une émotion difficile » (17 min) suit ce chemin. Les mondes « Le Jardin Zen » et « L’Atlantide Sous-Marine » invitent eux aussi au lâcher-prise."
+    "Lâcher prise, ce n’est pas abandonner : c’est cesser de lutter contre ce qui est déjà là. Commence par nommer l’émotion, puis laisse-la exister quelques respirations, sans la commenter. Remarque qu’elle change déjà. On parle parfois de libération émotionnelle : l’émotion passe parce que tu ne la retiens plus. En méditation, « Accueillir une émotion difficile » (18 min) suit ce chemin. Les mondes « Le Jardin Zen » et « L’Atlantide Sous-Marine » invitent eux aussi au lâcher-prise."
    ],
    [
     "À quoi sert une roue des émotions et des besoins ?",

@@ -90,7 +90,7 @@
         "The alternating gong guides your breathing: one gong to breathe in, another to breathe out. You choose the seconds for each.",
         "Prefer a little guidance? These sessions are a great place to start."],
   "seances": ["learnFirstSilence", "appren02", "tradi01", "tradi02", "4minut01"],
-  "pourquoi": {"learnFirstSilence": "Your first real silence, in 5 minutes.", "appren02": "Learn to rest your attention on the breath.",
+  "pourquoi": {"learnFirstSilence": "Your first real silence, in 7 minutes.", "appren02": "Learn to rest your attention on the breath.",
                "tradi01": "Vipassana, the meditation of seeing clearly.", "tradi02": "Shamatha, to calm and steady the mind.",
                "4minut01": "An inner refuge for when time is short."}
  },

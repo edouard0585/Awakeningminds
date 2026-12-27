@@ -90,7 +90,7 @@
         "Le gong alterné t’aide à respirer : un gong pour inspirer, un autre pour expirer. Tu règles toi-même les secondes de chacun.",
         "Envie d’une voix pour te guider ? Ces séances sont parfaites pour commencer."],
   "seances": ["learnFirstSilence", "appren02", "tradi01", "tradi02", "4minut01"],
-  "pourquoi": {"learnFirstSilence": "Ton premier vrai silence, en 5 minutes.", "appren02": "Apprendre à poser ton attention sur le souffle.",
+  "pourquoi": {"learnFirstSilence": "Ton premier vrai silence, en 6 minutes.", "appren02": "Apprendre à poser ton attention sur le souffle.",
                "tradi01": "La Vipassana, la méditation d’observation.", "tradi02": "Shamatha, pour calmer et stabiliser l’esprit.",
                "4minut01": "Un refuge intérieur, quand tu as peu de temps."}
  },

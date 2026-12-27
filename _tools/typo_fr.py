@@ -9,7 +9,9 @@ la remplace entre deux lettres, et seulement là où un lecteur la voit ou l'ent
   · le contenu des balises <meta> description, og:title, og:description, og:image:alt, twitter:* ;
   · dans les données structurées (JSON-LD), les valeurs des champs de texte (name, description, headline, text, caption,
     transcript, keywords…), jamais une adresse ni un identifiant.
-Jamais de code, d'adresse, de nom de fichier ni d'attribut technique. Idempotente. Stdlib seule (actions GitHub).
+Jamais de code, d'adresse, de nom de fichier ni d'attribut technique. Idempotente.
+27-12 — et les espaces insécables du français, dans le texte entre les balises (jamais dans <title>) : devant : ; ? ! » et après «,
+comme les guides le font déjà (piliers.py). Sur un téléphone, une ligne ne commence plus par un signe tout seul. Stdlib seule (actions GitHub).
     python3 _tools/typo_fr.py            → corrige les pages de fr/
     typo_fr.corrige_html(texte)          → même règle pour un fragment HTML (sources des articles)
 """
@@ -29,6 +31,14 @@ LD_CHAMP = re.compile(r'("(?:' + '|'.join(CHAMPS_LD) + r')"\s*:\s*")((?:[^"\\]|\
 
 def _texte(s):
     return APOS.sub('’', s)
+
+
+INSEC = ((re.compile(r'(?<!\s) (?=[:»])'), '\u00a0'), (re.compile(r'(?<!\s) (?=[;!?])'), '\u202f'), (re.compile(r'« (?!\s)'), '«\u00a0'))
+
+
+def _espaces(s):
+    for motif, par in INSEC: s = motif.sub(par, s)
+    return s
 
 
 def _balise(t):
@@ -60,7 +70,10 @@ def _hors_blocs(s):
     s = APOS_BALISE.sub('’', s)   # « l'<b>amygdale</b> » : l'apostrophe touche une balise de mise en forme
     parts = TAG.split(s)
     for k, p in enumerate(parts):
-        if p: parts[k] = _balise(p) if p.startswith('<') else _texte(p)
+        if not p: continue
+        if p.startswith('<'): parts[k] = _balise(p)
+        elif k and parts[k - 1].lower().startswith('<title'): parts[k] = _texte(p)
+        else: parts[k] = _espaces(_texte(p))
     return ''.join(parts)
 
 
@@ -89,7 +102,7 @@ def main():
             if s2 != s:
                 open(ch, 'w', encoding='utf-8').write(s2)
                 n_pages += 1
-    print(f'✓ apostrophes typographiques (pages françaises) : {n_pages} page(s) retouchée(s)')
+    print(f'✓ apostrophes et espaces insécables (pages françaises) : {n_pages} page(s) retouchée(s)')
 
 
 if __name__ == '__main__':

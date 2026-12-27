@@ -314,7 +314,8 @@ def extrait_audio(bb, lang, mid, minutes=None, titre=None, vous=False, ici=None)
     t = dict(EXT_T[lang], **(EXT_VOUS if vous and lang == 'fr' else {})); nom = titre or x['titre']
     src = f'{EXTRAITS_BASE}/{lang}/{mid}.mp3'
     m = max(1, round(x['duree'] / 60)); n = minutes or x.get('minutes') or m
-    entiere = m >= n   # 28-11 : l'extrait est la séance entière (séances courtes) : pas de « extrait de 5 min, séance de 4 min »
+    entiere = bool(x.get('entiere')) or m >= n   # 27-12 : « entiere » = l'extrait contient toutes les phrases de la séance, même si la voix de l'app est plus lente
+    # 28-11 : l'extrait est la séance entière (séances courtes) : pas de « extrait de 5 min, séance de 4 min »
     # texte de l'extrait, par paragraphes de quatre phrases (le texte exact de la séance)
     ph = x.get('texte') or []
     paras = ''.join('<p>' + E(' '.join(ph[i:i + 4])) + '</p>' for i in range(0, len(ph), 4))
@@ -653,10 +654,10 @@ FAQ_PRATIQUE = {
 }
 
 
-# 28-11 : l'app affiche depuis le 25-10 la durée de SA langue (« durations »), jusqu'à 4 min de moins en anglais ou en espagnol.
-# Les en-têtes et listes du site savent suivre (dmin), mais les TEXTES des pages citent encore les durées uniques (« de 20 à 30
-# minutes ») : tant qu'ils n'ont pas été repris, le site garde la durée unique partout, pour rester cohérent d'une ligne à l'autre.
-DUREES_PAR_LANGUE = False
+# 28-11 : l'app affiche depuis le 25-10 la durée de SA langue ; le site gardait une durée unique tant que ses textes n'étaient pas repris.
+# 27-12 : textes repris dans les trois langues (site-jour-de-sortie/2712/passe2.py) → chaque page dit la durée que l'app affiche dans sa
+# langue, avec sa voix par défaut (Lucie, Jenna, Karolina). Source : minutes-app.js, lancé par export_catalogue.py (projet de l'app).
+DUREES_PAR_LANGUE = True
 
 
 def dmin(m, lang):
