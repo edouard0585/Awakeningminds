@@ -211,7 +211,7 @@
     "¿No sabes cómo controlar el estrés y la ansiedad cuando suben? Cuéntale al Oráculo cómo te sientes y te propondrá tres meditaciones. La búsqueda por palabra clave encuentra al instante cada meditación para el estrés, y la alarma te recuerda tu pausa diaria. Todo está en español, es gratis y, una vez descargadas las sesiones, funciona sin conexión: ningún anuncio interrumpe tu calma."
    ],
    "etapes": [
-    "Cuando notes la tensión, abre 4 Minutos y escucha «Cuando todo va demasiado deprisa». Mirada, suelo y respiración: en cuatro minutos vuelves al presente.",
+    "Cuando notes la tensión, abre 4 Minutos y escucha «Cuando todo va demasiado deprisa». Mirada, suelo y respiración: en cinco minutos vuelves al presente.",
     "Después de una discusión o de una mala noticia, elige «Calmarse después de una discusión» o «Después de recibir una mala noticia». Te devuelven a los hechos, lejos de los escenarios que imaginas, también ante el estrés en la familia.",
     "Para relajarte a fondo, dedica 16 minutos a «Respirar con todo el cuerpo», una meditación guiada para calmar la mente. Añade un sonido de bosque o de torrente de fondo, a volumen bajo.",
     "Programa la alarma a la misma hora cada día y repite tu pausa. Con el tiempo, volver a la respiración se vuelve un gesto natural, incluso en plena jornada."
@@ -366,8 +366,8 @@
     "etapes": [
      {
       "periode": "Días 1 a 4",
-      "titre": "Aprender a parar cuatro minutos",
-      "texte": "Los primeros días, solo aprendes a parar. Elige un momento fijo, por ejemplo al volver a casa, y lanza «Cuando todo va demasiado deprisa», una pausa con los ojos abiertos. Otro día, prueba «Relajarse muy rápido», que suelta el cuerpo de la frente a los pies. Cuatro minutos bastan para empezar. Haz nuestro [test de estrés](/es/herramientas/test-de-estres.html) hoy y repítelo al terminar el programa para comparar.",
+      "titre": "Aprender a parar unos minutos",
+      "texte": "Los primeros días, solo aprendes a parar. Elige un momento fijo, por ejemplo al volver a casa, y lanza «Cuando todo va demasiado deprisa», una pausa con los ojos abiertos. Otro día, prueba «Relajarse muy rápido», que suelta el cuerpo de la frente a los pies. De tres a cinco minutos bastan para empezar. Haz nuestro [test de estrés](/es/herramientas/test-de-estres.html) hoy y repítelo al terminar el programa para comparar.",
       "seances": [
        "4minut04",
        "4minut05"
@@ -375,7 +375,7 @@
       "fonctions": [
        "Alarme et rappels"
       ],
-      "geste": "Cuando suene tu alarma, haz la pausa de cuatro minutos allí donde estés, aunque sea de pie, con auriculares.",
+      "geste": "Cuando suene tu alarma, haz una de las dos pausas allí donde estés, aunque sea de pie, con auriculares.",
       "repere": "Notas antes cuándo se te acelera el ritmo y paras sin pensarlo, aunque sea un minuto."
      },
      {
@@ -404,7 +404,7 @@
       "fonctions": [
        "Oracle émotionnel"
       ],
-      "geste": "Cada tarde, antes de cenar, dedica 13 minutos a una de las dos respiraciones y, si dudas, pregunta al Oráculo.",
+      "geste": "Cada tarde, antes de cenar, dedica 16 minutos a una de las dos respiraciones y, si dudas, pregunta al Oráculo.",
       "repere": "Sabes qué pausa elegir según el momento, y una respiración lenta ya te ayuda a bajar el ritmo."
      }
     ],
@@ -424,7 +424,7 @@
     "¿No sabes cómo calmar la angustia de un momento? Escribe al Oráculo lo que sientes, con tus palabras, y recibe tres meditaciones adaptadas. Tus diarios y tus notas tras cada sesión te muestran lo que cambia con el tiempo, y se quedan en tu teléfono: no hay cuenta. Si necesitas un lugar donde sentirte a salvo, «La Isla Flotante» te lo ofrece sobre las nubes."
    ],
    "etapes": [
-    "Cuando la inquietud sube, de día o como ansiedad antes de dormir, abre 4 Minutos y escucha «El refugio instantáneo». En cuatro minutos te lleva a un lugar mental tranquilo. Es una de las técnicas para calmar la ansiedad más sencillas.",
+    "Cuando la inquietud sube, de día o como ansiedad antes de dormir, abre 4 Minutos y escucha «El refugio instantáneo». En cinco minutos te lleva a un lugar mental tranquilo. Es una de las técnicas para calmar la ansiedad más sencillas.",
     "Si un pensamiento no te suelta, escribe en el Oráculo cómo te sientes, con tus propias palabras. Elige una de las tres meditaciones que te propone y escúchala con calma.",
     "En un momento tranquilo, explora un miedo concreto con «El Miedo al Abandono», «El Miedo al Fracaso» o «El Miedo a la Oscuridad». Entre doce y dieciséis minutos para mirarlo de cerca.",
     "Después de cada sesión, anota en tu diario emocional lo que has sentido. Al releerlo, verás qué te ayuda y qué situaciones se repiten. Tus notas se quedan en tu teléfono."
@@ -1046,7 +1046,7 @@
       "fonctions": [
        "Oracle émotionnel"
       ],
-      "geste": "Cada tarde, en un rincón tranquilo de casa, dedica 17 minutos a acoger la emoción del día. Si dudas, pregunta al Oráculo.",
+      "geste": "Cada tarde, en un rincón tranquilo de casa, dedica 21 minutos a acoger la emoción del día. Si dudas, pregunta al Oráculo.",
       "repere": "Una emoción fuerte ya no te obliga a reaccionar al instante: puedes esperar unos minutos antes de responder."
      },
      {
@@ -1881,7 +1881,7 @@
        "Bibliothèque pédagogique",
        "Alarme et rappels"
       ],
-      "geste": "Cada día a la misma hora, siéntate con la espalda recta y medita: cinco minutos al principio, trece cuando te apetezca.",
+      "geste": "Cada día a la misma hora, siéntate con la espalda recta y medita: siete minutos al principio, dieciséis cuando te apetezca.",
       "repere": "Te sientas cada día sin tener que pensarlo y te das cuenta de algunas distracciones mientras ocurren."
      },
      {
@@ -2293,9 +2293,9 @@
    ],
    "programme": {
     "titre": "Mindfulness diario: 4 semanas de concentración y creatividad",
-    "intro": "Cuatro semanas de mindfulness diario para entrenar la concentración con pequeñas repeticiones y dar más espacio a la creatividad. Empiezas por la atención a la respiración, sigues con la visualización sentido por sentido y terminas con imágenes mentales más precisas. Es para quien se dispersa con facilidad o busca ideas. Cuenta con 14 a 34 minutos al día, sin promesas milagrosas.",
+    "intro": "Cuatro semanas de mindfulness diario para entrenar la concentración con pequeñas repeticiones y dar más espacio a la creatividad. Empiezas por la atención a la respiración, sigues con la visualización sentido por sentido y terminas con imágenes mentales más precisas. Es para quien se dispersa con facilidad o busca ideas. Cuenta con 16 a 34 minutos al día, sin promesas milagrosas.",
     "duree": "4 semanas",
-    "rythme": "14 a 34 min al día",
+    "rythme": "16 a 34 min al día",
     "etapes": [
      {
       "periode": "Semana 1",
@@ -2308,7 +2308,7 @@
       "fonctions": [
        "Bibliothèque pédagogique"
       ],
-      "geste": "Cada mañana, antes de abrir el correo, siéntate trece minutos con la espalda recta. El primer día, lee antes la lección sobre la atención.",
+      "geste": "Cada mañana, antes de abrir el correo, siéntate dieciséis minutos con la espalda recta. El primer día, lee antes la lección sobre la atención.",
       "repere": "Notas una distracción a los pocos segundos de que empieza, en lugar de al cabo de varios minutos."
      },
      {
@@ -3086,7 +3086,7 @@
      {
       "periode": "Semana 3",
       "titre": "Pasar un día en otra época",
-      "texte": "Ahora te quedas más tiempo en otro lugar. «Versalles — Un día en 1700» te hace vivir un día entero en la corte: los saludos, las miradas y el mundo que gira en torno a un solo hombre. Son 30 minutos: elige un momento en que nadie te necesite. Los otros días, vuelve a un mundo corto para descansar la mente.",
+      "texte": "Ahora te quedas más tiempo en otro lugar. «Versalles — Un día en 1700» te hace vivir un día entero en la corte: los saludos, las miradas y el mundo que gira en torno a un solo hombre. Son 39 minutos: elige un momento en que nadie te necesite. Los otros días, vuelve a un mundo corto para descansar la mente.",
       "seances": [
        "miniav03"
       ],
@@ -3107,7 +3107,7 @@
        "Sanctuaires personnels",
        "Dragon compagnon et île évolutive"
       ],
-      "geste": "Reserva 34 minutos sin interrupciones, con auriculares y el teléfono en modo avión, y al final del mes mira cuánto ha crecido tu dragón.",
+      "geste": "Reserva 42 minutos sin interrupciones, con auriculares y el teléfono en modo avión, y al final del mes mira cuánto ha crecido tu dragón.",
       "repere": "Tienes un santuario propio al que volver y sabes qué mundo elegir según lo que necesitas cada día."
      }
     ],

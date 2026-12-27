@@ -289,7 +289,7 @@
     ],
     [
      "¿Qué es la meditación de compasión?",
-     "Es una práctica breve, de siete minutos, en la que envías mentalmente deseos de paz, seguridad y felicidad, primero a ti mismo y después a los demás. Es una de las sesiones más cortas de esta categoría y una buena puerta de entrada."
+     "Es una práctica breve, de ocho minutos, en la que envías mentalmente deseos de paz, seguridad y felicidad, primero a ti mismo y después a los demás. Es una de las sesiones más cortas de esta categoría y una buena puerta de entrada."
     ],
     [
      "¿Cuánto tiempo necesito?",
@@ -1089,7 +1089,7 @@
      "h2": "Cómo lograr la meditación profunda: por dónde empezar",
      "p": [
       "«El sueño despierto dirigido» y «El desván de los objetos olvidados» duran veinticuatro minutos. «Cuerpo dormido, mente despierta» enseña el estado básico.",
-      "¿Buscas una meditación profunda de 30 minutos? «La biblioteca infinita» dura {max} y es la más larga. Guárdala para cuando las demás te resulten familiares."
+      "¿Buscas una meditación profunda de 30 minutos o más? «La biblioteca infinita» dura {max} y es la más larga. Guárdala para cuando las demás te resulten familiares."
      ]
     }
    ]
@@ -1106,7 +1106,7 @@
    "faq": [
     [
      "¿Qué es un viaje al mundo de abajo?",
-     "Es un viaje de inspiración chamánica: con un tambor imaginado, sigues a un animal y te mueves como él. La sesión dura 30 minutos y es de nivel avanzado: conviene llegar con algo de experiencia."
+     "Es un viaje de inspiración chamánica: con un tambor imaginado, sigues a un animal y te mueves como él. La sesión dura 35 minutos y es de nivel avanzado: conviene llegar con algo de experiencia."
     ],
     [
      "¿La sesión de vidas pasadas habla de reencarnación?",
@@ -1182,7 +1182,7 @@
     ],
     [
      "¿Por qué empezar por aquí antes del viaje astral?",
-     "Porque cada ejercicio aísla una sola sensación y dura como mucho veinte minutos. Así te familiarizas con ellas una a una, sin la presión de lograr una salida completa, antes de pasar a los protocolos más largos de Viaje astral."
+     "Porque cada ejercicio aísla una sola sensación y dura como mucho veinticinco minutos. Así te familiarizas con ellas una a una, sin la presión de lograr una salida completa, antes de pasar a los protocolos más largos de Viaje astral."
     ],
     [
      "¿Con qué frecuencia conviene practicar?",
@@ -1228,7 +1228,7 @@
     {
      "h2": "Desdoblamiento astral paso a paso: ¿por dónde empezar?",
      "p": [
-      "Empieza por «El punto detrás de la cabeza» o «El tobogán», diecinueve minutos. Después, «El imán del techo» y «Sentarse como un fantasma».",
+      "Empieza por «El punto detrás de la cabeza» o «El tobogán», unos veinte minutos. Después, «El imán del techo» y «Sentarse como un fantasma».",
       "Cuando dos de estos gestos te resulten familiares, pasa a los protocolos de proyección astral de la categoría Viaje astral, pensados para una salida astral completa."
      ]
     }
@@ -1396,119 +1396,119 @@
   "antiqueTemple": {
    "slug": "meditacion-inmersiva-templo-antiguo",
    "seo": "Meditación con velas: un templo antiguo bajo la lluvia",
-   "desc": "Meditación con velas en un templo antiguo: sube entre la lluvia y la niebla y medita entre budas de piedra. 19 minutos, gratis, sin anuncios y sin conexión.",
+   "desc": "Meditación con velas en un templo antiguo: sube entre la lluvia y la niebla y medita entre budas de piedra. 24 minutos, gratis, sin anuncios y sin conexión.",
    "h1": "Meditación con velas en un templo antiguo, entre budas gigantes",
    "lead": "Bajo la lluvia empieza esta meditación con velas. Una zorra de leyenda con nueve colas te guía hasta un templo escondido en la montaña. Dentro te esperan velas que flotan y un guardián de mil años. Una pequeña puerta roja da a tu propio paisaje interior."
   },
   "cosmicTemple": {
    "slug": "meditacion-inmersiva-templo-cosmico",
-   "seo": "Meditación cósmica: un templo entre estrellas, 13 min gratis",
-   "desc": "Meditación cósmica para expandir la conciencia: una ballena celeste te lleva a un templo de mármol donde nace una estrella. 13 minutos, gratis y sin anuncios.",
+   "seo": "Meditación cósmica: un templo entre estrellas, 16 min gratis",
+   "desc": "Meditación cósmica para expandir la conciencia: una ballena celeste te lleva a un templo de mármol donde nace una estrella. 16 minutos, gratis y sin anuncios.",
    "h1": "Meditación cósmica: el templo entre las estrellas",
    "lead": "A lomos de una ballena cubierta de estrellas empieza esta meditación cósmica. La ballena te lleva a un templo de mármol suspendido en pleno cosmos. Allí, un reloj de oro te hace viajar millones de años, y bajo tus pies ves nacer una estrella. Es una meditación para expandir la conciencia con imágenes, sin teoría."
   },
   "crystalCave": {
    "slug": "meditacion-inmersiva-gruta-de-cristal",
    "seo": "Meditación con cristales: la gruta de cristal infinita",
-   "desc": "Meditación con cristales en una gruta infinita, pensada para la claridad mental: cristales luminosos y estanques quietos como espejos. 16 minutos, gratis.",
+   "desc": "Meditación con cristales en una gruta infinita, pensada para la claridad mental: cristales luminosos y estanques quietos como espejos. 21 minutos, gratis.",
    "h1": "Meditación con cristales en una gruta de cristal infinita",
    "lead": "Una exhalación basta para cruzar la roca y empezar esta meditación con cristales. Dentro, en una cueva gigante y luminosa, te esperan una mariposa de cristal y una sirena. Luego, un pequeño dragón te acompaña hasta una ciudad en miniatura donde todos cantan contigo. Es una meditación de claridad mental, para soltar lo que pesa."
   },
   "galaxy": {
    "slug": "meditacion-guiada-viaje-por-la-galaxia",
    "seo": "Meditación del universo para soltar: viaje por la galaxia",
-   "desc": "Meditación del universo para soltar lo que pesa: un tren de luz, los anillos de Saturno, estrellas fugaces y un mercado en un asteroide. 19 minutos, gratis.",
+   "desc": "Meditación del universo para soltar lo que pesa: un tren de luz, los anillos de Saturno, estrellas fugaces y un mercado en un asteroide. 24 minutos, gratis.",
    "h1": "Meditación del universo: viaje guiado a través de la galaxia",
    "lead": "En esta meditación del universo, un tren de luz cruza contigo la galaxia. Pasas por los anillos de Saturno, entre cientos de estrellas fugaces, hasta un mercado nocturno en un asteroide. Muy lejos de casa, dejas ir lo que pesa: es también una meditación para soltar."
   },
   "earthCore": {
    "slug": "meditacion-arraigo-corazon-de-la-tierra",
-   "seo": "Meditación de arraigo: 15 minutos al corazón de la Tierra",
-   "desc": "Meditación de arraigo para conectar con la madre Tierra: baja por cavernas de cristal y ríos de luz hasta el corazón de la Tierra. 15 minutos, gratis.",
+   "seo": "Meditación de arraigo: 19 minutos al corazón de la Tierra",
+   "desc": "Meditación de arraigo para conectar con la madre Tierra: baja por cavernas de cristal y ríos de luz hasta el corazón de la Tierra. 19 minutos, gratis.",
    "h1": "Meditación de arraigo: viaje al Corazón de la Tierra",
    "lead": "Esta meditación de arraigo te invita a conectar con la madre Tierra. Bajo la roca se esconde un mundo hueco, iluminado por un sol interior de color miel. Entre helechos gigantes, un huevo de ámbar late con la Tierra hasta que nace un pequeño dragón."
   },
   "antarcticBase": {
    "slug": "meditacion-inmersiva-santuario-helado",
    "seo": "Meditación de invierno y silencio: santuario bajo el hielo",
-   "desc": "Meditación de invierno y del silencio bajo el hielo de la Antártida: un zorro polar luminoso te guía hasta un corazón de cristal. 15 minutos, gratis.",
+   "desc": "Meditación de invierno y del silencio bajo el hielo de la Antártida: un zorro polar luminoso te guía hasta un corazón de cristal. 20 minutos, gratis.",
    "h1": "Meditación de invierno en la Antártida: el santuario helado",
    "lead": "Esta meditación de invierno, que es también una meditación del silencio, te lleva bajo kilómetros de hielo. Allí, un zorro polar luminoso te guía hasta un santuario que nadie ha pisado en miles de años. Late en él un corazón de cristal, y un libro helado te muestra la ciudad de quienes lo construyeron."
   },
   "skyIsland": {
    "slug": "meditacion-inmersiva-isla-flotante",
-   "seo": "Meditación del lugar seguro: tu isla sobre las nubes, 19 min",
-   "desc": "Meditación del lugar seguro: una visualización guiada de tu isla sobre las nubes, con cascadas flotantes y un árbol milenario. 19 minutos, gratis.",
+   "seo": "Meditación del lugar seguro: tu isla sobre las nubes, 25 min",
+   "desc": "Meditación del lugar seguro: una visualización guiada de tu isla sobre las nubes, con cascadas flotantes y un árbol milenario. 25 minutos, gratis.",
    "h1": "Meditación del lugar seguro: la isla flotante, tu santuario interior",
    "lead": "Esta meditación del lugar seguro empieza en un puente de nubes. Lo cruzas hasta tu propia isla, suspendida al atardecer sobre el mundo. Es una visualización del lugar seguro ya dibujada para ti: volarás con un gran pájaro, y un ciervo alado te dará una semilla para hacer nacer otra isla."
   },
   "zenGarden": {
    "slug": "meditacion-guiada-jardin-zen",
    "seo": "Meditación zen guiada en un jardín zen japonés, gratis",
-   "desc": "Meditación zen guiada en un jardín zen japonés: senderos de piedra, cerezos en flor, carpas y arena rastrillada. 18 minutos, gratis y sin anuncios.",
+   "desc": "Meditación zen guiada en un jardín zen japonés: senderos de piedra, cerezos en flor, carpas y arena rastrillada. 23 minutos, gratis y sin anuncios.",
    "h1": "Meditación zen guiada: el jardín zen, entre cerezos y carpas",
    "lead": "Esta meditación zen guiada empieza tras la lluvia, cuando un jardín zen japonés se abre para ti. Un cerezo florece de golpe y las carpas suben a comer tu arroz. Más tarde, el té de un viejo jardinero deja escapar un vapor con forma de dragón."
   },
   "atlantis": {
    "slug": "meditacion-inmersiva-atlantida",
-   "seo": "Meditación del mar: viaje inmersivo a la Atlántida, 18 min",
-   "desc": "Meditación del mar: respira bajo el agua y recorre la Atlántida a lomos de un caballito de mar dorado. 18 minutos, gratis, sin anuncios y sin conexión.",
+   "seo": "Meditación del mar: viaje inmersivo a la Atlántida, 22 min",
+   "desc": "Meditación del mar: respira bajo el agua y recorre la Atlántida a lomos de un caballito de mar dorado. 22 minutos, gratis, sin anuncios y sin conexión.",
    "h1": "Meditación del mar: la Atlántida, ciudad sumergida",
    "lead": "Descubre que puedes respirar bajo el agua: así empieza esta meditación del mar. Un gran caballito de mar dorado te pasea por la Atlántida, una ciudad antigua en el fondo del mar. Una perla guarda uno de tus recuerdos. Al caer la noche, la ciudad entera se enciende como un cielo de estrellas."
   },
   "himalayanMonastery": {
    "slug": "meditacion-monasterio-al-amanecer",
    "seo": "Meditación para empezar el día: amanecer en un monasterio",
-   "desc": "Meditación para empezar el día, al amanecer, en un monasterio de montaña: cumbres nevadas, banderas de oración y la primera luz dorada. 18 minutos, gratis.",
+   "desc": "Meditación para empezar el día, al amanecer, en un monasterio de montaña: cumbres nevadas, banderas de oración y la primera luz dorada. 23 minutos, gratis.",
    "h1": "Meditación para empezar el día: el monasterio al amanecer",
    "lead": "Esta meditación para empezar el día comienza de noche y termina al amanecer. Un viejo monje te abre la puerta de su monasterio, en lo alto de la montaña. Con él haces girar las ruedas de oración, tomas té en un balcón y ves el alba encender las cumbres."
   },
   "celestialLibrary": {
    "slug": "meditacion-inmersiva-biblioteca-celeste",
-   "seo": "Biblioteca akáshica: meditación guiada de 13 minutos, gratis",
-   "desc": "Biblioteca akáshica: meditación akáshica entre libros luminosos y escaleras de caracol, bajo constelaciones en movimiento. 13 minutos, gratis, sin anuncios.",
+   "seo": "Biblioteca akáshica: meditación guiada de 17 minutos, gratis",
+   "desc": "Biblioteca akáshica: meditación akáshica entre libros luminosos y escaleras de caracol, bajo constelaciones en movimiento. 17 minutos, gratis, sin anuncios.",
    "h1": "La biblioteca akáshica: meditación en una biblioteca celeste",
    "lead": "Tras una gran puerta se abre esta biblioteca akáshica, suspendida fuera del mundo. Es una meditación akáshica hecha de imágenes: cada libro vuela hasta su lector sin equivocarse. Una salamandra de fuego te acompaña, y un libro dorado te deja asomarte a un futuro posible."
   },
   "desertOasis": {
    "slug": "meditacion-inmersiva-oasis-del-desierto",
-   "seo": "Meditación de la luna: 13 minutos en un oasis del desierto",
-   "desc": "Meditación de la luna en un oasis del desierto, para una noche de luna llena: agua luminosa, una luna inmensa y un cielo de estrellas. 13 minutos, gratis.",
+   "seo": "Meditación de la luna: 17 minutos en un oasis del desierto",
+   "desc": "Meditación de la luna en un oasis del desierto, para una noche de luna llena: agua luminosa, una luna inmensa y un cielo de estrellas. 17 minutos, gratis.",
    "h1": "Meditación de la luna: el oasis del desierto bajo las estrellas",
    "lead": "Al caer la noche, mejor aún si hay luna llena, esta meditación de la luna te lleva entre las dunas, a lomos de un camello blanco. Llegas a un oasis escondido. Allí te esperan un té de menta y una lámpara llena de mariposas de luz. Bajo el agua del estanque se esconde un jardín secreto."
   },
   "treeOfConsciousness": {
    "slug": "meditacion-arbol-de-la-conciencia",
    "seo": "Meditación del árbol de la conciencia, guiada y gratis",
-   "desc": "Meditación del árbol para conectar con la naturaleza: siéntate entre las raíces de un árbol luminoso, unido a todo lo que vive. 18 minutos, gratis.",
+   "desc": "Meditación del árbol para conectar con la naturaleza: siéntate entre las raíces de un árbol luminoso, unido a todo lo que vive. 22 minutos, gratis.",
    "h1": "Meditación del árbol de la conciencia",
    "lead": "De noche, en el corazón de un bosque que brilla, empieza esta meditación del árbol, pensada para conectar con la naturaleza sin salir de casa. Un tronco inmenso late bajo tu mano. Su guardián de musgo te muestra raíces que llegan a cada ser vivo. Y una hoja guarda un mundo donde todos se cuidan."
   },
   "jungleRuins": {
    "slug": "meditacion-inmersiva-ruinas-en-la-selva",
    "seo": "Meditación en la selva: viaje inmersivo a ruinas ocultas",
-   "desc": "Meditación en la selva con sonidos de la selva tropical: un templo cubierto de vegetación, cascadas sobre la piedra y símbolos luminosos. 18 minutos, gratis.",
+   "desc": "Meditación en la selva con sonidos de la selva tropical: un templo cubierto de vegetación, cascadas sobre la piedra y símbolos luminosos. 23 minutos, gratis.",
    "h1": "Meditación en la selva: las ruinas olvidadas",
    "lead": "Detrás de la bruma duerme una ciudad perdida bajo los árboles. Esta meditación en la selva te lleva hasta ella, entre los sonidos de la selva: agua que cae, insectos, un trueno lejano. Un monito de luz te guía hasta una ondina y un océano escondido, y al final plantas un árbol que cubre sus ruinas."
   },
   "mushroomForest": {
    "slug": "meditacion-inmersiva-bosque-de-los-suenos",
-   "seo": "Meditación guiada del bosque encantado: 16 minutos, gratis",
-   "desc": "Meditación del bosque encantado: una visualización guiada entre hongos gigantes, un hada y un pulpo luminoso. 16 minutos para soñar despierto, gratis.",
+   "seo": "Meditación guiada del bosque encantado: 21 minutos, gratis",
+   "desc": "Meditación del bosque encantado: una visualización guiada entre hongos gigantes, un hada y un pulpo luminoso. 21 minutos para soñar despierto, gratis.",
    "h1": "Meditación del bosque encantado: sueña despierto entre criaturas de luz",
    "lead": "Cierra los ojos y empieza esta meditación del bosque encantado: luz violeta y rosa, hongos gigantes que brillan como farolillos. Es una visualización guiada del bosque, pero de un bosque de sueño. Un hada aterriza en tu mano y una galaxia te regala una palabra. Luego, un pulpo de luz te pasea por encima de los árboles."
   },
   "mirrorDimension": {
    "slug": "meditacion-inmersiva-dimension-de-espejos",
-   "seo": "Conciencia testigo: meditación de espejos infinitos, 16 min",
-   "desc": "Conciencia testigo: una meditación del espejo para observar los pensamientos desde fuera, entre espejos infinitos y luz blanca. 16 minutos, gratis.",
+   "seo": "Conciencia testigo: meditación de espejos infinitos, 20 min",
+   "desc": "Conciencia testigo: una meditación del espejo para observar los pensamientos desde fuera, entre espejos infinitos y luz blanca. 20 minutos, gratis.",
    "h1": "Meditación de los espejos y la conciencia testigo",
    "lead": "En esta meditación del espejo, flotas en una luz blanca donde los espejos se multiplican sin fin. Un animal guía sale de uno de ellos y te lleva por mundos imposibles. Llegas a un espejo antiguo que guarda lo que sueltas. Al final descansas en la conciencia testigo, la que mira sin juzgar."
   },
   "wolfForest": {
    "slug": "meditacion-inmersiva-espiritus-lobo",
    "seo": "Animal de poder: el lobo espiritual, una meditación gratis",
-   "desc": "¿Tu animal de poder es el lobo? Un lobo espiritual te guía bajo una luna gigante y corres con su manada por la nieve: 15 minutos de meditación, gratis.",
+   "desc": "¿Tu animal de poder es el lobo? Un lobo espiritual te guía bajo una luna gigante y corres con su manada por la nieve: 19 minutos de meditación, gratis.",
    "h1": "Tu animal de poder, el lobo: meditación en el bosque nevado",
    "lead": "¿Y si tu animal de poder fuera el lobo? Bajo una luna gigantesca, un lobo espiritual, transparente y lleno de estrellas, abre para ti un camino en el bosque nevado. Quizá sea tu animal tótem. Con su manada corres sin esfuerzo. Después de aullar a la luna, subes por un puente de aurora hasta un planeta lejano."
   }
