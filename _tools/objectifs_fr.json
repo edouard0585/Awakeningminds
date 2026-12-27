@@ -95,6 +95,10 @@
     [
      "reves01",
      "À réserver aux personnes qui veulent explorer leurs rêves, plutôt qu’à l’endormissement rapide."
+    ],
+    [
+     "dragon06",
+     "Détente du corps près d’un petit dragon endormi ; la séance se termine sans réveil final."
     ]
    ],
    "a_venir": [],
@@ -118,7 +122,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Écoute hors ligne",
@@ -314,6 +318,10 @@
     [
      "visual07",
      "Invite à une évasion mentale dans un endroit connu."
+    ],
+    [
+     "dragon04",
+     "Fait respirer lentement, au rythme des ailes d’un dragon."
     ]
    ],
    "a_venir": [],
@@ -339,7 +347,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Sons d’ambiance",
@@ -589,7 +597,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Créateur de méditations",
@@ -798,7 +806,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Historique et réflexions",
@@ -1119,7 +1127,7 @@
    ],
    "etapes": [
     "Pose les bases avec « La reconnaissance des sept chakras » (28 min), puis « L’alignement des sept chakras » (30 min), pour connaître la carte avant de l’explorer.",
-    "Choisis une voie qui t’attire : un lieu sacré avec « Au centre de Stonehenge » (13 min), le bouddhisme avec « Le voyage de Sudhana » (30 min), le chamanisme avec « La quête de vision » (30 min).",
+    "Choisis une voie qui t’attire : un lieu sacré avec « Au centre de Stonehenge » (13 min), le bouddhisme avec « Le voyage de Sudhana » (30 min), le chamanisme avec « La quête de vision » (29 min).",
     "Après chaque voyage, note dans le carnet des guides les figures rencontrées, et range dans ta collection les objets symboliques reçus, avec leur sens pour toi.",
     "Quand tu te sens prêt, aborde le troisième œil avec « Le troisième œil et les deux yeux » (26 min), puis les séances avancées de Cosmique & Vide."
    ],
@@ -1374,7 +1382,7 @@
      {
       "periode": "Semaine 1",
       "titre": "Entrer dans le silence des lieux sacrés",
-      "texte": "Commence par des séances courtes et contemplatives. « Sous l’arbre de la Bodhi » (17 min) t’assoit là où la tradition situe l’éveil du Bouddha. « Au centre de Stonehenge » (13 min) te fait regarder la lumière révéler les pierres, une à une. « La grotte de glace bleue » (14 min) t’offre un air d’une pureté absolue et un grand silence.",
+      "texte": "Commence par des séances courtes et contemplatives. « Sous l’arbre de la Bodhi » (17 min) t’assoit là où la tradition situe l’éveil du Bouddha. « Au centre de Stonehenge » (13 min) te fait regarder la lumière révéler les pierres, une à une. « La grotte de glace bleue » (13 min) t’offre un air d’une pureté absolue et un grand silence.",
       "seances": [
        "lieux01",
        "lieux05",
@@ -1403,7 +1411,7 @@
      {
       "periode": "Semaines 3 et 4",
       "titre": "Rencontrer tes guides intérieurs",
-      "texte": "Deux semaines pour les guides, ces figures de sagesse que tu fais vivre en toi. « Le guide de lumière » (24 min) t’offre sa chaleur, que tu gardes quand il se retire. « Le nom et le signe » (16 min) te confie un nom et un objet pour retrouver cet état. Puis « Le conseil des guides » (26 min) t’aide à regarder un problème sous plusieurs angles.",
+      "texte": "Deux semaines pour les guides, ces figures de sagesse que tu fais vivre en toi. « Le guide de lumière » (24 min) t’offre sa chaleur, que tu gardes quand il se retire. « Le nom et le signe » (15 min) te confie un nom et un objet pour retrouver cet état. Puis « Le conseil des guides » (26 min) t’aide à regarder un problème sous plusieurs angles.",
       "seances": [
        "guides03",
        "guides04",
@@ -1442,7 +1450,7 @@
       "fonctions": [
        "Mondes immersifs"
       ],
-      "geste": "Garde un jour de repos entre deux séances avancées. Ce jour-là, préfère un monde immersif, comme Le Temple Cosmique (13 min).",
+      "geste": "Garde un jour de repos entre deux séances avancées. Ce jour-là, préfère un monde immersif, comme Le Temple Cosmique (12 min).",
       "repere": "Quand tu passes du dehors au dedans en quelques respirations, ton chemin peut continuer seul, à ton rythme."
      }
     ],
@@ -1457,13 +1465,13 @@
    "titre_court": "Transe, voyage astral",
    "accroche": "Explore la transe, ton imaginaire et la sensation de quitter ton corps, pas à pas et à ton rythme.",
    "pitch": [
-    "Le tambour qui bat, un animal qui ouvre le chemin, un monde d’en bas qui s’éclaire : la transe chamanique n’est pas réservée aux initiés. « Voyage au monde d’en bas » (30 min) te fait suivre un animal au son du tambour, et « La quête de vision » (30 min) t’apprend à attendre ce qui doit être vu. Aucune substance : ton souffle, ton attention, ton imagination.",
+    "Le tambour qui bat, un animal qui ouvre le chemin, un monde d’en bas qui s’éclaire : la transe chamanique n’est pas réservée aux initiés. « Voyage au monde d’en bas » (30 min) te fait suivre un animal au son du tambour, et « La quête de vision » (29 min) t’apprend à attendre ce qui doit être vu. Aucune substance : ton souffle, ton attention, ton imagination.",
     "Apprendre le voyage astral demande un entraînement progressif. Les cinq exercices de Micro-Détachement, comme « L’aimant au plafond » (17 min), t’apprennent les premières sensations. Viennent ensuite les protocoles de Voyage Astral, comme « Astral · La Corde » (29 min). Et « Astral · Cible à vérifier » (19 min) te propose de confronter tes perceptions à une vérification.",
     "Le chamanisme et les voyages intérieurs laissent des traces : le carnet des guides garde les présences rencontrées, ta collection d’objets symboliques ce que tu en rapportes. Ajoute un son d’ambiance sous la voix, choisis ta voix et ton rythme, puis écoute hors ligne, sans être dérangé. Le tout gratuitement, sans abonnement ni publicité."
    ],
    "etapes": [
     "Commence par une séance de niveau intermédiaire, comme « La spirale aux 33 niveaux » (24 min) : le rythme du compte te porte vers un état d’absorption, sans rien forcer.",
-    "Côté chamanisme, trace d’abord « Le cercle de protection » (23 min), puis pars pour « La quête de vision » (30 min). Note ensuite dans le carnet des guides ce que tu as rencontré.",
+    "Côté chamanisme, trace d’abord « Le cercle de protection » (22 min), puis pars pour « La quête de vision » (29 min). Note ensuite dans le carnet des guides ce que tu as rencontré.",
     "Pour le voyage astral, fais d’abord les cinq séances de Micro-Détachement, de « L’aimant au plafond » à « S’asseoir fantôme », avant les longs protocoles de Voyage Astral.",
     "Installe-toi allongé, au calme, avec un casque si possible. Passe en mode avion : les séances téléchargées fonctionnent hors ligne, sans rien pour te tirer de ta transe."
    ],
@@ -1658,7 +1666,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Écoute hors ligne",
@@ -1690,7 +1698,7 @@
      {
       "periode": "Jours 7 à 12",
       "titre": "Faire tes premiers voyages chamaniques",
-      "texte": "Ici, le chamanisme s’explore par l’imagination. Ouvre chaque voyage avec « Le cercle de protection » (23 min), qui trace autour de toi un espace rassurant, à partir d’un élément qui t’appelle. Puis « Le retour avec un objet de pouvoir » (30 min) te ramène d’un voyage avec un objet imaginaire qui porte une intention.",
+      "texte": "Ici, le chamanisme s’explore par l’imagination. Ouvre chaque voyage avec « Le cercle de protection » (22 min), qui trace autour de toi un espace rassurant, à partir d’un élément qui t’appelle. Puis « Le retour avec un objet de pouvoir » (30 min) te ramène d’un voyage avec un objet imaginaire qui porte une intention.",
       "seances": [
        "shaman03",
        "shaman04"
@@ -1847,6 +1855,14 @@
     [
      "corpsc04",
      "Stabilise les formes mentales."
+    ],
+    [
+     "dragon08",
+     "Initie à la visualisation, un sens après l’autre."
+    ],
+    [
+     "dragon02",
+     "Entraîne l’attention sur le vol d’un colibri."
     ]
    ],
    "a_venir": [
@@ -1869,7 +1885,7 @@
     [
      "Catalogue multithématique",
      "Catalogue multithématique",
-     "Naviguer entre 20 catégories et plusieurs niveaux, des séances express aux parcours avancés."
+     "Naviguer entre 21 catégories et plusieurs niveaux, des séances express aux parcours avancés."
     ],
     [
      "Recherche par mot-clé",
@@ -1879,7 +1895,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Historique et réflexions",
@@ -1989,7 +2005,7 @@
    "titre_court": "Bouddhisme et qi gong",
    "accroche": "Explore la sagesse, la compassion et l’attention du bouddhisme, puis les gestes lents du qi gong chinois.",
    "pitch": [
-    "Pas besoin de partir dans un monastère pour découvrir la philosophie bouddhiste. MeditaDream te fait voyager avec les grandes figures du bouddhisme : Tārā, qui montre la sortie de huit grands dangers, Mañjuśrī, dont l’épée tranche les pensées qui tournent en boucle, et Avalokiteśvara aux onze visages. Huit séances de 20 à 30 minutes, guidées en français, à pratiquer chez toi.",
+    "Pas besoin de partir dans un monastère pour découvrir la philosophie bouddhiste. MeditaDream te fait voyager avec les grandes figures du bouddhisme : Tārā, qui montre la sortie de huit grands dangers, Mañjuśrī, dont l’épée tranche les pensées qui tournent en boucle, et Avalokiteśvara aux onze visages. Huit séances de 19 à 29 minutes, guidées en français, à pratiquer chez toi.",
     "Le qi gong, lui, passe par le corps. « Les mains qui chauffent » (20 min) t’apprend à sentir une chaleur entre les paumes, « L’arbre immobile » (23 min) à tenir debout sans forcer, « La danse du Qi » (25 min) à bouger lentement. Prolonge le voyage « Sous l’arbre de la Bodhi » (17 min) ou dans « Le sanctuaire taoïste dans les montagnes » (15 min).",
     "La Bibliothèque t’apprend la posture et le souffle en leçons illustrées. Le Jardin Zen évoque le zen, bouddhisme japonais de l’assise et du silence. Le Monastère à l’Aube, avec ses moulins à prières, rappelle le bouddhisme tibétain. Garde tes prises de conscience dans ton journal spirituel. Tout est gratuit, sans abonnement, et fonctionne hors ligne une fois téléchargé."
    ],
@@ -2111,7 +2127,7 @@
     [
      "Catalogue multithématique",
      "Catalogue multithématique",
-     "Naviguer entre 20 catégories et plusieurs niveaux, des séances express aux parcours avancés."
+     "Naviguer entre 21 catégories et plusieurs niveaux, des séances express aux parcours avancés."
     ],
     [
      "Mondes immersifs",
@@ -2299,6 +2315,10 @@
     [
      "consci05",
      "Stimule des associations créatives."
+    ],
+    [
+     "dragon07",
+     "Ramène à une petite flamme chaque fois que l’esprit s’éloigne."
     ]
    ],
    "a_venir": [],
@@ -2311,7 +2331,7 @@
     [
      "Catalogue multithématique",
      "Catalogue multithématique",
-     "Naviguer entre 20 catégories et plusieurs niveaux, des séances express aux parcours avancés."
+     "Naviguer entre 21 catégories et plusieurs niveaux, des séances express aux parcours avancés."
     ],
     [
      "Bibliothèque pédagogique",
@@ -2321,7 +2341,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Créateur de méditations",
@@ -2503,6 +2523,14 @@
     [
      "buddhi07",
      "Invite à réfléchir à son évolution."
+    ],
+    [
+     "dragon10",
+     "Offre un abri sous les ailes d’un dragon, et des mots bienveillants."
+    ],
+    [
+     "dragon09",
+     "Part d’une intention et choisit un petit geste pour demain."
     ]
    ],
    "a_venir": [
@@ -2704,7 +2732,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Sons d’ambiance",
@@ -2899,7 +2927,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Respect de la vie privée",
@@ -2983,8 +3011,8 @@
    "titre_court": "Mondes immersifs",
    "accroche": "Pars en voyage intérieur : des décors à imaginer, des sons qui t’enveloppent et un vrai moment de contemplation.",
    "pitch": [
-    "Ferme les yeux. Tu descends dans une mer chaude où tu respires sans effort, et un hippocampe doré t’emmène vers une cité de nacre. Ou tu montes dans un train de lumière, entre les anneaux de Saturne. Voici les 17 mondes immersifs de MeditaDream : de vraies histoires de 13 à 20 minutes, chacune avec ses sons et sa lumière.",
-    "Envie d’un voyage intérieur plus long ? Les mini-aventures t’emmènent ailleurs dans le temps : « Versailles — Une journée en 1700 » (30 min), à la cour du Roi-Soleil, ou « Japon — Sur la route de Kyoto en 1600 » (34 min), tous tes sens en éveil. « La planète inconnue » (17 min) et « Le train des souvenirs » (23 min) jouent avec ta curiosité et ta mémoire.",
+    "Ferme les yeux. Tu descends dans une mer chaude où tu respires sans effort, et un hippocampe doré t’emmène vers une cité de nacre. Ou tu montes dans un train de lumière, entre les anneaux de Saturne. Voici les 17 mondes immersifs de MeditaDream : de vraies histoires de 12 à 19 minutes, chacune avec ses sons et sa lumière.",
+    "Envie d’un voyage intérieur plus long ? Les mini-aventures t’emmènent ailleurs dans le temps : « Versailles — Une journée en 1700 » (30 min), à la cour du Roi-Soleil, ou « Japon — Sur la route de Kyoto en 1600 » (34 min), tous tes sens en éveil. « La planète inconnue » (17 min) et « Le train des souvenirs » (22 min) jouent avec ta curiosité et ta mémoire.",
     "Prolonge la visualisation après le voyage : crée ton propre sanctuaire, avec son décor, son nom et son ambiance, et garde dans ta collection les objets symboliques reçus en route. Ton dragon grandit à chaque minute. Choisis ta voix et ton rythme, puis pars hors ligne, même en avion. C’est gratuit, sans abonnement, sans publicité."
    ],
    "etapes": [
@@ -2996,7 +3024,7 @@
    "faq": [
     [
      "Comment utiliser MeditaDream pour s’évader avec la méditation immersive ?",
-     "Ouvre les mondes immersifs et choisis-en un selon ton envie du moment : calme, mystère ou émerveillement. Chaque voyage dure de 13 à 20 minutes, avec sa propre ambiance sonore. Pour aller plus loin, essaie les mini-aventures, jusqu’à 34 minutes. Après le voyage, crée ton sanctuaire et garde tes objets symboliques, pour revenir quand tu veux."
+     "Ouvre les mondes immersifs et choisis-en un selon ton envie du moment : calme, mystère ou émerveillement. Chaque voyage dure de 12 à 19 minutes, avec sa propre ambiance sonore. Pour aller plus loin, essaie les mini-aventures, jusqu’à 50 minutes. Après le voyage, crée ton sanctuaire et garde tes objets symboliques, pour revenir quand tu veux."
     ],
     [
      "Faut-il savoir visualiser pour profiter d’une méditation immersive ?",
@@ -3004,7 +3032,7 @@
     ],
     [
      "Quel monde choisir pour un premier voyage ?",
-     "Commence par un monde court et doux, comme L’Oasis du Désert (13 min), avec son chameau blanc et son bassin d’étoiles. Si tu aimes les grands espaces, Voyage à Travers la Galaxie (19 min) t’emmène dans un train de lumière. Pour un refuge, L’Île Flottante (20 min) t’attend au-dessus des nuages, avec son cerf blanc ailé."
+     "Commence par un monde court et doux, comme L’Oasis du Désert (13 min), avec son chameau blanc et son bassin d’étoiles. Si tu aimes les grands espaces, Voyage à Travers la Galaxie (19 min) t’emmène dans un train de lumière. Pour un refuge, L’Île Flottante (19 min) t’attend au-dessus des nuages, avec son cerf blanc ailé."
     ]
    ],
    "seances": [
@@ -3023,6 +3051,22 @@
     [
      "miniav04",
      "Voyage contemplatif dans un Japon imaginé."
+    ],
+    [
+     "miniav05",
+     "Marche dans les roches rouges de Sedona, avec un vieux gardien."
+    ],
+    [
+     "miniav06",
+     "Visite lente des jardins du Taj Mahal, avec un jardinier artiste."
+    ],
+    [
+     "dragon01",
+     "Vol au-dessus de la savane et des chutes Victoria."
+    ],
+    [
+     "dragon03",
+     "Promenade dans une forêt enchantée, par les couleurs, les sons et les parfums."
     ]
    ],
    "a_venir": [],
@@ -3064,7 +3108,7 @@
     [
      "Voix, langues et rythme",
      "Voix, langues et rythme",
-     "Choisir parmi le français, l’anglais et l’espagnol, deux voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
+     "Choisir parmi le français, l’anglais et l’espagnol, deux ou trois voix par langue, une vitesse de 0,75× à 1× et des pauses adaptées."
     ],
     [
      "Écoute hors ligne",
@@ -3091,7 +3135,7 @@
      {
       "periode": "Semaine 1",
       "titre": "Partir pour de courts voyages",
-      "texte": "Commence par des voyages courts. La Bibliothèque Céleste (14 min) t’ouvre une bibliothèque où les livres volent seuls jusqu’à leurs lecteurs. Le Temple Cosmique (13 min) t’élève dans la nuit violette, sur le dos d’une baleine céleste. En fin de semaine, « La planète inconnue » (17 min) te laisse explorer un monde où chaque question change ton regard.",
+      "texte": "Commence par des voyages courts. La Bibliothèque Céleste (13 min) t’ouvre une bibliothèque où les livres volent seuls jusqu’à leurs lecteurs. Le Temple Cosmique (12 min) t’élève dans la nuit violette, sur le dos d’une baleine céleste. En fin de semaine, « La planète inconnue » (17 min) te laisse explorer un monde où chaque question change ton regard.",
       "seances": [
        "miniav02"
       ],
@@ -3104,7 +3148,7 @@
      {
       "periode": "Semaine 2",
       "titre": "Voyager dans ta propre histoire",
-      "texte": "Cette semaine, le voyage passe par ta mémoire. « Le train des souvenirs » (23 min) te fait regarder défiler, gare après gare, les habitudes, les goûts et les décisions qui ont fait ta vie. Entre deux trains, glisse un monde plus onirique, comme La Forêt des Rêves (17 min), où tu suis une rivière de lumière avant de survoler les arbres. Entre deux voyages, retrouve la rivière et le [chant des oiseaux](/fr/outils/bruit-blanc-sons-relaxants.html) dans notre mélangeur en ligne.",
+      "texte": "Cette semaine, le voyage passe par ta mémoire. « Le train des souvenirs » (22 min) te fait regarder défiler, gare après gare, les habitudes, les goûts et les décisions qui ont fait ta vie. Entre deux trains, glisse un monde plus onirique, comme La Forêt des Rêves (17 min), où tu suis une rivière de lumière avant de survoler les arbres. Entre deux voyages, retrouve la rivière et le [chant des oiseaux](/fr/outils/bruit-blanc-sons-relaxants.html) dans notre mélangeur en ligne.",
       "seances": [
        "miniav01"
       ],
@@ -3117,7 +3161,7 @@
      {
       "periode": "Semaine 3",
       "titre": "Remonter le temps jusqu’à Versailles",
-      "texte": "Place à une immersion historique. « Versailles — Une journée en 1700 » (30 min) te fait vivre une journée entière à la cour, entre les salutations et les regards, autour d’un seul homme. Les autres soirs, alterne avec un monde d’aventure, comme Les Ruines Oubliées (19 min), où un petit singe de lumière te guide dans une cité reprise par la jungle.",
+      "texte": "Place à une immersion historique. « Versailles — Une journée en 1700 » (30 min) te fait vivre une journée entière à la cour, entre les salutations et les regards, autour d’un seul homme. Les autres soirs, alterne avec un monde d’aventure, comme Les Ruines Oubliées (18 min), où un petit singe de lumière te guide dans une cité reprise par la jungle.",
       "seances": [
        "miniav03"
       ],
@@ -3141,7 +3185,7 @@
       "repere": "Quand tu sais vers quel monde partir selon ta journée, et que ton sanctuaire t’attend, le défi est relevé."
      }
     ],
-    "apres": "Garde un voyage par semaine. Explore les mondes que tu n’as pas encore visités, comme Le Sanctuaire Gelé (16 min), et reviens à ton sanctuaire quand tu veux."
+    "apres": "Garde un voyage par semaine. Explore les mondes que tu n’as pas encore visités, comme Le Sanctuaire Gelé (15 min), et reviens à ton sanctuaire quand tu veux."
    }
   }
  }

@@ -19,7 +19,7 @@ import html, json, os, re
 
 T = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(T)
-SORTIE = False
+SORTIE = True
 
 THEMES = ('essentiel', 'outils', 'defis', 'dragon', 'meditations', 'journaux')
 # famille : (icône, description en fr, en, es)

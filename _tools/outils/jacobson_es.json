@@ -130,7 +130,9 @@
   "jauge": "Tensión",
   "legere": "suave",
   "sec": "{n} s",
-  "rappel": "Recordármelo cada día", "rappel_titre": "Tu sesión: {s}", "rappel_fichier": "recordatorio-sesion",
+  "rappel": "Recordármelo cada día",
+  "rappel_titre": "Tu sesión: {s}",
+  "rappel_fichier": "recordatorio-sesion",
   "rappel_ok": "Un aviso cada día a las {h}, la hora en que empezaste. Abre el archivo para añadirlo a tu calendario.",
   "rappel_desc": "Tu sesión te espera en MeditaDream.",
   "sombre": "Pantalla oscura durante la sesión",
@@ -296,7 +298,7 @@
   "bandeau": "{meds} meditaciones guiadas, también para dormir. Gratis, sin anuncios ni cuenta.",
   "p": [
    "Esta relajación abre la sesión «Astral · La Cuerda» de la app. Después de soltar el cuerpo, la voz sigue hacia un viaje astral guiado.",
-   "Para dormir, «Viaje hacia el sueño» relaja el cuerpo zona por zona durante 27 minutos. Y si tienes poco tiempo, una sesión de 3 minutos va a lo esencial."
+   "Para dormir, «Viaje hacia el sueño» relaja el cuerpo zona por zona durante 31 minutos. Y si tienes poco tiempo, una sesión de 3 minutos va a lo esencial."
   ],
   "seances": [
    "4minut05",
@@ -349,7 +351,7 @@
   ],
   [
    "¿Hay una relajación muscular progresiva en audio más larga?",
-   "En la app MeditaDream, «Viaje hacia el sueño» relaja todo el cuerpo en 27 minutos. La app es gratis, sin anuncios ni cuenta."
+   "En la app MeditaDream, «Viaje hacia el sueño» relaja todo el cuerpo en 31 minutos. La app es gratis, sin anuncios ni cuenta."
   ]
  ]
 }

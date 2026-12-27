@@ -139,6 +139,63 @@
     }
    ]
   },
+  "dragonMeditations": {
+   "slug": "guided-dragon-meditation",
+   "seo": "Guided Dragon Meditation: {n} Short Journeys to Try",
+   "desc": "Guided dragon meditation for beginners: breathe with your dragon, fly over Victoria Falls or watch its flame. {n} sessions of {min} to {max} minutes, free.",
+   "h1": "Guided dragon meditation: {n} journeys with your dragon",
+   "intro": [
+    "A guided dragon meditation gives your attention somewhere to land. You climb on its back, lean against its warm side or watch the small flame it breathes out, and the voice takes care of the rest. Meditate with Your Dragon brings together {n} of these sessions, from {min} to {max} minutes each.",
+    "They are all marked as beginner. Each one practices a single skill inside a story: steady breathing, returning to one point or letting the body rest. There is nothing to believe and nothing to get right."
+   ],
+   "faq": [
+    [
+     "Do I need to see the dragon clearly?",
+     "No. Some people picture a dragon in full color, others only feel its warmth or hear its wings. Both work. The voice describes the scene, and you follow it in your own way."
+    ],
+    [
+     "Is dragon breath the same as breath of fire?",
+     "No. Breath of fire is a fast, forceful breathing exercise from yoga. The Dragon’s Breath is the opposite: slow and quiet, in for four and out for six, and never forced."
+    ],
+    [
+     "Is there a dragon meditation for kids?",
+     "The app is made for adults and older teens. For a child, listen to a session first, then retell it in your own words in two or three minutes: a dragon, a flight, a few slow breaths."
+    ],
+    [
+     "Is there a dragon meditation script I can read aloud?",
+     "These are audio sessions, in the voice you choose in the app. If you would rather work from a script, write your own in My Meditations, one sentence per line, and your phone reads it aloud."
+    ]
+   ],
+   "guide": [
+    {
+     "h2": "Dragon breath meditation: in for four, out for six",
+     "p": [
+      "In The Dragon’s Breath, you sit against your dragon’s warm side, on a grassy peak above a sea of clouds. Its wings open as it breathes in and fold as it breathes out. You follow along: in for a count of four, out for a count of six. If that pace doesn’t suit you, you go back to your natural breathing.",
+      "To practice with your eyes open as well, try our online [breathing bubble](/en/tools/breathing-bubble.html), which shows you when to breathe in and when to breathe out."
+     ]
+    },
+    {
+     "h2": "Where your dragon takes you",
+     "p": [
+      "Some journeys cross real places. You glide over the savanna and Victoria Falls, where a worry drifts away with the river, or land at Machu Picchu and watch a hummingbird. Others are pure imagination: an enchanted forest lit by fireflies, an autumn valley where a phoenix is waiting, an ancient temple with one tiny flame.",
+      "And some hardly move at all. The Protective Dragon shelters you under its wings while the rain taps on them, and you offer yourself the kind words you would give a friend."
+     ]
+    },
+    {
+     "h2": "Which dragon meditation to start with",
+     "p": [
+      "Start with Bringing Your Dragon to Life: the egg hatches, and you choose your dragon’s color, its gaze and its presence. To train your attention, try The Dragon and the Peaceful Flame. After a hard day, try The Protective Dragon.",
+      "At bedtime, lie down with The Little Dragon’s Sleep. It ends with “good night” and doesn’t wake you. The longest, The Dragon and Meeting Your Guide, takes {max} minutes, so keep it for a free moment."
+     ]
+    },
+    {
+     "h2": "The dragon that grows with you",
+     "p": [
+      "In the app, your dragon also has an island of its own. It hatches, grows and changes with your minutes of practice, these sessions included. Meet your [dragon companion](/en/meditation-dragon-companion.html) and its eleven stages."
+     ]
+    }
+   ]
+  },
   "calm": {
    "slug": "guided-sleep-meditation",
    "seo": "Sleep Meditation: {n} Guided Bedtime Sessions for Deep Sleep",
@@ -276,7 +333,7 @@
    "h1": "Guided shadow work meditation: meet your shadow gently",
    "intro": [
     "Shadow & Well-being is a set of shadow work meditations: it invites you to meet, with care, what you usually turn away from. The Shadow Work session helps you understand what a difficult part of yourself is trying to protect. An inner child meditation reconnects you with play and safety, and another session guides you through forgiving yourself. A Ho’oponopono meditation lets you repeat the four phrases of reconciliation with your breath. Short sessions also look at common fears: abandonment, failure, judgment and the dark.",
-    "Sessions last 7 to 21 minutes and are marked as intermediate. Each one moves gently, keeps an anchor in the body and lets you stop whenever you need to. They are meant for relaxation and self-exploration, not as a substitute for professional support."
+    "Sessions last {min} to {max} minutes and are marked as intermediate. Each one moves gently, keeps an anchor in the body and lets you stop whenever you need to. They are meant for relaxation and self-exploration, not as a substitute for professional support."
    ],
    "faq": [
     [
@@ -285,7 +342,7 @@
     ],
     [
      "What is Ho’oponopono?",
-     "Ho’oponopono is a Hawaiian practice built around four short phrases of reconciliation. The Ho’oponopono meaning is often given as “to make right.” In Heart-Centered Ho’oponopono, you repeat the phrases with your breath for about 15 minutes, without forcing anything. The four phrases, often called the Ho’oponopono prayer, are “I’m sorry,” “Please forgive me,” “Thank you” and “I love you.”"
+     "Ho’oponopono is a Hawaiian practice built around four short phrases of reconciliation. The Ho’oponopono meaning is often given as “to make right.” In Heart-Centered Ho’oponopono, you repeat the phrases with your breath for about 16 minutes, without forcing anything. The four phrases, often called the Ho’oponopono prayer, are “I’m sorry,” “Please forgive me,” “Thank you” and “I love you.”"
     ],
     [
      "What if a session brings up something difficult?",
@@ -335,7 +392,7 @@
    "h1": "Guided nature meditation in sacred places",
    "intro": [
     "Sacred Places takes you to seven remarkable settings, each one a guided nature meditation. Sit beneath the Bodhi tree, where tradition places the Buddha’s enlightenment. Visit a Buddhist temple, an ancient pagoda among the lotuses in the rain. Watch the mist rise around a Taoist sanctuary at dawn. Stand on a Scottish cliff above the ocean, or wait for first light at the center of Stonehenge. Breathe the pure air of a blue ice cave, or rest under the northern lights inside a circle of crystals.",
-    "Each session lasts 13 to 17 minutes and is marked as intermediate. They suit you if you love nature, travel and quiet places, and want the setting itself to steady your attention. The voice lingers on light, sound and texture, so each place becomes a calm space you can return to whenever you like."
+    "Each session lasts {min} to {max} minutes and is marked as intermediate. They suit you if you love nature, travel and quiet places, and want the setting itself to steady your attention. The voice lingers on light, sound and texture, so each place becomes a calm space you can return to whenever you like."
    ],
    "faq": [
     [
@@ -344,7 +401,7 @@
     ],
     [
      "How long are the sessions?",
-     "They last between 13 and 17 minutes, long enough to settle into the scene without needing a large block of time. That makes them easy to fit into a lunch break, a quiet evening or the start of a weekend morning."
+     "They last between {min} and {max} minutes, long enough to settle into the scene without needing a large block of time. That makes them easy to fit into a lunch break, a quiet evening or the start of a weekend morning."
     ],
     [
      "Are these meditations religious?",
@@ -397,7 +454,7 @@
    "h1": "Spirit guide meditation: guided journeys to meet your guides",
    "intro": [
     "Spirit Guides offers five spirit guide meditations, each one a calm inner journey to meet your spirit guide. Walk down ten steps to the Temple of Light, receive the warmth of a guide of light and keep it after the guide steps away, or consult a council of five guides about a problem before taking the sixth seat yourself. One session gives you a name and a sign to find this inner state again, and another invites you to thank the people who have mattered in your life.",
-    "Sessions last 16 to 26 minutes and are marked as intermediate. They suit anyone curious about imaginative inner journeys, whatever their beliefs. Find a quiet moment, ideally with headphones, and let each image or feeling come in its own time, without trying to force a particular experience."
+    "Sessions last {min} to {max} minutes and are marked as intermediate. They suit anyone curious about imaginative inner journeys, whatever their beliefs. Find a quiet moment, ideally with headphones, and let each image or feeling come in its own time, without trying to force a particular experience."
    ],
    "faq": [
     [
@@ -430,7 +487,7 @@
     ],
     [
      "Is there a 5-minute spirit guide meditation for beginners?",
-     "Not one that short: settling into a calm state takes longer, and the shortest session, The Name and the Sign, lasts 16 minutes. For a first try, start with The Ten Steps to the Temple of Light, which walks you down slowly. Later, the name or the sign you received can bring that state back in a few quiet breaths."
+     "Not one that short: settling into a calm state takes longer, and the shortest session, The Name and the Sign, lasts 14 minutes. For a first try, start with The Ten Steps to the Temple of Light, which walks you down slowly. Later, the name or the sign you received can bring that state back in a few quiet breaths."
     ]
    ],
    "guide": [
@@ -445,7 +502,7 @@
     {
      "h2": "Which spirit guide meditation should you start with?",
      "p": [
-      "Not sure how to connect with your spirit guides? The Name and the Sign is the shortest, 16 minutes: you ask for a name or a sign to find your guide again. For a 20-minute spirit guide meditation, try The Ten Steps to the Temple of Light (21 min). The Guide of Light, a classic meet-your-spirit-guide meditation, and The Council of Guides take the meeting further."
+      "Not sure how to connect with your spirit guides? The Name and the Sign is the shortest, 14 minutes: you ask for a name or a sign to find your guide again. For a 20-minute spirit guide meditation, try The Ten Steps to the Temple of Light (21 min). The Guide of Light, a classic meet-your-spirit-guide meditation, and The Council of Guides take the meeting further."
      ]
     },
     {
@@ -464,7 +521,7 @@
    "h1": "A guided journey to the Akashic Records, and gentle reunions beyond loss",
    "intro": [
     "Higher Knowledge & Beyond holds three longer journeys, beginning with an Akashic Records meditation. In The Keeper of the Archives, you learn to tell what the mind invents from what seems to arise on its own. The Garden of Reunion is both a grief meditation and a meditation to connect with ancestors: you say the words left unsaid, then feel what passes from one generation to the next. My Departed Animal is a gentle pet loss meditation, built on everyday memories of an animal who has passed.",
-    "Each session lasts 24 to 25 minutes and is marked as intermediate. They are best enjoyed when you have time and a quiet space, and they suit anyone drawn to memory, family ties and inner exploration. Emotions may come up along the way, so give yourself a calm moment afterwards before returning to your day."
+    "Each session lasts {min} to {max} minutes and is marked as intermediate. They are best enjoyed when you have time and a quiet space, and they suit anyone drawn to memory, family ties and inner exploration. Emotions may come up along the way, so give yourself a calm moment afterwards before returning to your day."
    ],
    "faq": [
     [
@@ -477,7 +534,7 @@
     ],
     [
      "How much time should I set aside?",
-     "Plan for around half an hour. The sessions last 24 to 25 minutes, and it is worth taking a quiet moment afterwards, perhaps to write a few notes, before returning to the rest of your day."
+     "Plan for around half an hour. The sessions last {min} to {max} minutes, and it is worth taking a quiet moment afterwards, perhaps to write a few notes, before returning to the rest of your day."
     ],
     [
      "Is this an Akashic Records reading, free of charge?",
@@ -520,7 +577,7 @@
    "h1": "Guided shamanic journey meditation for the imagination",
    "intro": [
     "Shamanic Trance offers four inner journeys, each one a guided shamanic journey meditation inspired by tradition. The Vision Quest is about walking, waiting and letting what needs to be seen arrive. In The Fire of the Ancients, you watch the figures gathering by the fire without forcing a message. The Circle of Protection draws on the element that calls you, and the last journey brings you back with a power object to recognize and hold.",
-    "Sessions last 23 to 30 minutes and are marked as intermediate. Shamanic meditation of this kind suits you if you already have some experience with relaxation and want to explore deeper imaginative journeys. Lie down or sit comfortably, ideally with headphones, and let the voice lead you from the start of the journey all the way back."
+    "Sessions last {min} to {max} minutes and are marked as intermediate. Shamanic meditation of this kind suits you if you already have some experience with relaxation and want to explore deeper imaginative journeys. Lie down or sit comfortably, ideally with headphones, and let the voice lead you from the start of the journey all the way back."
    ],
    "faq": [
     [
@@ -533,7 +590,7 @@
     ],
     [
      "Is it suitable if I have never meditated?",
-     "These sessions are marked as intermediate and last up to 30 minutes. If you are new, start with Learning Basics to get used to relaxing and following the voice, then come back to these journeys."
+     "These sessions are marked as intermediate and last up to {max} minutes. If you are new, start with Learning Basics to get used to relaxing and following the voice, then come back to these journeys."
     ],
     [
      "Is this a shamanic drumming meditation?",
@@ -585,7 +642,7 @@
    "h1": "Guided Buddhist meditation in the footsteps of the bodhisattvas",
    "intro": [
     "Buddhist Meditations follows the great figures of the Mahayana tradition, most of them bodhisattvas, one guided Buddhist meditation at a time. Walk with Sudhana from teacher to teacher, meet the eleven faces of Avalokiteśvara, cut through looping thoughts with Mañjuśrī’s sword, or go down with his lion into the valley of old fears. Carry Kṣitigarbha’s light into the dark realms, revisit Samantabhadra’s ten vows, climb up to Maitreya’s garden and find a way out of eight dangers with Tārā.",
-    "Sessions last 20 to 30 minutes and are marked as intermediate. They suit practitioners curious about Buddhism and anyone who enjoys meditations rich in imagery and meaning. No belief is required: each figure serves as a guide to explore a quality such as wisdom, compassion or clarity in your own life."
+    "Sessions last {min} to {max} minutes and are marked as intermediate. They suit practitioners curious about Buddhism and anyone who enjoys meditations rich in imagery and meaning. No belief is required: each figure serves as a guide to explore a quality such as wisdom, compassion or clarity in your own life."
    ],
    "faq": [
     [
@@ -614,11 +671,11 @@
     ],
     [
      "Is this Buddhist meditation for beginners?",
-     "Yes, if you have already meditated a little. The sessions are marked as intermediate and last 20 to 30 minutes, but they need no knowledge of Buddhism: each one introduces its figure in a few words, then guides you step by step. If you have never meditated, start with Learning Basics, then come back for Mañjuśrī’s Sword."
+     "Yes, if you have already meditated a little. The sessions are marked as intermediate and last {min} to {max} minutes, but they need no knowledge of Buddhism: each one introduces its figure in a few words, then guides you step by step. If you have never meditated, start with Learning Basics, then come back for Mañjuśrī’s Sword."
     ],
     [
      "Is there a 20-minute guided Buddhist meditation?",
-     "Four of the eight journeys last exactly 20 minutes: Mañjuśrī’s Sword, Mañjuśrī’s Lion, Samantabhadra and the White Elephant, and Maitreya’s Garden. Each one is complete in itself, from the first breath to the moment you open your eyes. The others run from 21 to 30 minutes."
+     "Four of the eight journeys last around 20 minutes: Mañjuśrī’s Sword, Mañjuśrī’s Lion, Samantabhadra and the White Elephant, and Maitreya’s Garden. Each one is complete in itself, from the first breath to the moment you open your eyes. The others run from 21 to 29 minutes."
     ],
     [
      "Is there a free Buddhist meditation app with no ads?",
@@ -655,7 +712,7 @@
    "h1": "Qigong meditation: feel the Qi, no experience needed",
    "intro": [
     "Sensations & Qigong is qigong for beginners in its quietest form: it uses qigong meditation to turn your attention to the body in inner motion. Start by warming the hands around an imaginary ball, then follow the small circulation, a pearl descending from the belly and rising along the back. The Still Tree is a standing grounding meditation, arms around an imaginary ball, rooted without forcing. The last session, The Dance of Qi, brings qigong into motion until the body seems to move on its own.",
-    "Sessions last 20 to 25 minutes and are marked as intermediate. They suit you if you like gentle movement, standing practice and paying close attention to physical sensations. No prior knowledge is needed, so they also work as qigong meditation for beginners. The voice describes each posture, and you only need a little space around you to move freely."
+    "Sessions last {min} to {max} minutes and are marked as intermediate. They suit you if you like gentle movement, standing practice and paying close attention to physical sensations. No prior knowledge is needed, so they also work as qigong meditation for beginners. The voice describes each posture, and you only need a little space around you to move freely."
    ],
    "faq": [
     [
@@ -738,7 +795,7 @@
    "h1": "Guided visualization meditation to train your inner eye",
    "intro": [
     "Visualization meditation, also called guided imagery meditation, trains your imagination one sense at a time. Follow a butterfly’s flight with your inner eye, feel the weight and coldness of a key in your open hand, or track a singing bowl approaching from afar with your inner ear. Then bring the senses together at the summit of an extinct volcano or in a spaceship cockpit, and finally rebuild a room you know by heart as the evening light falls into it.",
-    "Sessions last 16 to 29 minutes and are marked as intermediate. They suit anyone who finds it hard to picture things. They also prepare deeper journeys, from a safe place visualization to the immersive worlds. Working on one sense at a time makes progress easier, and the skills you build here carry over to the rest of the app."
+    "Sessions last {min} to {max} minutes and are marked as intermediate. They suit anyone who finds it hard to picture things. They also prepare deeper journeys, from a safe place visualization to the immersive worlds. Working on one sense at a time makes progress easier, and the skills you build here carry over to the rest of the app."
    ],
    "faq": [
     [
@@ -763,7 +820,7 @@
     ],
     [
      "Is this visualization meditation for beginners?",
-     "Yes: you can be new to visualization, as long as you have meditated a little. The sessions are marked as intermediate and last 16 to 29 minutes, and the first three each train a single skill: following a movement, feeling a weight, placing a sound. Start with Hearing — the Distant Singing Bowl, the shortest at 16 minutes."
+     "Yes: you can be new to visualization, as long as you have meditated a little. The sessions are marked as intermediate and last {min} to {max} minutes, and the first three each train a single skill: following a movement, feeling a weight, placing a sound. Start with Hearing — the Distant Singing Bowl, the shortest at {min} minutes."
     ],
     [
      "Can I use guided imagery meditation for sleep?",
@@ -793,8 +850,8 @@
    "desc": "Story meditation as time travel: Versailles in 1700, the road to Kyoto, an unknown planet. {n} guided journeys of {min} to {max} minutes. Free, no ads.",
    "h1": "Guided story meditation: one place, one time, one story",
    "intro": [
-    "Mini Adventures offers a complete journey in a single session: a story meditation with a place, a time and a tale to step into. Spend a whole day at the court of Versailles in 1700, walk the road to Kyoto in 1600 with your senses wide awake, or explore an unknown planet and notice how each question changes the way you look. The Train of Memories takes you station after station through the habits, tastes and decisions that shape a life.",
-    "Sessions last 17 to 34 minutes and are marked as intermediate. They suit you if you enjoy stories, history and travel, and want a longer, immersive escape. Choose a quiet evening or a slow weekend morning, settle in comfortably, and let each scene unfold at its own calm and unhurried pace."
+    "Mini Adventures offers a complete journey in a single session: a story meditation with a place, a time and a tale to step into. Spend a whole day at the court of Versailles in 1700, walk the road to Kyoto in 1600 with your senses wide awake, or explore an unknown planet and notice how each question changes the way you look. The Train of Memories takes you station after station through the habits, tastes and decisions that shape a life. Two longer journeys wait as well: Sedona’s red rocks with an old guardian, and the gardens of the Taj Mahal with Yusuf, gardener and artist.",
+    "Sessions last {min} to {max} minutes and are marked as intermediate. They suit you if you enjoy stories, history and travel, and want a longer, immersive escape. Choose a quiet evening or a slow weekend morning, settle in comfortably, and let each scene unfold at its own calm and unhurried pace."
    ],
    "faq": [
     [
@@ -807,7 +864,7 @@
     ],
     [
      "How much time should I set aside?",
-     "They last from 17 minutes for the unknown planet to 34 minutes for the road to Kyoto. Choose a moment when you will not be disturbed, such as a quiet evening or a weekend."
+     "They last from {min} minutes for the unknown planet to {max} minutes for the gardens of the Taj Mahal. Choose a moment when you will not be disturbed, such as a quiet evening or a weekend."
     ],
     [
      "Is a guided journey still meditation?",
@@ -815,18 +872,18 @@
     ],
     [
      "Can I use a story meditation for sleep?",
-     "You can listen at night, but these four keep you gently present and end by bringing you back to the room, eyes open. They are not sleep stories for adults that fade out as you drift off. If sleep is the goal, choose Sleep Journey in Body, Calm & Sleep: 27 minutes with no wake-up at the end."
+     "You can listen at night, but these journeys keep you gently present and end by bringing you back to the room, eyes open. They are not sleep stories for adults that fade out as you drift off. If sleep is the goal, choose Sleep Journey in Body, Calm & Sleep: 27 minutes with no wake-up at the end."
     ],
     [
      "Are these guided meditation stories for adults?",
-     "Yes. They are written for adults: 17 to 34 minutes each, slow and rich in detail, with pauses to take in every scene. A curious teenager can enjoy the road to Kyoto or the unknown planet, but young children will probably find them long."
+     "Yes. They are written for adults: {min} to {max} minutes each, slow and rich in detail, with pauses to take in every scene. A curious teenager can enjoy the road to Kyoto or the unknown planet, but young children will probably find them long."
     ]
    ],
    "guide": [
     {
      "h2": "A guided journey you can get lost in",
      "p": [
-      "Each session is a meditation adventure: Versailles in 1700, the road to Kyoto in 1600, an unknown planet. Unlike a pure fantasy meditation, two of them are rooted in real history.",
+      "Each session is a meditation adventure: Versailles in 1700, the road to Kyoto in 1600, the gardens of the Taj Mahal, an unknown planet. Unlike a pure fantasy meditation, most of them are rooted in real places.",
       "There is nothing to learn. You simply let the story carry you, relaxed and present.",
       "Each journey doubles as a guided visualization meditation: the voice names what you see, hear and touch."
      ]
@@ -841,7 +898,7 @@
     {
      "h2": "How long each story meditation lasts",
      "p": [
-      "The Unknown Planet, a space meditation of 17 minutes, is the shortest. Each time travel meditation is richer and lasts up to 34 minutes."
+      "The Unknown Planet, a space meditation of {min} minutes, is the shortest. Each time travel meditation is richer and lasts about half an hour. Sedona and the Taj Mahal take longer, up to {max} minutes: keep them for a free afternoon."
      ]
     }
    ]
@@ -853,7 +910,7 @@
    "h1": "Guided third eye chakra meditation on Ajna",
    "intro": [
     "Third Eye is a set of third eye chakra meditations, all focused on the point between the brows: an unhurried way to open your third eye. You start by feeling both physical eyes, then learn to shift from looking outward to looking inward. Other sessions let an image be born at the center of the forehead and fade away, invite you to wait before the dark space until an image appears on its own, take you through the door of Ajna, or let a mandala keep building itself once you let go of control.",
-    "Sessions last 22 to 26 minutes and are marked as advanced. They are best approached after some practice with relaxation and visualization meditation. Start with The Third Eye and the Two Physical Eyes, which teaches the shift of attention that the other sessions build on, and take your time with each one."
+    "Sessions last {min} to {max} minutes and are marked as advanced. They are best approached after some practice with relaxation and visualization meditation. Start with The Third Eye and the Two Physical Eyes, which teaches the shift of attention that the other sessions build on, and take your time with each one."
    ],
    "faq": [
     [
@@ -911,7 +968,7 @@
    "h1": "Guided non-dual meditation for spiritual awakening",
    "intro": [
     "Cosmic & Void holds two advanced sessions for a taste of spiritual awakening, beyond the familiar: a non-dual meditation and a light body meditation. In Non-dual Awareness, you look for where inside ends and outside begins, then gently turn toward the one who perceives. In Light Body Expansion, you start from the simple warmth of your body and let it grow into a light that reaches beyond the skin and into the space around you.",
-    "The sessions last 28 and 31 minutes and are marked as advanced. They suit experienced meditators drawn to vastness, open awareness or higher consciousness. Set aside a quiet half hour, sit or lie down comfortably, and let the questions do their work without trying to reach a particular state."
+    "The sessions last {min} and {max} minutes and are marked as advanced. They suit experienced meditators drawn to vastness, open awareness or higher consciousness. Set aside a quiet half hour, sit or lie down comfortably, and let the questions do their work without trying to reach a particular state."
    ],
    "faq": [
     [
@@ -966,7 +1023,7 @@
      "h2": "Meditation on emptiness and light: two journeys",
      "p": [
       "Non-dual Awareness, a classic non-dual awareness meditation, invites you to rest in open space. Light Body Expansion becomes a universe meditation, as your body seems to widen all the way to the stars. If you are looking for a cosmic consciousness meditation, start there.",
-      "For a shorter cosmic meditation to begin with, The Cosmic Temple world lasts 13 minutes."
+      "For a shorter cosmic meditation to begin with, The Cosmic Temple world lasts 12 minutes."
      ]
     }
    ]
@@ -978,7 +1035,7 @@
    "h1": "Waking dream meditation: guided trance, body asleep and mind awake",
    "intro": [
     "Consciousness & Trance explores the waking dream and other borders of ordinary awareness, one guided trance meditation at a time. In Body Asleep, Mind Awake, you feel asleep but awake, watching the threshold of sleep. You can descend a 33-level spiral, wander an infinite library while staying connected to your body, or explore an attic of forgotten objects. Other sessions offer a directed waking dream, a rest in the space between two thoughts, and a meeting with your future self.",
-    "Sessions last 20 to 32 minutes and are marked as intermediate. They suit you if you are curious about deep relaxation and imaginative states. Each session guides you gently back at the end. Listen somewhere comfortable, never while driving, and give yourself a moment to return before getting up."
+    "Sessions last {min} to {max} minutes and are marked as intermediate. They suit you if you are curious about deep relaxation and imaginative states. Each session guides you gently back at the end. Listen somewhere comfortable, never while driving, and give yourself a moment to return before getting up."
    ],
    "faq": [
     [
@@ -1036,7 +1093,7 @@
    "h1": "How to do self hypnosis, step by step: gentle deep trance journeys",
    "intro": [
     "Trances & Techniques shows you how to do self hypnosis gently, through seven advanced deep trance journeys. Learn to go down into trance in stages with brief returns to the surface, follow an animal to the lower world to the sound of the drum, or rise through wind and light to the upper world. Other sessions travel up your family line, reread your soul contract, open the corridor of a thousand doors onto other eras, and borrow a quality from a craftsperson of long ago.",
-    "Sessions last 16 to 30 minutes and are marked as advanced: each one is a deep trance guided meditation, not a quick break. Progressive Descent into Trance is the best place to start, since it teaches you to go down and come back up at your own pace. Once that feels familiar, the other journeys become easier to follow and more comfortable."
+    "Sessions last {min} to {max} minutes and are marked as advanced: each one is a deep trance guided meditation, not a quick break. Progressive Descent into Trance is the best place to start, since it teaches you to go down and come back up at your own pace. Once that feels familiar, the other journeys become easier to follow and more comfortable."
    ],
    "faq": [
     [
@@ -1072,7 +1129,7 @@
     {
      "h2": "How to do self hypnosis: where to begin",
      "p": [
-      "Forgotten Talents is the shortest, 16 minutes. Progressive Descent into Trance teaches you to go down step by step.",
+      "Forgotten Talents is the shortest, 17 minutes. Progressive Descent into Trance teaches you to go down step by step.",
       "Here is how to do self hypnosis the way that session teaches it. First you settle. Lying down, you feel the weight of your body and keep three anchors: a sound, the air on your face and the surface under your back. Then you walk down an old stone staircase, with one less thing to keep track of at each step. Last, you come back up three steps before going down again: each brief return makes the next descent deeper. The way back is a slow climb, at your own pace."
      ]
     },
@@ -1093,7 +1150,7 @@
    "h1": "Out of body experience training, one small gesture at a time",
    "intro": [
     "An out of body experience, the feeling of perceiving from outside your body, rarely comes all at once. Micro-Detachment breaks it into five small gestures to practice before attempting a full exit. It is astral projection for beginners, taken apart and slowed down. Feel the body’s weight and a gentle pull toward the ceiling. Shift the outline of your body by a few centimeters. Move your point of view to just behind your head, or slide down an imaginary slope. Finally, rehearse sitting up in your mind until it feels almost real.",
-    "Sessions last 16 to 20 minutes and are marked as advanced. Practice them before moving on to the Astral Projection category, where each protocol is a full guided astral projection meditation. Each exercise here works like a short astral body meditation, training a sensation you will meet again in the longer protocols. Short, regular practice usually works better than long sessions spaced far apart, so take them one at a time."
+    "Sessions last {min} to {max} minutes and are marked as advanced. Practice them before moving on to the Astral Projection category, where each protocol is a full guided astral projection meditation. Each exercise here works like a short astral body meditation, training a sensation you will meet again in the longer protocols. Short, regular practice usually works better than long sessions spaced far apart, so take them one at a time."
    ],
    "faq": [
     [
@@ -1102,7 +1159,7 @@
     ],
     [
      "How often should I practice out of body experience meditation?",
-     "There is no set schedule. Short, regular practice tends to work better than long sessions spaced far apart. Each exercise lasts 16 to 20 minutes, so it fits easily into a quiet evening."
+     "There is no set schedule. Short, regular practice tends to work better than long sessions spaced far apart. Each exercise lasts {min} to {max} minutes, so it fits easily into a quiet evening."
     ],
     [
      "Is it normal not to feel anything?",
@@ -1155,7 +1212,7 @@
    "h1": "Guided astral projection meditation and astral travel",
    "intro": [
     "Astral Projection brings together eleven exit protocols. Each one is a guided astral projection meditation, also known as a guided astral travel meditation. Some work with lightness, like floating toward the ceiling or rising up by pivoting at the pelvis. Others use classic astral projection techniques such as the rope, the imaginary fall or inner limbs. You will also find sessions to move and see in the astral, visualize your double, approach a sensed presence and note what you perceive of a target before checking it.",
-    "Sessions last 16 to 41 minutes and are marked as advanced. If you are just starting, practice the Micro-Detachment exercises first. Choose a time when your body is deeply relaxed and you will not be disturbed, and approach each protocol with curiosity rather than expectations about the result."
+    "Sessions last {min} to {max} minutes and are marked as advanced. If you are just starting, practice the Micro-Detachment exercises first. Choose a time when your body is deeply relaxed and you will not be disturbed, and approach each protocol with curiosity rather than expectations about the result."
    ],
    "faq": [
     [
@@ -1168,7 +1225,7 @@
     ],
     [
      "When is the best time to practice?",
-     "Some people prefer a moment when the body is deeply relaxed, in the evening or after waking. The longest sessions last up to 41 minutes, so choose a time when you will not be disturbed."
+     "Some people prefer a moment when the body is deeply relaxed, in the evening or after waking. The longest sessions last up to {max} minutes, so choose a time when you will not be disturbed."
     ],
     [
      "How do you astral project for the first time?",
@@ -1289,9 +1346,9 @@
  "worlds_index": {
   "slug": "immersive-meditation-worlds",
   "seo": "Immersive Meditation: 17 Guided Visualization Worlds",
-  "desc": "Explore 17 immersive meditation worlds: a mountain temple, a crystal cave, Atlantis, a zen garden, a celestial library. Free, 13 to 20 minutes.",
+  "desc": "Explore 17 immersive meditation worlds: a mountain temple, a crystal cave, Atlantis, a zen garden, a celestial library. Free, 12 to 19 minutes.",
   "h1": "Immersive meditation worlds",
-  "intro": "MeditaDream includes 17 immersive worlds, each one a complete guided visualization of 13 to 20 minutes. Climb to an ancient temple in the mountain mist, ride a train of light across the galaxy, sink into the waters of Atlantis, walk the paths of a zen garden or wander a celestial library beneath moving constellations. Every world has its own atmosphere, its own soundscape and its own intention, from grounding and safety to wonder and clarity. Like the rest of the app, the worlds are free, need no account and play offline once downloaded."
+  "intro": "MeditaDream includes 17 immersive worlds, each one a complete guided visualization of 12 to 19 minutes. Climb to an ancient temple in the mountain mist, ride a train of light across the galaxy, sink into the waters of Atlantis, walk the paths of a zen garden or wander a celestial library beneath moving constellations. Every world has its own atmosphere, its own soundscape and its own intention, from grounding and safety to wonder and clarity. Like the rest of the app, the worlds are free, need no account and play offline once downloaded."
  },
  "worlds": {
   "antiqueTemple": {

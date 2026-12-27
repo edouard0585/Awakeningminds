@@ -242,9 +242,9 @@
     "h2": "Examples: what the Oracle suggests",
     "p": [
      "“I feel anxious before a big meeting”: “I can feel everything rushing. Here are three ways to slow down, right now.” Then When Everything Moves Too Fast (4 min), Finding Your Confidence Before a Challenge (4 min) and Breathing with the Whole Body (13 min). Two of them take four minutes: a quick meditation for anxiety before a big meeting.",
-     "“I can’t sleep, my mind is racing”: “Sleep comes more easily when you stop chasing it. Let yourself be carried.” Then Drifting into Sleep (16 min), Sleep Journey (27 min) and Body Asleep, Mind Awake (24 min).",
+     "“I can’t sleep, my mind is racing”: “Sleep comes more easily when you stop chasing it. Let yourself be carried.” Then Drifting into Sleep (16 min), Sleep Journey (27 min) and Body Asleep, Mind Awake (25 min).",
      "“I want to explore the stars”: “Craving somewhere else? Close your eyes, the journey starts here.” Then The Unknown Planet (17 min) and two longer journeys through the galaxy and the northern lights.",
-     "“I feel lonely tonight”: “Even alone, you can find a sense of connection, within and around you.” Then a meditation for loneliness, such as Opening Your Heart to Love (15 min) or Compassion Meditation (7 min).",
+     "“I feel lonely tonight”: “Even alone, you can find a sense of connection, within and around you.” Then a meditation for loneliness, such as Opening Your Heart to Love (13 min) or Compassion Meditation (7 min).",
      "Suggestions can change from one day to the next, so you keep discovering new sessions."
     ]
    },
@@ -285,7 +285,7 @@
    ],
    [
     "How do I know which meditation is right for me?",
-    "Start from how you feel, not from a list. You do not need to know the types of meditation first. Tell the Oracle in your own words, and it suggests three meditations for this moment. You can also browse the 20 categories, or begin with a 4-minute session."
+    "Start from how you feel, not from a list. You do not need to know the types of meditation first. Tell the Oracle in your own words, and it suggests three meditations for this moment. You can also browse the 21 categories, or begin with a 4-minute session."
    ]
   ]
  },
@@ -357,7 +357,7 @@
    {
     "h2": "A short dragon meditation script to try",
     "p": [
-     "Your dragon is a companion, not a guided session. To meditate with it, copy this short dragon meditation script into My Meditations, one sentence per line, and a voice on your phone reads it aloud:"
+     "Twelve [guided dragon meditations](/en/meditations/guided-dragon-meditation.html) take you flying, breathing or resting beside it, in 6 to 11 minutes. To write your own, copy this short dragon meditation script into My Meditations, one sentence per line, and a voice on your phone reads it aloud:"
     ],
     "ul": [
      "Close your eyes and picture a small island floating in the sky.",
@@ -366,6 +366,9 @@
      "Breathe in with it, then out, long and warm, like a quiet flame.",
      "[10]",
      "When you are ready, thank it and gently open your eyes."
+    ],
+    "ecrans": [
+     "seancedragon"
     ]
    }
   ],
@@ -573,7 +576,7 @@
      "This meditation timer app is free, with no ads and no subscription."
     ],
     "ecrans": [
-     "minuteurvendu"
+     "minuteur"
     ]
    },
    {
@@ -873,7 +876,7 @@
     "h2": "Is there a completely free meditation app?",
     "p": [
      "Yes, a few. Among the alternatives to Headspace listed above, Medito, run by the Medito Foundation, is fully free. However, its help page says the app is only available in English for now.",
-     "MeditaDream is fully free too: a meditation app without a subscription, in English, French and Spanish, with two voices in each language."
+     "MeditaDream is fully free too: a meditation app without a subscription, in English, French and Spanish, with two or three voices in each language."
     ]
    },
    {
@@ -883,7 +886,7 @@
      "Half of the meditations and all 17 worlds are open from the moment you install. The rest opens at 40 points, which you earn by practicing and can never buy. A meditation counts once you are halfway through."
     ],
     "ul": [
-     "144 guided meditations across 20 categories.",
+     "158 guided meditations across 21 categories.",
      "17 immersive worlds, complete journeys you can download.",
      "An Oracle that picks three meditations for how you feel right now.",
      "Sleep sounds on a timer that fades out: rain, ocean waves, flutes.",
@@ -1050,7 +1053,7 @@
   "faq": [
    [
     "What is MeditaDream?",
-    "MeditaDream is a free guided meditation app for iPhone and Android. It brings together 144 guided meditations in 20 categories and 17 immersive worlds, in English, French and Spanish. It also offers private journals, ambient sounds and a timer. There is no subscription, no advertising and no account, and sessions play offline once downloaded."
+    "MeditaDream is a free guided meditation app for iPhone and Android. It brings together 158 guided meditations in 21 categories and 17 immersive worlds, in English, French and Spanish. It also offers private journals, ambient sounds and a timer. There is no subscription, no advertising and no account, and sessions play offline once downloaded."
    ],
    [
     "Is MeditaDream really free?",
@@ -1066,7 +1069,7 @@
    ],
    [
     "In which languages is MeditaDream available?",
-    "In English, French and Spanish, with two voices to choose from in each language."
+    "In English, French and Spanish, with two or three voices to choose from in each language."
    ],
    [
     "Is MeditaDream available on iPhone and Android?",

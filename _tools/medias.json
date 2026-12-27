@@ -16,6 +16,23 @@
    "slug": "bano-de-bosque"
   }
  },
+ "assets/cats/catart-dragonMeditations.png": {
+  "fr": {
+   "alt": "Un homme médite assis près d'un grand dragon bleu et violet, au bord d'une cascade, devant un château et des montagnes",
+   "title": "Médite avec ton Dragon — méditations guidées",
+   "slug": "meditation-avec-un-dragon"
+  },
+  "en": {
+   "alt": "A man meditates cross-legged beside a large blue and purple dragon, near a waterfall, with a castle and mountains behind them",
+   "title": "Meditate with Your Dragon — guided meditations",
+   "slug": "guided-dragon-meditation"
+  },
+  "es": {
+   "alt": "Un hombre medita sentado junto a un gran dragón azul y morado, al borde de una cascada, con un castillo y montañas al fondo",
+   "title": "Medita con tu Dragón — meditaciones guiadas",
+   "slug": "meditacion-con-dragon"
+  }
+ },
  "assets/cats/catart-learningBasics.png": {
   "fr": {
    "alt": "Méditation pour débutants : un maître et son élève méditent près d’une pagode, parmi les lotus et les cerisiers en fleurs",

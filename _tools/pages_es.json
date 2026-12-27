@@ -15,7 +15,7 @@
    "h1": "Meditación guiada para principiantes: aprende a meditar desde cero",
    "intro": [
     "Si nunca has meditado, esta categoría de meditación guiada para principiantes es el mejor punto de partida. Sus {n} sesiones guiadas, de {min} a {max} minutos, enseñan las bases una a una. Es una meditación mindfulness para principiantes: empiezas por el escaneo corporal, para sentir el cuerpo desde dentro. Luego la respiración se vuelve tu punto de regreso. Aprendes a distinguir sensación, emoción y pensamiento, y miras pasar los pensamientos como trenes. También tomas un solo bocado con atención plena y abres uno a uno los cinco sentidos.",
-    "Todas son de nivel principiante y no piden ninguna experiencia previa. Puedes seguirlas en orden, a tu ritmo, y terminar con una primera meditación silenciosa de cinco minutos. En ella, los silencios forman parte de la práctica. Como el resto de la app, estos audios de mindfulness son gratuitos y funcionan sin conexión una vez descargados."
+    "Todas son de nivel principiante y no piden ninguna experiencia previa. Puedes seguirlas en orden, a tu ritmo, y terminar con una primera meditación silenciosa de seis minutos. En ella, los silencios forman parte de la práctica. Como el resto de la app, estos audios de mindfulness son gratuitos y funcionan sin conexión una vez descargados."
    ],
    "faq": [
     [
@@ -24,11 +24,11 @@
     ],
     [
      "¿En qué orden conviene hacer las sesiones?",
-     "Puedes seguir el orden propuesto: escaneo corporal, respiración, las tres capas de la experiencia, los pensamientos y después los sentidos. La primera meditación silenciosa, de cinco minutos, es un buen cierre cuando ya conoces lo básico. Nada te impide volver luego a la que más te guste."
+     "Puedes seguir el orden propuesto: escaneo corporal, respiración, las tres capas de la experiencia, los pensamientos y después los sentidos. La primera meditación silenciosa, de seis minutos, es un buen cierre cuando ya conoces lo básico. Nada te impide volver luego a la que más te guste."
     ],
     [
      "¿Cuánto dura cada meditación?",
-     "Entre 5 y 19 minutos. La más corta es la primera meditación silenciosa; la más larga, la conciencia de los cinco sentidos. La mayoría dura entre 12 y 17 minutos, un tiempo fácil de encontrar al despertar, en una pausa o antes de dormir."
+     "Entre {min} y {max} minutos. La más corta es la primera meditación silenciosa; la más larga, la conciencia de los cinco sentidos. La mayoría dura entre 13 y 19 minutos, un tiempo fácil de encontrar al despertar, en una pausa o antes de dormir."
     ],
     [
      "¿Cuántos minutos debe meditar un principiante?",
@@ -40,7 +40,7 @@
     ],
     [
      "¿Basta con hacer mindfulness 10 minutos al día?",
-     "Para empezar, sí. Mejor diez minutos cada día que una hora de vez en cuando. Varias sesiones de esta categoría duran entre 12 y 15 minutos, y la primera meditación silenciosa, cinco."
+     "Para empezar, sí. Mejor diez minutos cada día que una hora de vez en cuando. Varias sesiones de esta categoría duran entre 13 y 17 minutos, y la primera meditación silenciosa, seis."
     ],
     [
      "¿Hay una meditación para principiantes de 5 minutos?",
@@ -67,7 +67,7 @@
      "h2": "Ejercicios de mindfulness: un orden sencillo para principiantes",
      "p": [
       "Primero el escaneo corporal, para sentir el cuerpo. Después la respiración, que será tu punto de apoyo. Cuando te sientas cómodo, pasa a observar los pensamientos y a los cinco sentidos.",
-      "Deja para el final la primera meditación silenciosa: cinco minutos sin instrucciones, solo tú y tu respiración.",
+      "Deja para el final la primera meditación silenciosa: seis minutos sin instrucciones, solo tú y tu respiración.",
       "Seguidas en este orden, las sesiones forman un pequeño curso de meditación gratis, en el que avanzas a tu ritmo. Si te cuesta acordarte, nuestro [programa de meditación gratis](/es/herramientas/programa-de-meditacion.html) añade cada sesión a tu calendario."
      ]
     },
@@ -86,7 +86,7 @@
    "desc": "Meditación corta guiada para calmar la mente y la ansiedad del día a día: {n} pausas de {min} a {max} minutos, antes de un examen o tras una mala noticia. Gratis.",
    "h1": "Meditación corta guiada: una pausa de 4 minutos para cada momento",
    "intro": [
-    "¿No tienes tiempo para meditar? Cada meditación corta guiada de esta categoría dura tres o cuatro minutos y responde a un momento concreto del día. Son once pausas guiadas: una para cuando todo va demasiado deprisa, otra para calmarte después de una discusión. Otras te ayudan a recuperar la confianza antes de una prueba o después de recibir una mala noticia. También hay un refugio instantáneo, un recuerdo feliz y una gratitud precisa.",
+    "¿No tienes tiempo para meditar? Cada meditación corta guiada de esta categoría dura de tres a cinco minutos y responde a un momento concreto del día. Son once pausas guiadas: una para cuando todo va demasiado deprisa, otra para calmarte después de una discusión. Otras te ayudan a recuperar la confianza antes de una prueba o después de recibir una mala noticia. También hay un refugio instantáneo, un recuerdo feliz y una gratitud precisa.",
     "Todas son de nivel principiante: no hace falta saber meditar. Sirven como meditación para la ansiedad del día a día, en una pausa del trabajo o antes de salir. Repite la que mejor te funcione tantas veces como quieras. Una vez descargadas, funcionan sin conexión, justo cuando las necesitas."
    ],
    "faq": [
@@ -104,11 +104,11 @@
     ],
     [
      "¿Sirve una meditación de 3 minutos?",
-     "Sí, sobre todo si la haces cada día. Es más fácil mantener una pausa corta que una sesión larga. Estas sesiones duran de tres a cuatro minutos. Si buscas una meditación de 3 minutos para la ansiedad, empieza por «Relajarse muy rápido»."
+     "Sí, sobre todo si la haces cada día. Es más fácil mantener una pausa corta que una sesión larga. Estas sesiones duran de tres a cinco minutos. Si buscas una meditación de 3 minutos para la ansiedad, empieza por «Relajarse muy rápido»."
     ],
     [
      "¿Cómo calmar los nervios antes de un examen?",
-     "Separa lo que depende de ti de lo que no, y recuerda un gesto que ya te salió bien. Es lo que propone «Recuperar la confianza antes de una prueba»: cuatro minutos de meditación antes de un examen. Escúchala justo antes de entrar, con los ojos abiertos si hace falta."
+     "Separa lo que depende de ti de lo que no, y recuerda un gesto que ya te salió bien. Es lo que propone «Recuperar la confianza antes de una prueba»: cinco minutos de meditación antes de un examen. Escúchala justo antes de entrar, con los ojos abiertos si hace falta."
     ],
     [
      "¿Cómo quitar la ansiedad rápido?",
@@ -131,16 +131,73 @@
      "h2": "¿Qué meditación rápida para cada momento?",
      "p": [
       "Cómo calmar el estrés rápido: «Cuando todo va demasiado deprisa» (4 min) te hace mirar un objeto y el suelo. La respiración vuelve sola a su sitio. «Relajarse muy rápido» (3 min) suelta el cuerpo zona por zona, de la frente a los pies. Es una relajación guiada corta. ¿Te preguntas [cómo saber si tienes estrés](/es/herramientas/test-de-estres.html)? Nuestro test te lo aclara con veinte preguntas sobre tus dos últimas semanas.",
-      "Meditación para calmar los nervios, antes o después de un momento difícil. «Recuperar la confianza antes de una prueba» (4 min) separa lo que depende de ti de lo que no. «Calmarse después de una discusión» (3 min) afloja lo que se tensó. «Después de recibir una mala noticia» (4 min) te devuelve a lo que es verdad aquí y ahora.",
-      "Cuando flaquea el ánimo: «Cuando te falta motivación» (3 min) se queda solo con el primer gesto concreto; «Cuando tienes ganas de abandonarlo todo» (3 min) distingue el cansancio del momento de la decisión; «Cuando te sientes observado o juzgado» (4 min) separa lo que sabes de lo que imaginas.",
-      "Para una pausa suave: «El refugio instantáneo» (4 min), un pequeño lugar tuyo donde dejar las preocupaciones; «El recuerdo feliz a través de tres sentidos» (4 min), que calienta el presente; y «La gratitud precisa» (3 min), una meditación corta de gratitud para cerrar el día."
+      "Meditación para calmar los nervios, antes o después de un momento difícil. «Recuperar la confianza antes de una prueba» (5 min) separa lo que depende de ti de lo que no. «Calmarse después de una discusión» (3 min) afloja lo que se tensó. «Después de recibir una mala noticia» (4 min) te devuelve a lo que es verdad aquí y ahora.",
+      "Cuando flaquea el ánimo: «Cuando te falta motivación» (4 min) se queda solo con el primer gesto concreto; «Cuando tienes ganas de abandonarlo todo» (4 min) distingue el cansancio del momento de la decisión; «Cuando te sientes observado o juzgado» (4 min) separa lo que sabes de lo que imaginas.",
+      "Para una pausa suave: «El refugio instantáneo» (5 min), un pequeño lugar tuyo donde dejar las preocupaciones; «El recuerdo feliz a través de tres sentidos» (5 min), que calienta el presente; y «La gratitud precisa» (4 min), una meditación corta de gratitud para cerrar el día."
      ]
     },
     {
      "h2": "Meditación corta de la mañana y para dormir: ¿cuál elegir?",
      "p": [
-      "Como meditación corta de la mañana, «Cuando te falta motivación» (3 min) deja a un lado el proyecto entero y se queda con el primer gesto concreto. «El refugio instantáneo» (4 min) también funciona antes de salir de casa. Y si quieres una meditación de la mañana más completa, de diez minutos, tienes una guía en el blog.",
-      "Por la noche, «La gratitud precisa» (3 min) cierra el día con una sola cosa que aprecias de verdad. Ninguna de estas pausas está hecha para dormirte. Si buscas una meditación corta para dormir, la categoría Cuerpo, calma y sueño tiene «Deslizamiento hacia el sueño», una meditación para dormir de dieciséis minutos que termina sin despertar."
+      "Como meditación corta de la mañana, «Cuando te falta motivación» (4 min) deja a un lado el proyecto entero y se queda con el primer gesto concreto. «El refugio instantáneo» (5 min) también funciona antes de salir de casa. Y si quieres una meditación de la mañana más completa, de diez minutos, tienes una guía en el blog.",
+      "Por la noche, «La gratitud precisa» (4 min) cierra el día con una sola cosa que aprecias de verdad. Ninguna de estas pausas está hecha para dormirte. Si buscas una meditación corta para dormir, la categoría Cuerpo, calma y sueño tiene «Deslizamiento hacia el sueño», una meditación para dormir de dieciocho minutos que termina sin despertar."
+     ]
+    }
+   ]
+  },
+  "dragonMeditations": {
+   "slug": "meditacion-con-dragon",
+   "seo": "Meditación con tu dragón: {n} viajes guiados y gratis",
+   "desc": "Respira al ritmo de un dragón, vuela hasta Machu Picchu o descansa junto a uno pequeño: {n} meditaciones guiadas de {min} a {max} minutos. Gratis.",
+   "h1": "Meditación con tu dragón: {n} viajes guiados",
+   "intro": [
+    "¿Te cuesta el silencio? Aquí tienes compañía: un dragón respira a tu lado, te lleva sobre su lomo o te cubre con sus alas. «Medita con tu Dragón» reúne {n} meditaciones guiadas de {min} a {max} minutos, todas para principiantes.",
+    "Son cuentos para practicar. Cada uno entrena una sola cosa: la respiración, la atención o el descanso del cuerpo. Escuchas, imaginas lo que puedas y, si la mente se va, el dragón sigue ahí cuando vuelves."
+   ],
+   "faq": [
+    [
+     "¿Cómo se hace la respiración del dragón?",
+     "En esta sesión, despacio: inspiras en cuatro tiempos y sueltas el aire en seis, sin forzar. No es la respiración de fuego del yoga, que es rápida y enérgica, ni la técnica que sale en los animes."
+    ],
+    [
+     "¿Hay una meditación del dragón para niños?",
+     "La app está pensada para adultos y adolescentes mayores. Para un niño, escucha tú primero la sesión y cuéntasela después con tus palabras, en dos o tres minutos: un dragón, un vuelo y unas respiraciones lentas."
+    ],
+    [
+     "¿Y si no consigo imaginar un dragón?",
+     "No pasa nada. Basta con un color, el ruido de unas alas o una sensación de calor a tu lado. La voz describe la escena y tú la sigues a tu manera."
+    ],
+    [
+     "¿Qué simboliza el dragón?",
+     "En muchas culturas de Asia es un ser benévolo, ligado a la lluvia, la sabiduría y la fuerza. En estas sesiones es un compañero imaginario: grande, tranquilo y paciente."
+    ]
+   ],
+   "guide": [
+    {
+     "h2": "La respiración del dragón, paso a paso",
+     "p": [
+      "En «La respiración del dragón» te apoyas en su costado tibio, en una cima de hierba sobre un mar de nubes. Él abre las alas al inspirar y las recoge al soltar el aire. Tú lo acompañas: cuatro tiempos para inspirar, seis para espirar. Si ese ritmo no te va, vuelves a tu respiración natural.",
+      "¿Quieres practicar también con los ojos abiertos? Nuestro ejercicio en línea [«inhala, exhala»](/es/herramientas/inhala-exhala.html) te marca cuándo tomar aire y cuándo soltarlo."
+     ]
+    },
+    {
+     "h2": "Vuela con tu dragón: Victoria, Machu Picchu y el fénix",
+     "p": [
+      "Unas sesiones te llevan lejos. Sobrevuelas la sabana y las cataratas Victoria, y el río se lleva una preocupación. En Machu Picchu, un colibrí entrena tu atención. En un valle de otoño, junto al fénix, miras un viejo hábito con otros ojos.",
+      "Otras apenas se mueven: una llama pequeña en un templo antiguo, una burbuja de calma sobre un lago turquesa o la lluvia que golpea las alas del dragón mientras tú estás a cubierto."
+     ]
+    },
+    {
+     "h2": "¿Qué sesión elegir hoy?",
+     "p": [
+      "Si es la primera vez, empieza por «Dar vida a tu dragón»: ves nacer a tu compañero y eliges su color, su mirada y su presencia. Para entrenar la atención, «El dragón y la llama serena». Para tratarte con cariño, «El dragón protector».",
+      "Por la noche, túmbate con «El sueño del pequeño dragón»: termina con un «buenas noches» y no te despierta. Deja «El dragón y el encuentro con tu guía» para un día con más tiempo: es la más larga, con {max} minutos."
+     ]
+    },
+    {
+     "h2": "Tu dragón también crece",
+     "p": [
+      "En la app, tu dragón vive además en su propia isla. Sale del huevo, crece y cambia con tus minutos de meditación, incluidos estos. [Conoce a tu dragón compañero](/es/dragon-companero-meditacion.html) y sus once etapas."
      ]
     }
    ]
@@ -157,7 +214,7 @@
    "faq": [
     [
      "¿Qué meditación escuchar para quedarme dormido?",
-     "«Deslizamiento hacia el sueño», de 16 minutos, está pensada para eso. Es una meditación para conciliar el sueño que termina sin despertar. «Viaje hacia el sueño», de 27 minutos, propone un deslizamiento más largo, sin nada que recordar ni comprobar."
+     "«Deslizamiento hacia el sueño», de 18 minutos, está pensada para eso. Es una meditación para conciliar el sueño que termina sin despertar. «Viaje hacia el sueño», de 31 minutos, propone un deslizamiento más largo, sin nada que recordar ni comprobar."
     ],
     [
      "¿Puedo escucharlas sin internet en la cama?",
@@ -169,7 +226,7 @@
     ],
     [
      "¿Qué meditación escuchar para dormir profundamente?",
-     "Prueba «Deslizamiento hacia el sueño», de dieciséis minutos, pensada para dormirte. Si prefieres una relajación más larga, «Viaje hacia el sueño» dura veintisiete minutos."
+     "Prueba «Deslizamiento hacia el sueño», de dieciocho minutos, pensada para dormirte. Si prefieres una relajación más larga, «Viaje hacia el sueño» dura treinta y un minutos."
     ],
     [
      "¿Es como una hipnosis para dormir profundo?",
@@ -181,7 +238,7 @@
     ],
     [
      "¿Existe una meditación para dormir en 5 minutos?",
-     "Ninguna meditación te duerme en cinco minutos exactos, y prometerlo sería engañarte. Lo que sí cabe en cinco minutos es bajar el ritmo: alarga la exhalación y afloja la mandíbula y los hombros. Para dormirte, la sesión más corta es «Deslizamiento hacia el sueño»: dieciséis minutos muy suaves que terminan sin despertar. Si te duermes antes del final, mejor."
+     "Ninguna meditación te duerme en cinco minutos exactos, y prometerlo sería engañarte. Lo que sí cabe en cinco minutos es bajar el ritmo: alarga la exhalación y afloja la mandíbula y los hombros. Para dormirte, la sesión más corta es «Deslizamiento hacia el sueño»: dieciocho minutos muy suaves que terminan sin despertar. Si te duermes antes del final, mejor."
     ]
    ],
    "guide": [
@@ -196,7 +253,7 @@
     {
      "h2": "Técnicas de relajación para dormir: qué sesión elegir esta noche",
      "p": [
-      "Para dormirte rápido, «Deslizamiento hacia el sueño», dieciséis minutos muy suaves. Si buscas una meditación guiada para relajarse más tiempo, «Viaje hacia el sueño» dura veintisiete minutos. Es una visualización guiada para dormir: un estanque inmóvil, una casa interior que apaga sus luces.",
+      "Para dormirte rápido, «Deslizamiento hacia el sueño», dieciocho minutos muy suaves. Si buscas una meditación guiada para relajarse más tiempo, «Viaje hacia el sueño» dura treinta y un minutos. Es una visualización guiada para dormir: un estanque inmóvil, una casa interior que apaga sus luces.",
       "Si el cuerpo sigue tenso, empieza por «Respirar con todo el cuerpo». Es uno de los ejercicios de relajación para dormir más sencillos. Úsalo como respiración para dormir: lenta, amplia y sin contar.",
       "¿Conoces el yoga nidra para dormir? El principio se parece: acostado, sueltas el cuerpo parte por parte mientras la voz te acompaña."
      ]
@@ -204,7 +261,7 @@
     {
      "h2": "Meditación para tener sueños lúcidos: prepara la noche",
      "p": [
-      "«Preparación para el sueño lúcido» (23 min) se escucha al acostarte. Entrena la mente para reconocer que está soñando y despertar dentro del sueño, sin salir de él. No promete un sueño lúcido esta misma noche: prepara el terreno, y conviene repetirla varias noches.",
+      "«Preparación para el sueño lúcido» (26 min) se escucha al acostarte. Entrena la mente para reconocer que está soñando y despertar dentro del sueño, sin salir de él. No promete un sueño lúcido esta misma noche: prepara el terreno, y conviene repetirla varias noches.",
       "Al despertar, anota lo que recuerdes: el diario de sueños de la app está hecho para eso."
      ]
     },
@@ -236,7 +293,7 @@
     ],
     [
      "¿Cuánto tiempo necesito?",
-     "Las sesiones duran entre 7 y 17 minutos. Puedes hacer una sola cuando la necesites o seguirlas en orden durante varios días. Como son de nivel intermedio, ayuda haber probado antes algunas meditaciones de la categoría Aprendizaje."
+     "Las sesiones duran entre {min} y {max} minutos. Puedes hacer una sola cuando la necesites o seguirlas en orden durante varios días. Como son de nivel intermedio, ayuda haber probado antes algunas meditaciones de la categoría Aprendizaje."
     ],
     [
      "¿Qué meditación de amor propio hacer primero?",
@@ -283,7 +340,7 @@
    "desc": "Trabajo con la sombra, con suavidad: {n} meditaciones de {min} a {max} minutos sobre el niño interior, el ho’oponopono y el miedo al fracaso. Gratis y sin anuncios.",
    "h1": "Trabajo con la sombra: conócela y abraza a tu niño interior",
    "intro": [
-    "Sombra y bienestar te invita a encontrarte, con suavidad, con lo que has evitado. Sus diez meditaciones guiadas duran de 7 a 21 minutos. El trabajo con la sombra te ayuda a entender qué intenta proteger una parte difícil de ti. La meditación del niño interior te lleva a reencontrarlo a través del juego y la seguridad. En la meditación «Ho’oponopono del Corazón», repites cuatro frases al ritmo de la respiración. También hay una meditación para perdonarse a uno mismo después de un error, sin seguir castigándose.",
+    "Sombra y bienestar te invita a encontrarte, con suavidad, con lo que has evitado. Sus diez meditaciones guiadas duran de {min} a {max} minutos. El trabajo con la sombra te ayuda a entender qué intenta proteger una parte difícil de ti. La meditación del niño interior te lleva a reencontrarlo a través del juego y la seguridad. En la meditación «Ho’oponopono del Corazón», repites cuatro frases al ritmo de la respiración. También hay una meditación para perdonarse a uno mismo después de un error, sin seguir castigándose.",
     "Cuatro sesiones miran de frente miedos frecuentes: el miedo al abandono, el miedo al fracaso, el juicio y la oscuridad. Otras se apoyan en imágenes, como un bosque de espinas o un centinela que guarda una puerta. Son de nivel intermedio y se recorren a tu ritmo, sin obligación de llegar a ningún sitio."
    ],
    "faq": [
@@ -317,11 +374,11 @@
     ],
     [
      "¿Cómo superar el miedo al fracaso?",
-     "No hay receta, pero ayuda separar lo que pasó de lo que concluyes sobre ti. En «El Miedo al Fracaso», de diez minutos, colocas dos carteles en un taller imaginario: «Lo que ocurrió» y «Lo que concluyo sobre mí». Los hechos pueden ser ciertos; la conclusión suele ser una interpretación. Así, «he fracasado» deja de significar «soy un fracaso»."
+     "No hay receta, pero ayuda separar lo que pasó de lo que concluyes sobre ti. En «El Miedo al Fracaso», de once minutos, colocas dos carteles en un taller imaginario: «Lo que ocurrió» y «Lo que concluyo sobre mí». Los hechos pueden ser ciertos; la conclusión suele ser una interpretación. Así, «he fracasado» deja de significar «soy un fracaso»."
     ],
     [
      "¿Hay una meditación para el miedo al abandono?",
-     "Sí: «El Miedo al Abandono», de diez minutos. Con una mano en el pecho y otra en el vientre, miras pasar trenes cargados de imágenes de ausencia, sin subirte a ninguno. A tu lado se sienta una versión más joven de ti, y le dices: «Me quedaré contigo mientras esto pasa». No garantiza que los demás se queden: te enseña a quedarte contigo."
+     "Sí: «El Miedo al Abandono», de once minutos. Con una mano en el pecho y otra en el vientre, miras pasar trenes cargados de imágenes de ausencia, sin subirte a ninguno. A tu lado se sienta una versión más joven de ti, y le dices: «Me quedaré contigo mientras esto pasa». No garantiza que los demás se queden: te enseña a quedarte contigo."
     ]
    ],
    "guide": [
@@ -337,8 +394,8 @@
     {
      "h2": "Trabajo de sombras: ¿cómo empezar?",
      "p": [
-      "Las sesiones sobre los miedos son cortas, de siete a trece minutos: «El Miedo al Juicio», «El Miedo al Fracaso». Para ir más lejos, «Trabajo con la Sombra» y «Serenidad del Niño Interior».",
-      "Si buscas una meditación para el miedo en general, «Liberación del Miedo» dura dieciséis minutos: le preguntas a un centinela agotado qué vigila y qué teme que ocurra si descansa."
+      "Las sesiones sobre los miedos son cortas, de ocho a quince minutos: «El Miedo al Juicio», «El Miedo al Fracaso». Para ir más lejos, «Trabajo con la Sombra» y «Serenidad del Niño Interior».",
+      "Si buscas una meditación para el miedo en general, «Liberación del Miedo» dura dieciocho minutos: le preguntas a un centinela agotado qué vigila y qué teme que ocurra si descansa."
      ]
     }
    ]
@@ -350,7 +407,7 @@
    "h1": "Lugares sagrados del mundo: meditación guiada",
    "intro": [
     "Lugares sagrados te lleva, con la imaginación, a siete sitios donde detenerte y respirar. Cada sesión es una meditación en la naturaleza: un paisaje, un clima y una luz sostienen tu atención. Te sientas bajo el árbol Bodhi y sientes sus raíces, escuchas la lluvia junto a una antigua pagoda entre los lotos, ves el amanecer desde un santuario taoísta sobre un mar de nubes y esperas en el centro de Stonehenge a que la luz revele las piedras una a una.",
-    "Completan el viaje un acantilado escocés frente al océano, una cueva de hielo azul y un círculo de cristales bajo las auroras boreales. Cada sesión dura entre 13 y 17 minutos y es de nivel intermedio: un buen formato para un viaje interior completo sin necesitar mucho tiempo."
+    "Completan el viaje un acantilado escocés frente al océano, una cueva de hielo azul y un círculo de cristales bajo las auroras boreales. Cada sesión dura entre {min} y {max} minutos y es de nivel intermedio: un buen formato para un viaje interior completo sin necesitar mucho tiempo."
    ],
    "faq": [
     [
@@ -359,7 +416,7 @@
     ],
     [
      "¿Cuánto dura cada meditación?",
-     "Entre 13 y 17 minutos. Es una duración cómoda para una pausa por la tarde o un momento tranquilo por la noche. Cada sesión se centra en un solo lugar, así que puedes elegir según el ambiente que te apetezca."
+     "Entre {min} y {max} minutos. Es una duración cómoda para una pausa por la tarde o un momento tranquilo por la noche. Cada sesión se centra en un solo lugar, así que puedes elegir según el ambiente que te apetezca."
     ],
     [
      "¿Qué sesión elegir para empezar?",
@@ -394,7 +451,7 @@
     {
      "h2": "Un primer viaje",
      "p": [
-      "«En el centro de Stonehenge» y «El acantilado escocés frente al océano» duran trece minutos. Para una meditación de la montaña, elige «El santuario taoísta en las montañas», sobre un mar de nubes.",
+      "«En el centro de Stonehenge» y «El acantilado escocés frente al océano» duran catorce minutos. Para una meditación de la montaña, elige «El santuario taoísta en las montañas», sobre un mar de nubes.",
       "¿Buscas una meditación al amanecer? «El santuario taoísta en las montañas» empieza con la primera luz, y «En el centro de Stonehenge», justo antes del alba."
      ]
     },
@@ -413,7 +470,7 @@
    "desc": "Meditación con tus guías espirituales y tu yo superior, sin dogmas: {n} viajes guiados de {min} a {max} minutos para conectar con ellos, como el guía de luz. Gratis.",
    "h1": "Meditación con tus guías espirituales, para conectar con ellos y con tu yo superior",
    "intro": [
-    "Esta categoría reúne cinco sesiones de meditación con guías espirituales, de 16 a 26 minutos, para conectar con tus guías y conocer las voces que caminan contigo. Recibes el calor de un guía de luz y aprendes a conservarlo cuando se retira. Consultas a cinco guías y luego ocupas tú el sexto lugar: una meditación para contactar con tu guía interior, que muchos llaman yo superior. Y agradeces, una a una, a las personas importantes de tu vida, incluso a las que nunca conociste.",
+    "Esta categoría reúne cinco sesiones de meditación con guías espirituales, de {min} a {max} minutos, para conectar con tus guías y conocer las voces que caminan contigo. Recibes el calor de un guía de luz y aprendes a conservarlo cuando se retira. Consultas a cinco guías y luego ocupas tú el sexto lugar: una meditación para contactar con tu guía interior, que muchos llaman yo superior. Y agradeces, una a una, a las personas importantes de tu vida, incluso a las que nunca conociste.",
     "Las otras dos sesiones te enseñan a recibir un nombre y una señal para volver fácilmente a este estado interior. También bajas los diez peldaños de un templo de luz, hasta un agua que se calma con la mente. Son de nivel intermedio y no exigen ninguna creencia previa. Cada persona imagina a su manera a sus guías espirituales, seres de luz o figuras queridas."
    ],
    "faq": [
@@ -427,7 +484,7 @@
     ],
     [
      "¿Cuánto duran estas meditaciones?",
-     "Entre 16 y 26 minutos. La más larga es «El consejo de los guías», que deja tiempo para escuchar a cinco guías sobre un problema concreto. Conviene elegir un momento en el que nadie te interrumpa."
+     "Entre {min} y {max} minutos. La más larga es «El consejo de los guías», que deja tiempo para escuchar a cinco guías sobre un problema concreto. Conviene elegir un momento en el que nadie te interrumpa."
     ],
     [
      "¿Hay una meditación guiada para hablar con mi guía espiritual?",
@@ -494,7 +551,7 @@
     ],
     [
      "¿Cuánto duran estas meditaciones?",
-     "Entre 24 y 25 minutos. Son sesiones largas de nivel intermedio, así que es mejor hacerlas en un momento en que nadie te interrumpa, sentado o tumbado con comodidad y sin tener que mirar el reloj."
+     "Entre {min} y {max} minutos. Son sesiones largas de nivel intermedio, así que es mejor hacerlas en un momento en que nadie te interrumpa, sentado o tumbado con comodidad y sin tener que mirar el reloj."
     ],
     [
      "¿Se pueden explorar los registros akáshicos gratis?",
@@ -539,7 +596,7 @@
    "desc": "Meditación chamánica guiada: {n} sesiones de viaje chamánico guiado, de {min} a {max} minutos, como la búsqueda de visión o el círculo de protección. Gratis.",
    "h1": "Meditación chamánica guiada",
    "intro": [
-    "Trance chamánico reúne cuatro sesiones de meditación chamánica guiada: viajes interiores de 23 a 30 minutos, inspirados en el chamanismo. Cada una es un viaje chamánico guiado por la voz, de la ida a la vuelta. En «La búsqueda de visión» caminas, esperas y dejas llegar lo que tenga que mostrarse. En «El fuego de los antiguos» te sientas junto al fuego y miras llegar las figuras, sin imponerles un mensaje. «El círculo de protección» parte del elemento que te llama: tierra, agua, fuego o aire.",
+    "Trance chamánico reúne cuatro sesiones de meditación chamánica guiada: viajes interiores de {min} a {max} minutos, inspirados en el chamanismo. Cada una es un viaje chamánico guiado por la voz, de la ida a la vuelta. En «La búsqueda de visión» caminas, esperas y dejas llegar lo que tenga que mostrarse. En «El fuego de los antiguos» te sientas junto al fuego y miras llegar las figuras, sin imponerles un mensaje. «El círculo de protección» parte del elemento que te llama: tierra, agua, fuego o aire.",
     "La última, «El regreso con un objeto de poder», te enseña a reconocer, sostener y entender lo que traes. Son de nivel intermedio y no usan tambor chamánico. Los viajes a los mundos de abajo y de arriba están en Trances y técnicas. Solo el del mundo de abajo tiene un tambor, y es imaginado."
    ],
    "faq": [
@@ -549,7 +606,7 @@
     ],
     [
      "¿Hace falta experiencia para un viaje chamánico?",
-     "Las cuatro sesiones son de nivel intermedio y duran entre 23 y 30 minutos. No hace falta formación chamánica, pero ayuda estar acostumbrado a mantener la atención un buen rato. «El círculo de protección» es la más corta y un buen comienzo."
+     "Las cuatro sesiones son de nivel intermedio y duran entre {min} y {max} minutos. No hace falta formación chamánica, pero ayuda estar acostumbrado a mantener la atención un buen rato. «El círculo de protección» es la más corta y un buen comienzo."
     ],
     [
      "¿Dónde está el viaje chamánico con tambor?",
@@ -581,13 +638,13 @@
      "h2": "¿Qué es una búsqueda de visión?",
      "p": [
       "La búsqueda de visión es un rito de varios pueblos indígenas de Norteamérica, entre ellos los lakotas. La persona se retira sola a la naturaleza, en silencio y en ayuno, y espera una visión que oriente su vida. Antes y después la acompaña un guía de su comunidad.",
-      "La sesión «La búsqueda de visión» se inspira en ese gesto, sin ayuno ni aislamiento: durante treinta minutos caminas, esperas y dejas llegar lo que tenga que mostrarse. Es una meditación, no una ceremonia, y no pretende sustituir un rito tradicional."
+      "La sesión «La búsqueda de visión» se inspira en ese gesto, sin ayuno ni aislamiento: durante treinta y dos minutos caminas, esperas y dejas llegar lo que tenga que mostrarse. Es una meditación, no una ceremonia, y no pretende sustituir un rito tradicional."
      ]
     },
     {
      "h2": "¿Por dónde empezar con la meditación chamánica guiada?",
      "p": [
-      "«El círculo de protección», veintitrés minutos, crea un marco seguro. Luego, «El fuego de los antiguos» y «La búsqueda de visión» van más lejos."
+      "«El círculo de protección», veinticinco minutos, crea un marco seguro. Luego, «El fuego de los antiguos» y «La búsqueda de visión» van más lejos."
      ]
     }
    ]
@@ -598,7 +655,7 @@
    "desc": "Meditación budista guiada con Avalokiteshvara, Buda Tārā o Mañjuśrī. {n} sesiones de {min} a {max} minutos para la compasión y la claridad, gratis.",
    "h1": "Meditación budista guiada",
    "intro": [
-    "Meditaciones budistas te propone ocho sesiones de meditación budista guiada, tras los pasos de Buda y de los bodhisattvas. Duran de 20 a 30 minutos. Sigues la peregrinación de Sudhana de maestro en maestro. Con los once rostros de Avalokiteśvara, aprendes a responder con dulzura, firmeza o silencio. La espada de Mañjuśrī corta las frases que dan vueltas en la cabeza. Con su león, bajas al valle de los viejos miedos.",
+    "Meditaciones budistas te propone ocho sesiones de meditación budista guiada, tras los pasos de Buda y de los bodhisattvas. Duran de {min} a {max} minutos. Sigues la peregrinación de Sudhana de maestro en maestro. Con los once rostros de Avalokiteśvara, aprendes a responder con dulzura, firmeza o silencio. La espada de Mañjuśrī corta las frases que dan vueltas en la cabeza. Con su león, bajas al valle de los viejos miedos.",
     "Completan la serie la luz de Kṣitigarbha en los mundos oscuros, los diez grandes votos de Samantabhadra, el jardín de Maitreya y Tārā frente a los ocho grandes peligros. Son de nivel intermedio y no requieren ser budista: cada figura sirve de apoyo para mirar tu vida diaria con más claridad."
    ],
    "faq": [
@@ -612,7 +669,7 @@
     ],
     [
      "¿Cuánto duran las meditaciones budistas?",
-     "Entre 20 y 30 minutos. La más larga es «El viaje de Sudhana», de 30 minutos. Son de nivel intermedio, así que conviene haber practicado antes algunas meditaciones más cortas, por ejemplo en la categoría Aprendizaje."
+     "Entre {min} y {max} minutos. La más larga es «El viaje de Sudhana», de 34 minutos. Son de nivel intermedio, así que conviene haber practicado antes algunas meditaciones más cortas, por ejemplo en la categoría Aprendizaje."
     ],
     [
      "¿Hay meditación budista guiada en español y gratis?",
@@ -632,7 +689,7 @@
     ],
     [
      "¿Hay meditación budista para principiantes?",
-     "Para empezar desde cero, no: estas sesiones son de nivel intermedio, duran de {min} a {max} minutos y piden una atención sostenida. Si nunca has meditado, empieza por la categoría Aprendizaje, con sesiones más cortas, y vuelve después. Como primera meditación budista, «La espada de Mañjuśrī», de 20 minutos, es la más directa: solo tienes que mirar las frases que dan vueltas en tu cabeza."
+     "Para empezar desde cero, no: estas sesiones son de nivel intermedio, duran de {min} a {max} minutos y piden una atención sostenida. Si nunca has meditado, empieza por la categoría Aprendizaje, con sesiones más cortas, y vuelve después. Como primera meditación budista, «La espada de Mañjuśrī», de 22 minutos, es la más directa: solo tienes que mirar las frases que dan vueltas en tu cabeza."
     ]
    ],
    "guide": [
@@ -665,7 +722,7 @@
    "desc": "Chi kung en casa, sin pagar clases: {n} sesiones guiadas de meditación qigong, de {min} a {max} minutos, para sentir la energía chi en las manos. Gratis.",
    "h1": "Chi kung guiado: aprende a sentir el chi, paso a paso",
    "intro": [
-    "Sensaciones y qigong reúne cuatro sesiones de chi kung, de 20 a 25 minutos: el cuerpo en movimiento interior. Es una meditación con qigong, más de sensaciones que de gimnasia. Empiezas con «Las manos que se calientan»: una bola imaginaria entre las palmas y un calor suave. Después sigues la pequeña circulación, como una perla que baja desde el vientre y sube por la espalda. Y aprendes la postura del árbol inmóvil.",
+    "Sensaciones y qigong reúne cuatro sesiones de chi kung, de {min} a {max} minutos: el cuerpo en movimiento interior. Es una meditación con qigong, más de sensaciones que de gimnasia. Empiezas con «Las manos que se calientan»: una bola imaginaria entre las palmas y un calor suave. Después sigues la pequeña circulación, como una perla que baja desde el vientre y sube por la espalda. Y aprendes la postura del árbol inmóvil.",
     "La última sesión, «La danza del Qi», es un qigong en movimiento. Pies, manos y torso se responden despacio, hasta que el cuerpo baila solo. Son de nivel intermedio y no necesitan material, solo un poco de espacio y ropa cómoda. Es una forma sencilla de aprender chi kung en casa, sin cursos de chi kung ni horarios."
    ],
    "faq": [
@@ -730,7 +787,7 @@
    "desc": "¿No «ves» nada al visualizar? Meditación, visualización guiada y ejercicios para aprender a visualizar: {n} sesiones de {min} a {max} minutos, un sentido cada vez.",
    "h1": "Ejercicios de meditación, visualización e imaginación guiada",
    "intro": [
-    "Meditación, visualización e imaginación guiada se dan la mano en esta categoría. Sus seis sesiones de visualización guiada, de 16 a 29 minutos, entrenan el ojo interior. Cada sentido se trabaja por separado: sigues con la mirada una mariposa que vuela a tu lado. Sientes el peso y el frío de una llave en la mano abierta. Y escuchas un cuenco cantor que se acerca desde lejos, atento a su distancia y a su dirección.",
+    "Meditación, visualización e imaginación guiada se dan la mano en esta categoría. Sus seis sesiones de visualización guiada, de {min} a {max} minutos, entrenan el ojo interior. Cada sentido se trabaja por separado: sigues con la mirada una mariposa que vuela a tu lado. Sientes el peso y el frío de una llave en la mano abierta. Y escuchas un cuenco cantor que se acerca desde lejos, atento a su distancia y a su dirección.",
     "Después, los sentidos se reúnen para construir escenas completas. Son buenos ejemplos de visualización guiada. Subes a la cima de un volcán apagado o a la cabina de una nave que explora la galaxia. También reconstruyes de memoria una habitación que conoces, con la luz del atardecer. Son de nivel intermedio y se disfrutan mejor con los ojos cerrados."
    ],
    "faq": [
@@ -744,7 +801,7 @@
     ],
     [
      "¿Cuánto duran estas meditaciones?",
-     "Entre 16 y 29 minutos. Las sesiones de un solo sentido duran de 16 a 18 minutos; las escenas completas, de 27 a 29 minutos. Elige según el tiempo del que dispongas ese día."
+     "Entre {min} y {max} minutos. Las sesiones de un solo sentido duran de 18 a 21 minutos; las escenas completas, de 31 a 32 minutos. Elige según el tiempo del que dispongas ese día."
     ],
     [
      "¿Hay que cerrar los ojos para visualizar?",
@@ -752,11 +809,11 @@
     ],
     [
      "¿Hay visualizaciones guiadas gratis para empezar?",
-     "Sí: todas las sesiones son gratuitas, como toda la app, sin cuenta ni anuncios. Empieza por «Oír — El cuenco cantor lejano» o «Tocar — La llave en la mano», que duran 16 y 17 minutos."
+     "Sí: todas las sesiones son gratuitas, como toda la app, sin cuenta ni anuncios. Empieza por «Oír — El cuenco cantor lejano» o «Tocar — La llave en la mano», que duran 18 y 19 minutos."
     ],
     [
      "¿Sirve la visualización guiada para relajarse?",
-     "Sí. Cuando la atención sigue un solo sentido, por ejemplo el sonido de un cuenco que se acerca, deja de saltar de un pensamiento a otro y el cuerpo se afloja solo. Para eso, «Oír — El cuenco cantor lejano», de 16 minutos, es un buen comienzo. Las escenas completas son más largas y piden algo más de concentración."
+     "Sí. Cuando la atención sigue un solo sentido, por ejemplo el sonido de un cuenco que se acerca, deja de saltar de un pensamiento a otro y el cuerpo se afloja solo. Para eso, «Oír — El cuenco cantor lejano», de 18 minutos, es un buen comienzo. Las escenas completas son más largas y piden algo más de concentración."
     ],
     [
      "¿Dónde encontrar una visualización guiada en texto?",
@@ -793,7 +850,7 @@
    "h1": "Meditación de viaje en el tiempo: un viaje imaginario guiado",
    "intro": [
     "Miniaventuras propone un viaje imaginario completo en una sola sesión: un lugar, una época, una historia. Dos de ellas proponen una meditación de viaje en el tiempo, un auténtico viaje al pasado. Pasas un día entero en Versalles en 1700, entre saludos, miradas y una corte que gira en torno al rey. O caminas hacia Kioto en 1600, con los sentidos despiertos, sin saber qué te espera en la próxima curva. Otra te lleva a un planeta desconocido, donde te dejas sorprender por lo que encuentras.",
-    "La cuarta aventura, «El tren de los recuerdos», te hace ver pasar, estación tras estación, los hábitos, gustos y decisiones que te han ido formando. Son sesiones muy narrativas, de 17 a 34 minutos y de nivel intermedio, para vivir como una película interior."
+    "Otra aventura, «El tren de los recuerdos», te hace ver pasar, estación tras estación, los hábitos, gustos y decisiones que te han ido formando. Las dos más largas te llevan a las rocas rojas de Sedona, con un viejo guardián, y a los jardines del Taj Mahal, con Yusuf, jardinero y artista. Son sesiones muy narrativas, de {min} a {max} minutos y de nivel intermedio, para vivir como una película interior."
    ],
    "faq": [
     [
@@ -806,7 +863,7 @@
     ],
     [
      "¿Cuánto dura cada aventura?",
-     "Entre 17 y 34 minutos. La más larga es «Japón — En el camino hacia Kioto en 1600». Reserva un momento tranquilo, en el que puedas seguir el relato de principio a fin sin interrupciones, sentado o tumbado."
+     "Entre {min} y {max} minutos. La más larga es «Taj Mahal — Los jardines de Yusuf». Reserva un momento tranquilo, en el que puedas seguir el relato de principio a fin sin interrupciones, sentado o tumbado."
     ],
     [
      "¿Sirven como cuentos para dormir para adultos?",
@@ -821,7 +878,7 @@
     {
      "h2": "Meditación de viaje en el tiempo y otras aventuras, en una sola sesión",
      "p": [
-      "Aquí la meditación es una aventura: un día en Versalles en 1700, el camino a Kioto en 1600, un planeta desconocido.",
+      "Aquí la meditación es una aventura: un día en Versalles en 1700, el camino a Kioto en 1600, los jardines del Taj Mahal, un planeta desconocido.",
       "No hay nada que aprender. Te dejas llevar por la historia.",
       "Cada relato es una visualización guiada con argumento: la voz pone el decorado y los detalles, y tú miras, escuchas y caminas dentro de la escena. Es también una buena meditación para desconectar: durante un rato, tu día se queda en la puerta."
      ]
@@ -836,7 +893,7 @@
     {
      "h2": "¿Cuánto dura cada viaje imaginario?",
      "p": [
-      "«El planeta desconocido» dura diecisiete minutos. Los viajes en el tiempo llegan a treinta y cuatro."
+      "«El planeta desconocido» dura {min} minutos. Los viajes en el tiempo superan la media hora y el Taj Mahal llega a {max}: resérvale una tarde libre."
      ]
     }
    ]
@@ -847,7 +904,7 @@
    "desc": "Cómo abrir el tercer ojo sin forzar: {n} meditaciones avanzadas de {min} a {max} minutos en el chakra Ajna, entre las cejas. Gratis, en español y sin anuncios.",
    "h1": "Cómo abrir el tercer ojo: meditación guiada",
    "intro": [
-    "Tercer ojo reúne cinco meditaciones avanzadas, de 22 a 26 minutos, centradas en el punto entre las cejas, el chakra Ajna de la tradición india. Es nuestra manera de entender cómo abrir el tercer ojo: despacio, con atención y sin forzar. Empiezas sintiendo los dos ojos y luego ese punto, para pasar de la mirada hacia fuera a la mirada hacia dentro. Después aprendes a hacer nacer una imagen en el centro de la frente, sostenerla, transformarla y dejar que desaparezca con la misma limpieza.",
+    "Tercer ojo reúne cinco meditaciones avanzadas, de {min} a {max} minutos, centradas en el punto entre las cejas, el chakra Ajna de la tradición india. Es nuestra manera de entender cómo abrir el tercer ojo: despacio, con atención y sin forzar. Empiezas sintiendo los dos ojos y luego ese punto, para pasar de la mirada hacia fuera a la mirada hacia dentro. Después aprendes a hacer nacer una imagen en el centro de la frente, sostenerla, transformarla y dejar que desaparezca con la misma limpieza.",
     "Las otras sesiones invierten el esfuerzo: esperar ante el espacio oscuro hasta que una imagen aparece sola, cruzar la puerta de Ajna para explorar paso a paso el lugar que hay detrás y observar cómo un mandala sigue construyéndose sin que lo controles."
    ],
    "faq": [
@@ -914,8 +971,8 @@
    "desc": "Despertar espiritual y no dualidad: {n} meditaciones guiadas avanzadas de {min} a {max} minutos, conciencia sin bordes y cuerpo de luz. Gratis, sin conexión.",
    "h1": "Despertar espiritual y no dualidad: meditación guiada",
    "intro": [
-    "Cósmico y vacío es una puerta al despertar espiritual: te invita a viajar más allá, hacia la inmensidad interior. Contiene dos meditaciones guiadas de nivel avanzado, en torno a la no dualidad y a la expansión de la conciencia. En «Conciencia no dual», de 28 minutos, buscas dónde termina el dentro y empieza el fuera. Después te vuelves hacia quien percibe. No es una meditación para alcanzar la iluminación: es una indagación tranquila y abierta, sin niveles de conciencia que superar.",
-    "«Expansión del cuerpo de luz», de 31 minutos, es una meditación para expandir la conciencia. Parte del calor del cuerpo y deja que se convierta en una luz que va más allá de la piel. Son sesiones largas: conviene hacerlas en un momento sin prisa, después de haber practicado otras categorías."
+    "Cósmico y vacío es una puerta al despertar espiritual: te invita a viajar más allá, hacia la inmensidad interior. Contiene dos meditaciones guiadas de nivel avanzado, en torno a la no dualidad y a la expansión de la conciencia. En «Conciencia no dual», de 31 minutos, buscas dónde termina el dentro y empieza el fuera. Después te vuelves hacia quien percibe. No es una meditación para alcanzar la iluminación: es una indagación tranquila y abierta, sin niveles de conciencia que superar.",
+    "«Expansión del cuerpo de luz», de 36 minutos, es una meditación para expandir la conciencia. Parte del calor del cuerpo y deja que se convierta en una luz que va más allá de la piel. Son sesiones largas: conviene hacerlas en un momento sin prisa, después de haber practicado otras categorías."
    ],
    "faq": [
     [
@@ -924,7 +981,7 @@
     ],
     [
      "¿Puedo empezar por esta categoría?",
-     "Es mejor no hacerlo. Las dos sesiones son de nivel avanzado y duran casi media hora. Para empezar, prueba la categoría Aprendizaje y, cuando te sientas cómodo con sesiones largas, vuelve aquí con calma."
+     "Es mejor no hacerlo. Las dos sesiones son de nivel avanzado y duran algo más de media hora. Para empezar, prueba la categoría Aprendizaje y, cuando te sientas cómodo con sesiones largas, vuelve aquí con calma."
     ],
     [
      "¿Qué es el cuerpo de luz?",
@@ -959,7 +1016,7 @@
      "h2": "La conciencia no dual",
      "p": [
       "En la conciencia no dual, la frontera entre tú y lo demás se suaviza. Queda la presencia, sencilla y abierta.",
-      "Son sesiones largas y avanzadas, de casi media hora. Al terminar, puedes seguir en una meditación en silencio con el Temporizador de la app."
+      "Son sesiones largas y avanzadas, de algo más de media hora. Al terminar, puedes seguir en una meditación en silencio con el Temporizador de la app."
      ]
     },
     {
@@ -976,7 +1033,7 @@
    "desc": "Meditación de trance guiada para soñar despierto: cuerpo dormido, mente despierta. {n} sesiones de meditación profunda de {min} a {max} minutos. Gratis.",
    "h1": "Meditación profunda: entra en trance profundo",
    "intro": [
-    "Conciencia y trance reúne siete viajes de meditación profunda guiada, de 20 a 32 minutos: una manera de soñar despierto con la atención intacta. Desciendes una espiral de 33 niveles, llevado por el ritmo de la cuenta. Observas el umbral del sueño, con el cuerpo dormido y la mente despierta: el estado hipnagógico. O te pierdes en una biblioteca infinita sin soltar nunca el hilo que te une al cuerpo.",
+    "Conciencia y trance reúne siete viajes de meditación profunda guiada, de {min} a {max} minutos: una manera de soñar despierto con la atención intacta. Desciendes una espiral de 33 niveles, llevado por el ritmo de la cuenta. Observas el umbral del sueño, con el cuerpo dormido y la mente despierta: el estado hipnagógico. O te pierdes en una biblioteca infinita sin soltar nunca el hilo que te une al cuerpo.",
     "También encontrarás un sueño despierto dirigido, en el que las imágenes espontáneas cambian la historia. Hay un desván de objetos olvidados que abres a tu ritmo y el vacío fértil entre dos pensamientos. Y un encuentro con tu yo del futuro, para sacar de él un primer paso concreto. Son de nivel intermedio. El trance profundo no es una meta: basta con un estado tranquilo, entre la vigilia y el sueño."
    ],
    "faq": [
@@ -1031,8 +1088,8 @@
     {
      "h2": "Cómo lograr la meditación profunda: por dónde empezar",
      "p": [
-      "«El sueño despierto dirigido» y «El desván de los objetos olvidados» duran veinte minutos. «Cuerpo dormido, mente despierta» enseña el estado básico.",
-      "¿Buscas una meditación profunda de 30 minutos? «La biblioteca infinita» dura 32 y es la más larga. Guárdala para cuando las demás te resulten familiares."
+      "«El sueño despierto dirigido» y «El desván de los objetos olvidados» duran veintidós minutos. «Cuerpo dormido, mente despierta» enseña el estado básico.",
+      "¿Buscas una meditación profunda de 30 minutos? «La biblioteca infinita» dura {max} y es la más larga. Guárdala para cuando las demás te resulten familiares."
      ]
     }
    ]
@@ -1043,7 +1100,7 @@
    "desc": "Autohipnosis guiada: cómo entrar en trance paso a paso. {n} viajes avanzados de {min} a {max} minutos, del descenso progresivo al pasillo de las mil puertas. Gratis.",
    "h1": "Cómo entrar en trance: técnicas de autohipnosis suave",
    "intro": [
-    "Trances y técnicas reúne siete viajes guiados de nivel avanzado, de 16 a 30 minutos. Son técnicas de trance a medio camino entre la meditación y la autohipnosis. ¿Cómo entrar en trance sin perder el hilo? El primer viaje te enseña a descender por etapas a un estado de trance, con breves subidas. Luego vienen dos viajes de inspiración chamánica. Al mundo de abajo, al ritmo de un tambor imaginado, sigues a un animal. Al mundo de arriba, te elevas con el viento y la luz.",
+    "Trances y técnicas reúne siete viajes guiados de nivel avanzado, de {min} a {max} minutos. Son técnicas de trance a medio camino entre la meditación y la autohipnosis. ¿Cómo entrar en trance sin perder el hilo? El primer viaje te enseña a descender por etapas a un estado de trance, con breves subidas. Luego vienen dos viajes de inspiración chamánica. Al mundo de abajo, al ritmo de un tambor imaginado, sigues a un animal. Al mundo de arriba, te elevas con el viento y la luz.",
     "Las otras sesiones exploran el tiempo. En la meditación «Vidas pasadas y tiempo» remontas el linaje familiar, y en otra relees el contrato de tu alma. También abres las puertas de un pasillo hacia otras épocas. Y te pones en la piel de un artesano de otro tiempo, para traer una cualidad a tu vida."
    ],
    "faq": [
@@ -1115,7 +1172,7 @@
    "desc": "Desdoblamiento astral paso a paso: {n} ejercicios guiados de desprendimiento astral, de {min} a {max} minutos, como el imán del techo o el tobogán. Gratis.",
    "h1": "Desdoblamiento astral guiado: ejercicios paso a paso",
    "intro": [
-    "Micro-desapego reúne cinco ejercicios guiados de desdoblamiento astral paso a paso, de 16 a 20 minutos. Sirven para practicar pequeños gestos de desprendimiento astral antes de intentar un viaje astral completo. En «El imán del techo» sientes el peso del cuerpo y una ligera atracción hacia arriba. En «El pequeño desplazamiento» mueves el contorno del cuerpo unos centímetros. Y en «El punto detrás de la cabeza» cambias el lugar desde el que observas.",
+    "Micro-desapego reúne cinco ejercicios guiados de desdoblamiento astral paso a paso, de {min} a {max} minutos. Sirven para practicar pequeños gestos de desprendimiento astral antes de intentar un viaje astral completo. En «El imán del techo» sientes el peso del cuerpo y una ligera atracción hacia arriba. En «El pequeño desplazamiento» mueves el contorno del cuerpo unos centímetros. Y en «El punto detrás de la cabeza» cambias el lugar desde el que observas.",
     "Completan la serie «El tobogán», un deslizamiento imaginario con pendiente, velocidad y frenada, y «Sentarse como un fantasma». En este último repites mentalmente el gesto de incorporarte hasta sentirlo casi real. Así aprendes paso a paso, antes de los protocolos de la categoría Viaje astral. Son de nivel avanzado."
    ],
    "faq": [
@@ -1171,7 +1228,7 @@
     {
      "h2": "Desdoblamiento astral paso a paso: ¿por dónde empezar?",
      "p": [
-      "Empieza por «El punto detrás de la cabeza» o «El tobogán», dieciséis minutos. Después, «El imán del techo» y «Sentarse como un fantasma».",
+      "Empieza por «El punto detrás de la cabeza» o «El tobogán», dieciocho minutos. Después, «El imán del techo» y «Sentarse como un fantasma».",
       "Cuando dos de estos gestos te resulten familiares, pasa a los protocolos de proyección astral de la categoría Viaje astral, pensados para una salida astral completa."
      ]
     }
@@ -1183,13 +1240,13 @@
    "desc": "Viaje astral guiado gratis y en español: {n} protocolos de proyección astral, de {min} a {max} minutos, para salir del cuerpo con la imaginación.",
    "h1": "Viaje astral guiado: meditaciones de proyección astral",
    "intro": [
-    "Viaje astral reúne once protocolos guiados de proyección astral, de 16 a 41 minutos. Con ellos practicas el viaje astral guiado: la salida del cuerpo con la imaginación. Cada uno es una meditación guiada de viaje astral, que sigues acostado y con los ojos cerrados. Puedes flotar hacia el techo hasta sentir que se borra el apoyo. O incorporarte sin mover un músculo, con la pelvis como eje. También mueves tus miembros interiores o subes por una cuerda vertical. Y te dejas caer en «La caída imaginaria», la sesión más larga.",
+    "Viaje astral reúne once protocolos guiados de proyección astral, de {min} a {max} minutos. Con ellos practicas el viaje astral guiado: la salida del cuerpo con la imaginación. Cada uno es una meditación guiada de viaje astral, que sigues acostado y con los ojos cerrados. Puedes flotar hacia el techo hasta sentir que se borra el apoyo. O incorporarte sin mover un músculo, con la pelvis como eje. También mueves tus miembros interiores o subes por una cuerda vertical. Y te dejas caer en «La caída imaginaria», la sesión más larga.",
     "Otros protocolos trabajan el desplazamiento, la visión, la visualización del doble y el encuentro con una presencia percibida. Dos sesiones proponen fijar un objetivo y anotar lo que percibes antes de comprobarlo. Son de nivel avanzado: lo ideal es empezar por los ejercicios de desprendimiento astral de Micro-desapego."
    ],
    "faq": [
     [
      "¿Hace falta experiencia para el viaje astral guiado?",
-     "Sí. Estos protocolos son de nivel avanzado y duran hasta 41 minutos. Lo ideal es haber practicado antes los cinco ejercicios de Micro-desapego, que preparan cada gesto por separado, y sentirse cómodo con sesiones largas. Si buscas un viaje astral guiado para principiantes, empieza por esos ejercicios."
+     "Sí. Estos protocolos son de nivel avanzado y duran hasta {max} minutos. Lo ideal es haber practicado antes los cinco ejercicios de Micro-desapego, que preparan cada gesto por separado, y sentirse cómodo con sesiones largas. Si buscas un viaje astral guiado para principiantes, empieza por esos ejercicios."
     ],
     [
      "¿Qué protocolo elegir para empezar?",
@@ -1246,7 +1303,7 @@
     {
      "h2": "Ejercicios para viaje astral: empieza por los cortos",
      "p": [
-      "Estos protocolos son largos, de 16 a 41 minutos. Si estás empezando, prueba antes los ejercicios de desdoblamiento astral: son más breves y preparan las mismas sensaciones."
+      "Estos protocolos son largos, de {min} a {max} minutos. Si estás empezando, prueba antes los ejercicios de desdoblamiento astral: son más breves y preparan las mismas sensaciones."
      ]
     },
     {
@@ -1331,9 +1388,9 @@
  "worlds_index": {
   "slug": "meditacion-inmersiva-mundos",
   "seo": "Meditación inmersiva: 17 mundos para explorar",
-  "desc": "17 meditaciones inmersivas de 13 a 20 minutos: templos, galaxias, la Atlántida, un jardín zen o un bosque de lobos. Gratis, sin anuncios y sin conexión.",
+  "desc": "17 meditaciones inmersivas de 12 a 19 minutos: templos, galaxias, la Atlántida, un jardín zen o un bosque de lobos. Gratis, sin anuncios y sin conexión.",
   "h1": "Meditaciones inmersivas: 17 mundos para explorar",
-  "intro": "Los mundos inmersivos son viajes guiados de 13 a 20 minutos a lugares imaginarios, cada uno con su propio ambiente sonoro y su propia atmósfera. Puedes subir a un templo antiguo entre montañas brumosas, cruzar la galaxia en un tren de luz, descender a una gruta de cristal o al corazón de la Tierra, hundirte en la Atlántida o caminar por un bosque nevado guardado por espíritus lobo. Elige según lo que buscas hoy: arraigo, calma, asombro, introspección o protección. Como el resto de la app, los diecisiete mundos son gratuitos y funcionan sin conexión una vez descargados."
+  "intro": "Los mundos inmersivos son viajes guiados de 12 a 19 minutos a lugares imaginarios, cada uno con su propio ambiente sonoro y su propia atmósfera. Puedes subir a un templo antiguo entre montañas brumosas, cruzar la galaxia en un tren de luz, descender a una gruta de cristal o al corazón de la Tierra, hundirte en la Atlántida o caminar por un bosque nevado guardado por espíritus lobo. Elige según lo que buscas hoy: arraigo, calma, asombro, introspección o protección. Como el resto de la app, los diecisiete mundos son gratuitos y funcionan sin conexión una vez descargados."
  },
  "worlds": {
   "antiqueTemple": {

@@ -25,7 +25,7 @@ CAT_GROUP = {'learningBasics': 'bases', 'fourMin': 'bases', 'calm': 'sommeil', '
              'sacred': 'lieux', 'guides': 'chamanisme', 'higherKnowledge': 'astral', 'shamanic': 'chamanisme',
              'buddhist': 'bases', 'qigong': 'energie', 'visualisation': 'lieux', 'miniAdventures': 'lieux',
              'thirdEye': 'energie', 'cosmic': 'astral', 'trance': 'transe', 'tranceTechniques': 'transe',
-             'astralMicroDetach': 'astral', 'astralJourneys': 'astral'}
+             'astralMicroDetach': 'astral', 'astralJourneys': 'astral', 'dragonMeditations': 'bases'}
 L = {
  'fr': dict(home='MeditaDream', med='Méditations', worlds='Mondes immersifs', blog='Blog', sessions='séances', min='min',
             to='à', level={'beginner': 'débutant', 'intermediate': 'intermédiaire', 'advanced': 'avancé'},
@@ -86,7 +86,7 @@ THEME_SEANCES = {'reve': ['reves01', 'reves02', 'corpsc03', 'consci02', 'consci0
                  'chakras': ['chakra01', 'chakra02', 'cons02', 'corpsc01'],
                  'gratitude': ['croiss03', '4minut03', 'guides01', 'croiss02', 'cons06']}
 THEME_CATS = {'sons': ['calm', 'fourMin'], 'reve': ['calm', 'trance'], 'chakras': ['calm', 'thirdEye', 'qigong'], 'gratitude': ['emotionalGrowth', 'fourMin'],
-              'oracle': ['fourMin', 'emotionalGrowth', 'calm'], 'dragon': ['learningBasics', 'fourMin'],
+              'oracle': ['fourMin', 'emotionalGrowth', 'calm'], 'dragon': ['dragonMeditations', 'learningBasics', 'fourMin'],
               'journaux': ['calm', 'emotionalGrowth', 'shadow'], 'creer': ['learningBasics', 'visualisation'],
               'minuteur': ['learningBasics', 'fourMin', 'buddhist', 'calm'], 'video': ['learningBasics', 'fourMin', 'calm'], 'alternative': ['learningBasics', 'calm', 'fourMin'],
               'ecrans': ['learningBasics', 'calm', 'fourMin'], 'apropos': ['learningBasics', 'calm', 'fourMin']}
@@ -167,6 +167,7 @@ CAT_BLOG = {
  'trance': dict(groups=['transe'], series=['emc', 'reve'], rx=r'transe|hypno|etat|conscience|reve'),
  'tranceTechniques': dict(groups=['transe'], series=['emc'], rx=r'transe|hypno|etats-modifies|conscience'),
  'worldMeditations': dict(groups=['lieux'], series=[], rx=r'shinrin|bain-de-foret|tonglen|naikan|stoic|stoici|priere|hitbod|zen|tao|pelerinage'),
+ 'dragonMeditations': dict(groups=[], series=[], rx=r'dragon|animal-de-pouvoir|imaginaire|visualis|tous-les-jours|defi-meditation'),   # 27-12
 }
 BLOG_T = {'fr': ('Articles du blog sur ce thème', 'Lire l’article', 'Publié le'),
           'en': ('From the blog on this topic', 'Read the article', 'Published'),
@@ -1048,6 +1049,7 @@ def practice_links(lang, group):
 # puis un bouton de téléchargement de MeditaDream ») : en haut de chaque article, LA catégorie de séances de son sujet.
 # Motifs lus sur l'adresse française de l'article, du plus précis au plus large ; à défaut, le groupe du blog.
 CAT_ARTICLE = [
+    (r'dragon', 'dragonMeditations'),   # 27-12 : « symbolique-du-dragon-signification » → les douze séances avec le dragon
     (r'oponopono', 'shadow'),   # 07-11 : article ho’oponopono → séance ombre01 (Ombre & Bien-être)
     (r'troisieme-oeil|pineale|ajna', 'thirdEye'),
     (r'qi-gong|qigong|chi-kung|tai-chi', 'qigong'),
@@ -1101,12 +1103,12 @@ OBJ_ARTICLE = [
     (r'concentration|attention|creativ|memoire|focus|productiv|preparation-mentale|sport|visualis|imagerie', '10'),
     (r'bouddh|zen|vipassana|metta|qi-gong|qigong|tai-chi|chi-kung|samatha|bodhisattva|tonglen|stoic|naikan', '09'),
     (r'eveil|chakra|kundalini|troisieme-oeil|pineale|guides?-spirit|(^|-)anges?(-|$)|synchronic|signes|akashi|vies?-anterieures?|non-dual|cosmique|energie|aura|lune|aube|brahma|autel', '06'),
-    (r'mondes|voyage-interieur|imaginaire|aventure|conte|mythe|atlantide|lieux|pelerinage|temple|sacre|nature|foret|shinrin', '14'),
+    (r'dragon|mondes|voyage-interieur|imaginaire|aventure|conte|mythe|atlantide|lieux|pelerinage|temple|sacre|nature|foret|shinrin', '14'),
     (r'debutant|apprendre|mediter|silence|pleine-conscience|posture', '08'),
 ]
 CAT_OBJ = {'calm': '01', 'fourMin': '02', 'learningBasics': '08', 'emotionalGrowth': '05', 'shadow': '05', 'buddhist': '09', 'qigong': '09',
            'trance': '07', 'tranceTechniques': '07', 'shamanic': '07', 'astralJourneys': '07', 'astralMicroDetach': '07', 'thirdEye': '06',
-           'higherKnowledge': '06', 'cosmic': '06', 'guides': '06', 'visualisation': '10', 'miniAdventures': '14', 'sacred': '14'}
+           'higherKnowledge': '06', 'cosmic': '06', 'guides': '06', 'visualisation': '10', 'miniAdventures': '14', 'sacred': '14', 'dragonMeditations': '14'}
 OBJ_CARTE = {'fr': 'Le programme', 'en': 'Your program', 'es': 'Tu programa'}   # 29-11 (audit M-12) : neutre, l'encadré est aussi sur les articles au « vous »
 
 

@@ -138,6 +138,63 @@
     }
    ]
   },
+  "dragonMeditations": {
+   "slug": "meditation-dragon",
+   "seo": "Méditation avec un dragon : {n} voyages guidés gratuits",
+   "desc": "Respire au rythme d’un dragon, survole le Machu Picchu, pose ton attention sur sa flamme : {n} méditations guidées de {min} à {max} min. Gratuit, sans pub.",
+   "h1": "Méditer avec un dragon : {n} voyages guidés",
+   "intro": [
+    "Douze séances, un seul compagnon : ton dragon. « Médite avec ton Dragon » t’emmène au-dessus des chutes Victoria, jusqu’au Machu Picchu ou dans une forêt enchantée. Chaque séance dure de {min} à {max} minutes et travaille une seule chose à la fois : le souffle, l’attention ou l’imagination.",
+    "Toutes sont de niveau débutant. Tu n’as pas besoin de croire aux dragons, ni de voir des images nettes : une couleur, un bruit d’ailes ou une chaleur contre toi suffisent. Si le silence t’intimide, c’est une porte d’entrée plus douce, car il y a toujours une histoire à suivre."
+   ],
+   "faq": [
+    [
+     "Faut-il savoir visualiser pour méditer avec un dragon ?",
+     "Non. La voix décrit la scène et tu la suis à ta façon. Certaines personnes voient un dragon très net, d’autres sentent surtout sa chaleur ou entendent ses ailes : les deux conviennent."
+    ],
+    [
+     "Qu’est-ce que la respiration du dragon ?",
+     "Ici, c’est une respiration lente : tu inspires sur quatre temps, tu expires sur six, au rythme d’un dragon qui se repose. Le yoga connaît aussi des exercices rapides et puissants, comme le souffle de feu. Cette séance n’a rien à voir avec eux : on n’y force jamais."
+    ],
+    [
+     "Une méditation avec un dragon convient-elle à un enfant ?",
+     "L’application s’adresse aux adultes et aux grands adolescents. Pour un enfant, écoute d’abord la séance, puis raconte-la-lui avec tes mots, en deux ou trois minutes : un dragon, un vol, quelques respirations lentes."
+    ],
+    [
+     "Que représente le dragon en méditation ?",
+     "En Asie, le dragon est plutôt bienveillant : on l’associe à la pluie, à la sagesse et à la force. Dans ces séances, il est simplement un compagnon imaginaire, grand, calme et patient."
+    ]
+   ],
+   "guide": [
+    {
+     "h2": "Le souffle du dragon : respirer sans forcer",
+     "p": [
+      "Dans « Le souffle du dragon », tu t’assieds contre son flanc tiède, sur un sommet au-dessus d’une mer de nuages. Ses ailes s’ouvrent quand il inspire et se replient quand il expire. Tu l’accompagnes : quatre temps pour inspirer, six pour expirer. Si ce rythme ne te convient pas, tu retrouves ta respiration naturelle.",
+      "Envie de t’exercer aussi les yeux ouverts ? Notre [exercice « inspirer, expirer » en ligne](/fr/outils/inspirer-expirer.html) te montre quand prendre l’air et quand le laisser partir."
+     ]
+    },
+    {
+     "h2": "Douze séances, douze façons de méditer",
+     "p": [
+      "Certaines entraînent l’attention. Avec « Le dragon et la flamme paisible », tu reviens à une petite flamme chaque fois que l’esprit s’éloigne. Au Machu Picchu, c’est un colibri que tu suis. Dans la forêt enchantée, ce sont les couleurs, les sons et les parfums.",
+      "D’autres t’invitent à regarder en toi. « Le dragon protecteur » t’abrite sous ses ailes, le temps de t’offrir les mots que tu dirais à un ami. « La graine magique du dragon » part d’une intention et se termine par un petit geste pour demain. Avec le phénix, une vieille habitude peut changer de forme."
+     ]
+    },
+    {
+     "h2": "Par quelle méditation avec un dragon commencer ?",
+     "p": [
+      "Commence par « Donner vie à ton dragon » : l’œuf éclot, et tu choisis la couleur, le regard et la présence de ton compagnon. Les autres séances se font ensuite dans l’ordre qui te plaît.",
+      "Le soir, allonge-toi avec « Le sommeil du petit dragon » : la voix te dit « bonne nuit » et ne te réveille pas. Garde « Le dragon et la rencontre de ton guide » pour un jour où tu as un peu plus de temps : c’est la plus longue, avec {max} minutes."
+     ]
+    },
+    {
+     "h2": "Et ton dragon compagnon ?",
+     "p": [
+      "Dans l’application, ton dragon vit aussi sur son île. Il sort de l’œuf, grandit et change avec tes minutes de méditation, celles-ci comprises. [Découvre ton dragon compagnon](/fr/dragon-compagnon-meditation.html) et ses onze stades."
+     ]
+    }
+   ]
+  },
   "calm": {
    "slug": "meditation-guidee-pour-dormir",
    "seo": "Méditation pour dormir et lâcher prise : {n} séances guidées",
@@ -298,7 +355,7 @@
    "desc": "Enfant intérieur et part d’ombre, en douceur : {n} méditations de {min} à {max} min, de la peur de l’abandon à celle du jugement, avec ho’oponopono. Gratuit.",
    "h1": "Enfant intérieur : apaiser tes peurs, accueillir ta part d’ombre",
    "intro": [
-    "Dix séances de 7 à 21 minutes pour apaiser ton enfant intérieur. Elles t’aident à rencontrer avec douceur ce dont tu t’es détourné. Le travail de l’ombre t’invite à comprendre ce qu’une part difficile de toi cherche à protéger. D’autres séances te font retrouver le jeu et la sécurité de l’enfance, ou traverser une forêt de ronces sans lutter. Avec le ho’oponopono, tu répètes quatre phrases au rythme du souffle. Chaque peur a sa courte méditation : peur de l’abandon, de l’échec ou du jugement, et même la peur du noir.",
+    "Dix séances de {min} à {max} minutes pour apaiser ton enfant intérieur. Elles t’aident à rencontrer avec douceur ce dont tu t’es détourné. Le travail de l’ombre t’invite à comprendre ce qu’une part difficile de toi cherche à protéger. D’autres séances te font retrouver le jeu et la sécurité de l’enfance, ou traverser une forêt de ronces sans lutter. Avec le ho’oponopono, tu répètes quatre phrases au rythme du souffle. Chaque peur a sa courte méditation : peur de l’abandon, de l’échec ou du jugement, et même la peur du noir.",
     "Ces séances sont de niveau intermédiaire et servent à l’exploration intérieure : elles ne remplacent pas un accompagnement personnel. Avance à ton rythme : tu peux interrompre une séance à tout moment et y revenir plus tard. Si un thème te semble trop lourd aujourd’hui, commence par une séance plus courte, comme celle sur la peur du jugement."
    ],
    "faq": [
@@ -365,7 +422,7 @@
    "desc": "Méditation spirituelle guidée dans les lieux sacrés du monde : l’arbre de la Bodhi, Stonehenge, les aurores. {n} séances de {min} à {max} min, gratuites, sans pub.",
    "h1": "Les lieux sacrés du monde, en méditation guidée",
    "intro": [
-    "Sept séances de 13 à 17 minutes t’emmènent, en imagination, dans des lieux sacrés chargés de silence. Chacune est une méditation spirituelle guidée, ouverte à toutes les convictions. Tu t’assieds sous l’arbre de la Bodhi, près d’une pagode ancienne au milieu des lotus, dans un sanctuaire taoïste au-dessus d’une mer de nuages ou au centre de Stonehenge avant l’aube. D’autres séances te conduisent sur une falaise écossaise face à l’océan, dans une grotte de glace bleue ou sous les aurores boréales.",
+    "Sept séances de {min} à {max} minutes t’emmènent, en imagination, dans des lieux sacrés chargés de silence. Chacune est une méditation spirituelle guidée, ouverte à toutes les convictions. Tu t’assieds sous l’arbre de la Bodhi, près d’une pagode ancienne au milieu des lotus, dans un sanctuaire taoïste au-dessus d’une mer de nuages ou au centre de Stonehenge avant l’aube. D’autres séances te conduisent sur une falaise écossaise face à l’océan, dans une grotte de glace bleue ou sous les aurores boréales.",
     "Ces séances de niveau intermédiaire s’appuient sur des images précises — le vent, la pluie, la lumière — pour stabiliser l’attention. Elles conviennent à celles et ceux qui aiment méditer à travers un paysage plutôt qu’à partir du seul souffle. C’est un petit pèlerinage spirituel, sans quitter ta chambre."
    ],
    "faq": [
@@ -375,7 +432,7 @@
     ],
     [
      "Combien de temps durent les séances ?",
-     "Entre 13 et 17 minutes. C’est une durée confortable pour entrer dans le paysage, s’y installer, puis revenir tranquillement, en fin de séance, à la pièce où tu te trouves."
+     "Entre {min} et {max} minutes. C’est une durée confortable pour entrer dans le paysage, s’y installer, puis revenir tranquillement, en fin de séance, à la pièce où tu te trouves."
     ],
     [
      "Faut-il connaître ces lieux pour méditer ?",
@@ -399,7 +456,7 @@
      "h2": "Pour un premier voyage",
      "p": [
       "« Au centre de Stonehenge » et « La falaise écossaise face à l’océan » durent treize minutes : une belle porte d’entrée.",
-      "Envie d’un voyage spirituel plus long ? Enchaîne deux lieux, par exemple la falaise écossaise puis Stonehenge : vingt-six minutes loin de tout."
+      "Envie d’un voyage spirituel plus long ? Enchaîne deux lieux, par exemple la falaise écossaise puis Stonehenge : vingt-cinq minutes loin de tout."
      ]
     },
     {
@@ -417,7 +474,7 @@
    "desc": "Méditation pour rencontrer son guide spirituel : {n} voyages de {min} à {max} min, guide de lumière, conseil des guides. Sans dogme, gratuit, sans pub.",
    "h1": "Méditation pour rencontrer son guide spirituel",
    "intro": [
-    "Cinq séances de méditation guidée, de 16 à 26 minutes, pour rencontrer ton guide spirituel et les voix qui t’accompagnent. Tu peux recevoir la chaleur d’un guide de lumière et la garder quand il se retire, consulter un conseil de cinq guides sur une question avant de prendre toi-même la sixième place, ou remercier une à une les personnes qui ont compté. Une séance te donne un nom et un signe pour retrouver cet état intérieur, une autre descend dix marches vers une eau calme.",
+    "Cinq séances de méditation guidée, de {min} à {max} minutes, pour rencontrer ton guide spirituel et les voix qui t’accompagnent. Tu peux recevoir la chaleur d’un guide de lumière et la garder quand il se retire, consulter un conseil de cinq guides sur une question avant de prendre toi-même la sixième place, ou remercier une à une les personnes qui ont compté. Une séance te donne un nom et un signe pour retrouver cet état intérieur, une autre descend dix marches vers une eau calme.",
     "Ces séances sont de niveau intermédiaire. Une méditation guidée pour rencontrer son guide spirituel n’impose aucune croyance. Chacun reste libre d’interpréter ce qu’il rencontre : une présence, une figure symbolique ou un guide intérieur. L’essentiel est ce que tu vis pendant la séance."
    ],
    "faq": [
@@ -427,11 +484,11 @@
     ],
     [
      "Par quelle séance commencer ?",
-     "La séance Le nom et le signe, de 16 minutes, est la plus courte : elle te donne un nom et un objet pour retrouver facilement cet état intérieur. La séance Le guide de lumière, de 24 minutes, en est une bonne suite."
+     "La séance Le nom et le signe, de 15 minutes, est la plus courte : elle te donne un nom et un objet pour retrouver facilement cet état intérieur. La séance Le guide de lumière, de 24 minutes, en est une bonne suite."
     ],
     [
      "Comment rencontrer son guide spirituel en méditation ?",
-     "Détends-toi, imagine un lieu paisible et laisse une présence venir à toi. La séance « Le nom et le signe » te guide pas à pas en seize minutes."
+     "Détends-toi, imagine un lieu paisible et laisse une présence venir à toi. La séance « Le nom et le signe » te guide pas à pas en quinze minutes."
     ],
     [
      "Comment communiquer avec ses guides spirituels ?",
@@ -458,7 +515,7 @@
     {
      "h2": "Par quelle séance commencer",
      "p": [
-      "« Le nom et le signe » est la plus courte, seize minutes : tu demandes un nom ou un signe pour retrouver ton guide. Ensuite, « Le guide de lumière » et « Le conseil des guides » approfondissent la rencontre. Tu cherches une méditation ange gardien ? Dans la méditation « Le guide de lumière », la présence qui vient peut prendre les traits d’un ange, si c’est ainsi que tu la vois."
+      "« Le nom et le signe » est la plus courte, quinze minutes : tu demandes un nom ou un signe pour retrouver ton guide. Ensuite, « Le guide de lumière » et « Le conseil des guides » approfondissent la rencontre. Tu cherches une méditation ange gardien ? Dans la méditation « Le guide de lumière », la présence qui vient peut prendre les traits d’un ange, si c’est ainsi que tu la vois."
      ]
     }
    ]
@@ -469,7 +526,7 @@
    "desc": "Annales akashiques, ou archives akashiques : {n} méditations guidées de {min} à {max} min pour consulter le gardien des archives et retrouver un proche disparu.",
    "h1": "Annales akashiques et retrouvailles : savoirs supérieurs",
    "intro": [
-    "Trois séances de 24 à 25 minutes pour un voyage vers ce qui te dépasse, des annales akashiques (ou archives akashiques) aux retrouvailles. Le gardien des archives t’apprend à distinguer ce que l’esprit invente de ce qui semble venir tout seul. Le jardin des retrouvailles t’invite à dire les mots restés en suspens, puis à sentir ce qui se transmet d’une génération à l’autre. Mon animal parti t’aide à retrouver le lien avec un animal disparu à travers les souvenirs du quotidien.",
+    "Trois séances de {min} à {max} minutes pour un voyage vers ce qui te dépasse, des annales akashiques (ou archives akashiques) aux retrouvailles. Le gardien des archives t’apprend à distinguer ce que l’esprit invente de ce qui semble venir tout seul. Le jardin des retrouvailles t’invite à dire les mots restés en suspens, puis à sentir ce qui se transmet d’une génération à l’autre. Mon animal parti t’aide à retrouver le lien avec un animal disparu à travers les souvenirs du quotidien.",
     "Ces séances sont de niveau intermédiaire. Chaque méditation guidée, annales akashiques comprises, relève de l’exploration intérieure. Aucune ne prétend établir un fait. Toutes offrent un espace pour se souvenir, remercier et faire la part entre imagination et intuition. Prends le temps de revenir doucement à la fin de chaque séance."
    ],
    "faq": [
@@ -529,7 +586,7 @@
    "desc": "Méditation chamanique : {n} voyages chamaniques guidés de {min} à {max} min, quête de vision, feu des anciens, objet de pouvoir. Gratuit, sans pub, hors ligne.",
    "h1": "Méditation chamanique guidée",
    "intro": [
-    "Quatre voyages de méditation chamanique, de 23 à 30 minutes, inspirés des mondes d’en bas, d’en haut et du milieu. La quête de vision te fait marcher, attendre et laisser venir ce qui doit être vu. Au feu des anciens, tu observes les figures qui s’y rassemblent sans leur imposer de message. Tu traces aussi un cercle de protection à partir d’un élément — terre, eau, feu ou air — et reviens d’un voyage avec un objet de pouvoir.",
+    "Quatre voyages de méditation chamanique, de {min} à {max} minutes, inspirés des mondes d’en bas, d’en haut et du milieu. La quête de vision te fait marcher, attendre et laisser venir ce qui doit être vu. Au feu des anciens, tu observes les figures qui s’y rassemblent sans leur imposer de message. Tu traces aussi un cercle de protection à partir d’un élément — terre, eau, feu ou air — et reviens d’un voyage avec un objet de pouvoir.",
     "Ces séances sont de niveau intermédiaire et demandent un peu de temps devant soi. Installe-toi dans un endroit où tu ne seras pas dérangé. Ces voyages se font sans tambour. Pour une méditation avec un tambour chamanique, essaie « Voyage au monde d’en bas », dans la catégorie Transes & Techniques."
    ],
    "faq": [
@@ -555,7 +612,7 @@
     ],
     [
      "Quelle est la méditation chamanique la plus puissante ?",
-     "Aucune ne l’est par nature : tout dépend de ce que tu traverses. La plus dépouillée est « La quête de vision » : trente minutes où tu marches, attends et laisses venir. Ce qui donne de la force à une séance, c’est surtout le temps que tu lui accordes : un lieu calme, des écouteurs, quelques minutes de silence ensuite."
+     "Aucune ne l’est par nature : tout dépend de ce que tu traverses. La plus dépouillée est « La quête de vision » : vingt-neuf minutes où tu marches, attends et laisses venir. Ce qui donne de la force à une séance, c’est surtout le temps que tu lui accordes : un lieu calme, des écouteurs, quelques minutes de silence ensuite."
     ]
    ],
    "guide": [
@@ -570,7 +627,7 @@
     {
      "h2": "Par quelle méditation chamanique commencer ?",
      "p": [
-      "« Le cercle de protection », vingt-trois minutes, pose un cadre rassurant. Ensuite, « Le feu des anciens » et « La quête de vision » vont plus loin. Enfin, dans « Le retour avec un objet de pouvoir », chamanisme et imagination se rejoignent."
+      "« Le cercle de protection », vingt-deux minutes, pose un cadre rassurant. Ensuite, « Le feu des anciens » et « La quête de vision » vont plus loin. Enfin, dans « Le retour avec un objet de pouvoir », chamanisme et imagination se rejoignent."
      ]
     },
     {
@@ -602,7 +659,7 @@
    "desc": "Méditation bouddhiste guidée en français, avec Avalokiteśvara, Tārā ou Mañjuśrī : {n} séances de {min} à {max} min pour la compassion et la clarté. Gratuit.",
    "h1": "Méditation bouddhiste guidée",
    "intro": [
-    "Huit séances de méditation bouddhiste, de 20 à 30 minutes, sur les pas des bodhisattvas. Tu suis le pèlerinage de Sudhana de maître en maître. Avec les onze visages d’Avalokiteśvara, bodhisattva de la compassion, tu apprends à répondre avec douceur, fermeté ou silence. L’épée de Mañjuśrī, elle, tranche les phrases qui tournent en boucle. D’autres séances t’accompagnent avec la lumière du bodhisattva Kṣitigarbha ou l’éléphant blanc de Samantabhadra. Tu montes aussi au jardin de Maitreya, bouddha à venir. Tārā, bouddha au féminin, te montre enfin la sortie de huit grands dangers.",
+    "Huit séances de méditation bouddhiste, de {min} à {max} minutes, sur les pas des bodhisattvas. Tu suis le pèlerinage de Sudhana de maître en maître. Avec les onze visages d’Avalokiteśvara, bodhisattva de la compassion, tu apprends à répondre avec douceur, fermeté ou silence. L’épée de Mañjuśrī, elle, tranche les phrases qui tournent en boucle. D’autres séances t’accompagnent avec la lumière du bodhisattva Kṣitigarbha ou l’éléphant blanc de Samantabhadra. Tu montes aussi au jardin de Maitreya, bouddha à venir. Tārā, bouddha au féminin, te montre enfin la sortie de huit grands dangers.",
     "Ces séances de niveau intermédiaire relient la sagesse bouddhiste et ses grandes figures à des situations de la vie ordinaire. Aucune pratique du bouddhisme n’est nécessaire, ni aucune connaissance des enseignements. Bouddha ou bodhisattva, chaque personnage est présenté au fil du récit, avec des mots simples."
    ],
    "faq": [
@@ -682,7 +739,7 @@
    "desc": "Qi gong en ligne gratuit, sans cours payant : {n} méditations guidées de {min} à {max} min pour sentir le Qi dans les mains et le corps. Sans pub, sans compte.",
    "h1": "Qi Gong en ligne et méditation guidée",
    "intro": [
-    "Voici du Qi Gong en ligne, sur ton téléphone. Quatre séances de méditation Qi Gong, de 20 à 25 minutes, pour sentir le corps en mouvement intérieur. Une balle imaginaire entre les paumes apprend aux mains à percevoir une chaleur douce. La petite circulation te fait suivre une perle qui descend depuis le ventre, remonte par le dos et boucle. Dans l’arbre immobile, tu tiens debout, les bras autour d’un ballon imaginaire, enraciné sans forcer. La dernière séance passe au Qi Gong en mouvement, lent et fluide.",
+    "Voici du Qi Gong en ligne, sur ton téléphone. Quatre séances de méditation Qi Gong, de {min} à {max} minutes, pour sentir le corps en mouvement intérieur. Une balle imaginaire entre les paumes apprend aux mains à percevoir une chaleur douce. La petite circulation te fait suivre une perle qui descend depuis le ventre, remonte par le dos et boucle. Dans l’arbre immobile, tu tiens debout, les bras autour d’un ballon imaginaire, enraciné sans forcer. La dernière séance passe au Qi Gong en mouvement, lent et fluide.",
     "Ces séances de niveau intermédiaire se pratiquent assis ou debout selon la séance, dans un espace où tu peux bouger un peu. Elles ne demandent aucune expérience. Pas besoin de cours de Qi Gong en ligne : la voix décrit chaque geste et chaque sensation, sans rien exiger."
    ],
    "faq": [
@@ -708,7 +765,7 @@
     ],
     [
      "Peut-on faire du Qi Gong 10 minutes par jour ?",
-     "Oui, c’est un bon début. Les séances guidées durent de 20 à 25 minutes, mais tu peux t’arrêter plus tôt et reprendre le lendemain. La régularité compte plus que la durée."
+     "Oui, c’est un bon début. Les séances guidées durent de {min} à {max} minutes, mais tu peux t’arrêter plus tôt et reprendre le lendemain. La régularité compte plus que la durée."
     ],
     [
      "Comment tenir la posture de l’arbre en Qi Gong ?",
@@ -752,7 +809,7 @@
    "desc": "Visualisation mentale pour qui « ne voit rien » : {n} techniques de visualisation guidées de {min} à {max} min, un sens à la fois. Gratuit, sans pub.",
    "h1": "Comment visualiser : des techniques de visualisation mentale pas à pas",
    "intro": [
-    "Six séances de 16 à 29 minutes pour apprendre des techniques de visualisation mentale, un sens après l’autre. Tu suis des yeux un papillon et la rafale qui le déporte, sens le poids et le froid d’une clé posée dans ta main, écoutes un bol chantant s’approcher de loin. Puis les trois sens se réunissent : au sommet d’un volcan éteint, dans le cockpit d’un vaisseau qui explore la galaxie, ou dans une pièce que tu connais par cœur.",
+    "Six séances de {min} à {max} minutes pour apprendre des techniques de visualisation mentale, un sens après l’autre. Tu suis des yeux un papillon et la rafale qui le déporte, sens le poids et le froid d’une clé posée dans ta main, écoutes un bol chantant s’approcher de loin. Puis les trois sens se réunissent : au sommet d’un volcan éteint, dans le cockpit d’un vaisseau qui explore la galaxie, ou dans une pièce que tu connais par cœur.",
     "Ces exercices de visualisation mentale, de niveau intermédiaire, conviennent si tu trouves la visualisation difficile. Ils avancent pas à pas, sans exiger une image parfaite. Ils préparent aussi aux catégories plus imaginatives, comme les mondes immersifs ou les séances du troisième œil. Pour une relaxation par la visualisation, essaie « Le corps sous une cascade », dans la catégorie Corps, calme & sommeil."
    ],
    "faq": [
@@ -762,7 +819,7 @@
     ],
     [
      "Combien de temps durent les séances ?",
-     "Les séances consacrées à un seul sens durent de 16 à 18 minutes. Celles qui réunissent les trois sens, ainsi que La pièce que tu connais, durent de 27 à 29 minutes."
+     "Les séances consacrées à un seul sens durent de 15 à 18 minutes. Celles qui réunissent les trois sens, ainsi que La pièce que tu connais, durent de 27 à 28 minutes."
     ],
     [
      "Faut-il fermer les yeux pour visualiser ?",
@@ -821,8 +878,8 @@
    "desc": "Voyage imaginaire à Versailles en 1700, à Kyoto en 1600 ou sur une planète inconnue : {n} méditations guidées de {min} à {max} min. Gratuit, sans pub.",
    "h1": "Voyage imaginaire : mini-aventures en méditation",
    "intro": [
-    "Chaque mini-aventure est un voyage imaginaire en une séance de 17 à 34 minutes : un lieu, une époque, une histoire. Tu passes une journée entière à Versailles en 1700, au milieu des salutations et des regards de la cour, ou marches vers Kyoto en 1600, sans savoir ce qui t’attend au prochain virage. Tu explores aussi une planète inconnue et montes dans le train des souvenirs, qui fait défiler les habitudes et les décisions d’une vie.",
-    "Ces séances de niveau intermédiaire mêlent détente et récit. Elles conviennent quand tu as une demi-heure devant toi et l’envie de t’évader, assis confortablement ou allongé. Laisse les images venir à leur façon : le récit te guide, mais chaque voyage reste le tien."
+    "Chaque mini-aventure est un voyage imaginaire en une séance de {min} à {max} minutes : un lieu, une époque, une histoire. Tu passes une journée entière à Versailles en 1700, au milieu des salutations et des regards de la cour, ou marches vers Kyoto en 1600, sans savoir ce qui t’attend au prochain virage. Tu explores aussi une planète inconnue et montes dans le train des souvenirs, qui fait défiler les habitudes et les décisions d’une vie. Un vieux gardien t’emmène dans les roches rouges de Sedona, et Yusuf, jardinier et artiste, t’ouvre les jardins du Taj Mahal.",
+    "Ces séances de niveau intermédiaire mêlent détente et récit. Elles conviennent quand tu as une demi-heure ou plus devant toi et l’envie de t’évader, assis confortablement ou allongé. Laisse les images venir à leur façon : le récit te guide, mais chaque voyage reste le tien."
    ],
    "faq": [
     [
@@ -831,7 +888,7 @@
     ],
     [
      "Combien de temps faut-il prévoir ?",
-     "Entre 17 et 34 minutes selon le voyage. La route de Kyoto est la plus longue, la planète inconnue la plus courte. Prévois quelques minutes de plus pour revenir tranquillement avant de reprendre tes activités."
+     "Entre {min} et {max} minutes selon le voyage. Le Taj Mahal est le plus long, la planète inconnue la plus courte. Prévois quelques minutes de plus pour revenir tranquillement avant de reprendre tes activités."
     ],
     [
      "Est-ce encore de la méditation ?",
@@ -854,7 +911,7 @@
     {
      "h2": "Un voyage imaginaire en une séance",
      "p": [
-      "Ici, la méditation devient une aventure : une journée à Versailles en 1700, la route de Kyoto en 1600, une planète inconnue.",
+      "Ici, la méditation devient une aventure : une journée à Versailles en 1700, la route de Kyoto en 1600, les jardins du Taj Mahal, une planète inconnue.",
       "Tu n’as rien à apprendre : chaque voyage est une histoire relaxante. Adulte, tu retrouves le plaisir de te laisser porter, comme dans un beau rêve éveillé.",
       "Ces histoires ne sont pas faites pour t’endormir : chacune se termine les yeux ouverts. Pour le coucher, choisis plutôt une méditation pour dormir, comme « Glissement vers le sommeil »."
      ]
@@ -869,7 +926,7 @@
     {
      "h2": "Combien de temps",
      "p": [
-      "« La planète inconnue » dure dix-sept minutes. Les voyages dans le temps, plus riches, vont jusqu’à trente-quatre minutes."
+      "« La planète inconnue » dure {min} minutes. Les voyages dans le temps, plus riches, durent une bonne demi-heure. Sedona prend quarante minutes et le Taj Mahal cinquante : garde-les pour un après-midi libre."
      ]
     }
    ]
@@ -880,7 +937,7 @@
    "desc": "Ouvrir le troisième œil (ajna chakra) sans forcer : {n} méditations guidées de {min} à {max} min sur le point entre les sourcils. Niveau avancé, gratuit, sans pub.",
    "h1": "Troisième œil : méditation guidée",
    "intro": [
-    "Cinq séances de 22 à 26 minutes centrées sur le troisième œil, ou ajna chakra, ce point entre les sourcils. Tu apprends d’abord à passer du regard tourné vers l’extérieur au regard tourné vers l’intérieur, puis à faire naître une image au centre du front, à la tenir et à la laisser disparaître. Une séance t’apprend à attendre, sans rien construire, l’image qui apparaît seule. Tu franchis enfin la porte d’Ajna et regardes un mandala continuer à se construire seul.",
+    "Cinq séances de {min} à {max} minutes centrées sur le troisième œil, ou ajna chakra, ce point entre les sourcils. Tu apprends d’abord à passer du regard tourné vers l’extérieur au regard tourné vers l’intérieur, puis à faire naître une image au centre du front, à la tenir et à la laisser disparaître. Une séance t’apprend à attendre, sans rien construire, l’image qui apparaît seule. Tu franchis enfin la porte d’Ajna et regardes un mandala continuer à se construire seul.",
     "Ces séances sont de niveau avancé. Elles s’apprécient mieux après une pratique régulière de la visualisation, car elles demandent de tenir une image, puis de lâcher tout contrôle. Commence par « Le troisième œil et les deux yeux », ta première méditation guidée. Troisième œil et regard intérieur s’y découvrent pas à pas. Suis ensuite l’ordre proposé."
    ],
    "faq": [
@@ -941,7 +998,7 @@
     ],
     [
      "Faut-il de l’expérience ?",
-     "De préférence, oui. Ces séances durent 28 et 31 minutes et demandent une attention stable. Si tu débutes, commence par la catégorie Apprentissage, puis reviens ici quand les séances plus courtes te sembleront faciles."
+     "De préférence, oui. Ces séances durent {min} et {max} minutes et demandent une attention stable. Si tu débutes, commence par la catégorie Apprentissage, puis reviens ici quand les séances plus courtes te sembleront faciles."
     ],
     [
      "Qu’est-ce que l’éveil spirituel, en une définition simple ?",
@@ -979,7 +1036,7 @@
    "desc": "Rêve éveillé dirigé et transe douce : {n} méditations guidées de {min} à {max} min, spirale aux 33 niveaux, bibliothèque infinie. Gratuit, sans pub, hors ligne.",
    "h1": "Rêve éveillé dirigé : conscience et transe",
    "intro": [
-    "Sept séances de 20 à 32 minutes pour explorer d’autres états de conscience, tout en gardant le fil du corps. Tu descends une spirale de 33 niveaux au rythme du compte, tu te perds dans une bibliothèque sans fin, ou observes le seuil du sommeil : le corps s’endort, l’attention reste là. Le rêve éveillé dirigé laisse les images spontanées changer l’histoire, et d’autres séances visitent un grenier aux objets oubliés, le vide entre deux pensées ou ton soi du futur.",
+    "Sept séances de {min} à {max} minutes pour explorer d’autres états de conscience, tout en gardant le fil du corps. Tu descends une spirale de 33 niveaux au rythme du compte, tu te perds dans une bibliothèque sans fin, ou observes le seuil du sommeil : le corps s’endort, l’attention reste là. Le rêve éveillé dirigé laisse les images spontanées changer l’histoire, et d’autres séances visitent un grenier aux objets oubliés, le vide entre deux pensées ou ton soi du futur.",
     "Ces séances sont de niveau intermédiaire. Elles conviennent si tu as déjà l’habitude de méditer et souhaites aller vers des expériences plus imaginatives. Tu restes libre à chaque instant : ouvrir ou non une porte, suivre ou non une image."
    ],
    "faq": [
@@ -1040,7 +1097,7 @@
    "desc": "Auto-hypnose guidée pour entrer en transe : {n} voyages de {min} à {max} min, descente progressive, tambour, mille portes. Niveau avancé, gratuit, sans pub.",
    "h1": "Techniques de transe guidée, entre méditation et auto-hypnose",
    "intro": [
-    "Sept voyages en transe de 16 à 30 minutes, proches de l’auto-hypnose. La descente progressive te fait entrer par paliers dans un état de transe, avec de courtes remontées. Au son du tambour, tu suis un animal dans le monde d’en bas, puis tu t’élèves dans le vent et la lumière vers le monde d’en haut. D’autres séances remontent le courant de la lignée familiale, relisent ton « contrat d’âme », ouvrent des portes sur d’autres époques ou rapportent le talent d’un artisan d’autrefois.",
+    "Sept voyages en transe de {min} à {max} minutes, proches de l’auto-hypnose. La descente progressive te fait entrer par paliers dans un état de transe, avec de courtes remontées. Au son du tambour, tu suis un animal dans le monde d’en bas, puis tu t’élèves dans le vent et la lumière vers le monde d’en haut. D’autres séances remontent le courant de la lignée familiale, relisent ton « contrat d’âme », ouvrent des portes sur d’autres époques ou rapportent le talent d’un artisan d’autrefois.",
     "Ces séances sont de niveau avancé. Elles s’adressent à celles et ceux qui pratiquent déjà la méditation guidée et connaissent la sensation de détente profonde. Commence par la descente en transe progressive, qui installe les paliers de la transe pas à pas."
    ],
    "faq": [
@@ -1104,7 +1161,7 @@
    "desc": "Décorporation en douceur : {n} exercices guidés de {min} à {max} min pour préparer la sortie hors du corps et le voyage astral, sans rien forcer. Gratuit, sans pub.",
    "h1": "Décorporation : exercices de micro-détachement",
    "intro": [
-    "Cinq exercices de décorporation, de 16 à 20 minutes, à pratiquer avant de tenter une vraie sortie hors du corps. Chacun travaille un micro-geste de séparation : sentir une légère attraction vers le plafond, décaler le contour du corps de quelques centimètres, déplacer le point d’où l’on observe juste derrière la tête, glisser en imagination sur un toboggan, ou répéter en pensée le geste de se redresser jusqu’à le sentir presque réel.",
+    "Cinq exercices de décorporation, de {min} à {max} minutes, à pratiquer avant de tenter une vraie sortie hors du corps. Chacun travaille un micro-geste de séparation : sentir une légère attraction vers le plafond, décaler le contour du corps de quelques centimètres, déplacer le point d’où l’on observe juste derrière la tête, glisser en imagination sur un toboggan, ou répéter en pensée le geste de se redresser jusqu’à le sentir presque réel.",
     "Ces séances sont de niveau avancé et forment une étape préparatoire à la catégorie Voyage Astral. Elles se pratiquent allongé, dans un endroit calme. Les sensations varient d’une personne à l’autre : l’essentiel est de rester attentif à ce qui se présente, sans rien forcer."
    ],
    "faq": [
@@ -1164,7 +1221,7 @@
    "desc": "Projection astrale et sortie astrale guidées : {n} méditations de voyage astral de {min} à {max} min, flottement, corde, chute imaginaire. Gratuit, sans pub.",
    "h1": "Projection astrale guidée : méditations de sortie astrale",
    "intro": [
-    "Onze protocoles de projection astrale, de 16 à 41 minutes : autant de méditations guidées de voyage astral. Tu sens la pression du support s’effacer jusqu’à l’impression de flotter, tu te redresses en imagination sans bouger un muscle, grimpes une corde verticale imaginaire ou te laisses tomber intérieurement. D’autres séances travaillent les membres intérieurs, la visualisation du double, les techniques de vision et de déplacement, ainsi que des protocoles pour aborder une présence ressentie ou noter ce que tu perçois d’une cible avant de la vérifier.",
+    "Onze protocoles de projection astrale, de {min} à {max} minutes : autant de méditations guidées de voyage astral. Tu sens la pression du support s’effacer jusqu’à l’impression de flotter, tu te redresses en imagination sans bouger un muscle, grimpes une corde verticale imaginaire ou te laisses tomber intérieurement. D’autres séances travaillent les membres intérieurs, la visualisation du double, les techniques de vision et de déplacement, ainsi que des protocoles pour aborder une présence ressentie ou noter ce que tu perçois d’une cible avant de la vérifier.",
     "Ces séances sont de niveau avancé. Si tu débutes dans cette pratique, commence par la catégorie Micro-Détachement, qui en prépare les gestes. Les expériences varient beaucoup d’une personne à l’autre : chaque séance reste un exercice de détente profonde et d’imagination."
    ],
    "faq": [
@@ -1174,7 +1231,7 @@
     ],
     [
      "Par quel protocole commencer ?",
-     "Le flottement vers le plafond et le redressement sont de bons points de départ. Avant cela, les cinq exercices de la catégorie Micro-Détachement te préparent aux sensations de séparation, de 16 à 20 minutes chacun."
+     "Le flottement vers le plafond et le redressement sont de bons points de départ. Avant cela, les cinq exercices de la catégorie Micro-Détachement te préparent aux sensations de séparation, de 15 à 19 minutes chacun."
     ],
     [
      "Le voyage astral, est-ce la même chose que la projection astrale ?",

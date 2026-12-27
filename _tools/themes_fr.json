@@ -176,7 +176,7 @@
     "h2": "Application journal de gratitude gratuite, privée et en français",
     "p": [
      "Ce n’est pas un journal de gratitude en ligne : il reste sur ton téléphone. Il n’y a pas de compte à créer, et l’application ne collecte aucune donnée personnelle. Tu peux donc écrire en toute liberté.",
-     "MeditaDream est gratuite, sans abonnement ni publicité. Elle est en français, avec deux voix au choix. Tu y trouves aussi un Journal des Rêves et un Journal Émotionnel. L’application est disponible sur l’App Store et Google Play."
+     "MeditaDream est gratuite, sans abonnement ni publicité. Elle est en français, avec trois voix au choix. Tu y trouves aussi un Journal des Rêves et un Journal Émotionnel. L’application est disponible sur l’App Store et Google Play."
     ]
    }
   ],
@@ -351,6 +351,15 @@
     "p": [
      "Parce que la régularité compte plus que la durée, et qu’elle se nourrit de petits plaisirs. Voir son dragon éclore, puis grandir, donne envie de revenir demain, même pour cinq minutes.",
      "Si tu te demandes comment méditer tous les jours sans te forcer, ton dragon t’offre un repère simple : une méditation de 5 minutes suffit à le faire avancer. Certains y voient un petit jeu de méditation ; c’est surtout un animal de compagnie virtuel qui ne se nourrit que de tes minutes de pratique. Envie d’un cap plus net ? Notre [défi 30 jours](/fr/outils/defi-30-jours.html) en ligne te propose un mini-défi par jour, sur le thème de ton choix."
+    ]
+   },
+   {
+    "h2": "Médite aussi avec lui, les yeux fermés",
+    "p": [
+     "Dans l’application, [douze méditations avec un dragon](/fr/meditations/meditation-dragon.html) t’emmènent voler, respirer ou te reposer à ses côtés. Elles durent de 6 à 11 minutes et conviennent aux débutants. Celles-là aussi font grandir ton compagnon."
+    ],
+    "ecrans": [
+     "seancedragon"
     ]
    }
   ],
@@ -729,8 +738,8 @@
      "La moitié des méditations et les 17 mondes sont ouverts dès l’installation. Le reste s’ouvre à 40 points, qui se gagnent en pratiquant et ne s’achètent pas. Une méditation compte dès la moitié écoutée."
     ],
     "ul": [
-     "144 méditations guidées en français, en 20 catégories.",
-     "Deux voix françaises au choix, et aussi l’anglais et l’espagnol.",
+     "158 méditations guidées en français, en 21 catégories.",
+     "Trois voix françaises au choix, et aussi l’anglais et l’espagnol.",
      "Un Oracle qui choisit trois méditations selon ce que tu ressens."
     ],
     "ecrans": [
@@ -866,7 +875,7 @@
    {
     "h2": "Ce que tu trouves dans l’application",
     "p": [
-     "L’application réunit 144 méditations guidées, classées par thème, de quelques minutes à plus d’une demi-heure. Autour d’elles, des outils t’aident à pratiquer à ton rythme :"
+     "L’application réunit 158 méditations guidées, classées par thème, de quelques minutes à plus d’une demi-heure. Autour d’elles, des outils t’aident à pratiquer à ton rythme :"
     ],
     "ul": [
      "des mondes immersifs à explorer les yeux fermés ;",
@@ -894,7 +903,7 @@
   "faq": [
    [
     "MeditaDream, c’est quoi ?",
-    "Une application de méditation guidée gratuite, en français, en anglais et en espagnol, pour iPhone et Android. Elle réunit 144 méditations guidées, 17 mondes immersifs, des journaux et des sons d’ambiance, sans publicité ni compte. Tu peux télécharger MeditaDream sur l’App Store et sur Google Play, puis l’utiliser hors ligne une fois les séances téléchargées."
+    "Une application de méditation guidée gratuite, en français, en anglais et en espagnol, pour iPhone et Android. Elle réunit 158 méditations guidées, 17 mondes immersifs, des journaux et des sons d’ambiance, sans publicité ni compte. Tu peux télécharger MeditaDream sur l’App Store et sur Google Play, puis l’utiliser hors ligne une fois les séances téléchargées."
    ],
    [
     "MeditaDream est-elle vraiment gratuite ?",

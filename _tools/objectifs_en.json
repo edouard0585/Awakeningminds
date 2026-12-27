@@ -4,7 +4,7 @@
   "seo": "Meditation for Every Goal: 14 Paths in One Free App",
   "desc": "Better sleep, less stress or lucid dreams: choose your goal and discover the meditations, worlds and tools that get you there. Free, no ads, no account.",
   "h1": "Meditation for every goal: choose your path",
-  "intro": "Some people open a meditation app to fall asleep. Others want to calm a racing mind, learn the basics or set off on a shamanic journey. Whatever brings you here, MeditaDream has a path for it. Choose one of the 14 goals below to see the sessions to start with, the immersive worlds to visit and the features that help along the way. All 144 meditations are free, with no ads and no account, and they work offline once downloaded."
+  "intro": "Some people open a meditation app to fall asleep. Others want to calm a racing mind, learn the basics or set off on a shamanic journey. Whatever brings you here, MeditaDream has a path for it. Choose one of the 14 goals below to see the sessions to start with, the immersive worlds to visit and the features that help along the way. All 158 meditations are free, with no ads and no account, and they work offline once downloaded."
  },
  "objectifs": {
   "01": {
@@ -95,6 +95,10 @@
     [
      "reves01",
      "Best kept for those who want to explore their dreams, rather than for falling asleep quickly."
+    ],
+    [
+     "dragon06",
+     "Lies down beside a sleeping little dragon and relaxes the body; no wake-up at the end."
     ]
    ],
    "a_venir": [],
@@ -118,7 +122,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Écoute hors ligne",
@@ -316,6 +320,10 @@
     [
      "visual07",
      "Guided imagery for stress: a mental escape to a place you know."
+    ],
+    [
+     "dragon04",
+     "Slow breathing to the rhythm of a dragon’s wings."
     ]
    ],
    "a_venir": [],
@@ -341,7 +349,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Sons d’ambiance",
@@ -589,7 +597,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Créateur de méditations",
@@ -798,7 +806,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Historique et réflexions",
@@ -1651,7 +1659,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Écoute hors ligne",
@@ -1750,13 +1758,13 @@
    "pitch": [
     "Learning how to meditate is simpler than it looks: you settle, you notice, you come back. The Learning Basics mindfulness sessions teach exactly that, one skill at a time. Stabilizing Attention on the Breath — Ariadne’s Thread shows you how to return to the breath without judging yourself, and Observing Thoughts — Watching the Trains Go by shows you what to do with distractions.",
     "This meditation for beginners grows with you. Your First Silent Meditation lets you taste real silence in five minutes. Awareness of the Five Senses — Opening the Five Doors sharpens your senses, and Meditating with Your Eyes Open — Staying Present in the Midst of the World carries that presence into everyday life.",
-    "And it’s a free mindfulness meditation app with no catch: no ads, no account, nothing locked. Illustrated lessons explain posture and breathing. As a daily meditation app, it reminds you at the time you choose. Your dragon companion grows with every minute you practice, with no competition. When you’re ready, 20 categories are waiting."
+    "And it’s a free mindfulness meditation app with no catch: no ads, no account, nothing locked. Illustrated lessons explain posture and breathing. As a daily meditation app, it reminds you at the time you choose. Your dragon companion grows with every minute you practice, with no competition. When you’re ready, 21 categories are waiting."
    ],
    "etapes": [
     "Read the Learning library’s illustrated lessons on posture and breathing first. A few minutes is enough to find a comfortable position and a natural way to breathe.",
     "Follow the Learning Basics sessions in order, from Body Scan — Mapping the Body from Within to Awareness of the Five Senses — Opening the Five Doors, one a day or every other day.",
     "Set the meditation alarm for the same time each day, even for a 3-minute session like Relax Very Quickly. Your dragon and its island grow as your practice becomes regular.",
-    "After each session, note your impressions in your history. Then use the search or browse the 20 categories to choose your next step, from visualization to qigong."
+    "After each session, note your impressions in your history. Then use the search or browse the 21 categories to choose your next step, from visualization to qigong."
    ],
    "faq": [
     [
@@ -1765,11 +1773,11 @@
     ],
     [
      "How long should a beginner meditate?",
-     "Five to fifteen minutes is plenty at first. What counts is coming back often, ideally every day, rather than sitting for a long time once in a while. The 4 Minutes sessions and Your First Silent Meditation (five minutes) make easy starters, and the other Learning Basics sessions run 12 to 19 minutes."
+     "Five to fifteen minutes is plenty at first. What counts is coming back often, ideally every day, rather than sitting for a long time once in a while. The 4 Minutes sessions and Your First Silent Meditation (five minutes) make easy starters, and most of the other Learning Basics sessions run 12 to 19 minutes."
     ],
     [
      "Is MeditaDream really a free meditation app?",
-     "Yes. All 144 meditations, the 17 worlds and every tool are free, with no ads, no subscription and no account to create. You download the sessions once, then they work offline. MeditaDream is free by choice, so that meditation stays open to everyone who wants to learn."
+     "Yes. All 158 meditations, the 17 worlds and every tool are free, with no ads, no subscription and no account to create. You download the sessions once, then they work offline. MeditaDream is free by choice, so that meditation stays open to everyone who wants to learn."
     ]
    ],
    "seances": [
@@ -1836,6 +1844,14 @@
     [
      "corpsc04",
      "Helps you hold mental shapes steady."
+    ],
+    [
+     "dragon08",
+     "Introduces visualization, one sense at a time."
+    ],
+    [
+     "dragon02",
+     "Trains your attention on a hummingbird in flight."
     ]
    ],
    "a_venir": [
@@ -1858,7 +1874,7 @@
     [
      "Catalogue multithématique",
      "Themed catalog",
-     "Browse 20 categories and several levels, from express sessions to advanced journeys."
+     "Browse 21 categories and several levels, from express sessions to advanced journeys."
     ],
     [
      "Recherche par mot-clé",
@@ -1868,7 +1884,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Historique et réflexions",
@@ -1939,7 +1955,7 @@
      {
       "periode": "Week 4",
       "titre": "Bring meditation into daily life",
-      "texte": "Meditation doesn’t stay on the cushion. Meditating with Your Eyes Open — Staying Present in the Midst of the World carries your practice into a room or a street. Mindful Eating — Rediscovering a Single Bite turns a meal into practice, and Hearing — the Distant Singing Bowl, your first step beyond the basics, trains your inner ear. Then browse the 20 categories and pick your own. Twenty categories can feel like a lot: our fourteen-question [meditation test](/en/tools/meditation-quiz.html) narrows the choice.",
+      "texte": "Meditation doesn’t stay on the cushion. Meditating with Your Eyes Open — Staying Present in the Midst of the World carries your practice into a room or a street. Mindful Eating — Rediscovering a Single Bite turns a meal into practice, and Hearing — the Distant Singing Bowl, your first step beyond the basics, trains your inner ear. Then browse the 21 categories and pick your own. Twenty-one categories can feel like a lot: our fourteen-question [meditation test](/en/tools/meditation-quiz.html) narrows the choice.",
       "seances": [
        "appren04",
        "appren06",
@@ -2085,7 +2101,7 @@
     [
      "Catalogue multithématique",
      "Themed catalog",
-     "Browse 20 categories and several levels, from express sessions to advanced journeys."
+     "Browse 21 categories and several levels, from express sessions to advanced journeys."
     ],
     [
      "Mondes immersifs",
@@ -2268,6 +2284,10 @@
     [
      "consci05",
      "Sparks creative associations."
+    ],
+    [
+     "dragon07",
+     "Brings you back to one small flame each time your mind wanders."
     ]
    ],
    "a_venir": [],
@@ -2280,7 +2300,7 @@
     [
      "Catalogue multithématique",
      "Themed catalog",
-     "Browse 20 categories and several levels, from express sessions to advanced journeys."
+     "Browse 21 categories and several levels, from express sessions to advanced journeys."
     ],
     [
      "Bibliothèque pédagogique",
@@ -2290,7 +2310,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Créateur de méditations",
@@ -2472,6 +2492,14 @@
     [
      "buddhi07",
      "Invites you to reflect on how you’re growing."
+    ],
+    [
+     "dragon10",
+     "Offers shelter under a dragon’s wings, and kind words for yourself."
+    ],
+    [
+     "dragon09",
+     "Starts from an intention and picks one small step for tomorrow."
     ]
    ],
    "a_venir": [
@@ -2669,7 +2697,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Sons d’ambiance",
@@ -2864,7 +2892,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Respect de la vie privée",
@@ -2955,8 +2983,8 @@
    ],
    "etapes": [
     "Open Meditation Worlds and pick the setting that calls you today: Underwater Atlantis, The Infinite Crystal Cave, Journey Through the Galaxy or any of the 17 worlds.",
-    "Settle comfortably, put on headphones and add an ambient sound if you like. Each world lasts 13 to 19 minutes, a true break in your day.",
-    "For a longer escape, choose a Mini Adventure such as Versailles — a Day in 1700 (30 minutes) or Japan — on the Road to Kyoto in 1600 (34 minutes).",
+    "Settle comfortably, put on headphones and add an ambient sound if you like. Each world lasts 12 to 19 minutes, a true break in your day.",
+    "For a longer escape, choose a Mini Adventure such as Versailles — a Day in 1700 (30 minutes) or Japan — on the Road to Kyoto in 1600 (33 minutes).",
     "Afterward, save the objects you found in your collection, build a sanctuary inspired by your favorite world, and download your worlds for trips with no signal."
    ],
    "faq": [
@@ -2989,6 +3017,22 @@
     [
      "miniav04",
      "A contemplative journey through an imagined Japan."
+    ],
+    [
+     "miniav05",
+     "A walk through Sedona’s red rocks with an old guardian."
+    ],
+    [
+     "miniav06",
+     "A slow visit to the gardens of the Taj Mahal with a gardener and artist."
+    ],
+    [
+     "dragon01",
+     "A flight over the savanna and Victoria Falls."
+    ],
+    [
+     "dragon03",
+     "A stroll through an enchanted forest, led by colors, sounds and scents."
     ]
    ],
    "a_venir": [],
@@ -3030,7 +3074,7 @@
     [
      "Voix, langues et rythme",
      "Voices, languages and pace",
-     "Choose English, French or Spanish, two voices per language, a speed from 0.75× to 1× and well-paced pauses."
+     "Choose English, French or Spanish, two or three voices per language, a speed from 0.75× to 1× and well-paced pauses."
     ],
     [
      "Écoute hors ligne",
@@ -3050,9 +3094,9 @@
    ],
    "programme": {
     "titre": "Escape Into Immersive Worlds: 14 Days of Daily Guided Meditation",
-    "intro": "Two weeks to travel without leaving home. This daily guided meditation path is for anyone who needs a real break: each day, one guided visualization, from 13-minute worlds to a 34-minute walk to old Kyoto. Plan 13 to 34 minutes a day, ideally with headphones. Download your journeys once, and they play anywhere, even offline.",
+    "intro": "Two weeks to travel without leaving home. This daily guided meditation path is for anyone who needs a real break: each day, one guided visualization, from 13-minute worlds to a 33-minute walk to old Kyoto. Plan 13 to 33 minutes a day, ideally with headphones. Download your journeys once, and they play anywhere, even offline.",
     "duree": "14 days",
-    "rythme": "13 to 34 min a day",
+    "rythme": "13 to 33 min a day",
     "etapes": [
      {
       "periode": "Days 1 to 4",

@@ -2,10 +2,10 @@
  "mondes": {
   "slug": "",
   "seo": "Méditation immersive : 17 mondes à explorer les yeux fermés",
-  "desc": "Méditation immersive : 17 mondes guidés pour un voyage intérieur de 13 à 20 minutes, du temple dans la brume à l’Atlantide. Gratuit et hors ligne.",
+  "desc": "Méditation immersive : 17 mondes guidés pour un voyage intérieur de 12 à 19 minutes, du temple dans la brume à l’Atlantide. Gratuit et hors ligne.",
   "h1": "Méditation immersive : quand chaque monde devient un voyage intérieur",
   "eyebrow": "Guide complet",
-  "lead": "La méditation immersive est un voyage intérieur guidé : elle t’emmène dans un lieu imaginaire complet, du premier pas jusqu’au retour. MeditaDream propose 17 mondes, de 13 à 20 minutes : un temple dans la brume, une cité engloutie, une forêt gardée par des loups.",
+  "lead": "La méditation immersive est un voyage intérieur guidé : elle t’emmène dans un lieu imaginaire complet, du premier pas jusqu’au retour. MeditaDream propose 17 mondes, de 12 à 19 minutes : un temple dans la brume, une cité engloutie, une forêt gardée par des loups.",
   "def": "La **méditation immersive** est une visualisation guidée qui te plonge tout entier dans un lieu imaginaire. Une voix te guide pas à pas : une scène d’ouverture, des sons, une intention, quelques gestes en imagination, puis un retour doux. Ton attention se pose dans ce décor, et le reste de la journée s’éloigne un moment.",
   "kw": "méditation immersive, monde intérieur, méditation voyage intérieur, relaxation immersive, méditation guidée du soir",
   "sections": [
@@ -44,23 +44,23 @@
      "rows": [
       [
        "Ancrage et sécurité",
-       "Le Cœur de la Terre (15 min), Le Temple Ancien (20 min)"
+       "Le Cœur de la Terre (15 min), Le Temple Ancien (19 min)"
       ],
       [
        "Refuge et protection",
-       "L’Île Flottante (20 min), La Forêt des Esprits Loups (15 min)"
+       "L’Île Flottante (19 min), La Forêt des Esprits Loups (14 min)"
       ],
       [
        "Émerveillement",
-       "Voyage à Travers la Galaxie (19 min), La Forêt des Rêves (17 min), Le Temple Cosmique (13 min)"
+       "Voyage à Travers la Galaxie (19 min), La Forêt des Rêves (17 min), Le Temple Cosmique (12 min)"
       ],
       [
        "Regard intérieur",
-       "La Dimension des Miroirs (15 min), La Bibliothèque Céleste (14 min), L’Oasis du Désert (13 min)"
+       "La Dimension des Miroirs (15 min), La Bibliothèque Céleste (13 min), L’Oasis du Désert (13 min)"
       ],
       [
        "Silence et clarté",
-       "Le Sanctuaire Gelé (16 min), La Grotte de Cristal Infinie (17 min), Le Monastère à l’Aube (18 min)"
+       "Le Sanctuaire Gelé (15 min), La Grotte de Cristal Infinie (16 min), Le Monastère à l’Aube (18 min)"
       ],
       [
        "Équilibre et lâcher-prise",
@@ -68,7 +68,7 @@
       ],
       [
        "Lien et curiosité",
-       "L’Arbre de Conscience (18 min), Les Ruines Oubliées (19 min)"
+       "L’Arbre de Conscience (18 min), Les Ruines Oubliées (18 min)"
       ]
      ]
     },
@@ -90,7 +90,7 @@
      "rows": [
       [
        "Forêt et grands arbres",
-       "La Forêt des Rêves (17 min), La Forêt des Esprits Loups (15 min), L’Arbre de Conscience (18 min), Les Ruines Oubliées (19 min)"
+       "La Forêt des Rêves (17 min), La Forêt des Esprits Loups (14 min), L’Arbre de Conscience (18 min), Les Ruines Oubliées (18 min)"
       ],
       [
        "Mer",
@@ -98,7 +98,7 @@
       ],
       [
        "Montagne et glace",
-       "Le Temple Ancien (20 min), Le Monastère à l’Aube (18 min), Le Sanctuaire Gelé (16 min)"
+       "Le Temple Ancien (19 min), Le Monastère à l’Aube (18 min), Le Sanctuaire Gelé (15 min)"
       ],
       [
        "Désert et jardin",
@@ -106,15 +106,15 @@
       ],
       [
        "Sous la terre",
-       "Le Cœur de la Terre (15 min), La Grotte de Cristal Infinie (17 min)"
+       "Le Cœur de la Terre (15 min), La Grotte de Cristal Infinie (16 min)"
       ],
       [
        "Ciel et espace",
-       "L’Île Flottante (20 min), Voyage à Travers la Galaxie (19 min), Le Temple Cosmique (13 min)"
+       "L’Île Flottante (19 min), Voyage à Travers la Galaxie (19 min), Le Temple Cosmique (12 min)"
       ],
       [
        "Hors du monde",
-       "La Bibliothèque Céleste (14 min), La Dimension des Miroirs (15 min)"
+       "La Bibliothèque Céleste (13 min), La Dimension des Miroirs (15 min)"
       ]
      ]
     }
@@ -211,12 +211,12 @@
   ],
   "visual": {
    "title": "Les 17 mondes de MeditaDream",
-   "caption": "Dix-sept lieux imaginaires, de 13 à 20 minutes chacun, à explorer les yeux fermés."
+   "caption": "Dix-sept lieux imaginaires, de 12 à 19 minutes chacun, à explorer les yeux fermés."
   },
   "app": {
    "h2": "Les mondes immersifs dans MeditaDream",
    "intro": [
-    "L’écran « Mondes de Méditation » réunit les 17 mondes, de 13 à 20 minutes. Chacun a son décor, ses sons et son intention. Pour commencer, essaie « Le Temple Ancien » (20 min) ou « L’Île Flottante » (20 min), deux refuges très doux."
+    "L’écran « Mondes de Méditation » réunit les 17 mondes, de 12 à 19 minutes. Chacun a son décor, ses sons et son intention. Pour commencer, essaie « Le Temple Ancien » (19 min) ou « L’Île Flottante » (19 min), deux refuges très doux."
    ],
    "features": [
     [
@@ -240,11 +240,11 @@
   "faq": [
    [
     "Qu’est-ce qu’une méditation immersive ?",
-    "Une méditation immersive est une visualisation guidée qui te plonge dans un lieu imaginaire complet. Une voix te guide à travers le décor, les sons et les rencontres. Tu fais quelques gestes en imagination, puis tu reviens doucement. Dans MeditaDream, ces voyages s’appellent des mondes : il y en a 17, de 13 à 20 minutes."
+    "Une méditation immersive est une visualisation guidée qui te plonge dans un lieu imaginaire complet. Une voix te guide à travers le décor, les sons et les rencontres. Tu fais quelques gestes en imagination, puis tu reviens doucement. Dans MeditaDream, ces voyages s’appellent des mondes : il y en a 17, de 12 à 19 minutes."
    ],
    [
     "Combien de temps dure un monde ?",
-    "Les 17 mondes durent de 13 à 20 minutes. Les plus courts sont Le Temple Cosmique et L’Oasis du Désert, avec 13 minutes chacun. Les plus longs sont Le Temple Ancien et L’Île Flottante, avec 20 minutes. Prévois quelques minutes de plus pour t’installer, puis pour noter ton voyage à la fin."
+    "Les 17 mondes durent de 12 à 19 minutes. Le plus court est Le Temple Cosmique, avec 12 minutes. Les plus longs sont Le Temple Ancien, L’Île Flottante et Voyage à Travers la Galaxie, avec 19 minutes. Prévois quelques minutes de plus pour t’installer, puis pour noter ton voyage à la fin."
    ],
    [
     "Les mondes sont-ils des histoires pour dormir pour adultes ?",
@@ -260,7 +260,7 @@
    ],
    [
     "Peut-on commencer la méditation par un monde immersif ?",
-    "Oui. Beaucoup de débutants trouvent un monde plus facile à suivre qu’une méditation silencieuse : tu suis une voix à travers un décor, sans avoir à surveiller ton souffle. Commence par Le Temple Ancien ou L’Île Flottante, deux méditations de 20 minutes, très douces. Pour apprendre les bases pas à pas, la catégorie « Apprentissage » propose des séances de 5 à 19 minutes."
+    "Oui. Beaucoup de débutants trouvent un monde plus facile à suivre qu’une méditation silencieuse : tu suis une voix à travers un décor, sans avoir à surveiller ton souffle. Commence par Le Temple Ancien ou L’Île Flottante, deux méditations de 19 minutes, très douces. Pour apprendre les bases pas à pas, la catégorie « Apprentissage » propose des séances de 5 à 19 minutes."
    ],
    [
     "Comment explorer son monde intérieur avec une méditation immersive ?",
@@ -280,7 +280,7 @@
    ],
    [
     "Quelle différence entre les mondes et les lieux sacrés ?",
-    "Un monde est un lieu imaginaire, créé pour la méditation : une cité engloutie, une île au-dessus des nuages. La catégorie « Lieux Sacrés » t’emmène plutôt dans des lieux inspirés du monde réel. Tu t’assieds « Sous l’arbre de la Bodhi » (17 min), ou tu attends l’aube « Au centre de Stonehenge » (13 min). Ses sept séances durent de 13 à 17 minutes."
+    "Un monde est un lieu imaginaire, créé pour la méditation : une cité engloutie, une île au-dessus des nuages. La catégorie « Lieux Sacrés » t’emmène plutôt dans des lieux inspirés du monde réel. Tu t’assieds « Sous l’arbre de la Bodhi » (17 min), ou tu attends l’aube « Au centre de Stonehenge » (13 min). Ses sept séances durent de 12 à 17 minutes."
    ]
   ],
   "blog": {
@@ -582,7 +582,7 @@
   "app": {
    "h2": "Le voyage astral dans MeditaDream",
    "intro": [
-    "L’écran « Transe & Voyage astral », sous-titré « États Non-Ordinaires », réunit tout le parcours. Le moment « Transe et voyage astral » de la [visite de l’appli de méditation](/fr/video-application-meditation.html) te le montre en vidéo. Commence par « L’aimant au plafond » (17 min), puis essaie « Astral · La Corde » (29 min). La catégorie [Voyage Astral](/fr/meditations/meditation-voyage-astral-guidee.html) compte 11 séances, de 16 à 41 minutes."
+    "L’écran « Transe & Voyage astral », sous-titré « États Non-Ordinaires », réunit tout le parcours. Le moment « Transe et voyage astral » de la [visite de l’appli de méditation](/fr/video-application-meditation.html) te le montre en vidéo. Commence par « L’aimant au plafond » (17 min), puis essaie « Astral · La Corde » (29 min). La catégorie [Voyage Astral](/fr/meditations/meditation-voyage-astral-guidee.html) compte 11 séances, de 15 à 39 minutes."
    ],
    "features": [
     [
@@ -614,11 +614,11 @@
    ],
    [
     "Comment apprendre le voyage astral quand on débute ?",
-    "Commence par la relaxation profonde et par des micro-détachements : sentir une légère attraction vers le plafond, décaler le contour du corps de quelques centimètres. Ces exercices courts t’habituent aux sensations. Passe ensuite aux techniques de séparation. Dans MeditaDream, la rubrique « Micro-Détachement » propose cinq séances de 16 à 20 minutes."
+    "Commence par la relaxation profonde et par des micro-détachements : sentir une légère attraction vers le plafond, décaler le contour du corps de quelques centimètres. Ces exercices courts t’habituent aux sensations. Passe ensuite aux techniques de séparation. Dans MeditaDream, la rubrique « Micro-Détachement » propose cinq séances de 15 à 19 minutes."
    ],
    [
     "Existe-t-il une méditation guidée pour le voyage astral ?",
-    "Oui. Une méditation guidée pour le voyage astral t’aide à garder le corps détendu et l’esprit éveillé, puis te propose une seule technique à la fois. Elle ne garantit aucune sortie : elle entraîne la détente profonde et l’attention. Dans MeditaDream, commence par « L’aimant au plafond » (17 min), puis passe aux séances de la catégorie Voyage Astral, de 16 à 41 minutes."
+    "Oui. Une méditation guidée pour le voyage astral t’aide à garder le corps détendu et l’esprit éveillé, puis te propose une seule technique à la fois. Elle ne garantit aucune sortie : elle entraîne la détente profonde et l’attention. Dans MeditaDream, commence par « L’aimant au plafond » (17 min), puis passe aux séances de la catégorie Voyage Astral, de 15 à 39 minutes."
    ],
    [
     "Le voyage astral est-il dangereux ?",
@@ -1987,7 +1987,7 @@
   "app": {
    "h2": "La transe chamanique dans MeditaDream",
    "intro": [
-    "La catégorie [Transe Chamanique](/fr/meditations/meditation-chamanique-guidee.html) propose quatre voyages, de 23 à 30 minutes. « La quête de vision » (30 min) te fait marcher, attendre, et laisser venir ce qui doit être vu. « Le cercle de protection » (23 min) t’apprend à tracer un cercle à partir d’un élément : la terre, l’eau, le feu ou l’air."
+    "La catégorie [Transe Chamanique](/fr/meditations/meditation-chamanique-guidee.html) propose quatre voyages, de 22 à 30 minutes. « La quête de vision » (29 min) te fait marcher, attendre, et laisser venir ce qui doit être vu. « Le cercle de protection » (22 min) t’apprend à tracer un cercle à partir d’un élément : la terre, l’eau, le feu ou l’air."
    ],
    "features": [
     [
@@ -2209,7 +2209,7 @@
     "h2": "Aller plus loin : le troisième œil et les mondes immersifs",
     "p": [
      "Quand la visualisation guidée devient facile, essaie de laisser les images venir seules. La catégorie [Troisième œil](/fr/meditations/meditation-troisieme-oeil.html) propose cinq séances avancées, comme « Le mandala qui se construit seul » (26 min).",
-     "Les mondes immersifs, eux, t’emmènent dans des lieux complets, de 13 à 20 minutes. Tu y trouves une grotte de cristal, une île au-dessus des nuages, un jardin zen. C’est la visualisation à son plus haut degré d’immersion.",
+     "Les mondes immersifs, eux, t’emmènent dans des lieux complets, de 12 à 19 minutes. Tu y trouves une grotte de cristal, une île au-dessus des nuages, un jardin zen. C’est la visualisation à son plus haut degré d’immersion.",
      "La visualisation sert aussi d’appui à d’autres pratiques. La technique de la corde, en [voyage astral](/fr/voyage-astral.html), et la technique MILD du [rêve lucide](/fr/reve-lucide.html) commencent toutes deux par une image tenue avec soin."
     ]
    }
@@ -2239,7 +2239,7 @@
   "app": {
    "h2": "La visualisation dans MeditaDream",
    "intro": [
-    "La catégorie « Visualisation » réunit six séances, de 16 à 29 minutes. Commence par « Film — Un papillon vole à côté de toi » (18 min). Essaie ensuite « Les trois sens réunis — Sommet d’un volcan » (29 min). La vue, l’ouïe et le toucher y construisent ensemble un paysage entier."
+    "La catégorie « Visualisation » réunit six séances, de 15 à 28 minutes. Commence par « Film — Un papillon vole à côté de toi » (18 min). Essaie ensuite « Les trois sens réunis — Sommet d’un volcan » (29 min). La vue, l’ouïe et le toucher y construisent ensemble un paysage entier."
    ],
    "features": [
     [
@@ -2248,7 +2248,7 @@
     ],
     [
      "Mondes de Méditation",
-     "17 mondes immersifs, de 13 à 20 minutes, pour vivre une visualisation guidée complète."
+     "17 mondes immersifs, de 12 à 19 minutes, pour vivre une visualisation guidée complète."
     ],
     [
      "Historique des méditations",
@@ -2402,7 +2402,7 @@
      "Dans le **bouddhisme**, le premier guide est le Bouddha. Son nom signifie « l’Éveillé ». Selon la tradition, Siddhārtha Gautama atteint l’éveil spirituel il y a environ 2 500 ans, en Inde, sous l’arbre de la Bodhi. La catégorie [Lieux Sacrés](/fr/meditations/meditation-lieux-sacres.html) t’y fait asseoir en imagination, avec « Sous l’arbre de la Bodhi » (17 min).",
      "Les **bodhisattvas**, « êtres d’éveil », ont fait le vœu de s’éveiller pour le bien de tous. Dans le bouddhisme du Grand Véhicule, on les invoque comme des guides et des protecteurs. Mañjuśrī, par exemple, porte l’épée de la sagesse bouddhiste. Dans le zen, branche japonaise du bouddhisme, le guide reste d’abord un maître vivant. Tu peux découvrir le sens de chaque [symbole bouddhiste](/fr/outils/symboles-spirituels.html), du lotus à la roue du dharma.",
      "Avalokiteśvara incarne la compassion. En Chine, il devient Guanyin, souvent représentée en femme. Au Tibet, on l’appelle Chenrezig. Tārā, très aimée au Tibet, protège celles et ceux qui l’appellent. Maitreya, dont le nom évoque la bienveillance, est le bouddha à venir.",
-     "La catégorie « Méditations bouddhistes » relie ces figures à la vie ordinaire, en huit séances de 20 à 30 minutes. Tu y rencontres « Les onze visages d’Avalokiteśvara » (22 min) ou « Tārā et les huit grands dangers » (24 min). Nul besoin d’être bouddhiste pour les suivre."
+     "La catégorie « Méditations bouddhistes » relie ces figures à la vie ordinaire, en huit séances de 19 à 29 minutes. Tu y rencontres « Les onze visages d’Avalokiteśvara » (22 min) ou « Tārā et les huit grands dangers » (24 min). Nul besoin d’être bouddhiste pour les suivre."
     ]
    },
    {
@@ -2497,7 +2497,7 @@
       "Un grand-parent, ou un aïeul que tu n’as pas connu. On l’appelle souvent par son prénom, ou par son lien avec toi."
      ]
     ],
-    "tip": "Ton guide ne dit pas son nom ? Ce n’est pas un échec. Tu peux lui en donner un, ou attendre qu’un nom te vienne, par exemple avec la séance « Le nom et le signe » (16 min)."
+    "tip": "Ton guide ne dit pas son nom ? Ce n’est pas un échec. Tu peux lui en donner un, ou attendre qu’un nom te vienne, par exemple avec la séance « Le nom et le signe » (15 min)."
    },
    {
     "id": "existent",
@@ -2630,7 +2630,7 @@
     "id": "seances",
     "h2": "Méditation avec tes guides spirituels : par où commencer ?",
     "p": [
-     "La catégorie [Guides Spirituels](/fr/meditations/meditation-guides-spirituels.html) propose cinq séances, de 16 à 26 minutes. « Le guide de lumière » (24 min), une [méditation de l’ange gardien](/fr/seances/meditation-ange-gardien-guide-de-lumiere.html) tout en douceur, te fait recevoir la chaleur d’un guide, puis la garder quand il se retire. « Le nom et le signe » (16 min) t’offre un nom et un objet, pour retrouver facilement cet état.",
+     "La catégorie [Guides Spirituels](/fr/meditations/meditation-guides-spirituels.html) propose cinq séances, de 15 à 26 minutes. « Le guide de lumière » (24 min), une [méditation de l’ange gardien](/fr/seances/meditation-ange-gardien-guide-de-lumiere.html) tout en douceur, te fait recevoir la chaleur d’un guide, puis la garder quand il se retire. « Le nom et le signe » (15 min) t’offre un nom et un objet, pour retrouver facilement cet état.",
      "« Le conseil des guides » (26 min) te fait consulter cinq guides sur un problème. Puis tu prends toi-même la sixième place. « Les dix marches du temple de lumière » (21 min) te fait descendre dix marches. En bas, une eau se calme en même temps que ton esprit.",
      "Dans les mondes, des guides t’attendent aussi : une renarde blanche au Temple Ancien, un renard polaire au Sanctuaire Gelé. Dans [La Dimension des Miroirs](/fr/mondes/meditation-dimension-des-miroirs.html), c’est ton animal-guide qui sort d’un miroir."
     ]

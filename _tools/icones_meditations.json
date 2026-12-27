@@ -1150,5 +1150,117 @@
    "en": "Hands in meditation, silence as practice",
    "es": "Las manos en meditación, el silencio como práctica"
   }
+ },
+ "dragon01": {
+  "src": "/assets/icones/meditations/icone-meditation-survoler-les-chutes-victoria-avec-ton-dragon.webp",
+  "alt": {
+   "fr": "Un dragon en tunique rouge qui médite avant de survoler les chutes Victoria",
+   "en": "A dragon in a red robe meditating before flying over Victoria Falls",
+   "es": "Un dragón con túnica roja que medita antes de sobrevolar las cataratas Victoria"
+  }
+ },
+ "dragon02": {
+  "src": "/assets/icones/meditations/icone-meditation-a-la-decouverte-du-machu-picchu-avec-ton-dragon.webp",
+  "alt": {
+   "fr": "Un dragon explorateur en méditation, en route vers le Machu Picchu",
+   "en": "An explorer dragon meditating on its way to Machu Picchu",
+   "es": "Un dragón explorador en meditación, rumbo a Machu Picchu"
+  }
+ },
+ "dragon03": {
+  "src": "/assets/icones/meditations/icone-meditation-une-promenade-dans-la-foret-enchantee.webp",
+  "alt": {
+   "fr": "Un dragon gardien en méditation, guide de la forêt enchantée",
+   "en": "A guardian dragon meditating, guide of the enchanted forest",
+   "es": "Un dragón guardián en meditación, guía del bosque encantado"
+  }
+ },
+ "dragon04": {
+  "src": "/assets/icones/meditations/icone-meditation-le-souffle-du-dragon.webp",
+  "alt": {
+   "fr": "Un dragon assis, les yeux clos, qui respire lentement",
+   "en": "A seated dragon with closed eyes, breathing slowly",
+   "es": "Un dragón sentado, con los ojos cerrados, que respira despacio"
+  }
+ },
+ "dragon05": {
+  "src": "/assets/icones/meditations/icone-meditation-la-bulle-de-tranquillite-du-dragon.webp",
+  "alt": {
+   "fr": "Un jeune dragon paisible, assis dans son calme",
+   "en": "A peaceful young dragon sitting in its calm",
+   "es": "Un joven dragón sereno, sentado en su calma"
+  }
+ },
+ "dragon07": {
+  "src": "/assets/icones/meditations/icone-meditation-le-dragon-et-la-flamme-paisible.webp",
+  "alt": {
+   "fr": "Un dragon apprenti qui médite, les ailes repliées",
+   "en": "An apprentice dragon meditating with folded wings",
+   "es": "Un dragón aprendiz que medita con las alas recogidas"
+  }
+ },
+ "dragon08": {
+  "src": "/assets/icones/meditations/icone-meditation-donner-vie-a-ton-dragon.webp",
+  "alt": {
+   "fr": "Un œuf de dragon aux écailles rouges, sur le point d’éclore",
+   "en": "A dragon egg with red scales, about to hatch",
+   "es": "Un huevo de dragón de escamas rojas, a punto de abrirse"
+  }
+ },
+ "dragon09": {
+  "src": "/assets/icones/meditations/icone-meditation-la-graine-magique-du-dragon.webp",
+  "alt": {
+   "fr": "Un dragon voyageur aux mains jointes, gardien de la graine magique",
+   "en": "A wayfaring dragon with joined hands, keeper of the magical seed",
+   "es": "Un dragón viajero con las manos juntas, guardián de la semilla mágica"
+  }
+ },
+ "dragon10": {
+  "src": "/assets/icones/meditations/icone-meditation-le-dragon-protecteur.webp",
+  "alt": {
+   "fr": "Un dragon protecteur debout, les ailes repliées",
+   "en": "A protective dragon standing with folded wings",
+   "es": "Un dragón protector de pie, con las alas recogidas"
+  }
+ },
+ "dragon11": {
+  "src": "/assets/icones/meditations/icone-meditation-le-dragon-et-la-rencontre-avec-le-phenix.webp",
+  "alt": {
+   "fr": "Un dragon cosmique doré en méditation, compagnon du phénix",
+   "en": "A golden cosmic dragon meditating, companion of the phoenix",
+   "es": "Un dragón cósmico dorado en meditación, compañero del fénix"
+  }
+ },
+ "dragon12": {
+  "src": "/assets/icones/meditations/icone-meditation-le-dragon-et-la-rencontre-de-ton-guide.webp",
+  "alt": {
+   "fr": "Un dragon sage auréolé de lumière, en méditation",
+   "en": "A wise dragon with a halo of light, meditating",
+   "es": "Un dragón sabio con una aureola de luz, en meditación"
+  }
+ },
+ "miniav05": {
+  "src": "/assets/icones/meditations/icone-meditation-sedona-le-gardien-des-montagnes-rouges.webp",
+  "alt": {
+   "fr": "Un médaillon gravé de montagnes, gardien des roches rouges",
+   "en": "A medallion engraved with mountains, guardian of the red rocks",
+   "es": "Un medallón con montañas grabadas, guardián de las rocas rojas"
+  }
+ },
+ "miniav06": {
+  "src": "/assets/icones/meditations/icone-meditation-taj-mahal-les-jardins-de-yusuf.webp",
+  "alt": {
+   "fr": "Un éléphant blanc en habits de fête, aux jardins du Taj Mahal",
+   "en": "A white elephant in festive dress, in the gardens of the Taj Mahal",
+   "es": "Un elefante blanco engalanado, en los jardines del Taj Mahal"
+  }
+ },
+ "dragon06": {
+  "src": "/assets/icones/meditations/icone-meditation-le-sommeil-du-petit-dragon.webp",
+  "alt": {
+   "fr": "Un petit dragon aux ailes repliées, à l’heure du coucher",
+   "en": "A little dragon with folded wings at bedtime",
+   "es": "Un pequeño dragón con las alas recogidas, a la hora de dormir"
+  }
  }
 }
