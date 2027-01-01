@@ -1,7 +1,7 @@
 {
  "slug": "partners",
- "seo": "MeditaDream Partners: Free Tarot Cards and Yoga in France",
- "desc": "Meet the MeditaDream partners: Tarot-Free, for a free tarot card online, and Yoga dans ma ville, to find a yoga teacher in any town in France.",
+ "seo": "MeditaDream Partners: Tarot, Yoga and Spiritual Events",
+ "desc": "Our partners: Tarot-Free for a free tarot card, Yoga dans ma ville for yoga teachers in France, The Spirit Guides for spiritual events in the UK.",
  "h1": "Our partners",
  "lead": "For the days when you want more than a meditation: a few places we are happy to send you.",
  "decor": {
@@ -56,6 +56,17 @@
    ],
    "bouton": "See the directory",
    "dessin": "france"
+  },
+  {
+   "nom": "The Spirit Guides",
+   "genre": "Spiritual events",
+   "url": "https://www.thespiritguides.co.uk/",
+   "h2": "Find a spiritual event in the UK",
+   "p": [
+    "Workshops, fairs, talks, retreats: this British website lists what is on, county by county.",
+    "It also has articles to read and a community directory."
+   ],
+   "bouton": "See the events"
   }
  ],
  "suite": {
