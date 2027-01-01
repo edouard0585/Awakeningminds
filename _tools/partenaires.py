@@ -304,6 +304,7 @@ main.wrap{max-width:none;padding:0;overflow-x:clip}
 @media(max-width:820px){.pa-scene>picture img{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}}
 @media(max-width:640px){.pa-ciel .crumbs{margin-bottom:16px}.pa-pose{top:-11%}.pa-cartes,.pa-suite{padding:0 14px}.pa-texte{padding:36px 26px 32px}.pa-texte p:not(.pa-genre){font-size:16px}.pa-suite{margin-top:42px}.pa-suite ul{grid-template-columns:1fr;gap:10px}
  .pa-suite a{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:16px;align-items:start;padding:16px 18px;text-align:left}.pa-suite img{width:62px;height:62px;margin:0;grid-row:1/4}.pa-suite b{margin:4px 0 3px;font-size:21px}.pa-suite span{text-wrap:wrap}}
+@media(min-width:821px){.pa-seule .pa-texte{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);column-gap:56px;align-content:center}.pa-seule .pa-texte>*{grid-column:2;justify-self:start}.pa-seule .pa-texte>.pa-logo{grid-column:1;grid-row:1/span 9;align-self:center;justify-self:center}.pa-seule h2{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.pa *{animation:none!important;transition:none!important}}
 """
 FLECHE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>'
@@ -319,7 +320,7 @@ def carte(x, E, lang):
     ext = f'href="{E(x["url"])}" target="_blank" rel="noopener"'
     des = DESSINS.get(x.get('dessin')); d = f'<div class="pa-dessin">{des(E, lang, x)}</div>' if des else ''
     if x.get('logo'):
-        larg = f' style="max-width:{x["largeur"]}px"' if x.get('largeur') else ''
+        q = x.get('largeur'); larg = '' if not q else f' style="max-width:{q}px"' if q <= 330 else f' style="width:min(100%,{q}px)"'      # au-delà des 330 px prévus : une bannière
         nom = f'<a class="pa-logo" {ext}{larg}><img src="{E(x["logo"])}" alt="{E(x["alt"])}" title="{E(x["nom"])}" width="{x["w"]}" height="{x["h"]}" decoding="async" data-nosm="1"></a>'
     else: nom = f'<a class="pa-logo pa-nom" {ext}>{E(x["nom"])}</a>'
     return (f'<section class="pa-carte{"" if d else " pa-seule"}"><div class="pa-texte"><p class="pa-genre">{E(x["genre"])}</p>{nom}'

@@ -1,7 +1,7 @@
 {
  "slug": "partenaires",
- "seo": "Partenaires de MeditaDream : trouver un cours de yoga",
- "desc": "Les partenaires de MeditaDream. Pour le yoga : Yoga dans ma ville, l’annuaire gratuit qui classe les professeurs par ville, partout en France.",
+ "seo": "Partenaires de MeditaDream : cours de yoga, magazine nature",
+ "desc": "Les partenaires de MeditaDream : Yoga dans ma ville, l’annuaire gratuit des professeurs de yoga, et Lifeline Magazine, à lire en ligne sur la nature.",
  "h1": "Nos partenaires",
  "lead": "D’un côté du pont, la méditation. De l’autre, de beaux chemins qui la prolongent.",
  "decor": {
@@ -24,6 +24,23 @@
    ],
    "bouton": "Trouver un cours",
    "dessin": "france"
+  },
+  {
+   "nom": "Lifeline Magazine",
+   "genre": "Magazine",
+   "url": "https://www.lifelinemag.eu/",
+   "logo": "/assets/partenaires/lifeline-magazine-nature-animaux-ecologie.jpg",
+   "w": 827,
+   "h": 190,
+   "largeur": 420,
+   "alt": "Lifeline Magazine, magazine gratuit sur la nature, les animaux et l’écologie",
+   "h2": "Un magazine gratuit sur la nature",
+   "p": [
+    "Nature, animaux, écologie, bien-être : Lifeline Magazine se lit en ligne, sans rien payer.",
+    "Jean-Michel Griveau, qui y écrit, partage [[trois rituels avant de méditer|/fr/blog/preparer-son-corps-meditation-respiration-plantes.html]] sur notre blog.",
+    "Pour ta santé, demande d’abord conseil à un médecin."
+   ],
+   "bouton": "Lire le magazine"
   }
  ],
  "suite": {
