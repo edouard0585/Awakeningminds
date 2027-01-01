@@ -1,5 +1,51 @@
 [
  {
+  "num": 1007,
+  "slug": "trouver-un-therapeute-suisse-romande",
+  "title": "therapeutes.ch : trouver un thérapeute près de chez soi en Suisse romande",
+  "seo_title": "Trouver un thérapeute près de chez soi en Suisse romande",
+  "desc": "Massage, réflexologie, naturopathie : therapeutes.ch présente son annuaire de Suisse romande, de Genève au Jura. Une carte et trois étapes pour chercher.",
+  "lead": "Massage, réflexologie, kinésiologie, naturopathie : plus de 3 600 thérapeutes et praticiens du bien-être sont réunis sur un même site. Visite guidée de l’annuaire romand du bien-être.",
+  "kw": "thérapeute, Suisse romande, annuaire, bien-être, massage, réflexologie, kinésiologie, naturopathie, Genève, Lausanne, Fribourg, Neuchâtel, Sion, Delémont",
+  "photo": {
+   "src": "invites/lac-leman-alpes-carte-suisse-romande.webp",
+   "src_s": "invites/lac-leman-alpes-carte-suisse-romande-640.webp",
+   "vig": "invites/lac-leman-alpes-carte-suisse-romande-vignette.webp",
+   "w": 1200,
+   "h": 896,
+   "alt": "Dessin à l’encre et à l’aquarelle : sur un banc, une personne au chapeau de paille déplie une carte face à un lac, un bateau à vapeur et les Alpes, près d’un poteau de sentier à trois flèches"
+  },
+  "schemas": [],
+  "insert": null,
+  "faq": [],
+  "sources": [],
+  "group": "vie",
+  "photos": [],
+  "publish_at": "2027-01-01T12:04",
+  "published": "2027-01-01",
+  "modified": "2027-01-01",
+  "invite": {
+   "sans_app": true,
+   "sans_liens": true,
+   "site": "https://therapeutes.ch",
+   "auteur": "therapeutes.ch",
+   "type": "Organization",
+   "initiales": "t.ch",
+   "photo_en_tete": true,
+   "ui": {
+    "fr": {
+     "kicker": "Article invité",
+     "sous": "Article invité, écrit par l’équipe de therapeutes.ch.\nÉchange d’articles, sans paiement.",
+     "par": "Par l’équipe de therapeutes.ch",
+     "auteur": "L’équipe de therapeutes.ch",
+     "role": "Annuaire des thérapeutes et des praticiens du bien-être en Suisse romande",
+     "btn": "Visiter therapeutes.ch",
+     "cta_p": "MeditaDream est une application de méditation gratuite : {meds} méditations guidées et {worlds} mondes immersifs en français, sans abonnement, sans publicité, sans compte, et hors ligne une fois les séances téléchargées."
+    }
+   }
+  }
+ },
+ {
   "num": 1006,
   "slug": "pourquoi-on-repete-les-memes-schemas-amitt-parikh",
   "title": "Pourquoi on répète les mêmes schémas (article invité d’Amitt Parikh, en anglais seulement)",
