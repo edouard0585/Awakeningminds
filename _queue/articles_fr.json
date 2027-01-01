@@ -1,5 +1,71 @@
 [
  {
+  "num": 1006,
+  "slug": "pourquoi-on-repete-les-memes-schemas-amitt-parikh",
+  "title": "Pourquoi on répète les mêmes schémas (article invité d’Amitt Parikh, en anglais seulement)",
+  "seo_title": "Répéter les mêmes schémas (invité : Amitt Parikh)",
+  "desc": "Article invité écrit en anglais par Amitt Parikh, Your Spiritual Revolution. Il n’a pas de version française.",
+  "kw": "",
+  "photo": {
+   "src": "invites/ink-circle-opening-into-a-path.webp",
+   "src_s": "invites/ink-circle-opening-into-a-path-640.webp",
+   "vig": "invites/ink-circle-opening-into-a-path-vignette.webp",
+   "w": 1600,
+   "h": 1000,
+   "alt": "Ink drawing: a brush goes round the same circle, then the circle opens into a path where a small monk in a saffron robe walks towards mountains and a red sun"
+  },
+  "schemas": [],
+  "insert": null,
+  "faq": [],
+  "sources": [],
+  "sans_fr": true,
+  "group": "psy",
+  "photos": [],
+  "publish_at": "2027-01-01T11:51",
+  "published": "2027-01-01",
+  "invite": {
+   "sans_app": true,
+   "sans_liens": true,
+   "site": "https://yourspiritualrevolution.org/",
+   "auteur": "Amitt Parikh",
+   "type": "Person",
+   "initiales": "AP",
+   "photo_en_tete": true,
+   "ui": {
+    "en": {
+     "kicker": "Guest article",
+     "par": "By Amitt Parikh",
+     "auteur": "Amitt Parikh",
+     "role": "Founder of Your Spiritual Revolution",
+     "btn": "Visit yourspiritualrevolution.org",
+     "cta_p": "MeditaDream is a free meditation app: {meds} guided meditations and {worlds} immersive worlds in English, with no subscription, no ads and no account. Sessions play offline once downloaded."
+    }
+   }
+  },
+  "en": {
+   "slug": "why-we-repeat-the-same-patterns",
+   "title": "How Our Patterns Shape Us — And How Breaking Them Helps Us Evolve Faster",
+   "seo_title": "Why We Repeat the Same Patterns, and How to Break Them",
+   "desc": "Why do we repeat the same habits, choices and situations? Amitt Parikh on the patterns worth mastering, and the ones we need to break away from.",
+   "lead": "Have you ever wondered why we keep repeating certain things in our lives? Why do we develop certain habits, behave in certain ways, make similar choices and sometimes find ourselves caught in the same situations again and again?",
+   "kw": "repeating the same patterns, how to break patterns, life patterns, habits, comfort zone, conscious choice, self-awareness, gratitude",
+   "photo": {
+    "src": "invites/ink-circle-opening-into-a-path.webp",
+    "src_s": "invites/ink-circle-opening-into-a-path-640.webp",
+    "vig": "invites/ink-circle-opening-into-a-path-vignette.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ink drawing: a brush goes round the same circle, then the circle opens into a path where a small monk in a saffron robe walks towards mountains and a red sun"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": [],
+   "modified": "2027-01-01"
+  },
+  "modified": "2027-01-01"
+ },
+ {
   "num": 1005,
   "slug": "preparer-son-corps-meditation-respiration-plantes",
   "title": "3 rituels naturels de naturopathe pour préparer son corps à la méditation",
