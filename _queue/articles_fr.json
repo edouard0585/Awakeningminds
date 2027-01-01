@@ -1,5 +1,108 @@
 [
  {
+  "slug": "prendre-soin-de-soi-sans-etre-egoiste-monastere",
+  "title": "Pratique intérieure et don de soi : trouver l’équilibre au monastère",
+  "seo_title": "Prendre soin de soi sans être égoïste : vu d’un monastère",
+  "desc": "Prendre du temps pour soi, est-ce égoïste ? Depuis un monastère bouddhiste d’Angleterre, josh dippold cherche l’équilibre entre pratiquer et aider les autres.",
+  "lead": "Voici une note sur la vie monastique, ici en Angleterre, dans la tradition bouddhiste. Je n’en parle que depuis ma place, celle d’une personne laïque qui vit au monastère, sans beaucoup d’expérience.",
+  "kw": "prendre soin de soi sans être égoïste, égoïsme, penser à soi, altruisme, don de soi, culpabilité, vie au monastère, Opanayiko, pratique bouddhiste",
+  "photo": {
+   "src": "invites/monastery-garden-in-autumn-ink.webp",
+   "src_s": "invites/monastery-garden-in-autumn-ink-640.webp",
+   "vig": "invites/monastery-garden-in-autumn-ink-vignette.webp",
+   "w": 1600,
+   "h": 1000,
+   "alt": "Dessin à l’encre du jardin d’un monastère en automne : une personne médite assise sous un arbre aux feuilles d’or et rouges, une autre balaie le chemin"
+  },
+  "schemas": [],
+  "insert": null,
+  "faq": [],
+  "sources": [],
+  "num": 1008,
+  "group": "psy",
+  "photos": [],
+  "publish_at": "2027-01-01T22:54",
+  "published": "2027-01-01",
+  "modified": "2027-01-01",
+  "invite": {
+   "sans_app": true,
+   "sans_liens": true,
+   "site": "https://integratingpresence.com/",
+   "auteur": "josh dippold",
+   "type": "Person",
+   "initiales": "jd",
+   "photo_en_tete": true,
+   "ui": {
+    "en": {
+     "kicker": "Guest article",
+     "par": "By josh dippold, Integrating Presence",
+     "auteur": "josh dippold",
+     "role": "The voice behind Integrating Presence",
+     "btn": "Visit integratingpresence.com",
+     "cta_p": "MeditaDream is a free meditation app: {meds} guided meditations and {worlds} immersive worlds in English, with no subscription, no ads and no account. Sessions play offline once downloaded."
+    },
+    "fr": {
+     "kicker": "Article invité",
+     "par": "Par josh dippold, Integrating Presence",
+     "auteur": "josh dippold",
+     "role": "La voix d’Integrating Presence",
+     "btn": "Visiter integratingpresence.com",
+     "cta_p": "MeditaDream est une application de méditation gratuite : {meds} méditations guidées et {worlds} mondes immersifs en français, sans abonnement, sans publicité, sans compte, et hors ligne une fois les séances téléchargées."
+    },
+    "es": {
+     "kicker": "Artículo invitado",
+     "par": "Por josh dippold, Integrating Presence",
+     "auteur": "josh dippold",
+     "role": "La voz de Integrating Presence",
+     "btn": "Visitar integratingpresence.com",
+     "cta_p": "MeditaDream es una aplicación de meditación gratuita: {meds} meditaciones guiadas y {worlds} mundos inmersivos en español, sin suscripción, sin publicidad, sin cuenta y sin conexión una vez descargadas las sesiones."
+    }
+   }
+  },
+  "en": {
+   "slug": "selflessness-vs-selfishness-monastery",
+   "title": "Balancing Inner Work and Selflessness at a Monastery",
+   "seo_title": "Selflessness vs Selfishness: Notes From a Monastery",
+   "desc": "Is it selfish to keep time for yourself? From a Buddhist monastery in England, josh dippold looks for a balance between inner practice and serving others.",
+   "lead": "This is a note on monastic life here in England, in the Buddhist tradition. I can only speak as a lay resident, and without much experience.",
+   "kw": "selflessness vs selfishness, inner work, am I selfish, serving others, healthy guilt, monastery life, lay resident, Opanayiko, Buddhist practice",
+   "photo": {
+    "src": "invites/monastery-garden-in-autumn-ink.webp",
+    "src_s": "invites/monastery-garden-in-autumn-ink-640.webp",
+    "vig": "invites/monastery-garden-in-autumn-ink-vignette.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ink drawing of a monastery garden in autumn: one person sits in meditation under a tree with golden and red leaves, another one sweeps the path"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": [],
+   "modified": "2027-01-01"
+  },
+  "es": {
+   "slug": "pensar-en-uno-mismo-sin-ser-egoista-monasterio",
+   "title": "Trabajo interior y entrega a los demás: el equilibrio en un monasterio",
+   "seo_title": "Pensar en uno mismo sin ser egoísta: desde un monasterio",
+   "desc": "¿Es egoísta guardar tiempo para uno mismo? Desde un monasterio budista de Inglaterra, josh dippold busca el equilibrio entre la práctica y servir a los demás.",
+   "lead": "Esta es una nota sobre la vida monástica aquí en Inglaterra, en la tradición budista. Solo puedo hablar como persona laica que vive en el monasterio, y sin mucha experiencia.",
+   "kw": "pensar en uno mismo sin ser egoísta, egoísmo, ayudar a los demás, trabajo interior, culpa, vida en un monasterio, Opanayiko, práctica budista",
+   "photo": {
+    "src": "invites/monastery-garden-in-autumn-ink.webp",
+    "src_s": "invites/monastery-garden-in-autumn-ink-640.webp",
+    "vig": "invites/monastery-garden-in-autumn-ink-vignette.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Dibujo a tinta del jardín de un monasterio en otoño: una persona medita sentada bajo un árbol de hojas doradas y rojas, otra barre el camino"
+   },
+   "schemas": [],
+   "insert": null,
+   "faq": [],
+   "sources": [],
+   "modified": "2027-01-01"
+  }
+ },
+ {
   "num": 1007,
   "slug": "trouver-un-therapeute-suisse-romande",
   "title": "therapeutes.ch : trouver un thérapeute près de chez soi en Suisse romande",
